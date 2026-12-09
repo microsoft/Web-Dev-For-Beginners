@@ -4,6 +4,8 @@ This log highlights changes that affect how learners and contributors use the En
 
 ## Unreleased
 
+- Clarified how to use a screen reader to test page headings, links, and controls in the accessibility lesson.
+
 - Quizzes now download only the selected language and display Persian questions right to left. Refreshing the bank dashboard keeps the account visible. The memory game builds without fetching fonts.
 - Refreshed the downloadable PDF of all 24 core lessons. Course CI also saves the PDF it builds. Updated the icon assets, typing-game filenames, Microsoft Learn links and extension test instructions.
 - Added a no-account, no-model-download practice path for the AI projects and shell-specific Python setup. Full CI now exercises the backends on Windows and macOS and builds the configured dev container.
