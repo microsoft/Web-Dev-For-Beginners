@@ -265,7 +265,7 @@ Before beginning development, let's gather the required resources and dependenci
 - **[Node.js and NPM](https://www.npmjs.com)**: Package management tool for installing project dependencies
 - **[Starter code](../start)**: Download the `start` folder to begin development
 
-✅ **Learn More**: Enhance your package management skills with this [comprehensive Learn module](https://docs.microsoft.com/learn/modules/create-nodejs-project-dependencies/?WT.mc_id=academic-77807-sagibbon)
+✅ **Learn More**: Enhance your package management skills with this [comprehensive Learn module](https://learn.microsoft.com/training/modules/create-nodejs-project-dependencies/?WT.mc_id=academic-77807-sagibbon)
 
 ### Understanding the Project Structure
 

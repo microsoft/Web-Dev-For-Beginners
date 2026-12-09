@@ -119,7 +119,7 @@ Let's try this out. Open a website (Microsoft.com works well for this) and click
 
 ![Edge profiler](./images/profiler.png)
 
-✅ The [Microsoft Documentation](https://docs.microsoft.com/microsoft-edge/devtools-guide/performance/?WT.mc_id=academic-77807-sagibbon) has tons more details if you want to dive deeper
+✅ The [Microsoft Documentation](https://learn.microsoft.com/microsoft-edge/devtools-guide-chromium/performance/?WT.mc_id=academic-77807-sagibbon) has tons more details if you want to dive deeper
 
 > Pro tip: Clear your browser cache before testing to see how your site performs for first-time visitors - it's usually quite different from repeat visits!
 
