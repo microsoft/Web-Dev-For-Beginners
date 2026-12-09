@@ -224,7 +224,7 @@ The full `universal:6` image (4.11 GB compressed) wasn't built here because of d
 
 | Path | Install | Build | Run | Browser check | Before → after, and what was wrong |
 |---|---|---|---|---|---|
-| `index.html` + `docs/` (docsify site) | root `npm ci`: ❌ EINTEGRITY → ✅ | lessons PDF: `npm run convert` ✅ (24 lessons, 449 pages) | ✅ | 3/3 ✅ | ❌ → ✅. A Google Fonts `<link>` before `<!DOCTYPE>` forced quirks mode. An HTML tag inside the config `<script>` stopped `window.$docsify` (name, navbar, aliases) from running. All 18 non-English navbar links opened the 404 page. docsify was unpinned (now 4.13.1 with SRI). The PDF tool was replaced (root npm audit 17 → 0). |
+| `index.html` + `docs/` (docsify site) | root `npm ci`: ❌ EINTEGRITY → ✅ | lessons PDF: `npm run convert` ✅ (24 lessons, 449 pages) | ✅ | 3/3 ✅ | ❌ → ✅. A Google Fonts `<link>` before `<!DOCTYPE>` forced quirks mode. An HTML tag inside the config `<script>` stopped `window.$docsify` (name, navbar, aliases) from running. All 18 non-English navbar links opened the 404 page. docsify was unpinned (now 5.1.0 `dist/` with SRI). The PDF tool was replaced (root npm audit 17 → 0). |
 | `3-terrarium/solution` | n/a | n/a | ✅ | 1/1 ✅ (plants load, drag into jar) | ✅ → ✅. SRI added to Font Awesome. README: Windows alternative to `touch`. |
 | `4-typing-game/solution` | n/a | n/a | ✅ | 2/2 ✅ (play twice, wrong-letter message) | ❌ → ✅. Duplicated `<body>`/`<h1>` and `...existing code...` placeholders; the input stayed disabled after the first game. |
 | `5-browser-extension/start` | `npm ci` ✅ | webpack ✅ | ✅ | 1/1 ✅ (loads unpacked, popup renders) | ✅ → ✅. npm audit 9 → 0. |
