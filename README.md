@@ -106,11 +106,7 @@ To further your education, we highly recommend exploring [Microsoft Learn](https
 This curriculum has a development environment ready to go! As you get started you can choose to run the curriculum in a [Codespace](https://github.com/features/codespaces/) (_a browser-based, no installs needed environment_), or locally on your computer using a text editor such as [Visual Studio Code](https://code.visualstudio.com/?WT.mc_id=academic-77807-sagibbon).
 
 #### Create your repository
-For you to easily save your work, it is recommended that you create your own copy of this repository. You can do this by clicking the **Use this template** button at the top of the page. This will create a new repository in your GitHub account with a copy of the curriculum.
-
-Follow these steps:
-1. **Fork the Repository**: Click on the "Fork" button at the top-right corner of this page.
-2. **Clone the Repository**:   `git clone https://github.com/microsoft/Web-Dev-For-Beginners.git`
+To save your work, choose **Use this template** to create a personal copy. If you plan to contribute changes back to this course, choose **Fork** instead. Open the repository under **your own GitHub account** before following the Codespaces or local instructions below.
 
 #### Running the curriculum in a Codespace
 
@@ -156,7 +152,24 @@ Our recommendation is to use [Visual Studio Code](https://code.visualstudio.com/
 - assignment
 - [post-lesson quiz](https://ff-quizzes.netlify.app/web/)
 
-> **A note about quizzes**: All quizzes are contained in the Quiz-app folder, 48 total quizzes of three questions each. They are available [here](https://ff-quizzes.netlify.app/web/) the quiz app can be run locally or deployed to Azure; follow the instruction in the `quiz-app` folder.
+> The 24 core lessons each have a pre- and post-lesson quiz: 48 quizzes of three questions each. [Take the quizzes online](https://ff-quizzes.netlify.app/web/) or [run the quiz app locally](./quiz-app/README.md).
+
+### Suggested self-study schedule
+
+If you like a routine, try two lessons a week. Set aside 30–60 minutes on study days: read and try one example, then return the next day for the exercise or quiz. Use the lesson numbers in the table below. Tick each milestone in your own copy when you can do it without looking at the solution. It's fine to spend another week on a project.
+
+- [ ] Week 1 (01–02): Set up your editor and save a change with Git.
+- [ ] Week 2 (03–04): Try keyboard navigation on a page and describe the types of a few JavaScript values.
+- [ ] Week 3 (05–06): Write a function that makes a decision.
+- [ ] Week 4 (07–08): Loop over an array and lay out the terrarium in HTML.
+- [ ] Week 5 (09–10): Style the terrarium and drag a plant into place.
+- [ ] Week 6 (11–12): Finish a typing round and load the browser extension starter.
+- [ ] Week 7 (13–14): Look up a postcode area and explain what the extension icon represents.
+- [ ] Week 8 (15–16): Draw the player and enemies on a canvas.
+- [ ] Week 9 (17–18): Move the ship and detect a collision.
+- [ ] Week 10 (19–20): Keep score and restart the Space Game.
+- [ ] Week 11 (21–22): Build the bank login and registration screens.
+- [ ] Week 12 (23–24): Load account data and keep the dashboard state after a refresh.
 
 ## 🗃️ Lessons
 
@@ -186,8 +199,8 @@ Our recommendation is to use [Visual Studio Code](https://code.visualstudio.com/
 | 22  |         [Banking App](./7-bank-project/solution/README.md)          |                  Build a Login and Registration Form                   | Learn about building forms and handling validation routines                                                                          |                                           [Forms](./7-bank-project/2-forms/README.md)                                           |          Yohan          |
 | 23  |         [Banking App](./7-bank-project/solution/README.md)          |                   Methods of Fetching and Using Data                   | How data flows in and out of your app, how to fetch it, store it, and dispose of it                                                 |                                            [Data](./7-bank-project/3-data/README.md)                                            |          Yohan          |
 | 24  |         [Banking App](./7-bank-project/solution/README.md)          |                      Concepts of State Management                      | Learn how your app retains state and how to manage it programmatically                                                              |                                [State Management](./7-bank-project/4-state-management/README.md)                                |          Yohan          |
-| 25 | [Browser/VScode Code](./8-code-editor/) | Working with VScode | Learn how to Using a code editor| [Use VScode Code Editor](./8-code-editor/1-using-a-code-editor/README.md) | Chris |
-| 26 | [AI Assistants](./9-chat-project/README.md) | Working with AI | Learn how to build your own AI assistant | [AI Assistant project](./9-chat-project/README.md) | Chris |
+
+After the 24 core lessons, try [using VS Code](./8-code-editor/1-using-a-code-editor/README.md), [building an AI chat assistant](./9-chat-project/README.md), or [using an AI framework](./10-ai-framework-project/README.md).
 
 ## 🏫 Pedagogy
 
