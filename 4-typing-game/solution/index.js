@@ -54,13 +54,13 @@ const startGame = () => {
   wordIndex = 0;
   renderQuote(quote);
 
- messageElement.textContent = messages.start;
-typedValueElement.value = "";
-typedValueElement.disabled = false; 
-  typedValueElement.classList.remove("error"); 
-typedValueElement.focus();
+  messageElement.textContent = messages.start;
+  typedValueElement.value = "";
+  typedValueElement.disabled = false; // re-enable after a finished round
+  typedValueElement.classList.remove("error");
+  typedValueElement.focus();
 
-startTime = Date.now();
+  startTime = Date.now();
 };
 
 // Typing logic

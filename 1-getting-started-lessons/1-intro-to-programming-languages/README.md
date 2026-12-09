@@ -33,7 +33,7 @@ journey
 
 Before we jump into the fun stuff, I'm curious – what do you already know about this programming world? And listen, if you're looking at these questions thinking "I literally have zero clue about any of this," that's not just okay, it's perfect! That means you're in exactly the right place. Think of this quiz like stretching before a workout – we're just warming up those brain muscles!
 
-[Take the pre-lesson quiz](https://ff-quizzes.netlify.app/web/)
+[Take the pre-lesson quiz](https://ff-quizzes.netlify.app/web/quiz/1)
 
 
 ## The Adventure We're About to Go On Together
@@ -540,7 +540,7 @@ Modern code editors offer an impressive array of features designed to boost your
 - Excellent extension ecosystem
 - Built-in terminal and Git integration
 - **Must-have extensions**:
-  - [GitHub Copilot](https://marketplace.visualstudio.com/items?itemName=GitHub.copilot) - AI-powered code suggestions
+  - [GitHub Copilot Chat](https://marketplace.visualstudio.com/items?itemName=GitHub.copilot-chat) - AI-powered code suggestions
   - [Live Share](https://marketplace.visualstudio.com/items?itemName=MS-vsliveshare.vsliveshare) - Real-time collaboration
   - [Prettier](https://marketplace.visualstudio.com/items?itemName=esbenp.prettier-vscode) - Automatic code formatting
   - [Code Spell Checker](https://marketplace.visualstudio.com/items?itemName=streetsidesoftware.code-spell-checker) - Catch typos in your code
@@ -586,7 +586,7 @@ Modern browsers include comprehensive development suites:
 
 - **[Chrome](https://developers.google.com/web/tools/chrome-devtools/)** - Industry-standard DevTools with extensive documentation
 - **[Firefox](https://developer.mozilla.org/docs/Tools)** - Excellent CSS Grid and accessibility tools
-- **[Edge](https://docs.microsoft.com/microsoft-edge/devtools-guide-chromium/?WT.mc_id=academic-77807-sagibbon)** - Built on Chromium with Microsoft's developer resources
+- **[Edge](https://learn.microsoft.com/microsoft-edge/devtools-guide-chromium/?WT.mc_id=academic-77807-sagibbon)** - Built on Chromium with Microsoft's developer resources
 
 > ⚠️ **Important Testing Tip**: Always test your websites in multiple browsers! What works perfectly in Chrome might look different in Safari or Firefox. Professional developers test across all major browsers to ensure consistent user experiences.
 
@@ -655,8 +655,8 @@ npx vite
 #### Platform-Specific Options
 
 **Windows:**
-- **[Windows Terminal](https://docs.microsoft.com/windows/terminal/?WT.mc_id=academic-77807-sagibbon)** - Modern, feature-rich terminal
-- **[PowerShell](https://docs.microsoft.com/powershell/?WT.mc_id=academic-77807-sagibbon)** 💻 - Powerful scripting environment
+- **[Windows Terminal](https://learn.microsoft.com/windows/terminal/?WT.mc_id=academic-77807-sagibbon)** - Modern, feature-rich terminal
+- **[PowerShell](https://learn.microsoft.com/powershell/?WT.mc_id=academic-77807-sagibbon)** 💻 - Powerful scripting environment
 - **[Command Prompt](https://learn.microsoft.com/windows-server/administration/windows-commands/windows-commands)** 💻 - Traditional Windows command line
 
 **macOS:**
@@ -665,7 +665,7 @@ npx vite
 
 **Linux:**
 - **[Bash](https://www.gnu.org/software/bash/)** 💻 - Standard Linux shell
-- **[KDE Konsole](https://docs.kde.org/trunk5/en/konsole/konsole/index.html)** - Advanced terminal emulator
+- **[KDE Konsole](https://docs.kde.org/stable_kf6/en/konsole/konsole/index.html)** - Advanced terminal emulator
 
 > 💻 = Pre-installed on the operating system
 
@@ -698,7 +698,7 @@ Professional developers spend a significant portion of their time reading docume
 - Accessibility and inclusive design principles
 - Case studies from real-world projects
 
-**[Microsoft Developer Documentation](https://docs.microsoft.com/microsoft-edge/#microsoft-edge-for-developers)**
+**[Microsoft Developer Documentation](https://learn.microsoft.com/microsoft-edge/)**
 - Edge browser development resources
 - Progressive Web App guides
 - Cross-platform development insights
@@ -763,7 +763,7 @@ Now that you've got this awesome foundation, I've got an adventure that's going 
 
 Holy moly, you've absorbed so much incredible information today! I'm genuinely excited to see how much of this amazing journey has stuck with you. And remember – this isn't a test where you need to get everything perfect. This is more like a celebration of all the cool stuff you've learned about this fascinating world you're about to dive into!
 
-[Take the post-lesson quiz](https://ff-quizzes.netlify.app/web/)
+[Take the post-lesson quiz](https://ff-quizzes.netlify.app/web/quiz/2)
 
 ## Review & Self Study
 
