@@ -622,7 +622,7 @@ Practice these concepts with these engaging, hands-on games:
 
 ### Additional Learning
 
-For comprehensive CSS fundamentals, complete this Microsoft Learn module: [Style your HTML app with CSS](https://docs.microsoft.com/learn/modules/build-simple-website/4-css-basics/?WT.mc_id=academic-77807-sagibbon)
+For comprehensive CSS fundamentals, complete this Microsoft Learn module: [Style your HTML app with CSS](https://learn.microsoft.com/training/modules/build-simple-website/4-css-basics/?WT.mc_id=academic-77807-sagibbon)
 
 ### ⚡ **What You Can Do in the Next 5 Minutes**
 - [ ] Open DevTools and inspect CSS styles on any website using the Elements panel

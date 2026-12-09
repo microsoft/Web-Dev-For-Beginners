@@ -346,7 +346,7 @@ your-work/
 - **A JavaScript file** where you'll write all your game rendering magic
 - **A package.json** that sets up a development server so you can test locally
 
-Open this folder in Visual Studio Code to begin development. You'll need a local development environment with Visual Studio Code, NPM, and Node.js installed. If you don't have `npm` set up on your computer, [here's how to install it](https://www.npmjs.com/get-npm).
+Open this folder in Visual Studio Code to begin development. Install [Node.js](https://nodejs.org/en/download) if you haven't already; it includes `npm`.
 
 Start your development server by navigating to the `your-work` folder:
 
