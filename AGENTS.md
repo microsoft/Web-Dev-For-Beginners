@@ -8,7 +8,7 @@ Start with the [course index](./README.md) and [contribution guidelines](./CONTR
 - Keep HTML, CSS and JavaScript lessons framework-free. A `your-work/` folder may be intentionally incomplete; do not replace it with the solution. Keep test tools in [`tests/`](./tests/README.md).
 - Edit the English source, **not** generated `translations/`, `translation/`, `translated_images/` or marked Co-op Translator blocks. Quiz data is different: [`quiz-app/src/assets/locales/`](./quiz-app/src/assets/locales/) contains application inputs and must remain available in an English-only checkout.
 - Use relative links to the actual lesson README or asset (respect case). Give images alt text. Check a fenced example in its intended context; if it belongs inside a function or class, say so.
-- Never commit credentials. Use the local fake LLM in tests; live calls are opt-in. Do not expose a learner's credential-backed development server publicly.
+- Never commit credentials. Use the [local echo server](./10-ai-framework-project/solution/README.md#practice-without-a-model) for practice and tests; live calls are opt-in. Do not expose a learner's credential-backed development server publicly.
 
 ## Run the relevant project
 
@@ -29,3 +29,5 @@ Use the Node major in [the dev container](./.devcontainer/devcontainer.json) and
 Follow [the local test instructions](./tests/README.md) for the affected unit. [`tests/lessons.json`](./tests/lessons.json) defines which files trigger each lesson and which checks apply. Content-only lessons get Markdown lint and local link checks; runnable units also get the applicable build and tests. Use the existing spec for the unit when changing behavior.
 
 For a new lesson, update its course links, the test manifest and workflow filters as described in [Add a test for a new lesson](./tests/README.md#add-a-test-for-a-new-lesson). The [weekly link check](./.github/workflows/links.yml) also visits external sites; a blocked request is not proof a page was removed. Record learner-visible changes in the [changelog](./CHANGELOG.md). Describe what changed and what you verified in the PR.
+
+When refreshing the published course PDF, run `npm run convert` from the root after installing its dependencies and Playwright Chromium. Commit `pdf/readme.pdf` with the corresponding lesson changes. The generator fails on a missing illustration; linked video thumbnails are printed as video links. Describe what changed and what you verified in the PR.
