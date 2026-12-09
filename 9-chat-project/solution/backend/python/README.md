@@ -56,14 +56,4 @@ Visit the interactive API documentation at: `http://localhost:5000/docs`
 
 ## Run frontend
 
-Make sure you stand in the frontend folder
-
-Locate *app.js*, change `BASE_URL` to that of your backend URL
-
-Run it
-
-```
-npx http-server -p 3000
-```
-
-Try typing a message in the chat, you should see a response (providing you've set `LLM_BASE_URL`, `LLM_API_KEY` and `LLM_MODEL` as shown above).
+Leave the backend running and follow the [frontend instructions](../../frontend/README.md) in a second terminal. With the default local ports, you don't need to edit any JavaScript.
