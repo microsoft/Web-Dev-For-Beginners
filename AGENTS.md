@@ -74,7 +74,7 @@ npm install
 ```bash
 cd 9-chat-project/solution/backend/python
 pip install openai fastapi uvicorn python-dotenv
-# Set GITHUB_TOKEN environment variable
+# Set LLM_BASE_URL, LLM_API_KEY and LLM_MODEL (Microsoft Foundry or Ollama; see the lesson README), e.g. in a .env file
 python api.py
 ```
 
@@ -329,8 +329,8 @@ CO_OP_TRANSLATOR_METADATA:
 
 **Python chat project issues**:
 - Ensure OpenAI package installed: `pip install openai`
-- Verify GITHUB_TOKEN environment variable is set
-- Check GitHub Models access permissions
+- Verify LLM_BASE_URL, LLM_API_KEY and LLM_MODEL are set (environment or `.env`)
+- For Microsoft Foundry, LLM_MODEL is the deployment name; for Ollama, the model must be pulled first
 
 **Docsify not serving docs**:
 - Install docsify-cli globally: `npm install -g docsify-cli`
@@ -363,12 +363,13 @@ CO_OP_TRANSLATOR_METADATA:
 
 - Use virtual environments: `python -m venv venv`
 - Keep dependencies updated
-- GitHub tokens should have minimal required permissions
+- Keep AI provider keys (LLM_API_KEY) out of code and commits
 
-### GitHub Models Access
+### AI Model Provider Access
 
-- Personal Access Tokens (PAT) required for GitHub Models
-- Tokens should be stored as environment variables
+- GitHub Models was retired on 2026-07-30; lessons 9 and 10 use any OpenAI-compatible endpoint
+- Microsoft Foundry (`https://<resource>.services.ai.azure.com/openai/v1/`) is the main path; Ollama (`http://localhost:11434/v1/`) is the free local option
+- Keys should be stored as environment variables or in an ignored `.env` file
 - Never commit tokens or credentials
 
 ## Additional Notes

@@ -29,8 +29,9 @@ test.describe('9-chat-project', () => {
         cwd: path.join(solution, 'backend', 'python'),
         url: 'http://127.0.0.1:5000/health',
         env: {
-          GITHUB_TOKEN: 'test-token',
+          LLM_API_KEY: 'test-key',
           LLM_BASE_URL: `http://127.0.0.1:${fakeLlmPort}/v1`,
+          LLM_MODEL: 'test-model',
           PYTHONDONTWRITEBYTECODE: '1',
         },
       }),

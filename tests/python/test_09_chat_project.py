@@ -28,10 +28,12 @@ def fresh_import(monkeypatch, **env):
     return api
 
 
+SETTINGS = ("LLM_BASE_URL", "LLM_API_KEY", "LLM_MODEL")
+
+
 @pytest.fixture
 def client(monkeypatch, fake_llm):
-    monkeypatch.delenv("LLM_MODEL", raising=False)
-    api = fresh_import(monkeypatch, GITHUB_TOKEN="test-token", LLM_BASE_URL=fake_llm.base_url)
+    api = fresh_import(monkeypatch, LLM_API_KEY="test-key", LLM_BASE_URL=fake_llm.base_url, LLM_MODEL="test-model")
     with TestClient(api.app) as test_client:
         yield test_client
 
@@ -49,11 +51,22 @@ def test_hello_returns_the_llm_reply(client, fake_llm):
     assert response.status_code == 200
     assert response.json() == {"response": "Hi there!"}
     [sent] = fake_llm.requests
-    assert sent["model"] == "openai/gpt-4o-mini"
+    assert sent["model"] == "test-model"
     assert sent["messages"] == [
         {"role": "system", "content": "You are a helpful assistant."},
         {"role": "user", "content": "Hello"},
     ]
+    # Reasoning models such as gpt-5-mini reject these, so they are only sent when chosen.
+    assert not {"temperature", "max_tokens", "top_p"} & sent.keys()
+
+
+def test_call_llm_sends_only_the_settings_you_choose(client, fake_llm):
+    import llm  # noqa: PLC0415  (imported by the client fixture)
+
+    assert llm.call_llm("Hi", "Be brief.", temperature=0.2, max_tokens=50) == "Echo: Hi"
+    [sent] = fake_llm.requests
+    assert (sent["temperature"], sent["max_tokens"]) == (0.2, 50)
+    assert "top_p" not in sent
 
 
 def test_hello_validates_the_message(client):
@@ -77,16 +90,16 @@ def test_cors_allows_the_frontend(client):
     assert response.headers["access-control-allow-origin"] in ("*", "http://localhost:3000")
 
 
-def test_missing_token_gives_a_clear_error():
-    env = {k: v for k, v in os.environ.items() if k != "GITHUB_TOKEN"}
+def test_missing_settings_give_a_clear_error():
+    env = {k: v for k, v in os.environ.items() if k not in SETTINGS}
     result = subprocess.run([sys.executable, "-c", "import llm"], cwd=BACKEND, env=env, capture_output=True, text=True)
     assert result.returncode != 0
-    assert "GITHUB_TOKEN environment variable not set" in result.stderr
+    assert "Missing environment variable(s): LLM_BASE_URL, LLM_API_KEY, LLM_MODEL" in result.stderr
 
 
 def test_python_api_py_starts_the_server():
     """README 'Method 1: python api.py' (uvicorn with reload) serves on port 5000."""
-    env = {**os.environ, "GITHUB_TOKEN": "test-token", "LLM_BASE_URL": "http://127.0.0.1:9/v1"}
+    env = {**os.environ, "LLM_API_KEY": "test-key", "LLM_BASE_URL": "http://127.0.0.1:9/v1", "LLM_MODEL": "test-model"}
     proc = subprocess.Popen(
         [sys.executable, "api.py"], cwd=BACKEND, env=env,
         stdout=subprocess.PIPE, stderr=subprocess.STDOUT, start_new_session=True,
@@ -114,11 +127,11 @@ def test_live_llm_call(monkeypatch):
     settings = live_settings()
     fresh_import(
         monkeypatch,
-        GITHUB_TOKEN=settings["api_key"],
+        LLM_API_KEY=settings["api_key"],
         LLM_BASE_URL=settings["base_url"],
         LLM_MODEL=settings["model"],
     )
     import llm  # noqa: PLC0415
 
-    reply = llm.call_llm("Reply with the single word: pong", "You are a test assistant.", max_tokens=20)
+    reply = llm.call_llm("Reply with the single word: pong", "You are a test assistant.")
     assert reply and not reply.startswith("Sorry"), reply

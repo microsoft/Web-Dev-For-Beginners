@@ -18,16 +18,16 @@ By the end of this lesson, AI integration will feel less like a mysterious proce
 
 ```mermaid
 flowchart LR
-    A[⚡ 5 minutes] --> B[Get GitHub token]
-    B --> C[Test AI playground]
-    C --> D[Copy Python code]
+    A[⚡ 5 minutes] --> B[Pick a model provider]
+    B --> C[Set LLM settings]
+    C --> D[Save Python code]
     D --> E[See AI responses]
 ```
 
-- **Minute 1**: Visit [GitHub Models Playground](https://github.com/marketplace/models/azure-openai/gpt-4o-mini/playground) and create a personal access token
-- **Minute 2**: Test AI interactions directly in the playground interface
-- **Minute 3**: Click "Code" tab and copy the Python snippet
-- **Minute 4**: Run the code locally with your token: `GITHUB_TOKEN=your_token python test.py`
+- **Minute 1**: Pick a model provider: deploy a model in [Microsoft Foundry](https://ai.azure.com/) or install [Ollama](https://ollama.com/) (see [Choosing an AI model provider](#choosing-an-ai-model-provider))
+- **Minute 2**: Set the `LLM_BASE_URL`, `LLM_API_KEY` and `LLM_MODEL` environment variables for that provider (`export LLM_MODEL="gpt-5-mini"` on macOS/Linux, `$env:LLM_MODEL="gpt-5-mini"` in PowerShell)
+- **Minute 3**: Save the code below as `test.py`
+- **Minute 4**: Run it: `python test.py`
 - **Minute 5**: Watch your first AI response generate from your own code
 
 **Quick Test Code**:
@@ -36,13 +36,13 @@ import os
 from openai import OpenAI
 
 client = OpenAI(
-    base_url="https://models.github.ai/inference",
-    api_key="your_token_here"
+    base_url=os.environ["LLM_BASE_URL"],
+    api_key=os.environ["LLM_API_KEY"]
 )
 
 response = client.chat.completions.create(
     messages=[{"role": "user", "content": "Hello AI!"}],
-    model="openai/gpt-4o-mini"
+    model=os.environ["LLM_MODEL"]
 )
 
 print(response.choices[0].message.content)
@@ -61,7 +61,7 @@ journey
     title From Web Development to AI Integration
     section Understanding AI Foundations
       Discover generative AI concepts: 4: You
-      Explore GitHub Models platform: 6: You
+      Connect to an AI model provider: 6: You
       Master AI parameters and prompts: 8: You
     section Backend Integration
       Build Python API server: 5: You
@@ -114,23 +114,56 @@ AI models learn through exposure to enormous datasets containing text from books
 
 **It's similar to how archaeologists decode ancient languages**: they analyze thousands of examples to understand grammar, vocabulary, and cultural context, eventually becoming able to interpret new texts using those learned patterns.
 
-### Why GitHub Models?
+### Choosing an AI model provider
 
-We're using GitHub Models for a pretty practical reason – it gives us access to enterprise-level AI without having to set up our own AI infrastructure (which, trust me, you don't want to do right now!). Think of it like using a weather API instead of trying to predict the weather yourself by setting up weather stations everywhere.
+We're calling a ready-made AI model for a pretty practical reason – it gives us access to powerful AI without having to set up our own AI infrastructure (which, trust me, you don't want to do right now!). Think of it like using a weather API instead of trying to predict the weather yourself by setting up weather stations everywhere.
 
-It's basically "AI-as-a-Service," and the best part? It's free to get started, so you can experiment without worrying about running up a huge bill.
+It's basically "AI-as-a-Service." Our code uses the OpenAI Python library, which works with any provider that offers an OpenAI-compatible API, so you can switch providers by changing three settings instead of your code.
+
+> ℹ️ This lesson used to use GitHub Models. [GitHub retired GitHub Models on July 30, 2026](https://blog.github.com/changelog/2026-07-01-github-models-is-being-fully-retired-on-july-30-2026/) and recommends Microsoft Foundry instead.
 
 ```mermaid
 graph LR
     A[Frontend Chat UI] --> B[Your Backend API]
-    B --> C[GitHub Models API]
+    B --> C[AI Provider API]
     C --> D[AI Model Processing]
     D --> C
     C --> B
     B --> A
 ```
 
-We'll use GitHub Models for our backend integration, which provides access to professional-grade AI capabilities through a developer-friendly interface. The [GitHub Models Playground](https://github.com/marketplace/models/azure-openai/gpt-4o-mini/playground) serves as a testing environment where you can experiment with different AI models and understand their capabilities before implementing them in code.
+Pick one of these providers:
+
+| | Microsoft Foundry | Ollama |
+|---|---|---|
+| **Where the model runs** | In the cloud | On your own computer |
+| **What you need** | An Azure subscription (model usage may be billed, so check pricing and quotas) | A computer with enough disk space and memory to run a model |
+| **Best for** | Fast replies and the latest models | Free, offline experiments |
+
+#### Option 1: Microsoft Foundry
+
+1. Go to [Microsoft Foundry](https://ai.azure.com/) and create (or open) a project.
+2. Open the [model catalog](https://ai.azure.com/catalog/models) and deploy a chat model, for example `gpt-5-mini`.
+3. On the project's **Overview** page, copy the **endpoint** and **API key**.
+4. Use these settings (you'll put them in a `.env` file [later in this lesson](#setting-up-your-environment-file)). Use your resource name in the URL and your deployment name as the model:
+
+   ```bash
+   LLM_BASE_URL=https://<your-resource-name>.services.ai.azure.com/openai/v1/
+   LLM_API_KEY=<your-foundry-api-key>
+   LLM_MODEL=gpt-5-mini
+   ```
+
+#### Option 2: Ollama (free, runs locally)
+
+1. Install [Ollama](https://ollama.com/).
+2. Download a model: `ollama pull gemma4:e4b`
+3. Use these settings. Ollama ignores the key, but the OpenAI library still needs one:
+
+   ```bash
+   LLM_BASE_URL=http://localhost:11434/v1/
+   LLM_API_KEY=ollama
+   LLM_MODEL=gemma4:e4b
+   ```
 
 ## 🧠 AI Application Development Ecosystem
 
@@ -150,7 +183,7 @@ mindmap
         System Prompts
     Backend Architecture
       API Integration
-        GitHub Models
+        Model Providers
         Authentication
         Request Handling
         Error Management
@@ -185,25 +218,20 @@ mindmap
 
 **Core Principle**: AI application development combines traditional web development skills with AI service integration, creating intelligent applications that feel natural and responsive to users.
 
-![GitHub Models AI Playground interface with model selection and testing area](./assets/playground.png)
-
-**Here's what makes the playground so useful:**
-- **Try out** different AI models like GPT-4o-mini, Claude, and others (all free!)
+**Try your model before you write code.** Whichever provider you picked, experimenting first pays off:
 - **Test** your ideas and prompts before you write any code
-- **Get** ready-to-use code snippets in your favorite programming language
+- **Compare** how different models answer the same question
 - **Tweak** settings like creativity level and response length to see how they affect the output
 
-Once you've played around a bit, just click the "Code" tab and pick your programming language to get the implementation code you'll need.
-
-![Playground choice showing code generation options for different programming languages](./assets/playground-choice.png)
+In Microsoft Foundry, open your deployment in the portal's playground. With Ollama, run `ollama run gemma4:e4b` to chat with the model in your terminal.
 
 ## Setting Up the Python Backend Integration
 
-Now let's implement the AI integration using Python. Python is excellent for AI applications because of its simple syntax and powerful libraries. We'll start with the code from GitHub Models playground and then refactor it into a reusable, production-ready function.
+Now let's implement the AI integration using Python. Python is excellent for AI applications because of its simple syntax and powerful libraries. We'll start with a short script that calls your model and then refactor it into a reusable, production-ready function.
 
 ### Understanding the Base Implementation
 
-When you grab the Python code from the playground, you'll get something that looks like this. Don't worry if it seems like a lot at first – let's walk through it piece by piece:
+Here's the starter script. Don't worry if it seems like a lot at first – let's walk through it piece by piece:
 
 ```python
 """Run this model in Python
@@ -213,11 +241,10 @@ When you grab the Python code from the playground, you'll get something that loo
 import os
 from openai import OpenAI
 
-# To authenticate with the model you will need to generate a personal access token (PAT) in your GitHub settings. 
-# Create your PAT token by following instructions here: https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/managing-your-personal-access-tokens
+# Read the provider settings you chose in "Choosing an AI model provider"
 client = OpenAI(
-    base_url="https://models.github.ai/inference",
-    api_key=os.environ["GITHUB_TOKEN"],
+    base_url=os.environ["LLM_BASE_URL"],
+    api_key=os.environ["LLM_API_KEY"],
 )
 
 response = client.chat.completions.create(
@@ -231,10 +258,7 @@ response = client.chat.completions.create(
             "content": "What is the capital of France?",
         }
     ],
-    model="openai/gpt-4o-mini",
-    temperature=1,
-    max_tokens=4096,
-    top_p=1
+    model=os.environ["LLM_MODEL"],
 )
 
 print(response.choices[0].message.content)
@@ -242,10 +266,10 @@ print(response.choices[0].message.content)
 
 **Here's what's happening in this code:**
 - **We import** the tools we need: `os` for reading environment variables and `OpenAI` for talking to the AI
-- **We set up** the OpenAI client to point to GitHub's AI servers instead of OpenAI directly
-- **We authenticate** using a special GitHub token (more on that in a minute!)
+- **We set up** the OpenAI client to point to your chosen provider (`LLM_BASE_URL`) instead of OpenAI directly
+- **We authenticate** using your provider's API key (more on keeping it safe in a minute!)
 - **We structure** our conversation with different "roles" – think of it like setting the scene for a play
-- **We send** our request to the AI with some fine-tuning parameters
+- **We send** our request to the model named in `LLM_MODEL`
 - **We extract** the actual response text from all the data that comes back
 
 ### Understanding Message Roles: The AI Conversation Framework
@@ -278,6 +302,8 @@ messages=[
 ### Understanding AI Parameters: Fine-Tuning Response Behavior
 
 The numerical parameters in AI API calls control how the model generates responses. These settings allow you to adjust the AI's behavior for different use cases:
+
+> ⚠️ **Not every model accepts these settings.** Reasoning models such as `gpt-5-mini` reject `temperature`, `top_p` and `max_tokens`. To experiment with them, use a model that supports them, such as an Ollama model or `Llama-3.3-70B-Instruct` from the Foundry model catalog. That's why the finished `call_llm` function only sends the settings you pass in.
 
 #### Temperature (0.0 to 2.0): The Creativity Dial
 
@@ -386,13 +412,13 @@ quadrantChart
 
 **Here's what's happening in this code:**
 - **We import** the tools we need: `os` for reading environment variables and `OpenAI` for talking to the AI
-- **We set up** the OpenAI client to point to GitHub's AI servers instead of OpenAI directly
-- **We authenticate** using a special GitHub token (more on that in a minute!)
+- **We set up** the OpenAI client to point to your chosen provider (`LLM_BASE_URL`) instead of OpenAI directly
+- **We authenticate** using your provider's API key (more on keeping it safe in a minute!)
 - **We structure** our conversation with different "roles" – think of it like setting the scene for a play
-- **We send** our request to the AI with some fine-tuning parameters
+- **We send** our request to the model named in `LLM_MODEL`
 - **We extract** the actual response text from all the data that comes back
 
-> 🔐 **Security Note**: Never hardcode API keys in your source code! Always use environment variables to store sensitive credentials like your `GITHUB_TOKEN`.
+> 🔐 **Security Note**: Never hardcode API keys in your source code! Always use environment variables to store sensitive credentials like your `LLM_API_KEY`.
 
 ### Creating a Reusable AI Function
 
@@ -400,12 +426,13 @@ Let's refactor this code into a clean, reusable function that we can easily inte
 
 ```python
 import asyncio
+import os
 from openai import AsyncOpenAI
 
 # Use AsyncOpenAI for better performance
 client = AsyncOpenAI(
-    base_url="https://models.github.ai/inference",
-    api_key=os.environ["GITHUB_TOKEN"],
+    base_url=os.environ["LLM_BASE_URL"],
+    api_key=os.environ["LLM_API_KEY"],
 )
 
 async def call_llm_async(prompt: str, system_message: str = "You are a helpful assistant."):
@@ -431,10 +458,7 @@ async def call_llm_async(prompt: str, system_message: str = "You are a helpful a
                     "content": prompt,
                 }
             ],
-            model="openai/gpt-4o-mini",
-            temperature=1,
-            max_tokens=4096,
-            top_p=1
+            model=os.environ["LLM_MODEL"],
         )
         return response.choices[0].message.content
     except Exception as e:
@@ -453,7 +477,7 @@ def call_llm(prompt: str, system_message: str = "You are a helpful assistant."):
 - **Uses** proper Python type hints for better code documentation
 - **Includes** a detailed docstring explaining the function's purpose and parameters
 - **Returns** only the response content, making it easy to use in our web API
-- **Maintains** the same model parameters for consistent AI behavior
+- **Uses** the same provider settings (`LLM_BASE_URL`, `LLM_API_KEY` and `LLM_MODEL`) as the starter script
 
 ### The Magic of System Prompts: Programming AI Personality
 
@@ -660,12 +684,12 @@ sequenceDiagram
     participant Frontend
     participant FastAPI
     participant AI Function
-    participant GitHub Models
+    participant AI Provider
     
     Frontend->>FastAPI: POST /hello {"message": "Hello AI!"}
     FastAPI->>AI Function: call_llm(message, system_prompt)
-    AI Function->>GitHub Models: API request
-    GitHub Models->>AI Function: AI response
+    AI Function->>AI Provider: API request
+    AI Provider->>AI Function: AI response
     AI Function->>FastAPI: response text
     FastAPI->>Frontend: {"response": "Hello! How can I help?"}
 ```
@@ -677,7 +701,7 @@ flowchart TD
     C --> D[FastAPI Router]
     D --> E[Pydantic Validation]
     E --> F[AI Function Call]
-    F --> G[GitHub Models API]
+    F --> G[AI Provider API]
     G --> H[Response Processing]
     H --> I[JSON Response]
     I --> J[Frontend Update]
@@ -902,7 +926,7 @@ pip install openai fastapi uvicorn python-dotenv
 **Key dependencies explained:**
 - **FastAPI**: Modern, fast web framework with automatic API documentation
 - **Uvicorn**: Lightning-fast ASGI server that runs FastAPI applications
-- **OpenAI**: Official library for GitHub Models and OpenAI API integration
+- **OpenAI**: Official OpenAI library, which also works with OpenAI-compatible providers such as Microsoft Foundry and Ollama
 - **python-dotenv**: Secure environment variable loading from .env files
 
 ### Environment Configuration: Keeping Secrets Safe
@@ -922,14 +946,14 @@ Before we start our API, we need to talk about one of the most important lessons
 ```python
 # 🚨 NEVER DO THIS - API key visible to everyone
 client = OpenAI(
-    api_key="ghp_1234567890abcdef...",  # Anyone can steal this!
-    base_url="https://models.github.ai/inference"
+    api_key="my-secret-key-1234567890",  # Anyone can steal this!
+    base_url="https://my-resource.services.ai.azure.com/openai/v1/"
 )
 
 # ✅ DO THIS - API key stored securely
 client = OpenAI(
-    api_key=os.environ["GITHUB_TOKEN"],  # Only your app can access this
-    base_url="https://models.github.ai/inference"
+    api_key=os.environ["LLM_API_KEY"],  # Only your app can access this
+    base_url=os.environ["LLM_BASE_URL"]
 )
 ```
 
@@ -945,10 +969,14 @@ Create a `.env` file in your backend directory. This file stores your secrets lo
 
 ```bash
 # .env file - This should NEVER be committed to Git
-GITHUB_TOKEN=your_github_personal_access_token_here
+LLM_BASE_URL=https://<your-resource-name>.services.ai.azure.com/openai/v1/
+LLM_API_KEY=your_api_key_here
+LLM_MODEL=gpt-5-mini
 FASTAPI_DEBUG=True
 ENVIRONMENT=development
 ```
+
+Using Ollama? Use the Ollama values from [Choosing an AI model provider](#choosing-an-ai-model-provider) for the three `LLM_` lines instead.
 
 **Understanding the .env file:**
 - **One secret per line** in `KEY=value` format
@@ -956,22 +984,12 @@ ENVIRONMENT=development
 - **No quotes** needed around values (usually)
 - **Comments** start with `#`
 
-#### Creating Your GitHub Personal Access Token
+#### Finding Your API Key
 
-Your GitHub token is like a special password that gives your application permission to use GitHub's AI services:
+Your API key is like a special password that gives your application permission to use your provider's AI models:
 
-**Step-by-step token creation:**
-1. **Go to GitHub Settings** → Developer settings → Personal access tokens → Tokens (classic)
-2. **Click "Generate new token (classic)"**
-3. **Set expiration** (30 days for testing, longer for production)
-4. **Select scopes**: Check "repo" and any other permissions you need
-5. **Generate token** and copy it immediately (you can't see it again!)
-6. **Paste into your .env file**
-
-```bash
-# Example of what your token looks like (this is fake!)
-GITHUB_TOKEN=ghp_1A2B3C4D5E6F7G8H9I0J1K2L3M4N5O6P7Q8R
-```
+- **Microsoft Foundry**: copy the key from your project's **Overview** page (see [Option 1: Microsoft Foundry](#option-1-microsoft-foundry)) and paste it into your `.env` file. Treat it like a password and never share it.
+- **Ollama**: runs on your own computer and doesn't check keys, so any value such as `ollama` works.
 
 #### Loading Environment Variables in Python
 
@@ -983,21 +1001,21 @@ from dotenv import load_dotenv
 load_dotenv()
 
 # Now you can access them securely
-api_key = os.environ.get("GITHUB_TOKEN")
+api_key = os.environ.get("LLM_API_KEY")
 if not api_key:
-    raise ValueError("GITHUB_TOKEN not found in environment variables!")
+    raise ValueError("LLM_API_KEY not found in environment variables!")
 
 client = OpenAI(
     api_key=api_key,
-    base_url="https://models.github.ai/inference"
+    base_url=os.environ["LLM_BASE_URL"]
 )
 ```
 
 **What this code does:**
 - **Loads** your .env file and makes variables available to Python
-- **Checks** if the required token exists (good error handling!)
-- **Raises** a clear error if the token is missing
-- **Uses** the token securely without exposing it in code
+- **Checks** if the required key exists (good error handling!)
+- **Raises** a clear error if the key is missing
+- **Uses** the key securely without exposing it in code
 
 #### Git Security: The .gitignore File
 
@@ -1022,11 +1040,11 @@ Professional applications use different API keys for different environments:
 
 ```bash
 # .env.development
-GITHUB_TOKEN=your_development_token
+LLM_API_KEY=your_development_key
 DEBUG=True
 
 # .env.production  
-GITHUB_TOKEN=your_production_token
+LLM_API_KEY=your_production_key
 DEBUG=False
 ```
 
@@ -1133,11 +1151,11 @@ else:
 |---------------|---------------|------------|
 | `ModuleNotFoundError: No module named 'fastapi'` | FastAPI not installed | Run `pip install fastapi uvicorn` in your virtual environment |
 | `ModuleNotFoundError: No module named 'uvicorn'` | ASGI server not installed | Run `pip install uvicorn` in your virtual environment |
-| `KeyError: 'GITHUB_TOKEN'` | Environment variable not found | Check your `.env` file and `load_dotenv()` call |
+| `OSError: Missing environment variable(s): LLM_API_KEY` | Environment variable not found | Check your `.env` file has `LLM_BASE_URL`, `LLM_API_KEY` and `LLM_MODEL`, and that it's in the same folder as `api.py` |
 | `Address already in use` | Port 5000 is busy | Kill other processes using port 5000 or change the port |
 | `ValidationError` | Request data doesn't match Pydantic model | Check your request format matches the expected schema |
 | `HTTPException 422` | Unprocessable entity | Request validation failed, check `/docs` for correct format |
-| `OpenAI API error` | AI service authentication failed | Verify your GitHub token is correct and has proper permissions |
+| `OpenAI API error` | AI service authentication failed | Check `LLM_BASE_URL`, `LLM_API_KEY` and `LLM_MODEL` match your provider (for Microsoft Foundry, `LLM_MODEL` is your deployment name) |
 
 #### Development Best Practices
 
@@ -1271,11 +1289,13 @@ fetch('https://your-codespace-name-5000.app.github.dev/hello', {
 Your `.env` file works the same way in Codespaces, but you can also set environment variables directly in the Codespace:
 
 ```bash
-# Set environment variable for the current session
-export GITHUB_TOKEN="your_token_here"
+# Set environment variables for the current session
+export LLM_BASE_URL="https://<your-resource-name>.services.ai.azure.com/openai/v1/"
+export LLM_API_KEY="your_api_key_here"
+export LLM_MODEL="gpt-5-mini"
 
-# Or add to your .bashrc for persistence
-echo 'export GITHUB_TOKEN="your_token_here"' >> ~/.bashrc
+# Or add them to your .bashrc for persistence
+echo 'export LLM_API_KEY="your_api_key_here"' >> ~/.bashrc
 ```
 
 **Port Management**:
@@ -2050,8 +2070,8 @@ graph TD
 | Problem | Symptoms | Solution |
 |---------|----------|----------|
 | **CORS Error** | Frontend can't reach backend | Ensure FastAPI CORSMiddleware is properly configured |
-| **API Key Error** | 401 Unauthorized responses | Check your `GITHUB_TOKEN` environment variable |
-| **Connection Refused** | Network errors in frontend | Verify backend URL and that Flask server is running |
+| **API Key Error** | 401 Unauthorized responses | Check your `LLM_API_KEY` environment variable |
+| **Connection Refused** | Network errors in frontend | Verify backend URL and that the FastAPI server is running |
 | **No AI Response** | Empty or error responses | Check backend logs for API quota or authentication issues |
 
 **Common debugging steps:**
@@ -2072,7 +2092,7 @@ timeline
             : Master AI parameter control
             : Learn prompt engineering techniques
         
-        GitHub Models Integration
+        AI Provider Integration
             : Navigate AI service platforms
             : Handle authentication securely
             : Optimize model parameters
@@ -2281,8 +2301,8 @@ Congratulations! You've successfully built a complete AI-powered chat assistant 
 Throughout this lesson, you've mastered several key technologies and concepts:
 
 **Backend Development:**
-- **Integrated** with GitHub Models API for AI functionality
-- **Built** a RESTful API using Flask with proper error handling
+- **Integrated** with an AI model provider (Microsoft Foundry or Ollama) for AI functionality
+- **Built** a RESTful API using FastAPI with proper error handling
 - **Implemented** secure authentication using environment variables
 - **Configured** CORS for cross-origin requests between frontend and backend
 
@@ -2374,6 +2394,9 @@ Once your Codespace loads, you'll have access to:
 - **VS Code interface** with extensions for web development
 - **Terminal access** for running backend and frontend servers
 - **Port forwarding** for testing your applications
+
+**Step 4: Add your AI provider settings**
+Codespaces doesn't provide an AI key for you. Add `LLM_BASE_URL`, `LLM_API_KEY` and `LLM_MODEL` as [Codespaces secrets](https://docs.github.com/en/codespaces/managing-your-codespaces/managing-secrets-for-your-codespaces) or put them in your backend's `.env` file. If you use Ollama, it has to run in the same place as your backend, so Microsoft Foundry is usually simpler in a Codespace.
 
 **What Codespaces provides:**
 - **Eliminates** local environment setup and configuration issues
