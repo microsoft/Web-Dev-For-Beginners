@@ -1,6 +1,10 @@
 import os
 import logging
+from dotenv import load_dotenv
 from openai import OpenAI
+
+# Load variables such as GITHUB_TOKEN from a .env file, if there is one
+load_dotenv()
 
 # Configure logging
 logging.basicConfig(level=logging.INFO)

@@ -6,7 +6,12 @@ Create virtual environment
 
 ```sh
 python -m venv venv
+
+# Activate it (Linux/Mac)
 source ./venv/bin/activate
+
+# On Windows, use:
+# venv\Scripts\activate
 ```
 
 ## Install dependencies
@@ -38,7 +43,7 @@ Locate *app.js*, change `BASE_URL` to that of your backend URL
 Run it
 
 ```
-npx http-server -p 8000
+npx http-server -p 3000
 ```
 
 Try typing a message in the chat, you should see a response (providing you're running this in a Codespace or have set up a access token).
