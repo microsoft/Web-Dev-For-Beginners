@@ -11,6 +11,45 @@ const fossilfuel = document.querySelector('.fossil-fuel');
 const myregion = document.querySelector('.my-region');
 const clearBtn = document.querySelector('.clear-btn');
 
+const STORAGE_KEY = 'regionName';
+const ENCRYPTED_STORAGE_KEY = 'regionNameEncrypted';
+const PASSPHRASE = 'carbon-intensity-extension-region';
+
+const toBase64 = (bytes) => btoa(String.fromCharCode(...bytes));
+const fromBase64 = (base64) => Uint8Array.from(atob(base64), (c) => c.charCodeAt(0));
+
+const getEncryptionKey = async () => {
+	const enc = new TextEncoder();
+	const keyMaterial = await crypto.subtle.importKey('raw', enc.encode(PASSPHRASE), 'PBKDF2', false, ['deriveKey']);
+	return crypto.subtle.deriveKey(
+		{ name: 'PBKDF2', salt: enc.encode('region-storage-salt'), iterations: 100000, hash: 'SHA-256' },
+		keyMaterial,
+		{ name: 'AES-GCM', length: 256 },
+		false,
+		['encrypt', 'decrypt']
+	);
+};
+
+const encryptText = async (plainText) => {
+	const enc = new TextEncoder();
+	const iv = crypto.getRandomValues(new Uint8Array(12));
+	const key = await getEncryptionKey();
+	const cipherBuffer = await crypto.subtle.encrypt({ name: 'AES-GCM', iv }, key, enc.encode(plainText));
+	return `${toBase64(iv)}:${toBase64(new Uint8Array(cipherBuffer))}`;
+};
+
+const decryptText = async (payload) => {
+	const [ivPart, dataPart] = payload.split(':');
+	if (!ivPart || !dataPart) return null;
+	const key = await getEncryptionKey();
+	const plainBuffer = await crypto.subtle.decrypt(
+		{ name: 'AES-GCM', iv: fromBase64(ivPart) },
+		key,
+		fromBase64(dataPart)
+	);
+	return new TextDecoder().decode(plainBuffer);
+};
+
 const calculateColor = async (value) => {
 	let co2Scale = [0, 150, 600, 750, 800];
 	let colors = ['#2AA364', '#F5EB4D', '#9E4229', '#381D02', '#381D02'];
@@ -72,7 +111,9 @@ const displayCarbonUsage = async (regionName) => {
 
 // set up the user's postcode area
 const setUpUser = async (regionName) => {
-	localStorage.setItem('regionName', regionName);
+	const encryptedRegion = await encryptText(regionName);
+	localStorage.setItem(ENCRYPTED_STORAGE_KEY, encryptedRegion);
+	localStorage.removeItem(STORAGE_KEY);
 	loading.style.display = 'block';
 	errors.textContent = '';
 	clearBtn.style.display = 'block';
@@ -91,7 +132,15 @@ const handleSubmit = async (e) => {
 //initial checks
 const init = async () => {
 	//if anything is in localStorage, pick it up
-	const storedRegion = localStorage.getItem('regionName');
+	const encryptedStoredRegion = localStorage.getItem(ENCRYPTED_STORAGE_KEY);
+	let storedRegion = null;
+	if (encryptedStoredRegion) {
+		try {
+			storedRegion = await decryptText(encryptedStoredRegion);
+		} catch (error) {
+			localStorage.removeItem(ENCRYPTED_STORAGE_KEY);
+		}
+	}
 
 	//set icon to be generic green
 	chrome.runtime.sendMessage({
