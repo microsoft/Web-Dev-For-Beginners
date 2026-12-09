@@ -3,18 +3,20 @@
 | | |
 |---|---|
 | Repository | microsoft/Web-Dev-For-Beginners, branch `main` at `93b9967a` |
-| Work branch | `chore/validate-and-update-2026-12-09` |
+| Work branches | Original audit: `chore/validate-and-update-2026-12-09` ([#1988](https://github.com/microsoft/Web-Dev-For-Beginners/pull/1988)). Documentation follow-up merged in [#1989](https://github.com/microsoft/Web-Dev-For-Beginners/pull/1989); subsequent remediation is on `docs/course-validation-2026-12-09`. |
 | Date of every check and version lookup | 2026-12-09 (UTC) |
 | Scope | English lessons and code. `translations/` and `translated_images/` were not checked out or edited. |
 
 ## Summary
+
+**Current disposition:** See [the 16 findings and their evidence](#disposition-of-the-16-validation-findings). A passing sample or a clean npm audit is not proof that every third-party URL works, branch protection is enabled, or the upstream security dashboard is empty.
 
 | | Before | After |
 |---|---|---|
 | Lessons and projects tracked by CI ([`tests/lessons.json`](tests/lessons.json)) | 14 | 14 |
 | Lessons with build and test CI that runs on pull requests | **0 / 14** | **14 / 14** |
 | Runnable units that install, build and pass their browser or API checks | 4 / 15 | **15 / 15** |
-| Browser tests (Playwright, Chromium) | none | 39: 38 passing, plus 1 live test that runs only on weekly and manual runs |
+| Browser tests (Playwright, Chromium) | none | 40: 39 passed locally; the real carbon API check is reserved for weekly and manual CI |
 | Python tests with the LLM mocked | none | 11 passing, 4 live tests that skip cleanly without secrets |
 | npm audit findings in learner packages (extension start and solution, bank API, quiz-app, memory-game) | 56 (0 low, 26 moderate, 24 high, 6 critical) | 0 |
 | npm audit findings in the root package (PDF tooling) | 17 (1 low, 5 moderate, 11 high, 0 critical) | 0 |
@@ -48,7 +50,7 @@ The checks caught problems that file-existence checks alone cannot: ten quiz lin
 
 A successful local check **does not** establish that an external service is reachable or that every illustrative code fragment is a standalone program. The [runner's full link report](https://github.com/leestott/Web-Dev-For-Beginners/actions/runs/48329665826#summary-148394324990) checked Markdown and HTML: 1,047 link occurrences, 24 errors and one timeout. Most errors were HTTP 403 or 429; one was a local development URL. The two signed-out badge targets returned 404 (see #1968 below), and the IoT short link in the generated course list returned 400. Do not count blocked requests as verified links. Issues are disabled on the fork, so the report lives in the run summary rather than a fork issue.
 
-**Upstream triage at `b48f085c`:** 43 previously identified issues had closed; 16 remained open. Do not close a request just because its files were touched. For example, moving the quiz data did not supply the languages requested in #1681. The optional self-study checklist addresses #1840 **when this follow-up merges**.
+**Upstream triage at `b48f085c`:** 43 previously identified issues had closed; 16 remained open at that snapshot. Do not close a request just because its files were touched. For example, moving the quiz data did not supply the languages requested in #1681. The optional self-study checklist for #1840 was subsequently merged in [#1989](https://github.com/microsoft/Web-Dev-For-Beginners/pull/1989) at `1a2f0e4d`. That merge did not include the remediation below.
 
 | Open PRs reviewed | Recommended disposition | Evidence on upstream `main` |
 | --- | --- | --- |
@@ -65,7 +67,7 @@ This is a triage record, not a claim that PR states were changed: the upstream c
 **Choice: one matrix workflow with `dorny/paths-filter` plus a reusable workflow, not one caller file per lesson.**
 
 - [`tests/lessons.json`](tests/lessons.json) is the only list of lessons. [`tests/ci/lessons.mjs`](tests/ci/lessons.mjs) turns it into the paths-filter filters and the job matrix, so adding a lesson is one JSON entry plus a spec file. Fourteen near-identical caller files would drift.
-- A pull request gets one required status check, **CI summary**, instead of 14. Unchanged lessons don't run.
+- Every pull request reports one **CI summary**. Maintainers can require it instead of 14 job names. Unchanged lessons don't run.
 - [`.github/workflows/_lesson-ci.yml`](.github/workflows/_lesson-ci.yml) (`workflow_call`) takes the required inputs `lesson-path`, `type`, `node-version` and `python-version`, plus `lesson`, `spec`, `pytest`, `packages`, `markdown` and `live`. Its steps run in this order:
   1. Lint the markdown.
   2. Check links between files (offline).
@@ -78,15 +80,15 @@ This is a triage record, not a claim that PR states were changed: the upstream c
   9. Upload traces on failure.
   10. Record the result.
 - [`.github/workflows/lesson-ci.yml`](.github/workflows/lesson-ci.yml):
-  - **Triggers:** `pull_request` and `push` to `main`, with `paths` scoped to the lesson folders, root site files and `tests/**`. Plus a weekly `schedule` (Mondays 03:17 UTC) and `workflow_dispatch` with an optional `lessons` list. Translation folders are excluded. The quiz questions live in `quiz-app/src/assets/locales/`, so the exclusion never drops them.
-  - **Jobs:** `changes` (paths-filter), `lesson` (matrix, `fail-fast: false`) and `ci-summary` (`if: always()`). `ci-summary` writes the per-lesson table to `$GITHUB_STEP_SUMMARY` and fails if any lesson failed or didn't report.
+  - **Triggers:** all PRs; path-filtered pushes to `main`; Mondays at 03:17 UTC; and manual dispatch with an optional `lessons` list. Inside the workflow, `some-with-excludes` selects affected lessons while ignoring generated translations. A translation-only or unrelated PR gets a summary, not a permanently pending check.
+  - **Jobs:** `changes` selects the `lesson` matrix; `native` tests the backends on Windows and macOS on full scheduled/manual runs; `devcontainer` starts the actual course image on full runs and container changes. `ci-summary` reports results and fails on a failed environment check or missing/failed lesson.
   - Every action is pinned to a full commit SHA with a version comment.
   - Permissions: `contents: read` at the top. The `changes` job also gets `pull-requests: read`, which paths-filter needs to list a PR's files.
   - `concurrency` cancels superseded PR runs.
   - npm and pip caches are keyed on the lockfiles and requirements.
   - Checkouts use `persist-credentials: false` and skip the translation folders.
 - **Live service tests** run only on `schedule` and `workflow_dispatch`, with `LIVE_NETWORK=1`. The LLM tests read `secrets.LLM_API_KEY`, `vars.LLM_BASE_URL` and `vars.LLM_MODEL`, and skip with a reason when any is missing. The `@live` browser test calls the real Carbon Intensity API, which needs no key. Pull requests never need secrets and never call real services.
-- The docsify job also builds the lessons PDF (`npm run convert`) and reports it in the Build column.
+- The docsify job builds the lessons PDF (`npm run convert`) and saves the `english-course-pdf` artifact for 30 days. The [committed PDF](pdf/readme.pdf) does not require sign-in or expire.
 
 How to run the tests locally and add a lesson: [`tests/README.md`](tests/README.md) and the new "CI and testing" section in [CONTRIBUTING.md](CONTRIBUTING.md).
 
@@ -115,7 +117,7 @@ The only workflow that touched lesson content was `links.yml`. It runs weekly, n
 
 ### After
 
-All rows use `lesson-ci.yml` → `_lesson-ci.yml`. External links are also checked weekly by `links.yml`. The last-run column is [GitHub run 48318451537](https://github.com/leestott/Web-Dev-For-Beginners/actions/runs/48318451537) on the final code, and the act runs from the first round.
+All rows use `lesson-ci.yml` → `_lesson-ci.yml`. The original GitHub/act evidence is from the [first full run after provider migration](https://github.com/leestott/Web-Dev-For-Beginners/actions/runs/48318451537). The [remediation run](https://github.com/leestott/Web-Dev-For-Beginners/actions/runs/48333327548) tests the updated code. The weekly external link check is separate from these lesson jobs.
 
 | Lesson / unit | Type | Build | Test | Lint | Link check | PR-triggered | Last run |
 |---|---|---|---|---|---|:-:|---|
@@ -126,12 +128,12 @@ All rows use `lesson-ci.yml` → `_lesson-ci.yml`. External links are also check
 | 04-typing-game | static | n/a (no build) | 2 Playwright | markdown | offline | ✅ | ✅ GitHub, ✅ act |
 | 05-browser-extension | extension | `npm ci` + webpack build (start and solution) | 3 Playwright (unpacked MV3), +1 live | markdown | offline | ✅ | ✅ GitHub, ✅ act |
 | 06-space-game | static | n/a (no build) | 12 Playwright | markdown | offline | ✅ | ✅ GitHub, ✅ act |
-| 07-bank-project | node-api | `npm ci` (api) | `npm test` + 4 Playwright | ESLint + markdown | offline | ✅ | ✅ GitHub, ✅ act |
+| 07-bank-project | node-api | `npm ci` (api) | `npm test` + 4 Playwright | ESLint, Prettier + markdown | offline | ✅ | ✅ GitHub, ✅ act |
 | 08-code-editor | content | n/a | n/a | markdown | offline | ✅ | ✅ GitHub, ✅ act |
 | 09-chat-project | python | pip install | 8 pytest + 2 Playwright (+1 live) | markdown | offline | ✅ | ✅ GitHub, ✅ act |
 | 10-ai-framework-project | python | pip install | 3 pytest (+3 live) | markdown | offline | ✅ | ✅ GitHub, ✅ act |
 | git-basics | content | n/a | n/a | markdown | offline | ✅ | ✅ GitHub, ✅ act |
-| quiz-app | vite | `npm ci` + `vite build` | 7 Playwright | ESLint + markdown | offline | ✅ | ✅ GitHub, ✅ act |
+| quiz-app | vite | `npm ci` + `vite build` | 8 Playwright | ESLint + markdown | offline | ✅ | ✅ GitHub; act originally tested 7 |
 | memory-game | next | `npm ci` + `next build` | 4 Playwright | ESLint + markdown | offline | ✅ | ✅ GitHub, ✅ act |
 
 The 7-bank-project sub-lessons 1–4 and the 5-browser-extension lessons 1–3 are content-only. They're covered by their lesson's markdown and link checks; the runnable code lives in `api/`, `solution/` and `start/`.
@@ -183,14 +185,14 @@ This is a removal, not a passing repair of the old workflow. Historical failed r
 | Node `engines` (extension start/solution) | `>=18.0.0`, npm `>=9.0.0` | `>=26`, npm `>=11` | 26.15.0 LTS | nodejs.org |
 | Node `engines` (bank API) | `>=10` | `>=26` | 26.15.0 LTS | nodejs.org |
 | Node `engines` (quiz-app, memory-game, tests) | none | `>=26` | 26.15.0 LTS | nodejs.org |
-| Python (CI) | no lesson CI | `3.15` | 3.15.3 | python-versions manifest |
-| Python (lesson READMEs) | not stated | not stated (see open issues) | 3.15.3 | python-versions manifest |
+| Python (CI) | no lesson CI | `3.15` (Linux); `3.12` (native backend matrix) | 3.15.3 | python-versions manifest |
+| Python (lesson READMEs) | not stated | 3.12 or newer; includes shell-specific virtual environments | 3.15.3 | python-versions manifest |
 | Dev container image | `universal:2` | `universal:6` | 6.1.16 | devcontainers/images manifest |
 | Dev container Node feature | none | `node:2` with `version: 26` (Node 26.15.0, npm 11.21.3 verified) | feature 2.1.2 | ghcr.io tags; `@devcontainers/cli` 0.92.0 build on `base:noble` |
 | Dev container extensions | `GitHub.copilot`, `ms-vscode.azure-account` | `GitHub.copilot-chat`, `ritwickdey.LiveServer` | Copilot was merged into Copilot Chat in early 2026; Azure Account was deprecated in January 2025 | VS Code blog 2025-11-04; vscode-azure-account README |
 | Browser extension manifest | MV3 | MV3 (no change needed) | MV3 is Chrome's current manifest version | Chrome extension docs (developer.chrome.com is blocked from the sandbox, so not re-read on this date) |
 
-The full `universal:6` image (4.11 GB compressed) wasn't built here because of disk space. Its features were built and checked on `base:noble`.
+The first local check used `base:noble` because the host lacked disk space. The [hosted dev-container job](https://github.com/leestott/Web-Dev-For-Beginners/actions/runs/48333327548/job/148407698776) subsequently built and started the actual `universal:6` configuration and verified Node 26 and `gh` inside it.
 
 ### npm packages
 
@@ -219,8 +221,8 @@ The full `universal:6` image (4.11 GB compressed) wasn't built here because of d
 | docsify-to-pdf (root devDependency) | 0.0.5 | removed: replaced by `scripts/build-pdf.mjs` | 0.0.5, last published 2020-04-03 (unmaintained) | npm |
 | marked (root, PDF) | — | ^18.4.1 | 18.4.1 | npm |
 | playwright (root, PDF) | — | 1.65.2 (exact, same as `tests/`, so both use Chromium revision 1255) | 1.65.2 | npm |
-| Font Awesome (CDN) | 5.15.4, 6.4.2, 6.5.1, 6.6.0 | 6.4.2, 6.5.1, 6.6.0, all with SRI | 7.3.1 (major; maintainer decision) | npm `@fortawesome/fontawesome-free` |
-| lite-server (bank READMEs) | 2.6.1 | 2.6.1 | 2.6.1, last release 2020 | npm |
+| Font Awesome (CDN) | 5.15.4 and three 6.x versions | 7.3.1 from jsDelivr, matching npm mirror and SRI | 7.3.1 | `npm view @fortawesome/fontawesome-free version`, [release](https://github.com/FortAwesome/Font-Awesome/releases/tag/7.3.1), 2026-12-09 |
+| Bank static server | lite-server 2.6.1 | http-server with SPA fallback | http-server 14.1.1 | `npm view http-server version`, 2026-12-09 |
 
 ### Python packages, AI model and actions
 
@@ -252,13 +254,13 @@ The full `universal:6` image (4.11 GB compressed) wasn't built here because of d
 | `6-space-game/2-drawing-to-canvas/solution` | n/a | n/a | ✅ | ✅ (hero and enemies drawn) | ❌ → ✅. `<script src="app.js">` was missing, so the canvas stayed blank. The star used a font that never rendered. |
 | `6-space-game/{3,4,5,6}-*/solution` and all `your-work` starters | n/a | n/a | ✅ | 10/10 ✅ (render, arrow keys move the hero, game end and restart) | ✅ → ✅. |
 | `6-space-game/solution` (enhanced) | n/a | n/a | ✅ | 1/1 ✅ (starts, responds to keys, pauses) | ❌ → ✅. A wrong SRI hash blocked Font Awesome; manifest and 3 mp3 files returned 404; `<style>` was outside `<head>`. |
-| `7-bank-project/api` | `npm ci`: ❌ (lockfile was invalid JSON) → ✅ | n/a | ✅ | `npm test` ✅; API register, login, transaction ✅; CORS ✅ | ❌ → ✅. Express 5, ESLint 10 flat config, npm audit 5 → 0. `prettier --check` still reports pre-existing style differences. |
-| `7-bank-project/solution` (frontend) | n/a | n/a | ✅ | 2/2 ✅ (register, log in, dashboard and a transaction, all checked in the API; the sample `test` account logs in; unknown users get the API's error) | ❌ → ✅. A fresh browser threw `Cannot read properties of null (reading 'find')` on registration. The local Font Awesome path was a 404 (now cdnjs with SRI). Second round: the solution stored every account in `localStorage` instead of calling the API that lessons 2–4 build against. It now calls the API. The forms were wired twice, so each submit sent two requests. The invisible Font Awesome Pro `fa-squirrel` icon was removed. |
+| `7-bank-project/api` | `npm ci`: ❌ (invalid lockfile) → ✅ | n/a | ✅ | `npm test`, API register/login/transaction and CORS ✅ | Express 5, ESLint 10, audit 5 → 0. `npm run lint` now enforces the passing Prettier check. |
+| `7-bank-project/solution` (frontend) | n/a | n/a | ✅ | Register, log in, refresh `/dashboard`, verify account name, add a transaction, and handle an unknown user ✅ | Uses the teaching API, not an account database in local storage. Removed duplicate form handlers, the inert theme toggle and the currency-specific Amount icon. |
 | `9-chat-project/solution/backend/python` | pip ✅ | n/a | `python api.py`: ❌ exit 3 → ✅ | 8 pytest ✅ (LLM mocked by a local fake server) | ❌ → ✅. `uvicorn.run(app, reload=True)` exits; `.env` was never loaded. Second round: the retired GitHub Models endpoint was replaced by `LLM_*` settings, and optional sampling parameters are sent only when set (reasoning models reject them). |
 | `9-chat-project/solution/frontend` | n/a | n/a | ✅ | 2/2 ✅ (send message, reply shown; Enter; empty rejected) | ❌ → ✅. `BASE_URL` was one contributor's Codespace URL with a trailing slash. A missing manifest returned 404. |
 | `10-ai-framework-project/code/python` | pip ✅ | n/a | ✅ against the fake server | 3 pytest ✅ (`app.py`, `app-chat.py`, `app-tools.py`) | ❌ → ✅. The hard-coded GitHub Models endpoint is retired, so it failed for learners. The scripts now read `LLM_BASE_URL`, `LLM_API_KEY` and `LLM_MODEL`. |
-| `quiz-app` | `npm ci`: ❌ ERESOLVE → ✅ | `vite build` ✅ (warning: chunk larger than 500 kB) | ✅ | 7/7 ✅ (data valid, quiz completed, deep link, fr-FR / zh-CN / pt-BR, fallback) | ❌ 3/7 → ✅ 7/7. zh-CN browsers and unsupported locales got an empty quiz list. Quiz 33 Q2 had no correct answer in el, id and it. `fa.json` was invalid JSON. npm audit 16 → 0. The quiz data moved from `src/assets/translations/` to `src/assets/locales/` so "clone without translations" commands keep it. |
-| `memory-game` | `npm ci` ✅ | `next build` ✅ (warning: inferred workspace root) | ✅ | 4/4 ✅ (2x2 board, 4x4 win, matched-pair re-click, odd grid size) | ❌ 3/4 → ✅ 4/4. Re-clicking a matched pair showed "You Won!" with a pair still hidden. npm audit 18 → 0. |
+| `quiz-app` | `npm ci`: ❌ ERESOLVE → ✅ | `vite build` ✅, 95.29 kB entry instead of 777.21 kB | ✅ | 8/8 ✅: data integrity, completion, deep link, regional matches, English fallback, exactly one Persian locale chunk and RTL content | All 16 locale files are available in a sparse checkout. A browser downloads only the selected one. No oversized chunk warning or debug dump. Audit 16 → 0. |
+| `memory-game` | `npm ci` ✅ | `next build` ✅, no font download or inferred-root warning | ✅ | 4/4 ✅ (initial board, win, matched-pair re-click, odd grid size) | `next dev` served the game without creating `AGENTS.md`. Retains ESLint 9 within the plugins' supported peer ranges. Audit 18 → 0. |
 
 Content-only lessons pass markdown lint and the offline link check:
 - `1-getting-started-lessons`
@@ -277,16 +279,17 @@ Two markdown bugs were fixed:
 | README command | Problem | Status |
 |---|---|---|
 | `3-terrarium/1-intro-to-html`: `touch index.html` | Fails in PowerShell and Command Prompt | **Fixed** (Windows alternative added) |
-| `9-chat-project`: venv activation | Showed only `source ./venv/bin/activate` | **Fixed** earlier (`venv\Scripts\activate` added) |
+| `9-chat-project`: venv activation | Showed only `source ./venv/bin/activate` | **Fixed**: Bash `source`, PowerShell `Activate.ps1`, Command Prompt `activate.bat` |
 | `9-chat-project`, `10-ai-framework-project`: `export LLM_…=…` | Bash-only | **Fixed**: PowerShell (`$env:LLM_…`) shown next to each, and a `.env` file option |
-| `9-chat-project`, `10-ai-framework-project`: `python -m venv` | On many macOS and Linux systems the command is `python3` | **Open issue 5** |
-| `tests/README.md` | Uses only cross-platform commands, and notes `${PWD}` for PowerShell | — |
+| `9-chat-project`, `10-ai-framework-project`: `python -m venv` | On many macOS and Linux systems the command is `python3` | **Fixed**: `python3 -m venv` or Windows `py -3 -m venv`; `python -m pip` after activation |
 
-CI runs on `ubuntu-latest` only. A Windows and macOS matrix for the setup-heavy lessons (9, 10, 7 API) is recommended in the open issues but wasn't added: it would triple their runtime and I couldn't validate it locally.
+The PR matrix runs on Linux. Full weekly/manual runs additionally install and run the bank API tests and mocked lessons 9–10 on native Windows and macOS. This tests the backends, not every illustrative shell command or browser on those operating systems.
 
 ## Security
 
 ### npm audit (total, low / moderate / high / critical)
+
+Rechecked all seven npm lockfiles on 2026-12-09 after the icon upgrade: **0 findings** in each of root, extension starter, extension solution, bank API, quiz, memory game and tests. This is a registry audit, not access to Microsoft's private Dependabot alerts.
 
 | Package | Before | After | Notes |
 |---|---|---|---|
@@ -331,7 +334,7 @@ English files only. Local links (file to file): **0 broken**, checked with lyche
 | `https://github.com/marketplace/models/azure-openai/gpt-4o-mini/playground` | `9-chat-project/README.md` lines 27, 133 | 404 (GitHub Models retired). **Fixed**: replaced by Microsoft Foundry and Ollama setup |
 | `https://models.github.ai/inference` | 9-chat README (×6), `llm.py`; 10-ai README (×10), `app.py`, `app-chat.py`, `app-tools.py` | Service retired on 2026-07-30; DNS doesn't resolve. **Fixed**: replaced by `LLM_BASE_URL` |
 | `https://api.co2signal.com/v1/latest` | `5-browser-extension/2-forms-browsers-local-storage/README.md` lines 412, 420; `solution/src/index.js` line 37 | DNS doesn't resolve. Its successor, Electricity Maps, needs a paid plan or a 14-day trial. **Fixed**: replaced by the free Carbon Intensity API |
-| `https://channel9.msdn.com/Series/Beginners-Series-to-JavaScript/`, `…/Beginners-Series-to-Nodejs/` | `README.md` lines 202, 206 | Retired domain. The JavaScript series is at learn.microsoft.com/shows/beginners-series-to-javascript/ |
+| `channel9.msdn.com` JavaScript and Node.js series | Course index | **Replaced** with the corresponding shows on Microsoft Learn. |
 | `https://open.vscode.dev/microsoft/Web-Dev-For-Beginners` | `README.md` line 56 (Open in VS Code badge, issue #1587) | No DNS record from a GitHub runner. **Fixed**: `https://vscode.dev/github/microsoft/Web-Dev-For-Beginners` (HTTP 200) |
 | `https://docs.kde.org/trunk5/en/konsole/konsole/index.html` | lesson 1-1 line 668 | 404. **Fixed**: `docs.kde.org/stable_kf6/…` (200; `stable5` is also 404) |
 | `https://support.microsoft.com/windows/complete-guide-to-narrator-…/?WT.mc_id=…` | lesson 1-3 line 78 | 404 because of the `/` before `?`. **Fixed**: slash removed (200) |
@@ -339,34 +342,34 @@ English files only. Local links (file to file): **0 broken**, checked with lyche
 | `https://www.nomensa.com/blog/2017/how-structure-headings-web-accessibility` | `7-bank-project/3-data/README.md` line 654 | 404 after Nomensa's rebrand. **Fixed**: WebAIM's semantic structure guide (200) |
 | `http://numbersapi.com/`, `https://quotable.io/` | lesson 5-2 assignment | Numbers API returns 404 on every path; Quotable's certificate expired. **Fixed**: Useless Facts API and DummyJSON Quotes, both free and key-less (JSON 200) |
 | `https://docs.carbonintensity.org.uk/` | lesson 5 (5 files), `tests/` | Timed out or reset in three runner checks on 2026-12-09. **Fixed**: the official docs build on GitHub Pages, `https://carbon-intensity.github.io/api-definitions/` (200) |
-| `https://aka.ms/iot-beginners` | `README.md` "Other courses" block | The short link falls through to Bing. Not edited: the block is generated by co-op-translator. The aka.ms owner should point it at `https://github.com/microsoft/IoT-For-Beginners` |
-| `…/stargazers/`, `…/watchers/` | `README.md` badges | 404 for signed-out visitors, with or without the slash. GitHub behaviour; left as is |
-| `docs.microsoft.com/...` (21 links in 16 files) | lessons 1, 2, 3, 5, 6, 7; README, AGENTS, SECURITY | Old domain that redirects to learn.microsoft.com; not broken, but worth updating |
+| `aka.ms/iot-beginners` | Generated "Other courses" block | **Mitigated**, not fixed at source: a direct link to [the IoT course](https://github.com/microsoft/IoT-For-Beginners) now precedes the block. The shortcut owner must repair the redirect. |
+| `…/stargazers/`, `…/watchers/` | Root badges | 404 signed out. The patch belongs to [upstream #1968](https://github.com/microsoft/Web-Dev-For-Beginners/pull/1968); merge it through normal review rather than replacing the contributor's work. |
+| `docs.microsoft.com` | English curriculum and security guidance | Migrated references to Microsoft Learn, including `/training/` and Chromium DevTools paths. Historical URLs in this report are evidence, not learner instructions. |
 
-The same lychee command as `links.yml` was then run from a GitHub runner against this branch (English files only): 1,007 links, 29 errors. The table above covers every error except sites that answer 403 to automated clients (codepen.io, stackoverflow.com, npmjs.com, researchgate.net, portal.azure.com), which work in a browser, and `localhost` examples. Run `links.yml` once by hand after merging (Actions → Links → Run workflow).
+The first runner check reported 29 errors across 1,007 occurrences. The [post-#1988 check](https://github.com/leestott/Web-Dev-For-Beginners/actions/runs/48329665826) reported 24 errors and one timeout. The [first remediation check](https://github.com/leestott/Web-Dev-For-Beginners/actions/runs/48333326720#summary-148407485908) reported 22 errors and one timeout across 1,054 occurrences. None of the migrated Microsoft Learn URLs appeared in its errors. It exposed further reading/setup links with better primary sources: the Node.js download, IBM's accessibility checker, MDN's API and loop guides, and CERN's web history. On forks with issues disabled the workflow now skips issue creation, publishes its findings in the summary, and exits unsuccessfully on unresolved links. No allowlist was added for 403 or 429.
 
-## Open issues needing a maintainer decision
+## Disposition of the 16 validation findings
 
-Ranked by learner impact.
+**11 fixed, 4 mitigated, 1 requires a repository administrator.** “Fixed” means the reported defect was corrected on this branch. “Mitigated” means learners have a tested way forward, but the underlying service or dependency restriction still exists. These numbers are for the original 16 findings, not GitHub issue counts or the number of external links.
 
-| # | Issue | Impact | Recommendation |
+| # | Finding | Status | Change and evidence |
 |---|---|---|---|
-| 1 | **Lessons 9 and 10 need a model provider.** Microsoft Foundry needs an Azure subscription and a model deployment. Ollama is free but runs the model on the learner's machine (`gemma4:e4b` is a multi-GB download). | Some learners can't use either option easily. | Keep both paths. Consider a short note on model size and hardware for Ollama. To enable the weekly live LLM check, add `secrets.LLM_API_KEY` and `vars.LLM_BASE_URL` / `vars.LLM_MODEL`. |
-| 2 | **The Carbon Intensity API covers Great Britain only** (not Northern Ireland). It is the only free, key-less carbon API found. Electricity Maps, the CO2 Signal successor, needs a paid plan or a 14-day trial. Its docs also list `SW1` as an example, which the live API rejects. | Learners outside Great Britain see data for a UK postcode area, not their own region. The lesson says so. | Accept for now. Optionally add a challenge that adapts the extension to a regional API the learner has access to. |
-| 3 | **Incomplete READMEs.** `10-ai-framework-project/solution/README.md` is empty. The `6-space-game/solution/README.md` is a placeholder. `memory-game/README.md` is the create-next-app boilerplate (no lesson link or Node version). The typing-game README file names don't match the code. | Learners lack guidance. | Write the missing content. |
-| 4 | **The published PDF is from 2021.** `pdf/readme.pdf` (27.9 MB) was last regenerated on 2021-11-24 (`d91c4952`), and the README links to it. It wasn't regenerated here because remote images can't load in the sandbox. | Readers of the PDF get 2021 lessons. | Run `npm run convert` on a machine with internet access and commit the result, or publish the PDF as a release asset instead of committing a 28 MB file. |
-| 5 | **Python setup docs.** The required Python version isn't stated, and `python` is `python3` on many macOS and Linux systems. | Setup friction. | State "Python 3.12 or newer" (CI uses 3.15) and show `python3`. Consider a `windows-latest` / `macos-latest` matrix for lessons 7 API, 9 and 10. |
-| 6 | **Bank solution leftovers.** The theme button (`#themeToggle`) has no handler, so the theme only follows `prefers-color-scheme`. `#account-info` is never filled. The Amount header shows a rupee icon (`fa-indian-rupee-sign`) while the sample account uses `$`. | Cosmetic, but a button that does nothing confuses learners. | Wire up or remove the toggle, fill or remove `#account-info`, and use a neutral icon. |
-| 7 | **Major upgrade available:** Font Awesome 7.3.1 (lessons use 6.x). docsify moved to 5.1.0 in the security round. | None today; class names change. | Upgrade in a dedicated PR with screenshots. |
-| 8 | **quiz-app details.** `fa.json` (Persian) is valid now but not wired into `locales/index.js`, which needs an RTL decision. All 15 locales are bundled eagerly (chunk warning). The `?loc=` query parameter is read but unused, and a `console.log` is left in. | Minor. | Wire up `fa` with `dir="rtl"`, lazy-load the locales, and remove the dead code. |
-| 9 | **memory-game.** `next dev` 16.5 writes `memory-game/AGENTS.md`. `next build` warns about the inferred workspace root (the root `package-lock.json`). ESLint 10 is blocked by eslint-plugin-react, -import and -jsx-a11y peer ranges. | Minor; an unexpected file appears for learners. | Set `turbopack.root`, then gitignore or commit the generated file. Revisit ESLint 10 when the plugins support it. |
-| 10 | **Old link domains:** channel9 (2) and docs.microsoft.com (21). | Two dead links; the rest redirect. | Update them to learn.microsoft.com. |
-| 11 | **The co-op-translator README template still uses the unanchored `'!translations'` pattern** (Azure/co-op-translator `src/co_op_translator/templates/languages_table.md`, checked 2026-12-09). Since the quiz data moved to `locales/`, it only skips translated READMEs, which is the intent. | None now. | Optionally anchor the pattern upstream (`'!/translations/' '!/translated_images/'`) to match this README. |
-| 12 | **Bank API `prettier --check` fails** on `server.js` and `server.test.js` (pre-existing). | None for learners. | Run `npm run format` once, then add `prettier --check` to `npm run lint`. |
-| 13 | **The extension `npm test` is npm's placeholder** (`echo "Error: no test specified" && exit 1`). | Learners who run it see an error. | Remove the script or point it at a real check. |
-| 14 | **lite-server 2.6.1** (last release 2020) is suggested in the bank READMEs. | Works, but unmaintained. | Suggest `npx http-server` or the Live Server extension (already in the dev container). |
-| 15 | **Markdown rules MD001 and MD023 are off** in `tests/.markdownlint-cli2.jsonc` (heading levels; headings inside list items). | Style only. | Enable them after a clean-up PR. |
-| 16 | **Repository settings.** | — | Make **CI summary** the required status check for `main`. Allow Dependabot. Run `links.yml` once by hand. |
+| 1 | Model provider cost and hardware | Mitigated | The [local echo exercise](10-ai-framework-project/solution/README.md#practice-without-a-model) needs neither an account nor a model download. It exercises messages, not real language generation. Both projects still support Foundry and Ollama; the mocked suite covers tool calls without billing anyone. |
+| 2 | Carbon data only covers Great Britain | Mitigated | The [extension overview](5-browser-extension/README.md) now distinguishes forecast emissions from household consumption. Learners anywhere can compare `SW1A` and `RG41` without giving an address or paying for a key. No claim of worldwide data. |
+| 3 | Missing or mismatched project instructions | Fixed | The AI solution now runs the actual scripts; the memory guide explains the board; the typing guide uses the solution's `index.js` and `index.css`. The space-game guides were corrected in #1989. |
+| 4 | Published PDF dated 2021 | Fixed | Replaced the [committed PDF](pdf/readme.pdf): 24 core lessons, 449 pages. Chromium verified all 44 local illustrations; 13 remote previews became descriptive clickable video links. CI builds a fresh downloadable artifact and fails on missing images. |
+| 5 | Python setup and OS differences | Fixed | Added minimum Python 3.12, platform-specific launchers and activation. Native CI installs and exercises the bank API and the two Python projects without a real key. |
+| 6 | Inert bank controls and misleading currency | Fixed | Removed the inactive toggle; colors still honor system preference. The dashboard displays the actual account user and labels Amount without assuming a currency. The browser test signs in and refreshes the dashboard. |
+| 7 | Font Awesome major upgrade | Fixed | Seven English HTML entry points plus the résumé assignment use identical 7.3.1 CSS/SRI. The canvas now loads the v7 solid face; the test requires at least one matching font face, not merely a fallback glyph. |
+| 8 | Persian missing, eager quiz bundle and dead state | Fixed | All 16 locales load on demand. The Persian test checks the actual question, RTL direction and one locale request. Entry size fell from 777.21 to 95.29 kB; the largest language chunk was 74.06 kB. |
+| 9 | Next root warning, generated guide and ESLint peers | Mitigated | The game now has an explicit root, no online build-time font, and no generated `AGENTS.md` on a real `next dev` launch. Keep ESLint 9 until `eslint-plugin-react`, `eslint-plugin-import` and `eslint-plugin-jsx-a11y` declare ESLint 10 support (`npm view … peerDependencies.eslint`, 2026-12-09). |
+| 10 | Channel 9 and old Microsoft Docs domains | Fixed | Replaced the two Channel 9 references and old domain links in English course files. See [dead links and remaining external checks](#dead-links-found); HTTP blocks are not counted as verified successes. |
+| 11 | Translator can regenerate unanchored sparse patterns | Mitigated | The quiz data lives in `locales/`: both the generated and anchored sparse patterns retain it. CI excludes only generated paths and still selects quiz data changes. No generated block or translation was edited. |
+| 12 | Bank formatter failures | Fixed | Formatted the two failing API files. `npm run lint` now checks both ESLint and Prettier in CI. |
+| 13 | Extension test script always fails | Fixed | Removed the placeholder from both packages. The overview links to the real unpacked Chromium popup tests and documents the build prerequisites. |
+| 14 | Obsolete bank development server | Fixed | Both guides use `http-server` with a single-page fallback. The solution test uses the same options and verifies `/dashboard` survives a refresh. |
+| 15 | Heading rules disabled | Fixed | Enabled MD001 and MD023 and corrected the six reported files. All 98 tracked English Markdown files pass the expanded rules. |
+| 16 | Upstream settings and manual link check | **Admin action** | The external workflow was dispatched. All PRs now report `CI summary`, even when no lesson changed. A Microsoft maintainer must verify the required check and Dependabot alert/security-update settings. The protection and alerts endpoints returned HTTP 403; no setting was changed and no alert closure is claimed. |
 
 ### Notes for contributors using act
 
