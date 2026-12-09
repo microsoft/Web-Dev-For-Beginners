@@ -397,7 +397,7 @@ You might be wondering: "How is my web app talking to this API server when they'
 
 This configuration mirrors real-world development where frontend and backend applications typically run on separate servers.
 
-> 📚 **Learn More**: Dive deeper into APIs and data fetching with this comprehensive [Microsoft Learn module on APIs](https://docs.microsoft.com/learn/modules/use-apis-discover-museum-art/?WT.mc_id=academic-77807-sagibbon).
+> 📚 **Learn More**: Dive deeper into APIs and data fetching with this comprehensive [Microsoft Learn module on APIs](https://learn.microsoft.com/training/modules/use-apis-discover-museum-art/?WT.mc_id=academic-77807-sagibbon).
 
 ## Bringing Your Data to Life in HTML
 
