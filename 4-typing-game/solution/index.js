@@ -57,6 +57,7 @@ const startGame = () => {
   messageElement.textContent = messages.start;
   typedValueElement.value = "";
   typedValueElement.disabled = false; // re-enable after a finished round
+  typedValueElement.classList.remove("error");
   typedValueElement.focus();
 
   startTime = Date.now();
