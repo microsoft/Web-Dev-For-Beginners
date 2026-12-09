@@ -11,15 +11,16 @@ const entries = {
 };
 const kind = process.env.BUILD_KIND;
 const entry = process.env.BUILD_ENTRY;
+const allowEmpty = process.env.BUILD_ALLOW_EMPTY === 'true';
 assert.ok(Object.hasOwn(entries, kind), 'BUILD_KIND must be html, javascript or next');
 assert.equal(entry, entries[kind], 'BUILD_ENTRY must match the selected build kind');
 const entryPath = resolve(entry);
 const outputDirectory = dirname(entryPath);
 
-function assertNonemptyFile(path) {
+function assertNonemptyFile(path, { emptyOk = false } = {}) {
   const stat = statSync(path);
   assert.ok(stat.isFile(), `Expected a file: ${path}`);
-  assert.ok(stat.size > 0, `Build output is empty: ${path}`);
+  if (!emptyOk) assert.ok(stat.size > 0, `Build output is empty: ${path}`);
 }
 
 function hasJavaScript(directory) {
@@ -31,8 +32,8 @@ function hasJavaScript(directory) {
   });
 }
 
-test('the build regenerated a nonempty entry artifact', () => {
-  assertNonemptyFile(entryPath);
+test(allowEmpty ? 'the build regenerated the entry artifact' : 'the build regenerated a nonempty entry artifact', () => {
+  assertNonemptyFile(entryPath, { emptyOk: allowEmpty });
 });
 
 if (kind === 'html') {

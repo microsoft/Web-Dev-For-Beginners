@@ -62,25 +62,7 @@
   </template>
   
   <script>
-
-  function getFileByLocale(locale) {
-    // loop keys in messages, if key is the start of locale, return that file
-    let file = {
-        complete: "Complete",
-        error: "Error",
-        quizzes: [],
-        title: "Default Quiz",
-    };
-    for (let key in messages) {
-      if (locale.startsWith(key)) {
-        file = messages[key];
-        break;
-      }
-    }
-    return file;
-  }
-
-  import messages from "@/assets/translations";
+  import messages, { getFileByLocale } from "@/assets/locales";
   let locale = navigator.language || navigator.userLanguage;
   console.log("locale", locale);
   console.log("messages", messages);

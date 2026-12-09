@@ -4,7 +4,7 @@
 	"description": "Web Dev for Beginners - A Curriculum",
 	"main": "index.js",
 	"scripts": {
-		"convert": "node_modules/.bin/docsify-to-pdf"
+		"convert": "node scripts/build-pdf.mjs"
 	},
 	"repository": {
 		"type": "git",
@@ -23,6 +23,7 @@
 	},
 	"homepage": "https://github.com/microsoft/Web-Dev-For-Beginners#readme",
 	"devDependencies": {
-		"docsify-to-pdf": "0.0.5"
+		"marked": "^18.4.1",
+		"playwright": "1.65.2"
 	}
 }

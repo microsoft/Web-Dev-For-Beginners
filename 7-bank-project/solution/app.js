@@ -2,11 +2,9 @@
 // Constants
 // ---------------------------------------------------------------------------
 
-const serverUrl = 'http://localhost:5000/api'; // reserved for future server swap
+// The API from ../api must be running: see the README
+const serverUrl = 'http://localhost:5000/api';
 const storageKey = 'savedAccount';
-const accountsKey = 'accounts';
-const schemaKey = 'schemaVersion';
-const schemaVersion = 1;
 
 // ---------------------------------------------------------------------------
 // Intl helpers
@@ -62,111 +60,42 @@ function formatDate(dateStr) {
 }
 
 // ---------------------------------------------------------------------------
-// Storage and state
+// API interactions
 // ---------------------------------------------------------------------------
 
-function safeParse(json, fallback) {
-  try { return JSON.parse(json); } catch { return fallback; }
-}
-
-function getAccounts() {
-  return safeParse(localStorage.getItem(accountsKey), []);
-}
-
-function saveAccounts(accounts) {
-  localStorage.setItem(accountsKey, JSON.stringify(accounts));
-}
-
-function migrateSchema() {
-  const v = Number(localStorage.getItem(schemaKey) || 0);
-  if (v >= schemaVersion) return;
-  let accounts = getAccounts();
-  // Example migration scaffolding:
-  // if (v < 1) { /* future migrations */ }
-  saveAccounts(accounts);
-  localStorage.setItem(schemaKey, String(schemaVersion));
-}
-
-function findAccount(user) {
-  const accounts = getAccounts();
-  return accounts.find(acc => acc.user === user) || null;
+async function sendRequest(api, method, body) {
+  try {
+    const response = await fetch(serverUrl + api, {
+      method: method || 'GET',
+      headers: body ? { 'Content-Type': 'application/json' } : undefined,
+      body
+    });
+    // The API answers errors with JSON too, for example { "error": "User does not exist" }
+    return await response.json();
+  } catch (error) {
+    return { error: error.message || 'Unknown error' };
+  }
 }
 
 async function getAccount(user) {
-  return new Promise(resolve => {
-    setTimeout(() => {
-      const acc = findAccount(user);
-      resolve(acc || { error: 'Account not found' });
-    }, 60);
-  });
+  return sendRequest('/accounts/' + encodeURIComponent(user));
 }
 
-function uuid() {
-  // Works on HTTPS and localhost; fallback otherwise
-  if (globalThis.crypto && typeof crypto.randomUUID === 'function') {
-    return crypto.randomUUID();
-  }
-  return 'tx-' + Date.now().toString(36) + '-' + Math.random().toString(36).slice(2, 8);
+async function createAccount(account) {
+  return sendRequest('/accounts', 'POST', account);
 }
 
-async function createAccount(accountJson) {
-  return new Promise(resolve => {
-    setTimeout(() => {
-      const data = safeParse(accountJson, null);
-      if (!data) return resolve({ error: 'Malformed account data' });
-      const user = String(data.user || '').trim();
-      if (!user) return resolve({ error: 'Username required' });
-      if (findAccount(user)) return resolve({ error: 'User already exists' });
-
-      const currency = String(data.currency || 'INR').trim();
-      const newAcc = {
-        user,
-        description: String(data.description || ''),
-        balance: Number(data.balance || 0) || 0,
-        currency: isIsoCurrency(currency) ? currency.toUpperCase() : currency,
-        transactions: []
-      };
-      const accounts = getAccounts();
-      accounts.push(newAcc);
-      saveAccounts(accounts);
-      resolve(newAcc);
-    }, 80);
-  });
+async function createTransaction(user, transaction) {
+  return sendRequest('/accounts/' + encodeURIComponent(user) + '/transactions', 'POST', transaction);
 }
 
-async function createTransaction(user, transactionJson) {
-  return new Promise(resolve => {
-    setTimeout(() => {
-      const tx = safeParse(transactionJson, null);
-      if (!tx) return resolve({ error: 'Malformed transaction data' });
+// ---------------------------------------------------------------------------
+// State
+// ---------------------------------------------------------------------------
 
-      const amount = Number(tx.amount);
-      const object = String(tx.object || '').trim();
-      const dateStr = tx.date || new Date().toISOString().slice(0, 10);
-
-      if (!Number.isFinite(amount)) return resolve({ error: 'Amount must be a valid number' });
-      if (!object) return resolve({ error: 'Object is required' });
-
-      const accounts = getAccounts();
-      const idx = accounts.findIndex(acc => acc.user === user);
-      if (idx === -1) return resolve({ error: 'Account not found' });
-
-      const newTx = {
-        id: uuid(),
-        date: dateStr,
-        object,
-        amount
-      };
-
-      // Update balance and push transaction
-      accounts[idx].balance = (Number(accounts[idx].balance) || 0) + amount;
-      accounts[idx].transactions = (accounts[idx].transactions || []);
-      accounts[idx].transactions.push(newTx);
-
-      saveAccounts(accounts);
-      resolve(newTx);
-    }, 80);
-  });
+function safeParse(json, fallback) {
+  // JSON.parse(null) returns null, so also fall back when nothing is stored yet
+  try { return JSON.parse(json) ?? fallback; } catch { return fallback; }
 }
 
 // Keep a frozen state object to avoid accidental mutations
@@ -179,15 +108,6 @@ function updateState(property, newData) {
   // Persist active account only
   localStorage.setItem(storageKey, JSON.stringify(state.account));
 }
-
-// Cross-tab sync: refresh when accounts or active account change in another tab
-window.addEventListener('storage', (e) => {
-  if (e.key === accountsKey || e.key === storageKey) {
-    if (state.account?.user) {
-      refresh().catch(() => {});
-    }
-  }
-});
 
 // ---------------------------------------------------------------------------
 // DOM helpers
@@ -219,7 +139,7 @@ function setTextByAnyId(ids, text) {
 
 const routes = {
   '/dashboard': { title: 'My Account', templateId: 'dashboard', init: refresh },
-  '/login': { title: 'Login', templateId: 'login', init: attachAuthHandlers }
+  '/login': { title: 'Login', templateId: 'login' }
 };
 
 function navigate(path) {
@@ -285,17 +205,6 @@ async function register() {
 
   updateState('account', result);
   navigate('/dashboard');
-}
-
-function attachAuthHandlers() {
-  const loginForm = qs('loginForm');
-  if (loginForm) {
-    loginForm.addEventListener('submit', (e) => { e.preventDefault(); login(); });
-  }
-  const registerForm = qs('registerForm');
-  if (registerForm) {
-    registerForm.addEventListener('submit', (e) => { e.preventDefault(); register(); });
-  }
 }
 
 // ---------------------------------------------------------------------------
@@ -486,9 +395,6 @@ function attachGlobalHandlers() {
 // ---------------------------------------------------------------------------
 
 function init() {
-  // Schema migration
-  migrateSchema();
-
   // Restore active account
   const saved = safeParse(localStorage.getItem(storageKey), null);
   if (saved) updateState('account', saved);

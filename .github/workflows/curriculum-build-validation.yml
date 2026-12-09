@@ -34,6 +34,9 @@ jobs:
             directory: 5-browser-extension/start
             kind: javascript
             entry: dist/main.js
+            # The starter's src/index.js holds only comments for learners to
+            # fill in, so webpack correctly emits an empty bundle.
+            allow-empty: true
           - name: Browser extension solution build
             directory: 5-browser-extension/solution
             kind: javascript
@@ -46,13 +49,14 @@ jobs:
       NEXT_TELEMETRY_DISABLED: '1'
       BUILD_KIND: ${{ matrix.kind }}
       BUILD_ENTRY: ${{ matrix.entry }}
+      BUILD_ALLOW_EMPTY: ${{ matrix.allow-empty && 'true' || 'false' }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
-      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
-          node-version: '22.23.5'
+          node-version: '26'
           package-manager-cache: false
       - name: Record runtime
         run: node --version && npm --version

@@ -540,7 +540,7 @@ Modern code editors offer an impressive array of features designed to boost your
 - Excellent extension ecosystem
 - Built-in terminal and Git integration
 - **Must-have extensions**:
-  - [GitHub Copilot](https://marketplace.visualstudio.com/items?itemName=GitHub.copilot) - AI-powered code suggestions
+  - [GitHub Copilot Chat](https://marketplace.visualstudio.com/items?itemName=GitHub.copilot-chat) - AI-powered code suggestions
   - [Live Share](https://marketplace.visualstudio.com/items?itemName=MS-vsliveshare.vsliveshare) - Real-time collaboration
   - [Prettier](https://marketplace.visualstudio.com/items?itemName=esbenp.prettier-vscode) - Automatic code formatting
   - [Code Spell Checker](https://marketplace.visualstudio.com/items?itemName=streetsidesoftware.code-spell-checker) - Catch typos in your code
@@ -665,7 +665,7 @@ npx vite
 
 **Linux:**
 - **[Bash](https://www.gnu.org/software/bash/)** 💻 - Standard Linux shell
-- **[KDE Konsole](https://docs.kde.org/trunk5/en/konsole/konsole/index.html)** - Advanced terminal emulator
+- **[KDE Konsole](https://docs.kde.org/stable_kf6/en/konsole/konsole/index.html)** - Advanced terminal emulator
 
 > 💻 = Pre-installed on the operating system
 

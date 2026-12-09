@@ -47,6 +47,7 @@ npm run lint       # Run ESLint
 cd 7-bank-project/api
 npm install
 npm start          # Start API server
+npm test           # Run the API tests
 npm run lint       # Run ESLint
 npm run format     # Format with Prettier
 ```
@@ -56,6 +57,7 @@ npm run format     # Format with Prettier
 ```bash
 cd 5-browser-extension/solution
 npm install
+npm run build      # Bundle into dist/, the folder you load unpacked
 # Follow browser-specific extension loading instructions
 ```
 
@@ -71,8 +73,8 @@ npm install
 
 ```bash
 cd 9-chat-project/solution/backend/python
-pip install openai
-# Set GITHUB_TOKEN environment variable
+pip install openai fastapi uvicorn python-dotenv
+# Set LLM_BASE_URL, LLM_API_KEY and LLM_MODEL (Microsoft Foundry or Ollama; see the lesson README), e.g. in a .env file
 python api.py
 ```
 
@@ -118,14 +120,29 @@ npm run build      # Verify build succeeds
 
 ```bash
 cd 7-bank-project/api
+npm test           # Run the API tests
 npm run lint       # Check for code style issues
 node server.js     # Verify server starts without errors
 ```
 
+### Automated Lesson Tests
+
+- Every lesson is tested by the `Lesson CI` workflow (`.github/workflows/lesson-ci.yml`), which calls the reusable `.github/workflows/_lesson-ci.yml` for each lesson listed in `tests/lessons.json`
+- On pull requests and pushes to main it runs only the lessons whose files changed; a weekly schedule and manual runs test every lesson
+- Per lesson: markdown lint, offline link check, install, ESLint, build, unit tests, and Playwright (Chromium) browser tests
+- Tests live in the root-level `tests/` folder, never in lesson folders: Playwright specs in `tests/specs/`, pytest files for the Python backends in `tests/python/` (the LLM is replaced by a local fake)
+- Run them locally and add tests for new lessons as described in `tests/README.md`
+
+```bash
+cd tests
+npm ci
+npx playwright install chromium
+npx playwright test specs/03-terrarium.spec.ts
+```
+
 ### General Testing Approach
 
-- This is an educational repository without comprehensive automated tests
-- Manual testing focuses on:
+- Automated tests cover each lesson's core interaction; manual testing still focuses on:
   - Code examples run without errors
   - Links in documentation work correctly
   - Project builds complete successfully
@@ -134,6 +151,7 @@ node server.js     # Verify server starts without errors
 ### Pre-submission Checks
 
 - Run `npm run lint` in directories with package.json
+- Run the lesson's Playwright spec in `tests/` when you change lesson code
 - Verify markdown links are valid
 - Test code examples in browser or Node.js
 - Check that translations maintain proper structure
@@ -180,25 +198,27 @@ node server.js     # Verify server starts without errors
 
 ### Quiz App Deployment (Azure Static Web Apps)
 
-The quiz-app is configured for Azure Static Web Apps deployment:
+The quiz-app builds to static files that can be hosted on Azure Static Web Apps:
 
 ```bash
 cd quiz-app
 npm run build      # Creates dist/ folder
-# Deploys via GitHub Actions workflow on push to main
 ```
 
 Azure Static Web Apps configuration:
 - **App location**: `/quiz-app`
 - **Output location**: `dist`
-- **Workflow**: `.github/workflows/azure-static-web-apps-ashy-river-0debb7803.yml`
+- **Workflow**: none in this repository. The previous workflow could never run (its only trigger was `workflow_dispatch`, but its job required a push or pull_request event), so it was removed. Lesson CI builds and tests the quiz-app on every change.
 
 ### Documentation PDF Generation
 
 ```bash
-npm install                    # Install docsify-to-pdf
-npm run convert               # Generate PDF from docs
+npm ci                            # Install marked and Playwright
+npx playwright install chromium   # Download the browser that prints the PDF
+npm run convert                   # Write pdf/readme.pdf (add -- --out <file> for another path)
 ```
+
+`scripts/build-pdf.mjs` converts the lessons listed in `docs/_sidebar.md` with marked, in sidebar order, and prints them with Playwright's Chromium. Lesson images are embedded from disk and links to other repository files point to GitHub. Mermaid diagrams stay as code blocks, as on the Docsify site. The root `package.json` pins the same Playwright version as `tests/package.json` so both share one Chromium download. Lesson CI builds the PDF whenever the root site changes.
 
 ### Docsify Documentation
 
@@ -294,12 +314,12 @@ CO_OP_TRANSLATOR_METADATA:
 ### Common Issues
 
 **Quiz app fails to start**:
-- Check Node.js version (v14+ recommended)
+- Check Node.js version (Node.js 26, the current LTS, is required)
 - Delete `node_modules` and `package-lock.json`, run `npm install` again
 - Check for port conflicts (default: Vite uses port 5173)
 
 **API server won't start**:
-- Verify Node.js version meets minimum (node >=10)
+- Verify Node.js version meets minimum (node >=26)
 - Check if port is already in use
 - Ensure all dependencies installed with `npm install`
 
@@ -310,8 +330,8 @@ CO_OP_TRANSLATOR_METADATA:
 
 **Python chat project issues**:
 - Ensure OpenAI package installed: `pip install openai`
-- Verify GITHUB_TOKEN environment variable is set
-- Check GitHub Models access permissions
+- Verify LLM_BASE_URL, LLM_API_KEY and LLM_MODEL are set (environment or `.env`)
+- For Microsoft Foundry, LLM_MODEL is the deployment name; for Ollama, the model must be pulled first
 
 **Docsify not serving docs**:
 - Install docsify-cli globally: `npm install -g docsify-cli`
@@ -344,12 +364,13 @@ CO_OP_TRANSLATOR_METADATA:
 
 - Use virtual environments: `python -m venv venv`
 - Keep dependencies updated
-- GitHub tokens should have minimal required permissions
+- Keep AI provider keys (LLM_API_KEY) out of code and commits
 
-### GitHub Models Access
+### AI Model Provider Access
 
-- Personal Access Tokens (PAT) required for GitHub Models
-- Tokens should be stored as environment variables
+- GitHub Models was retired on 2026-07-30; lessons 9 and 10 use any OpenAI-compatible endpoint
+- Microsoft Foundry (`https://<resource>.services.ai.azure.com/openai/v1/`) is the main path; Ollama (`http://localhost:11434/v1/`) is the free local option
+- Keys should be stored as environment variables or in an ignored `.env` file
 - Never commit tokens or credentials
 
 ## Additional Notes
@@ -380,7 +401,7 @@ CO_OP_TRANSLATOR_METADATA:
 
 - [Microsoft Learn modules](https://docs.microsoft.com/learn/)
 - [Student Hub resources](https://docs.microsoft.com/learn/student-hub/)
-- [GitHub Copilot](https://marketplace.visualstudio.com/items?itemName=GitHub.copilot) recommended for learners
+- [GitHub Copilot Chat](https://marketplace.visualstudio.com/items?itemName=GitHub.copilot-chat) recommended for learners
 - Additional courses: Generative AI, Data Science, ML, IoT curricula available
 
 ### Working with Specific Projects

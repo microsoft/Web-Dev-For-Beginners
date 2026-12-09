@@ -6,13 +6,38 @@ Create virtual environment
 
 ```sh
 python -m venv venv
+
+# Activate it (Linux/Mac)
 source ./venv/bin/activate
+
+# On Windows, use:
+# venv\Scripts\activate
 ```
 
 ## Install dependencies
 
 ```sh
 pip install openai fastapi uvicorn python-dotenv
+```
+
+## Choose an AI model provider
+
+Create a `.env` file in this folder with the settings for your provider. See [Choosing an AI model provider](../../../README.md#choosing-an-ai-model-provider) for how to get them.
+
+Microsoft Foundry:
+
+```sh
+LLM_BASE_URL=https://<your-resource-name>.services.ai.azure.com/openai/v1/
+LLM_API_KEY=<your-foundry-api-key>
+LLM_MODEL=gpt-5-mini
+```
+
+Ollama (free, runs on your computer):
+
+```sh
+LLM_BASE_URL=http://localhost:11434/v1/
+LLM_API_KEY=ollama
+LLM_MODEL=gemma4:e4b
 ```
 
 ## Run API
@@ -38,11 +63,7 @@ Locate *app.js*, change `BASE_URL` to that of your backend URL
 Run it
 
 ```
-npx http-server -p 8000
+npx http-server -p 3000
 ```
 
-Try typing a message in the chat, you should see a response (providing you're running this in a Codespace or have set up a access token).
-
-## Set up access token (if you don't run this in a Codespace)
-
-See [Set up PAT](https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/managing-your-personal-access-tokens)
+Try typing a message in the chat, you should see a response (providing you've set `LLM_BASE_URL`, `LLM_API_KEY` and `LLM_MODEL` as shown above).

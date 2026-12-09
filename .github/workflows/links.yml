@@ -1,3 +1,7 @@
+# Weekly check of every link in the English lessons, including external sites.
+# Opens an issue with the report when a link is broken. Pull requests only get
+# the offline (file-to-file) link check in lesson-ci.yml, so an outage on
+# someone else's site cannot block a PR.
 name: Links
 
 on:
@@ -6,23 +10,48 @@ on:
   schedule:
     - cron: "00 18 * * 0"
 
+permissions:
+  contents: read
+
 jobs:
   linkChecker:
     runs-on: ubuntu-latest
+    timeout-minutes: 30
     permissions:
-      issues: write # required for peter-evans/create-issue-from-file
+      contents: read
+      issues: write # peter-evans/create-issue-from-file opens the report issue
     steps:
-      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+      # Translations are machine-generated from the English files, so checking
+      # them repeats every English finding about 50 times.
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          filter: blob:none
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /*
+            !/translations/
+            !/translated_images/
 
+      # quiz-app/index.html is skipped because Vite serves /favicon.ico from
+      # quiz-app/public/, which a plain file check cannot know.
       - name: Link Checker
         id: lychee
         uses: lycheeverse/lychee-action@e7477775783ea5526144ba13e8db5eec57747ce8 # v2.9.0
         with:
+          args: >-
+            --no-progress
+            --root-dir ${{ github.workspace }}
+            --exclude-path translations --exclude-path translated_images
+            --exclude-path node_modules --exclude-path /translation/
+            --exclude 'file://.*/(translations|translated_images)/'
+            --exclude-path 'quiz-app/index\.html$'
+            './**/*.md' './**/*.html'
           fail: false
 
       - name: Create Issue From File
         if: steps.lychee.outputs.exit_code != 0
-        uses: peter-evans/create-issue-from-file@e8ef132d6df98ed982188e460ebb3b5d4ef3a9cd # v5.0.1
+        uses: peter-evans/create-issue-from-file@fca9117c27cdc29c6c4db3b86c48e4115a786710 # v6.0.0
         with:
           title: Link Checker Report
           content-filepath: ./lychee/out.md

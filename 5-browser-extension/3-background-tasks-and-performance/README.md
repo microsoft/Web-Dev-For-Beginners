@@ -343,12 +343,11 @@ chrome.runtime.sendMessage({
 
 Now let's connect everything together so that when fresh CO2 data comes in, your icon automatically updates with the right color. It's like connecting the final circuit in an electronic device - suddenly all the individual components work as one system.
 
-Add this line right after you get the CO2 data from the API:
+In `displayCarbonUsage()`, replace the `// TODO: calculateColor(carbonIntensity)` comment with this line, right after you read the CO2 data from the API:
 
 ```javascript
-// After retrieving CO2 data from the API
-// let CO2 = data.data[0].intensity.actual;
-calculateColor(CO2);
+// carbonIntensity comes from reading.intensity.forecast
+calculateColor(carbonIntensity);
 ```
 
 **This integration accomplishes:**
@@ -429,7 +428,7 @@ sequenceDiagram
 - **Build** everything with `npm run build`
 - **Reload** your extension in the browser (don't forget this step)
 - **Open** your extension and watch that icon change colors
-- **Check** how it responds to real carbon data from around the world
+- **Check** how it responds to real carbon data by changing the region to other postcode areas, such as `RG41` or `TF8`
 
 Now you'll know at a glance whether it's a good time for that load of laundry or if you should wait for cleaner energy. You've just built something genuinely useful and learned about browser performance along the way.
 
@@ -553,7 +552,7 @@ After completing this trilogy, you now have mastered:
 - **Browser Architecture**: Deep understanding of how extensions integrate with browser systems
 - **Performance Profiling**: Ability to identify and fix bottlenecks using developer tools
 - **Async Programming**: Modern JavaScript patterns for responsive, non-blocking operations
-- **API Integration**: External data fetching with authentication and error handling
+- **API Integration**: External data fetching and error handling
 - **Visual Design**: Dynamic UI updates and Canvas-based graphics generation
 - **Message Passing**: Inter-script communication in extension architectures
 - **User Experience**: Loading states, error handling, and intuitive interactions

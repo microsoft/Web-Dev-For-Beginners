@@ -1,0 +1,44 @@
+{
+  "$comment": "One entry per lesson. .github/workflows/lesson-ci.yml reads this file to decide what to run. See tests/README.md.",
+  "lessons": [
+    {
+      "id": "00-docsify-site",
+      "path": ".",
+      "type": "docsify",
+      "spec": "00-docsify-site.spec.ts",
+      "watch": ["index.html", "index.css", "_404.md", "*.md", "docs/**", "lesson-template/**", "sketchnotes/**", "teaching-files/**", "scripts/**", "package.json", "package-lock.json"],
+      "markdown": ["*.md", "docs/*.md", "lesson-template/**/*.md", "sketchnotes/**/*.md", "teaching-files/**/*.md"]
+    },
+    { "id": "01-getting-started", "path": "1-getting-started-lessons", "type": "content" },
+    { "id": "02-js-basics", "path": "2-js-basics", "type": "content" },
+    { "id": "03-terrarium", "path": "3-terrarium", "type": "static", "spec": "03-terrarium.spec.ts" },
+    { "id": "04-typing-game", "path": "4-typing-game", "type": "static", "spec": "04-typing-game.spec.ts" },
+    {
+      "id": "05-browser-extension",
+      "path": "5-browser-extension",
+      "type": "extension",
+      "spec": "05-browser-extension.spec.ts",
+      "packages": ["5-browser-extension/start", "5-browser-extension/solution"]
+    },
+    { "id": "06-space-game", "path": "6-space-game", "type": "static", "spec": "06-space-game.spec.ts" },
+    {
+      "id": "07-bank-project",
+      "path": "7-bank-project",
+      "type": "node-api",
+      "spec": "07-bank-project.spec.ts",
+      "packages": ["7-bank-project/api"]
+    },
+    { "id": "08-code-editor", "path": "8-code-editor", "type": "content" },
+    {
+      "id": "09-chat-project",
+      "path": "9-chat-project",
+      "type": "python",
+      "spec": "09-chat-project.spec.ts",
+      "pytest": "test_09_chat_project.py"
+    },
+    { "id": "10-ai-framework-project", "path": "10-ai-framework-project", "type": "python", "pytest": "test_10_ai_framework_project.py" },
+    { "id": "git-basics", "path": "Git-Basics", "type": "content" },
+    { "id": "quiz-app", "path": "quiz-app", "type": "vite", "spec": "quiz-app.spec.ts", "packages": ["quiz-app"] },
+    { "id": "memory-game", "path": "memory-game", "type": "next", "spec": "memory-game.spec.ts", "packages": ["memory-game"] }
+  ]
+}

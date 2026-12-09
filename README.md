@@ -38,14 +38,14 @@ Follow these steps to get started using these resources:
 > ```bash
 > git clone --filter=blob:none --sparse https://github.com/microsoft/Web-Dev-For-Beginners.git
 > cd Web-Dev-For-Beginners
-> git sparse-checkout set --no-cone '/*' '!translations' '!translated_images'
+> git sparse-checkout set --no-cone '/*' '!/translations/' '!/translated_images/'
 > ```
 >
 > **CMD (Windows):**
 > ```cmd
 > git clone --filter=blob:none --sparse https://github.com/microsoft/Web-Dev-For-Beginners.git
 > cd Web-Dev-For-Beginners
-> git sparse-checkout set --no-cone "/*" "!translations" "!translated_images"
+> git sparse-checkout set --no-cone "/*" "!/translations/" "!/translated_images/"
 > ```
 >
 > This gives you everything you need to complete the course with a much faster download.
@@ -53,7 +53,7 @@ Follow these steps to get started using these resources:
 
 **If you wish to have additional translations, the supported languages are listed here. [here](https://github.com/Azure/co-op-translator/blob/main/getting_started/supported-languages.md)**
 
-[![Open in Visual Studio Code](https://img.shields.io/static/v1?logo=visualstudiocode&label=&message=Open%20in%20Visual%20Studio%20Code&labelColor=2c2c32&color=007acc&logoColor=007acc)](https://open.vscode.dev/microsoft/Web-Dev-For-Beginners)
+[![Open in Visual Studio Code](https://img.shields.io/static/v1?logo=visualstudiocode&label=&message=Open%20in%20Visual%20Studio%20Code&labelColor=2c2c32&color=007acc&logoColor=007acc)](https://vscode.dev/github/microsoft/Web-Dev-For-Beginners)
 
 #### 🧑‍🎓 _Are you a student?_
 
@@ -141,7 +141,7 @@ Our recommendation is to use [Visual Studio Code](https://code.visualstudio.com/
 >  Recommended Visual Studio Code extensions:
 >
 > * [Live Server](https://marketplace.visualstudio.com/items?itemName=ritwickdey.LiveServer&WT.mc_id=academic-77807-sagibbon) - to preview HTML pages within Visual Studio Code
-> * [Copilot](https://marketplace.visualstudio.com/items?itemName=GitHub.copilot&WT.mc_id=academic-77807-sagibbon) - to help you write code faster
+> * [GitHub Copilot Chat](https://marketplace.visualstudio.com/items?itemName=GitHub.copilot-chat&WT.mc_id=academic-77807-sagibbon) - to help you write code faster
 
 ## 📂 Each lesson includes:
 
@@ -215,6 +215,14 @@ You can run this documentation offline by using [Docsify](https://docsify.js.org
 ## 📘 PDF
 
 A PDF of all of the lessons can be found [here](https://microsoft.github.io/Web-Dev-For-Beginners/pdf/readme.pdf).
+
+To build an up-to-date PDF yourself, run these commands in the root folder of this repo. The PDF is saved as `pdf/readme.pdf`.
+
+```bash
+npm ci
+npx playwright install chromium
+npm run convert
+```
 
 
 ## 🎒 Other Courses

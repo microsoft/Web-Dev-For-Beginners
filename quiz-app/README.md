@@ -1,10 +1,10 @@
 # Quiz app
 
-These quizzes are the pre- and post-lecture quizzes for the data science curriculum at https://aka.ms/webdev-beginners
+These quizzes are the pre- and post-lecture quizzes for the web development curriculum at https://aka.ms/webdev-beginners
 
 ## Adding a translated quiz set
 
-Add a quiz translation by creating matching quiz structures in the `assets/translations` folders. The canonical quizzes are in `assets/translations/en`. The quizzes are broken into several groupings. Make sure to align the numbering with the proper quiz section. There are 40 quizzes total in this curriculum, with the count starting at 0.
+Add a quiz translation by creating matching quiz structures in the `src/assets/locales` folder. The canonical quizzes are in `src/assets/locales/en.json`. The quizzes are broken into several groupings. Make sure to align the numbering with the proper quiz section. There are 48 quizzes total in this curriculum, numbered from 1, and each quiz has exactly 3 questions with one correct answer each.
 
   
 <details>
@@ -26,11 +26,11 @@ Add a quiz translation by creating matching quiz structures in the `assets/trans
                         "answerOptions": [
                             {
                                 "answerText": "Option 1 title",
-                                "isCorrect": true
+                                "isCorrect": "true"
                             },
                             {
                                 "answerText": "Option 2 title",
-                                "isCorrect": false
+                                "isCorrect": "false"
                             }
                         ]
                     }
@@ -42,11 +42,13 @@ Add a quiz translation by creating matching quiz structures in the `assets/trans
 ```
 </details>
 
-After editing the translations, edit the index.js file in the translation folder to import all the files following the conventions in `en`.
+> Write `isCorrect` as the string `"true"` or `"false"`, as in `en.json`. The app compares it with the string `"true"`.
 
-Edit the `index.js` file in `assets/translations` to import the new translated files. 
+After editing the translations, edit the index.js file in the `locales` folder to import all the files following the conventions in `en`.
 
-For example, if your translation JSON is in `ex.json`,  make 'ex' the localization key, then enter it as shown below to import it 
+Edit the `index.js` file in `assets/locales` to import the new translated files. 
+
+For example, if your translation JSON is in `ex.json`,  make 'ex' the localization key, then enter it as shown below to import it. Use the browser language code as the key (for example `fr` or `pt-BR`): the app picks the file that matches the browser language and falls back to English.
 
 <details>
 <summary>index.js</summary>
@@ -70,7 +72,7 @@ export default messages;
 ### Prerequisites
 
 - A GitHub account
-- [Node.js and Git](https://nodejs.org/)
+- [Node.js](https://nodejs.org/) 26 (the current Active LTS) or later, and [Git](https://git-scm.com/)
 
 ### Install & Setup
 
@@ -139,35 +141,37 @@ Once you are signed in on Azure through the link above, select a subscription an
 
     <details>
     <summary>Example Workflow File</summary>
-    Here’s an example of what the GitHub Actions workflow file might look like:
+
+    Here’s an example of what the GitHub Actions workflow file might look like. Azure generates the real file, so names and versions may differ.
+
+    ```yaml
     name: Azure Static Web Apps CI/CD
 
-    ```
     on:
-    push:
+      push:
         branches:
-        - main
-    pull_request:
+          - main
+      pull_request:
         types: [opened, synchronize, reopened, closed]
         branches:
-        - main
+          - main
 
     jobs:
-    build_and_deploy_job:
+      build_and_deploy_job:
         runs-on: ubuntu-latest
         name: Build and Deploy Job
         steps:
-        - uses: actions/checkout@v2
-        - name: Build And Deploy
+          - uses: actions/checkout@v7
+          - name: Build And Deploy
             id: builddeploy
             uses: Azure/static-web-apps-deploy@v1
             with:
-            azure_static_web_apps_api_token: ${{ secrets.AZURE_STATIC_WEB_APPS_API_TOKEN }}
-            repo_token: ${{ secrets.GITHUB_TOKEN }}
-            action: "upload"
-            app_location: "quiz-app" # App source code path
-            api_location: ""API source code path optional
-            output_location: "dist" #Built app content directory - optional
+              azure_static_web_apps_api_token: ${{ secrets.AZURE_STATIC_WEB_APPS_API_TOKEN }}
+              repo_token: ${{ secrets.GITHUB_TOKEN }}
+              action: "upload"
+              app_location: "quiz-app" # App source code path
+              api_location: "" # API source code path - optional
+              output_location: "dist" # Built app content directory - optional
     ```
 
     </details>
