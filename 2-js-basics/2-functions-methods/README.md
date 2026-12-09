@@ -21,7 +21,7 @@ journey
 ```
 
 ## Pre-Lecture Quiz
-[Pre-lecture quiz](https://ff-quizzes.netlify.app)
+[Pre-lecture quiz](https://ff-quizzes.netlify.app/web/quiz/9)
 
 Writing the same code repeatedly is one of programming's most common frustrations. Functions solve this problem by letting you package code into reusable blocks. Think of functions like the standardized parts that made Henry Ford's assembly line revolutionary – once you create a reliable component, you can use it wherever needed without rebuilding from scratch.
 
@@ -467,7 +467,7 @@ Use the Agent mode to complete the following challenge:
 Learn more about [agent mode](https://code.visualstudio.com/blogs/2025/02/24/introducing-copilot-agent-mode) here.
 
 ## Post-Lecture Quiz
-[Post-lecture quiz](https://ff-quizzes.netlify.app)
+[Post-lecture quiz](https://ff-quizzes.netlify.app/web/quiz/10)
 
 ## Review & Self Study
 

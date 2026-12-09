@@ -27,8 +27,8 @@ const db = {
 const app = express();
 app.use(bodyParser.urlencoded({ extended: true }));
 app.use(bodyParser.json());
+// cors() also answers the browser's preflight (OPTIONS) requests
 app.use(cors({ origin: /http:\/\/(127(\.\d){3}|localhost)/}));
-app.options('*', cors());
 
 // ***************************************************************************
 

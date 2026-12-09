@@ -34,4 +34,18 @@ const messages = {
   ["pt-BR"]: ptBr[0],
 };
 
+const normalize = (tag) => tag.toLowerCase().replace("-", "_");
+
+// Pick the quiz file for a browser locale such as "fr-FR" or "zh-CN".
+// Falls back to English when the language has no translation yet.
+export function getFileByLocale(locale) {
+  const wanted = normalize(locale || "en");
+  const keys = Object.keys(messages);
+  const key =
+    keys.find((k) => normalize(k) === wanted) ||
+    keys.find((k) => normalize(k).split("_")[0] === wanted.split("_")[0]) ||
+    "en";
+  return messages[key];
+}
+
 export default messages;

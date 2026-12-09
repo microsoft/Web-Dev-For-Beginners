@@ -356,3 +356,6 @@ MigrationBackup/
 
 # Mac-specific
 .DS_Store
+
+# Local secrets such as LLM_API_KEY (9-chat-project, 10-ai-framework-project)
+.env

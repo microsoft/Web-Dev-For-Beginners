@@ -21,7 +21,7 @@ journey
 ```
 
 ## Pre-Lecture Quiz
-[Pre-lecture quiz](https://ff-quizzes.netlify.app/web/)
+[Pre-lecture quiz](https://ff-quizzes.netlify.app/web/quiz/5)
 
 > The power of the Web is in its universality. Access by everyone regardless of disability is an essential aspect.
 >
@@ -1426,7 +1426,7 @@ Take this HTML and rewrite it to be as accessible as possible, given the strateg
 - Structured footer content with proper landmarks
 
 ## Post-Lecture Quiz
-[Post-lecture quiz](https://ff-quizzes.netlify.app/web/en/)
+[Post-lecture quiz](https://ff-quizzes.netlify.app/web/quiz/6)
 
 ## Review & Self Study
 
