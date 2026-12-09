@@ -1,0 +1,67 @@
+name: Curriculum build validation
+
+on:
+  pull_request:
+    paths:
+      - 'quiz-app/**'
+      - 'memory-game/**'
+      - '5-browser-extension/start/**'
+      - '5-browser-extension/solution/**'
+      - '.github/tests/build-output.test.mjs'
+      - '.github/workflows/curriculum-build-validation.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    name: ${{ matrix.name }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - name: Quiz production build
+            directory: quiz-app
+            kind: html
+            entry: dist/index.html
+          - name: Memory game production build
+            directory: memory-game
+            kind: next
+            entry: .next/BUILD_ID
+          - name: Browser extension starter build
+            directory: 5-browser-extension/start
+            kind: javascript
+            entry: dist/main.js
+          - name: Browser extension solution build
+            directory: 5-browser-extension/solution
+            kind: javascript
+            entry: dist/main.js
+    defaults:
+      run:
+        working-directory: ${{ matrix.directory }}
+    env:
+      CI: 'true'
+      NEXT_TELEMETRY_DISABLED: '1'
+      BUILD_KIND: ${{ matrix.kind }}
+      BUILD_ENTRY: ${{ matrix.entry }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: '22.23.5'
+          package-manager-cache: false
+      - name: Record runtime
+        run: node --version && npm --version
+      - name: Install the exact locked dependency graph
+        run: npm ci --no-audit --fund=false
+      - name: Remove only the compiled entry, preserving extension static files
+        run: |
+          node --input-type=module -e 'import { rmSync } from "node:fs"; rmSync(process.env.BUILD_ENTRY, { force: true });'
+      - name: Build the application
+        run: npm run build
+      - name: Validate the generated build
+        run: node --test "$GITHUB_WORKSPACE/.github/tests/build-output.test.mjs"
