@@ -213,11 +213,12 @@ Azure Static Web Apps configuration:
 ### Documentation PDF Generation
 
 ```bash
-npm install                    # Install docsify-to-pdf
-npm run convert               # Generate PDF from docs
+npm ci                            # Install marked and Playwright
+npx playwright install chromium   # Download the browser that prints the PDF
+npm run convert                   # Write pdf/readme.pdf (add -- --out <file> for another path)
 ```
 
-Note: docsify-to-pdf has not been released since 2020 and installs Puppeteer 1.x with an old Chromium, which accounts for most of the root `npm audit` findings.
+`scripts/build-pdf.mjs` converts the lessons listed in `docs/_sidebar.md` with marked, in sidebar order, and prints them with Playwright's Chromium. Lesson images are embedded from disk and links to other repository files point to GitHub. Mermaid diagrams stay as code blocks, as on the Docsify site. The root `package.json` pins the same Playwright version as `tests/package.json` so both share one Chromium download. Lesson CI builds the PDF whenever the root site changes.
 
 ### Docsify Documentation
 

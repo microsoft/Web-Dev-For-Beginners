@@ -6,7 +6,7 @@
       "path": ".",
       "type": "docsify",
       "spec": "00-docsify-site.spec.ts",
-      "watch": ["index.html", "index.css", "_404.md", "*.md", "docs/**", "lesson-template/**", "sketchnotes/**", "teaching-files/**", "package.json", "package-lock.json"],
+      "watch": ["index.html", "index.css", "_404.md", "*.md", "docs/**", "lesson-template/**", "sketchnotes/**", "teaching-files/**", "scripts/**", "package.json", "package-lock.json"],
       "markdown": ["*.md", "docs/*.md", "lesson-template/**/*.md", "sketchnotes/**/*.md", "teaching-files/**/*.md"]
     },
     { "id": "01-getting-started", "path": "1-getting-started-lessons", "type": "content" },

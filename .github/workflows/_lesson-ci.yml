@@ -140,9 +140,8 @@ jobs:
         if: inputs.packages != '' || inputs.type == 'docsify' || inputs.type == 'python'
         run: |
           case "$LESSON_TYPE" in
-            # Root site: prove the lockfile installs. Scripts are skipped because
-            # docsify-to-pdf pulls in Puppeteer 1.x, which downloads an old Chromium.
-            docsify) npm ci --ignore-scripts ;;
+            # Root site: marked and Playwright for the lessons PDF (scripts/build-pdf.mjs).
+            docsify) npm ci ;;
             python) python -m pip install -r tests/python/requirements.txt ;;
           esac
           for pkg in $PACKAGES; do
@@ -188,6 +187,13 @@ jobs:
         working-directory: tests
         run: npx playwright install --with-deps chromium
 
+      # Uses the Chromium installed above: the root package.json pins the same
+      # Playwright version as tests/package.json.
+      - name: Build the lessons PDF
+        id: pdf
+        if: inputs.type == 'docsify'
+        run: npm run convert -- --out "$RUNNER_TEMP/readme.pdf"
+
       - name: Browser tests (Playwright)
         id: e2e
         if: inputs.spec != ''
@@ -229,7 +235,7 @@ jobs:
           S_LINKS: ${{ steps.links.outcome }}
           S_INSTALL: ${{ steps.install.outcome }}
           S_LINT: ${{ steps.lint.outcome }}
-          S_BUILD: ${{ steps.build.outcome }}
+          S_BUILD: ${{ inputs.type == 'docsify' && steps.pdf.outcome || steps.build.outcome }}
           S_UNIT: ${{ steps.unit.outcome }}
           S_E2E: ${{ steps.e2e.outcome }}
           S_LIVE: ${{ steps.live.outcome }}

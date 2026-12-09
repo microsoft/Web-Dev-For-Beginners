@@ -216,6 +216,14 @@ You can run this documentation offline by using [Docsify](https://docsify.js.org
 
 A PDF of all of the lessons can be found [here](https://microsoft.github.io/Web-Dev-For-Beginners/pdf/readme.pdf).
 
+To build an up-to-date PDF yourself, run these commands in the root folder of this repo. The PDF is saved as `pdf/readme.pdf`.
+
+```bash
+npm ci
+npx playwright install chromium
+npm run convert
+```
+
 
 ## 🎒 Other Courses
 

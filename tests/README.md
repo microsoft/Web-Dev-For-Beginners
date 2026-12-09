@@ -105,7 +105,7 @@ On Windows PowerShell, run `$env:LIVE_NETWORK = "1"` first, then `npx playwright
    |---|---|---|---|---|---|
    | `content` (no code) | | | | | |
    | `static` (HTML, CSS, JS) | | | | | ✓ |
-   | `docsify` (the site) | `npm ci` at the root | | | | ✓ |
+   | `docsify` (the site) | `npm ci` at the root | | `npm run convert` (the lessons PDF) | | ✓ |
    | `extension` | `npm ci` in each of `packages` | | `npm run build` | | ✓ |
    | `node-api` | `npm ci` in each of `packages` | `eslint .` | | `npm test` | ✓ |
    | `vite`, `next` | `npm ci` in each of `packages` | `eslint .` | `npm run build` | | ✓ |
