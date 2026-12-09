@@ -18,10 +18,10 @@ const nodeModules = path.resolve(import.meta.dirname, '..', 'node_modules');
 const live = process.env.LIVE_NETWORK === '1';
 
 // CDN URL -> npm package installed under an exact-version alias in tests/package.json
-// (for example "cdn-font-awesome-6.4.2": "npm:@fortawesome/fontawesome-free@6.4.2").
+// (for example "cdn-font-awesome-7.3.1": "npm:@fortawesome/fontawesome-free@7.3.1").
 // If a lesson moves to a new CDN version, add a matching alias there.
 const mirrors: Array<[RegExp, (m: RegExpMatchArray) => string]> = [
-  [/^https:\/\/cdnjs\.cloudflare\.com\/ajax\/libs\/font-awesome\/([\d.]+)\/([^?#]+)/, (m) => path.join(nodeModules, `cdn-font-awesome-${m[1]}`, m[2])],
+  [/^https:\/\/cdn\.jsdelivr\.net\/npm\/@fortawesome\/fontawesome-free@([\d.]+)\/([^?#]+)/, (m) => path.join(nodeModules, `cdn-font-awesome-${m[1]}`, m[2])],
   [/^https:\/\/cdn\.jsdelivr\.net\/npm\/(docsify|docsify-themeable)@([\d.]+)\/([^?#]+)/, (m) => path.join(nodeModules, `cdn-${m[1]}-${m[2]}`, m[3])],
 ];
 

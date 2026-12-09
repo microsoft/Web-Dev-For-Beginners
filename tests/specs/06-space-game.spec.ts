@@ -19,7 +19,8 @@ test.describe('6-space-game', () => {
     await openLesson(page, `${base}/2-drawing-to-canvas/solution/index.html`);
     await expectCanvasDrawn(page);
     // The power-up star is drawn with the Font Awesome solid font.
-    expect(await page.evaluate(`document.fonts.check('900 38px "Font Awesome 6 Free"')`)).toBe(true);
+    await expect.poll(() => page.evaluate(async () =>
+      (await document.fonts.load('900 38px "Font Awesome 7 Free"', '\uf005')).length)).toBeGreaterThan(0);
   });
 
   for (const lesson of subLessons.slice(1)) {
