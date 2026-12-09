@@ -157,7 +157,11 @@ jobs:
           # eslint directly: quiz-app's "lint" script adds --fix, which would hide problems.
           for pkg in $PACKAGES; do
             echo "::group::eslint in $pkg"
-            (cd "$pkg" && npx --no-install eslint .)
+            if [ "$LESSON_TYPE" = node-api ]; then
+              (cd "$pkg" && npm run lint)
+            else
+              (cd "$pkg" && npx --no-install eslint .)
+            fi
             echo "::endgroup::"
           done
 
@@ -193,6 +197,15 @@ jobs:
         id: pdf
         if: inputs.type == 'docsify'
         run: npm run convert -- --out "$RUNNER_TEMP/readme.pdf"
+
+      - name: Save the current English lessons PDF
+        if: inputs.type == 'docsify'
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: english-course-pdf
+          path: ${{ runner.temp }}/readme.pdf
+          if-no-files-found: error
+          retention-days: 30
 
       - name: Browser tests (Playwright)
         id: e2e

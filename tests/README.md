@@ -84,12 +84,8 @@ On Windows PowerShell, run `$env:LIVE_NETWORK = "1"` first, then `npx playwright
 
 ### Working offline
 
-- CDN files (Font Awesome, docsify) are served from `node_modules`, so the browser tests do not need the internet. Each CDN version a lesson loads needs a matching alias in `package.json`, for example `"cdn-font-awesome-6.4.2": "npm:@fortawesome/fontawesome-free@6.4.2"`. Dependabot ignores these aliases on purpose: update them together with the lesson's HTML.
-- `npm run build` in `memory-game` downloads Google Fonts. Without internet, point Next.js at the bundled fake font:
-
-  ```bash
-  NEXT_FONT_GOOGLE_MOCKED_RESPONSES="$PWD/tests/helpers/next-font-google-mock.cjs" npm run build --prefix memory-game
-  ```
+- CDN files (Font Awesome, docsify) are served from `node_modules`, so the browser tests do not need the internet. Each CDN version a lesson loads needs a matching alias in `package.json`, for example `"cdn-font-awesome-7.3.1": "npm:@fortawesome/fontawesome-free@7.3.1"`. Dependabot ignores these aliases on purpose: update them together with the lesson's HTML and integrity hash.
+- The memory game uses system fonts, so `npm run build` needs no font download after `npm ci`.
 
 ## Add a test for a new lesson
 
@@ -107,7 +103,7 @@ On Windows PowerShell, run `$env:LIVE_NETWORK = "1"` first, then `npx playwright
    | `static` (HTML, CSS, JS) | | | | | ✓ |
    | `docsify` (the site) | `npm ci` at the root | | `npm run convert` (the lessons PDF) | | ✓ |
    | `extension` | `npm ci` in each of `packages` | | `npm run build` | | ✓ |
-   | `node-api` | `npm ci` in each of `packages` | `eslint .` | | `npm test` | ✓ |
+   | `node-api` | `npm ci` in each of `packages` | `npm run lint` (ESLint and Prettier) | | `npm test` | ✓ |
    | `vite`, `next` | `npm ci` in each of `packages` | `eslint .` | `npm run build` | | ✓ |
    | `python` | `pip install -r tests/python/requirements.txt` | | | `pytest` file in `pytest` | if `spec` is set |
 
@@ -115,6 +111,6 @@ On Windows PowerShell, run `$env:LIVE_NETWORK = "1"` first, then `npx playwright
 
 2. Write `specs/11-my-lesson.spec.ts`. Import `test` and `expect` from `../helpers/fixtures`: the fixture fails the test on any uncaught error or console error, and serves CDN files locally. Check that the page loads and that the main thing the lesson builds works. Copy the closest existing spec as a starting point.
 
-3. Add `'11-my-lesson/**'` to both `paths` lists in [`lesson-ci.yml`](../.github/workflows/lesson-ci.yml), so pull requests that change the lesson start the workflow.
+3. Add `'11-my-lesson/**'` to the push `paths` list in [`lesson-ci.yml`](../.github/workflows/lesson-ci.yml). All PRs start the workflow; the manifest selects only affected lessons, and an unrelated or translation-only PR still gets a **CI summary**.
 
 4. Run the new spec locally, then open your pull request. The **CI summary** table shows your lesson.

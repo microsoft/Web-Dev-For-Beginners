@@ -48,6 +48,12 @@ if (process.env.CHANGES_RESULT && process.env.CHANGES_RESULT !== 'success') {
   lines.push('', `${matrix.length - failed} of ${matrix.length} lessons passed. "—" means the step does not apply to that lesson.`);
 }
 
+for (const [label, result] of [['Native backends', process.env.NATIVE_RESULT], ['Course dev container', process.env.CONTAINER_RESULT]]) {
+  if (!result || result === 'skipped') continue;
+  lines.push('', `${label}: ${result}`);
+  if (result !== 'success') failed++;
+}
+
 const text = `${lines.join('\n')}\n`;
 process.stdout.write(text);
 if (process.env.GITHUB_STEP_SUMMARY) fs.appendFileSync(process.env.GITHUB_STEP_SUMMARY, text);
