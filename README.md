@@ -38,14 +38,14 @@ Follow these steps to get started using these resources:
 > ```bash
 > git clone --filter=blob:none --sparse https://github.com/microsoft/Web-Dev-For-Beginners.git
 > cd Web-Dev-For-Beginners
-> git sparse-checkout set --no-cone '/*' '!translations' '!translated_images'
+> git sparse-checkout set --no-cone '/*' '!/translations/' '!/translated_images/'
 > ```
 >
 > **CMD (Windows):**
 > ```cmd
 > git clone --filter=blob:none --sparse https://github.com/microsoft/Web-Dev-For-Beginners.git
 > cd Web-Dev-For-Beginners
-> git sparse-checkout set --no-cone "/*" "!translations" "!translated_images"
+> git sparse-checkout set --no-cone "/*" "!/translations/" "!/translated_images/"
 > ```
 >
 > This gives you everything you need to complete the course with a much faster download.
