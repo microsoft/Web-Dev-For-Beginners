@@ -66,7 +66,8 @@ function formatDate(dateStr) {
 // ---------------------------------------------------------------------------
 
 function safeParse(json, fallback) {
-  try { return JSON.parse(json); } catch { return fallback; }
+  // JSON.parse(null) returns null, so also fall back when nothing is stored yet
+  try { return JSON.parse(json) ?? fallback; } catch { return fallback; }
 }
 
 function getAccounts() {
