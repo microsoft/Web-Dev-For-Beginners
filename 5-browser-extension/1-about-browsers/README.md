@@ -431,7 +431,7 @@ In this lesson you learned a little about the history of the web browser; take t
 
 [The History of Web Browsers](https://www.mozilla.org/firefox/browsers/browser-history/)
 
-[The birth of the Web at CERN](https://home.cern/science/computing/birth-web)
+[How the World Wide Web began and how it works](https://developer.mozilla.org/en-US/docs/Glossary/World_Wide_Web)
 
 [An interview with Tim Berners-Lee](https://www.theguardian.com/technology/2019/mar/12/tim-berners-lee-on-30-years-of-the-web-if-we-dream-a-little-we-can-get-the-web-we-want)
 
