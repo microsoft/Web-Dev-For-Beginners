@@ -17,11 +17,12 @@
 | Browser tests (Playwright, Chromium) | none | 36, all passing |
 | Python tests with the LLM mocked | none | 10 passing, 4 live tests that skip cleanly without secrets |
 | npm audit findings in learner packages (extension start and solution, bank API, quiz-app, memory-game) | 56 (0 low, 26 moderate, 24 high, 6 critical) | 0 |
-| Workflows with an explicit `permissions` block | 3 / 5 | 6 / 6 |
+| Workflows with an explicit `permissions` block | 3 / 5 | 5 / 5 |
 | Hand-written workflows using actions on deprecated Node runtimes (node12, node16, node20) | 4 / 4 | 0 / 5 |
-| Workflows with every action pinned to a full SHA | 5 / 5 | 6 / 6 |
+| Workflows with every action pinned to a full SHA | 5 / 5 | 5 / 5 |
 
 - **Fixed:** 11 of the 15 runnable units had at least one bug that stopped them from installing, rendering or working. They're listed in [Per-sample results](#per-sample-results). Each fix is a separate commit and is covered by a test in `tests/`.
+- **Removed:** the never-triggered Azure deployment and the broken daily repository-status automation. The latter's generated workflow and Markdown source were both removed; it provided no lesson checks. See [Workflow inventory](#workflow-inventory) for failure evidence and the reason for removal.
 - **Still failing:** no unit fails its checks. Two lessons depend on retired external services: GitHub Models (lessons 9 and 10) and the CO2 Signal API (lesson 5). The code is correct, but a learner can't get a real answer until a maintainer picks a replacement. Their tests mock those services. See [Open issues](#open-issues-needing-a-maintainer-decision).
 
 ### How this was validated
@@ -117,10 +118,20 @@ The 7-bank-project sub-lessons 1–4 and the 5-browser-extension lessons 1–3 a
 | `lock.yml` | Locks closed issues | `OSDKDev/lock-issues` v1.1 (node12 runtime, unmaintained) → `gh issue lock` with the preinstalled GitHub CLI | was none (repository default) → top-level `{}`, job `issues: write` | **Fixed** |
 | `stale.yml` | Marks stale issues and PRs | actions/stale v6.0.1 (node16) → v11.0.0 (node24) | was job-level only → top-level `{}`, job `issues`/`pull-requests: write` | **Fixed** |
 | `azure-static-web-apps-ashy-river-0debb7803.yml` | Deploy quiz-app to Azure SWA | — | had none | **Removed.** Its only trigger was `workflow_dispatch`, but its job's `if` required a `push` or `pull_request` event, so it could never run (0 runs ever). It also used checkout v3. Lesson CI now builds and tests quiz-app. |
-| `daily-repo-status.lock.yml` / `.md` | gh-aw agentic daily status issue | none (generated file; edit `.md` and recompile with `gh aw compile`) | top-level `{}` | **Unchanged, failing daily.** Latest runs fail because "The action 'Execute GitHub Copilot CLI' has timed out after 20 minutes" ([run 48169467772](https://github.com/microsoft/Web-Dev-For-Beginners/actions/runs/48169467772), 2026-12-08). actionlint reports one shellcheck note. |
+| `daily-repo-status.lock.yml` / `.md` | gh-aw agentic daily status issue; daily schedule and manual dispatch, no path filters; activation, agent, detection, safe_outputs and conclusion jobs | Removed the generated workflow and its source, including its deprecated Node 20 download-artifact action | was top-level `{}`, agent read permissions, safe outputs `issues: write`, and conclusion `discussions`/`issues`/`pull-requests: write` → removed | **Removed.** [Run 48169467772](https://github.com/microsoft/Web-Dev-For-Beginners/actions/runs/48169467772) failed on 2026-12-08: "The action 'Execute GitHub Copilot CLI' has timed out after 20 minutes", followed by a missing `agent-output` artifact. This optional reporting workflow supplied no lesson build or test coverage. |
 | `.github/dependabot.yml` | Weekly updates | **Added:** github-actions; npm for `/`, the extension `start` and `solution`, bank `api`, `memory-game`, `quiz-app` and `tests` (minor and patch grouped; CDN aliases and docsify majors ignored); pip for `tests/python`; devcontainers. 7-day cooldown. | n/a | **Added** |
 
 All workflows pass actionlint 1.7.12 with shellcheck.
+
+### Why the daily status automation was removed
+
+The upstream run linked above was rechecked on 2026-12-09. It failed after 21 minutes 58 seconds, with a 20-minute Copilot CLI timeout and a downstream missing-artifact error. It also reported invalid checkout `depth` inputs and a deprecated Node 20 action. Its purpose was to create an AI-written status issue, not to validate curriculum content.
+
+Both `.github/workflows/daily-repo-status.lock.yml` and `.github/workflows/daily-repo-status.md` are removed. Keeping the Markdown source would allow a later `gh aw compile` to regenerate the broken schedule. Removal stops recurring failures without guessing at a longer timeout, requiring `COPILOT_GITHUB_TOKEN`, or replacing the reporting feature with an unverified implementation. Lesson CI and the link, stale and issue-lock workflows remain.
+
+After removal, all five remaining workflow definitions passed actionlint with shellcheck, the report passed markdownlint, and a search of `.github/workflows` found no remaining references to the deleted automation. No learner code or translation files changed in this repair.
+
+This is a removal, not a passing repair of the old workflow. Historical failed runs remain visible, and the upstream daily schedule continues until the removal is merged into `main`. No default branch was pushed or repository workflow setting changed. Reintroducing optional AI status reports should be a separate, validated maintenance change.
 
 ## Version table
 
@@ -263,6 +274,7 @@ CI runs on `ubuntu-latest` only. A Windows and macOS matrix for the setup-heavy 
 | lock.yml | **no block** (repository default token) | top `{}`; job `issues: write` |
 | stale.yml | job `issues`, `pull-requests: write` | top `{}`; job unchanged |
 | SWA deploy | **no block** | removed |
+| daily-repo-status | top `{}`; agent read permissions; safe outputs `issues: write`; conclusion `discussions`/`issues`/`pull-requests: write` | generated workflow and source removed, including their Copilot secret dependency and write permissions |
 | lesson-ci.yml / _lesson-ci.yml | — | `contents: read` (+ `pull-requests: read` for paths-filter) |
 
 Other hardening:
@@ -300,18 +312,17 @@ Ranked by learner impact.
 | 3 | **The co-op-translator README block reintroduces a sparse-checkout bug.** The unanchored pattern `!translations` also excludes `quiz-app/src/assets/translations` (the quiz questions) and the lesson-level translation folders. Fixed in `README.md` (`'!/translations/' '!/translated_images/'`), but the block is generated from Azure/co-op-translator `src/co_op_translator/templates/languages_table.md`. | Anyone using the README's "clone without translations" command gets a quiz-app that fails to build. The next translator run will undo the fix. | Fix the template upstream in Azure/co-op-translator. |
 | 4 | **Bank project solution.** It stores accounts in `localStorage` while lessons 2–4 build against the API, and the logo uses `fa-squirrel`, a Font Awesome Pro icon that renders as nothing. | Confusing when learners compare their work with the solution; the icon is missing. | Decide whether the solution should call the API. Replace the icon with a free one. |
 | 5 | **Incomplete READMEs.** `10-ai-framework-project/solution/README.md` is empty. The `6-space-game/solution/README.md` is a placeholder. `memory-game/README.md` is the create-next-app boilerplate (no lesson link or Node version). The typing-game README file names don't match the code. | Learners lack guidance. | Write the missing content. |
-| 6 | **`daily-repo-status` fails every day.** The Copilot CLI step times out after 20 min. | Noise in Actions; no status issue. | Raise the timeout or trim the prompt in `.github/workflows/daily-repo-status.md` and recompile with `gh aw compile`, or disable it. |
-| 7 | **docsify-to-pdf 0.0.5 is unmaintained.** It causes all 17 root npm audit findings. | Maintainers only. | Drop the PDF build or replace it, for example with a Playwright print script. |
-| 8 | **Major upgrades available:** docsify 5.1.0 (site uses 4.13.1) and Font Awesome 7.3.1 (lessons use 6.x). | None today; class names and plugins change. | Upgrade in a dedicated PR with screenshots. The docsify spec covers the site. |
-| 9 | **quiz-app details.** `fa.json` (Persian) is valid now but not wired into `translations/index.js`, which needs an RTL decision. All 15 locales are bundled eagerly (chunk warning). The `?loc=` query parameter is read but unused, and a `console.log` is left in. | Minor. | Wire up `fa` with `dir="rtl"`, lazy-load the locales, and remove the dead code. |
-| 10 | **memory-game.** `next dev` 16.5 writes `memory-game/AGENTS.md`. `next build` warns about the inferred workspace root (the root `package-lock.json`). ESLint 10 is blocked by eslint-plugin-react, -import and -jsx-a11y peer ranges. | Minor; an unexpected file appears for learners. | Set `turbopack.root`, then gitignore or commit the generated file. Revisit ESLint 10 when the plugins support it. |
-| 11 | **Python setup docs.** The required Python version isn't stated, and `python` is `python3` on many macOS and Linux systems. | Setup friction. | State "Python 3.12 or newer" (CI uses 3.15) and show `python3`. Consider a `windows-latest` / `macos-latest` matrix for lessons 7 API, 9 and 10. |
-| 12 | **Old link domains:** channel9 (2) and docs.microsoft.com (21). | Two dead links; the rest redirect. | Update them to learn.microsoft.com. |
-| 13 | **Bank API `prettier --check` fails** on `server.js` and `server.test.js` (pre-existing). | None for learners. | Run `npm run format` once, then add `prettier --check` to `npm run lint`. |
-| 14 | **The extension `npm test` is npm's placeholder** (`echo "Error: no test specified" && exit 1`). | Learners who run it see an error. | Remove the script or point it at a real check. |
-| 15 | **lite-server 2.6.1** (last release 2020) is suggested in the bank READMEs. | Works, but unmaintained. | Suggest `npx http-server` or the Live Server extension (already in the dev container). |
-| 16 | **Markdown rules MD001 and MD023 are off** in `tests/.markdownlint-cli2.jsonc` (heading levels; headings inside list items). | Style only. | Enable them after a clean-up PR. |
-| 17 | **Repository settings.** | — | Make **CI summary** the required status check for `main`. Allow Dependabot. Run `links.yml` once by hand. |
+| 6 | **docsify-to-pdf 0.0.5 is unmaintained.** It causes all 17 root npm audit findings. | Maintainers only. | Drop the PDF build or replace it, for example with a Playwright print script. |
+| 7 | **Major upgrades available:** docsify 5.1.0 (site uses 4.13.1) and Font Awesome 7.3.1 (lessons use 6.x). | None today; class names and plugins change. | Upgrade in a dedicated PR with screenshots. The docsify spec covers the site. |
+| 8 | **quiz-app details.** `fa.json` (Persian) is valid now but not wired into `translations/index.js`, which needs an RTL decision. All 15 locales are bundled eagerly (chunk warning). The `?loc=` query parameter is read but unused, and a `console.log` is left in. | Minor. | Wire up `fa` with `dir="rtl"`, lazy-load the locales, and remove the dead code. |
+| 9 | **memory-game.** `next dev` 16.5 writes `memory-game/AGENTS.md`. `next build` warns about the inferred workspace root (the root `package-lock.json`). ESLint 10 is blocked by eslint-plugin-react, -import and -jsx-a11y peer ranges. | Minor; an unexpected file appears for learners. | Set `turbopack.root`, then gitignore or commit the generated file. Revisit ESLint 10 when the plugins support it. |
+| 10 | **Python setup docs.** The required Python version isn't stated, and `python` is `python3` on many macOS and Linux systems. | Setup friction. | State "Python 3.12 or newer" (CI uses 3.15) and show `python3`. Consider a `windows-latest` / `macos-latest` matrix for lessons 7 API, 9 and 10. |
+| 11 | **Old link domains:** channel9 (2) and docs.microsoft.com (21). | Two dead links; the rest redirect. | Update them to learn.microsoft.com. |
+| 12 | **Bank API `prettier --check` fails** on `server.js` and `server.test.js` (pre-existing). | None for learners. | Run `npm run format` once, then add `prettier --check` to `npm run lint`. |
+| 13 | **The extension `npm test` is npm's placeholder** (`echo "Error: no test specified" && exit 1`). | Learners who run it see an error. | Remove the script or point it at a real check. |
+| 14 | **lite-server 2.6.1** (last release 2020) is suggested in the bank READMEs. | Works, but unmaintained. | Suggest `npx http-server` or the Live Server extension (already in the dev container). |
+| 15 | **Markdown rules MD001 and MD023 are off** in `tests/.markdownlint-cli2.jsonc` (heading levels; headings inside list items). | Style only. | Enable them after a clean-up PR. |
+| 16 | **Repository settings.** | — | Make **CI summary** the required status check for `main`. Allow Dependabot. Run `links.yml` once by hand. |
 
 ### Notes for contributors using act
 
@@ -350,4 +361,5 @@ act v0.2.99 has three issues with these workflows. None of them happen on GitHub
 | `da0cb08b` fix(readme) | sparse-checkout patterns |
 | `f0608119` ci(quiz-app) | run CI when quiz data changes |
 | `c901322e` docs(3-terrarium) | Windows command |
-| (this file) docs | validation report |
+| `98bdebb7` docs | validation report |
+| (this revision) ci(daily-repo-status) | remove the broken daily reporting workflow and its source; document failure evidence and removal |
