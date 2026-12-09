@@ -9,3 +9,46 @@ updates:
       interval: "weekly"
     cooldown:
       default-days: 7
+
+  # Lesson projects, the docsify site and the test harness. Lesson CI
+  # (.github/workflows/lesson-ci.yml) builds and tests each update.
+  - package-ecosystem: "npm"
+    directories:
+      - "/"
+      - "/5-browser-extension/start"
+      - "/5-browser-extension/solution"
+      - "/7-bank-project/api"
+      - "/memory-game"
+      - "/quiz-app"
+      - "/tests"
+    groups:
+      npm-minor-and-patch:
+        update-types: ["minor", "patch"]
+    ignore:
+      # tests/package.json mirrors the exact CDN versions the lesson HTML loads
+      # ("cdn-<name>-<version>" aliases). Update those together with the lesson.
+      - dependency-name: "cdn-*"
+      - dependency-name: "docsify"
+      - dependency-name: "docsify-themeable"
+      - dependency-name: "@fortawesome/fontawesome-free"
+    schedule:
+      interval: "weekly"
+    cooldown:
+      default-days: 7
+
+  - package-ecosystem: "pip"
+    directory: "/tests/python"
+    groups:
+      python:
+        patterns: ["*"]
+    schedule:
+      interval: "weekly"
+    cooldown:
+      default-days: 7
+
+  - package-ecosystem: "devcontainers"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+    cooldown:
+      default-days: 7

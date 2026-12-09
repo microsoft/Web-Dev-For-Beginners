@@ -1,6 +1,6 @@
 const express = require('express');
 const bodyParser = require('body-parser');
-const cors = require('cors')
+const cors = require('cors');
 const crypto = require('crypto');
 const pkg = require('./package.json');
 
@@ -18,17 +18,17 @@ const db = {
     transactions: [
       { id: '1', date: '2020-10-01', object: 'Pocket money', amount: 50 },
       { id: '2', date: '2020-10-03', object: 'Book', amount: -10 },
-      { id: '3', date: '2020-10-04', object: 'Sandwich', amount: -5 }
+      { id: '3', date: '2020-10-04', object: 'Sandwich', amount: -5 },
     ],
-  }
+  },
 };
 
 // Create the Express app & setup middlewares
 const app = express();
 app.use(bodyParser.urlencoded({ extended: true }));
 app.use(bodyParser.json());
-app.use(cors({ origin: /http:\/\/(127(\.\d){3}|localhost)/}));
-app.options('*', cors());
+// cors() also answers the browser's preflight (OPTIONS) requests
+app.use(cors({ origin: /http:\/\/(127(\.\d){3}|localhost)/ }));
 
 // ***************************************************************************
 
@@ -59,7 +59,7 @@ router.post('/accounts', (req, res) => {
   if (balance && typeof balance !== 'number') {
     balance = parseFloat(balance);
     if (isNaN(balance)) {
-      return res.status(400).json({ error: 'Balance must be a number' });  
+      return res.status(400).json({ error: 'Balance must be a number' });
     }
   }
 
@@ -172,7 +172,7 @@ router.delete('/accounts/:user/transactions/:id', (req, res) => {
   }
 
   const transactionIndex = account.transactions.findIndex(
-    (transaction) => transaction.id === req.params.id
+    (transaction) => transaction.id === req.params.id,
   );
 
   // Check if transaction exists

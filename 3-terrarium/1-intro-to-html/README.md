@@ -95,6 +95,8 @@ code index.html
 - **Creates** an empty `index.html` file
 - **Opens** the file in Visual Studio Code for editing
 
+> On Windows, `touch` isn't available in PowerShell or Command Prompt. Use `New-Item index.html` in PowerShell, or `type nul > index.html` in Command Prompt.
+
 > 💡 **Pro Tip**: The filename `index.html` is special in web development. When someone visits a website, browsers automatically look for `index.html` as the default page to display. This means a URL like `https://mysite.com/projects/` will automatically serve the `index.html` file from the `projects` folder without needing to specify the filename in the URL.
 
 ## Understanding HTML Document Structure
@@ -482,7 +484,7 @@ HTML has been the foundation of the web for over 30 years, evolving from a simpl
    - Learn about ARIA attributes for enhanced accessibility
 
 3. **Modern Web Development**
-   - Explore [building responsive websites](https://docs.microsoft.com/learn/modules/build-simple-website/?WT.mc_id=academic-77807-sagibbon) on Microsoft Learn
+   - Explore [building responsive websites](https://learn.microsoft.com/training/modules/build-simple-website/?WT.mc_id=academic-77807-sagibbon) on Microsoft Learn
    - Understand how HTML integrates with CSS and JavaScript
    - Learn about web performance and SEO best practices
 

@@ -35,7 +35,7 @@ By the end of this lesson, you'll understand how to accomplish complex data task
 
 > 🎥 Click the images above for videos about arrays and loops.
 
-> You can take this lesson on [Microsoft Learn](https://docs.microsoft.com/learn/modules/web-development-101-arrays/?WT.mc_id=academic-77807-sagibbon)!
+> You can take this lesson on [Microsoft Learn](https://learn.microsoft.com/training/modules/web-development-101-arrays/?WT.mc_id=academic-77807-sagibbon)!
 
 ```mermaid
 mindmap
@@ -492,7 +492,7 @@ prices.forEach(price => console.log(`Price: $${price}`));
 - **Cannot** be stopped early (unlike traditional loops)
 - **Returns** undefined (doesn't create a new array)
 
-✅ Why would you choose a for loop vs. a while loop? 17K viewers had the same question on StackOverflow, and some of the opinions [might be interesting to you](https://stackoverflow.com/questions/39969145/while-loops-vs-for-loops-in-javascript).
+✅ When would you choose a `for` loop instead of a `while` loop? Compare the two examples in [MDN's guide to loops and iteration](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Loops_and_iteration). Which would you choose to visit every item in an array?
 
 ### 🎨 **Modern Loop Syntax Check: Embracing ES6+**
 

@@ -7,7 +7,7 @@
   "scripts": {
     "start": "node server.js",
     "test": "node server.test.js",
-    "lint": "eslint",
+    "lint": "eslint . && prettier --single-quote --check \"*.js\"",
     "format": "prettier --single-quote --write *.js"
   },
   "keywords": [],
@@ -17,15 +17,17 @@
   },
   "license": "MIT",
   "devDependencies": {
-    "eslint": "^7.5.0",
-    "prettier": "^2.0.5"
+    "@eslint/js": "^10.0.1",
+    "eslint": "^10.16.0",
+    "globals": "^17.15.0",
+    "prettier": "^3.10.2"
   },
   "dependencies": {
-    "body-parser": "^1.20.3",
-    "cors": "^2.8.5",
-    "express": "^4.21.2"
+    "body-parser": "^2.4.0",
+    "cors": "^2.8.6",
+    "express": "^5.3.0"
   },
   "engines": {
-    "node": ">=10"
+    "node": ">=26"
   }
 }

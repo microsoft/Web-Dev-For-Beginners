@@ -8,7 +8,7 @@
 
 </style>
 <template>
-    <div class="question" v-for="q in questions" :key="q.id" >
+    <div class="question" v-for="q in quizLocale.file.quizzes" :key="q.id" :lang="quizLocale.lang" :dir="quizLocale.dir">
       <router-link
         
         :key="q.id"
@@ -21,39 +21,8 @@
   </template>
   
   <script>
-  import messages from "@/assets/translations";
-  
-  function getFileByLocale(locale) {
-    // loop keys in messages, if key is the start of locale, return that file
-    let file = {
-        complete: "Complete",
-        error: "Error",
-        quizzes: [],
-        title: "Default Quiz",
-    };
-    for (let key in messages) {
-      if (locale.startsWith(key)) {
-        file = messages[key];
-        break;
-      }
-    }
-    return file;
-  }
-
-  let locale = navigator.language || navigator.userLanguage;
-
   export default {
     name: "QuizzesComponent",
-    data() {
-      return {
-        file: getFileByLocale(locale),
-      };
-    },
-    computed: {
-      questions() {
-        return this.file.quizzes;
-      },
-    },
-    i18n: { messages },
+    inject: ["quizLocale"],
   };
   </script>

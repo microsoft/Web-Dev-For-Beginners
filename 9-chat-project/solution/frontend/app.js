@@ -6,7 +6,9 @@
   const form = document.getElementById('composer');
   const input = document.getElementById('input');
   const sendBtn = document.getElementById('send');
-  const BASE_URL = "https://automatic-space-funicular-954qxp96rgcqjq-5000.app.github.dev/"; 
+  // Local backend. In a Codespace use your forwarded URL, for example
+  // "https://your-codespace-name-5000.app.github.dev" (no trailing slash).
+  const BASE_URL = "http://localhost:5000";
   const API_ENDPOINT = `${BASE_URL}/hello`; // adjust if your backend runs elsewhere
 
   function escapeHtml(str){

@@ -1,0 +1,13 @@
+# Packages the Python lessons ask learners to install (9-chat-project, 10-ai-framework-project),
+# pinned so CI is reproducible. Dependabot keeps them current.
+openai==3.66.0
+fastapi==0.166.0
+uvicorn==0.56.0
+python-dotenv==1.2.4
+langchain==1.5.3
+langchain-openai==1.8.8
+requests==2.34.2
+
+# Test tooling (not needed by learners)
+pytest==9.2.0
+httpx==0.29.0  # used by FastAPI's TestClient

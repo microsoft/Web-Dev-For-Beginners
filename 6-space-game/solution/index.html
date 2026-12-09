@@ -13,12 +13,11 @@
   <!-- Swap or add families as desired -->
   <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&family=Poppins:wght@400;600;800&display=swap" rel="stylesheet">
 
-  <!-- Font Awesome 6 (Free) via cdnjs -->
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css" integrity="sha512-bWn0gM3Yx6w5OV6v4p+WB6l3Zl9sJ2jQ4kN0N1bK2qgkvI6l3F8Vd6k1oB7f/0g0a9Qyxgkq+K6X1JQmJv9zYg==" crossorigin="anonymous" referrerpolicy="no-referrer">
+  <!-- Font Awesome 7 (Free) via jsDelivr -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@7.3.1/css/all.min.css" integrity="sha512-QeR2VH+lsBE5LSAe1Q5EnTBbe7XTBubt8dG93Y7gidSgdMCr8nVqKcfKAMyN96SV8KDbZVTDXChatu5G2KQGzg==" crossorigin="anonymous" referrerpolicy="no-referrer">
 
-  <!-- Optional PWA hooks (files to be created later) -->
-  <link rel="manifest" href="manifest.webmanifest">
-</head>
+  <!-- Optional PWA hook: create manifest.webmanifest, then add
+       <link rel="manifest" href="manifest.webmanifest"> here -->
   <style>
     /* Space Game — CSS */
 /* Typography + Theme */
@@ -331,6 +330,7 @@ footer {
 }
 
   </style>
+</head>
 <body>
 
   <a href="#play" aria-label="Skip to game">Skip to Game</a>
@@ -410,16 +410,11 @@ footer {
       <label for="spriteUpload">Upload sprite images</label>
       <input id="spriteUpload" type="file" accept="image/*" multiple>
 
-      <!-- Preloadable audio (sources to be provided) -->
-      <audio id="sfxShoot" preload="auto">
-        <source src="assets/audio/shoot.mp3" type="audio/mpeg">
-      </audio>
-      <audio id="sfxExplosion" preload="auto">
-        <source src="assets/audio/explosion.mp3" type="audio/mpeg">
-      </audio>
-      <audio id="bgMusic" preload="auto" loop>
-        <source src="assets/audio/music.mp3" type="audio/mpeg">
-      </audio>
+      <!-- Sound hooks used by app.js. Add your own sound files, for example
+           <source src="assets/audio/shoot.mp3" type="audio/mpeg">, inside each tag. -->
+      <audio id="sfxShoot" preload="auto"></audio>
+      <audio id="sfxExplosion" preload="auto"></audio>
+      <audio id="bgMusic" preload="auto" loop></audio>
     </section>
 
     <!-- Leaderboard -->

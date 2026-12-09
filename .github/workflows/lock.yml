@@ -1,13 +1,22 @@
 name: Lock closed issue
 
-on: 
+on:
   issues:
     types: [closed]
+
+permissions: {}
 
 jobs:
   lock:
     runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      issues: write
     steps:
-    - uses: OSDKDev/lock-issues@2372e7b39b61a49bb1980dbd3544837d7d40f01d # v1.1
-      with:
-        repo-token: "${{ secrets.GITHUB_TOKEN }}"
+      # The GitHub CLI is preinstalled on the runner, so no third-party action is needed.
+      - name: Lock the issue
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+          NUMBER: ${{ github.event.issue.number }}
+        run: gh issue lock "$NUMBER" --repo "$REPO"

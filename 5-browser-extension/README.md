@@ -2,19 +2,21 @@
 
 Building browser extensions is a fun and interesting way to think about the performance of your apps while building a different type of web asset. This module includes lessons on how browsers work and how to deploy a browser extension, how to build a form, call an API, and use local storage, and how to gauge the performance of your website and improve it.
 
-You'll build a  browser extension that works on Edge, Chrome, and Firefox. This extension, which is like a mini web site that is tailored to a very specific task, checks the [C02 Signal API](https://www.co2signal.com) for a given region's electricity usage and carbon intensity, and returns a reading on the region's carbon footprint.
+You'll build a  browser extension that works on Edge, Chrome, and Firefox. This extension, which is like a mini web site that is tailored to a very specific task, checks the free [Carbon Intensity API](https://carbon-intensity.github.io/api-definitions/) for a region's carbon intensity and electricity generation mix, and returns a reading on the region's carbon footprint. The API is run by Great Britain's National Energy System Operator (NESO), needs no API key or sign-up, and covers the regions of Great Britain.
 
-This extension can be called ad hoc by a user once an API key and region code is input into a form to determine local electricity usage and thereby offer data that can influence a user's electricity decisions. For example, it may be preferable to delay running a clothes dryer (a carbon-intense activity) during a period of high electricity usage in your region.
+Enter a postcode district such as `SW1A` to see the forecast emissions from generating one kilowatt-hour of electricity in that region. This is not a reading of your household's usage. If you live outside Great Britain, you can still do the whole exercise: compare `SW1A` and `RG41`. Both are public examples; you don't need to enter your own address.
 
-### Topics
+## Topics
 
 1. [About the browser](1-about-browsers/README.md)
 2. [Forms and local storage](2-forms-browsers-local-storage/README.md)
 3. [Background tasks and performance](3-background-tasks-and-performance/README.md)
 
-### Credits
+## Try the completed extension
 
-![a green browser extension](extension-screenshot.png)
+![the completed extension showing carbon data for London (SW1A)](1-about-browsers/images/2.png)
+
+Follow the [completed extension guide](./solution/README.md) to load it in your browser. To run the automated popup checks, build both the starter and the solution, then follow the [test setup](../tests/README.md) and run `npx playwright test specs/05-browser-extension.spec.ts` from `tests/`.
 
 ## Credits
 
