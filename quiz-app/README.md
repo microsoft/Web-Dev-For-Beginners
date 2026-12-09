@@ -4,7 +4,7 @@ These quizzes are the pre- and post-lecture quizzes for the web development curr
 
 ## Adding a translated quiz set
 
-Add a quiz translation by creating matching quiz structures in the `src/assets/translations` folder. The canonical quizzes are in `src/assets/translations/en.json`. The quizzes are broken into several groupings. Make sure to align the numbering with the proper quiz section. There are 48 quizzes total in this curriculum, numbered from 1, and each quiz has exactly 3 questions with one correct answer each.
+Add a quiz translation by creating matching quiz structures in the `src/assets/locales` folder. The canonical quizzes are in `src/assets/locales/en.json`. The quizzes are broken into several groupings. Make sure to align the numbering with the proper quiz section. There are 48 quizzes total in this curriculum, numbered from 1, and each quiz has exactly 3 questions with one correct answer each.
 
   
 <details>
@@ -44,9 +44,9 @@ Add a quiz translation by creating matching quiz structures in the `src/assets/t
 
 > Write `isCorrect` as the string `"true"` or `"false"`, as in `en.json`. The app compares it with the string `"true"`.
 
-After editing the translations, edit the index.js file in the translation folder to import all the files following the conventions in `en`.
+After editing the translations, edit the index.js file in the `locales` folder to import all the files following the conventions in `en`.
 
-Edit the `index.js` file in `assets/translations` to import the new translated files. 
+Edit the `index.js` file in `assets/locales` to import the new translated files. 
 
 For example, if your translation JSON is in `ex.json`,  make 'ex' the localization key, then enter it as shown below to import it. Use the browser language code as the key (for example `fr` or `pt-BR`): the app picks the file that matches the browser language and falls back to English.
 

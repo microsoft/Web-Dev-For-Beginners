@@ -62,7 +62,7 @@
   </template>
   
   <script>
-  import messages, { getFileByLocale } from "@/assets/translations";
+  import messages, { getFileByLocale } from "@/assets/locales";
   let locale = navigator.language || navigator.userLanguage;
   console.log("locale", locale);
   console.log("messages", messages);

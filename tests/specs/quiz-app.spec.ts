@@ -5,7 +5,7 @@ import { startServer, type Server } from '../helpers/process';
 
 // CI runs `npm ci && npm run build` in quiz-app first; this serves the build.
 const appDir = path.join(repoRoot, 'quiz-app');
-const dataDir = path.join(appDir, 'src', 'assets', 'translations');
+const dataDir = path.join(appDir, 'src', 'assets', 'locales');
 const port = process.env.QUIZ_PORT ?? '4173';
 const base = `http://localhost:${port}`;
 
