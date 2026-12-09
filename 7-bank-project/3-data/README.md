@@ -265,8 +265,8 @@ Here's something that might surprise you: when you use `fetch` without any extra
 
 Think of GET requests like politely asking to borrow a book from the library - you're requesting to see something that already exists. POST requests (which we used for registration) are more like submitting a new book to be added to the collection.
 
-| GET Request | POST Request |
-|-------------|-------------|
+| Aspect | GET Request | POST Request |
+|--------|-------------|-------------|
 | **Purpose** | Retrieve existing data | Send new data to server |
 | **Parameters** | In URL path/query string | In request body |
 | **Caching** | Can be cached by browsers | Not typically cached |
@@ -651,7 +651,7 @@ Next, add a section for the account description. Since this acts as a title for 
 - **Follows** semantic HTML by using `<h2>` for the account description
 - **Creates** a logical hierarchy for screen readers and SEO
 
-> ✅ **Accessibility Insight**: The account description functions as a title for the dashboard content, so it's marked up semantically as a heading. Learn more about how [heading structure](https://www.nomensa.com/blog/2017/how-structure-headings-web-accessibility) impacts accessibility. Can you identify other elements on your page that might benefit from heading tags?
+> ✅ **Accessibility Insight**: The account description functions as a title for the dashboard content, so it's marked up semantically as a heading. Learn more about how [heading structure](https://webaim.org/techniques/semanticstructure/) impacts accessibility. Can you identify other elements on your page that might benefit from heading tags?
 
 #### Step 2: Create the Dashboard Update Function
 

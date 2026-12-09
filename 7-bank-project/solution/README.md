@@ -11,3 +11,5 @@ Any web server can be used to run the app, but since you should have [Node.js](h
 1. Git clone this repo.
 2. Open a terminal, navigate to this directory, then run `npx lite-server .`. It will start a development web server on port `3000`
 3. Open `http://localhost:3000` in a browser to run the app.
+
+To try it straight away, log in with the sample account `test`. Accounts you register are saved by the API, in memory, so they're gone when you stop the API server. The app only keeps the logged-in account in your browser's `localStorage`, as in the [state management lesson](../4-state-management/README.md).

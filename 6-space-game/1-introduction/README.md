@@ -263,10 +263,7 @@ const tree = createStatic(0, 0, 'Tree');
 - **Composes** objects by mixing behaviors rather than inheriting them
 - **Provides** more flexibility than rigid inheritance hierarchies
 - **Allows** objects to have exactly the features they need
-- **Uses** modern JavaScript spread syntax for clean object combination 
-```
-
-**Which Pattern Should You Choose?**
+- **Uses** modern JavaScript spread syntax for clean object combination
 
 **Which Pattern Should You Choose?**
 

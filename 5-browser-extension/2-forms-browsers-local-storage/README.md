@@ -46,7 +46,7 @@ mindmap
       User Preferences
     API Integration
       HTTP Requests
-      Authentication
+      URL Building
       Data Parsing
       Error Handling
     Async Programming
@@ -77,14 +77,12 @@ flowchart LR
     
     D --> E[".form-data"]
     D --> F[".region-name"]
-    D --> G[".api-key"]
     D --> H[".loading"]
     D --> I[".errors"]
     D --> J[".result-container"]
     
     E --> K[Form Element]
     F --> L[Input Field]
-    G --> M[Input Field]
     H --> N[UI Element]
     I --> O[UI Element]
     J --> P[UI Element]
@@ -93,14 +91,12 @@ flowchart LR
     style D fill:#e8f5e8
     style K fill:#fff3e0
     style L fill:#fff3e0
-    style M fill:#fff3e0
 ```
 
 ```javascript
 // form fields
 const form = document.querySelector('.form-data');
 const region = document.querySelector('.region-name');
-const apiKey = document.querySelector('.api-key');
 
 // results
 const errors = document.querySelector('.errors');
@@ -114,7 +110,7 @@ const clearBtn = document.querySelector('.clear-btn');
 
 **Here's what this code does:**
 - **Captures** form elements using `document.querySelector()` with CSS class selectors
-- **Creates** references to input fields for the region name and API key
+- **Creates** a reference to the input field for the postcode area
 - **Establishes** connections to result display elements for carbon usage data
 - **Sets up** access to UI elements like loading indicators and error messages
 - **Stores** each element reference in a `const` variable for easy reuse throughout your code
@@ -131,7 +127,7 @@ sequenceDiagram
     participant API
     participant Storage
     
-    User->>Form: Fills out region/API key
+    User->>Form: Fills out postcode area
     User->>Form: Clicks submit
     Form->>JavaScript: Triggers submit event
     JavaScript->>JavaScript: handleSubmit(e)
@@ -178,14 +174,13 @@ The `reset()` function provides users with a fresh start - similar to how scient
 
 ```javascript
 function init() {
-	// Check if user has previously saved API credentials
-	const storedApiKey = localStorage.getItem('apiKey');
+	// Check if the user has already saved a postcode area
 	const storedRegion = localStorage.getItem('regionName');
 
 	// Set extension icon to generic green (placeholder for future lesson)
 	// TODO: Implement icon update in next lesson
 
-	if (storedApiKey === null || storedRegion === null) {
+	if (storedRegion === null) {
 		// First-time user: show the setup form
 		form.style.display = 'block';
 		results.style.display = 'none';
@@ -194,7 +189,7 @@ function init() {
 		errors.textContent = '';
 	} else {
 		// Returning user: load their saved data automatically
-		displayCarbonUsage(storedApiKey, storedRegion);
+		displayCarbonUsage(storedRegion);
 		results.style.display = 'none';
 		form.style.display = 'none';
 		clearBtn.style.display = 'block';
@@ -211,8 +206,8 @@ function reset(e) {
 ```
 
 **Breaking down what happens here:**
-- **Retrieves** stored API key and region from browser's local storage
-- **Checks** if this is a first-time user (no stored credentials) or returning user
+- **Retrieves** the stored postcode area from the browser's local storage
+- **Checks** if this is a first-time user (nothing stored yet) or returning user
 - **Shows** the setup form for new users and hides other interface elements
 - **Loads** saved data automatically for returning users and displays the reset option
 - **Manages** the user interface state based on available data
@@ -259,9 +254,13 @@ stateDiagram-v2
     ClearStorage --> FirstTime: Back to setup
 ```
 
-![Local storage pane](images/localstorage.png)
+After you submit `SW1A`, the **Local Storage** section shows one entry for your extension:
 
-> ⚠️ **Security Consideration**: In production applications, storing API keys in LocalStorage poses security risks since JavaScript can access this data. For learning purposes, this approach works fine, but real applications should use secure server-side storage for sensitive credentials.
+| Key | Value |
+|---|---|
+| `regionName` | `SW1A` |
+
+> ⚠️ **Security Consideration**: A postcode area isn't secret, so LocalStorage is a fine place for it. Many APIs need an API key, though, and any JavaScript running on the page can read LocalStorage. Real applications keep keys and other credentials in secure server-side storage instead.
 
 ## Handle form submission
 
@@ -274,26 +273,27 @@ Create a function that captures the form submission event and extracts the user'
 ```javascript
 function handleSubmit(e) {
 	e.preventDefault();
-	setUpUser(apiKey.value, region.value);
+	// Tidy the input: " sw1a " becomes "SW1A"
+	const postcodeArea = region.value.trim().toUpperCase();
+	setUpUser(postcodeArea);
 }
 ```
 
 **In the above, we've:**
 - **Prevents** the default form submission behavior that would refresh the page
-- **Extracts** user input values from the API key and region fields
+- **Tidies** the value from the postcode area field: `trim()` removes extra spaces and `toUpperCase()` makes the letters capitals
 - **Passes** the form data to the `setUpUser()` function for processing
 - **Maintains** single-page application behavior by avoiding page reloads
 
-✅ Remember that your HTML form fields include the `required` attribute, so the browser automatically validates that users provide both the API key and region before this function runs.
+✅ Remember that your HTML form fields include the `required` attribute, so the browser automatically checks that users enter a postcode area before this function runs.
 
 ## Set up user preferences
 
-The `setUpUser` function is responsible for saving the user's credentials and initiating the first API call. This creates a smooth transition from setup to displaying results.
+The `setUpUser` function is responsible for saving the user's postcode area and initiating the first API call. This creates a smooth transition from setup to displaying results.
 
 ```javascript
-function setUpUser(apiKey, regionName) {
-	// Save user credentials for future sessions
-	localStorage.setItem('apiKey', apiKey);
+function setUpUser(regionName) {
+	// Save the postcode area for future sessions
 	localStorage.setItem('regionName', regionName);
 	
 	// Update UI to show loading state
@@ -301,13 +301,13 @@ function setUpUser(apiKey, regionName) {
 	errors.textContent = '';
 	clearBtn.style.display = 'block';
 	
-	// Fetch carbon usage data with user's credentials
-	displayCarbonUsage(apiKey, regionName);
+	// Fetch carbon usage data for that area
+	displayCarbonUsage(regionName);
 }
 ```
 
 **Step by step, here's what's happening:**
-- **Saves** the API key and region name to local storage for future use
+- **Saves** the postcode area to local storage for future use
 - **Shows** a loading indicator to inform users that data is being fetched
 - **Clears** any previous error messages from the display
 - **Reveals** the clear button for users to reset their settings later
@@ -326,7 +326,7 @@ Now we'll connect your extension to external data sources through APIs. This tra
 ```mermaid
 flowchart TD
     A[Your Extension] --> B[HTTP Request]
-    B --> C[CO2 Signal API]
+    B --> C[Carbon Intensity API]
     C --> D{Valid Request?}
     D -->|Yes| E[Query Database]
     D -->|No| F[Return Error]
@@ -337,15 +337,15 @@ flowchart TD
     I --> J[Update UI]
     
     subgraph "API Request"
-        K[Headers: auth-token]
-        L[Parameters: countryCode]
+        K["Path: /regional/postcode/SW1A"]
+        L["Header: Accept: application/json"]
         M[Method: GET]
     end
     
     subgraph "API Response"
         N[Carbon Intensity]
-        O[Fossil Fuel %]
-        P[Timestamp]
+        O[Generation Mix]
+        P[Time Period]
     end
     
     style C fill:#e8f5e8
@@ -359,7 +359,7 @@ flowchart TD
 - **Returns** data in predictable formats, typically JSON
 - **Provides** consistent, URL-based endpoints for different types of requests
 
-✅ The [CO2 Signal API](https://www.co2signal.com/) we'll use provides real-time carbon intensity data from electrical grids worldwide. This helps users understand the environmental impact of their electricity usage!
+✅ The [Carbon Intensity API](https://carbon-intensity.github.io/api-definitions/) we'll use is run by Great Britain's National Energy System Operator (NESO). It's free, needs no API key, and gives the carbon intensity and the mix of fuels used to make electricity in each region of Great Britain, updated every half hour. This helps users understand the environmental impact of their electricity usage!
 
 > 💡 **Understanding Asynchronous JavaScript**: The [`async` keyword](https://developer.mozilla.org/docs/Web/JavaScript/Reference/Statements/async_function) enables your code to handle multiple operations simultaneously. When you request data from a server, you don't want your entire extension to freeze - that would be like air traffic control stopping all operations while waiting for one plane to respond.
 >
@@ -387,15 +387,15 @@ Here's a quick video about `async`:
 - **Sending emails**: Your email app doesn't freeze while sending - you can compose more emails
 - **Loading web pages**: Images load progressively while you can already read the text
 
-**API Authentication Flow**:
+**API Request Flow**:
 ```mermaid
 sequenceDiagram
     participant Ext as Extension
-    participant API as CO2 Signal API
+    participant API as Carbon Intensity API
     participant DB as Database
     
-    Ext->>API: Request with auth-token
-    API->>API: Validate token
+    Ext->>API: GET /regional/postcode/SW1A
+    API->>API: Look up the region for SW1A
     API->>DB: Query carbon data
     DB->>API: Return data
     API->>Ext: JSON response
@@ -406,20 +406,13 @@ Create the function to fetch and display carbon usage data:
 
 ```javascript
 // Modern fetch API approach (no external dependencies needed)
-async function displayCarbonUsage(apiKey, region) {
+async function displayCarbonUsage(regionName) {
 	try {
-		// Fetch carbon intensity data from CO2 Signal API
-		const response = await fetch('https://api.co2signal.com/v1/latest', {
-			method: 'GET',
-			headers: {
-				'auth-token': apiKey,
-				'Content-Type': 'application/json'
-			},
-			// Add query parameters for the specific region
-			...new URLSearchParams({ countryCode: region }) && {
-				url: `https://api.co2signal.com/v1/latest?countryCode=${region}`
-			}
-		});
+		// Fetch carbon intensity data for the postcode area (no API key needed)
+		const response = await fetch(
+			`https://api.carbonintensity.org.uk/regional/postcode/${encodeURIComponent(regionName)}`,
+			{ headers: { Accept: 'application/json' } }
+		);
 
 		// Check if the API request was successful
 		if (!response.ok) {
@@ -427,17 +420,22 @@ async function displayCarbonUsage(apiKey, region) {
 		}
 
 		const data = await response.json();
-		const carbonData = data.data;
+		// The region and its latest reading are the first items in two arrays
+		const regionData = data.data[0];
+		const reading = regionData.data[0];
 
-		// Calculate rounded carbon intensity value
-		const carbonIntensity = Math.round(carbonData.carbonIntensity);
+		const carbonIntensity = reading.intensity.forecast;
+		// Add up the share of electricity made from gas and coal
+		const fossilFuelPercentage = reading.generationmix
+			.filter((source) => source.fuel === 'gas' || source.fuel === 'coal')
+			.reduce((total, source) => total + source.perc, 0);
 
 		// Update the user interface with fetched data
 		loading.style.display = 'none';
 		form.style.display = 'none';
-		myregion.textContent = region.toUpperCase();
+		myregion.textContent = `${regionData.shortname} (${regionName})`;
 		usage.textContent = `${carbonIntensity} grams (grams CO₂ emitted per kilowatt hour)`;
-		fossilfuel.textContent = `${carbonData.fossilFuelPercentage.toFixed(2)}% (percentage of fossil fuels used to generate electricity)`;
+		fossilfuel.textContent = `${fossilFuelPercentage.toFixed(2)}% (percentage of electricity made from gas and coal)`;
 		results.style.display = 'block';
 
 		// TODO: calculateColor(carbonIntensity) - implement in next lesson
@@ -448,17 +446,53 @@ async function displayCarbonUsage(apiKey, region) {
 		// Show user-friendly error message
 		loading.style.display = 'none';
 		results.style.display = 'none';
-		errors.textContent = 'Sorry, we couldn\'t fetch data for that region. Please check your API key and region code.';
+		errors.textContent = 'Sorry, we couldn\'t fetch data for that area. Please check the postcode area, for example SW1A.';
 	}
 }
 ```
+
+Here's an example of the JSON the API sent back for `SW1A` on 9 December 2026. The numbers change every half hour:
+
+```json
+{
+  "data": [
+    {
+      "regionid": 13,
+      "dnoregion": "UKPN London",
+      "shortname": "London",
+      "postcode": "SW1A",
+      "data": [
+        {
+          "from": "2026-12-09T13:00Z",
+          "to": "2026-12-09T13:30Z",
+          "intensity": { "forecast": 224, "index": "high" },
+          "generationmix": [
+            { "fuel": "biomass", "perc": 4.4 },
+            { "fuel": "coal", "perc": 0 },
+            { "fuel": "imports", "perc": 6.2 },
+            { "fuel": "gas", "perc": 48.1 },
+            { "fuel": "nuclear", "perc": 8.7 },
+            { "fuel": "other", "perc": 0 },
+            { "fuel": "hydro", "perc": 0.1 },
+            { "fuel": "solar", "perc": 4.3 },
+            { "fuel": "wind", "perc": 28.2 }
+          ]
+        }
+      ]
+    }
+  ]
+}
+```
+
+Gas and coal add up to 48.1%, so the extension shows 48.10% fossil fuels for London. The `index` is the API's own rating, from "very low" to "very high".
 
 **Breaking down what happens here:**
 - **Uses** the modern `fetch()` API instead of external libraries like Axios for cleaner, dependency-free code
 - **Implements** proper error checking with `response.ok` to catch API failures early
 - **Handles** asynchronous operations with `async/await` for more readable code flow
-- **Authenticates** with the CO2 Signal API using the `auth-token` header
+- **Builds** the request URL from the postcode area with a template literal, using `encodeURIComponent()` so the value is safe to put in a URL
 - **Parses** JSON response data and extracts carbon intensity information
+- **Adds up** the gas and coal shares of the generation mix with `filter()` and `reduce()`
 - **Updates** multiple UI elements with formatted environmental data
 - **Provides** user-friendly error messages when API calls fail
 
@@ -466,10 +500,10 @@ async function displayCarbonUsage(apiKey, region) {
 - **Template literals** with `${}` syntax for clean string formatting
 - **Error handling** with try/catch blocks for robust applications
 - **Async/await** pattern for handling network requests gracefully
-- **Object destructuring** to extract specific data from API responses
+- **Array methods** like `filter()` and `reduce()` to work with lists of data
 - **Method chaining** for multiple DOM manipulations
 
-✅ This function demonstrates several important web development concepts - communicating with external servers, handling authentication, processing data, updating interfaces, and managing errors gracefully. These are fundamental skills that professional developers use regularly.
+✅ This function demonstrates several important web development concepts - communicating with external servers, processing data, updating interfaces, and managing errors gracefully. These are fundamental skills that professional developers use regularly.
 
 ```mermaid
 flowchart TD
@@ -603,7 +637,7 @@ timeline
         
     section API Integration (35 minutes)
         External Communication: HTTP requests
-                              : Authentication patterns
+                              : Building request URLs
                               : JSON data parsing
                               : Response handling
         
@@ -637,7 +671,7 @@ timeline
 After completing this lesson, you now have:
 - **DOM Mastery**: Precise element targeting and manipulation
 - **Storage Expertise**: Persistent data management with localStorage
-- **API Integration**: Real-time data fetching and authentication
+- **API Integration**: Real-time data fetching and JSON parsing
 - **Async Programming**: Non-blocking operations with modern JavaScript
 - **Error Handling**: Robust applications that gracefully handle failures
 - **User Experience**: Loading states, validation, and smooth interactions

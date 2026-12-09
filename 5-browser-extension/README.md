@@ -2,9 +2,9 @@
 
 Building browser extensions is a fun and interesting way to think about the performance of your apps while building a different type of web asset. This module includes lessons on how browsers work and how to deploy a browser extension, how to build a form, call an API, and use local storage, and how to gauge the performance of your website and improve it.
 
-You'll build a  browser extension that works on Edge, Chrome, and Firefox. This extension, which is like a mini web site that is tailored to a very specific task, checks the [C02 Signal API](https://www.co2signal.com) for a given region's electricity usage and carbon intensity, and returns a reading on the region's carbon footprint.
+You'll build a  browser extension that works on Edge, Chrome, and Firefox. This extension, which is like a mini web site that is tailored to a very specific task, checks the free [Carbon Intensity API](https://carbon-intensity.github.io/api-definitions/) for a region's carbon intensity and electricity generation mix, and returns a reading on the region's carbon footprint. The API is run by Great Britain's National Energy System Operator (NESO), needs no API key or sign-up, and covers the regions of Great Britain.
 
-This extension can be called ad hoc by a user once an API key and region code is input into a form to determine local electricity usage and thereby offer data that can influence a user's electricity decisions. For example, it may be preferable to delay running a clothes dryer (a carbon-intense activity) during a period of high electricity usage in your region.
+This extension can be called ad hoc by a user once a UK postcode area (such as `SW1A`) is input into a form to determine local electricity usage and thereby offer data that can influence a user's electricity decisions. For example, it may be preferable to delay running a clothes dryer (a carbon-intense activity) during a period of high electricity usage in your region.
 
 ### Topics
 
@@ -14,7 +14,7 @@ This extension can be called ad hoc by a user once an API key and region code is
 
 ### Credits
 
-![a green browser extension](extension-screenshot.png)
+![the completed extension showing carbon data for London (SW1A)](1-about-browsers/images/2.png)
 
 ## Credits
 

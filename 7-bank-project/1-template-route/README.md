@@ -23,8 +23,8 @@ Unlike traditional websites that reload entire pages for every interaction, mode
 
 Here's what makes the difference so dramatic:
 
-| Traditional Multi-Page Apps | Modern Single-Page Apps |
-|----------------------------|-------------------------|
+| Aspect | Traditional Multi-Page Apps | Modern Single-Page Apps |
+|--------|----------------------------|-------------------------|
 | **Navigation** | Full page reload for each screen | Instant content switching |
 | **Performance** | Slower due to complete HTML downloads | Faster with partial updates |
 | **User Experience** | Jarring page flashes | Smooth, app-like transitions |

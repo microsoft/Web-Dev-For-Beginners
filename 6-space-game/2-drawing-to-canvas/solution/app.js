@@ -40,8 +40,9 @@ async function loadTexture(path) {
       // Draw hero
       ctx.drawImage(heroImg, canvas.width/2 - 45, canvas.height - (canvas.height / 4), 90, 90);
       createEnemies(ctx, canvas, enemyImg);
-      // Example: Draw power up icon beside hero
-      ctx.font = "38px FontAwesome";
+      // Example: Draw power up icon beside hero (Font Awesome 6 solid icons use weight 900)
+      await document.fonts.load('900 38px "Font Awesome 6 Free"');
+      ctx.font = '900 38px "Font Awesome 6 Free"';
       ctx.fillStyle = "#ffd700";
-      ctx.fillText("\uf059", canvas.width/2 + 60, canvas.height - (canvas.height / 4) + 42); // Star icon
+      ctx.fillText("\uf005", canvas.width/2 + 60, canvas.height - (canvas.height / 4) + 42); // Star icon
     };
