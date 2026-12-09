@@ -40,6 +40,24 @@
 4. **The final GitHub run, after the second round.** [Lesson CI run 48318451537](https://github.com/leestott/Web-Dev-For-Beginners/actions/runs/48318451537) (`workflow_dispatch`, head `04f9b8c6`) passed all 16 jobs, including the live Carbon Intensity test against the real API. The run before it, [48316689943](https://github.com/leestott/Web-Dev-For-Beginners/actions/runs/48316689943) at `31a8fc33`, failed only on that live test, because the API rejects `SW1`; `04f9b8c6` fixed it.
 5. **After the security round.** [Lesson CI run 48324959775](https://github.com/leestott/Web-Dev-For-Beginners/actions/runs/48324959775) (`workflow_dispatch`, head `9bb3257d`) passed all 16 jobs, including the live test. Fork PR [#2](https://github.com/leestott/Web-Dev-For-Beginners/pull/2) also ran both pull-request workflows green at `6c7d3933`: [Lesson CI 48320004383](https://github.com/leestott/Web-Dev-For-Beginners/actions/runs/48320004383) and [Curriculum build validation 48320004291](https://github.com/leestott/Web-Dev-For-Beginners/actions/runs/48320004291).
 
+### Documentation follow-up after #1988 (2026-12-09)
+
+Upstream merged [#1988](https://github.com/microsoft/Web-Dev-For-Beginners/pull/1988) at `b48f085c`. The follow-up covers all 98 English Markdown files, including the changelog, agent guide, GitHub templates and test guide. Generated translations are excluded. All 98 passed the course lint rules and a local file, image and heading-fragment check. All 24 core lessons rendered in Chromium with links to the corresponding 48 quizzes. We ran the chat lesson's two documented Python files together against a fake provider, including two successive messages and a blank-message error.
+
+The checks caught problems that file-existence checks alone cannot: ten quiz links went to an index rather than the quiz, game code fences swallowed later instructions, and chat examples called Flask functions in a FastAPI app. A successful local check **does not** establish that an external service is reachable or that every illustrative code fragment is a standalone program. The local network could not reach many external hosts; see the [Links workflow](./.github/workflows/links.yml) for runner-side checks.
+
+**Upstream triage at `b48f085c`:** 43 previously identified issues had closed; 16 remained open. Do not close a request just because its files were touched. For example, moving the quiz data did not supply the languages requested in #1681. The optional self-study checklist addresses #1840 **when this follow-up merges**.
+
+| Open PRs reviewed | Recommended disposition | Evidence on upstream `main` |
+| --- | --- | --- |
+| #1971 | Close as superseded | The bank lesson already links to `codepen.io`. |
+| #1969, #1936, #1961, #1798 | Close as superseded | The English lessons already point to the working Narrator guide and KF6 Konsole handbook. |
+| #1962, #1802, #1775 | Close as superseded | The chat lesson no longer uses the Models playground; Docsify has a leading doctype and an HTTPS script; the affected workflows were removed or no longer have the unpinned steps. |
+| #1968 | Merge candidate after required upstream checks and review | The entire diff changes two badge targets. Both old URLs returned 404 signed out; the proposed repository homepage is accessible. The patch applies cleanly. |
+| #1799, #1931 | Do not close as duplicates | The first also clears stale error styling; the second changes translated links as well as English. Those changes are not all on `main`. |
+
+This is a triage record, not a claim that PR states were changed: the upstream credential could not close even the verified CodePen duplicate (HTTP 403). Check the current state before acting, particularly for Dependabot PRs that are closing automatically.
+
 ## Workflow design
 
 **Choice: one matrix workflow with `dorny/paths-filter` plus a reusable workflow, not one caller file per lesson.**

@@ -46,14 +46,14 @@ Python lessons, from the repository root:
 python -m pytest tests/python -m "not live"
 ```
 
-Lint markdown and check links the way CI does, from the repository root:
+Lint Markdown and check local links for one lesson, from the repository root:
 
 ```bash
 npx --prefix tests markdownlint-cli2 --config tests/.markdownlint-cli2.jsonc "3-terrarium/**/*.md"
-lychee --offline --root-dir "$PWD" --exclude-path translations "3-terrarium/**/*.md"
+lychee --offline --root-dir . --exclude-path translations --exclude-path /translation/ "3-terrarium/**/*.md"
 ```
 
-On Windows PowerShell, use `${PWD}` in place of `"$PWD"`. Install lychee from its [releases page](https://github.com/lycheeverse/lychee/releases).
+Install lychee from its [releases page](https://github.com/lycheeverse/lychee/releases). The Docsify job also checks root guides, GitHub Markdown templates and this README; generated translations are out of scope. The browser test opens the core lessons from the sidebar and checks their quiz links against the course order.
 
 ### Tests that call a real LLM
 
