@@ -185,6 +185,8 @@ LangChain's `ChatOpenAI` class works with any service that speaks the OpenAI API
 | `LLM_API_KEY` | The key that proves you're allowed to use it |
 | `LLM_MODEL` | Which model to talk to |
 
+Use Python 3.12 or newer. If you don't have a subscription or enough disk space for an Ollama model, start with the [local echo exercise](./solution/README.md#practice-without-a-model). You can try requests and conversation history without a GPU or API key. To generate new answers or let a model choose a tool, use one of the providers below.
+
 > ℹ️ This lesson used to use GitHub Models. [GitHub retired GitHub Models on July 30, 2026](https://blog.github.com/changelog/2026-07-01-github-models-is-being-fully-retired-on-july-30-2026/) and recommends Microsoft Foundry instead.
 
 **Option 1: Microsoft Foundry (cloud).** You need an Azure subscription, and model usage may be billed, so check pricing and quotas for the model you deploy.

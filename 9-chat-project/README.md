@@ -132,7 +132,7 @@ graph LR
     B --> A
 ```
 
-Pick one of these providers:
+If you want to practice sending messages without an account or a model download, use the [local echo exercise](../10-ai-framework-project/solution/README.md#practice-without-a-model). It repeats your message instead of generating an answer. To get generated answers, pick one of these providers:
 
 | | Microsoft Foundry | Ollama |
 |---|---|---|
@@ -875,24 +875,31 @@ Now that we have our AI integration and FastAPI server ready, let's get everythi
 
 ### Python Environment Setup
 
-Let's set up your Python development environment. Virtual environments are like the Manhattan Project's compartmentalized approach – each project gets its own isolated space with specific tools and dependencies, preventing conflicts between different projects.
+Use Python 3.12 or newer. A virtual environment keeps this project's packages separate from your other Python projects. On macOS or Linux:
 
 ```bash
 # From the repository root, to run the supplied solution:
 cd 9-chat-project/solution/backend/python
 
 # Create a virtual environment (like creating a clean room for your project)
-python -m venv venv
+python3 -m venv venv
 
 # Activate it (Linux/Mac)
 source ./venv/bin/activate
 
-# On Windows, use:
-# venv\Scripts\activate
-
-# Install the good stuff
-pip install openai fastapi uvicorn python-dotenv
+python -m pip install openai fastapi uvicorn python-dotenv
 ```
+
+On Windows, open PowerShell and use:
+
+```powershell
+cd 9-chat-project/solution/backend/python
+py -3 -m venv venv
+.\venv\Scripts\Activate.ps1
+python -m pip install openai fastapi uvicorn python-dotenv
+```
+
+In Command Prompt, activate with `venv\Scripts\activate.bat` instead.
 
 **What we just did:**
 - **Created** our own little Python bubble where we can install packages without affecting anything else
