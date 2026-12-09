@@ -21,7 +21,7 @@ journey
 ```
 
 ## Pre-Lecture Quiz
-[Pre-lecture quiz](https://ff-quizzes.netlify.app/web/)
+[Pre-lecture quiz](https://ff-quizzes.netlify.app/web/quiz/5)
 
 > The power of the Web is in its universality. Access by everyone regardless of disability is an essential aspect.
 >
@@ -60,7 +60,7 @@ mindmap
       Real assistive tech
 ```
 
-> You can take this lesson on [Microsoft Learn](https://docs.microsoft.com/learn/modules/web-development-101/accessibility/?WT.mc_id=academic-77807-sagibbon)!
+> You can take this lesson on [Microsoft Learn](https://learn.microsoft.com/training/modules/web-development-101/accessibility/?WT.mc_id=academic-77807-sagibbon)!
 
 ## Understanding Assistive Technologies
 
@@ -75,10 +75,7 @@ Assistive technologies are pretty amazing tools that help people with disabiliti
 I like to think of a screen reader as having a really smart narrator reading a book to you. It reads content aloud in a logical order, announces interactive elements like "button" or "link," and provides keyboard shortcuts for jumping around a page. But here's the thing—screen readers can only work their magic if we build websites with proper structure and meaningful content. That's where you come in as a developer!
 
 **Popular screen readers across platforms:**
-- **Windows**: [NVDA](https://www.nvaccess.org/about-nvda/) (free and most popular), [JAWS](https://webaim.org/articles/jaws/), [Narrator]([https://support.microsoft.com/en-us/windows/complete-guide-to-narrator-e4397a0d-ef4f-b386-d8ae-c172f109bdb1])([support.microsoft.com][1])
-
-[1]: https://support.microsoft.com/en-us/windows/complete-guide-to-narrator-e4397a0d-ef4f-b386-d8ae-c172f109bdb1?utm_source=chatgpt.com "Complete guide to Narrator"
-) (built-in)
+- **Windows**: [NVDA](https://www.nvaccess.org/about-nvda/) (free and most popular), [JAWS](https://webaim.org/articles/jaws/), [Narrator](https://support.microsoft.com/en-us/accessibility/windows/narrator/complete-guide-to-narrator) (built-in)
 - **macOS/iOS**: [VoiceOver](https://support.apple.com/guide/voiceover/welcome/10) (built-in and very capable)
 - **Android**: [TalkBack](https://support.google.com/accessibility/android/answer/6283677) (built-in)
 - **Linux**: [Orca](https://wiki.gnome.org/Projects/Orca) (free and open-source)
@@ -1020,7 +1017,7 @@ graph TD
 - **Untested implementations**: ARIA that works in theory but fails in practice
 - **Missing keyboard support**: ARIA roles without corresponding keyboard interactions
 
-> 💡 **Testing Resources**: Use tools like [accessibility-checker](https://www.npmjs.com/package/accessibility-checker) for automated ARIA validation, but always test with real screen readers for the complete experience.
+> 💡 **Testing Resources**: Use tools like IBM's [accessibility checker](https://github.com/IBMa/equal-access) for automated ARIA validation, but always test with real screen readers for the complete experience.
 
 ### 🎭 **ARIA Skills Check: Ready for Complex Interactions?**
 
@@ -1429,7 +1426,7 @@ Take this HTML and rewrite it to be as accessible as possible, given the strateg
 - Structured footer content with proper landmarks
 
 ## Post-Lecture Quiz
-[Post-lecture quiz](https://ff-quizzes.netlify.app/web/en/)
+[Post-lecture quiz](https://ff-quizzes.netlify.app/web/quiz/6)
 
 ## Review & Self Study
 

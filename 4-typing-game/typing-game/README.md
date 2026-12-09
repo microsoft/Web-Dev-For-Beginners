@@ -86,7 +86,7 @@ Let's build our game, and learn about events!
 
 Before we start coding, let's get organized! Having a clean file structure from the beginning will save you headaches later and make your project more professional. 😊
 
-We're going to keep things simple with just three files: `index.html` for our page structure, `script.js` for all our game logic, and `style.css` to make everything look great. This is the classic trio that powers most of the web!
+We're going to keep things simple with just three files: `index.html` for our page structure, `index.js` for all our game logic, and `index.css` to make everything look great. This is the classic trio that powers most of the web!
 
 **Create a new folder for your work by opening a console or terminal window and issuing the following command:**
 
@@ -116,8 +116,8 @@ code .
 
 **Add three files to the folder in Visual Studio Code with the following names:**
 - `index.html` - Contains the structure and content of your game
-- `script.js` - Handles all the game logic and event listeners
-- `style.css` - Defines the visual appearance and styling
+- `index.js` - Handles all the game logic and event listeners
+- `index.css` - Defines the visual appearance and styling
 
 ## Create the user interface
 
@@ -147,7 +147,7 @@ Create a new file named `index.html`. Add the following HTML:
 <html>
 <head>
   <title>Typing game</title>
-  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="index.css">
 </head>
 <body>
   <h1>Typing game!</h1>
@@ -158,7 +158,7 @@ Create a new file named `index.html`. Add the following HTML:
     <input type="text" aria-label="current word" id="typed-value" /> <!-- The textbox for typing -->
     <button type="button" id="start">Start</button> <!-- To start the game -->
   </div>
-  <script src="script.js"></script>
+  <script src="index.js"></script>
 </body>
 </html>
 ```
@@ -208,10 +208,10 @@ Now let's make things look good! Visual feedback has been crucial for user inter
 
 Our game needs to be crystal clear about what's happening. Players should immediately know which word they're supposed to type, and if they make a mistake, they should see it right away. Let's create some simple but effective styling:
 
-Create a new file named `style.css` and add the following syntax.
+Create a new file named `index.css` and add the following syntax.
 
 ```css
-/* inside style.css */
+/* inside index.css */
 .highlight {
   background-color: yellow;
 }
@@ -252,7 +252,7 @@ This is where you'll see your creation come to life. We're going to tackle this 
 - **Understand** how different parts of your application work together
 - **Create** reusable patterns for future projects
 
-But first, create a new file named `script.js`.
+But first, create a new file named `index.js`.
 
 ### Add the constants
 
@@ -275,7 +275,7 @@ Here's what we need to set up first:
 | Message area | `message` | Displays status updates |
 
 ```javascript
-// inside script.js
+// inside index.js
 // all of our quotes
 const quotes = [
     'When you have eliminated the impossible, whatever remains, however improbable, must be the truth.',
@@ -329,7 +329,7 @@ Think about it: somewhere out there, a player is going to click that "Start" but
 When the user clicks `start`, we need to select a quote, setup the user interface, and setup tracking for the current word and timing. Below is the JavaScript you'll need to add; we discuss it just after the script block.
 
 ```javascript
-// at the end of script.js
+// at the end of index.js
 document.getElementById('start').addEventListener('click', () => {
   // get a quote
   const quoteIndex = Math.floor(Math.random() * quotes.length);
@@ -392,7 +392,7 @@ Here's where we tackle the heart of our game! Don't worry if this seems like a l
 What we're building here is quite sophisticated: every single time someone types a letter, our code is going to check what they typed, give them feedback, and decide what should happen next. It's similar to how early word processors like WordStar in the 1970s provided real-time feedback to typists.
 
 ```javascript
-// at the end of script.js
+// at the end of index.js
 typedValueElement.addEventListener('input', () => {
   // Get the current word
   const currentWord = words[wordIndex];

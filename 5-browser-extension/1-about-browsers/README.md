@@ -257,15 +257,15 @@ This approach follows the principle of "learning by doing" that has proven effec
 
 Before beginning development, let's gather the required resources and dependencies:
 
-**Required API Access:**
-- **[CO2 Signal API key](https://www.co2signal.com/)**: Enter your email address to receive your free API key
-- **[Region code](http://api.electricitymap.org/v3/zones)**: Find your region code using the [Electricity Map](https://www.electricitymap.org/map) (for example, Boston uses 'US-NEISO')
+**Data source (free, no API key needed):**
+- **[Carbon Intensity API](https://carbon-intensity.github.io/api-definitions/)**: Run by Great Britain's National Energy System Operator (NESO). It reports how much CO₂ each region's electricity produces, updated every half hour. There's nothing to sign up for.
+- **A UK postcode area**: The first part of a postcode, for example `SW1A`, `RG41` or `TF8`. The API covers Great Britain only (England, Scotland and Wales, not Northern Ireland), so if you live elsewhere, use one of these examples.
 
 **Development Tools:**
-- **[Node.js and NPM](https://www.npmjs.com)**: Package management tool for installing project dependencies
+- **[Node.js and npm](https://nodejs.org/en/download)**: Install Node.js to get npm, the tool that installs this project's dependencies.
 - **[Starter code](../start)**: Download the `start` folder to begin development
 
-✅ **Learn More**: Enhance your package management skills with this [comprehensive Learn module](https://docs.microsoft.com/learn/modules/create-nodejs-project-dependencies/?WT.mc_id=academic-77807-sagibbon)
+✅ **Learn More**: Enhance your package management skills with this [comprehensive Learn module](https://learn.microsoft.com/training/modules/create-nodejs-project-dependencies/?WT.mc_id=academic-77807-sagibbon)
 
 ### Understanding the Project Structure
 
@@ -291,9 +291,9 @@ project-root/
 - **`main.js`**: **Contains** the final bundled JavaScript after the build process
 - **`src/index.js`**: **Houses** your main development code that gets compiled into `main.js`
 
-> 💡 **Organization Tip**: Store your API key and region code in a secure note for easy reference during development. You'll need these values to test your extension's functionality.
+> 💡 **Organization Tip**: Pick the postcode area you'll test with, such as `SW1A`, and keep it handy. You'll type it into your extension to check that it works.
 
-✅ **Security Note**: Never commit API keys or sensitive credentials to your code repository. We'll show you how to handle these securely in the next steps.
+✅ **Security Note**: This API is open, so you don't need a key. Many APIs do need one. When they do, never commit API keys or other credentials to your code repository.
 
 ## Creating the Extension Interface
 
@@ -304,10 +304,10 @@ This follows the progressive disclosure principle used in interface design since
 ### Extension Views Overview
 
 **Setup View** - First-time user configuration:
-![screenshot of the completed extension open in a browser, displaying a form with inputs for region name and API key.](images/1.png)
+![screenshot of the completed extension, displaying a form with an input for a UK postcode area.](images/1.png)
 
 **Results View** - Carbon footprint data display:
-![screenshot of the completed extension displaying values for carbon usage and fossil fuel percentage for the US-NEISO region.](images/2.png)
+![screenshot of the completed extension displaying values for carbon usage and fossil fuel percentage for the London (SW1A) area.](images/2.png)
 
 ### Building the Configuration Form
 
@@ -321,12 +321,8 @@ In the `/dist/index.html` file, add this form structure:
         <h2>New? Add your Information</h2>
     </div>
     <div>
-        <label for="region">Region Name</label>
-        <input type="text" id="region" required class="region-name" />
-    </div>
-    <div>
-        <label for="api">Your API Key from tmrow</label>
-        <input type="text" id="api" required class="api-key" />
+        <label for="region">UK postcode area</label>
+        <input type="text" id="region" required class="region-name" placeholder="SW1A" />
     </div>
     <button class="search-btn">Submit</button>
 </form>
@@ -335,7 +331,8 @@ In the `/dist/index.html` file, add this form structure:
 **Here's what this form accomplishes:**
 - **Creates** a semantic form structure with proper labels and input associations
 - **Enables** browser autocomplete functionality for improved user experience
-- **Requires** both fields to be filled before submission using the `required` attribute
+- **Requires** the field to be filled before submission using the `required` attribute
+- **Shows** an example value with the `placeholder` attribute
 - **Organizes** inputs with descriptive class names for easy styling and JavaScript targeting
 - **Provides** clear instructions for users who are setting up the extension for the first time
 
@@ -414,9 +411,9 @@ You've completed the first phase of browser extension development. Like how the 
 
 Use the Agent mode to complete the following challenge:
 
-**Description:** Enhance the browser extension by adding form validation and user feedback features to improve the user experience when entering API keys and region codes.
+**Description:** Enhance the browser extension by adding form validation and user feedback features to improve the user experience when entering a postcode area.
 
-**Prompt:** Create JavaScript validation functions that check if the API key field contains at least 20 characters and if the region code follows the correct format (like 'US-NEISO'). Add visual feedback by changing input border colors to green for valid inputs and red for invalid ones. Also add a toggle feature to show/hide the API key for security purposes.
+**Prompt:** Create a JavaScript validation function that checks if the postcode area field looks like the first part of a UK postcode: one or two letters, then a digit, then an optional letter or digit (like 'SW1A', 'RG41' or 'TF8'). Add visual feedback by changing the input border color to green for valid input and red for invalid input. Also show a short hint under the field with example postcode areas.
 
 Learn more about [agent mode](https://code.visualstudio.com/blogs/2025/02/24/introducing-copilot-agent-mode) here.
 
@@ -434,8 +431,7 @@ In this lesson you learned a little about the history of the web browser; take t
 
 [The History of Web Browsers](https://www.mozilla.org/firefox/browsers/browser-history/)
 
-[History of the Web]https://home.cern/science/computing/the-birth-of-the-web/short-history-web/]
-the l
+[How the World Wide Web began and how it works](https://developer.mozilla.org/en-US/docs/Glossary/World_Wide_Web)
 
 [An interview with Tim Berners-Lee](https://www.theguardian.com/technology/2019/mar/12/tim-berners-lee-on-30-years-of-the-web-if-we-dream-a-little-we-can-get-the-web-we-want)
 

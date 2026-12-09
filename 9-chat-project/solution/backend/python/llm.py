@@ -1,32 +1,40 @@
 import os
 import logging
+from dotenv import load_dotenv
 from openai import OpenAI
+
+# Load LLM_BASE_URL, LLM_API_KEY and LLM_MODEL from a .env file, if there is one
+load_dotenv()
 
 # Configure logging
 logging.basicConfig(level=logging.INFO)
 logger = logging.getLogger(__name__)
 
-# Environment variable check for GitHub token
-GITHUB_TOKEN = os.environ.get("GITHUB_TOKEN")
-if not GITHUB_TOKEN:
-    logger.error("GITHUB_TOKEN environment variable not set.")
-    raise EnvironmentError("GITHUB_TOKEN environment variable not set.")
+# Which AI provider to call: see "Choosing an AI model provider" in the lesson README
+REQUIRED_SETTINGS = ["LLM_BASE_URL", "LLM_API_KEY", "LLM_MODEL"]
+missing = [name for name in REQUIRED_SETTINGS if not os.environ.get(name)]
+if missing:
+    message = f"Missing environment variable(s): {', '.join(missing)}. Set them or add them to a .env file."
+    logger.error(message)
+    raise EnvironmentError(message)
 
-# Model and endpoint configuration
-MODEL_NAME = os.environ.get("LLM_MODEL", "openai/gpt-4o-mini")
-BASE_URL = os.environ.get("LLM_BASE_URL", "https://models.github.ai/inference")
+BASE_URL = os.environ["LLM_BASE_URL"]
+MODEL_NAME = os.environ["LLM_MODEL"]
 
-# Initialize OpenAI client
+# Initialize OpenAI client (works with any OpenAI-compatible endpoint)
 client = OpenAI(
     base_url=BASE_URL,
-    api_key=GITHUB_TOKEN,
+    api_key=os.environ["LLM_API_KEY"],
 )
 
-def call_llm(prompt: str, system_message: str, temperature: float = 1.0, max_tokens: int = 4096, top_p: float = 1.0) -> str:
+def call_llm(prompt: str, system_message: str, temperature: float | None = None, max_tokens: int | None = None, top_p: float | None = None) -> str:
     """
     Calls the LLM with the given prompt and system message.
     Returns the model's response as a string.
     """
+    # Only send the settings you set: reasoning models such as gpt-5-mini reject temperature, top_p and max_tokens
+    settings = {"temperature": temperature, "max_tokens": max_tokens, "top_p": top_p}
+    chosen_settings = {name: value for name, value in settings.items() if value is not None}
     try:
         logger.info(f"Calling LLM model '{MODEL_NAME}' with prompt: {prompt}")
         response = client.chat.completions.create(
@@ -35,9 +43,7 @@ def call_llm(prompt: str, system_message: str, temperature: float = 1.0, max_tok
                 {"role": "user", "content": prompt}
             ],
             model=MODEL_NAME,
-            temperature=temperature,
-            max_tokens=max_tokens,
-            top_p=top_p
+            **chosen_settings
         )
         content = response.choices[0].message.content
         logger.info("LLM response received successfully.")
