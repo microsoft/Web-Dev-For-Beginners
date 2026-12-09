@@ -262,7 +262,7 @@ Before beginning development, let's gather the required resources and dependenci
 - **A UK postcode area**: The first part of a postcode, for example `SW1A`, `RG41` or `TF8`. The API covers Great Britain only (England, Scotland and Wales, not Northern Ireland), so if you live elsewhere, use one of these examples.
 
 **Development Tools:**
-- **[Node.js and NPM](https://www.npmjs.com)**: Package management tool for installing project dependencies
+- **[Node.js and npm](https://nodejs.org/en/download)**: Install Node.js to get npm, the tool that installs this project's dependencies.
 - **[Starter code](../start)**: Download the `start` folder to begin development
 
 ✅ **Learn More**: Enhance your package management skills with this [comprehensive Learn module](https://learn.microsoft.com/training/modules/create-nodejs-project-dependencies/?WT.mc_id=academic-77807-sagibbon)
@@ -431,7 +431,7 @@ In this lesson you learned a little about the history of the web browser; take t
 
 [The History of Web Browsers](https://www.mozilla.org/firefox/browsers/browser-history/)
 
-[History of the Web](https://webfoundation.org/about/vision/history-of-the-web/)
+[The birth of the Web at CERN](https://home.cern/science/computing/birth-web)
 
 [An interview with Tim Berners-Lee](https://www.theguardian.com/technology/2019/mar/12/tim-berners-lee-on-30-years-of-the-web-if-we-dream-a-little-we-can-get-the-web-we-want)
 

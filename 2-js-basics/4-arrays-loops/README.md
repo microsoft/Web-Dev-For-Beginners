@@ -492,7 +492,7 @@ prices.forEach(price => console.log(`Price: $${price}`));
 - **Cannot** be stopped early (unlike traditional loops)
 - **Returns** undefined (doesn't create a new array)
 
-✅ Why would you choose a for loop vs. a while loop? 17K viewers had the same question on StackOverflow, and some of the opinions [might be interesting to you](https://stackoverflow.com/questions/39969145/while-loops-vs-for-loops-in-javascript).
+✅ When would you choose a `for` loop instead of a `while` loop? Compare the two examples in [MDN's guide to loops and iteration](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Loops_and_iteration). Which would you choose to visit every item in an array?
 
 ### 🎨 **Modern Loop Syntax Check: Embracing ES6+**
 

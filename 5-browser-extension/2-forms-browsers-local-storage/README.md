@@ -321,7 +321,7 @@ Now we'll connect your extension to external data sources through APIs. This tra
 
 **Understanding APIs**
 
-[APIs](https://www.webopedia.com/TERM/A/API.html) are how different applications communicate with each other. Think of them like the telegraph system that connected distant cities in the 19th century - operators would send requests to distant stations and receive responses with the requested information. Every time you check social media, ask a voice assistant a question, or use a delivery app, APIs are facilitating these data exchanges.
+[APIs](https://developer.mozilla.org/en-US/docs/Glossary/API) are how different applications communicate with each other. Think of them like the telegraph system that connected distant cities in the 19th century - operators would send requests to distant stations and receive responses with the requested information. Every time you check social media, ask a voice assistant a question, or use a delivery app, APIs are facilitating these data exchanges.
 
 ```mermaid
 flowchart TD
