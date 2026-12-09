@@ -193,7 +193,7 @@ The full `universal:6` image (4.11 GB compressed) wasn't built here because of d
 | react / react-dom | 19.1.0 | 19.3.1 | 19.3.1 | npm |
 | eslint-config-next | 15.5.2 | 16.5.1 | 16.5.1 | npm |
 | tailwindcss / @tailwindcss/postcss | ^4 (4.1.12) | ^4.3.5 | 4.3.5 | npm |
-| docsify (CDN, root site) | unversioned `cdn.jsdelivr.net/npm/docsify/lib/docsify.min.js` (served whatever is latest, now 5.x) | pinned 4.13.1 with SRI | 5.1.0 (major; maintainer decision) | npm |
+| docsify (CDN, root site) | unversioned `cdn.jsdelivr.net/npm/docsify/lib/docsify.min.js`. In docsify 5.x, `lib/` holds a legacy 4.13.1 build, so the site ran docsify 4 code | `docsify@5.1.0/dist/docsify.min.js`, pinned with SRI (first round pinned 4.13.1) | 5.1.0 | npm `docsify` dist-tags and the 5.1.0 tarball, 2026-12-09 |
 | docsify-themeable (CDN) | `docsify-themeable@0` (floating) | pinned 0.9.0 with SRI | 0.9.0 | npm |
 | docsify-to-pdf (root devDependency) | 0.0.5 | removed: replaced by `scripts/build-pdf.mjs` | 0.0.5, last published 2020-04-03 (unmaintained) | npm |
 | marked (root, PDF) | — | ^18.4.1 | 18.4.1 | npm |
@@ -275,7 +275,7 @@ CI runs on `ubuntu-latest` only. A Windows and macOS matrix for the setup-heavy 
 | `7-bank-project/api` | 5 (0 / 5 / 0 / 0) | **0** | |
 | `quiz-app` | 16 (0 / 7 / 8 / 1) | **0** | |
 | `memory-game` | 18 (0 / 9 / 6 / 3) | **0** | including a critical finding in next |
-| `tests` (new) | — | 0 | |
+| `tests` (new) | — | **0** | The second-round audit found 6 (4 / 1 / 1 / 0): the `cdn-docsify-4.13.1` alias pulled in marked 1.2.9 (three ReDoS advisories, e.g. [GHSA-4r62-v4vq-hr96](https://github.com/advisories/GHSA-4r62-v4vq-hr96)), and markdownlint-cli2 pulled in katex 0.16.47 ([GHSA-238p-pmpm-9mq7](https://github.com/advisories/GHSA-238p-pmpm-9mq7), fixed in 0.18.2). The site and alias moved to docsify 5.1.0 (marked 18), and an npm `overrides` entry pins katex 0.19.1 until micromark-extension-math allows it. |
 
 ### Workflow permissions
 
@@ -296,7 +296,9 @@ Other hardening:
 
 ### Subresource Integrity
 
-Every pinned CDN `<link>`/`<script>` in English HTML now has `integrity` and `crossorigin`. Google Fonts CSS is left without SRI on purpose: it differs per browser, so no fixed hash can match. No retired libraries are loaded from CDNs.
+Every pinned CDN `<link>`/`<script>` in English HTML now has `integrity` and `crossorigin`.
+
+The docsify site loads `docsify@5.1.0/dist/docsify.min.js`. The package's `lib/docsify.min.js` reports version 4.13.1: it is a legacy v4 build that still bundles the old marked, so pinning 5.1.0 with the `lib/` path would satisfy `npm audit` without removing the vulnerable code. Screenshots of the home page and a lesson with 4.13.1 and 5.1.0 match, except that docsify 5 no longer hides the first line of content under the navbar. Google Fonts CSS is left without SRI on purpose: it differs per browser, so no fixed hash can match. No retired libraries are loaded from CDNs.
 
 ## Dead links found
 
@@ -325,7 +327,7 @@ Ranked by learner impact.
 | 4 | **The published PDF is from 2021.** `pdf/readme.pdf` (27.9 MB) was last regenerated on 2021-11-24 (`d91c4952`), and the README links to it. It wasn't regenerated here because remote images can't load in the sandbox. | Readers of the PDF get 2021 lessons. | Run `npm run convert` on a machine with internet access and commit the result, or publish the PDF as a release asset instead of committing a 28 MB file. |
 | 5 | **Python setup docs.** The required Python version isn't stated, and `python` is `python3` on many macOS and Linux systems. | Setup friction. | State "Python 3.12 or newer" (CI uses 3.15) and show `python3`. Consider a `windows-latest` / `macos-latest` matrix for lessons 7 API, 9 and 10. |
 | 6 | **Bank solution leftovers.** The theme button (`#themeToggle`) has no handler, so the theme only follows `prefers-color-scheme`. `#account-info` is never filled. The Amount header shows a rupee icon (`fa-indian-rupee-sign`) while the sample account uses `$`. | Cosmetic, but a button that does nothing confuses learners. | Wire up or remove the toggle, fill or remove `#account-info`, and use a neutral icon. |
-| 7 | **Major upgrades available:** docsify 5.1.0 (site uses 4.13.1) and Font Awesome 7.3.1 (lessons use 6.x). | None today; class names and plugins change. | Upgrade in a dedicated PR with screenshots. The docsify spec covers the site. |
+| 7 | **Major upgrade available:** Font Awesome 7.3.1 (lessons use 6.x). docsify moved to 5.1.0 in the security round. | None today; class names change. | Upgrade in a dedicated PR with screenshots. |
 | 8 | **quiz-app details.** `fa.json` (Persian) is valid now but not wired into `locales/index.js`, which needs an RTL decision. All 15 locales are bundled eagerly (chunk warning). The `?loc=` query parameter is read but unused, and a `console.log` is left in. | Minor. | Wire up `fa` with `dir="rtl"`, lazy-load the locales, and remove the dead code. |
 | 9 | **memory-game.** `next dev` 16.5 writes `memory-game/AGENTS.md`. `next build` warns about the inferred workspace root (the root `package-lock.json`). ESLint 10 is blocked by eslint-plugin-react, -import and -jsx-a11y peer ranges. | Minor; an unexpected file appears for learners. | Set `turbopack.root`, then gitignore or commit the generated file. Revisit ESLint 10 when the plugins support it. |
 | 10 | **Old link domains:** channel9 (2) and docs.microsoft.com (21). | Two dead links; the rest redirect. | Update them to learn.microsoft.com. |
@@ -396,4 +398,8 @@ After the first report, the five highest-risk open issues were fixed on the same
 | `d37ddec2` chore(root) | PDF script replaces docsify-to-pdf |
 | `31a8fc33` docs | report update for the second round |
 | `04f9b8c6` fix(5-browser-extension) | `SW1A`, an area the live API accepts |
-| (this revision) docs | final run links and coverage matrix |
+| `c9d339b6` docs | final run and SW1A finding |
+| `eab976ff` merge | microsoft/main (#1982) |
+| `1eb3bfc4` ci(curriculum-build-validation) | allow the empty starter bundle, Node 26 |
+| `141460f1` docs | curriculum build validation fix |
+| (security round) fix(docsify-site) | docsify 5.1.0 `dist/` build and a katex override clear the `tests/` audit |

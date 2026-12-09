@@ -13,12 +13,15 @@
   },
   "devDependencies": {
     "@playwright/test": "1.65.2",
-    "cdn-docsify-4.13.1": "npm:docsify@4.13.1",
+    "cdn-docsify-5.1.0": "npm:docsify@5.1.0",
     "cdn-docsify-themeable-0.9.0": "npm:docsify-themeable@0.9.0",
     "cdn-font-awesome-6.4.2": "npm:@fortawesome/fontawesome-free@6.4.2",
     "cdn-font-awesome-6.5.1": "npm:@fortawesome/fontawesome-free@6.5.1",
     "cdn-font-awesome-6.6.0": "npm:@fortawesome/fontawesome-free@6.6.0",
     "http-server": "14.1.1",
     "markdownlint-cli2": "0.24.2"
+  },
+  "overrides": {
+    "katex": "0.19.1"
   }
 }
