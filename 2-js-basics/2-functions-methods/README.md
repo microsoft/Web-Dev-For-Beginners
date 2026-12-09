@@ -21,7 +21,7 @@ journey
 ```
 
 ## Pre-Lecture Quiz
-[Pre-lecture quiz](https://ff-quizzes.netlify.app)
+[Pre-lecture quiz](https://ff-quizzes.netlify.app/web/quiz/9)
 
 Writing the same code repeatedly is one of programming's most common frustrations. Functions solve this problem by letting you package code into reusable blocks. Think of functions like the standardized parts that made Henry Ford's assembly line revolutionary – once you create a reliable component, you can use it wherever needed without rebuilding from scratch.
 
@@ -33,7 +33,7 @@ In this lesson, you'll learn how to create your own functions, pass information 
 
 > 🎥 Click the image above for a video about methods and functions.
 
-> You can take this lesson on [Microsoft Learn](https://docs.microsoft.com/learn/modules/web-development-101-functions/?WT.mc_id=academic-77807-sagibbon)!
+> You can take this lesson on [Microsoft Learn](https://learn.microsoft.com/training/modules/web-development-101-functions/?WT.mc_id=academic-77807-sagibbon)!
 
 ```mermaid
 mindmap
@@ -467,7 +467,7 @@ Use the Agent mode to complete the following challenge:
 Learn more about [agent mode](https://code.visualstudio.com/blogs/2025/02/24/introducing-copilot-agent-mode) here.
 
 ## Post-Lecture Quiz
-[Post-lecture quiz](https://ff-quizzes.netlify.app)
+[Post-lecture quiz](https://ff-quizzes.netlify.app/web/quiz/10)
 
 ## Review & Self Study
 

@@ -1,0 +1,32 @@
+// markdownlint-cli2 config for the English lessons. Only rules that catch
+// problems a learner would see (broken tables, headings or links that do
+// not render, missing alt text) are on. Style-only rules are off so the
+// lesson text is not reformatted, which would also churn every translation.
+{
+  "config": {
+    "default": false,
+    "MD001": true,  // do not skip heading levels
+    "MD011": true,  // reversed link syntax (text)[url]
+    "MD018": true,  // "#Heading" without a space does not render
+    "MD019": true,
+    "MD020": true,
+    "MD021": true,
+    "MD023": true,  // headings start at the left margin
+    "MD037": true,  // spaces inside emphasis markers
+    "MD038": true,  // spaces inside code spans
+    "MD039": true,  // spaces inside link text
+    "MD042": true,  // empty links
+    "MD045": true,  // images without alt text
+    "MD051": true,  // links to #fragments that do not exist
+    "MD052": true,  // undefined reference links
+    "MD056": true   // table rows with the wrong number of cells
+  },
+  "ignores": [
+    "**/node_modules/**",
+    "**/translations/**",
+    "**/translation/**",
+    "translated_images/**",
+    "**/playwright-report/**",
+    "**/test-results/**"
+  ]
+}

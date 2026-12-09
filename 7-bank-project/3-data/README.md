@@ -265,8 +265,8 @@ Here's something that might surprise you: when you use `fetch` without any extra
 
 Think of GET requests like politely asking to borrow a book from the library - you're requesting to see something that already exists. POST requests (which we used for registration) are more like submitting a new book to be added to the collection.
 
-| GET Request | POST Request |
-|-------------|-------------|
+| Aspect | GET Request | POST Request |
+|--------|-------------|-------------|
 | **Purpose** | Retrieve existing data | Send new data to server |
 | **Parameters** | In URL path/query string | In request body |
 | **Caching** | Can be cached by browsers | Not typically cached |
@@ -397,7 +397,7 @@ You might be wondering: "How is my web app talking to this API server when they'
 
 This configuration mirrors real-world development where frontend and backend applications typically run on separate servers.
 
-> 📚 **Learn More**: Dive deeper into APIs and data fetching with this comprehensive [Microsoft Learn module on APIs](https://docs.microsoft.com/learn/modules/use-apis-discover-museum-art/?WT.mc_id=academic-77807-sagibbon).
+> 📚 **Learn More**: Dive deeper into APIs and data fetching with this comprehensive [Microsoft Learn module on APIs](https://learn.microsoft.com/training/modules/use-apis-discover-museum-art/?WT.mc_id=academic-77807-sagibbon).
 
 ## Bringing Your Data to Life in HTML
 
@@ -651,7 +651,7 @@ Next, add a section for the account description. Since this acts as a title for 
 - **Follows** semantic HTML by using `<h2>` for the account description
 - **Creates** a logical hierarchy for screen readers and SEO
 
-> ✅ **Accessibility Insight**: The account description functions as a title for the dashboard content, so it's marked up semantically as a heading. Learn more about how [heading structure](https://www.nomensa.com/blog/2017/how-structure-headings-web-accessibility) impacts accessibility. Can you identify other elements on your page that might benefit from heading tags?
+> ✅ **Accessibility Insight**: The account description functions as a title for the dashboard content, so it's marked up semantically as a heading. Learn more about how [heading structure](https://webaim.org/techniques/semanticstructure/) impacts accessibility. Can you identify other elements on your page that might benefit from heading tags?
 
 #### Step 2: Create the Dashboard Update Function
 

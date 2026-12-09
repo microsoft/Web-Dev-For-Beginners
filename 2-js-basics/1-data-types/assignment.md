@@ -32,7 +32,7 @@ Create a comprehensive analysis of how you would use JavaScript data types in a 
 
 For each data type, structure your response like this:
 
-```markdown
+````markdown
 ## [Data Type Name]
 
 **Purpose in Shopping Cart:** [Explain what this data type does]
@@ -47,7 +47,7 @@ For each data type, structure your response like this:
 **Real-world Usage:** [Describe how this would work in practice]
 
 **Interactions:** [Explain how this data type works with others]
-```
+````
 
 ### Bonus Challenges
 

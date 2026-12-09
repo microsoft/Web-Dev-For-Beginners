@@ -21,26 +21,26 @@
     <div class="card">
         Back to <router-link to="/">Quizzes</router-link>
     </div>
-    <div class="card">
+    <div class="card" :lang="quizLocale.lang" :dir="quizLocale.dir">
       <div
         v-for="q in questions"
         :key="q.id"
       >
-        <div v-if="route == q.id">
+        <div v-if="$route.params.id == q.id">
           <h2>{{ q.title }}</h2>
           <hr>
           <h3
             v-if="complete"
             class="message"
           >
-            {{ file.complete }}
+            {{ quizLocale.file.complete }}
           </h3>
           <div v-else>
             <h3
               v-if="error"
               class="error"
             >
-              {{ file.error }}
+              {{ quizLocale.file.error }}
             </h3>
             <h2>
               {{ q.quiz[currentQuestion].questionText }}
@@ -62,50 +62,20 @@
   </template>
   
   <script>
-
-  function getFileByLocale(locale) {
-    // loop keys in messages, if key is the start of locale, return that file
-    let file = {
-        complete: "Complete",
-        error: "Error",
-        quizzes: [],
-        title: "Default Quiz",
-    };
-    for (let key in messages) {
-      if (locale.startsWith(key)) {
-        file = messages[key];
-        break;
-      }
-    }
-    return file;
-  }
-
-  import messages from "@/assets/translations";
-  let locale = navigator.language || navigator.userLanguage;
-  console.log("locale", locale);
-  console.log("messages", messages);
-  
-  
   export default {
     name: "QuizComponent",
+    inject: ["quizLocale"],
     data() {
       return {
         currentQuestion: 0,
         complete: false,
         error: false,
-        route: "",
-        locale: "",
-        file: getFileByLocale(locale),
       };
     },
     computed: {
       questions() {
-        return this.file.quizzes;
+        return this.quizLocale.file.quizzes;
       },
-    },
-    created() {
-      this.route = this.$route.params.id;
-      this.locale = this.$route.query.loc;
     },
     methods: {
       handleAnswerClick(isCorrect) {

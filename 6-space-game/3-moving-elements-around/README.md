@@ -334,7 +334,7 @@ The above will start a HTTP Server on address `http://localhost:5000`. Open up a
 
 ### Add code
 
-1. **Add dedicated objects** for `hero` and `enemy` and `game object`, they should have `x` and `y` properties. (Remember the portion on [Inheritance or composition](../README.md)).
+1. **Add dedicated objects** for `hero`, `enemy` and `game object`. They should have `x` and `y` properties. Revisit the [introduction to inheritance and composition](../1-introduction/README.md) if you need a refresher.
 
    *HINT* `game object` should be the one with `x` and `y` and the ability to draw itself to a canvas.
 
@@ -538,7 +538,15 @@ The above will start a HTTP Server on address `http://localhost:5000`. Open up a
            }
            this.listeners[message].push(listener);
          }
-       
+
+         emit(message, payload = null) {
+           if (this.listeners[message]) {
+             this.listeners[message].forEach(listener => listener(message, payload));
+           }
+         }
+       }
+       ```
+
    3. **Add constants** and set up the EventEmitter:
 
        ```javascript
@@ -583,7 +591,13 @@ The above will start a HTTP Server on address `http://localhost:5000`. Open up a
          eventEmitter.on(Messages.KEY_EVENT_LEFT, () => {
            hero.x -= 5;
          });
-       
+
+         eventEmitter.on(Messages.KEY_EVENT_RIGHT, () => {
+           hero.x += 5;
+         });
+       }
+       ```
+
 4. **Setup the game loop**
 
    Refactor the `window.onload` function to initialize the game and set up a game loop on a good interval. You'll also add a laser beam:
@@ -671,7 +685,7 @@ The above will start a HTTP Server on address `http://localhost:5000`. Open up a
     - **Calls** the `draw()` method on each object
     - **Passes** the canvas context so objects can render themselves
 
-    ### 🔄 **Pedagogical Check-in**
+    **🔄 Pedagogical Check-in**
     **Complete Game System Understanding**: Verify your mastery of the entire architecture:
     - ✅ How does inheritance allow Hero and Enemy to share common GameObject properties?
     - ✅ Why does the pub/sub pattern make your code more maintainable?
@@ -690,32 +704,6 @@ The above will start a HTTP Server on address `http://localhost:5000`. Open up a
     - **Polymorphism**: All game objects share common drawing interface
     - **Message Passing**: Clean communication between components
     - **Resource Management**: Efficient sprite and animation handling
-
-    Your enemies should start advancing on your hero spaceship!
-      }
-    }
-    ```
-    
-    and add a `createHero()` function to do a similar process for the hero.
-    
-    ```javascript
-    function createHero() {
-      hero = new Hero(
-        canvas.width / 2 - 45,
-        canvas.height - canvas.height / 4
-      );
-      hero.img = heroImg;
-      gameObjects.push(hero);
-    }
-    ```
-
-    and finally, add a `drawGameObjects()` function to start the drawing:
-
-    ```javascript
-    function drawGameObjects(ctx) {
-      gameObjects.forEach(go => go.draw(ctx));
-    }
-    ```
 
     Your enemies should start advancing on your hero spaceship!
 
