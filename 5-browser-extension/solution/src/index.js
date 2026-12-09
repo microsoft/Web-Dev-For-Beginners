@@ -1,9 +1,6 @@
-import axios from 'axios';
-
 // form fields
 const form = document.querySelector('.form-data');
 const region = document.querySelector('.region-name');
-const apiKey = document.querySelector('.api-key');
 
 // results
 const errors = document.querySelector('.errors');
@@ -31,65 +28,70 @@ const calculateColor = async (value) => {
 	chrome.runtime.sendMessage({ action: 'updateIcon', value: { color: closestColor } });
 };
 
-const displayCarbonUsage = async (apiKey, region) => {
+// call the Carbon Intensity API (free, no API key needed)
+const displayCarbonUsage = async (regionName) => {
 	try {
-		await axios
-			.get('https://api.co2signal.com/v1/latest', {
-				params: { countryCode: region },
-				headers: { 'auth-token': apiKey },
-			})
-			.then((response) => {
-				const data = response?.data?.data;
+		const response = await fetch(
+			`https://api.carbonintensity.org.uk/regional/postcode/${encodeURIComponent(regionName)}`,
+			{ headers: { Accept: 'application/json' } }
+		);
 
-				// ✅ Validate required data before using
-				if (data?.carbonIntensity == null || data?.fossilFuelPercentage == null) {
-					throw new Error('Missing carbon intensity or fossil fuel data');
-				}
+		if (!response.ok) {
+			throw new Error(`API request failed: ${response.status}`);
+		}
 
-				let CO2 = Math.floor(data.carbonIntensity);
-				calculateColor(CO2);
+		const data = await response.json();
+		const regionData = data.data?.[0];
+		const reading = regionData?.data?.[0];
 
-				loading.style.display = 'none';
-				form.style.display = 'none';
-				myregion.textContent = region;
-				usage.textContent =
-					Math.round(data.carbonIntensity) + ' grams (grams C02 emitted per kilowatt hour)';
-				fossilfuel.textContent =
-					data.fossilFuelPercentage.toFixed(2) +
-					'% (percentage of fossil fuels used to generate electricity)';
-				results.style.display = 'block';
-			});
+		// ✅ Validate required data before using
+		if (reading?.intensity?.forecast == null || !Array.isArray(reading.generationmix)) {
+			throw new Error('Missing carbon intensity or generation mix data');
+		}
+
+		const carbonIntensity = reading.intensity.forecast;
+		const fossilFuelPercentage = reading.generationmix
+			.filter((source) => source.fuel === 'gas' || source.fuel === 'coal')
+			.reduce((total, source) => total + source.perc, 0);
+
+		calculateColor(carbonIntensity);
+
+		loading.style.display = 'none';
+		form.style.display = 'none';
+		myregion.textContent = `${regionData.shortname} (${regionName})`;
+		usage.textContent = `${carbonIntensity} grams (grams CO₂ emitted per kilowatt hour)`;
+		fossilfuel.textContent = `${fossilFuelPercentage.toFixed(2)}% (percentage of electricity made from gas and coal)`;
+		results.style.display = 'block';
 	} catch (error) {
 		console.warn('Data fetch failed:', error.message);
 		loading.style.display = 'none';
 		results.style.display = 'none';
-		errors.textContent = 'Sorry, data unavailable for the selected region.';
+		errors.textContent = 'Sorry, we couldn\'t fetch data for that area. Please check the postcode area, for example SW1.';
 	}
 };
 
-
-// set up api key and region
-const setUpUser = async (apiKey, region) => {
-	localStorage.setItem('apiKey', apiKey);
-	localStorage.setItem('region', region);
+// set up the user's postcode area
+const setUpUser = async (regionName) => {
+	localStorage.setItem('regionName', regionName);
 	loading.style.display = 'block';
 	errors.textContent = '';
 	clearBtn.style.display = 'block';
 	//make initial call
-	displayCarbonUsage(apiKey, region);
+	displayCarbonUsage(regionName);
 };
 
 // handle form submission
 const handleSubmit = async (e) => {
 	e.preventDefault();
-	setUpUser(apiKey.value, region.value);
+	// tidy the input: " sw1 " becomes "SW1"
+	const postcodeArea = region.value.trim().toUpperCase();
+	setUpUser(postcodeArea);
 };
 
 //initial checks
 const init = async () => {
 	//if anything is in localStorage, pick it up
-	const storedApiKey = localStorage.getItem('apiKey');
-	const storedRegion = localStorage.getItem('region');
+	const storedRegion = localStorage.getItem('regionName');
 
 	//set icon to be generic green
 	chrome.runtime.sendMessage({
@@ -99,18 +101,18 @@ const init = async () => {
 		},
 	});
 
-	if (storedApiKey === null || storedRegion === null) {
-		//if we don't have the keys, show the form
+	if (storedRegion === null) {
+		//if we don't have a region, show the form
 		form.style.display = 'block';
 		results.style.display = 'none';
 		loading.style.display = 'none';
 		clearBtn.style.display = 'none';
 		errors.textContent = '';
 	} else {
-		//if we have saved keys/regions in localStorage, show results when they load
+		//if we have a saved region in localStorage, show results when they load
 		results.style.display = 'none';
 		form.style.display = 'none';
-		displayCarbonUsage(storedApiKey, storedRegion);
+		displayCarbonUsage(storedRegion);
 		clearBtn.style.display = 'block';
 	}
 };
@@ -118,7 +120,7 @@ const init = async () => {
 const reset = async (e) => {
 	e.preventDefault();
 	//clear local storage for region only
-	localStorage.removeItem('region');
+	localStorage.removeItem('regionName');
 	init();
 };
 

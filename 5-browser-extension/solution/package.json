@@ -22,8 +22,5 @@
 	"devDependencies": {
 		"webpack": "^5.113.0",
 		"webpack-cli": "^7.3.3"
-	},
-	"dependencies": {
-		"axios": "^1.22.0"
 	}
 }

@@ -33,6 +33,37 @@ test.describe('5-browser-extension', () => {
     await context?.close();
   });
 
+  // Shaped like the example response for GET /regional/postcode/{postcode}
+  // in the Carbon Intensity API docs (https://docs.carbonintensity.org.uk/).
+  const londonReading = {
+    data: [
+      {
+        regionid: 13,
+        dnoregion: 'UKPN London',
+        shortname: 'London',
+        postcode: 'SW1',
+        data: [
+          {
+            from: '2026-12-09T12:00Z',
+            to: '2026-12-09T12:30Z',
+            intensity: { forecast: 266, index: 'moderate' },
+            generationmix: [
+              { fuel: 'gas', perc: 43.6 },
+              { fuel: 'coal', perc: 0.7 },
+              { fuel: 'biomass', perc: 4.2 },
+              { fuel: 'nuclear', perc: 17.6 },
+              { fuel: 'hydro', perc: 2.2 },
+              { fuel: 'imports', perc: 6.5 },
+              { fuel: 'other', perc: 0.3 },
+              { fuel: 'wind', perc: 6.8 },
+              { fuel: 'solar', perc: 18.1 },
+            ],
+          },
+        ],
+      },
+    ],
+  };
+
   test('solution loads unpacked, popup renders and shows carbon data', async () => {
     const ext = await loadExtension('solution');
     context = ext.context;
@@ -41,33 +72,93 @@ test.describe('5-browser-extension', () => {
 
     const errors: string[] = [];
     const unexpected: string[] = [];
+    const requested: string[] = [];
     await stubExternalRequests(context, unexpected);
-    // The real CO2 Signal endpoint is mocked; see VALIDATION_REPORT.md for its status.
-    await context.route('https://api.co2signal.com/**', (route) =>
-      route.fulfill({
+    await context.route('https://api.carbonintensity.org.uk/**', (route) => {
+      requested.push(route.request().url());
+      return route.fulfill({
         status: 200,
         contentType: 'application/json',
         headers: { 'access-control-allow-origin': '*' },
-        body: JSON.stringify({ countryCode: 'FR', data: { carbonIntensity: 250.4, fossilFuelPercentage: 40.123 } }),
-      }),
-    );
+        body: JSON.stringify(londonReading),
+      });
+    });
 
     const popup = await context.newPage();
     collectErrors(popup, errors);
-    await popup.goto(`chrome-extension://${ext.extensionId}/index.html`);
+    const popupUrl = `chrome-extension://${ext.extensionId}/index.html`;
+    await popup.goto(popupUrl);
     await expect(popup.locator('h1')).toContainText('Carbon Trigger');
     await expect(popup.locator('.form-data')).toBeVisible();
+    await expect(popup.locator('.api-key'), 'this API needs no key').toHaveCount(0);
     expect(errors, 'popup script must load without errors').toEqual([]);
 
-    await popup.locator('.region-name').fill('FR');
-    await popup.locator('.api-key').fill('test-key');
+    await popup.locator('.region-name').fill(' sw1 ');
     await popup.locator('.search-btn').click();
 
     await expect(popup.locator('.result-container')).toBeVisible();
-    await expect(popup.locator('.my-region')).toHaveText('FR');
-    await expect(popup.locator('.carbon-usage')).toContainText('250 grams');
-    await expect(popup.locator('.fossil-fuel')).toContainText('40.12%');
+    expect(requested).toEqual(['https://api.carbonintensity.org.uk/regional/postcode/SW1']);
+    await expect(popup.locator('.my-region')).toHaveText('London (SW1)');
+    await expect(popup.locator('.carbon-usage')).toContainText('266 grams');
+    await expect(popup.locator('.fossil-fuel')).toContainText('44.30%');
     await expect(popup.locator('.clear-btn')).toBeVisible();
+
+    // Reopening the popup reads the saved area from localStorage.
+    await popup.goto(popupUrl);
+    await expect(popup.locator('.my-region')).toHaveText('London (SW1)');
+    await expect(popup.locator('.form-data')).toBeHidden();
+    expect(await popup.evaluate(() => ({ ...localStorage }))).toEqual({ regionName: 'SW1' });
+
+    // "Change region" forgets the area and shows the form again.
+    await popup.locator('.clear-btn').click();
+    await expect(popup.locator('.form-data')).toBeVisible();
+    expect(await popup.evaluate(() => localStorage.getItem('regionName'))).toBeNull();
+    expect(errors).toEqual([]);
+    expect(unexpected).toEqual([]);
+  });
+
+  test('solution shows a friendly message when the API rejects the postcode', async () => {
+    const ext = await loadExtension('solution');
+    context = ext.context;
+    const errors: string[] = [];
+    await stubExternalRequests(context, []);
+    await context.route('https://api.carbonintensity.org.uk/**', (route) =>
+      route.fulfill({
+        status: 400,
+        contentType: 'application/json',
+        headers: { 'access-control-allow-origin': '*' },
+        body: JSON.stringify({ error: { code: '400 Bad Request', message: 'Please enter a valid postcode' } }),
+      }),
+    );
+    const popup = await context.newPage();
+    collectErrors(popup, errors);
+    await popup.goto(`chrome-extension://${ext.extensionId}/index.html`);
+    await popup.locator('.region-name').fill('NOPE');
+    await popup.locator('.search-btn').click();
+    await expect(popup.locator('.errors')).toContainText('check the postcode area');
+    await expect(popup.locator('.result-container')).toBeHidden();
+    // Chromium itself logs the 400 response; the extension's script must not throw.
+    expect(errors.filter((e) => !/Failed to load resource: .* 400 /.test(e))).toEqual([]);
+  });
+
+  // Calls the real API. Runs only with LIVE_NETWORK=1 (weekly and manual CI runs).
+  test('solution shows live data from the Carbon Intensity API', { tag: '@live' }, async () => {
+    test.skip(process.env.LIVE_NETWORK !== '1', 'Set LIVE_NETWORK=1 to call the real API');
+    const ext = await loadExtension('solution');
+    context = ext.context;
+    const errors: string[] = [];
+    await stubExternalRequests(context, []);
+    const popup = await context.newPage();
+    collectErrors(popup, errors);
+    await popup.goto(`chrome-extension://${ext.extensionId}/index.html`);
+    await popup.locator('.region-name').fill('SW1');
+    await popup.locator('.search-btn').click();
+    await expect(popup.locator('.loading')).toBeHidden({ timeout: 20_000 });
+    await expect(popup.locator('.errors'), 'the real API call should succeed').toHaveText('');
+    await expect(popup.locator('.result-container')).toBeVisible();
+    await expect(popup.locator('.my-region')).toContainText('(SW1)');
+    await expect(popup.locator('.carbon-usage')).toHaveText(/^\d+ grams/);
+    await expect(popup.locator('.fossil-fuel')).toHaveText(/^\d+\.\d\d%/);
     expect(errors).toEqual([]);
   });
 
