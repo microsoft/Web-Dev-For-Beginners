@@ -1,0 +1,24 @@
+{
+  "name": "web-dev-for-beginners-tests",
+  "private": true,
+  "description": "Automated smoke and interaction tests for the Web Dev for Beginners lessons. Learner folders stay free of test tooling.",
+  "type": "module",
+  "engines": {
+    "node": ">=26"
+  },
+  "scripts": {
+    "test": "playwright test",
+    "test:lesson": "playwright test --grep",
+    "report": "playwright show-report"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.65.2",
+    "cdn-docsify-4.13.1": "npm:docsify@4.13.1",
+    "cdn-docsify-themeable-0.9.0": "npm:docsify-themeable@0.9.0",
+    "cdn-font-awesome-6.4.2": "npm:@fortawesome/fontawesome-free@6.4.2",
+    "cdn-font-awesome-6.5.1": "npm:@fortawesome/fontawesome-free@6.5.1",
+    "cdn-font-awesome-6.6.0": "npm:@fortawesome/fontawesome-free@6.6.0",
+    "http-server": "14.1.1",
+    "markdownlint-cli2": "0.24.2"
+  }
+}
