@@ -1,13 +1,17 @@
 {
-  "image": "mcr.microsoft.com/devcontainers/universal:2",
+  "name": "Web Dev for Beginners",
+  "image": "mcr.microsoft.com/devcontainers/universal:6",
   "features": {
+    "ghcr.io/devcontainers/features/node:2": {
+      "version": "26"
+    },
     "ghcr.io/devcontainers/features/github-cli:1": {}
   },
-    "customizations": {
+  "customizations": {
     "vscode": {
-      "extensions": [        
-        "GitHub.copilot",
-        "ms-vscode.azure-account",
+      "extensions": [
+        "GitHub.copilot-chat",
+        "ritwickdey.LiveServer",
         "ms-azuretools.vscode-azurestaticwebapps"
       ]
     }

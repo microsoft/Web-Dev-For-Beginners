@@ -21,7 +21,7 @@ const MemoryGame = () => {
   const [disabled, setDisabled] = useState(false);
   const [error, setError] = useState("");
 
-  const [won, setWon] = useState(false);
+  const won = array.length > 0 && selectedPairs.length === array.length;
 
   const handleGridSize = (e) => {
     const size = parseInt(e.target.value);
@@ -49,10 +49,12 @@ const MemoryGame = () => {
     setFlipped([]);
     setSelectedPairs([]);
     setDisabled(false);
-    setWon(false);
   }, [gridSize]);
 
+  // Shuffle after the first render so the server-rendered HTML matches the
+  // browser's first render (Math.random would differ between the two).
   useEffect(() => {
+    // eslint-disable-next-line react-hooks/set-state-in-effect
     initializeGame();
   }, [initializeGame]);
 
@@ -72,7 +74,8 @@ const MemoryGame = () => {
   };
 
   const handleClick = (id) => {
-    if (disabled || won) return;
+    // Ignore clicks while two cards are showing, after a win, or on a matched card.
+    if (disabled || won || selectedPairs.includes(id)) return;
 
     if (flipped.length === 0) {
       setFlipped([id]);
@@ -93,12 +96,6 @@ const MemoryGame = () => {
 
   const isFlipped = (id) => flipped.includes(id) || selectedPairs.includes(id);
   const isSelectedPairs = (id) => selectedPairs.includes(id);
-
-  useEffect(() => {
-    if (selectedPairs.length === array.length && array.length > 0) {
-      setWon(true);
-    }
-  }, [selectedPairs, array]);
 
   return (
     <div className="h-screen flex flex-col justify-center items-center p-4 bg-gray-100 ">

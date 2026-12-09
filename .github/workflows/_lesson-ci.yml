@@ -1,0 +1,263 @@
+# Reusable workflow: install, build, lint and test one lesson.
+# lesson-ci.yml calls it once per lesson listed in tests/lessons.json.
+# How to run the same checks locally: tests/README.md.
+name: Lesson CI (reusable)
+
+on:
+  workflow_call:
+    inputs:
+      lesson:
+        description: Lesson id from tests/lessons.json, used in job and artifact names
+        type: string
+        required: true
+      lesson-path:
+        description: Lesson folder relative to the repository root
+        type: string
+        required: true
+      type:
+        description: content | static | docsify | extension | node-api | vite | next | python
+        type: string
+        required: true
+      spec:
+        description: Playwright spec in tests/specs, empty for none
+        type: string
+        default: ''
+      pytest:
+        description: pytest file in tests/python, empty for none
+        type: string
+        default: ''
+      packages:
+        description: Space-separated npm project folders to install, lint, build and test
+        type: string
+        default: ''
+      markdown:
+        description: Space-separated globs of the English markdown files to lint and link-check
+        type: string
+        default: ''
+      node-version:
+        type: string
+        default: '26'
+      python-version:
+        type: string
+        default: '3.15'
+      live:
+        description: Also run the tests that call real services (an LLM, the Carbon Intensity API). LLM tests skip when the secret is missing.
+        type: boolean
+        default: false
+    secrets:
+      LLM_API_KEY:
+        required: false
+
+permissions:
+  contents: read
+
+env:
+  CI: true
+  NEXT_TELEMETRY_DISABLED: 1
+  PYTHONDONTWRITEBYTECODE: 1
+  PIP_DISABLE_PIP_VERSION_CHECK: 1
+  npm_config_audit: false
+  npm_config_fund: false
+
+jobs:
+  lesson:
+    name: ${{ inputs.lesson }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      LESSON: ${{ inputs.lesson }}
+      LESSON_TYPE: ${{ inputs.type }}
+      PACKAGES: ${{ inputs.packages }}
+      MARKDOWN: ${{ inputs.markdown }}
+      SPEC: ${{ inputs.spec }}
+      PYTEST: ${{ inputs.pytest }}
+    steps:
+      - name: Check out (without translations)
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          filter: blob:none
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /*
+            !/translations/
+            !/translated_images/
+
+      - name: Set up Node.js ${{ inputs.node-version }}
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: ${{ inputs.node-version }}
+          cache: npm
+          cache-dependency-path: |
+            tests/package-lock.json
+            ${{ inputs.lesson-path }}/**/package-lock.json
+
+      - name: Set up Python ${{ inputs.python-version }}
+        if: inputs.type == 'python'
+        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: ${{ inputs.python-version }}
+          cache: pip
+          cache-dependency-path: tests/python/requirements.txt
+
+      - name: Install test tools
+        working-directory: tests
+        run: npm ci
+
+      - name: Lint markdown
+        id: markdown
+        run: |
+          set -f  # hand the globs to markdownlint-cli2 unexpanded
+          # shellcheck disable=SC2086 # word splitting is wanted: one argument per glob
+          npx --prefix tests markdownlint-cli2 --config tests/.markdownlint-cli2.jsonc $MARKDOWN
+
+      - name: Quote markdown globs for lychee
+        id: globs
+        run: |
+          set -f
+          # shellcheck disable=SC2086 # word splitting is wanted: one argument per glob
+          printf "quoted=%s\n" "$(printf "'%s' " $MARKDOWN)" >> "$GITHUB_OUTPUT"
+
+      - name: Check links between files
+        id: links
+        uses: lycheeverse/lychee-action@e7477775783ea5526144ba13e8db5eec57747ce8 # v2.9.0
+        with:
+          # External links are checked weekly by links.yml so PRs do not fail
+          # when someone else's site is down.
+          args: >-
+            --offline --no-progress
+            --root-dir ${{ github.workspace }}
+            --exclude-path translations --exclude-path translated_images
+            --exclude-path node_modules --exclude-path /translation/
+            --exclude 'file://.*/(translations|translated_images)/'
+            ${{ steps.globs.outputs.quoted }}
+          fail: true
+          jobSummary: false
+          output: lychee/out.md
+
+      - name: Install
+        id: install
+        if: inputs.packages != '' || inputs.type == 'docsify' || inputs.type == 'python'
+        run: |
+          case "$LESSON_TYPE" in
+            # Root site: marked and Playwright for the lessons PDF (scripts/build-pdf.mjs).
+            docsify) npm ci ;;
+            python) python -m pip install -r tests/python/requirements.txt ;;
+          esac
+          for pkg in $PACKAGES; do
+            echo "::group::npm ci in $pkg"
+            (cd "$pkg" && npm ci)
+            echo "::endgroup::"
+          done
+
+      - name: Lint code
+        id: lint
+        if: inputs.type == 'node-api' || inputs.type == 'vite' || inputs.type == 'next'
+        run: |
+          # eslint directly: quiz-app's "lint" script adds --fix, which would hide problems.
+          for pkg in $PACKAGES; do
+            echo "::group::eslint in $pkg"
+            if [ "$LESSON_TYPE" = node-api ]; then
+              (cd "$pkg" && npm run lint)
+            else
+              (cd "$pkg" && npx --no-install eslint .)
+            fi
+            echo "::endgroup::"
+          done
+
+      - name: Build
+        id: build
+        if: inputs.type == 'extension' || inputs.type == 'vite' || inputs.type == 'next'
+        run: |
+          for pkg in $PACKAGES; do
+            echo "::group::npm run build in $pkg"
+            (cd "$pkg" && npm run build)
+            echo "::endgroup::"
+          done
+
+      - name: Unit tests
+        id: unit
+        if: inputs.type == 'node-api' || inputs.pytest != ''
+        run: |
+          if [ "$LESSON_TYPE" = node-api ]; then
+            for pkg in $PACKAGES; do (cd "$pkg" && npm test); done
+          fi
+          if [ -n "$PYTEST" ]; then
+            python -m pytest -p no:cacheprovider -m "not live" -rs "tests/python/$PYTEST"
+          fi
+
+      - name: Install Chromium for Playwright
+        if: inputs.spec != ''
+        working-directory: tests
+        run: npx playwright install --with-deps chromium
+
+      # Uses the Chromium installed above: the root package.json pins the same
+      # Playwright version as tests/package.json.
+      - name: Build the lessons PDF
+        id: pdf
+        if: inputs.type == 'docsify'
+        run: npm run convert -- --out "$RUNNER_TEMP/readme.pdf"
+
+      - name: Save the current English lessons PDF
+        if: inputs.type == 'docsify'
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: english-course-pdf
+          path: ${{ runner.temp }}/readme.pdf
+          if-no-files-found: error
+          retention-days: 30
+
+      - name: Browser tests (Playwright)
+        id: e2e
+        if: inputs.spec != ''
+        working-directory: tests
+        run: npx playwright test "specs/$SPEC"
+
+      - name: Live service tests
+        id: live
+        if: inputs.live && (inputs.pytest != '' || inputs.spec != '')
+        env:
+          LLM_API_KEY: ${{ secrets.LLM_API_KEY }}
+          LLM_BASE_URL: ${{ vars.LLM_BASE_URL }}
+          LLM_MODEL: ${{ vars.LLM_MODEL }}
+          LIVE_NETWORK: '1'
+        run: |
+          if [ -n "$PYTEST" ]; then
+            python -m pytest -p no:cacheprovider -m live -rs "tests/python/$PYTEST"
+          fi
+          if [ -n "$SPEC" ]; then
+            (cd tests && npx playwright test "specs/$SPEC" --grep @live --pass-with-no-tests)
+          fi
+
+      - name: Upload Playwright report and traces
+        if: failure() && inputs.spec != ''
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: playwright-${{ inputs.lesson }}
+          path: |
+            tests/playwright-report/
+            tests/test-results/
+          retention-days: 14
+          if-no-files-found: ignore
+
+      - name: Record result for the CI summary
+        if: always()
+        env:
+          RESULT: ${{ job.status }}
+          S_MARKDOWN: ${{ steps.markdown.outcome }}
+          S_LINKS: ${{ steps.links.outcome }}
+          S_INSTALL: ${{ steps.install.outcome }}
+          S_LINT: ${{ steps.lint.outcome }}
+          S_BUILD: ${{ inputs.type == 'docsify' && steps.pdf.outcome || steps.build.outcome }}
+          S_UNIT: ${{ steps.unit.outcome }}
+          S_E2E: ${{ steps.e2e.outcome }}
+          S_LIVE: ${{ steps.live.outcome }}
+        run: node tests/ci/record.mjs ci-result
+
+      - name: Upload result for the CI summary
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: ci-result-${{ inputs.lesson }}
+          path: ci-result/
+          retention-days: 7

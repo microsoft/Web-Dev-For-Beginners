@@ -6,7 +6,7 @@
 //call the API
 
 //5
-//set up user's api key and region
+//set up user's postcode area
 
 //4
 // handle form submission
