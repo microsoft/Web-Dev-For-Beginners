@@ -8,6 +8,7 @@ const api = `http://localhost:${port}/api`;
 const appPort = process.env.BANK_APP_PORT ?? '3000';
 const app = `http://localhost:${appPort}`;
 const user = `learner${Date.now() % 100000}`;
+const appUser = `ada${Date.now() % 100000}`;
 
 let server: Server;
 let appServer: Server;
@@ -75,13 +76,13 @@ test.describe('7-bank-project', () => {
     expect(result.account).toMatchObject({ user: 'test', balance: expect.any(Number) });
   });
 
-  test('solution app: register, log in and load the dashboard', async ({ page }) => {
+  test('solution app: register, log in and load the dashboard through the API', async ({ page, request }) => {
     await openLesson(page, `${app}/`);
     await expect(page.locator('#loginForm')).toBeVisible();
     await expect(page.locator('img.brand-logo')).toHaveJSProperty('complete', true);
     expect(await page.locator('img.brand-logo').evaluate((img: HTMLImageElement) => img.naturalWidth)).toBeGreaterThan(0);
 
-    await page.locator('#user').fill('ada');
+    await page.locator('#user').fill(appUser);
     await page.locator('#currency').fill('EUR');
     await page.locator('#description').fill('Pocket money');
     await page.locator('#current-balance').fill('50');
@@ -101,9 +102,32 @@ test.describe('7-bank-project', () => {
 
     await page.getByRole('button', { name: 'Logout' }).click();
     await expect(page.locator('#loginForm')).toBeVisible();
-    await page.locator('#username').fill('ada');
+    await page.locator('#username').fill(appUser);
     await page.locator('#loginForm button[type=submit]').click();
     await expect(page.locator('#balance')).toContainText('45');
     await expect(page.locator('#transactions tr')).toHaveCount(1);
+
+    // The account lives in the API, as lessons 2-4 teach, not in the browser.
+    const saved = await (await request.get(`${api}/accounts/${appUser}`)).json();
+    expect(saved).toMatchObject({ user: appUser, balance: 45, transactions: [{ object: 'Sandwich', amount: -5 }] });
+    expect(await page.evaluate(() => Object.keys(localStorage))).toEqual(['savedAccount']);
+  });
+
+  test.describe(() => {
+    // Chromium logs the API's expected 404 reply for an unknown user.
+    test.use({ allowedErrors: [/status of 404 \(Not Found\) \(http:\/\/localhost:\d+\/api\/accounts\/nobody-here\)/] });
+
+    test('solution app: the sample "test" account from lesson 3 logs in, unknown users get an error', async ({ page }) => {
+      await openLesson(page, `${app}/`);
+      await page.locator('#username').fill('nobody-here');
+      await page.locator('#loginForm button[type=submit]').click();
+      await expect(page.locator('#loginError')).toHaveText('User does not exist');
+
+      await page.locator('#username').fill('test');
+      await page.locator('#loginForm button[type=submit]').click();
+      await expect(page).toHaveTitle('My Account');
+      await expect(page.locator('#transactions tr')).toHaveCount(3);
+      await expect(page.locator('#transactions')).toContainText('Pocket money');
+    });
   });
 });
