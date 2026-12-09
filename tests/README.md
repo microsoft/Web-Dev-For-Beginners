@@ -73,7 +73,7 @@ CI runs them only on the weekly schedule and on manual runs, never on pull reque
 
 ### Browser tests that call a real API
 
-Playwright tests tagged `@live` use the real network instead of mocks. The browser extension's live test asks the free [Carbon Intensity API](https://docs.carbonintensity.org.uk/) for the `SW1A` postcode area. It needs no key and is skipped unless `LIVE_NETWORK=1`:
+Playwright tests tagged `@live` use the real network instead of mocks. The browser extension's live test asks the free [Carbon Intensity API](https://carbon-intensity.github.io/api-definitions/) for the `SW1A` postcode area. It needs no key and is skipped unless `LIVE_NETWORK=1`:
 
 ```bash
 cd tests

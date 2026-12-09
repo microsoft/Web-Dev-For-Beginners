@@ -34,7 +34,7 @@ test.describe('5-browser-extension', () => {
   });
 
   // The real response for GET /regional/postcode/SW1A, recorded on 2026-12-09
-  // from https://api.carbonintensity.org.uk (docs: https://docs.carbonintensity.org.uk/).
+  // from https://api.carbonintensity.org.uk (docs: https://carbon-intensity.github.io/api-definitions/).
   const londonReading = {
     data: [
       {

@@ -359,7 +359,7 @@ flowchart TD
 - **Returns** data in predictable formats, typically JSON
 - **Provides** consistent, URL-based endpoints for different types of requests
 
-✅ The [Carbon Intensity API](https://docs.carbonintensity.org.uk/) we'll use is run by Great Britain's National Energy System Operator (NESO). It's free, needs no API key, and gives the carbon intensity and the mix of fuels used to make electricity in each region of Great Britain, updated every half hour. This helps users understand the environmental impact of their electricity usage!
+✅ The [Carbon Intensity API](https://carbon-intensity.github.io/api-definitions/) we'll use is run by Great Britain's National Energy System Operator (NESO). It's free, needs no API key, and gives the carbon intensity and the mix of fuels used to make electricity in each region of Great Britain, updated every half hour. This helps users understand the environmental impact of their electricity usage!
 
 > 💡 **Understanding Asynchronous JavaScript**: The [`async` keyword](https://developer.mozilla.org/docs/Web/JavaScript/Reference/Statements/async_function) enables your code to handle multiple operations simultaneously. When you request data from a server, you don't want your entire extension to freeze - that would be like air traffic control stopping all operations while waiting for one plane to respond.
 >

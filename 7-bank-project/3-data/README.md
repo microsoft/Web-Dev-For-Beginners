@@ -651,7 +651,7 @@ Next, add a section for the account description. Since this acts as a title for 
 - **Follows** semantic HTML by using `<h2>` for the account description
 - **Creates** a logical hierarchy for screen readers and SEO
 
-> ✅ **Accessibility Insight**: The account description functions as a title for the dashboard content, so it's marked up semantically as a heading. Learn more about how [heading structure](https://www.nomensa.com/blog/2017/how-structure-headings-web-accessibility) impacts accessibility. Can you identify other elements on your page that might benefit from heading tags?
+> ✅ **Accessibility Insight**: The account description functions as a title for the dashboard content, so it's marked up semantically as a heading. Learn more about how [heading structure](https://webaim.org/techniques/semanticstructure/) impacts accessibility. Can you identify other elements on your page that might benefit from heading tags?
 
 #### Step 2: Create the Dashboard Update Function
 

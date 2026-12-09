@@ -1,6 +1,6 @@
 # Carbon Trigger Browser Extension: Starter Code
 
-Using the free [Carbon Intensity API](https://docs.carbonintensity.org.uk/) from Great Britain's National Energy System Operator (NESO) to track electricity usage, build a browser extension so that you can have a reminder right in your browser about how heavy your region's electricity usage is. Using this extension ad hoc will help you to make judgement calls on your activities based on this information.
+Using the free [Carbon Intensity API](https://carbon-intensity.github.io/api-definitions/) from Great Britain's National Energy System Operator (NESO) to track electricity usage, build a browser extension so that you can have a reminder right in your browser about how heavy your region's electricity usage is. Using this extension ad hoc will help you to make judgement calls on your activities based on this information.
 
 ![the completed extension showing carbon data for London (SW1A)](../1-about-browsers/images/2.png)
 

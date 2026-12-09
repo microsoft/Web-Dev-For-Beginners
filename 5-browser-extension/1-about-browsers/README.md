@@ -258,7 +258,7 @@ This approach follows the principle of "learning by doing" that has proven effec
 Before beginning development, let's gather the required resources and dependencies:
 
 **Data source (free, no API key needed):**
-- **[Carbon Intensity API](https://docs.carbonintensity.org.uk/)**: Run by Great Britain's National Energy System Operator (NESO). It reports how much CO₂ each region's electricity produces, updated every half hour. There's nothing to sign up for.
+- **[Carbon Intensity API](https://carbon-intensity.github.io/api-definitions/)**: Run by Great Britain's National Energy System Operator (NESO). It reports how much CO₂ each region's electricity produces, updated every half hour. There's nothing to sign up for.
 - **A UK postcode area**: The first part of a postcode, for example `SW1A`, `RG41` or `TF8`. The API covers Great Britain only (England, Scotland and Wales, not Northern Ireland), so if you live elsewhere, use one of these examples.
 
 **Development Tools:**
