@@ -8,8 +8,6 @@
         <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css" />
         <link rel="stylesheet" href="./index.css" />
 		<style>
-						
-			
 			#datetime {
 				text-align: center;
 				margin-bottom: 1rem;
@@ -33,8 +31,6 @@
 				height: 1px;
 				overflow: hidden;
 			}
-			
-			/* ...existing code... */
 		</style>
     </head>
 
@@ -42,6 +38,13 @@
         <h1>
             <i class="fas fa-keyboard"></i> Practice your typing
         </h1>
+        <div id="datetime">
+            <i class="fas fa-calendar-day"></i>
+            <span id="current-date"></span>
+            &nbsp;|&nbsp;
+            <i class="fas fa-clock"></i>
+            <span id="current-time"></span>
+        </div>
         <div>
             <i class="fas fa-info-circle"></i>
             Click start to have a quote displayed. Type the quote as fast as you can!
@@ -60,51 +63,31 @@
             </button>
         </div>
         <script src="./index.js"></script>
-				<!-- ...existing code... -->
-		<body>
-			<h1>
-				<i class="fas fa-keyboard"></i> Practice your typing
-			</h1>
-			<div id="datetime">
-				<i class="fas fa-calendar-day"></i>
-				<span id="current-date"></span>
-				&nbsp;|&nbsp;
-				<i class="fas fa-clock"></i>
-				<span id="current-time"></span>
-			</div>
-			<!-- ...existing code... -->
-		</body>
-		<!-- ...existing code... -->
-		 <script>	
-						// ...existing code...
-			
-			function updateDateTime() {
-				const now = new Date();
-			
-				// Format date as DD/MM/YYYY
-				const day = String(now.getDate()).padStart(2, '0');
-				const month = String(now.getMonth() + 1).padStart(2, '0');
-				const year = now.getFullYear();
-				const formattedDate = `${day}/${month}/${year}`;
-			
-				// Format time as HH:MM AM/PM (12-hour)
-				let hours = now.getHours();
-				const minutes = String(now.getMinutes()).padStart(2, '0');
-				const ampm = hours >= 12 ? 'PM' : 'AM';
-				hours = hours % 12;
-				hours = hours ? hours : 12; // 0 should be 12
-				const formattedTime = `${hours}:${minutes} ${ampm}`;
-			
-				document.getElementById('current-date').textContent = formattedDate;
-				document.getElementById('current-time').textContent = formattedTime;
-			}
-			
-			// Initial call and update every minute
-			updateDateTime();
-			setInterval(updateDateTime, 60000);
-			
-			// ...existing code...
-		 </script>
+        <script>
+            function updateDateTime() {
+                const now = new Date();
+
+                // Format date as DD/MM/YYYY
+                const day = String(now.getDate()).padStart(2, '0');
+                const month = String(now.getMonth() + 1).padStart(2, '0');
+                const year = now.getFullYear();
+                const formattedDate = `${day}/${month}/${year}`;
+
+                // Format time as HH:MM AM/PM (12-hour)
+                let hours = now.getHours();
+                const minutes = String(now.getMinutes()).padStart(2, '0');
+                const ampm = hours >= 12 ? 'PM' : 'AM';
+                hours = hours % 12;
+                hours = hours ? hours : 12; // 0 should be 12
+                const formattedTime = `${hours}:${minutes} ${ampm}`;
+
+                document.getElementById('current-date').textContent = formattedDate;
+                document.getElementById('current-time').textContent = formattedTime;
+            }
+
+            // Initial call and update every minute
+            updateDateTime();
+            setInterval(updateDateTime, 60000);
+        </script>
     </body>
 </html>
-
