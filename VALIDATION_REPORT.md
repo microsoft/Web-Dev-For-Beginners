@@ -19,9 +19,9 @@
 | npm audit findings in learner packages (extension start and solution, bank API, quiz-app, memory-game) | 56 (0 low, 26 moderate, 24 high, 6 critical) | 0 |
 | npm audit findings in the root package (PDF tooling) | 17 (1 low, 5 moderate, 11 high, 0 critical) | 0 |
 | Lessons that depend on a retired external service | 3 (5, 9, 10) | 0 |
-| Workflows with an explicit `permissions` block | 3 / 5 | 5 / 5 |
-| Hand-written workflows using actions on deprecated Node runtimes (node12, node16, node20) | 4 / 4 | 0 / 5 |
-| Workflows with every action pinned to a full SHA | 5 / 5 | 5 / 5 |
+| Workflows with an explicit `permissions` block | 3 / 5 | 6 / 6 (includes `curriculum-build-validation.yml`, added upstream during the audit) |
+| Hand-written workflows using actions on deprecated Node runtimes (node12, node16, node20) | 4 / 4 | 0 / 6 |
+| Workflows with every action pinned to a full SHA | 5 / 5 | 6 / 6 |
 
 - **Fixed:** 11 of the 15 runnable units had at least one bug that stopped them from installing, rendering or working. They're listed in [Per-sample results](#per-sample-results). Each fix is a separate commit and is covered by a test in `tests/`.
 - **Removed:** the never-triggered Azure deployment and the broken daily repository-status automation. The latter's generated workflow and Markdown source were both removed; it provided no lesson checks. See [Workflow inventory](#workflow-inventory) for failure evidence and the reason for removal.
@@ -126,6 +126,7 @@ The 7-bank-project sub-lessons 1–4 and the 5-browser-extension lessons 1–3 a
 | `stale.yml` | Marks stale issues and PRs | actions/stale v6.0.1 (node16) → v11.0.0 (node24) | was job-level only → top-level `{}`, job `issues`/`pull-requests: write` | **Fixed** |
 | `azure-static-web-apps-ashy-river-0debb7803.yml` | Deploy quiz-app to Azure SWA | — | had none | **Removed.** Its only trigger was `workflow_dispatch`, but its job's `if` required a `push` or `pull_request` event, so it could never run (0 runs ever). It also used checkout v3. Lesson CI now builds and tests quiz-app. |
 | `daily-repo-status.lock.yml` / `.md` | gh-aw agentic daily status issue; daily schedule and manual dispatch, no path filters; activation, agent, detection, safe_outputs and conclusion jobs | Removed the generated workflow and its source, including its deprecated Node 20 download-artifact action | was top-level `{}`, agent read permissions, safe outputs `issues: write`, and conclusion `discussions`/`issues`/`pull-requests: write` → removed | **Removed.** [Run 48169467772](https://github.com/microsoft/Web-Dev-For-Beginners/actions/runs/48169467772) failed on 2026-12-08: "The action 'Execute GitHub Copilot CLI' has timed out after 20 minutes", followed by a missing `agent-output` artifact. This optional reporting workflow supplied no lesson build or test coverage. |
+| `curriculum-build-validation.yml` | Added upstream in [#1982](https://github.com/microsoft/Web-Dev-For-Beginners/pull/1982) while this branch was open. On PRs that touch quiz-app, memory-game or the extension, it rebuilds each production bundle and checks the output with `.github/tests/build-output.test.mjs` | setup-node v7.1.0 → v7.2.0 and Node 22.23.5 → 26, to match the other workflows and the `engines` fields | `contents: read` (unchanged) | **Fixed.** All 10 upstream runs on 2026-12-09 failed, including #1982's own: the starter extension's `src/index.js` holds only comments for learners, so webpack emits an empty `dist/main.js` and the non-empty check failed. The starter row now sets `allow-empty`, which still requires the build to regenerate the file. It overlaps with Lesson CI, which also builds and browser-tests these units. |
 | `.github/dependabot.yml` | Weekly updates | **Added:** github-actions; npm for `/`, the extension `start` and `solution`, bank `api`, `memory-game`, `quiz-app` and `tests` (minor and patch grouped; CDN aliases and docsify majors ignored); pip for `tests/python`; devcontainers. 7-day cooldown. | n/a | **Added** |
 
 All workflows pass actionlint 1.7.12 with shellcheck.
