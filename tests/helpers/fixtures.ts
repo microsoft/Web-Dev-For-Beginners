@@ -12,8 +12,8 @@ const nodeModules = path.resolve(import.meta.dirname, '..', 'node_modules');
  *    tests/node_modules (byte-identical, so SRI hashes are still verified);
  *  - web fonts and analytics are answered with empty bodies;
  *  - anything else gets an empty 204 and is reported as an annotation.
- * Set LIVE_NETWORK=1 (the weekly scheduled run does this) to load the real
- * CDN files instead. Analytics are always stubbed.
+ * Set LIVE_NETWORK=1 to load the real CDN files instead. The weekly and manual
+ * CI runs set it for tests tagged @live. Analytics are always stubbed.
  */
 const live = process.env.LIVE_NETWORK === '1';
 

@@ -41,7 +41,7 @@ on:
         type: string
         default: '3.15'
       live:
-        description: Also run the tests that call a real LLM. Skipped when the secret is missing.
+        description: Also run the tests that call real services (an LLM, the Carbon Intensity API). LLM tests skip when the secret is missing.
         type: boolean
         default: false
     secrets:
@@ -194,14 +194,21 @@ jobs:
         working-directory: tests
         run: npx playwright test "specs/$SPEC"
 
-      - name: Live LLM tests
+      - name: Live service tests
         id: live
-        if: inputs.live && inputs.pytest != ''
+        if: inputs.live && (inputs.pytest != '' || inputs.spec != '')
         env:
           LLM_API_KEY: ${{ secrets.LLM_API_KEY }}
           LLM_BASE_URL: ${{ vars.LLM_BASE_URL }}
           LLM_MODEL: ${{ vars.LLM_MODEL }}
-        run: python -m pytest -p no:cacheprovider -m live -rs "tests/python/$PYTEST"
+          LIVE_NETWORK: '1'
+        run: |
+          if [ -n "$PYTEST" ]; then
+            python -m pytest -p no:cacheprovider -m live -rs "tests/python/$PYTEST"
+          fi
+          if [ -n "$SPEC" ]; then
+            (cd tests && npx playwright test "specs/$SPEC" --grep @live --pass-with-no-tests)
+          fi
 
       - name: Upload Playwright report and traces
         if: failure() && inputs.spec != ''

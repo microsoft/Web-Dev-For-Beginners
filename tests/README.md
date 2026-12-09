@@ -71,6 +71,17 @@ python -m pytest tests/python -m live -rs
 
 CI runs them only on the weekly schedule and on manual runs, never on pull requests. To turn them on, add a repository secret `LLM_API_KEY` and repository variables `LLM_BASE_URL` and `LLM_MODEL`. Without them the tests report "skipped", not "failed".
 
+### Browser tests that call a real API
+
+Playwright tests tagged `@live` use the real network instead of mocks. The browser extension's live test asks the free [Carbon Intensity API](https://docs.carbonintensity.org.uk/) for the `SW1` postcode area. It needs no key and is skipped unless `LIVE_NETWORK=1`:
+
+```bash
+cd tests
+LIVE_NETWORK=1 npx playwright test --grep @live
+```
+
+On Windows PowerShell, run `$env:LIVE_NETWORK = "1"` first, then `npx playwright test --grep @live`. CI runs them on the weekly schedule and on manual runs.
+
 ### Working offline
 
 - CDN files (Font Awesome, docsify) are served from `node_modules`, so the browser tests do not need the internet. Each CDN version a lesson loads needs a matching alias in `package.json`, for example `"cdn-font-awesome-6.4.2": "npm:@fortawesome/fontawesome-free@6.4.2"`. Dependabot ignores these aliases on purpose: update them together with the lesson's HTML.

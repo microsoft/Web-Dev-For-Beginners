@@ -150,7 +150,7 @@ jobs:
       markdown: ${{ matrix.markdown }}
       node-version: '26'
       python-version: '3.15'
-      # Real LLM calls only on the weekly and manual runs, never on PRs.
+      # Real LLM and API calls only on the weekly and manual runs, never on PRs.
       live: ${{ github.event_name == 'schedule' || github.event_name == 'workflow_dispatch' }}
     secrets:
       LLM_API_KEY: ${{ secrets.LLM_API_KEY }}

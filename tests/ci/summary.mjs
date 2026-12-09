@@ -19,7 +19,7 @@ const columns = [
   ['build', 'Build'],
   ['unit', 'Unit tests'],
   ['e2e', 'Browser tests'],
-  ['live', 'Live LLM'],
+  ['live', 'Live services'],
 ];
 
 const lines = ['## Lesson CI', ''];
