@@ -33,30 +33,30 @@ test.describe('5-browser-extension', () => {
     await context?.close();
   });
 
-  // Shaped like the example response for GET /regional/postcode/{postcode}
-  // in the Carbon Intensity API docs (https://docs.carbonintensity.org.uk/).
+  // The real response for GET /regional/postcode/SW1A, recorded on 2026-12-09
+  // from https://api.carbonintensity.org.uk (docs: https://docs.carbonintensity.org.uk/).
   const londonReading = {
     data: [
       {
         regionid: 13,
         dnoregion: 'UKPN London',
         shortname: 'London',
-        postcode: 'SW1',
+        postcode: 'SW1A',
         data: [
           {
-            from: '2026-12-09T12:00Z',
-            to: '2026-12-09T12:30Z',
-            intensity: { forecast: 266, index: 'moderate' },
+            from: '2026-12-09T13:00Z',
+            to: '2026-12-09T13:30Z',
+            intensity: { forecast: 224, index: 'high' },
             generationmix: [
-              { fuel: 'gas', perc: 43.6 },
-              { fuel: 'coal', perc: 0.7 },
-              { fuel: 'biomass', perc: 4.2 },
-              { fuel: 'nuclear', perc: 17.6 },
-              { fuel: 'hydro', perc: 2.2 },
-              { fuel: 'imports', perc: 6.5 },
-              { fuel: 'other', perc: 0.3 },
-              { fuel: 'wind', perc: 6.8 },
-              { fuel: 'solar', perc: 18.1 },
+              { fuel: 'biomass', perc: 4.4 },
+              { fuel: 'coal', perc: 0 },
+              { fuel: 'imports', perc: 6.2 },
+              { fuel: 'gas', perc: 48.1 },
+              { fuel: 'nuclear', perc: 8.7 },
+              { fuel: 'other', perc: 0 },
+              { fuel: 'hydro', perc: 0.1 },
+              { fuel: 'solar', perc: 4.3 },
+              { fuel: 'wind', perc: 28.2 },
             ],
           },
         ],
@@ -93,21 +93,21 @@ test.describe('5-browser-extension', () => {
     await expect(popup.locator('.api-key'), 'this API needs no key').toHaveCount(0);
     expect(errors, 'popup script must load without errors').toEqual([]);
 
-    await popup.locator('.region-name').fill(' sw1 ');
+    await popup.locator('.region-name').fill(' sw1a ');
     await popup.locator('.search-btn').click();
 
     await expect(popup.locator('.result-container')).toBeVisible();
-    expect(requested).toEqual(['https://api.carbonintensity.org.uk/regional/postcode/SW1']);
-    await expect(popup.locator('.my-region')).toHaveText('London (SW1)');
-    await expect(popup.locator('.carbon-usage')).toContainText('266 grams');
-    await expect(popup.locator('.fossil-fuel')).toContainText('44.30%');
+    expect(requested).toEqual(['https://api.carbonintensity.org.uk/regional/postcode/SW1A']);
+    await expect(popup.locator('.my-region')).toHaveText('London (SW1A)');
+    await expect(popup.locator('.carbon-usage')).toContainText('224 grams');
+    await expect(popup.locator('.fossil-fuel')).toContainText('48.10%');
     await expect(popup.locator('.clear-btn')).toBeVisible();
 
     // Reopening the popup reads the saved area from localStorage.
     await popup.goto(popupUrl);
-    await expect(popup.locator('.my-region')).toHaveText('London (SW1)');
+    await expect(popup.locator('.my-region')).toHaveText('London (SW1A)');
     await expect(popup.locator('.form-data')).toBeHidden();
-    expect(await popup.evaluate(() => ({ ...localStorage }))).toEqual({ regionName: 'SW1' });
+    expect(await popup.evaluate(() => ({ ...localStorage }))).toEqual({ regionName: 'SW1A' });
 
     // "Change region" forgets the area and shows the form again.
     await popup.locator('.clear-btn').click();
@@ -127,7 +127,7 @@ test.describe('5-browser-extension', () => {
         status: 400,
         contentType: 'application/json',
         headers: { 'access-control-allow-origin': '*' },
-        body: JSON.stringify({ error: { code: '400 Bad Request', message: 'Please enter a valid postcode' } }),
+        body: JSON.stringify({ error: { code: '400 Bad Request', message: 'No postcode match can be found.' } }),
       }),
     );
     const popup = await context.newPage();
@@ -151,12 +151,12 @@ test.describe('5-browser-extension', () => {
     const popup = await context.newPage();
     collectErrors(popup, errors);
     await popup.goto(`chrome-extension://${ext.extensionId}/index.html`);
-    await popup.locator('.region-name').fill('SW1');
+    await popup.locator('.region-name').fill('SW1A');
     await popup.locator('.search-btn').click();
     await expect(popup.locator('.loading')).toBeHidden({ timeout: 20_000 });
     await expect(popup.locator('.errors'), 'the real API call should succeed').toHaveText('');
     await expect(popup.locator('.result-container')).toBeVisible();
-    await expect(popup.locator('.my-region')).toContainText('(SW1)');
+    await expect(popup.locator('.my-region')).toContainText('(SW1A)');
     await expect(popup.locator('.carbon-usage')).toHaveText(/^\d+ grams/);
     await expect(popup.locator('.fossil-fuel')).toHaveText(/^\d+\.\d\d%/);
     expect(errors).toEqual([]);

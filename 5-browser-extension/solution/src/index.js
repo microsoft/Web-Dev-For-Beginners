@@ -66,7 +66,7 @@ const displayCarbonUsage = async (regionName) => {
 		console.warn('Data fetch failed:', error.message);
 		loading.style.display = 'none';
 		results.style.display = 'none';
-		errors.textContent = 'Sorry, we couldn\'t fetch data for that area. Please check the postcode area, for example SW1.';
+		errors.textContent = 'Sorry, we couldn\'t fetch data for that area. Please check the postcode area, for example SW1A.';
 	}
 };
 
@@ -83,7 +83,7 @@ const setUpUser = async (regionName) => {
 // handle form submission
 const handleSubmit = async (e) => {
 	e.preventDefault();
-	// tidy the input: " sw1 " becomes "SW1"
+	// tidy the input: " sw1a " becomes "SW1A"
 	const postcodeArea = region.value.trim().toUpperCase();
 	setUpUser(postcodeArea);
 };

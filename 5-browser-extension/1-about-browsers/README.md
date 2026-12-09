@@ -259,7 +259,7 @@ Before beginning development, let's gather the required resources and dependenci
 
 **Data source (free, no API key needed):**
 - **[Carbon Intensity API](https://docs.carbonintensity.org.uk/)**: Run by Great Britain's National Energy System Operator (NESO). It reports how much CO₂ each region's electricity produces, updated every half hour. There's nothing to sign up for.
-- **A UK postcode area**: The first part of a postcode, for example `SW1`, `RG41` or `TF8`. The API covers Great Britain only, so if you live elsewhere, use one of these examples.
+- **A UK postcode area**: The first part of a postcode, for example `SW1A`, `RG41` or `TF8`. The API covers Great Britain only (England, Scotland and Wales, not Northern Ireland), so if you live elsewhere, use one of these examples.
 
 **Development Tools:**
 - **[Node.js and NPM](https://www.npmjs.com)**: Package management tool for installing project dependencies
@@ -291,7 +291,7 @@ project-root/
 - **`main.js`**: **Contains** the final bundled JavaScript after the build process
 - **`src/index.js`**: **Houses** your main development code that gets compiled into `main.js`
 
-> 💡 **Organization Tip**: Pick the postcode area you'll test with, such as `SW1`, and keep it handy. You'll type it into your extension to check that it works.
+> 💡 **Organization Tip**: Pick the postcode area you'll test with, such as `SW1A`, and keep it handy. You'll type it into your extension to check that it works.
 
 ✅ **Security Note**: This API is open, so you don't need a key. Many APIs do need one. When they do, never commit API keys or other credentials to your code repository.
 
@@ -307,7 +307,7 @@ This follows the progressive disclosure principle used in interface design since
 ![screenshot of the completed extension, displaying a form with an input for a UK postcode area.](images/1.png)
 
 **Results View** - Carbon footprint data display:
-![screenshot of the completed extension displaying values for carbon usage and fossil fuel percentage for the London (SW1) area.](images/2.png)
+![screenshot of the completed extension displaying values for carbon usage and fossil fuel percentage for the London (SW1A) area.](images/2.png)
 
 ### Building the Configuration Form
 
@@ -322,7 +322,7 @@ In the `/dist/index.html` file, add this form structure:
     </div>
     <div>
         <label for="region">UK postcode area</label>
-        <input type="text" id="region" required class="region-name" placeholder="SW1" />
+        <input type="text" id="region" required class="region-name" placeholder="SW1A" />
     </div>
     <button class="search-btn">Submit</button>
 </form>
@@ -413,7 +413,7 @@ Use the Agent mode to complete the following challenge:
 
 **Description:** Enhance the browser extension by adding form validation and user feedback features to improve the user experience when entering a postcode area.
 
-**Prompt:** Create a JavaScript validation function that checks if the postcode area field looks like the first part of a UK postcode: one or two letters, then a digit, then an optional letter or digit (like 'SW1', 'RG41' or 'TF8'). Add visual feedback by changing the input border color to green for valid input and red for invalid input. Also show a short hint under the field with example postcode areas.
+**Prompt:** Create a JavaScript validation function that checks if the postcode area field looks like the first part of a UK postcode: one or two letters, then a digit, then an optional letter or digit (like 'SW1A', 'RG41' or 'TF8'). Add visual feedback by changing the input border color to green for valid input and red for invalid input. Also show a short hint under the field with example postcode areas.
 
 Learn more about [agent mode](https://code.visualstudio.com/blogs/2025/02/24/introducing-copilot-agent-mode) here.
 

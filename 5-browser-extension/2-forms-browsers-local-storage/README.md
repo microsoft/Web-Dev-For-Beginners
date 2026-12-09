@@ -254,11 +254,11 @@ stateDiagram-v2
     ClearStorage --> FirstTime: Back to setup
 ```
 
-After you submit `SW1`, the **Local Storage** section shows one entry for your extension:
+After you submit `SW1A`, the **Local Storage** section shows one entry for your extension:
 
 | Key | Value |
 |---|---|
-| `regionName` | `SW1` |
+| `regionName` | `SW1A` |
 
 > ⚠️ **Security Consideration**: A postcode area isn't secret, so LocalStorage is a fine place for it. Many APIs need an API key, though, and any JavaScript running on the page can read LocalStorage. Real applications keep keys and other credentials in secure server-side storage instead.
 
@@ -273,7 +273,7 @@ Create a function that captures the form submission event and extracts the user'
 ```javascript
 function handleSubmit(e) {
 	e.preventDefault();
-	// Tidy the input: " sw1 " becomes "SW1"
+	// Tidy the input: " sw1a " becomes "SW1A"
 	const postcodeArea = region.value.trim().toUpperCase();
 	setUpUser(postcodeArea);
 }
@@ -337,7 +337,7 @@ flowchart TD
     I --> J[Update UI]
     
     subgraph "API Request"
-        K["Path: /regional/postcode/SW1"]
+        K["Path: /regional/postcode/SW1A"]
         L["Header: Accept: application/json"]
         M[Method: GET]
     end
@@ -394,8 +394,8 @@ sequenceDiagram
     participant API as Carbon Intensity API
     participant DB as Database
     
-    Ext->>API: GET /regional/postcode/SW1
-    API->>API: Look up the region for SW1
+    Ext->>API: GET /regional/postcode/SW1A
+    API->>API: Look up the region for SW1A
     API->>DB: Query carbon data
     DB->>API: Return data
     API->>Ext: JSON response
@@ -446,30 +446,36 @@ async function displayCarbonUsage(regionName) {
 		// Show user-friendly error message
 		loading.style.display = 'none';
 		results.style.display = 'none';
-		errors.textContent = 'Sorry, we couldn\'t fetch data for that area. Please check the postcode area, for example SW1.';
+		errors.textContent = 'Sorry, we couldn\'t fetch data for that area. Please check the postcode area, for example SW1A.';
 	}
 }
 ```
 
-Here's a shortened example of the JSON the API sends back for `SW1`. The numbers change every half hour:
+Here's an example of the JSON the API sent back for `SW1A` on 9 December 2026. The numbers change every half hour:
 
 ```json
 {
   "data": [
     {
       "regionid": 13,
+      "dnoregion": "UKPN London",
       "shortname": "London",
-      "postcode": "SW1",
+      "postcode": "SW1A",
       "data": [
         {
-          "from": "2026-12-09T12:00Z",
-          "to": "2026-12-09T12:30Z",
-          "intensity": { "forecast": 266, "index": "moderate" },
+          "from": "2026-12-09T13:00Z",
+          "to": "2026-12-09T13:30Z",
+          "intensity": { "forecast": 224, "index": "high" },
           "generationmix": [
-            { "fuel": "gas", "perc": 43.6 },
-            { "fuel": "coal", "perc": 0.7 },
-            { "fuel": "nuclear", "perc": 17.6 },
-            { "fuel": "wind", "perc": 6.8 }
+            { "fuel": "biomass", "perc": 4.4 },
+            { "fuel": "coal", "perc": 0 },
+            { "fuel": "imports", "perc": 6.2 },
+            { "fuel": "gas", "perc": 48.1 },
+            { "fuel": "nuclear", "perc": 8.7 },
+            { "fuel": "other", "perc": 0 },
+            { "fuel": "hydro", "perc": 0.1 },
+            { "fuel": "solar", "perc": 4.3 },
+            { "fuel": "wind", "perc": 28.2 }
           ]
         }
       ]
@@ -478,7 +484,7 @@ Here's a shortened example of the JSON the API sends back for `SW1`. The numbers
 }
 ```
 
-The real response lists every fuel, including biomass, hydro, imports, solar and other. The `index` is the API's own rating, from "very low" to "very high".
+Gas and coal add up to 48.1%, so the extension shows 48.10% fossil fuels for London. The `index` is the API's own rating, from "very low" to "very high".
 
 **Breaking down what happens here:**
 - **Uses** the modern `fetch()` API instead of external libraries like Axios for cleaner, dependency-free code
