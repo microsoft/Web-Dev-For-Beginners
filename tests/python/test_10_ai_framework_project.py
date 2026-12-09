@@ -1,8 +1,8 @@
 """10-ai-framework-project: run each LangChain script against a fake model server.
 
-The scripts hard-code base_url/model, so ChatOpenAI is wrapped: the test records
-what each script asked for, then sends the request to the fake (or, for live
-runs, the configured) OpenAI-compatible endpoint instead.
+The scripts read LLM_BASE_URL, LLM_API_KEY and LLM_MODEL, so the tests point
+them at the fake (or, for live runs, the configured) OpenAI-compatible endpoint.
+ChatOpenAI is wrapped to record what each script asked for.
 """
 import json
 import runpy
@@ -15,44 +15,46 @@ from conftest import REPO, live_settings
 from fake_llm import completion
 
 CODE = REPO / "10-ai-framework-project" / "code" / "python"
-LESSON_SETTINGS = {"base_url": "https://models.github.ai/inference", "model": "openai/gpt-4o-mini"}
 
 
-def run_script(name: str, monkeypatch, **override) -> list[dict]:
+def run_script(name: str, monkeypatch) -> list[dict]:
     """Runs a lesson script and returns the ChatOpenAI settings it used."""
     real = langchain_openai.ChatOpenAI
     used: list[dict] = []
 
     def chat_openai(**kwargs):
         used.append(kwargs)
-        return real(**{**kwargs, **override})
+        return real(**kwargs)
 
     monkeypatch.setattr(langchain_openai, "ChatOpenAI", chat_openai)
     runpy.run_path(str(CODE / name), run_name="__main__")
     return used
 
 
-@pytest.fixture(autouse=True)
-def token(monkeypatch):
-    monkeypatch.setenv("GITHUB_TOKEN", "test-token")
+@pytest.fixture
+def lesson_env(monkeypatch, fake_llm):
+    settings = {"api_key": "test-key", "base_url": fake_llm.base_url, "model": "test-model"}
+    for name, value in settings.items():
+        monkeypatch.setenv(f"LLM_{name.upper()}", value)
+    return settings
 
 
-def test_app_answers_a_question(monkeypatch, capsys, fake_llm):
+def test_app_answers_a_question(monkeypatch, capsys, fake_llm, lesson_env):
     fake_llm.reply(completion("Paris"))
-    [used] = run_script("app.py", monkeypatch, base_url=fake_llm.base_url)
+    [used] = run_script("app.py", monkeypatch)
 
-    assert {k: used[k] for k in LESSON_SETTINGS} == LESSON_SETTINGS
-    assert used["api_key"] == "test-token"
+    assert used == lesson_env
     assert capsys.readouterr().out.strip() == "Paris"
     [sent] = fake_llm.requests
-    assert sent["model"] == LESSON_SETTINGS["model"]
+    assert sent["model"] == "test-model"
     assert sent["messages"] == [{"role": "user", "content": "What is the capital of France"}]
+    assert not {"temperature", "max_tokens", "max_completion_tokens", "top_p"} & sent.keys()
 
 
-def test_app_chat_keeps_the_conversation(monkeypatch, capsys, fake_llm):
+def test_app_chat_keeps_the_conversation(monkeypatch, capsys, fake_llm, lesson_env):
     fake_llm.reply(completion("I am Captain Picard."))
     fake_llm.reply(completion("Welcome aboard, Chris."))
-    run_script("app-chat.py", monkeypatch, base_url=fake_llm.base_url)
+    run_script("app-chat.py", monkeypatch)
 
     out = capsys.readouterr().out
     assert "I am Captain Picard." in out and "---- Next ----" in out and "Welcome aboard, Chris." in out
@@ -61,7 +63,7 @@ def test_app_chat_keeps_the_conversation(monkeypatch, capsys, fake_llm):
     assert second[2]["content"] == "I am Captain Picard."
 
 
-def test_app_tools_runs_the_requested_tool(monkeypatch, capsys, fake_llm):
+def test_app_tools_runs_the_requested_tool(monkeypatch, capsys, fake_llm, lesson_env):
     fake_llm.reply(completion("", tool_calls=[{
         "id": "call_1",
         "type": "function",
@@ -76,7 +78,7 @@ def test_app_tools_runs_the_requested_tool(monkeypatch, capsys, fake_llm):
     import requests  # noqa: PLC0415
 
     monkeypatch.setattr(requests, "get", fake_get)
-    run_script("app-tools.py", monkeypatch, base_url=fake_llm.base_url)
+    run_script("app-tools.py", monkeypatch)
 
     assert "TOOL CALL:  Chuck Norris can unscramble an egg." in capsys.readouterr().out
     assert requested == ["https://api.chucknorris.io/jokes/random?category=animal"]
@@ -87,6 +89,7 @@ def test_app_tools_runs_the_requested_tool(monkeypatch, capsys, fake_llm):
 @pytest.mark.live
 @pytest.mark.parametrize("script", ["app.py", "app-chat.py", "app-tools.py"])
 def test_live_scripts(script, monkeypatch, capsys):
-    """Runs the scripts against the configured provider (the lesson's endpoint was retired)."""
-    run_script(script, monkeypatch, **live_settings())
+    """Runs the scripts against the provider configured in LLM_BASE_URL, LLM_API_KEY and LLM_MODEL."""
+    assert all(live_settings().values())
+    run_script(script, monkeypatch)
     assert capsys.readouterr().out.strip()

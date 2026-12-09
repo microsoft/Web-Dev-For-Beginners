@@ -4,9 +4,9 @@ from langchain_openai import ChatOpenAI
 import os
 
 llm = ChatOpenAI(
-    api_key=os.environ["GITHUB_TOKEN"],
-    base_url="https://models.github.ai/inference",
-    model="openai/gpt-4o-mini",
+    api_key=os.environ["LLM_API_KEY"],
+    base_url=os.environ["LLM_BASE_URL"],
+    model=os.environ["LLM_MODEL"],
 )
 
 # works
