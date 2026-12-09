@@ -72,7 +72,8 @@ const MemoryGame = () => {
   };
 
   const handleClick = (id) => {
-    if (disabled || won) return;
+    // Ignore clicks while two cards are showing, after a win, or on a matched card.
+    if (disabled || won || selectedPairs.includes(id)) return;
 
     if (flipped.length === 0) {
       setFlipped([id]);
