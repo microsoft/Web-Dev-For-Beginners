@@ -35,7 +35,7 @@ By the end of this lesson, you'll understand how to accomplish complex data task
 
 > 🎥 Click the images above for videos about arrays and loops.
 
-> You can take this lesson on [Microsoft Learn](https://docs.microsoft.com/learn/modules/web-development-101-arrays/?WT.mc_id=academic-77807-sagibbon)!
+> You can take this lesson on [Microsoft Learn](https://learn.microsoft.com/training/modules/web-development-101-arrays/?WT.mc_id=academic-77807-sagibbon)!
 
 ```mermaid
 mindmap
