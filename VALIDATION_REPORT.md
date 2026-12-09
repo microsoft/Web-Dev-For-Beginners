@@ -37,6 +37,7 @@
    - A **negative test**: removing the `<script>` tag from the space game's lesson 2 solution makes the job fail at "Browser tests". It also uploads the `playwright-06-space-game` trace artifact, and the summary renders `❌ failure`.
    - A **push simulation** of `dorny/paths-filter`: a README-only push selects only `00-docsify-site`, and a quiz-data-only push selects only `quiz-app`.
 3. **A real GitHub run.** The branch was pushed to the fork `leestott/Web-Dev-For-Beginners`, and draft PR [leestott/Web-Dev-For-Beginners#1](https://github.com/leestott/Web-Dev-For-Beginners/pull/1) triggered `pull_request`. [Lesson CI run 48306290037](https://github.com/leestott/Web-Dev-For-Beginners/actions/runs/48306290037) (attempt 2, head `f0608119`) passed all 16 jobs in about 2 minutes: Pick lessons, 14 lessons and CI summary. The branch could not be pushed to `microsoft/Web-Dev-For-Beginners` (HTTP 403: the token is not SAML-authorized for the org).
+4. **The final GitHub run, after the second round.** [Lesson CI run 48318451537](https://github.com/leestott/Web-Dev-For-Beginners/actions/runs/48318451537) (`workflow_dispatch`, head `04f9b8c6`) passed all 16 jobs, including the live Carbon Intensity test against the real API. The run before it, [48316689943](https://github.com/leestott/Web-Dev-For-Beginners/actions/runs/48316689943) at `31a8fc33`, failed only on that live test, because the API rejects `SW1`; `04f9b8c6` fixed it.
 
 ## Workflow design
 
@@ -93,20 +94,20 @@ The only workflow that touched lesson content was `links.yml`. It runs weekly, n
 
 ### After
 
-All rows use `lesson-ci.yml` → `_lesson-ci.yml`. External links are also checked weekly by `links.yml`. The last-run column is both [GitHub run 48306290037](https://github.com/leestott/Web-Dev-For-Beginners/actions/runs/48306290037) and the act run.
+All rows use `lesson-ci.yml` → `_lesson-ci.yml`. External links are also checked weekly by `links.yml`. The last-run column is [GitHub run 48318451537](https://github.com/leestott/Web-Dev-For-Beginners/actions/runs/48318451537) on the final code, and the act runs from the first round.
 
 | Lesson / unit | Type | Build | Test | Lint | Link check | PR-triggered | Last run |
 |---|---|---|---|---|---|:-:|---|
-| 00-docsify-site | docsify | `npm ci --ignore-scripts` (root) | 3 Playwright | markdown | offline | ✅ | ✅ GitHub, ✅ act |
+| 00-docsify-site | docsify | `npm ci` (root) + `npm run convert` (PDF) | 3 Playwright | markdown | offline | ✅ | ✅ GitHub, ✅ act |
 | 01-getting-started | content | n/a | n/a | markdown | offline | ✅ | ✅ GitHub, ✅ act |
 | 02-js-basics | content | n/a | n/a | markdown | offline | ✅ | ✅ GitHub, ✅ act |
 | 03-terrarium | static | n/a (no build) | 1 Playwright | markdown | offline | ✅ | ✅ GitHub, ✅ act |
 | 04-typing-game | static | n/a (no build) | 2 Playwright | markdown | offline | ✅ | ✅ GitHub, ✅ act |
-| 05-browser-extension | extension | `npm ci` + webpack build (start and solution) | 2 Playwright (unpacked MV3) | markdown | offline | ✅ | ✅ GitHub, ✅ act |
+| 05-browser-extension | extension | `npm ci` + webpack build (start and solution) | 3 Playwright (unpacked MV3), +1 live | markdown | offline | ✅ | ✅ GitHub, ✅ act |
 | 06-space-game | static | n/a (no build) | 12 Playwright | markdown | offline | ✅ | ✅ GitHub, ✅ act |
-| 07-bank-project | node-api | `npm ci` (api) | `npm test` + 3 Playwright | ESLint + markdown | offline | ✅ | ✅ GitHub, ✅ act |
+| 07-bank-project | node-api | `npm ci` (api) | `npm test` + 4 Playwright | ESLint + markdown | offline | ✅ | ✅ GitHub, ✅ act |
 | 08-code-editor | content | n/a | n/a | markdown | offline | ✅ | ✅ GitHub, ✅ act |
-| 09-chat-project | python | pip install | 7 pytest + 2 Playwright (+1 live) | markdown | offline | ✅ | ✅ GitHub, ✅ act |
+| 09-chat-project | python | pip install | 8 pytest + 2 Playwright (+1 live) | markdown | offline | ✅ | ✅ GitHub, ✅ act |
 | 10-ai-framework-project | python | pip install | 3 pytest (+3 live) | markdown | offline | ✅ | ✅ GitHub, ✅ act |
 | git-basics | content | n/a | n/a | markdown | offline | ✅ | ✅ GitHub, ✅ act |
 | quiz-app | vite | `npm ci` + `vite build` | 7 Playwright | ESLint + markdown | offline | ✅ | ✅ GitHub, ✅ act |
@@ -206,7 +207,7 @@ The full `universal:6` image (4.11 GB compressed) wasn't built here because of d
 | openai / fastapi / uvicorn / python-dotenv | unpinned in READMEs | READMEs unchanged; CI pins 3.66.0 / 0.166.0 / 0.56.0 / 1.2.4 | same | PyPI |
 | langchain / langchain-openai / requests | unpinned | CI pins 1.5.3 / 1.8.8 / 2.34.2 | same | PyPI |
 | AI endpoint and model (9, 10) | `https://models.github.ai/inference`, `openai/gpt-4o-mini`, `GITHUB_TOKEN` | `LLM_BASE_URL`, `LLM_API_KEY`, `LLM_MODEL`. The READMEs show Microsoft Foundry (`https://<resource>.services.ai.azure.com/openai/v1/`, `gpt-5-mini`) and Ollama (`http://localhost:11434/v1/`, `gemma4:e4b`) | GitHub Models fully retired on 2026-07-30 | GitHub changelog, 2026-07-01; Foundry `/openai/v1` endpoint and `gpt-5-mini`: langchain-ai/langchain-azure `libs/azure-ai/README.md`; `gemma4`: ollama/ollama `README.md`, and `gemma4:e4b` in its `integration/reg_release_test.go` (all read 2026-12-09) |
-| Carbon data API (5) | CO2 Signal `https://api.co2signal.com/v1/latest` (DNS no longer resolves) | Carbon Intensity API `https://api.carbonintensity.org.uk/regional/postcode/{outward}`: free, no key, CORS, CC BY 4.0 | Electricity Maps, the CO2 Signal successor, needs a paid plan or a 14-day trial | docs.carbonintensity.org.uk (carbon-intensity/api-definitions), read 2026-12-09 |
+| Carbon data API (5) | CO2 Signal `https://api.co2signal.com/v1/latest` (DNS no longer resolves) | Carbon Intensity API `https://api.carbonintensity.org.uk/regional/postcode/{outward}`: free, no key, CORS (`access-control-allow-origin: *`), CC BY 4.0. Example area `SW1A` | Electricity Maps, the CO2 Signal successor, needs a paid plan or a 14-day trial | docs.carbonintensity.org.uk (carbon-intensity/api-definitions), read 2026-12-09; live responses from a GitHub runner on 2026-12-09 |
 | Test tooling (new) | — | @playwright/test 1.65.2, http-server 14.1.1, markdownlint-cli2 0.24.2, pytest 9.2.0, httpx 0.29.0 | same | npm, PyPI |
 | actions/checkout | v3.7.0, v4.4.0 | v7.0.1 `3d3c42e5…` | v7.0.1 | GitHub releases |
 | actions/stale | v6.0.1 | v11.0.0 `4391f3da…` | v11.0.0 | GitHub releases |
@@ -225,7 +226,7 @@ The full `universal:6` image (4.11 GB compressed) wasn't built here because of d
 | `3-terrarium/solution` | n/a | n/a | ✅ | 1/1 ✅ (plants load, drag into jar) | ✅ → ✅. SRI added to Font Awesome. README: Windows alternative to `touch`. |
 | `4-typing-game/solution` | n/a | n/a | ✅ | 2/2 ✅ (play twice, wrong-letter message) | ❌ → ✅. Duplicated `<body>`/`<h1>` and `...existing code...` placeholders; the input stayed disabled after the first game. |
 | `5-browser-extension/start` | `npm ci` ✅ | webpack ✅ | ✅ | 1/1 ✅ (loads unpacked, popup renders) | ✅ → ✅. npm audit 9 → 0. |
-| `5-browser-extension/solution` | `npm ci` ✅ | webpack ✅ | ✅ | 2/2 ✅ (popup renders and shows carbon data from a mocked API; friendly message when the API rejects the postcode) + 1 `@live` test against the real API | ❌ → ✅. `calculateColor is not defined` in the strict-mode bundle, so submitting did nothing. npm audit 8 → 0. The CO2 Signal API it called no longer exists: it now uses the free Carbon Intensity API, `fetch` instead of axios, and `host_permissions` for that host only instead of `<all_urls>`. |
+| `5-browser-extension/solution` | `npm ci` ✅ | webpack ✅ | ✅ | 2/2 ✅ (popup renders and shows carbon data from a mocked API; friendly message when the API rejects the postcode) + 1 `@live` test against the real API | ❌ → ✅. `calculateColor is not defined` in the strict-mode bundle, so submitting did nothing. npm audit 8 → 0. The CO2 Signal API it called no longer exists: it now uses the free Carbon Intensity API, `fetch` instead of axios, and `host_permissions` for that host only instead of `<all_urls>`. The API docs give `SW1` as an example, but the live API rejects it (400 "No postcode match can be found."); the lessons use `SW1A`, which works. |
 | `6-space-game/2-drawing-to-canvas/solution` | n/a | n/a | ✅ | ✅ (hero and enemies drawn) | ❌ → ✅. `<script src="app.js">` was missing, so the canvas stayed blank. The star used a font that never rendered. |
 | `6-space-game/{3,4,5,6}-*/solution` and all `your-work` starters | n/a | n/a | ✅ | 10/10 ✅ (render, arrow keys move the hero, game end and restart) | ✅ → ✅. |
 | `6-space-game/solution` (enhanced) | n/a | n/a | ✅ | 1/1 ✅ (starts, responds to keys, pauses) | ❌ → ✅. A wrong SRI hash blocked Font Awesome; manifest and 3 mp3 files returned 404; `<style>` was outside `<head>`. |
@@ -318,7 +319,7 @@ Ranked by learner impact.
 | # | Issue | Impact | Recommendation |
 |---|---|---|---|
 | 1 | **Lessons 9 and 10 need a model provider.** Microsoft Foundry needs an Azure subscription and a model deployment. Ollama is free but runs the model on the learner's machine (`gemma4:e4b` is a multi-GB download). | Some learners can't use either option easily. | Keep both paths. Consider a short note on model size and hardware for Ollama. To enable the weekly live LLM check, add `secrets.LLM_API_KEY` and `vars.LLM_BASE_URL` / `vars.LLM_MODEL`. |
-| 2 | **The Carbon Intensity API covers Great Britain only.** It is the only free, key-less carbon API found. Electricity Maps, the CO2 Signal successor, needs a paid plan or a 14-day trial. | Learners outside Great Britain see data for a UK postcode area, not their own region. The lesson says so. | Accept for now. Optionally add a challenge that adapts the extension to a regional API the learner has access to. |
+| 2 | **The Carbon Intensity API covers Great Britain only** (not Northern Ireland). It is the only free, key-less carbon API found. Electricity Maps, the CO2 Signal successor, needs a paid plan or a 14-day trial. Its docs also list `SW1` as an example, which the live API rejects. | Learners outside Great Britain see data for a UK postcode area, not their own region. The lesson says so. | Accept for now. Optionally add a challenge that adapts the extension to a regional API the learner has access to. |
 | 3 | **Incomplete READMEs.** `10-ai-framework-project/solution/README.md` is empty. The `6-space-game/solution/README.md` is a placeholder. `memory-game/README.md` is the create-next-app boilerplate (no lesson link or Node version). The typing-game README file names don't match the code. | Learners lack guidance. | Write the missing content. |
 | 4 | **The published PDF is from 2021.** `pdf/readme.pdf` (27.9 MB) was last regenerated on 2021-11-24 (`d91c4952`), and the README links to it. It wasn't regenerated here because remote images can't load in the sandbox. | Readers of the PDF get 2021 lessons. | Run `npm run convert` on a machine with internet access and commit the result, or publish the PDF as a release asset instead of committing a 28 MB file. |
 | 5 | **Python setup docs.** The required Python version isn't stated, and `python` is `python3` on many macOS and Linux systems. | Setup friction. | State "Python 3.12 or newer" (CI uses 3.15) and show `python3`. Consider a `windows-latest` / `macos-latest` matrix for lessons 7 API, 9 and 10. |
@@ -349,7 +350,7 @@ After the first report, the five highest-risk open issues were fixed on the same
 | Risk | What changed | Checked by |
 |---|---|---|
 | GitHub Models, used by lessons 9 and 10, was retired on 2026-07-30 | `llm.py` and the three lesson 10 scripts read `LLM_BASE_URL`, `LLM_API_KEY` and `LLM_MODEL` and fail with a clear message when one is missing. Lesson 9's `call_llm` sends `temperature`, `max_tokens` and `top_p` only when set, because reasoning models reject them. The READMEs replace the token and playground steps with Microsoft Foundry and Ollama setup, for bash and PowerShell. The root `.gitignore` ignores `.env`. | 11 pytest tests with a local fake OpenAI server; 4 live tests on weekly and manual runs |
-| The CO2 Signal API used by lesson 5 no longer exists | The extension calls the free [Carbon Intensity API](https://docs.carbonintensity.org.uk/) with `fetch`, so there's no API key and no axios. The popup asks for one UK postcode area, saved as `regionName`. `host_permissions` covers only that host. Lessons 1–3 and the overview, start and solution READMEs match the code, and the two popup screenshots were regenerated. | 2 mocked browser tests, plus an `@live` test against the real API on weekly and manual runs |
+| The CO2 Signal API used by lesson 5 no longer exists | The extension calls the free [Carbon Intensity API](https://docs.carbonintensity.org.uk/) with `fetch`, so there's no API key and no axios. The popup asks for one UK postcode area, saved as `regionName`. `host_permissions` covers only that host. Lessons 1–3 and the overview, start and solution READMEs match the code, and the two popup screenshots were regenerated. | 2 mocked browser tests, plus an `@live` test against the real API on weekly and manual runs. The first live run failed: the docs' example `SW1` is rejected by the live API. A probe from a GitHub runner showed `SW1A`, `RG41`, `TF8` and 19 other areas work, while `SW1` and Northern Ireland's `BT1` don't, so the lessons switched to `SW1A` and the mock uses a real response |
 | "Clone without translations" skipped the quiz data | `quiz-app/src/assets/translations/` was renamed to `locales/`, so both the anchored and the translator's unanchored patterns keep it. The CI path exception for the old folder was removed. | A sparse clone with `'/*' '!translations' '!translated_images'` keeps all 17 quiz data files, and quiz-app builds in it; quiz-app spec 7/7 |
 | The bank solution didn't match lessons 2–4 | The solution calls the bank API again, as the lessons teach, and keeps only `savedAccount` in `localStorage`. The login and register forms were wired twice, so each submit sent two requests; now it's once. The invisible Pro icon was removed. | Bank spec 4/4: data reaches the API, the sample `test` account logs in, unknown users see the API's error |
 | Root PDF tooling had 17 npm audit findings | `docsify-to-pdf` and `docsifytopdf.js` were replaced by `scripts/build-pdf.mjs` (marked + Playwright), with the same `npm run convert` command. Lesson CI builds the PDF in the docsify job. | Root `npm audit`: 0. Local run: 24 lessons, 449 pages, 57 embedded images |
@@ -392,4 +393,6 @@ After the first report, the five highest-risk open issues were fixed on the same
 | `682af5cc` fix(quiz-app) | quiz data in `locales/` |
 | `6b61167b` fix(7-bank-project) | solution uses the bank API |
 | `d37ddec2` chore(root) | PDF script replaces docsify-to-pdf |
-| (this revision) docs | report update for the second round |
+| `31a8fc33` docs | report update for the second round |
+| `04f9b8c6` fix(5-browser-extension) | `SW1A`, an area the live API accepts |
+| (this revision) docs | final run links and coverage matrix |
