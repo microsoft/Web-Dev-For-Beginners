@@ -44,26 +44,7 @@ Add a quiz translation by creating matching quiz structures in the `src/assets/l
 
 > Write `isCorrect` as the string `"true"` or `"false"`, as in `en.json`. The app compares it with the string `"true"`.
 
-After creating the file, register it alongside the existing languages in [`src/assets/locales/index.js`](./src/assets/locales/index.js). Keep the other entries in `messages`.
-
-For example, if your translation JSON is in `ex.json`,  make 'ex' the localization key, then enter it as shown below to import it. Use the browser language code as the key (for example `fr` or `pt-BR`): the app picks the file that matches the browser language and falls back to English.
-
-<details>
-<summary>index.js</summary>
-
-```
-import ex from "./ex.json";
-
-// if 'ex' is localization key then enter it like so in `messages` to expose it 
-
-const messages = {
-  ex: ex[0],
-};
-
-export default messages;
-```
-
-</details>
+Name the file for the browser language (for example `fr.json` or `pt-BR.json`). The [locale loader](./src/assets/locales/index.js) discovers the JSON files at build time. It downloads only the matching file, looking first for the full language tag, then for the language, and finally falling back to English. Persian quiz text reads right to left; the English navigation keeps its own direction.
 
 ## Run the Quiz App locally
 
