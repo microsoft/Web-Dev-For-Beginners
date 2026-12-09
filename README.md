@@ -141,7 +141,7 @@ Our recommendation is to use [Visual Studio Code](https://code.visualstudio.com/
 >  Recommended Visual Studio Code extensions:
 >
 > * [Live Server](https://marketplace.visualstudio.com/items?itemName=ritwickdey.LiveServer&WT.mc_id=academic-77807-sagibbon) - to preview HTML pages within Visual Studio Code
-> * [Copilot](https://marketplace.visualstudio.com/items?itemName=GitHub.copilot&WT.mc_id=academic-77807-sagibbon) - to help you write code faster
+> * [GitHub Copilot Chat](https://marketplace.visualstudio.com/items?itemName=GitHub.copilot-chat&WT.mc_id=academic-77807-sagibbon) - to help you write code faster
 
 ## 📂 Each lesson includes:
 

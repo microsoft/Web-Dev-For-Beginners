@@ -380,7 +380,7 @@ CO_OP_TRANSLATOR_METADATA:
 
 - [Microsoft Learn modules](https://docs.microsoft.com/learn/)
 - [Student Hub resources](https://docs.microsoft.com/learn/student-hub/)
-- [GitHub Copilot](https://marketplace.visualstudio.com/items?itemName=GitHub.copilot) recommended for learners
+- [GitHub Copilot Chat](https://marketplace.visualstudio.com/items?itemName=GitHub.copilot-chat) recommended for learners
 - Additional courses: Generative AI, Data Science, ML, IoT curricula available
 
 ### Working with Specific Projects
