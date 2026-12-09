@@ -12,3 +12,13 @@ instructions provided by the bot. You will only need to do this once across all 
 This project has adopted the [Microsoft Open Source Code of Conduct](https://opensource.microsoft.com/codeofconduct/?WT.mc_id=academic-77807-sagibbon).
 For more information, see the [Code of Conduct FAQ](https://opensource.microsoft.com/codeofconduct/faq/?WT.mc_id=academic-77807-sagibbon)
 or contact [opencode@microsoft.com](mailto:opencode@microsoft.com) with any additional questions or comments.
+
+## CI and testing
+
+Every lesson has automated checks in the [Lesson CI workflow](./.github/workflows/lesson-ci.yml). When a pull request changes a lesson, CI installs and builds that lesson, lints its markdown, checks links between files, and runs its tests in a real browser (Chromium). The weekly run tests every lesson. The **CI summary** check shows a pass/fail table for each lesson.
+
+- The tests live in [`tests/`](./tests/README.md), not in the lesson folders, so the code learners open stays simple.
+- To run them on your computer, follow [Run the tests on your computer](./tests/README.md#run-the-tests-on-your-computer).
+- If you add a lesson or a runnable project, follow [Add a test for a new lesson](./tests/README.md#add-a-test-for-a-new-lesson).
+- Pull requests never need secrets. Tests that call a real LLM run only on the weekly or manual runs.
+- External links are checked weekly by the [Links workflow](./.github/workflows/links.yml), which opens an issue listing broken links.
