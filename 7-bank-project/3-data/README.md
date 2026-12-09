@@ -265,8 +265,8 @@ Here's something that might surprise you: when you use `fetch` without any extra
 
 Think of GET requests like politely asking to borrow a book from the library - you're requesting to see something that already exists. POST requests (which we used for registration) are more like submitting a new book to be added to the collection.
 
-| GET Request | POST Request |
-|-------------|-------------|
+| Aspect | GET Request | POST Request |
+|--------|-------------|-------------|
 | **Purpose** | Retrieve existing data | Send new data to server |
 | **Parameters** | In URL path/query string | In request body |
 | **Caching** | Can be cached by browsers | Not typically cached |
