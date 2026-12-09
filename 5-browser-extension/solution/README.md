@@ -1,6 +1,6 @@
 # Carbon Trigger Browser Extension: Completed Code
 
-Using the free [Carbon Intensity API](https://carbon-intensity.github.io/api-definitions/) from Great Britain's National Energy System Operator (NESO) to track electricity usage, build a browser extension so that you can have a reminder right in your browser about how heavy your region's electricity usage is. Using this extension ad hoc will help you to make judgement calls on your activities based on this information.
+This extension uses the free [Carbon Intensity API](https://carbon-intensity.github.io/api-definitions/) to show the forecast carbon intensity of electricity in a postcode area in Great Britain. A reading in grams of CO₂ per kilowatt-hour estimates the emissions from generating one unit of electricity. It is not a measure of your household's electricity use.
 
 ![the completed extension showing carbon data for London (SW1A)](../1-about-browsers/images/2.png)
 
@@ -11,7 +11,7 @@ You will need to have [npm](https://npmjs.com) installed. Download a copy of thi
 Install all the required packages:
 
 ```
-npm install
+npm ci
 ```
 
 Build the extension from webpack
@@ -20,9 +20,9 @@ Build the extension from webpack
 npm run build
 ```
 
-To install on Edge, use the 'three dot' menu on the top right corner of the browser to find the Extensions panel. From there, select 'Load Unpacked' to load a new extension. Open the 'dist' folder at the prompt and the extension will load. To use it, you only need a UK postcode area: the first part of a postcode, such as `SW1A`, `RG41` or `TF8`. The API is free and needs no API key or sign-up. It covers Great Britain only, so if you live elsewhere, pick any of these examples.
+In Edge, open the Extensions panel, turn on **Developer mode**, choose **Load unpacked**, and select the `dist` folder. Open the popup and enter a postcode area such as `SW1A`, `RG41` or `TF8`. The API needs no key or sign-up. It covers Great Britain only, so if you live elsewhere, try one of these examples.
 
 ![installing](../install-on-edge.png)
 
-Once the postcode area is input into the extension interface, the colored dot in the browser extension bar should change to reflect your region's energy usage and give you a pointer on what energy-heavy activities would be appropriate for you to perform. The concept behind this 'dot' system was given to me by the [Energy Lollipop extension](https://energylollipop.com/) for California emissions.
+The popup shows the region, forecast carbon intensity, and percentage of electricity generated from gas and coal. The icon's colored dot represents carbon intensity. The idea for the dot was inspired by the [Energy Lollipop extension](https://energylollipop.com/) for California emissions.
 

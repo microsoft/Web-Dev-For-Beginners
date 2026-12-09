@@ -44,9 +44,7 @@ Add a quiz translation by creating matching quiz structures in the `src/assets/l
 
 > Write `isCorrect` as the string `"true"` or `"false"`, as in `en.json`. The app compares it with the string `"true"`.
 
-After editing the translations, edit the index.js file in the `locales` folder to import all the files following the conventions in `en`.
-
-Edit the `index.js` file in `assets/locales` to import the new translated files. 
+After creating the file, register it alongside the existing languages in [`src/assets/locales/index.js`](./src/assets/locales/index.js). Keep the other entries in `messages`.
 
 For example, if your translation JSON is in `ex.json`,  make 'ex' the localization key, then enter it as shown below to import it. Use the browser language code as the key (for example `fr` or `pt-BR`): the app picks the file that matches the browser language and falls back to English.
 
@@ -71,24 +69,20 @@ export default messages;
 
 ### Prerequisites
 
-- A GitHub account
 - [Node.js](https://nodejs.org/) 26 (the current Active LTS) or later, and [Git](https://git-scm.com/)
 
 ### Install & Setup
 
-1. Create a repository from this [template](https://github.com/new?template_name=Web-Dev-For-Beginners&template_owner=microsoft) 
-
-1. Clone your new repository, and navigate to the quiz-app
+1. From the root of your course checkout, navigate to the quiz app:
 
    ```bash
-   git clone https://github.com/your-github-organization/repo-name
-   cd repo-name/quiz-app
+   cd quiz-app
    ```
 
 1. Install the npm packages & dependencies
 
    ```bash
-   npm install
+   npm ci
    ```
 
 ### Build the app
