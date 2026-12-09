@@ -31,7 +31,7 @@ function request(port, method, path, body) {
             body: responseBody ? JSON.parse(responseBody) : null,
           });
         });
-      }
+      },
     );
 
     req.on('error', reject);
@@ -55,7 +55,7 @@ const server = app.listen(0, '127.0.0.1', async () => {
         date: '2026-09-20',
         object: 'Balance deletion regression test',
         amount: 10,
-      }
+      },
     );
 
     assert.strictEqual(transaction.statusCode, 201);
@@ -63,7 +63,7 @@ const server = app.listen(0, '127.0.0.1', async () => {
     const deletion = await request(
       port,
       'DELETE',
-      `/api/accounts/test/transactions/${transaction.body.id}`
+      `/api/accounts/test/transactions/${transaction.body.id}`,
     );
     assert.strictEqual(deletion.statusCode, 204);
 
@@ -71,7 +71,7 @@ const server = app.listen(0, '127.0.0.1', async () => {
     assert.strictEqual(after.body.balance, before.body.balance);
     assert.strictEqual(
       after.body.transactions.some(({ id }) => id === transaction.body.id),
-      false
+      false,
     );
   } catch (error) {
     console.error(error);

@@ -33,7 +33,7 @@ In this lesson, you'll learn how to create your own functions, pass information 
 
 > 🎥 Click the image above for a video about methods and functions.
 
-> You can take this lesson on [Microsoft Learn](https://docs.microsoft.com/learn/modules/web-development-101-functions/?WT.mc_id=academic-77807-sagibbon)!
+> You can take this lesson on [Microsoft Learn](https://learn.microsoft.com/training/modules/web-development-101-functions/?WT.mc_id=academic-77807-sagibbon)!
 
 ```mermaid
 mindmap

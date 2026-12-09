@@ -685,7 +685,7 @@ The above will start a HTTP Server on address `http://localhost:5000`. Open up a
     - **Calls** the `draw()` method on each object
     - **Passes** the canvas context so objects can render themselves
 
-    ### 🔄 **Pedagogical Check-in**
+    **🔄 Pedagogical Check-in**
     **Complete Game System Understanding**: Verify your mastery of the entire architecture:
     - ✅ How does inheritance allow Hero and Enemy to share common GameObject properties?
     - ✅ Why does the pub/sub pattern make your code more maintainable?

@@ -21,6 +21,13 @@ test.describe('docsify site', () => {
     expect(await page.evaluate(() => document.compatMode), 'standards mode, not quirks').toBe('CSS1Compat');
     await expect(page.locator('.app-name')).toContainText('Web Development for Beginners');
     await expect(page.locator('.app-nav')).toContainText('Translations');
+    const pdf = page.getByRole('link', { name: 'Download the 24 core lessons as a PDF' });
+    const download = new URL(await pdf.evaluate((link: HTMLAnchorElement) => link.href));
+    expect(download.pathname).toMatch(/\/pdf\/readme\.pdf$/);
+    expect(download.hash).toBe('');
+    const response = await page.request.head(download.href);
+    expect(response.status()).toBe(200);
+    expect(response.headers()['content-type']).toContain('application/pdf');
 
     const ids = await page.locator('.sidebar-nav a').evaluateAll((links) =>
       links.map((a) => new URLSearchParams((a.getAttribute('href') ?? '').split('?')[1]).get('id')).filter(Boolean),

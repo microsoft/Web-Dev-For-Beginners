@@ -6,7 +6,7 @@ Build a popup that looks up the forecast carbon intensity of electricity in a po
 
 ## Getting Started
 
-You will need to have [npm](https://npmjs.com) installed. Download a copy of this code to a folder on your computer.
+Install [Node.js and npm](https://nodejs.org/en/download), then open a terminal in this folder.
 
 Install all the required packages:
 

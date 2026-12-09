@@ -60,7 +60,7 @@ mindmap
       Real assistive tech
 ```
 
-> You can take this lesson on [Microsoft Learn](https://docs.microsoft.com/learn/modules/web-development-101/accessibility/?WT.mc_id=academic-77807-sagibbon)!
+> You can take this lesson on [Microsoft Learn](https://learn.microsoft.com/training/modules/web-development-101/accessibility/?WT.mc_id=academic-77807-sagibbon)!
 
 ## Understanding Assistive Technologies
 
@@ -1017,7 +1017,7 @@ graph TD
 - **Untested implementations**: ARIA that works in theory but fails in practice
 - **Missing keyboard support**: ARIA roles without corresponding keyboard interactions
 
-> 💡 **Testing Resources**: Use tools like [accessibility-checker](https://www.npmjs.com/package/accessibility-checker) for automated ARIA validation, but always test with real screen readers for the complete experience.
+> 💡 **Testing Resources**: Use tools like IBM's [accessibility checker](https://github.com/IBMa/equal-access) for automated ARIA validation, but always test with real screen readers for the complete experience.
 
 ### 🎭 **ARIA Skills Check: Ready for Complex Interactions?**
 

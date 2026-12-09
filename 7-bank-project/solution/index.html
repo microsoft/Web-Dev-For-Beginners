@@ -6,8 +6,8 @@
   <meta name="theme-color" content="#0a7cff">
   <title>Squirrel Banking</title>
 
-  <!-- Font Awesome 6 (Free) icons via cdnjs -->
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css" integrity="sha512-Kc323vGBEqzTmouAECnVceyQqyqdsSiqLQISBL29aUW4U/M7pSPA/gEUZQqv1cwx4OnYxTxve5UMg5GT6L4JJg==" crossorigin="anonymous" referrerpolicy="no-referrer">
+  <!-- Font Awesome 7 (Free) icons via jsDelivr -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@7.3.1/css/all.min.css" integrity="sha512-QeR2VH+lsBE5LSAe1Q5EnTBbe7XTBubt8dG93Y7gidSgdMCr8nVqKcfKAMyN96SV8KDbZVTDXChatu5G2KQGzg==" crossorigin="anonymous" referrerpolicy="no-referrer">
 
   <!-- App styles -->
   <link rel="stylesheet" href="styles.css">
@@ -104,9 +104,6 @@
           <h1 class="brand-title hide-xs">Squirrel Banking</h1>
         </div>
         <div class="header-actions">
-          <button class="btn btn-icon" type="button" id="themeToggle" aria-label="Toggle theme">
-            <i class="fa-solid fa-moon" aria-hidden="true"></i>
-          </button>
           <button class="btn btn-icon" type="button" onclick="logout()" aria-label="Logout">
             <i class="fa-solid fa-right-from-bracket" aria-hidden="true"></i>
           </button>
@@ -147,7 +144,7 @@
             <tr>
               <th scope="col"><i class="fa-solid fa-calendar-day" aria-hidden="true"></i> Date</th>
               <th scope="col"><i class="fa-solid fa-file-lines" aria-hidden="true"></i> Object</th>
-              <th scope="col" class="num"><i class="fa-solid fa-indian-rupee-sign" aria-hidden="true"></i> Amount</th>
+              <th scope="col" class="num">Amount</th>
             </tr>
           </thead>
           <tbody id="transactions"></tbody>

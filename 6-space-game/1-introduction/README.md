@@ -529,7 +529,7 @@ Consider how the pub-sub pattern can enhance game architecture. Identify which c
 
 ## Review & Self Study
 
-Learn more about Pub/Sub by [reading about it](https://docs.microsoft.com/azure/architecture/patterns/publisher-subscriber/?WT.mc_id=academic-77807-sagibbon).
+Learn more about Pub/Sub by [reading about it](https://learn.microsoft.com/azure/architecture/patterns/publisher-subscriber/?WT.mc_id=academic-77807-sagibbon).
 
 ### ⚡ **What You Can Do in the Next 5 Minutes**
 - [ ] Open any HTML5 game online and inspect its code using DevTools

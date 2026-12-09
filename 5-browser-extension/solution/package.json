@@ -8,7 +8,6 @@
 		"node": ">=26"
 	},
 	"scripts": {
-		"test": "echo \"Error: no test specified\" && exit 1",
 		"watch": "webpack --watch",
 		"build": "webpack"
 	},

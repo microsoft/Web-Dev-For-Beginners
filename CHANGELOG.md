@@ -4,6 +4,10 @@ This log highlights changes that affect how learners and contributors use the En
 
 ## Unreleased
 
+- Quizzes now download only the selected language and display Persian questions right to left. Refreshing the bank dashboard keeps the account visible. The memory game builds without fetching fonts.
+- Refreshed the downloadable PDF of all 24 core lessons. Course CI also saves the PDF it builds. Updated the icon assets, typing-game filenames, Microsoft Learn links and extension test instructions.
+- Added a no-account, no-model-download practice path for the AI projects and shell-specific Python setup. Full CI now exercises the backends on Windows and macOS and builds the configured dev container.
+
 - Added an optional weekly study checklist and made the code editor and both AI projects discoverable from the course index. The first five lessons now link directly to their own pre- and post-lesson quizzes.
 - Replaced placeholder game instructions, repaired broken Markdown code examples, and aligned the chat setup and troubleshooting guide with the FastAPI solution.
 - Updated [contributor instructions for agents](./AGENTS.md) and included contributor Markdown and GitHub templates in the course documentation checks.

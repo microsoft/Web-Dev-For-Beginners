@@ -26,7 +26,7 @@ test.describe('7-bank-project', () => {
     // served from its own folder rather than from the repository root.
     appServer = await startServer({
       command: 'node',
-      args: [path.join(import.meta.dirname, '..', 'node_modules', 'http-server', 'bin', 'http-server'), '.', '-p', appPort, '-c-1', '-s'],
+      args: [path.join(import.meta.dirname, '..', 'node_modules', 'http-server', 'bin', 'http-server'), '.', '-a', 'localhost', '-p', appPort, '--proxy', `${app}?`, '-c-1', '-s'],
       cwd: path.join(repoRoot, '7-bank-project', 'solution'),
       url: `${app}/index.html`,
     });
@@ -90,6 +90,8 @@ test.describe('7-bank-project', () => {
 
     await expect(page.locator('#balance')).toContainText('50');
     await expect(page).toHaveTitle('My Account');
+    await page.reload();
+    await expect(page.locator('#account-info')).toHaveText(appUser);
 
     await page.getByRole('button', { name: /add transaction/i }).click();
     await page.locator('#date').fill('2026-03-04');

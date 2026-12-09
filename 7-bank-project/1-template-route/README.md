@@ -79,7 +79,7 @@ mindmap
 
 ### What You'll Need
 
-We'll need a local web server to test our banking app – don't worry, it's easier than it sounds! If you don't already have one set up, just install [Node.js](https://nodejs.org) and run `npx lite-server` from your project folder. This handy command spins up a local server and automatically opens your app in the browser.
+We'll need a local web server to test our banking app. Install [Node.js](https://nodejs.org) and run `npx http-server . -a localhost -p 3000 --proxy "http://localhost:3000?"` from the folder with your `index.html`. Open `http://localhost:3000` in your browser. The proxy option serves your app even if you refresh a route such as `/login`.
 
 ### Preparation
 
@@ -813,7 +813,7 @@ Add a new template and route for a third page that shows the credits for this ap
 
 ## Review & Self Study
 
-Routing is one of the surprisingly tricky parts of web development, especially as the web moves from page refresh behaviors to Single Page Application page refreshes. Read a little about [how the Azure Static Web App service](https://docs.microsoft.com/azure/static-web-apps/routes/?WT.mc_id=academic-77807-sagibbon) handles routing. Can you explain why some of the decisions described on that document are necessary?
+Routing is one of the surprisingly tricky parts of web development, especially as the web moves from page refresh behaviors to Single Page Application page refreshes. Read a little about [how the Azure Static Web App service](https://learn.microsoft.com/azure/static-web-apps/configuration?WT.mc_id=academic-77807-sagibbon) handles routing. Can you explain why some of the decisions described on that document are necessary?
 
 **Additional learning resources:**
 - **Explore** how popular frameworks like React Router and Vue Router implement client-side routing

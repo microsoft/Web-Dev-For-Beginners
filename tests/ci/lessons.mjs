@@ -29,7 +29,7 @@ function watched(lesson) {
   if (lesson.pytest) {
     files.push(`tests/python/${lesson.pytest}`, 'tests/python/conftest.py', 'tests/python/fake_llm.py', 'tests/python/requirements.txt');
   }
-  return [...files, ...SHARED];
+  return [...files, ...SHARED, '!**/translations/**', '!**/translation/**', '!**/translated_images/**'];
 }
 
 function matrixEntry(lesson) {
@@ -57,6 +57,7 @@ function pick() {
 
 const command = process.argv[2];
 if (command === 'filters') {
+  console.log("devcontainer:\n  - '.devcontainer/**'\n  - '.github/workflows/lesson-ci.yml'");
   for (const lesson of lessons) {
     console.log(`${lesson.id}:`);
     for (const file of watched(lesson)) console.log(`  - '${file}'`);

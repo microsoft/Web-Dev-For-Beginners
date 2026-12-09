@@ -484,7 +484,7 @@ HTML has been the foundation of the web for over 30 years, evolving from a simpl
    - Learn about ARIA attributes for enhanced accessibility
 
 3. **Modern Web Development**
-   - Explore [building responsive websites](https://docs.microsoft.com/learn/modules/build-simple-website/?WT.mc_id=academic-77807-sagibbon) on Microsoft Learn
+   - Explore [building responsive websites](https://learn.microsoft.com/training/modules/build-simple-website/?WT.mc_id=academic-77807-sagibbon) on Microsoft Learn
    - Understand how HTML integrates with CSS and JavaScript
    - Learn about web performance and SEO best practices
 

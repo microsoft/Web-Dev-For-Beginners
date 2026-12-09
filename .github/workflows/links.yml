@@ -50,9 +50,16 @@ jobs:
           fail: false
 
       - name: Create Issue From File
-        if: steps.lychee.outputs.exit_code != 0
+        if: steps.lychee.outputs.exit_code != 0 && github.event.repository.has_issues
         uses: peter-evans/create-issue-from-file@fca9117c27cdc29c6c4db3b86c48e4115a786710 # v6.0.0
         with:
           title: Link Checker Report
           content-filepath: ./lychee/out.md
           labels: report, automated issue
+
+      - name: Report unresolved links
+        if: steps.lychee.outputs.exit_code != 0
+        run: |
+          cat ./lychee/out.md >> "$GITHUB_STEP_SUMMARY"
+          echo "::error::Some links could not be verified. See the job summary."
+          exit 1

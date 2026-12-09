@@ -230,6 +230,7 @@ function updateDashboard() {
   const account = state.account;
   if (!account) return logout();
 
+  setTextByAnyId(['account-info'], account.user);
   // Description (support both #description and #transactions-description subtitles)
   setTextByAnyId(['description', 'transactions-description'], account.description || 'Transactions');
 

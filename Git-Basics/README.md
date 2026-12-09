@@ -57,7 +57,7 @@
 
 
 
- ### After Installation We need To configure git using git bash
+### After installation, configure Git using Git Bash
   1. `git config --global user.name 'YourName'`
   2. `git config --global user.email 'YourEmail'`
 ___

@@ -97,6 +97,23 @@ test.describe('quiz-app', () => {
         await expect(page.locator('.question a')).toHaveCount(en.quizzes.length);
         await expect(page.locator('.question a').first()).toHaveText(en.quizzes[0].title);
       });
+
+    });
+
+    test.describe('Persian', () => {
+      test.use({ locale: 'fa-IR' });
+      test('loads only the Persian quiz chunk and displays it right to left', async ({ page }) => {
+        const chunks: string[] = [];
+        page.on('request', request => {
+          const name = new URL(request.url()).pathname.match(/\/assets\/([a-z]{2}(?:[-_][A-Za-z]{2})?)-[^/]+\.js$/);
+          if (name) chunks.push(name[1]);
+        });
+        const quiz = load('fa.json').quizzes[0];
+        await openLesson(page, `${base}/`);
+        await page.getByRole('link', { name: quiz.title }).click();
+        await expect(page.getByRole('heading', { name: quiz.quiz[0].questionText })).toHaveCSS('direction', 'rtl');
+        expect(chunks).toEqual(['fa']);
+      });
     });
   });
 });

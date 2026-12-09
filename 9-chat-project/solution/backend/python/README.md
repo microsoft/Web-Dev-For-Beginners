@@ -2,27 +2,24 @@
 
 ## Set up
 
-Create virtual environment
+Use Python 3.12 or newer. Open a terminal in this folder and create a virtual environment. On macOS or Linux:
 
 ```sh
-python -m venv venv
-
-# Activate it (Linux/Mac)
+python3 -m venv venv
 source ./venv/bin/activate
-
-# On Windows, use:
-# venv\Scripts\activate
 ```
+
+On Windows, run `py -3 -m venv venv`, then `.\venv\Scripts\Activate.ps1` in PowerShell or `venv\Scripts\activate.bat` in Command Prompt.
 
 ## Install dependencies
 
 ```sh
-pip install openai fastapi uvicorn python-dotenv
+python -m pip install openai fastapi uvicorn python-dotenv
 ```
 
 ## Choose an AI model provider
 
-Create a `.env` file in this folder with the settings for your provider. See [Choosing an AI model provider](../../../README.md#choosing-an-ai-model-provider) for how to get them.
+Create a `.env` file in this folder with the settings for your provider. See [Choosing an AI model provider](../../../README.md#choosing-an-ai-model-provider) for how to get them. To try the frontend and backend without a subscription or model download, follow the [local echo exercise](../../../../10-ai-framework-project/solution/README.md#practice-without-a-model) and use its three practice values instead.
 
 Microsoft Foundry:
 

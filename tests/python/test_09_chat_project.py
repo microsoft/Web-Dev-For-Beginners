@@ -102,7 +102,7 @@ def test_python_api_py_starts_the_server():
     env = {**os.environ, "LLM_API_KEY": "test-key", "LLM_BASE_URL": "http://127.0.0.1:9/v1", "LLM_MODEL": "test-model"}
     proc = subprocess.Popen(
         [sys.executable, "api.py"], cwd=BACKEND, env=env,
-        stdout=subprocess.PIPE, stderr=subprocess.STDOUT, start_new_session=True,
+        stdout=subprocess.PIPE, stderr=subprocess.STDOUT, start_new_session=os.name != "nt",
     )
     try:
         deadline = time.time() + 30
@@ -118,7 +118,12 @@ def test_python_api_py_starts_the_server():
                     pytest.fail("python api.py did not answer on port 5000 within 30 s")
                 time.sleep(0.5)
     finally:
-        os.killpg(proc.pid, signal.SIGTERM)
+        if proc.poll() is None:
+            # Uvicorn's reloader owns a child process; stop both.
+            if os.name == "nt":
+                subprocess.run(["taskkill", "/PID", str(proc.pid), "/T", "/F"], check=True)
+            else:
+                os.killpg(proc.pid, signal.SIGTERM)
         proc.wait(timeout=10)
 
 

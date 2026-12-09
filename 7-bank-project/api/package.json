@@ -7,7 +7,7 @@
   "scripts": {
     "start": "node server.js",
     "test": "node server.test.js",
-    "lint": "eslint .",
+    "lint": "eslint . && prettier --single-quote --check \"*.js\"",
     "format": "prettier --single-quote --write *.js"
   },
   "keywords": [],

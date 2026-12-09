@@ -73,7 +73,10 @@ async function main() {
   const parts = [];
   for (const { section, file } of lessons) {
     const markdown = await fs.readFile(file, 'utf8');
-    parts.push(`<section class="lesson"><p class="section">${section}</p>${fixUrls(marked.parse(markdown), file)}</section>`);
+    const html = fixUrls(marked.parse(markdown), file);
+    // In print, label the video link instead of downloading its remote thumbnail.
+    const printable = html.replace(/(<a href="https:\/\/(?:www\.)?youtube\.com\/watch\?[^"]+"[^>]*>)<img src="https:\/\/img\.youtube\.com\/[^"]+" alt="([^"]*)">(<\/a>)/g, '$1Watch: $2$3');
+    parts.push(`<section class="lesson"><p class="section">${section}</p>${printable}</section>`);
   }
   const html = `<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>Web Development for Beginners</title>
 <style>${css}</style></head><body>
@@ -89,6 +92,9 @@ ${parts.join('\n')}
     await fs.writeFile(htmlFile, html);
     const page = await browser.newPage();
     await page.goto(pathToFileURL(htmlFile).href, { waitUntil: 'load', timeout: 120_000 });
+    const missing = await page.locator('img').evaluateAll(images =>
+      images.filter(image => !image.complete || !image.naturalWidth).map(image => image.src));
+    if (missing.length) throw new Error(`PDF images did not load:\n${missing.join('\n')}`);
     await fs.mkdir(path.dirname(out), { recursive: true });
     await page.pdf({
       path: out,
