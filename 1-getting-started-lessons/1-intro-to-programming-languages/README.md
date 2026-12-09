@@ -33,7 +33,7 @@ journey
 
 Before we jump into the fun stuff, I'm curious – what do you already know about this programming world? And listen, if you're looking at these questions thinking "I literally have zero clue about any of this," that's not just okay, it's perfect! That means you're in exactly the right place. Think of this quiz like stretching before a workout – we're just warming up those brain muscles!
 
-[Take the pre-lesson quiz](https://ff-quizzes.netlify.app/web/)
+[Take the pre-lesson quiz](https://ff-quizzes.netlify.app/web/quiz/1)
 
 
 ## The Adventure We're About to Go On Together
@@ -763,7 +763,7 @@ Now that you've got this awesome foundation, I've got an adventure that's going 
 
 Holy moly, you've absorbed so much incredible information today! I'm genuinely excited to see how much of this amazing journey has stuck with you. And remember – this isn't a test where you need to get everything perfect. This is more like a celebration of all the cool stuff you've learned about this fascinating world you're about to dive into!
 
-[Take the post-lesson quiz](https://ff-quizzes.netlify.app/web/)
+[Take the post-lesson quiz](https://ff-quizzes.netlify.app/web/quiz/2)
 
 ## Review & Self Study
 

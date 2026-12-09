@@ -15,7 +15,7 @@ or contact [opencode@microsoft.com](mailto:opencode@microsoft.com) with any addi
 
 ## CI and testing
 
-Every lesson has automated checks in the [Lesson CI workflow](./.github/workflows/lesson-ci.yml). When a pull request changes a lesson, CI installs and builds that lesson, lints its markdown, checks links between files, and runs its tests in a real browser (Chromium). The weekly run tests every lesson. The **CI summary** check shows a pass/fail table for each lesson.
+Every lesson has automated checks in the [Lesson CI workflow](./.github/workflows/lesson-ci.yml). Content-only lessons get Markdown lint and local link checks. Runnable projects also get the install, build and test steps that apply to them: Chromium for browser interactions, pytest for the Python examples, and API tests for the bank. The weekly run tests every lesson. The **CI summary** check shows the results by lesson.
 
 - The tests live in [`tests/`](./tests/README.md), not in the lesson folders, so the code learners open stays simple.
 - To run them on your computer, follow [Run the tests on your computer](./tests/README.md#run-the-tests-on-your-computer).

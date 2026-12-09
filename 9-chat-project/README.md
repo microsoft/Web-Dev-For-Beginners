@@ -408,32 +408,22 @@ quadrantChart
 ```
 
 **Understanding why these parameters matter**: Different applications need different types of responses. A customer service bot should be consistent and factual (low temperature), while a creative writing assistant should be imaginative and varied (high temperature). Understanding these parameters gives you control over your AI's personality and response style.
-```
-
-**Here's what's happening in this code:**
-- **We import** the tools we need: `os` for reading environment variables and `OpenAI` for talking to the AI
-- **We set up** the OpenAI client to point to your chosen provider (`LLM_BASE_URL`) instead of OpenAI directly
-- **We authenticate** using your provider's API key (more on keeping it safe in a minute!)
-- **We structure** our conversation with different "roles" – think of it like setting the scene for a play
-- **We send** our request to the model named in `LLM_MODEL`
-- **We extract** the actual response text from all the data that comes back
 
 > 🔐 **Security Note**: Never hardcode API keys in your source code! Always use environment variables to store sensitive credentials like your `LLM_API_KEY`.
 
 ### Creating a Reusable AI Function
 
-Let's refactor this code into a clean, reusable function that we can easily integrate into our web application:
+Save the following example as `llm.py`, in the same folder as the `api.py` file you'll create next. The web endpoint will import `call_llm` from this module.
 
 ```python
 import asyncio
+import logging
 import os
+from dotenv import load_dotenv
 from openai import AsyncOpenAI
 
-# Use AsyncOpenAI for better performance
-client = AsyncOpenAI(
-    base_url=os.environ["LLM_BASE_URL"],
-    api_key=os.environ["LLM_API_KEY"],
-)
+load_dotenv()
+logger = logging.getLogger(__name__)
 
 async def call_llm_async(prompt: str, system_message: str = "You are a helpful assistant."):
     """
@@ -447,20 +437,17 @@ async def call_llm_async(prompt: str, system_message: str = "You are a helpful a
         str: The AI's response to the prompt
     """
     try:
-        response = await client.chat.completions.create(
-            messages=[
-                {
-                    "role": "system",
-                    "content": system_message,
-                },
-                {
-                    "role": "user",
-                    "content": prompt,
-                }
-            ],
-            model=os.environ["LLM_MODEL"],
-        )
-        return response.choices[0].message.content
+        async with AsyncOpenAI(
+            base_url=os.environ["LLM_BASE_URL"], api_key=os.environ["LLM_API_KEY"]
+        ) as client:
+            response = await client.chat.completions.create(
+                messages=[
+                    {"role": "system", "content": system_message},
+                    {"role": "user", "content": prompt},
+                ],
+                model=os.environ["LLM_MODEL"],
+            )
+            return response.choices[0].message.content
     except Exception as e:
         logger.error(f"AI API error: {str(e)}")
         return "I'm sorry, I'm having trouble processing your request right now."
@@ -771,7 +758,7 @@ async def health_check():
     return {"status": "healthy", "service": "ai-chat-api"}
 
 @app.post("/hello", response_model=ChatResponse)
-async def chat_endpoint(chat_message: ChatMessage):
+def chat_endpoint(chat_message: ChatMessage):
     """Main chat endpoint that processes messages and returns AI responses."""
     try:
         # Extract and validate message
@@ -779,10 +766,8 @@ async def chat_endpoint(chat_message: ChatMessage):
         if not message:
             raise HTTPException(status_code=400, detail="Message cannot be empty")
         
-        logger.info(f"Processing message: {message[:50]}...")
-        
-        # Call AI service (note: call_llm should be made async for better performance)
-        ai_response = await call_llm_async(message, "You are a helpful and friendly assistant.")
+        logger.info("Processing chat message")
+        ai_response = call_llm(message, "You are a helpful and friendly assistant.")
         
         logger.info("AI response generated successfully")
         return ChatResponse(response=ai_response)
@@ -804,7 +789,7 @@ if __name__ == "__main__":
 - **Creates** automatic API documentation (available at `/docs` when server runs)
 - **Enables** CORS middleware to allow frontend requests from different origins
 - **Defines** Pydantic models for automatic request/response validation and documentation
-- **Uses** async endpoints for better performance with concurrent requests
+- **Uses** a regular `def` chat endpoint so FastAPI runs the synchronous `call_llm` helper in a worker thread
 - **Implements** proper HTTP status codes and error handling with HTTPException
 - **Includes** structured logging for monitoring and debugging
 - **Provides** health check endpoint for monitoring service status
@@ -824,7 +809,7 @@ CORS (Cross-Origin Resource Sharing) is like a security guard at a building who 
 
 **The Problem**: Imagine if any website could make requests to your bank's website on your behalf without your permission. That would be a security nightmare! Browsers prevent this by default through the "Same-Origin Policy."
 
-**Same-Origin Policy**: Browsers only allow web pages to make requests to the same domain, port, and protocol they were loaded from.
+**Same-origin policy**: A browser normally prevents JavaScript on one origin from reading a response from another. An origin is a combination of protocol, hostname and port. CORS lets a server tell the browser which other origins may read its responses.
 
 **Real-world analogy**: It's like apartment building security – only residents (same origin) can access the building by default. If you want to let a friend (different origin) visit, you need to explicitly tell security it's okay.
 
@@ -839,8 +824,13 @@ These are considered "different origins" even though they're on the same compute
 ```python
 from fastapi.middleware.cors import CORSMiddleware
 
-app = FastAPI(__name__)
-CORS(app)   # This tells browsers: "It's okay for other origins to make requests to this API"
+# Replace the middleware block in api.py; do not create a second app.
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=["http://localhost:3000"],
+    allow_methods=["POST"],
+    allow_headers=["Content-Type"],
+)
 ```
 
 **What CORS configuration does in practice:**
@@ -850,21 +840,7 @@ CORS(app)   # This tells browsers: "It's okay for other origins to make requests
 
 #### CORS Security: Development vs Production
 
-```python
-# 🚨 Development: Allows ALL origins (convenient but insecure)
-CORS(app)
-
-# ✅ Production: Only allow your specific frontend domain
-CORS(app, origins=["https://yourdomain.com", "https://www.yourdomain.com"])
-
-# 🔒 Advanced: Different origins for different environments
-if app.debug:  # Development mode
-    CORS(app, origins=["http://localhost:3000", "http://127.0.0.1:3000"])
-else:  # Production mode
-    CORS(app, origins=["https://yourdomain.com"])
-```
-
-**Why this matters**: In development, `CORS(app)` is like leaving your front door unlocked – convenient but not secure. In production, you want to specify exactly which websites can talk to your API.
+Use the address where you actually serve the frontend in `allow_origins`. For a deployed frontend, that means its HTTPS origin instead of `localhost`. CORS is not authentication: it does not stop a non-browser client from calling your API. Keep this learning project private.
 
 #### Common CORS Scenarios and Solutions
 
@@ -884,7 +860,7 @@ Notice how our API includes proper error handling:
 ```python
 # Validate that we received a message
 if not message:
-    return jsonify({"error": "Message field is required"}), 400
+    raise HTTPException(status_code=400, detail="Message cannot be empty")
 ```
 
 **Key validation principles:**
@@ -902,8 +878,8 @@ Now that we have our AI integration and FastAPI server ready, let's get everythi
 Let's set up your Python development environment. Virtual environments are like the Manhattan Project's compartmentalized approach – each project gets its own isolated space with specific tools and dependencies, preventing conflicts between different projects.
 
 ```bash
-# Navigate to your backend directory
-cd backend
+# From the repository root, to run the supplied solution:
+cd 9-chat-project/solution/backend/python
 
 # Create a virtual environment (like creating a clean room for your project)
 python -m venv venv
@@ -972,8 +948,6 @@ Create a `.env` file in your backend directory. This file stores your secrets lo
 LLM_BASE_URL=https://<your-resource-name>.services.ai.azure.com/openai/v1/
 LLM_API_KEY=your_api_key_here
 LLM_MODEL=gpt-5-mini
-FASTAPI_DEBUG=True
-ENVIRONMENT=development
 ```
 
 Using Ollama? Use the Ollama values from [Choosing an AI model provider](#choosing-an-ai-model-provider) for the three `LLM_` lines instead.
@@ -996,6 +970,7 @@ Your API key is like a special password that gives your application permission t
 ```python
 import os
 from dotenv import load_dotenv
+from openai import OpenAI
 
 # Load environment variables from .env file
 load_dotenv()
@@ -1116,7 +1091,7 @@ FastAPI provides several convenient ways to test your API, including automatic i
 2. Go to `http://localhost:5000/health` to check server health
 3. This confirms your FastAPI server is running properly
 
-**Method 2: Command Line Test (Advanced)**
+**Method 3: Command Line Test (Advanced)**
 ```bash
 # Test with curl (if available)
 curl -X POST http://localhost:5000/hello \
@@ -1127,11 +1102,10 @@ curl -X POST http://localhost:5000/hello \
 # {"response": "Hello! I'm your AI assistant. How can I help you today?"}
 ```
 
-**Method 3: Python Test Script**
+**Method 4: Python Test Script** (install `requests` in your virtual environment first)
 ```python
 # test_api.py - Create this file to test your API
 import requests
-import json
 
 # Test the API endpoint
 url = "http://localhost:5000/hello"
@@ -1164,39 +1138,15 @@ else:
 ```python
 # Enable hot reloading explicitly
 if __name__ == "__main__":
-    app.run(host="0.0.0.0", port=5000, debug=True)  # debug=True enables hot reload
+    import uvicorn
+    uvicorn.run("api:app", host="127.0.0.1", port=5000, reload=True)
 ```
 
-**Logging for Development**: Add logging to understand what's happening:
+**Logging for development**: To check which step you're reaching, add a log entry inside the existing `/hello` handler. Log the event rather than someone's message, model response or API key.
 
 ```python
-import logging
-
-# Set up logging
-logging.basicConfig(level=logging.INFO)
-logger = logging.getLogger(__name__)
-
-@app.route("/hello", methods=["POST"])
-def hello():
-    data = request.get_json()
-    message = data.get("message", "")
-    
-    logger.info(f"Received message: {message}")
-    
-    if not message:
-        logger.warning("Empty message received")
-        return jsonify({"error": "Message field is required"}), 400
-    
-    try:
-        response = call_llm(message, "You are a helpful and friendly assistant.")
-        logger.info(f"AI response generated successfully")
-        return jsonify({"response": response})
-    except Exception as e:
-        logger.error(f"AI API error: {str(e)}")
-        return jsonify({"error": "AI service temporarily unavailable"}), 500
+logger.info("Chat request validated")
 ```
-
-**Why logging helps**: During development, you can see exactly what requests are coming in, what the AI is responding with, and where errors occur. This makes debugging much faster.
 
 ### Configuring for GitHub Codespaces: Cloud Development Made Easy
 
@@ -1208,62 +1158,37 @@ In a local development environment, everything runs on the same computer:
 - Backend: `http://localhost:5000`
 - Frontend: `http://localhost:3000` (or file://)
 
-In Codespaces, your development environment runs on GitHub's servers, so "localhost" has a different meaning. GitHub automatically creates public URLs for your services, but you need to configure them properly.
+In Codespaces the servers run on a remote machine, while your browser runs on your computer. A private port forward connects the two. Leave port visibility **Private**: this example has no sign-in or spending limit on the backend.
 
 #### Step-by-Step Codespaces Configuration
 
-**1. Start your backend server**:
+**1. Start the two servers inside the codespace.** Follow the [backend setup](./solution/backend/python/README.md) first. From its folder, with your virtual environment active:
 ```bash
-cd backend
 python api.py
 ```
 
-You'll see the familiar FastAPI/Uvicorn startup message, but notice it's running inside the Codespace environment.
+In a second codespace terminal, serve the [frontend](./solution/frontend/README.md) on port 3000.
 
-**2. Configure port visibility**:
-- Look for the "Ports" tab in the bottom panel of VS Code
-- Find port 5000 in the list
-- Right-click on port 5000
-- Select "Port Visibility" → "Public"
+**2. Connect from your computer.** In a terminal **on your own computer**, sign in to the GitHub CLI (`gh auth login`), then run the following command. Choose the same codespace if prompted and leave the command running:
 
-**Why make it public?** By default, Codespace ports are private (only accessible to you). Making it public allows your frontend (which runs in the browser) to communicate with your backend.
-
-**3. Get your public URL**:
-After making the port public, you'll see a URL like:
-```
-https://your-codespace-name-5000.app.github.dev
+```bash
+gh codespace ports forward 5000:5000 3000:3000
 ```
 
-**4. Update your frontend configuration**:
-```javascript
-// In your frontend app.js, update the BASE_URL:
-this.BASE_URL = "https://your-codespace-name-5000.app.github.dev";
-```
-
-#### Understanding Codespace URLs
-
-Codespace URLs follow a predictable pattern:
-```
-https://[codespace-name]-[port].app.github.dev
-```
-
-**Breaking this down:**
-- `codespace-name`: A unique identifier for your Codespace (usually includes your username)
-- `port`: The port number your service is running on (5000 for our FastAPI app)
-- `app.github.dev`: GitHub's domain for Codespace applications
+The [forward command](https://cli.github.com/manual/gh_codespace_ports_forward) binds to loopback by default. Open `http://localhost:3000` on your computer. The frontend can use its existing `http://localhost:5000` backend address without publishing either port.
 
 #### Testing Your Codespace Setup
 
 **1. Test the backend directly**:
-Open your public URL in a new browser tab. You should see:
-```
-Welcome to the AI Chat API. Send POST requests to /hello with JSON payload containing 'message' field.
+Open `http://localhost:5000/health` in a new browser tab. You should see:
+```json
+{"status":"healthy","service":"ai-chat-api"}
 ```
 
 **2. Test with browser developer tools**:
 ```javascript
 // Open browser console and test your API
-fetch('https://your-codespace-name-5000.app.github.dev/hello', {
+fetch('http://localhost:5000/hello', {
   method: 'POST',
   headers: {'Content-Type': 'application/json'},
   body: JSON.stringify({message: 'Hello from Codespaces!'})
@@ -1276,11 +1201,9 @@ fetch('https://your-codespace-name-5000.app.github.dev/hello', {
 
 | Aspect | Local Development | GitHub Codespaces |
 |--------|-------------------|-------------------|
-| **Setup Time** | Longer (install Python, dependencies) | Instant (pre-configured environment) |
-| **URL Access** | `http://localhost:5000` | `https://xyz-5000.app.github.dev` |
-| **Port Configuration** | Automatic | Manual (make ports public) |
-| **File Persistence** | Local machine | GitHub repository |
-| **Collaboration** | Difficult to share environment | Easy to share Codespace link |
+| **Dependencies** | Install in a virtual environment | Install in a virtual environment inside the codespace |
+| **Backend address in your browser** | `http://localhost:5000` | `http://localhost:5000` while the private forward runs |
+| **Where edits live** | Your local working directory | The codespace until you commit and push them |
 | **Internet Dependency** | Only for AI API calls | Required for everything |
 
 #### Codespace Development Tips
@@ -1294,8 +1217,6 @@ export LLM_BASE_URL="https://<your-resource-name>.services.ai.azure.com/openai/v
 export LLM_API_KEY="your_api_key_here"
 export LLM_MODEL="gpt-5-mini"
 
-# Or add them to your .bashrc for persistence
-echo 'export LLM_API_KEY="your_api_key_here"' >> ~/.bashrc
 ```
 
 **Port Management**:
@@ -1306,10 +1227,10 @@ echo 'export LLM_API_KEY="your_api_key_here"' >> ~/.bashrc
 **Development Workflow**:
 1. Make code changes in VS Code
 2. FastAPI auto-reloads (thanks to Uvicorn's reload mode)
-3. Test changes immediately through the public URL
+3. Test changes through the private local port
 4. Commit and push when ready
 
-> 💡 **Pro Tip**: Bookmark your Codespace backend URL during development. Since Codespace names are stable, the URL won't change as long as you're using the same Codespace.
+Stop forwarding with Ctrl+C in the local terminal when you finish.
 
 ## Creating the Frontend Chat Interface: Where Humans Meet AI
 
@@ -2005,19 +1926,15 @@ body {
 
 ### Configuring Your Backend URL
 
-The final step is updating the `BASE_URL` in your JavaScript to match your backend server:
+If you're following the class-based walkthrough, set the backend address in the constructor:
 
 ```javascript
-// For local development
 this.BASE_URL = "http://localhost:5000";
-
-// For GitHub Codespaces (replace with your actual URL)
-this.BASE_URL = "https://your-codespace-name-5000.app.github.dev";
 ```
 
 **Determining your backend URL:**
 - **Local development**: Use `http://localhost:5000` if running both frontend and backend locally
-- **Codespaces**: Find your backend URL in the Ports tab after making port 5000 public
+- **Codespaces**: The private port forward above uses the same address. The [supplied frontend](./solution/frontend/app.js) uses a `const BASE_URL` rather than a class property; its default already matches.
 - **Production**: Replace with your actual domain when deploying to a hosting service
 
 > 💡 **Testing Tip**: You can test your backend directly by visiting the root URL in your browser. You should see the welcome message from your FastAPI server.
@@ -2045,7 +1962,7 @@ graph TD
 
 1. **Start your backend server**:
    ```bash
-   cd backend
+   cd 9-chat-project/solution/backend/python
    source venv/bin/activate  # or venv\Scripts\activate on Windows
    python api.py
    ```

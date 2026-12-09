@@ -24,6 +24,7 @@
     "**/translations/**",
     "**/translation/**",
     "translated_images/**",
-    "tests/**"
+    "**/playwright-report/**",
+    "**/test-results/**"
   ]
 }

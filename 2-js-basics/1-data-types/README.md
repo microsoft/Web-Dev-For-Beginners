@@ -27,7 +27,7 @@ In this lesson, we'll explore the core data types that make JavaScript work. You
 Understanding data types will make everything else in JavaScript much clearer. Just as architects need to understand different building materials before constructing a cathedral, these fundamentals will support everything you build going forward.
 
 ## Pre-Lecture Quiz
-[Pre-lecture quiz](https://ff-quizzes.netlify.app/web/)
+[Pre-lecture quiz](https://ff-quizzes.netlify.app/web/quiz/7)
 
 This lesson covers the basics of JavaScript, the language that provides interactivity on the web.
 
@@ -545,7 +545,7 @@ JavaScript has some behaviors that can catch developers off guard. Here's a clas
 This represents one of many JavaScript behaviors worth understanding. Familiarity with these quirks will help you write more reliable code and debug issues more effectively.
 
 ## Post-Lecture Quiz
-[Post-lecture quiz](https://ff-quizzes.netlify.app)
+[Post-lecture quiz](https://ff-quizzes.netlify.app/web/quiz/8)
 
 ## Review & Self Study
 

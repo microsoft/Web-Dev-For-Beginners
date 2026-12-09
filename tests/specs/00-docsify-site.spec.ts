@@ -34,11 +34,16 @@ test.describe('docsify site', () => {
   test('every lesson listed in docs/_sidebar.md exists and renders', async ({ page }) => {
     expect(sidebarRoutes.length).toBeGreaterThan(20);
     await openLesson(page, '/');
-    for (const route of sidebarRoutes) {
+    for (const [index, route] of sidebarRoutes.entries()) {
       expect(fs.existsSync(path.join(repoRoot, `${route}.md`)), `${route}.md exists`).toBe(true);
       await page.goto(`/#/${route}`);
       await expect(page.locator('.markdown-section h1').first(), route).toBeVisible();
       await expect(page.locator('.markdown-section'), route).not.toContainText('404 - Not found');
+      const quizzes = page.locator('.markdown-section a:not(.anchor)').filter({ hasText: /quiz/i });
+      for (const [offset, kind] of ['pre', 'post'].entries()) {
+        await expect(quizzes.filter({ hasText: new RegExp(`${kind}[- ]`, 'i') }), `${route} ${kind}-lesson quiz`)
+          .toHaveAttribute('href', `https://ff-quizzes.netlify.app/web/quiz/${2 * index + offset + 1}`);
+      }
       await expect(page.locator('.app-nav'), `navbar on ${route}`).toContainText('Translations');
     }
   });
