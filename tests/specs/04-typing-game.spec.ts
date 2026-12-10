@@ -19,6 +19,7 @@ test.describe('4-typing-game', () => {
   test('solution can be played from start to finish, twice', async ({ page }) => {
     await openLesson(page, '/4-typing-game/solution/index.html');
     await expect(page.locator('h1')).toHaveCount(1);
+    await expect(page.locator('#typed-value')).toBeDisabled();
     await expect(page.locator('#current-date')).toHaveText(/\d{2}\/\d{2}\/\d{4}/);
 
     await playOneRound(page);

@@ -155,7 +155,7 @@ Create a new file named `index.html`. Add the following HTML:
   <p id="quote"></p> <!-- This will display our quote -->
   <p id="message"></p> <!-- This will display any status messages -->
   <div>
-    <input type="text" aria-label="current word" id="typed-value" /> <!-- The textbox for typing -->
+    <input type="text" aria-label="current word" id="typed-value" disabled /> <!-- The textbox for typing -->
     <button type="button" id="start">Start</button> <!-- To start the game -->
   </div>
   <script src="index.js"></script>
@@ -352,6 +352,7 @@ document.getElementById('start').addEventListener('click', () => {
   // Setup the textbox
   // Clear the textbox
   typedValueElement.value = '';
+  typedValueElement.disabled = false;
   // set focus
   typedValueElement.focus();
   // set the event handler
@@ -377,7 +378,7 @@ document.getElementById('start').addEventListener('click', () => {
 
 **⌨️ Textbox Preparation:**
 - **Clears** any existing text in the input field
-- **Sets focus** to the textbox so players can start typing immediately
+- **Enables** the textbox after the quote is ready and moves focus to it so players can start typing immediately
 - **Prepares** the input area for the new game session
 
 **⏱️ Timer Initialization:**
