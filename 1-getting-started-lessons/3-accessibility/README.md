@@ -122,7 +122,7 @@ flowchart TD
 
 **Step-by-step testing checklist:**
 1. **Keyboard navigation**: Use only Tab, Shift+Tab, Enter, Space, and Arrow keys
-2. **Screen reader testing**: Enable NVDA, VoiceOver, or Narrator and navigate with eyes closed
+2. **Screen reader testing**: Turn on a screen reader for your device, such as Narrator on Windows or VoiceOver on macOS. Use its heading navigation to check the page structure, then press Tab to move through links and controls. Check that each item is announced with a name that explains its purpose.
 3. **Zoom testing**: Test at 200% and 400% zoom levels
 4. **Color contrast verification**: Check all text and UI components
 5. **Focus indicator testing**: Ensure all interactive elements have visible focus states
@@ -1446,7 +1446,7 @@ Credits: [Turtle Ipsum](https://github.com/Instrument/semantic-html-sample) by I
 - [ ] Install axe DevTools extension in your browser
 - [ ] Run a Lighthouse accessibility audit on your favorite website
 - [ ] Try navigating any website using only the Tab key
-- [ ] Test your browser's built-in screen reader (Narrator/VoiceOver)
+- [ ] Turn on a screen reader for your device and try it on a web page
 
 ### 🎯 **What You Can Accomplish This Hour**
 - [ ] Complete the post-lesson quiz and reflect on accessibility insights
