@@ -1,50 +1,51 @@
-# Construir una App Bancaria Parte 1: Plantillas HTML y Rutas en una Aplicación Web
+# Crear una aplicación bancaria, parte 1: plantillas HTML y rutas en una aplicación web
 
 ```mermaid
 journey
-    title Tu viaje de desarrollo de la aplicación bancaria
-    section Fundamentos de SPA
-      Entender aplicaciones de una sola página: 3: Student
-      Aprender conceptos de plantillas: 4: Student
-      Dominar la manipulación del DOM: 4: Student
-    section Sistemas de enrutamiento
-      Implementar enrutamiento del lado cliente: 4: Student
-      Manejar el historial del navegador: 5: Student
-      Crear sistemas de navegación: 5: Student
-    section Patrones profesionales
-      Construir arquitectura modular: 5: Student
-      Aplicar mejores prácticas: 5: Student
-      Crear experiencias de usuario: 5: Student
+    title Your Banking App Development Journey
+    section SPA Fundamentals
+      Understand single-page apps: 3: Student
+      Learn template concepts: 4: Student
+      Master DOM manipulation: 4: Student
+    section Routing Systems
+      Implement client-side routing: 4: Student
+      Handle browser history: 5: Student
+      Create navigation systems: 5: Student
+    section Professional Patterns
+      Build modular architecture: 5: Student
+      Apply best practices: 5: Student
+      Create user experiences: 5: Student
 ```
-Cuando el ordenador de guía del Apolo 11 navegó a la luna en 1969, tuvo que cambiar entre diferentes programas sin reiniciar todo el sistema. Las aplicaciones web modernas funcionan de manera similar: cambian lo que ves sin recargar todo desde cero. Esto crea la experiencia fluida y receptiva que los usuarios esperan hoy en día.
 
-A diferencia de los sitios web tradicionales que recargan páginas completas en cada interacción, las aplicaciones web modernas actualizan solo las partes que necesitan cambiar. Este enfoque, parecido a cómo el control de misión cambia entre diferentes pantallas mientras mantiene comunicación constante, crea esa experiencia fluida que esperamos.
+Cuando la computadora de guiado del Apolo 11 navegó hasta la Luna en 1969, tuvo que cambiar entre distintos programas sin reiniciar todo el sistema. Las aplicaciones web modernas funcionan de manera similar: cambian lo que ves sin volver a cargar todo desde cero. Esto crea la experiencia fluida y adaptable que los usuarios esperan hoy en día.
 
-Esto es lo que hace que la diferencia sea tan dramática:
+A diferencia de los sitios web tradicionales, que vuelven a cargar páginas enteras con cada interacción, las aplicaciones web modernas actualizan únicamente las partes que necesitan cambiar. Este enfoque, muy parecido a cómo el control de la misión cambia entre distintas pantallas mientras mantiene una comunicación constante, crea esa experiencia fluida que hemos llegado a esperar.
 
-| Aplicaciones Tradicionales Multi-Página | Aplicaciones Modernas de Página Única |
-|-----------------------------------------|-------------------------------------|
-| **Navegación** | Recarga completa para cada pantalla | Cambio instantáneo de contenido |
-| **Rendimiento** | Más lento debido a descargas completas de HTML | Más rápido con actualizaciones parciales |
-| **Experiencia de Usuario** | Destellos bruscos de página | Transiciones suaves tipo app |
-| **Compartir Datos** | Difícil entre páginas | Gestión de estado fácil |
-| **Desarrollo** | Varias archivos HTML que mantener | Un solo HTML con plantillas dinámicas |
+Esto es lo que hace que la diferencia sea tan notable:
 
-**Entendiendo la evolución:**
-- Las **apps tradicionales** requieren solicitudes al servidor para cada acción de navegación
-- Las **SPAs modernas** cargan una vez y actualizan contenido dinámicamente usando JavaScript
-- Las **expectativas de los usuarios** ahora favorecen interacciones instantáneas y fluidas
-- Los **beneficios de rendimiento** incluyen menor uso de ancho de banda y respuestas más rápidas
+| Aspecto | Aplicaciones tradicionales de varias páginas | Aplicaciones modernas de una sola página |
+|--------|----------------------------|-------------------------|
+| **Navegación** | Recarga completa de la página para cada pantalla | Cambio instantáneo de contenido |
+| **Rendimiento** | Más lento debido a las descargas completas de HTML | Más rápido con actualizaciones parciales |
+| **Experiencia de usuario** | Cambios abruptos de página | Transiciones fluidas, similares a las de una aplicación |
+| **Intercambio de datos** | Difícil entre páginas | Fácil gestión del estado |
+| **Desarrollo** | Varios archivos HTML que mantener | Un único HTML con plantillas dinámicas |
 
-En esta lección construiremos una app bancaria con múltiples pantallas que fluyen juntas sin problemas. Como los científicos que usan instrumentos modulares que pueden reconfigurarse para diferentes experimentos, usaremos plantillas HTML como componentes reutilizables que se muestran según sea necesario.
+**Comprender la evolución:**
+- **Las aplicaciones tradicionales** requieren solicitudes al servidor para cada acción de navegación
+- **Las SPA modernas** se cargan una vez y actualizan el contenido dinámicamente mediante JavaScript
+- **Las expectativas de los usuarios** ahora favorecen las interacciones instantáneas y fluidas
+- **Las ventajas de rendimiento** incluyen un menor uso de ancho de banda y respuestas más rápidas
 
-Trabajarás con plantillas HTML (planos reutilizables para diferentes pantallas), ruteo en JavaScript (el sistema que cambia entre pantallas) y la API de historial del navegador (que mantiene el funcionamiento esperado del botón atrás). Estas son las mismas técnicas fundamentales usadas por frameworks como React, Vue y Angular.
+En esta lección, crearemos una aplicación bancaria con varias pantallas que se integran a la perfección. Al igual que los científicos utilizan instrumentos modulares que se pueden reconfigurar para distintos experimentos, usaremos plantillas HTML como componentes reutilizables que se pueden mostrar según sea necesario.
 
-Al final, tendrás una app bancaria funcional que demuestra principios profesionales de aplicaciones de una sola página.
+Trabajarás con plantillas HTML (planos reutilizables para distintas pantallas), enrutamiento JavaScript (el sistema que cambia entre pantallas) y la API de historial del navegador (que mantiene el funcionamiento esperado del botón Atrás). Estas son las mismas técnicas fundamentales que utilizan frameworks como React, Vue y Angular.
+
+Al terminar, tendrás una aplicación bancaria funcional que demuestra los principios profesionales de las aplicaciones de una sola página.
 
 ```mermaid
 mindmap
-  root((Aplicaciones de Página Única))
+  root((Single-Page Applications))
     Architecture
       Template System
       Client-side Routing
@@ -61,27 +62,28 @@ mindmap
       Navigation Logic
       Browser Integration
     User Experience
-      Navegación Rápida
-      Transiciones Suaves
-      Estado Consistente
-      Interacciones Modernas
+      Fast Navigation
+      Smooth Transitions
+      Consistent State
+      Modern Interactions
     Performance
-      Reducción de Solicitudes al Servidor
-      Transiciones de Página Más Rápidas
-      Uso Eficiente de Recursos
-      Mejor Capacidad de Respuesta
+      Reduced Server Requests
+      Faster Page Transitions
+      Efficient Resource Usage
+      Better Responsiveness
 ```
-## Cuestionario Pre-Clase
 
-[Cuestionario pre-clase](https://ff-quizzes.netlify.app/web/quiz/41)
+## Cuestionario previo a la lección
+
+[Cuestionario previo a la lección](https://ff-quizzes.netlify.app/web/quiz/41)
 
 ### Lo que necesitarás
 
-Necesitaremos un servidor web local para probar nuestra app bancaria — no te preocupes, ¡es más fácil de lo que parece! Si no tienes uno configurado, solo instala [Node.js](https://nodejs.org) y ejecuta `npx lite-server` desde la carpeta de tu proyecto. Este comando útil levanta un servidor local y abre automáticamente tu app en el navegador.
+Necesitaremos un servidor web local para probar nuestra aplicación bancaria. Instala [Node.js](https://nodejs.org) y ejecuta `npx http-server . -a localhost -p 3000 --proxy "http://localhost:3000?"` desde la carpeta que contiene tu `index.html`. Abre `http://localhost:3000` en tu navegador. La opción de proxy sirve tu aplicación incluso si actualizas una ruta como `/login`.
 
 ### Preparación
 
-En tu computadora, crea una carpeta llamada `bank` con un archivo llamado `index.html` dentro. Partiremos de este [boilerplate](https://en.wikipedia.org/wiki/Boilerplate_code) HTML:
+En tu computadora, crea una carpeta llamada `bank` con un archivo llamado `index.html` dentro. Empezaremos con este [esqueleto](https://en.wikipedia.org/wiki/Boilerplate_code) de HTML:
 
 ```html
 <!DOCTYPE html>
@@ -97,16 +99,16 @@ En tu computadora, crea una carpeta llamada `bank` con un archivo llamado `index
 </html>
 ```
 
-**Esto es lo que proporciona este boilerplate:**
-- **Establece** la estructura del documento HTML5 con la declaración DOCTYPE adecuada
-- **Configura** la codificación de caracteres como UTF-8 para soporte internacional
-- **Habilita** diseño responsivo con la etiqueta meta viewport para compatibilidad móvil
-- **Define** un título descriptivo que aparece en la pestaña del navegador
-- **Crea** un cuerpo limpio donde construiremos nuestra aplicación
+**Esto es lo que proporciona este esqueleto:**
+- **Establece** la estructura del documento HTML5 con una declaración DOCTYPE correcta
+- **Configura** la codificación de caracteres como UTF-8 para admitir texto internacional
+- **Habilita** el diseño adaptable con la etiqueta meta viewport para garantizar la compatibilidad con dispositivos móviles
+- **Establece** un título descriptivo que aparece en la pestaña del navegador
+- **Crea** una sección body limpia donde construiremos nuestra aplicación
 
-> 📁 **Vista previa de estructura del proyecto**
+> 📁 **Vista previa de la estructura del proyecto**
 > 
-> **Al final de esta lección, tu proyecto contendrá:**
+> **Al terminar esta lección, tu proyecto contendrá:**
 > ```
 > bank/
 > ├── index.html      <!-- Main HTML with templates -->
@@ -114,60 +116,61 @@ En tu computadora, crea una carpeta llamada `bank` con un archivo llamado `index
 > └── style.css       <!-- (Optional for future lessons) -->
 > ```
 > 
-> **Responsabilidades de archivos:**
-> - **index.html**: Contiene todas las plantillas y provee la estructura de la app
-> - **app.js**: Maneja ruteo, navegación y gestión de plantillas
-> - **Plantillas**: Definen la interfaz para login, panel y otras pantallas
+> **Responsabilidades de los archivos:**
+> - **index.html**: Contiene todas las plantillas y proporciona la estructura de la aplicación
+> - **app.js**: Gestiona el enrutamiento, la navegación y la administración de plantillas
+> - **Plantillas**: Definen la interfaz de usuario para el inicio de sesión, el panel y otras pantallas
 
 ---
 
 ## Plantillas HTML
 
-Las plantillas resuelven un problema fundamental en el desarrollo web. Cuando Gutenberg inventó la imprenta de tipos móviles en los años 1440, se dio cuenta que en vez de tallar páginas enteras, podía crear bloques de letras reutilizables y armarlos según necesitara. Las plantillas HTML funcionan con el mismo principio: en vez de crear diferentes archivos HTML para cada pantalla, defines estructuras reutilizables que se muestran cuando es necesario.
+Las plantillas resuelven un problema fundamental del desarrollo web. Cuando Gutenberg inventó la imprenta de tipos móviles en la década de 1440, se dio cuenta de que, en vez de tallar páginas enteras, podía crear bloques de letras reutilizables y organizarlos según fuera necesario. Las plantillas HTML funcionan con el mismo principio: en vez de crear archivos HTML separados para cada pantalla, defines estructuras reutilizables que se pueden mostrar cuando sea necesario.
 
 ```mermaid
 flowchart TD
-    A["📋 Definición de Plantilla"] --> B["💬 Oculto en el DOM"]
-    B --> C["🔍 JavaScript Encuentra la Plantilla"]
-    C --> D["📋 Clonar Contenido de la Plantilla"]
-    D --> E["🔗 Adjuntar al DOM Visible"]
-    E --> F["👁️ Usuario Ve el Contenido"]
+    A["📋 Template Definition"] --> B["💬 Hidden in DOM"]
+    B --> C["🔍 JavaScript Finds Template"]
+    C --> D["📋 Clone Template Content"]
+    D --> E["🔗 Attach to Visible DOM"]
+    E --> F["👁️ User Sees Content"]
     
-    G["Plantilla de Inicio de Sesión"] --> A
-    H["Plantilla del Tablero"] --> A
-    I["Plantillas Futuras"] --> A
+    G["Login Template"] --> A
+    H["Dashboard Template"] --> A
+    I["Future Templates"] --> A
     
     style A fill:#e3f2fd
     style D fill:#e8f5e8
     style F fill:#fff3e0
     style B fill:#f3e5f5
 ```
-Piensa en las plantillas como planos para diferentes partes de tu app. Así como un arquitecto crea un plano una vez y lo usa múltiples veces en lugar de dibujar habitaciones idénticas cada vez, creamos plantillas una vez y las instanciamos según la necesidad. El navegador mantiene estas plantillas ocultas hasta que JavaScript las activa.
 
-Si quieres crear múltiples pantallas para una página web, una solución sería crear un archivo HTML por cada pantalla que deseas mostrar. Pero esta solución tiene algunas molestias:
+Piensa en las plantillas como planos para distintas partes de tu aplicación. Así como un arquitecto crea un plano y lo utiliza varias veces en lugar de volver a dibujar habitaciones idénticas, nosotros creamos las plantillas una sola vez y las instanciamos según sea necesario. El navegador mantiene estas plantillas ocultas hasta que JavaScript las activa.
 
-- Tienes que recargar todo el HTML al cambiar de pantalla, lo cual puede ser lento.
-- Es difícil compartir datos entre las diferentes pantallas.
+Si quieres crear varias pantallas para una página web, una solución sería crear un archivo HTML para cada pantalla que quieras mostrar. Sin embargo, esta solución tiene algunos inconvenientes:
 
-Otra forma es tener solo un archivo HTML, y definir múltiples [plantillas HTML](https://developer.mozilla.org/docs/Web/HTML/Element/template) usando el elemento `<template>`. Una plantilla es un bloque HTML reutilizable que el navegador no muestra, y necesita ser instanciado en tiempo de ejecución usando JavaScript.
+- Tienes que volver a cargar todo el HTML al cambiar de pantalla, lo cual puede ser lento.
+- Es difícil compartir datos entre las distintas pantallas.
 
-### Construyámoslo
+Otro enfoque consiste en tener un solo archivo HTML y definir varias [plantillas HTML](https://developer.mozilla.org/docs/Web/HTML/Element/template) con el elemento `<template>`. Una plantilla es un bloque HTML reutilizable que el navegador no muestra y que debe instanciarse en tiempo de ejecución mediante JavaScript.
 
-Vamos a crear una app bancaria con dos pantallas principales: una página de login y un panel de control. Primero, añadamos un elemento placeholder en el cuerpo HTML — aquí es donde aparecerán todas nuestras diferentes pantallas:
+### Vamos a construirlo
+
+Vamos a crear una aplicación bancaria con dos pantallas principales: una página de inicio de sesión y un panel. Primero, añadamos un elemento de marcador de posición al body de nuestro HTML: aquí aparecerán todas nuestras distintas pantallas:
 
 ```html
 <div id="app">Loading...</div>
 ```
 
-**Entendiendo este placeholder:**
+**Cómo entender este marcador de posición:**
 - **Crea** un contenedor con el ID "app" donde se mostrarán todas las pantallas
 - **Muestra** un mensaje de carga hasta que JavaScript inicialice la primera pantalla
 - **Proporciona** un único punto de montaje para nuestro contenido dinámico
-- **Permite** fácil acceso desde JavaScript usando `document.getElementById()`
+- **Permite** seleccionarlo fácilmente desde JavaScript mediante `document.getElementById()`
 
-> 💡 **Consejo profesional**: Como el contenido de este elemento será reemplazado, podemos poner un mensaje o indicador de carga que se mostrará mientras la app se carga.
+> 💡 **Consejo profesional**: Como el contenido de este elemento se reemplazará, podemos incluir un mensaje o indicador de carga que se mostrará mientras se carga la aplicación.
 
-Luego, añadamos debajo la plantilla HTML para la página de login. Por ahora solo pondremos un título y una sección con un enlace que usaremos para hacer la navegación.
+A continuación, añadamos debajo la plantilla HTML para la página de inicio de sesión. Por ahora solo incluiremos un título y una sección con un enlace que usaremos para realizar la navegación.
 
 ```html
 <template id="login">
@@ -178,15 +181,15 @@ Luego, añadamos debajo la plantilla HTML para la página de login. Por ahora so
 </template>
 ```
 
-**Desglose de esta plantilla de login:**
-- **Define** una plantilla con identificador único "login" para ser apuntada por JavaScript
-- **Incluye** un encabezado principal que establece la marca de la app
+**Desglose de esta plantilla de inicio de sesión:**
+- **Define** una plantilla con el identificador único "login" para seleccionarla desde JavaScript
+- **Incluye** un encabezado principal que establece la marca de la aplicación
 - **Contiene** un elemento semántico `<section>` para agrupar contenido relacionado
-- **Proporciona** un enlace de navegación que llevará a los usuarios al panel de control
+- **Proporciona** un enlace de navegación que llevará a los usuarios al panel
 
-Luego añadiremos otra plantilla HTML para la página del panel de control. Esta página contendrá diferentes secciones:
+Luego añadiremos otra plantilla HTML para la página del panel. Esta página contendrá distintas secciones:
 
-- Un encabezado con título y enlace de logout
+- Un encabezado con un título y un enlace para cerrar sesión
 - El saldo actual de la cuenta bancaria
 - Una lista de transacciones, mostrada en una tabla
 
@@ -215,88 +218,89 @@ Luego añadiremos otra plantilla HTML para la página del panel de control. Esta
 </template>
 ```
 
-**Entendamos cada parte de este panel:**
-- **Estructura** la página con un elemento semántico `<header>` que contiene navegación
-- **Muestra** el título de la app de forma consistente para branding
-- **Proporciona** un enlace de cierre de sesión que lleva a la pantalla de login
-- **Presenta** el saldo actual de la cuenta en una sección dedicada
-- **Organiza** los datos de transacciones usando una tabla HTML bien estructurada
-- **Define** encabezados de columnas para Fecha, Objeto y Monto
-- **Deja** el cuerpo de la tabla vacío para inyección dinámica de contenido más adelante
+**Veamos cada parte de este panel:**
+- **Estructura** la página con un elemento semántico `<header>` que contiene la navegación
+- **Muestra** el título de la aplicación de manera uniforme en todas las pantallas para establecer la marca
+- **Proporciona** un enlace para cerrar sesión que vuelve a la pantalla de inicio de sesión
+- **Muestra** el saldo actual de la cuenta en una sección específica
+- **Organiza** los datos de las transacciones mediante una tabla HTML correctamente estructurada
+- **Define** encabezados de tabla para las columnas Fecha, Objeto e Importe
+- **Deja** vacío el cuerpo de la tabla para insertar contenido dinámico más adelante
 
-> 💡 **Consejo profesional**: Cuando crees plantillas HTML, si quieres ver cómo se verán, puedes comentar las líneas `<template>` y `</template>` envolviéndolas con `<!-- -->`.
+> 💡 **Consejo profesional**: Al crear plantillas HTML, si quieres ver cómo se verán, puedes comentar las líneas `<template>` y `</template>` encerrándolas entre `<!-- -->`.
 
-### 🔄 **Chequeo pedagógico**
-**Entendimiento del sistema de plantillas**: Antes de implementar JavaScript, asegúrate de entender:
-- ✅ Cómo las plantillas difieren de elementos HTML normales
-- ✅ Por qué las plantillas permanecen ocultas hasta ser activadas por JavaScript
-- ✅ La importancia de la estructura HTML semántica en las plantillas
-- ✅ Cómo las plantillas permiten componentes reutilizables en la UI
+### 🔄 **Pausa pedagógica**
+**Comprensión del sistema de plantillas**: Antes de implementar JavaScript, asegúrate de entender:
+- ✅ En qué se diferencian las plantillas de los elementos HTML normales
+- ✅ Por qué las plantillas permanecen ocultas hasta que JavaScript las activa
+- ✅ La importancia de la estructura semántica de HTML en las plantillas
+- ✅ Cómo las plantillas permiten crear componentes de interfaz de usuario reutilizables
 
-**Autoevaluación rápida**: ¿Qué pasa si remueves las etiquetas `<template>` alrededor de tu HTML?
-*Respuesta: El contenido se vuelve visible inmediatamente y pierde su funcionalidad de plantilla*
+**Autoevaluación rápida**: ¿Qué ocurre si eliminas las etiquetas `<template>` que rodean tu HTML?
+*Respuesta: El contenido se vuelve visible de inmediato y pierde su funcionalidad de plantilla*
 
-**Beneficios de la arquitectura**: Las plantillas proveen:
-- **Reutilización**: Una definición, múltiples instancias
-- **Rendimiento**: Sin parsing redundante de HTML
-- **Mantenibilidad**: Estructura UI centralizada
+**Ventajas de la arquitectura**: Las plantillas ofrecen:
+- **Reutilización**: Una definición, varias instancias
+- **Rendimiento**: Sin análisis redundante de HTML
+- **Facilidad de mantenimiento**: Estructura de interfaz de usuario centralizada
 - **Flexibilidad**: Cambio dinámico de contenido
 
-✅ ¿Por qué crees que usamos atributos `id` en las plantillas? ¿Podríamos usar otra cosa como clases?
+✅ ¿Por qué crees que usamos atributos `id` en las plantillas? ¿Podríamos usar algo más, como clases?
 
-## Dar Vida a las Plantillas con JavaScript
+## Dar vida a las plantillas con JavaScript
 
-Ahora necesitamos hacer que nuestras plantillas sean funcionales. Como una impresora 3D que toma un plano digital y crea un objeto físico, JavaScript toma nuestras plantillas ocultas y crea elementos visibles e interactivos que los usuarios pueden ver y usar.
+Ahora tenemos que hacer que nuestras plantillas funcionen. Así como una impresora 3D toma un plano digital y crea un objeto físico, JavaScript toma nuestras plantillas ocultas y crea elementos visibles e interactivos que los usuarios pueden ver y utilizar.
 
-El proceso sigue tres pasos consistentes que forman la base del desarrollo web moderno. Una vez entiendas este patrón, lo reconocerás en muchos frameworks y bibliotecas.
+El proceso sigue tres pasos constantes que forman los cimientos del desarrollo web moderno. Una vez que entiendas este patrón, lo reconocerás en muchos frameworks y bibliotecas.
 
-Si pruebas tu archivo HTML actual en un navegador, verás que se queda mostrando `Loading...`. Eso es porque necesitamos añadir código JavaScript para instanciar y mostrar las plantillas HTML.
+Si pruebas tu archivo HTML actual en un navegador, verás que se queda mostrando `Loading...`. Esto se debe a que tenemos que añadir código JavaScript para instanciar y mostrar las plantillas HTML.
 
-Instanciar una plantilla comúnmente se hace en 3 pasos:
+La instanciación de una plantilla suele realizarse en 3 pasos:
 
-1. Recuperar el elemento plantilla en el DOM, por ejemplo usando [`document.getElementById`](https://developer.mozilla.org/docs/Web/API/Document/getElementById).
-2. Clonar el elemento plantilla, con [`cloneNode`](https://developer.mozilla.org/docs/Web/API/Node/cloneNode).
-3. Adjuntarlo al DOM bajo un elemento visible, por ejemplo usando [`appendChild`](https://developer.mozilla.org/docs/Web/API/Node/appendChild).
+1. Recuperar el elemento de plantilla en el DOM, por ejemplo, mediante [`document.getElementById`](https://developer.mozilla.org/docs/Web/API/Document/getElementById).
+2. Clonar el elemento de plantilla mediante [`cloneNode`](https://developer.mozilla.org/docs/Web/API/Node/cloneNode).
+3. Añadirlo al DOM dentro de un elemento visible, por ejemplo, mediante [`appendChild`](https://developer.mozilla.org/docs/Web/API/Node/appendChild).
 
 ```mermaid
 flowchart TD
-    A[🔍 Paso 1: Encontrar Plantilla] --> B[📋 Paso 2: Clonar Plantilla]
-    B --> C[🔗 Paso 3: Adjuntar al DOM]
+    A[🔍 Step 1: Find Template] --> B[📋 Step 2: Clone Template]
+    B --> C[🔗 Step 3: Attach to DOM]
     
     A1["document.getElementById('login')"] --> A
     B1["template.content.cloneNode(true)"] --> B  
     C1["app.appendChild(view)"] --> C
     
-    C --> D[👁️ Plantilla Visible para el Usuario]
+    C --> D[👁️ Template Visible to User]
     
     style A fill:#e1f5fe
     style B fill:#f3e5f5
     style C fill:#e8f5e8
     style D fill:#fff3e0
 ```
-**Desglose visual del proceso:**
-- **Paso 1** localiza la plantilla oculta en la estructura DOM
-- **Paso 2** crea una copia funcional que puede ser modificada con seguridad
-- **Paso 3** inserta la copia en el área visible de la página
-- **Resultado** es una pantalla funcional con la que los usuarios pueden interactuar
 
-✅ ¿Por qué necesitamos clonar la plantilla antes de insertarla en el DOM? ¿Qué crees que pasaría si omitimos este paso?
+**Desglose visual del proceso:**
+- **Paso 1** localiza la plantilla oculta en la estructura del DOM
+- **Paso 2** crea una copia de trabajo que se puede modificar de forma segura
+- **Paso 3** inserta la copia en el área visible de la página
+- **El resultado** es una pantalla funcional con la que los usuarios pueden interactuar
+
+✅ ¿Por qué tenemos que clonar la plantilla antes de añadirla al DOM? ¿Qué crees que ocurriría si omitiéramos este paso?
 
 ### Tarea
 
-Crea un archivo nuevo llamado `app.js` en tu carpeta de proyecto e importa ese archivo en la sección `<head>` de tu HTML:
+Crea un archivo nuevo llamado `app.js` en la carpeta de tu proyecto e impórtalo en la sección `<head>` de tu HTML:
 
 ```html
 <script src="app.js" defer></script>
 ```
 
-**Entendiendo esta importación de script:**
-- **Enlaza** el archivo JavaScript a nuestro documento HTML
-- **Usa** el atributo `defer` para asegurarse que el script se ejecute después de que termine el parseo del HTML
-- **Permite** acceso a todos los elementos DOM ya que están cargados antes de ejecutar el script
-- **Sigue** mejores prácticas modernas para carga y rendimiento de scripts
+**Cómo entender esta importación de script:**
+- **Vincula** el archivo JavaScript con nuestro documento HTML
+- **Usa** el atributo `defer` para garantizar que el script se ejecute después de que termine el análisis del HTML
+- **Permite** acceder a todos los elementos del DOM, ya que se cargan por completo antes de ejecutar el script
+- **Sigue** las prácticas recomendadas modernas para la carga y el rendimiento de scripts
 
-Ahora en `app.js`, crearemos una función nueva `updateRoute`:
+Ahora, en `app.js`, crearemos una nueva función `updateRoute`:
 
 ```js
 function updateRoute(templateId) {
@@ -308,12 +312,12 @@ function updateRoute(templateId) {
 }
 ```
 
-**Paso a paso, esto es lo que sucede:**
-- **Localiza** el elemento plantilla usando su ID único
-- **Crea** una copia profunda del contenido de la plantilla usando `cloneNode(true)`
-- **Encuentra** el contenedor de la app donde se mostrará el contenido
-- **Limpia** cualquier contenido existente del contenedor de la app
-- **Inserta** el contenido clonado de la plantilla en el DOM visible
+**Paso a paso, esto es lo que ocurre:**
+- **Localiza** el elemento de plantilla mediante su ID único
+- **Crea** una copia profunda del contenido de la plantilla mediante `cloneNode(true)`
+- **Encuentra** el contenedor de la aplicación donde se mostrará el contenido
+- **Borra** todo el contenido existente del contenedor de la aplicación
+- **Inserta** el contenido de la plantilla clonada en el DOM visible
 
 Ahora llama a esta función con una de las plantillas y observa el resultado.
 
@@ -321,58 +325,60 @@ Ahora llama a esta función con una de las plantillas y observa el resultado.
 updateRoute('login');
 ```
 
-**Lo que logra esta llamada a función:**
-- **Activa** la plantilla de login pasando su ID como parámetro
-- **Demuestra** cómo cambiar programáticamente entre diferentes pantallas de la app
-- **Muestra** la pantalla de login en lugar del mensaje "Loading..."
+**Lo que consigue esta llamada a la función:**
+- **Activa** la plantilla de inicio de sesión al pasar su ID como parámetro
+- **Demuestra** cómo cambiar programáticamente entre las distintas pantallas de la aplicación
+- **Muestra** la pantalla de inicio de sesión en lugar del mensaje "Loading..."
 
-✅ ¿Cuál es el propósito de este código `app.innerHTML = '';`? ¿Qué sucede sin él?
+✅ ¿Cuál es el propósito de este código `app.innerHTML = '';`? ¿Qué ocurre si no está?
 
-## Creando Rutas
+## Crear rutas
 
-El ruteo es básicamente conectar URLs con el contenido correcto. Piensa en cómo los operadores telefónicos antiguos usaban conmutadores para conectar llamadas – tomaban una solicitud entrante y la dirigían al destino correcto. El ruteo web funciona de manera similar, tomando una URL solicitada y determinando qué contenido mostrar.
+El enrutamiento consiste, esencialmente, en conectar las URL con el contenido adecuado. Piensa en cómo los primeros operadores telefónicos utilizaban centralitas para conectar llamadas: recibían una solicitud entrante y la dirigían al destino correcto. El enrutamiento web funciona de manera similar: recibe una solicitud de URL y determina qué contenido mostrar.
 
 ```mermaid
 flowchart LR
-    A["🌐 Ruta URL<br/>/dashboard"] --> B["🗺️ Objeto de Rutas<br/>Búsqueda"]
-    B --> C["🎯 ID de Plantilla<br/>'dashboard'"]
-    C --> D["📌 Encontrar Plantilla<br/>getElementById"]
-    D --> E["👁️ Mostrar Pantalla<br/>Clonar y Añadir"]
+    A["🌐 URL Path<br/>/dashboard"] --> B["🗺️ Routes Object<br/>Lookup"]
+    B --> C["🎯 Template ID<br/>'dashboard'"]
+    C --> D["📌 Find Template<br/>getElementById"]
+    D --> E["👁️ Display Screen<br/>Clone & Append"]
     
     F["📍 /login"] --> G["🎯 'login'"]
-    H["📍 /desconocido"] --> I["❌ No Encontrado"]
-    I --> J["🔄 Redirigir a /login"]
+    H["📍 /unknown"] --> I["❌ Not Found"]
+    I --> J["🔄 Redirect to /login"]
     
     style B fill:#e3f2fd
     style E fill:#e8f5e8
     style I fill:#ffebee
     style J fill:#fff3e0
 ```
-Tradicionalmente, los servidores web manejaban esto sirviendo diferentes archivos HTML para distintas URLs. Como estamos construyendo una app de página única, necesitamos manejar este ruteo nosotros mismos con JavaScript. Este enfoque nos da mayor control sobre la experiencia y el rendimiento.
+
+Tradicionalmente, los servidores web se encargaban de esto sirviendo distintos archivos HTML para distintas URL. Como estamos creando una aplicación de una sola página, tenemos que gestionar este enrutamiento nosotros mismos con JavaScript. Este enfoque nos da más control sobre la experiencia de usuario y el rendimiento.
 
 ```mermaid
 flowchart LR
-    A["🌐 Ruta URL<br/>/dashboard"] --> B["🗺️ Objeto de Rutas<br/>Búsqueda"]
-    B --> C["🎯 ID de Plantilla<br/>'dashboard'"]
-    C --> D["📄 Encontrar Plantilla<br/>getElementById"]
-    D --> E["👁️ Mostrar Pantalla<br/>Clonar y Añadir"]
+    A["🌐 URL Path<br/>/dashboard"] --> B["🗺️ Routes Object<br/>Lookup"]
+    B --> C["🎯 Template ID<br/>'dashboard'"]
+    C --> D["📄 Find Template<br/>getElementById"]
+    D --> E["👁️ Display Screen<br/>Clone & Append"]
     
     F["📍 /login"] --> G["🎯 'login'"]
-    H["📍 /desconocido"] --> I["❌ No Encontrado"]
-    I --> J["🔄 Redirigir a /login"]
+    H["📍 /unknown"] --> I["❌ Not Found"]
+    I --> J["🔄 Redirect to /login"]
     
     style B fill:#e3f2fd
     style E fill:#e8f5e8
     style I fill:#ffebee
     style J fill:#fff3e0
 ```
-**Entendiendo el flujo del ruteo:**
-- Los **cambios en URL** disparan una búsqueda en nuestra configuración de rutas
-- Las **rutas válidas** se mapean a IDs específicos de plantillas para renderizar
-- Las **rutas inválidas** disparan un comportamiento de respaldo para evitar estados rotos
-- El **renderizado de plantilla** sigue el proceso de tres pasos que aprendimos antes
 
-Cuando hablamos de una app web, llamamos *Ruteo* a la intención de mapear **URLs** a pantallas específicas que deben mostrarse. En un sitio con múltiples archivos HTML, esto se hace automáticamente ya que las rutas de archivos se reflejan en la URL. Por ejemplo, con estos archivos en tu carpeta de proyecto:
+**Cómo entender el flujo de enrutamiento:**
+- **Los cambios de URL** activan una búsqueda en la configuración de nuestras rutas
+- **Las rutas válidas** se corresponden con ID de plantillas específicos para su representación
+- **Las rutas no válidas** activan un comportamiento alternativo para evitar estados no válidos
+- **La representación de plantillas** sigue el proceso de tres pasos que aprendimos antes
+
+Al hablar de una aplicación web, llamamos *enrutamiento* a la intención de asignar **URL** a pantallas específicas que se deben mostrar. En un sitio web con varios archivos HTML, esto se hace automáticamente, ya que las rutas de los archivos se reflejan en la URL. Por ejemplo, con estos archivos en la carpeta de tu proyecto:
 
 ```
 mywebsite/index.html
@@ -380,7 +386,7 @@ mywebsite/login.html
 mywebsite/admin/index.html
 ```
 
-Si creas un servidor web con `mywebsite` como raíz, el mapeo de URL será:
+Si creas un servidor web con `mywebsite` como raíz, la correspondencia de URL será:
 
 ```
 https://site.com            --> mywebsite/index.html
@@ -388,11 +394,11 @@ https://site.com/login.html --> mywebsite/login.html
 https://site.com/admin/     --> mywebsite/admin/index.html
 ```
 
-Sin embargo, para nuestra web app usamos un solo archivo HTML que contiene todas las pantallas, así que este comportamiento predeterminado no nos sirve. Tenemos que crear este mapa manualmente y actualizar la plantilla mostrada usando JavaScript.
+Sin embargo, nuestra aplicación web utiliza un único archivo HTML que contiene todas las pantallas, por lo que este comportamiento predeterminado no nos servirá. Tenemos que crear este mapa manualmente y actualizar la plantilla mostrada mediante JavaScript.
 
 ### Tarea
 
-Usaremos un objeto simple para implementar un [mapa](https://es.wikipedia.org/wiki/Arreglo_asociativo) entre rutas URL y nuestras plantillas. Añade este objeto al inicio de tu archivo `app.js`.
+Usaremos un objeto sencillo para implementar un [mapa](https://en.wikipedia.org/wiki/Associative_array) entre las rutas de URL y nuestras plantillas. Añade este objeto al principio del archivo `app.js`.
 
 ```js
 const routes = {
@@ -401,12 +407,13 @@ const routes = {
 };
 ```
 
-**Entendiendo esta configuración de rutas:**
-- **Define** un mapeo entre rutas URL e identificadores de plantillas
-- **Usa** sintaxis de objeto donde las claves son rutas URL y los valores contienen info de plantilla
-- **Permite** una búsqueda fácil de qué plantilla mostrar para cualquier URL dada
-- **Proporciona** una estructura escalable para agregar nuevas rutas en el futuro
-Ahora vamos a modificar un poco la función `updateRoute`. En lugar de pasar directamente el `templateId` como argumento, queremos recuperarlo mirando primero la URL actual, y luego usar nuestro mapa para obtener el valor correspondiente del ID de plantilla. Podemos usar [`window.location.pathname`](https://developer.mozilla.org/docs/Web/API/Location/pathname) para obtener solamente la sección de ruta de la URL.
+**Cómo entender esta configuración de rutas:**
+- **Define** una correspondencia entre las rutas de URL y los identificadores de plantilla
+- **Usa** la sintaxis de objetos, donde las claves son rutas de URL y los valores contienen información de las plantillas
+- **Permite** encontrar fácilmente qué plantilla mostrar para cualquier URL
+- **Proporciona** una estructura escalable para añadir nuevas rutas en el futuro
+
+Ahora modifiquemos un poco la función `updateRoute`. En lugar de pasar directamente `templateId` como argumento, queremos obtenerlo consultando primero la URL actual y luego usar nuestro mapa para obtener el valor correspondiente del ID de plantilla. Podemos usar [`window.location.pathname`](https://developer.mozilla.org/docs/Web/API/Location/pathname) para obtener solo la sección de ruta de la URL.
 
 ```js
 function updateRoute() {
@@ -421,22 +428,22 @@ function updateRoute() {
 }
 ```
 
-**Desglosando lo que ocurre aquí:**
-- **Extrae** la ruta actual desde la URL del navegador usando `window.location.pathname`
+**Desglose de lo que sucede aquí:**
+- **Extrae** la ruta actual de la URL del navegador mediante `window.location.pathname`
 - **Busca** la configuración de ruta correspondiente en nuestro objeto routes
-- **Recupera** el ID de plantilla desde la configuración de la ruta
-- **Sigue** el mismo proceso de renderizado de plantilla que antes
-- **Crea** un sistema dinámico que responde a cambios en la URL
+- **Obtiene** el ID de plantilla de la configuración de ruta
+- **Sigue** el mismo proceso de renderizado de plantillas que antes
+- **Crea** un sistema dinámico que responde a los cambios de URL
 
-Aquí mapeamos las rutas que declaramos a la plantilla correspondiente. Puedes probar que funciona correctamente cambiando la URL manualmente en tu navegador.
+Aquí asignamos las rutas que declaramos a la plantilla correspondiente. Puedes comprobar que funciona correctamente cambiando la URL manualmente en tu navegador.
 
-✅ ¿Qué pasa si entras una ruta desconocida en la URL? ¿Cómo podríamos solucionarlo?
+✅ ¿Qué ocurre si introduces una ruta desconocida en la URL? ¿Cómo podríamos resolverlo?
 
-## Añadiendo Navegación
+## Añadir navegación
 
-Con el enrutamiento establecido, los usuarios necesitan una forma de navegar por la aplicación. Los sitios web tradicionales recargan páginas enteras al hacer clic en enlaces, pero queremos actualizar tanto la URL como el contenido sin recargar la página. Esto crea una experiencia más fluida, similar a cómo las aplicaciones de escritorio cambian entre diferentes vistas.
+Una vez configurado el enrutamiento, los usuarios necesitan una forma de navegar por la aplicación. Los sitios web tradicionales vuelven a cargar páginas enteras al hacer clic en los enlaces, pero nosotros queremos actualizar tanto la URL como el contenido sin recargar la página. Esto crea una experiencia más fluida, similar a cómo las aplicaciones de escritorio cambian entre distintas vistas.
 
-Necesitamos coordinar dos cosas: actualizar la URL del navegador para que los usuarios puedan marcar páginas y compartir enlaces, y mostrar el contenido apropiado. Cuando se implementa correctamente, esto crea la navegación fluida que los usuarios esperan de las aplicaciones modernas.
+Tenemos que coordinar dos cosas: actualizar la URL del navegador para que los usuarios puedan guardar páginas en marcadores y compartir enlaces, y mostrar el contenido adecuado. Si se implementa correctamente, esto crea la navegación fluida que los usuarios esperan de las aplicaciones modernas.
 
 ```mermaid
 sequenceDiagram
@@ -445,76 +452,77 @@ sequenceDiagram
     participant App
     participant Template
     
-    User->>Browser: Hace clic en enlace "Iniciar sesión"
-    Browser->>App: evento onclick activado
-    App->>App: preventDefault() y navigate('/dashboard')
+    User->>Browser: Clicks "Login" link
+    Browser->>App: onclick event triggered
+    App->>App: preventDefault() & navigate('/dashboard')
     App->>Browser: history.pushState('/dashboard')
-    Browser->>Browser: URL se actualiza a /dashboard
-    App->>App: updateRoute() llamado
-    App->>Template: Buscar y clonar plantilla del panel
-    Template->>App: Devuelve contenido clonado
-    App->>Browser: Reemplaza contenido de la app con plantilla
-    Browser->>User: Muestra pantalla del panel
+    Browser->>Browser: URL updates to /dashboard
+    App->>App: updateRoute() called
+    App->>Template: Find & clone dashboard template
+    Template->>App: Return cloned content
+    App->>Browser: Replace app content with template
+    Browser->>User: Display dashboard screen
     
-    Note over User,Template: Usuario hace clic en botón atrás del navegador
+    Note over User,Template: User clicks browser back button
     
-    User->>Browser: Hace clic en botón atrás
-    Browser->>Browser: Historial retrocede a /login
-    Browser->>App: evento popstate disparado
-    App->>App: updateRoute() llamado automáticamente
-    App->>Template: Buscar y clonar plantilla de inicio de sesión
-    Template->>App: Devuelve contenido clonado
-    App->>Browser: Reemplaza contenido de la app con plantilla
-    Browser->>User: Muestra pantalla de inicio de sesión
+    User->>Browser: Clicks back button
+    Browser->>Browser: History moves back to /login
+    Browser->>App: popstate event fired
+    App->>App: updateRoute() called automatically
+    App->>Template: Find & clone login template
+    Template->>App: Return cloned content
+    App->>Browser: Replace app content with template
+    Browser->>User: Display login screen
 ```
-### 🔄 **Chequeo Pedagógico**
-**Arquitectura de Aplicación de Página Única (SPA)**: Verifica tu comprensión del sistema completo:
+
+### 🔄 **Repaso pedagógico**
+**Arquitectura de aplicaciones de una sola página**: comprueba que entiendes el sistema completo:
 - ✅ ¿En qué se diferencia el enrutamiento del lado del cliente del enrutamiento tradicional del lado del servidor?
-- ✅ ¿Por qué es esencial la API History para una navegación SPA correcta?
-- ✅ ¿Cómo permiten las plantillas contenido dinámico sin recargar la página?
-- ✅ ¿Qué papel juega el manejo de eventos en interceptar la navegación?
+- ✅ ¿Por qué es esencial la API History para una navegación correcta en una SPA?
+- ✅ ¿Cómo permiten las plantillas crear contenido dinámico sin recargar la página?
+- ✅ ¿Qué papel desempeña el manejo de eventos en la interceptación de la navegación?
 
-**Integración del Sistema**: Tu SPA demuestra:
-- **Gestión de Plantillas**: Componentes reutilizables de UI con contenido dinámico
-- **Enrutamiento del Lado del Cliente**: Gestión de URL sin solicitudes al servidor
-- **Arquitectura basada en eventos**: Navegación e interacciones de usuario reactivas
-- **Integración con el Navegador**: Soporte adecuado para el historial y botones de atrás/adelante
-- **Optimización de Rendimiento**: Transiciones rápidas y reducción de carga al servidor
+**Integración del sistema**: tu SPA demuestra:
+- **Gestión de plantillas**: componentes de interfaz de usuario reutilizables con contenido dinámico
+- **Enrutamiento del lado del cliente**: gestión de URL sin solicitudes al servidor
+- **Arquitectura basada en eventos**: navegación adaptable e interacciones con el usuario
+- **Integración con el navegador**: compatibilidad adecuada con el historial y los botones de atrás y adelante
+- **Optimización del rendimiento**: transiciones rápidas y menor carga del servidor
 
-**Patrones Profesionales**: Has implementado:
-- **Separación Modelo-Vista**: Plantillas separadas de la lógica de aplicación
-- **Gestión de Estado**: Estado de URL sincronizado con el contenido mostrado
-- **Mejora Progresiva**: JavaScript que mejora la funcionalidad básica HTML
-- **Experiencia de Usuario**: Navegación fluida, similar a una app, sin recargas de página
+**Patrones profesionales**: has implementado:
+- **Separación del modelo y la vista**: plantillas separadas de la lógica de la aplicación
+- **Gestión del estado**: estado de la URL sincronizado con el contenido mostrado
+- **Mejora progresiva**: JavaScript mejora la funcionalidad básica de HTML
+- **Experiencia del usuario**: navegación fluida, similar a la de una aplicación, sin recargas de página
 
-> � **Perspectiva de Arquitectura**: Componentes del Sistema de Navegación
+> � **Perspectiva sobre la arquitectura**: componentes del sistema de navegación
 >
-> **Lo que estás construyendo:**
-> - **🔄 Gestión de URL**: Actualiza la barra de direcciones sin recargas
-> - **📋 Sistema de Plantillas**: Cambia contenido dinámicamente según ruta actual  
-> - **📚 Integración del Historial**: Mantiene funcionalidad de botones atrás/adelante
-> - **🛡️ Manejo de Errores**: Respaldo elegante para rutas inválidas o ausentes
+> **Lo que estás creando:**
+> - **🔄 Gestión de URL**: actualiza la barra de direcciones del navegador sin recargar la página
+> - **📋 Sistema de plantillas**: intercambia contenido dinámicamente según la ruta actual  
+> - **📚 Integración del historial**: conserva la funcionalidad de los botones de atrás y adelante del navegador
+> - **🛡️ Manejo de errores**: alternativas adecuadas para rutas no válidas o inexistentes
 >
-> **Cómo trabajan juntos los componentes:**
-> - **Escucha** eventos de navegación (clics, cambios de historial)
-> - **Actualiza** la URL usando la API History
-> - **Renderiza** la plantilla apropiada para la nueva ruta
-> - **Mantiene** una experiencia fluida para el usuario
+> **Cómo funcionan juntos los componentes:**
+> - **Escucha** los eventos de navegación (clics, cambios en el historial)
+> - **Actualiza** la URL mediante la API History
+> - **Renderiza** la plantilla adecuada para la nueva ruta
+> - **Mantiene** una experiencia de usuario fluida en todo momento
 
-El siguiente paso para nuestra app es añadir la posibilidad de navegar entre páginas sin tener que cambiar la URL manualmente. Esto implica dos cosas:
+El siguiente paso para nuestra aplicación es añadir la posibilidad de navegar entre páginas sin tener que cambiar la URL manualmente. Esto implica dos cosas:
 
   1. Actualizar la URL actual
-  2. Actualizar la plantilla mostrada basada en la nueva URL
+  2. Actualizar la plantilla mostrada según la nueva URL
 
-Ya nos encargamos de la segunda parte con la función `updateRoute`, así que tenemos que averiguar cómo actualizar la URL actual.
+Ya nos ocupamos de la segunda parte con la función `updateRoute`, así que tenemos que averiguar cómo actualizar la URL actual.
 
-Tendremos que usar JavaScript y más específicamente el [`history.pushState`](https://developer.mozilla.org/docs/Web/API/History/pushState) que permite actualizar la URL y crear una nueva entrada en el historial del navegador, sin recargar el HTML.
+Tendremos que usar JavaScript y, más concretamente, [`history.pushState`](https://developer.mozilla.org/docs/Web/API/History/pushState), que permite actualizar la URL y crear una nueva entrada en el historial de navegación sin volver a cargar el HTML.
 
-> ⚠️ **Nota Importante**: Aunque el elemento ancla HTML [`<a href>`](https://developer.mozilla.org/docs/Web/HTML/Element/a) puede usarse para crear enlaces a diferentes URLs, hará que el navegador recargue el HTML por defecto. Es necesario evitar este comportamiento cuando se maneja el enrutamiento con JavaScript personalizado, usando la función preventDefault() en el evento click.
+> ⚠️ **Nota importante**: aunque el elemento de anclaje HTML [`<a href>`](https://developer.mozilla.org/docs/Web/HTML/Element/a) puede usarse por sí solo para crear hipervínculos a distintas URL, hará que el navegador vuelva a cargar el HTML de forma predeterminada. Al gestionar el enrutamiento con JavaScript personalizado, es necesario evitar este comportamiento usando la función preventDefault() en el evento de clic.
 
 ### Tarea
 
-Vamos a crear una nueva función que podamos usar para navegar en nuestra app:
+Creemos una nueva función que podamos usar para navegar por nuestra aplicación:
 
 ```js
 function navigate(path) {
@@ -523,15 +531,15 @@ function navigate(path) {
 }
 ```
 
-**Entendiendo esta función de navegación:**
-- **Actualiza** la URL del navegador a la nueva ruta usando `history.pushState`
-- **Añade** una nueva entrada al historial del navegador para soporte correcto de botones atrás/adelante
-- **Dispara** la función `updateRoute()` para mostrar la plantilla correspondiente
-- **Mantiene** la experiencia de página única sin recargas
+**Cómo funciona esta función de navegación:**
+- **Actualiza** la URL del navegador a la nueva ruta mediante `history.pushState`
+- **Añade** una nueva entrada a la pila del historial del navegador para permitir correctamente el uso de los botones de atrás y adelante
+- **Activa** la función `updateRoute()` para mostrar la plantilla correspondiente
+- **Mantiene** la experiencia de aplicación de una sola página sin recargar la página
 
-Este método primero actualiza la URL actual basada en la ruta dada, luego actualiza la plantilla. La propiedad `window.location.origin` devuelve la raíz de la URL, permitiéndonos reconstruir una URL completa a partir de una ruta dada.
+Este método primero actualiza la URL actual según la ruta proporcionada y luego actualiza la plantilla. La propiedad `window.location.origin` devuelve la raíz de la URL, lo que nos permite reconstruir una URL completa a partir de una ruta determinada.
 
-Ahora que tenemos esta función, podemos encargarnos del problema que tenemos si una ruta no coincide con ninguna definida. Modificaremos la función `updateRoute` añadiendo un fallback a una de las rutas existentes si no encontramos coincidencia.
+Ahora que tenemos esta función, podemos resolver el problema que surge cuando una ruta no coincide con ninguna de las rutas definidas. Modificaremos la función `updateRoute` añadiendo una alternativa a una de las rutas existentes si no encontramos ninguna coincidencia.
 
 ```js
 function updateRoute() {
@@ -550,15 +558,15 @@ function updateRoute() {
 }
 ```
 
-**Puntos clave para recordar:**
-- **Verifica** si existe una ruta para la ruta actual
-- **Redirige** a la página de login cuando se accede a una ruta inválida
-- **Proporciona** un mecanismo de respaldo que evita navegación rota
-- **Asegura** que los usuarios siempre vean una pantalla válida, incluso con URLs incorrectas
+**Puntos clave que debes recordar:**
+- **Comprueba** si existe una ruta para la ruta actual
+- **Redirige** a la página de inicio de sesión cuando se accede a una ruta no válida
+- **Proporciona** un mecanismo alternativo que evita que la navegación se interrumpa
+- **Garantiza** que los usuarios siempre vean una pantalla válida, incluso con URL incorrectas
 
-Si no se encuentra una ruta, ahora redirigiremos a la página de `login`.
+Si no se encuentra una ruta, ahora redirigiremos a la página `login`.
 
-Ahora creemos una función para obtener la URL cuando se hace clic en un enlace, y para prevenir el comportamiento predeterminado del navegador en los enlaces:
+Ahora creemos una función que obtenga la URL al hacer clic en un enlace y evite el comportamiento predeterminado de los enlaces del navegador:
 
 ```js
 function onLinkClick(event) {
@@ -567,11 +575,11 @@ function onLinkClick(event) {
 }
 ```
 
-**Desglosando este manejador de clic:**
-- **Previene** el comportamiento predeterminado del navegador usando `preventDefault()`
-- **Extrae** la URL destino del elemento de enlace clickeado
-- **Llama** a nuestra función personalizada `navigate` en lugar de recargar la página
-- **Mantiene** la experiencia fluida de aplicación de página única
+**Desglose de este controlador de clics:**
+- **Evita** el comportamiento predeterminado de los enlaces del navegador mediante `preventDefault()`
+- **Extrae** la URL de destino del elemento de enlace en el que se hizo clic
+- **Llama** a nuestra función de navegación personalizada en lugar de volver a cargar la página
+- **Mantiene** la experiencia fluida de una aplicación de una sola página
 
 ```html
 <a href="/dashboard" onclick="onLinkClick(event)">Login</a>
@@ -579,23 +587,23 @@ function onLinkClick(event) {
 <a href="/login" onclick="onLinkClick(event)">Logout</a>
 ```
 
-**Lo que logra esta vinculación onclick:**
-- **Conecta** cada enlace a nuestro sistema de navegación personalizado
+**Qué consigue esta asignación de onclick:**
+- **Conecta** cada enlace con nuestro sistema de navegación personalizado
 - **Pasa** el evento de clic a nuestra función `onLinkClick` para procesarlo
-- **Habilita** navegación fluida sin recargas de página
-- **Mantiene** estructura correcta de URL que los usuarios pueden marcar o compartir
+- **Permite** una navegación fluida sin recargar la página
+- **Mantiene** una estructura de URL adecuada que los usuarios pueden guardar en marcadores o compartir
 
-El atributo [`onclick`](https://developer.mozilla.org/docs/Web/API/GlobalEventHandlers/onclick) vincula el evento `click` al código JavaScript, aquí la llamada a la función `navigate()`.
+El atributo [`onclick`](https://developer.mozilla.org/docs/Web/API/GlobalEventHandlers/onclick) vincula el evento `click` con código JavaScript; en este caso, la llamada a la función `navigate()`.
 
-Prueba a hacer clic en estos enlaces, ahora deberías ser capaz de navegar entre las diferentes pantallas de tu app.
+Prueba a hacer clic en estos enlaces; ahora deberías poder navegar entre las distintas pantallas de tu aplicación.
 
-✅ El método `history.pushState` es parte del estándar HTML5 y está implementado en [todos los navegadores modernos](https://caniuse.com/?search=pushState). Si estás construyendo una web para navegadores antiguos, hay un truco que puedes usar en lugar de esta API: usando un [hash (`#`)](https://en.wikipedia.org/wiki/URI_fragment) antes de la ruta puedes implementar un enrutamiento que funciona con navegación de anclas normales y no recarga la página, ya que su propósito fue crear enlaces internos dentro de una página.
+✅ El método `history.pushState` forma parte del estándar HTML5 y está implementado en [todos los navegadores modernos](https://caniuse.com/?search=pushState). Si estás creando una aplicación web para navegadores antiguos, hay un truco que puedes usar en lugar de esta API: usando una [almohadilla (`#`)](https://en.wikipedia.org/wiki/URI_fragment) antes de la ruta, puedes implementar un enrutamiento que funcione con la navegación habitual mediante anclajes y no vuelva a cargar la página, ya que su propósito era crear enlaces internos dentro de una página.
 
-## Haciendo que los Botones Atrás y Adelante Funcionen
+## Hacer que funcionen los botones de atrás y adelante
 
-Los botones atrás y adelante son fundamentales para la navegación web, tal como los controladores de misión de la NASA pueden revisar estados previos del sistema durante misiones espaciales. Los usuarios esperan que estos botones funcionen y cuando no lo hacen, se rompe la experiencia esperada de navegación.
+Los botones de atrás y adelante son fundamentales para navegar por la web, como cuando los controladores de misiones de la NASA revisan estados anteriores del sistema durante las misiones espaciales. Los usuarios esperan que estos botones funcionen y, si no lo hacen, se interrumpe la experiencia de navegación esperada.
 
-Nuestra SPA necesita configuración adicional para soportar esto. El navegador mantiene una pila de historial (a la que hemos estado añadiendo con `history.pushState`), pero cuando los usuarios navegan por este historial, nuestra app necesita responder actualizando el contenido mostrado acorde.
+Nuestra aplicación de una sola página necesita configuración adicional para admitir esta función. El navegador mantiene una pila del historial (a la que hemos estado añadiendo entradas con `history.pushState`), pero cuando los usuarios navegan por este historial, nuestra aplicación debe responder actualizando el contenido mostrado.
 
 ```mermaid
 sequenceDiagram
@@ -604,220 +612,222 @@ sequenceDiagram
     participant App
     participant Template
     
-    User->>Browser: Hace clic en el enlace "Iniciar sesión"
-    Browser->>App: evento onclick activado
-    App->>App: preventDefault() y navigate('/dashboard')
+    User->>Browser: Clicks "Login" link
+    Browser->>App: onclick event triggered
+    App->>App: preventDefault() & navigate('/dashboard')
     App->>Browser: history.pushState('/dashboard')
-    Browser->>Browser: La URL se actualiza a /dashboard
-    App->>App: se llama a updateRoute()
-    App->>Template: Buscar y clonar plantilla del panel
-    Template->>App: Devuelve contenido clonado
-    App->>Browser: Reemplaza el contenido de la app con la plantilla
-    Browser->>User: Muestra la pantalla del panel
+    Browser->>Browser: URL updates to /dashboard
+    App->>App: updateRoute() called
+    App->>Template: Find & clone dashboard template
+    Template->>App: Return cloned content
+    App->>Browser: Replace app content with template
+    Browser->>User: Display dashboard screen
     
-    Note over User,Template: El usuario hace clic en el botón atrás del navegador
+    Note over User,Template: User clicks browser back button
     
-    User->>Browser: Hace clic en el botón atrás
-    Browser->>Browser: El historial retrocede a /login
-    Browser->>App: se dispara el evento popstate
-    App->>App: se llama a updateRoute() automáticamente
-    App->>Template: Buscar y clonar plantilla de inicio de sesión
-    Template->>App: Devuelve contenido clonado
-    App->>Browser: Reemplaza el contenido de la app con la plantilla
-    Browser->>User: Muestra la pantalla de inicio de sesión
+    User->>Browser: Clicks back button
+    Browser->>Browser: History moves back to /login
+    Browser->>App: popstate event fired
+    App->>App: updateRoute() called automatically
+    App->>Template: Find & clone login template
+    Template->>App: Return cloned content
+    App->>Browser: Replace app content with template
+    Browser->>User: Display login screen
 ```
-**Puntos clave de interacción:**
-- **Acciones del usuario** disparan navegación mediante clics o botones del navegador
-- **La app intercepta** clics en enlaces para prevenir recargas
-- **La API History** maneja cambios en URL y pila de historial del navegador
-- **Las plantillas** proveen la estructura de contenido para cada pantalla
-- **Los listeners** aseguran que la app responda a todo tipo de navegación
 
-Usar `history.pushState` crea nuevas entradas en el historial de navegación del navegador. Puedes comprobarlo manteniendo presionado el *botón de atrás* de tu navegador, debería mostrar algo así:
+**Puntos clave de interacción:**
+- **Las acciones del usuario** activan la navegación mediante clics o los botones del navegador
+- **La aplicación intercepta** los clics en los enlaces para evitar que se recargue la página
+- **La API History** gestiona los cambios de URL y la pila del historial del navegador
+- **Las plantillas** proporcionan la estructura de contenido para cada pantalla
+- **Los detectores de eventos** garantizan que la aplicación responda a todos los tipos de navegación
+
+Usar `history.pushState` crea nuevas entradas en el historial de navegación del navegador. Puedes comprobarlo manteniendo pulsado el *botón de atrás* del navegador; debería aparecer algo como esto:
 
 ![Captura de pantalla del historial de navegación](../../../../translated_images/es/history.7fdabbafa521e064.webp)
 
-Si intentas hacer clic varias veces en el botón de atrás, verás que la URL cambia y el historial se actualiza, pero la misma plantilla sigue mostrándose.
+Si pruebas a hacer clic varias veces en el botón de atrás, verás que la URL actual cambia y el historial se actualiza, pero se sigue mostrando la misma plantilla.
 
-Eso es porque la aplicación no sabe que necesitamos llamar a `updateRoute()` cada vez que el historial cambia. Si miras la [documentación de `history.pushState`](https://developer.mozilla.org/docs/Web/API/History/pushState), verás que si el estado cambia — es decir, que nos movimos a una URL diferente — se dispara el evento [`popstate`](https://developer.mozilla.org/docs/Web/API/Window/popstate_event). Usaremos eso para arreglar ese problema.
+Esto ocurre porque la aplicación no sabe que debemos llamar a `updateRoute()` cada vez que cambia el historial. Si consultas la [documentación de `history.pushState`](https://developer.mozilla.org/docs/Web/API/History/pushState), verás que cuando cambia el estado —es decir, cuando pasamos a una URL diferente— se activa el evento [`popstate`](https://developer.mozilla.org/docs/Web/API/Window/popstate_event). Lo usaremos para solucionar este problema.
 
 ### Tarea
 
-Para asegurarnos que la plantilla mostrada se actualice cuando cambie el historial del navegador, añadiremos una función que llame a `updateRoute()`. Lo haremos al final de nuestro archivo `app.js`:
+Para asegurarnos de que la plantilla mostrada se actualice cuando cambie el historial del navegador, añadiremos una nueva función que llame a `updateRoute()`. Lo haremos al final de nuestro archivo `app.js`:
 
 ```js
 window.onpopstate = () => updateRoute();
 updateRoute();
 ```
 
-**Entendiendo esta integración con el historial:**
-- **Escucha** eventos `popstate` que ocurren cuando los usuarios navegan con los botones del navegador
-- **Usa** una función flecha para sintaxis concisa del manejador de eventos
-- **Llama** automáticamente a `updateRoute()` cada vez que el estado del historial cambia
-- **Inicializa** la app llamando a `updateRoute()` cuando la página carga por primera vez
-- **Asegura** que la plantilla correcta se muestre independientemente de cómo naveguen los usuarios
+**Cómo funciona esta integración del historial:**
+- **Escucha** los eventos `popstate` que se producen cuando los usuarios navegan con los botones del navegador
+- **Usa** una función flecha para una sintaxis concisa del controlador de eventos
+- **Llama** a `updateRoute()` automáticamente cada vez que cambia el estado del historial
+- **Inicializa** la aplicación llamando a `updateRoute()` cuando se carga la página por primera vez
+- **Garantiza** que se muestre la plantilla correcta independientemente de cómo naveguen los usuarios
 
-> 💡 **Consejo Profesional**: Usamos una [función flecha](https://developer.mozilla.org/docs/Web/JavaScript/Reference/Functions/Arrow_functions) aquí para declarar nuestro manejador de eventos `popstate` por concisión, pero una función normal funcionaría igual.
+> 💡 **Consejo profesional**: aquí usamos una [función flecha](https://developer.mozilla.org/docs/Web/JavaScript/Reference/Functions/Arrow_functions) para declarar nuestro controlador de eventos `popstate` de forma concisa, pero una función normal también funcionaría.
 
-Aquí tienes un video recordatorio sobre funciones flecha:
+Aquí tienes un video para repasar las funciones flecha:
 
-[![Funciones Flecha](https://img.youtube.com/vi/OP6eEbOj2sc/0.jpg)](https://youtube.com/watch?v=OP6eEbOj2sc "Funciones Flecha")
+[![Funciones flecha](https://img.youtube.com/vi/OP6eEbOj2sc/0.jpg)](https://youtube.com/watch?v=OP6eEbOj2sc "Funciones flecha")
 
-> 🎥 Haz clic en la imagen arriba para un video sobre funciones flecha.
+> 🎥 Haz clic en la imagen de arriba para ver un video sobre las funciones flecha.
 
-Ahora intenta usar los botones atrás y adelante de tu navegador, y verifica que la ruta mostrada se actualice correctamente esta vez.
+Ahora prueba a usar los botones de atrás y adelante del navegador y comprueba que esta vez la ruta mostrada se actualiza correctamente.
 
-### ⚡ **Lo que Puedes Hacer en los Próximos 5 Minutos**
-- [ ] Prueba la navegación de tu app bancaria usando botones atrás/adelante del navegador
-- [ ] Intenta escribir diferentes URLs manualmente en la barra de direcciones para probar el enrutamiento
+### ⚡ **Lo que puedes hacer en los próximos 5 minutos**
+- [ ] Prueba la navegación de tu aplicación bancaria con los botones de atrás y adelante del navegador
+- [ ] Prueba a escribir manualmente distintas URL en la barra de direcciones para comprobar el enrutamiento
 - [ ] Abre las herramientas de desarrollo del navegador e inspecciona cómo se clonan las plantillas en el DOM
-- [ ] Experimenta añadiendo instrucciones console.log para seguir el flujo del enrutamiento
+- [ ] Experimenta añadiendo instrucciones console.log para seguir el flujo de enrutamiento
 
-### 🎯 **Lo que Puedes Lograr Esta Hora**
-- [ ] Completa el cuestionario post-lección y entiende conceptos de arquitectura SPA
-- [ ] Añade estilos CSS para que las plantillas de tu app bancaria luzcan profesionales
-- [ ] Implementa el desafío de la página de error 404 con manejo de errores adecuado
-- [ ] Crea el desafío de la página de créditos con funcionalidad de rutas adicional
+### 🎯 **Lo que puedes conseguir en una hora**
+- [ ] Completa el cuestionario posterior a la lección y comprende los conceptos de la arquitectura SPA
+- [ ] Añade estilos CSS para que las plantillas de tu aplicación bancaria tengan un aspecto profesional
+- [ ] Implementa el desafío de la página de error 404 con un manejo de errores adecuado
+- [ ] Crea la página de créditos del desafío con funcionalidades de enrutamiento adicionales
 - [ ] Añade estados de carga y transiciones entre cambios de plantilla
 
-### 📅 **Tu Viaje de Desarrollo SPA de una Semana**
-- [ ] Completa la app bancaria completa con formularios, gestión de datos y persistencia
-- [ ] Añade funciones avanzadas de enrutamiento como parámetros de ruta y rutas anidadas
-- [ ] Implementa guardias de navegación y enrutamiento basado en autenticación
-- [ ] Crea componentes reutilizables de plantilla y una biblioteca de componentes
+### 📅 **Tu aventura de desarrollo de una SPA durante una semana**
+- [ ] Completa la aplicación bancaria con formularios, gestión de datos y persistencia
+- [ ] Añade funciones avanzadas de enrutamiento, como parámetros de ruta y rutas anidadas
+- [ ] Implementa controles de navegación y enrutamiento basado en la autenticación
+- [ ] Crea componentes de plantilla reutilizables y una biblioteca de componentes
 - [ ] Añade animaciones y transiciones para una experiencia de usuario más fluida
-- [ ] Despliega tu SPA en una plataforma de hosting y configura el enrutamiento correctamente
+- [ ] Despliega tu SPA en una plataforma de alojamiento y configura correctamente el enrutamiento
 
-### 🌟 **Tu Maestría en Arquitectura Frontend en un Mes**
-- [ ] Construye SPAs complejas usando frameworks modernos como React, Vue o Angular
-- [ ] Aprende patrones avanzados de gestión de estado y librerías
-- [ ] Domina herramientas de compilación y flujos de trabajo de desarrollo para SPA
-- [ ] Implementa características de Progressive Web App y funcionalidad offline
-- [ ] Estudia técnicas de optimización de rendimiento para SPAs a gran escala
-- [ ] Contribuye a proyectos SPA open source y comparte tus conocimientos
+### 🌟 **Domina la arquitectura frontend en un mes**
+- [ ] Crea SPA complejas con frameworks modernos como React, Vue o Angular
+- [ ] Aprende patrones y bibliotecas avanzados de gestión del estado
+- [ ] Domina las herramientas de compilación y los flujos de desarrollo para crear SPA
+- [ ] Implementa funciones de aplicaciones web progresivas y funcionalidades sin conexión
+- [ ] Estudia técnicas de optimización del rendimiento para SPA a gran escala
+- [ ] Contribuye a proyectos SPA de código abierto y comparte tus conocimientos
 
-## 🎯 Tu Cronograma de Maestría en Aplicaciones de Página Única
+## 🎯 Cronograma para dominar las aplicaciones de una sola página
 
 ```mermaid
 timeline
-    title Progresión de Aprendizaje de Desarrollo SPA y Arquitectura Web Moderna
+    title SPA Development & Modern Web Architecture Learning Progression
     
-    section Fundamentos (20 minutos)
-        Sistemas de Plantillas: Elementos de plantilla HTML
-                        : Manipulación del DOM
-                        : Clonado de contenido
-                        : Renderizado dinámico
+    section Foundation (20 minutes)
+        Template Systems: HTML template elements
+                        : DOM manipulation
+                        : Content cloning
+                        : Dynamic rendering
         
-    section Conceptos Básicos de Enrutamiento (30 minutos)
-        Navegación del lado cliente: Gestión de URL
-                              : API de Historial
-                              : Mapeo de rutas
-                              : Manejo de eventos
+    section Routing Basics (30 minutes)
+        Client-side Navigation: URL management
+                              : History API
+                              : Route mapping
+                              : Event handling
         
-    section Experiencia de Usuario (40 minutos)
-        Detalles de Navegación: Integración con navegador
-                         : Soporte del botón de retroceso
-                         : Gestión de errores
-                         : Transiciones suaves
+    section User Experience (40 minutes)
+        Navigation Polish: Browser integration
+                         : Back button support
+                         : Error handling
+                         : Smooth transitions
         
-    section Patrones de Arquitectura (50 minutos)
-        SPAs Profesionales: Sistemas de componentes
-                         : Gestión de estado
-                         : Optimización del rendimiento
-                         : Límites de errores
+    section Architecture Patterns (50 minutes)
+        Professional SPAs: Component systems
+                         : State management
+                         : Performance optimization
+                         : Error boundaries
         
-    section Técnicas Avanzadas (1 semana)
-        Integración de Frameworks: React Router
+    section Advanced Techniques (1 week)
+        Framework Integration: React Router
                              : Vue Router
                              : Angular Router
-                             : Bibliotecas de estado
+                             : State libraries
         
-    section Habilidades de Producción (1 mes)
-        Desarrollo Empresarial: Sistemas de construcción
-                              : Estrategias de pruebas
-                              : Pipelines de despliegue
-                              : Monitoreo del rendimiento
+    section Production Skills (1 month)
+        Enterprise Development: Build systems
+                              : Testing strategies
+                              : Deployment pipelines
+                              : Performance monitoring
 ```
-### 🛠️ Resumen de Tu Caja de Herramientas para Desarrollo SPA
 
-Después de completar esta lección, ahora has dominado:
-- **Arquitectura de Plantillas**: Componentes HTML reutilizables con renderizado de contenido dinámico
-- **Enrutamiento del Lado del Cliente**: Gestión de URL y navegación sin recargas
-- **Integración con Navegadores**: Uso de API History y soporte para botones atrás/adelante
-- **Sistemas Basados en Eventos**: Manejo de navegación y gestión de interacción de usuario
-- **Manipulación del DOM**: Clonado de plantillas, cambio de contenido y gestión de elementos
-- **Manejo de Errores**: Resguardos elegantes para rutas inválidas y contenido ausente
-- **Patrones de Rendimiento**: Estrategias eficientes de carga y renderizado de contenido
+### 🛠️ Resumen de tu conjunto de herramientas para desarrollar SPA
 
-**Aplicaciones en el Mundo Real**: Tus habilidades de desarrollo SPA aplican directamente a:
-- **Aplicaciones Web Modernas**: Desarrollo con React, Vue, Angular y otros frameworks
-- **Aplicaciones Web Progresivas (PWA)**: Aplicaciones con capacidad offline y experiencia tipo app
-- **Paneles Empresariales**: Aplicaciones complejas de negocio con múltiples vistas
-- **Plataformas de E-commerce**: Catálogos de productos, carritos y flujos de pago
-- **Gestión de Contenido**: Creación y edición dinámica de contenido
-- **Desarrollo Móvil**: Apps híbridas usando tecnologías web
+Al completar esta lección, ya dominas:
+- **Arquitectura de plantillas**: componentes HTML reutilizables con renderizado de contenido dinámico
+- **Enrutamiento del lado del cliente**: gestión de URL y navegación sin recargar la página
+- **Integración con el navegador**: uso de la API History y compatibilidad con los botones de atrás y adelante
+- **Sistemas basados en eventos**: gestión de la navegación y de las interacciones con el usuario
+- **Manipulación del DOM**: clonación de plantillas, cambio de contenido y gestión de elementos
+- **Manejo de errores**: alternativas adecuadas para rutas no válidas y contenido inexistente
+- **Patrones de rendimiento**: estrategias eficientes para cargar y renderizar contenido
 
-**Habilidades Profesionales Adquiridas**: Ahora puedes:
-- **Arquitecturar** aplicaciones de una sola página con la adecuada separación de responsabilidades  
-- **Implementar** sistemas de enrutamiento del lado cliente que escalen con la complejidad de la aplicación  
-- **Depurar** flujos de navegación complejos usando las herramientas de desarrollo del navegador  
-- **Optimizar** el rendimiento de la aplicación mediante una gestión eficiente de plantillas  
-- **Diseñar** experiencias de usuario que se sientan nativas y responsivas  
+**Aplicaciones en el mundo real**: tus habilidades de desarrollo de SPA se aplican directamente a:
+- **Aplicaciones web modernas**: desarrollo con React, Vue, Angular y otros frameworks
+- **Aplicaciones web progresivas**: aplicaciones con capacidad para funcionar sin conexión y experiencias similares a las de una aplicación
+- **Paneles empresariales**: aplicaciones empresariales complejas con múltiples vistas
+- **Plataformas de comercio electrónico**: catálogos de productos, carritos de compra y flujos de pago
+- **Gestión de contenido**: interfaces dinámicas para crear y editar contenido
+- **Desarrollo móvil**: aplicaciones híbridas que utilizan tecnologías web
 
-**Conceptos de desarrollo frontend dominados**:  
-- **Arquitectura de componentes**: patrones de UI reutilizables y sistemas de plantillas  
-- **Sincronización de estado**: gestión del estado en la URL y el historial del navegador  
-- **Programación orientada a eventos**: manejo de interacciones de usuario y navegación  
-- **Optimización del rendimiento**: manipulación eficiente del DOM y carga de contenido  
-- **Diseño de experiencia de usuario**: transiciones suaves y navegación intuitiva  
+**Habilidades profesionales adquiridas**: Ahora puedes:
+- **Diseñar la arquitectura** de aplicaciones de página única con una separación adecuada de responsabilidades
+- **Implementar** sistemas de enrutamiento del lado del cliente que escalen con la complejidad de la aplicación
+- **Depurar** flujos de navegación complejos usando las herramientas para desarrolladores del navegador
+- **Optimizar** el rendimiento de las aplicaciones mediante una gestión eficiente de plantillas
+- **Diseñar** experiencias de usuario que se sientan nativas y adaptables
 
-**Siguiente nivel**: ¡Estás listo para explorar frameworks modernos de frontend, gestión avanzada del estado o construir aplicaciones empresariales complejas!
+**Conceptos de desarrollo frontend dominados**:
+- **Arquitectura de componentes**: patrones de interfaz de usuario reutilizables y sistemas de plantillas
+- **Sincronización de estado**: gestión del estado de la URL e historial del navegador
+- **Programación basada en eventos**: gestión de interacciones del usuario y navegación
+- **Optimización del rendimiento**: manipulación eficiente del DOM y carga de contenido
+- **Diseño de experiencia de usuario**: transiciones fluidas y navegación intuitiva
 
-🌟 **Logro desbloqueado**: ¡Has construido una base profesional de aplicaciones de una sola página con patrones modernos de arquitectura web!
+**Siguiente nivel**: ¡Estás listo para explorar frameworks frontend modernos, la gestión avanzada del estado o crear aplicaciones empresariales complejas!
+
+🌟 **Logro desbloqueado**: ¡Has construido una base profesional para una aplicación de página única con patrones modernos de arquitectura web!
 
 ---
 
-## Desafío del agente GitHub Copilot 🚀
+## Desafío de GitHub Copilot Agent 🚀
 
-Usa el modo Agente para completar el siguiente desafío:
+Usa el modo Agent para completar el siguiente desafío:
 
-**Descripción:** Mejora la aplicación bancaria implementando manejo de errores y una plantilla de página 404 para rutas no válidas, mejorando la experiencia del usuario al navegar a páginas inexistentes.
+**Descripción:** Mejora la aplicación bancaria implementando el manejo de errores y una plantilla de página 404 para las rutas no válidas, mejorando la experiencia del usuario al navegar a páginas inexistentes.
 
-**Instrucción:** Crea una nueva plantilla HTML con id "not-found" que muestre una página de error 404 amigable con estilo. Luego modifica la lógica de enrutamiento en JavaScript para mostrar esta plantilla cuando los usuarios naveguen a URLs inválidas, y agrega un botón "Ir al inicio" que navegue de regreso a la página de inicio de sesión.
+**Indicación:** Crea una nueva plantilla HTML con el id "not-found" que muestre una página de error 404 con estilo y fácil de usar. Luego modifica la lógica de enrutamiento de JavaScript para mostrar esta plantilla cuando los usuarios naveguen a URL no válidas, y añade un botón "Ir al inicio" que navegue de vuelta a la página de inicio de sesión.
 
-Aprende más sobre el [modo agente](https://code.visualstudio.com/blogs/2025/02/24/introducing-copilot-agent-mode) aquí.
+Obtén más información sobre el [modo Agent](https://code.visualstudio.com/blogs/2025/02/24/introducing-copilot-agent-mode) aquí.
 
 ## 🚀 Desafío
 
-Agrega una nueva plantilla y ruta para una tercera página que muestre los créditos de esta aplicación.
+Añade una nueva plantilla y ruta para una tercera página que muestre los créditos de esta aplicación.
 
-**Objetivos del desafío:**  
-- **Crear** una nueva plantilla HTML con una estructura de contenido adecuada  
-- **Agregar** la nueva ruta a tu objeto de configuración de rutas  
-- **Incluir** enlaces de navegación hacia y desde la página de créditos  
-- **Probar** que toda la navegación funciona correctamente con el historial del navegador  
+**Objetivos del desafío:**
+- **Crea** una nueva plantilla HTML con una estructura de contenido adecuada
+- **Añade** la nueva ruta al objeto de configuración de rutas
+- **Incluye** enlaces de navegación hacia y desde la página de créditos
+- **Prueba** que toda la navegación funcione correctamente con el historial del navegador
 
-## Cuestionario post-clase
+## Cuestionario posterior a la lección
 
-[Cuestionario post-clase](https://ff-quizzes.netlify.app/web/quiz/42)
+[Cuestionario posterior a la lección](https://ff-quizzes.netlify.app/web/quiz/42)
 
-## Revisión y autoestudio
+## Repaso y estudio autónomo
 
-El enrutamiento es una de las partes sorprendentemente complicadas del desarrollo web, especialmente al pasar de comportamientos de recarga de página a recargas en aplicaciones de una sola página. Lee un poco sobre [cómo el servicio Azure Static Web App](https://docs.microsoft.com/azure/static-web-apps/routes/?WT.mc_id=academic-77807-sagibbon) maneja el enrutamiento. ¿Puedes explicar por qué algunas de las decisiones descritas en ese documento son necesarias?
+El enrutamiento es una de las partes sorprendentemente complicadas del desarrollo web, especialmente a medida que la web pasa de comportamientos de actualización de página a actualizaciones de página de aplicaciones de página única. Lee un poco sobre [cómo el servicio Azure Static Web App](https://learn.microsoft.com/azure/static-web-apps/configuration?WT.mc_id=academic-77807-sagibbon) gestiona el enrutamiento. ¿Puedes explicar por qué son necesarias algunas de las decisiones descritas en ese documento?
 
-**Recursos adicionales de aprendizaje:**  
-- **Explora** cómo frameworks populares como React Router y Vue Router implementan el enrutamiento del lado cliente  
-- **Investiga** las diferencias entre el enrutamiento basado en hash y el enrutamiento con la API History  
-- **Aprende** sobre el renderizado del lado servidor (SSR) y cómo afecta a las estrategias de enrutamiento  
-- **Investiga** cómo las Progressive Web Apps (PWAs) manejan el enrutamiento y la navegación  
+**Recursos de aprendizaje adicionales:**
+- **Explora** cómo frameworks populares como React Router y Vue Router implementan el enrutamiento del lado del cliente
+- **Investiga** las diferencias entre el enrutamiento basado en hash y el enrutamiento mediante la API de historial
+- **Aprende** sobre la representación del lado del servidor (SSR) y cómo afecta a las estrategias de enrutamiento
+- **Investiga** cómo las aplicaciones web progresivas (PWA) gestionan el enrutamiento y la navegación
 
 ## Tarea
 
-[Mejorar el enrutamiento](assignment.md)
+[Mejora el enrutamiento](assignment.md)
 
 ---
 
 <!-- CO-OP TRANSLATOR DISCLAIMER START -->
-**Aviso Legal**:  
-Este documento ha sido traducido utilizando el servicio de traducción automática [Co-op Translator](https://github.com/Azure/co-op-translator). Aunque nos esforzamos por la precisión, tenga en cuenta que las traducciones automatizadas pueden contener errores o inexactitudes. El documento original en su idioma nativo debe considerarse la fuente autorizada. Para información crítica, se recomienda una traducción profesional realizada por humanos. No nos hacemos responsables de cualquier malentendido o interpretación errónea que surja del uso de esta traducción.
+**Descargo de responsabilidad**:
+Este documento ha sido traducido utilizando el servicio de traducción automática [Co-op Translator](https://github.com/Azure/co-op-translator). Aunque nos esforzamos por la precisión, tenga en cuenta que las traducciones automatizadas pueden contener errores o inexactitudes. El documento original en su idioma nativo debe considerarse la fuente autorizada. Para información crítica, se recomienda una traducción profesional humana. No somos responsables de cualquier malentendido o interpretación errónea que surja del uso de esta traducción.
 <!-- CO-OP TRANSLATOR DISCLAIMER END -->

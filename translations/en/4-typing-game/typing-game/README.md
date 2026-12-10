@@ -72,6 +72,7 @@ flowchart TD
     G --> C
     H --> C
 ```
+
 **Here's how our game will work:**
 - **Starts** when the player clicks the start button and displays a random quote
 - **Tracks** the player's typing progress word by word in real-time
@@ -85,7 +86,7 @@ Let's build our game, and learn about events!
 
 Before we start coding, let's get organized! Having a clean file structure from the beginning will save you headaches later and make your project more professional. 😊
 
-We're going to keep things simple with just three files: `index.html` for our page structure, `script.js` for all our game logic, and `style.css` to make everything look great. This is the classic trio that powers most of the web!
+We're going to keep things simple with just three files: `index.html` for our page structure, `index.js` for all our game logic, and `index.css` to make everything look great. This is the classic trio that powers most of the web!
 
 **Create a new folder for your work by opening a console or terminal window and issuing the following command:**
 
@@ -115,8 +116,8 @@ code .
 
 **Add three files to the folder in Visual Studio Code with the following names:**
 - `index.html` - Contains the structure and content of your game
-- `script.js` - Handles all the game logic and event listeners
-- `style.css` - Defines the visual appearance and styling
+- `index.js` - Handles all the game logic and event listeners
+- `index.css` - Defines the visual appearance and styling
 
 ## Create the user interface
 
@@ -146,7 +147,7 @@ Create a new file named `index.html`. Add the following HTML:
 <html>
 <head>
   <title>Typing game</title>
-  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="index.css">
 </head>
 <body>
   <h1>Typing game!</h1>
@@ -157,7 +158,7 @@ Create a new file named `index.html`. Add the following HTML:
     <input type="text" aria-label="current word" id="typed-value" /> <!-- The textbox for typing -->
     <button type="button" id="start">Start</button> <!-- To start the game -->
   </div>
-  <script src="script.js"></script>
+  <script src="index.js"></script>
 </body>
 </html>
 ```
@@ -197,7 +198,7 @@ It's always best to develop iteratively to see how things look. Let's launch our
 - **Automatically** refreshes the browser when you save files
 - **Serves** your files from a local URL (typically `localhost:5500`)
 
-**Open a browser and navigate to `https://localhost:5500`:**
+**Open a browser and navigate to the URL shown by Live Server (typically `http://localhost:5500`):**
 
 You should now see the page you created! Let's add some functionality.
 
@@ -207,10 +208,10 @@ Now let's make things look good! Visual feedback has been crucial for user inter
 
 Our game needs to be crystal clear about what's happening. Players should immediately know which word they're supposed to type, and if they make a mistake, they should see it right away. Let's create some simple but effective styling:
 
-Create a new file named `style.css` and add the following syntax.
+Create a new file named `index.css` and add the following syntax.
 
 ```css
-/* inside style.css */
+/* inside index.css */
 .highlight {
   background-color: yellow;
 }
@@ -241,9 +242,9 @@ This is where you'll see your creation come to life. We're going to tackle this 
 
 | Step | Purpose | What You'll Learn |
 |------|---------|------------------|
-| [Create the constants](../../../../4-typing-game/typing-game) | Set up quotes and DOM references | Variable management and DOM selection |
-| [Event listener to start the game](../../../../4-typing-game/typing-game) | Handle game initialization | Event handling and UI updates |
-| [Event listener to typing](../../../../4-typing-game/typing-game) | Process user input in real-time | Input validation and dynamic feedback |
+| [Create the constants](#add-the-constants) | Set up quotes and DOM references | Variable management and DOM selection |
+| [Event listener to start the game](#add-start-logic) | Handle game initialization | Event handling and UI updates |
+| [Event listener to typing](#add-typing-logic) | Process user input in real-time | Input validation and dynamic feedback |
 
 **This structured approach helps you:**
 - **Organize** your code into logical, manageable sections
@@ -251,7 +252,7 @@ This is where you'll see your creation come to life. We're going to tackle this 
 - **Understand** how different parts of your application work together
 - **Create** reusable patterns for future projects
 
-But first, create a new file named `script.js`.
+But first, create a new file named `index.js`.
 
 ### Add the constants
 
@@ -274,7 +275,7 @@ Here's what we need to set up first:
 | Message area | `message` | Displays status updates |
 
 ```javascript
-// inside script.js
+// inside index.js
 // all of our quotes
 const quotes = [
     'When you have eliminated the impossible, whatever remains, however improbable, must be the truth.',
@@ -328,7 +329,7 @@ Think about it: somewhere out there, a player is going to click that "Start" but
 When the user clicks `start`, we need to select a quote, setup the user interface, and setup tracking for the current word and timing. Below is the JavaScript you'll need to add; we discuss it just after the script block.
 
 ```javascript
-// at the end of script.js
+// at the end of index.js
 document.getElementById('start').addEventListener('click', () => {
   // get a quote
   const quoteIndex = Math.floor(Math.random() * quotes.length);
@@ -391,7 +392,7 @@ Here's where we tackle the heart of our game! Don't worry if this seems like a l
 What we're building here is quite sophisticated: every single time someone types a letter, our code is going to check what they typed, give them feedback, and decide what should happen next. It's similar to how early word processors like WordStar in the 1970s provided real-time feedback to typists.
 
 ```javascript
-// at the end of script.js
+// at the end of index.js
 typedValueElement.addEventListener('input', () => {
   // Get the current word
   const currentWord = words[wordIndex];
@@ -442,6 +443,7 @@ flowchart TD
     G -->|Yes| H[Remove error styling]
     G -->|No| I[Show error styling]
 ```
+
 **🏁 Quote Complete (Scenario 1):**
 - **Checks** if typed value matches current word AND we're on the last word
 - **Calculates** elapsed time by subtracting start time from current time
@@ -584,6 +586,7 @@ journey
       Teaching Others: 5: You
       Creating Frameworks: 5: You
 ```
+
 > 🌟 **Remember**: You've just mastered one of the core concepts that powers every interactive website and application. Event-driven programming is what makes the web feel alive and responsive. Every time you see a dropdown menu, a form that validates as you type, or a game that responds to your clicks, you now understand the magic behind it. You're not just learning to code - you're learning to create experiences that feel intuitive and engaging! 🎉
 
 ---
@@ -600,5 +603,5 @@ Read up on [all the events available](https://developer.mozilla.org/docs/Web/Eve
 
 <!-- CO-OP TRANSLATOR DISCLAIMER START -->
 **Disclaimer**:
-This document has been translated using the AI translation service [Co-op Translator](https://github.com/Azure/co-op-translator). While we strive for accuracy, please be aware that automated translations may contain errors or inaccuracies. The original document in its native language should be considered the authoritative source. For critical information, professional human translation is recommended. We are not liable for any misunderstandings or misinterpretations arising from the use of this translation.
+This document has been translated using AI translation service [Co-op Translator](https://github.com/Azure/co-op-translator). While we strive for accuracy, please be aware that automated translations may contain errors or inaccuracies. The original document in its native language should be considered the authoritative source. For critical information, professional human translation is recommended. We are not liable for any misunderstandings or misinterpretations arising from the use of this translation.
 <!-- CO-OP TRANSLATOR DISCLAIMER END -->

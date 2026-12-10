@@ -1,87 +1,89 @@
-# Construire une application bancaire Partie 1 : Modèles HTML et Routes dans une application web
+# Créer une application bancaire, partie 1 : modèles HTML et routes dans une application Web
 
 ```mermaid
 journey
-    title Votre Parcours de Développement d'App Bancaire
-    section Fondamentaux des SPA
-      Comprendre les applications monopage : 3: Student
-      Apprendre les concepts de templates : 4: Student
-      Maîtriser la manipulation du DOM : 4: Student
-    section Systèmes de Routage
-      Implémenter le routage côté client : 4: Student
-      Gérer l'historique du navigateur : 5: Student
-      Créer des systèmes de navigation : 5: Student
-    section Modèles Professionnels
-      Construire une architecture modulaire : 5: Student
-      Appliquer les bonnes pratiques : 5: Student
-      Créer des expériences utilisateur : 5: Student
+    title Your Banking App Development Journey
+    section SPA Fundamentals
+      Understand single-page apps: 3: Student
+      Learn template concepts: 4: Student
+      Master DOM manipulation: 4: Student
+    section Routing Systems
+      Implement client-side routing: 4: Student
+      Handle browser history: 5: Student
+      Create navigation systems: 5: Student
+    section Professional Patterns
+      Build modular architecture: 5: Student
+      Apply best practices: 5: Student
+      Create user experiences: 5: Student
 ```
-Lorsque l'ordinateur de guidage d'Apollo 11 a navigué vers la lune en 1969, il a dû basculer entre différents programmes sans redémarrer tout le système. Les applications web modernes fonctionnent de manière similaire – elles changent ce que vous voyez sans recharger tout depuis le début. Cela crée l'expérience fluide et réactive que les utilisateurs attendent aujourd'hui.
 
-Contrairement aux sites Web traditionnels qui rechargent des pages entières à chaque interaction, les applications web modernes mettent à jour uniquement les parties nécessitant un changement. Cette approche, un peu comme le centre de contrôle qui bascule entre différents affichages tout en maintenant une communication constante, crée cette expérience fluide que nous avons appris à attendre.
+Lorsque l'ordinateur de guidage d'Apollo 11 a navigué vers la Lune en 1969, il devait passer d'un programme à un autre sans redémarrer tout le système. Les applications Web modernes fonctionnent de la même manière : elles modifient ce que vous voyez sans tout recharger depuis le début. C'est ce qui crée l'expérience fluide et réactive à laquelle les utilisateurs s'attendent aujourd'hui.
 
-Voici ce qui rend la différence si spectaculaire :
+Contrairement aux sites Web traditionnels qui rechargent des pages entières à chaque interaction, les applications Web modernes ne mettent à jour que les parties qui doivent changer. Cette approche, un peu comme le contrôle de mission qui passe d'un affichage à un autre tout en maintenant une communication constante, crée cette expérience fluide à laquelle nous nous sommes habitués.
 
-| Applications multi-pages traditionnelles | Applications modernes monopages |
-|-----------------------------------------|---------------------------------|
-| **Navigation** | Rechargement complet de la page à chaque écran | Changement instantané du contenu |
-| **Performance** | Plus lent à cause du téléchargement complet du HTML | Plus rapide avec des mises à jour partielles |
-| **Expérience utilisateur** | Flashs de page perturbants | Transitions fluides semblables à une application |
+Voici ce qui explique cette différence spectaculaire :
+
+| Aspect | Applications traditionnelles multipages | Applications modernes monopages |
+|--------|----------------------------|-------------------------|
+| **Navigation** | Rechargement complet de la page pour chaque écran | Changement instantané du contenu |
+| **Performances** | Plus lentes en raison du téléchargement complet du HTML | Plus rapides grâce aux mises à jour partielles |
+| **Expérience utilisateur** | Saccades lors du changement de page | Transitions fluides, similaires à celles d'une application |
 | **Partage des données** | Difficile entre les pages | Gestion facile de l'état |
-| **Développement** | Plusieurs fichiers HTML à maintenir | Un seul HTML avec des modèles dynamiques |
+| **Développement** | Plusieurs fichiers HTML à maintenir | Un seul fichier HTML avec des modèles dynamiques |
 
 **Comprendre l'évolution :**
-- **Les applications traditionnelles** nécessitent des requêtes serveur pour chaque action de navigation
-- **Les SPA modernes** se chargent une fois et mettent à jour le contenu dynamiquement via JavaScript
-- **Les attentes des utilisateurs** privilégient désormais des interactions instantanées et fluides
-- **Les bénéfices en performance** incluent une bande passante réduite et des réponses plus rapides
+- **Les applications traditionnelles** nécessitent des requêtes au serveur pour chaque action de navigation
+- **Les applications monopages modernes** se chargent une fois, puis mettent à jour le contenu dynamiquement avec JavaScript
+- **Les attentes des utilisateurs** privilégient désormais les interactions instantanées et fluides
+- **Les gains de performance** comprennent une réduction de la bande passante et des réponses plus rapides
 
-Dans cette leçon, nous allons construire une application bancaire avec plusieurs écrans qui s'enchaînent parfaitement. Comme les scientifiques utilisent des instruments modulaires pouvant être reconfigurés pour différentes expériences, nous utiliserons des modèles HTML comme composants réutilisables qui peuvent être affichés selon les besoins.
+Dans cette leçon, nous allons créer une application bancaire comportant plusieurs écrans qui s'enchaînent harmonieusement. À l'image des instruments modulaires que les scientifiques reconfigurent pour différentes expériences, nous utiliserons des modèles HTML comme composants réutilisables que l'on peut afficher au besoin.
 
-Vous travaillerez avec des modèles HTML (plans réutilisables pour différents écrans), le routage JavaScript (le système qui bascule entre les écrans) et l’API historique du navigateur (qui maintient le bon fonctionnement du bouton retour). Ce sont les mêmes techniques fondamentales utilisées par des frameworks comme React, Vue et Angular.
+Vous utiliserez des modèles HTML (des plans réutilisables pour différents écrans), le routage JavaScript (le système qui passe d'un écran à l'autre) et l'API d'historique du navigateur (qui permet au bouton Retour de fonctionner comme prévu). Ce sont les mêmes techniques fondamentales qu'utilisent des frameworks comme React, Vue et Angular.
 
-À la fin, vous aurez une application bancaire fonctionnelle qui démontre les principes professionnels des applications monopages.
+À la fin, vous aurez une application bancaire fonctionnelle qui illustre les principes professionnels des applications monopages.
 
 ```mermaid
 mindmap
-  root((Applications à page unique))
+  root((Single-Page Applications))
     Architecture
-      Système de modèles
-      Routage côté client
-      Gestion d'état
-      Gestion des événements
+      Template System
+      Client-side Routing
+      State Management
+      Event Handling
     Templates
-      Composants réutilisables
-      Contenu dynamique
-      Manipulation du DOM
-      Changement de contenu
+      Reusable Components
+      Dynamic Content
+      DOM Manipulation
+      Content Switching
     Routing
-      Gestion des URL
-      API historique
-      Logique de navigation
-      Intégration navigateur
+      URL Management
+      History API
+      Navigation Logic
+      Browser Integration
     User Experience
-      Navigation rapide
-      Transitions fluides
-      État cohérent
-      Interactions modernes
+      Fast Navigation
+      Smooth Transitions
+      Consistent State
+      Modern Interactions
     Performance
-      Réduction des requêtes serveur
-      Transitions de page plus rapides
-      Utilisation efficace des ressources
-      Meilleure réactivité
+      Reduced Server Requests
+      Faster Page Transitions
+      Efficient Resource Usage
+      Better Responsiveness
 ```
-## Questionnaire préalable à la leçon
 
-[Questionnaire préalable à la leçon](https://ff-quizzes.netlify.app/web/quiz/41)
+## Quiz avant la leçon
+
+[Quiz avant la leçon](https://ff-quizzes.netlify.app/web/quiz/41)
 
 ### Ce dont vous aurez besoin
 
-Nous aurons besoin d’un serveur web local pour tester notre application bancaire – ne vous inquiétez pas, c’est plus simple que ça en a l’air ! Si vous n’en avez pas déjà un configuré, installez simplement [Node.js](https://nodejs.org) et lancez `npx lite-server` depuis votre dossier de projet. Cette commande pratique démarre un serveur local et ouvre automatiquement votre application dans le navigateur.
+Nous aurons besoin d'un serveur Web local pour tester notre application bancaire. Installez [Node.js](https://nodejs.org) et exécutez `npx http-server . -a localhost -p 3000 --proxy "http://localhost:3000?"` depuis le dossier contenant votre `index.html`. Ouvrez `http://localhost:3000` dans votre navigateur. L'option proxy sert votre application même si vous actualisez une route telle que `/login`.
 
 ### Préparation
 
-Sur votre ordinateur, créez un dossier nommé `bank` avec un fichier `index.html` à l’intérieur. Nous partirons de ce [modèle HTML](https://fr.wikipedia.org/wiki/Boilerplate) :
+Sur votre ordinateur, créez un dossier nommé `bank` contenant un fichier nommé `index.html`. Nous allons partir de ce [squelette](https://en.wikipedia.org/wiki/Boilerplate_code) HTML :
 
 ```html
 <!DOCTYPE html>
@@ -97,15 +99,15 @@ Sur votre ordinateur, créez un dossier nommé `bank` avec un fichier `index.htm
 </html>
 ```
 
-**Voici ce que ce modèle fournit :**
-- **Établit** la structure du document HTML5 avec la déclaration DOCTYPE correcte
-- **Configure** l’encodage des caractères en UTF-8 pour la prise en charge internationale
-- **Active** le design responsive avec la balise meta viewport pour la compatibilité mobile
+**Voici ce que fournit ce squelette :**
+- **Établit** la structure du document HTML5 avec une déclaration DOCTYPE correcte
+- **Configure** l'encodage des caractères en UTF-8 pour prendre en charge les textes internationaux
+- **Active** le design adaptatif avec la balise meta viewport pour assurer la compatibilité mobile
 - **Définit** un titre descriptif qui apparaît dans l'onglet du navigateur
-- **Crée** une section body propre où nous construirons notre application
+- **Crée** une section body vierge dans laquelle nous construirons notre application
 
 > 📁 **Aperçu de la structure du projet**
->
+> 
 > **À la fin de cette leçon, votre projet contiendra :**
 > ```
 > bank/
@@ -113,61 +115,62 @@ Sur votre ordinateur, créez un dossier nommé `bank` avec un fichier `index.htm
 > ├── app.js          <!-- Routing and navigation logic -->
 > └── style.css       <!-- (Optional for future lessons) -->
 > ```
->
-> **Responsabilités des fichiers :**
-> - **index.html** : Contient tous les modèles et fournit la structure de l’application
-> - **app.js** : Gère le routage, la navigation et la gestion des modèles
-> - **Modèles** : Définissent l’interface utilisateur pour la connexion, le tableau de bord et autres écrans
+> 
+> **Rôle des fichiers :**
+> - **index.html** : contient tous les modèles et fournit la structure de l'application
+> - **app.js** : gère le routage, la navigation et les modèles
+> - **Modèles** : définissent l'interface utilisateur de la connexion, du tableau de bord et des autres écrans
 
 ---
 
 ## Modèles HTML
 
-Les modèles résolvent un problème fondamental dans le développement web. Lorsque Gutenberg a inventé l’imprimerie à caractères mobiles dans les années 1440, il s’est rendu compte qu’au lieu de sculpter des pages entières, il pouvait créer des blocs de lettres réutilisables et les disposer selon les besoins. Les modèles HTML fonctionnent selon le même principe – au lieu de créer des fichiers HTML séparés pour chaque écran, vous définissez des structures réutilisables qui peuvent être affichées selon les besoins.
+Les modèles répondent à un problème fondamental du développement Web. Lorsque Gutenberg a inventé l'imprimerie à caractères mobiles dans les années 1440, il s'est rendu compte qu'au lieu de graver des pages entières, il pouvait créer des blocs de lettres réutilisables et les assembler au besoin. Les modèles HTML reposent sur le même principe : au lieu de créer des fichiers HTML distincts pour chaque écran, vous définissez des structures réutilisables qui peuvent être affichées au besoin.
 
 ```mermaid
 flowchart TD
-    A["📋 Définition du Modèle"] --> B["💬 Caché dans le DOM"]
-    B --> C["🔍 JavaScript Trouve le Modèle"]
-    C --> D["📋 Cloner le Contenu du Modèle"]
-    D --> E["🔗 Attacher au DOM Visible"]
-    E --> F["👁️ L'Utilisateur Voit le Contenu"]
+    A["📋 Template Definition"] --> B["💬 Hidden in DOM"]
+    B --> C["🔍 JavaScript Finds Template"]
+    C --> D["📋 Clone Template Content"]
+    D --> E["🔗 Attach to Visible DOM"]
+    E --> F["👁️ User Sees Content"]
     
-    G["Modèle de Connexion"] --> A
-    H["Modèle de Tableau de Bord"] --> A
-    I["Modèles Futurs"] --> A
+    G["Login Template"] --> A
+    H["Dashboard Template"] --> A
+    I["Future Templates"] --> A
     
     style A fill:#e3f2fd
     style D fill:#e8f5e8
     style F fill:#fff3e0
     style B fill:#f3e5f5
 ```
-Considérez les modèles comme des plans pour différentes parties de votre application. Tout comme un architecte crée un plan et le réutilise plusieurs fois au lieu de redessiner des pièces identiques, nous créons les modèles une fois puis les instancions selon le besoin. Le navigateur garde ces modèles cachés jusqu’à ce que JavaScript les active.
 
-Si vous souhaitez créer plusieurs écrans pour une page web, une solution serait de créer un fichier HTML pour chaque écran que vous voulez afficher. Cependant, cette solution présente quelques inconvénients :
+Voyez les modèles comme des plans des différentes parties de votre application. Tout comme un architecte crée un plan et l'utilise plusieurs fois au lieu de redessiner des pièces identiques, nous créons des modèles une seule fois et les instancions au besoin. Le navigateur conserve ces modèles masqués jusqu'à ce que JavaScript les active.
 
-- Vous devez recharger tout le HTML à chaque changement d’écran, ce qui peut être lent.
+Si vous voulez créer plusieurs écrans pour une page Web, une solution consiste à créer un fichier HTML pour chaque écran que vous souhaitez afficher. Cette solution présente toutefois quelques inconvénients :
+
+- Vous devez recharger tout le HTML lorsque vous passez d'un écran à l'autre, ce qui peut être lent.
 - Il est difficile de partager des données entre les différents écrans.
 
-Une autre approche consiste à n’avoir qu’un seul fichier HTML et définir plusieurs [modèles HTML](https://developer.mozilla.org/fr/docs/Web/HTML/Element/template) en utilisant l’élément `<template>`. Un modèle est un bloc HTML réutilisable qui n’est pas affiché par le navigateur et doit être instancié au moment de l’exécution en utilisant JavaScript.
+Une autre approche consiste à n'avoir qu'un seul fichier HTML et à définir plusieurs [modèles HTML](https://developer.mozilla.org/docs/Web/HTML/Element/template) à l'aide de l'élément `<template>`. Un modèle est un bloc HTML réutilisable que le navigateur n'affiche pas et qui doit être instancié à l'exécution à l'aide de JavaScript.
 
-### Construisons-le
+### Créons l'application
 
-Nous allons créer une application bancaire avec deux écrans principaux : une page de connexion et un tableau de bord. Commençons par ajouter un élément de remplacement dans le corps de notre HTML – c’est ici que tous nos écrans différents apparaîtront :
+Nous allons créer une application bancaire comportant deux écrans principaux : une page de connexion et un tableau de bord. Commençons par ajouter un élément d'espace réservé dans le corps de notre HTML : c'est là qu'apparaîtront tous nos différents écrans :
 
 ```html
 <div id="app">Loading...</div>
 ```
 
-**Comprendre ce placeholder :**
-- **Crée** un conteneur avec l’ID "app" où tous les écrans seront affichés
-- **Affiche** un message de chargement jusqu’à ce que JavaScript initialise le premier écran
-- **Fournit** un point d’ancrage unique pour notre contenu dynamique
-- **Permet** un ciblage facile depuis JavaScript avec `document.getElementById()`
+**Comprendre cet espace réservé :**
+- **Crée** un conteneur portant l'ID « app » où tous les écrans seront affichés
+- **Affiche** un message de chargement jusqu'à ce que JavaScript initialise le premier écran
+- **Fournit** un point d'ancrage unique pour notre contenu dynamique
+- **Permet** de le cibler facilement depuis JavaScript à l'aide de `document.getElementById()`
 
-> 💡 **Astuce Pro** : Puisque le contenu de cet élément sera remplacé, vous pouvez y mettre un message ou un indicateur de chargement qui s’affichera pendant le chargement de l’application.
+> 💡 **Conseil de pro** : puisque le contenu de cet élément sera remplacé, nous pouvons y mettre un message ou un indicateur de chargement qui sera affiché pendant le chargement de l'application.
 
-Ensuite, ajoutons sous ce placeholder le modèle HTML pour la page de connexion. Pour l’instant, nous y mettrons seulement un titre et une section contenant un lien que nous utiliserons pour naviguer.
+Ensuite, ajoutons le modèle HTML de la page de connexion. Pour l'instant, nous allons simplement y mettre un titre et une section contenant un lien qui nous servira à effectuer la navigation.
 
 ```html
 <template id="login">
@@ -178,17 +181,17 @@ Ensuite, ajoutons sous ce placeholder le modèle HTML pour la page de connexion.
 </template>
 ```
 
-**Décomposition de ce modèle de connexion :**
-- **Définit** un modèle avec l’identifiant unique "login" pour le ciblage JavaScript
-- **Inclut** un titre principal qui établit la marque de l’application
-- **Contient** un élément `<section>` sémantique pour grouper le contenu lié
-- **Fournit** un lien de navigation qui mènera les utilisateurs vers le tableau de bord
+**Détails de ce modèle de connexion :**
+- **Définit** un modèle doté de l'identifiant unique « login » pour permettre son ciblage par JavaScript
+- **Inclut** un titre principal qui établit l'image de marque de l'application
+- **Contient** un élément `<section>` sémantique qui regroupe le contenu associé
+- **Fournit** un lien de navigation qui dirigera les utilisateurs vers le tableau de bord
 
-Puis, nous ajouterons un autre modèle HTML pour la page du tableau de bord. Cette page contiendra différentes sections :
+Ajoutons ensuite un autre modèle HTML pour la page du tableau de bord. Cette page contiendra différentes sections :
 
 - Un en-tête avec un titre et un lien de déconnexion
 - Le solde actuel du compte bancaire
-- Une liste de transactions, affichée dans un tableau
+- Une liste de transactions affichées dans un tableau
 
 ```html
 <template id="dashboard">
@@ -216,87 +219,88 @@ Puis, nous ajouterons un autre modèle HTML pour la page du tableau de bord. Cet
 ```
 
 **Comprenons chaque partie de ce tableau de bord :**
-- **Structure** la page avec un élément `<header>` sémantique contenant la navigation
-- **Affiche** le titre de l’application de manière cohérente pour le branding
-- **Fournit** un lien de déconnexion qui redirige vers l’écran de connexion
-- **Montre** le solde actuel du compte dans une section dédiée
-- **Organise** les données des transactions avec un tableau HTML bien structuré
-- **Définit** les en-têtes de colonnes pour Date, Objet et Montant
-- **Laisse** le corps du tableau vide pour une injection dynamique de contenu ultérieure
+- **Structure** la page à l'aide d'un élément `<header>` sémantique contenant la navigation
+- **Affiche** le titre de l'application de façon uniforme sur les écrans pour assurer son image de marque
+- **Fournit** un lien de déconnexion qui renvoie à l'écran de connexion
+- **Affiche** le solde actuel du compte dans une section dédiée
+- **Organise** les données des transactions dans un tableau HTML correctement structuré
+- **Définit** les en-têtes de colonnes du tableau : Date, Objet et Montant
+- **Laisse** le corps du tableau vide afin d'y insérer du contenu dynamique plus tard
 
-> 💡 **Astuce Pro** : Lors de la création de modèles HTML, si vous voulez voir à quoi cela ressemble, vous pouvez commenter les lignes `<template>` et `</template>` en les entourant de `<!-- -->`.
+> 💡 **Conseil de pro** : pour voir à quoi ressembleront vos modèles HTML, vous pouvez commenter les lignes `<template>` et `</template>` en les encadrant avec `<!-- -->`.
 
-### 🔄 **Vérification pédagogique**
-**Compréhension du système de modèles** : Avant d’implémenter le JavaScript, assurez-vous de comprendre :
-- ✅ En quoi les modèles diffèrent des éléments HTML classiques
-- ✅ Pourquoi les modèles restent cachés jusqu’à activation par JavaScript
-- ✅ L’importance de la structure HTML sémantique dans les modèles
-- ✅ Comment les modèles permettent des composants UI réutilisables
+### 🔄 **Point de contrôle pédagogique**
+**Comprendre le système de modèles** : avant d'implémenter JavaScript, assurez-vous de comprendre :
+- ✅ En quoi les modèles diffèrent des éléments HTML ordinaires
+- ✅ Pourquoi les modèles restent masqués jusqu'à leur activation par JavaScript
+- ✅ L'importance d'une structure HTML sémantique dans les modèles
+- ✅ Comment les modèles permettent de créer des composants d'interface réutilisables
 
-**Auto-test rapide** : Que se passe-t-il si vous retirez les balises `<template>` autour de votre HTML ?
-*Réponse : Le contenu devient immédiatement visible et perd sa fonctionnalité de modèle*
+**Auto-évaluation rapide** : que se passe-t-il si vous retirez les balises `<template>` autour de votre HTML ?
+*Réponse : le contenu devient immédiatement visible et perd sa fonctionnalité de modèle*
 
-**Avantages de l’architecture** : Les modèles offrent :
-- **Réutilisabilité** : Une définition, plusieurs instances
-- **Performance** : Pas d’analyse HTML redondante
-- **Maintenabilité** : Structure UI centralisée
-- **Flexibilité** : Basculement dynamique du contenu
+**Avantages de l'architecture** : les modèles offrent :
+- **Réutilisabilité** : une définition, plusieurs instances
+- **Performances** : aucune analyse redondante du HTML
+- **Facilité de maintenance** : structure de l'interface centralisée
+- **Flexibilité** : changement dynamique du contenu
 
-✅ Pourquoi selon vous utilisons-nous des attributs `id` sur les modèles ? Pourrait-on utiliser autre chose comme des classes ?
+✅ Pourquoi pensez-vous que nous utilisons des attributs `id` sur les modèles ? Pourrions-nous utiliser autre chose, comme des classes ?
 
 ## Donner vie aux modèles avec JavaScript
 
-Maintenant, il faut rendre nos modèles fonctionnels. Comme une imprimante 3D prend un plan numérique et crée un objet physique, JavaScript prend nos modèles cachés et crée des éléments visibles et interactifs que les utilisateurs peuvent voir et utiliser.
+Nous devons maintenant rendre nos modèles fonctionnels. Tout comme une imprimante 3D transforme un plan numérique en objet physique, JavaScript transforme nos modèles masqués en éléments visibles et interactifs que les utilisateurs peuvent voir et utiliser.
 
-Le processus suit trois étapes cohérentes qui forment la base du développement web moderne. Une fois que vous comprenez ce modèle, vous le reconnaîtrez dans de nombreux frameworks et bibliothèques.
+Le processus suit trois étapes constantes qui constituent le fondement du développement Web moderne. Une fois ce modèle compris, vous le reconnaîtrez dans de nombreux frameworks et bibliothèques.
 
-Si vous ouvrez votre fichier HTML actuel dans un navigateur, vous verrez qu’il reste bloqué à afficher `Loading...`. C’est parce que nous devons ajouter du code JavaScript pour instancier et afficher les modèles HTML.
+Si vous essayez d'ouvrir votre fichier HTML actuel dans un navigateur, vous verrez qu'il reste bloqué sur `Loading...`. C'est parce que nous devons ajouter du code JavaScript pour instancier et afficher les modèles HTML.
 
-Instancier un modèle se fait généralement en 3 étapes :
+L'instanciation d'un modèle se fait généralement en 3 étapes :
 
-1. Récupérer l’élément modèle dans le DOM, par exemple avec [`document.getElementById`](https://developer.mozilla.org/fr/docs/Web/API/Document/getElementById).
-2. Cloner l’élément modèle, en utilisant [`cloneNode`](https://developer.mozilla.org/fr/docs/Web/API/Node/cloneNode).
-3. L’attacher au DOM sous un élément visible, par exemple avec [`appendChild`](https://developer.mozilla.org/fr/docs/Web/API/Node/appendChild).
+1. Récupérez l'élément modèle dans le DOM, par exemple avec [`document.getElementById`](https://developer.mozilla.org/docs/Web/API/Document/getElementById).
+2. Clonez l'élément modèle à l'aide de [`cloneNode`](https://developer.mozilla.org/docs/Web/API/Node/cloneNode).
+3. Attachez-le au DOM sous un élément visible, par exemple avec [`appendChild`](https://developer.mozilla.org/docs/Web/API/Node/appendChild).
 
 ```mermaid
 flowchart TD
-    A[🔍 Étape 1 : Trouver le Modèle] --> B[📋 Étape 2 : Cloner le Modèle]
-    B --> C[🔗 Étape 3 : Attacher au DOM]
+    A[🔍 Step 1: Find Template] --> B[📋 Step 2: Clone Template]
+    B --> C[🔗 Step 3: Attach to DOM]
     
     A1["document.getElementById('login')"] --> A
     B1["template.content.cloneNode(true)"] --> B  
     C1["app.appendChild(view)"] --> C
     
-    C --> D[👁️ Modèle Visible par l'Utilisateur]
+    C --> D[👁️ Template Visible to User]
     
     style A fill:#e1f5fe
     style B fill:#f3e5f5
     style C fill:#e8f5e8
     style D fill:#fff3e0
 ```
-**Décomposition visuelle du processus :**
-- **Étape 1** localise le modèle caché dans la structure DOM
-- **Étape 2** crée une copie fonctionnelle modifiable en sécurité
-- **Étape 3** insère la copie dans la zone visible de la page
-- **Résultat** : un écran fonctionnel avec lequel l’utilisateur peut interagir
 
-✅ Pourquoi devons-nous cloner le modèle avant de l’attacher au DOM ? Que pensez-vous qu’il se passerait si nous évitions cette étape ?
+**Détail visuel du processus :**
+- **Étape 1** repère le modèle masqué dans la structure du DOM
+- **Étape 2** crée une copie de travail qui peut être modifiée sans risque
+- **Étape 3** insère la copie dans la zone visible de la page
+- **Résultat** : un écran fonctionnel avec lequel les utilisateurs peuvent interagir
+
+✅ Pourquoi devons-nous cloner le modèle avant de l'attacher au DOM ? À votre avis, que se passerait-il si nous sautions cette étape ?
 
 ### Tâche
 
-Créez un nouveau fichier nommé `app.js` dans votre dossier de projet et importez ce fichier dans la section `<head>` de votre HTML :
+Créez un nouveau fichier nommé `app.js` dans le dossier de votre projet et importez ce fichier dans la section `<head>` de votre HTML :
 
 ```html
 <script src="app.js" defer></script>
 ```
 
 **Comprendre cet import de script :**
-- **Relie** le fichier JavaScript à notre document HTML
-- **Utilise** l’attribut `defer` pour s’assurer que le script s’exécute après l’analyse HTML
-- **Permet** l’accès à tous les éléments DOM puisqu’ils sont entièrement chargés avant l’exécution du script
-- **Suit** les bonnes pratiques modernes de chargement et performance des scripts
+- **Lie** le fichier JavaScript à notre document HTML
+- **Utilise** l'attribut `defer` pour s'assurer que le script s'exécute une fois l'analyse du HTML terminée
+- **Permet** d'accéder à tous les éléments du DOM, puisqu'ils sont entièrement chargés avant l'exécution du script
+- **Suit** les bonnes pratiques modernes en matière de chargement des scripts et de performances
 
-Maintenant dans `app.js`, créons une nouvelle fonction `updateRoute` :
+Maintenant, dans `app.js`, nous allons créer une nouvelle fonction `updateRoute` :
 
 ```js
 function updateRoute(templateId) {
@@ -308,71 +312,73 @@ function updateRoute(templateId) {
 }
 ```
 
-**Étape par étape, voici ce qui se passe :**
-- **Localise** l’élément modèle en utilisant son identifiant unique
-- **Crée** une copie profonde du contenu du modèle avec `cloneNode(true)`
-- **Trouve** le conteneur app où le contenu sera affiché
-- **Vide** tout contenu existant dans le conteneur app
-- **Insère** le contenu cloné du modèle dans le DOM visible
+**Voici ce qui se passe, étape par étape :**
+- **Repère** l'élément modèle à l'aide de son identifiant unique
+- **Crée** une copie complète du contenu du modèle à l'aide de `cloneNode(true)`
+- **Trouve** le conteneur de l'application où le contenu sera affiché
+- **Efface** tout contenu déjà présent dans le conteneur de l'application
+- **Insère** le contenu du modèle cloné dans le DOM visible
 
-Appelez maintenant cette fonction avec l’un des modèles et regardez le résultat.
+Appelez maintenant cette fonction avec l'un des modèles et observez le résultat.
 
 ```js
 updateRoute('login');
 ```
 
-**Ce que cet appel de fonction accomplit :**
-- **Active** le modèle de connexion en passant son ID comme paramètre
-- **Démontre** comment basculer programmatiquement entre différents écrans de l’application
-- **Affiche** l’écran de connexion à la place du message "Loading..."
+**Ce que fait cet appel de fonction :**
+- **Active** le modèle de connexion en transmettant son identifiant en paramètre
+- **Montre** comment passer par programmation d'un écran de l'application à un autre
+- **Affiche** l'écran de connexion à la place du message « Loading... »
 
-✅ Quel est l’objectif de ce code `app.innerHTML = '';` ? Que se passe-t-il sans lui ?
+✅ À quoi sert ce code `app.innerHTML = '';` ? Que se passe-t-il sans lui ?
 
-## Création des routes
+## Créer des routes
 
-Le routage consiste essentiellement à associer des URLs au contenu approprié. Imaginez comment les premiers opérateurs téléphoniques utilisaient des centraux pour connecter les appels – ils prenaient une requête entrante et la routaient vers la bonne destination. Le routage web fonctionne de façon similaire, prenant une requête URL et déterminant le contenu à afficher.
+Le routage consiste essentiellement à associer des URL au contenu approprié. Pensez aux premiers opérateurs téléphoniques qui utilisaient des standards pour mettre en relation les appels : ils recevaient une demande et l'acheminaient vers la bonne destination. Le routage Web fonctionne de la même manière : il reçoit une demande d'URL et détermine quel contenu afficher.
 
 ```mermaid
 flowchart LR
-    A["🌐 Chemin URL<br/>/dashboard"] --> B["🗺️ Objet Routes<br/>Recherche"]
-    B --> C["🎯 ID Modèle<br/>'dashboard'"]
-    C --> D["📌 Trouver Modèle<br/>getElementById"]
-    D --> E["👁️ Afficher Écran<br/>Cloner & Ajouter"]
+    A["🌐 URL Path<br/>/dashboard"] --> B["🗺️ Routes Object<br/>Lookup"]
+    B --> C["🎯 Template ID<br/>'dashboard'"]
+    C --> D["📌 Find Template<br/>getElementById"]
+    D --> E["👁️ Display Screen<br/>Clone & Append"]
     
     F["📍 /login"] --> G["🎯 'login'"]
-    H["📍 /inconnu"] --> I["❌ Non Trouvé"]
-    I --> J["🔄 Rediriger vers /login"]
+    H["📍 /unknown"] --> I["❌ Not Found"]
+    I --> J["🔄 Redirect to /login"]
     
     style B fill:#e3f2fd
     style E fill:#e8f5e8
     style I fill:#ffebee
     style J fill:#fff3e0
 ```
-Traditionnellement, les serveurs web géraient cela en servant différents fichiers HTML pour différentes URLs. Comme nous construisons une application monopage, nous devons gérer ce routage nous-mêmes avec JavaScript. Cette approche nous donne plus de contrôle sur l'expérience utilisateur et la performance.
+
+Traditionnellement, les serveurs Web géraient cela en servant différents fichiers HTML pour différentes URL. Puisque nous créons une application monopage, nous devons gérer ce routage nous-mêmes avec JavaScript. Cette approche nous donne davantage de contrôle sur l'expérience utilisateur et les performances.
 
 ```mermaid
 flowchart LR
-    A["🌐 Chemin URL<br/>/dashboard"] --> B["🗺️ Objet Routes<br/>Recherche"]
-    B --> C["🎯 ID du Modèle<br/>'dashboard'"]
-    C --> D["📄 Trouver Modèle<br/>getElementById"]
-    D --> E["👁️ Afficher Écran<br/>Dupliquer & Ajouter"]
+    A["🌐 URL Path<br/>/dashboard"] --> B["🗺️ Routes Object<br/>Lookup"]
+    B --> C["🎯 Template ID<br/>'dashboard'"]
+    C --> D["📄 Find Template<br/>getElementById"]
+    D --> E["👁️ Display Screen<br/>Clone & Append"]
     
     F["📍 /login"] --> G["🎯 'login'"]
-    H["📍 /unknown"] --> I["❌ Non Trouvé"]
-    I --> J["🔄 Rediriger vers /login"]
+    H["📍 /unknown"] --> I["❌ Not Found"]
+    I --> J["🔄 Redirect to /login"]
     
     style B fill:#e3f2fd
     style E fill:#e8f5e8
     style I fill:#ffebee
     style J fill:#fff3e0
 ```
-**Comprendre le flux de routage :**
-- **Les changements d’URL** déclenchent une recherche dans notre configuration de routes
-- **Les routes valides** correspondent à des IDs de modèles spécifiques pour rendu
-- **Les routes invalides** déclenchent un comportement de secours pour empêcher les états cassés
-- **Le rendu des modèles** suit le processus en trois étapes que nous avons appris plus tôt
 
-Quand on parle d’une application web, on appelle *routage* l’intention de mapper **URLs** à des écrans spécifiques qui doivent être affichés. Sur un site web avec plusieurs fichiers HTML, cela se fait automatiquement car les chemins de fichiers sont reflétés dans l’URL. Par exemple, avec ces fichiers dans votre dossier de projet :
+**Comprendre le fonctionnement du routage :**
+- **Les changements d'URL** déclenchent une recherche dans la configuration de nos routes
+- **Les routes valides** correspondent à des identifiants de modèles précis à afficher
+- **Les routes invalides** déclenchent un comportement de repli pour éviter les états incohérents
+- **L'affichage des modèles** suit le processus en trois étapes que nous avons vu précédemment
+
+Dans une application Web, le *routage* désigne l'association des **URL** aux écrans à afficher. Sur un site Web composé de plusieurs fichiers HTML, cela se fait automatiquement, car les chemins des fichiers sont reflétés dans l'URL. Par exemple, avec ces fichiers dans le dossier de votre projet :
 
 ```
 mywebsite/index.html
@@ -380,7 +386,7 @@ mywebsite/login.html
 mywebsite/admin/index.html
 ```
 
-Si vous créez un serveur web avec "mywebsite" comme racine, le mappage URL sera :
+Si vous créez un serveur Web dont la racine est `mywebsite`, la correspondance avec les URL sera la suivante :
 
 ```
 https://site.com            --> mywebsite/index.html
@@ -388,11 +394,11 @@ https://site.com/login.html --> mywebsite/login.html
 https://site.com/admin/     --> mywebsite/admin/index.html
 ```
 
-Cependant, pour notre application web, nous utilisons un seul fichier HTML contenant tous les écrans, donc ce comportement par défaut ne nous aidera pas. Nous devons créer cette carte manuellement et mettre à jour le modèle affiché avec JavaScript.
+Cependant, notre application Web utilise un seul fichier HTML contenant tous les écrans ; ce comportement par défaut ne nous sera donc pas utile. Nous devons créer cette correspondance manuellement et mettre à jour le modèle affiché à l'aide de JavaScript.
 
 ### Tâche
 
-Nous allons utiliser un objet simple pour implémenter une [table de correspondance](https://fr.wikipedia.org/wiki/Table_de_hashage) entre les chemins URL et nos modèles. Ajoutez cet objet en haut de votre fichier `app.js`.
+Nous utiliserons un objet simple pour créer une [table de correspondance](https://en.wikipedia.org/wiki/Associative_array) entre les chemins d'URL et nos modèles. Ajoutez cet objet en haut de votre fichier `app.js`.
 
 ```js
 const routes = {
@@ -401,12 +407,13 @@ const routes = {
 };
 ```
 
-**Comprendre cette configuration de routes :**
-- **Définit** une correspondance entre les chemins URL et les identifiants de modèles
-- **Utilise** la syntaxe objet où les clés sont des chemins URL et les valeurs contiennent les informations sur le modèle
-- **Permet** de rechercher facilement quel modèle afficher pour une URL donnée
-- **Fournit** une structure évolutive pour ajouter de nouvelles routes à l'avenir
-Modifions maintenant un peu la fonction `updateRoute`. Au lieu de passer directement le `templateId` en argument, nous voulons le récupérer en regardant d'abord l'URL actuelle, puis utiliser notre map pour obtenir la valeur correspondante de l'ID du template. Nous pouvons utiliser [`window.location.pathname`](https://developer.mozilla.org/docs/Web/API/Location/pathname) pour obtenir uniquement la section du chemin de l'URL.
+**Comprendre cette configuration des routes :**
+- **Définit** une correspondance entre les chemins d'URL et les identifiants des modèles
+- **Utilise** la syntaxe des objets, où les clés sont des chemins d'URL et les valeurs contiennent les informations du modèle
+- **Permet** de trouver facilement quel modèle afficher pour une URL donnée
+- **Fournit** une structure évolutive permettant d’ajouter de nouvelles routes à l’avenir
+
+Modifions maintenant un peu la fonction `updateRoute`. Au lieu de transmettre directement `templateId` en argument, nous voulons le récupérer en examinant d’abord l’URL actuelle, puis utiliser notre map pour obtenir la valeur d’ID de modèle correspondante. Nous pouvons utiliser [`window.location.pathname`](https://developer.mozilla.org/docs/Web/API/Location/pathname) pour récupérer uniquement la partie chemin de l’URL.
 
 ```js
 function updateRoute() {
@@ -421,22 +428,22 @@ function updateRoute() {
 }
 ```
 
-**Décomposons ce qui se passe ici :**
-- **Extrait** le chemin actuel de l'URL du navigateur en utilisant `window.location.pathname`
-- **Cherche** la configuration de route correspondante dans notre objet routes
-- **Récupère** l'ID du template à partir de la configuration de la route
-- **Suit** le même processus de rendu de template qu'auparavant
-- **Crée** un système dynamique qui réagit aux changements d'URL
+**Explication de ce qui se passe ici :**
+- **Extrait** le chemin actuel de l’URL du navigateur à l’aide de `window.location.pathname`
+- **Recherche** la configuration de route correspondante dans notre objet routes
+- **Récupère** l’ID de modèle depuis la configuration de route
+- **Suit** le même processus de rendu de modèle qu’auparavant
+- **Crée** un système dynamique qui réagit aux changements d’URL
 
-Ici, nous avons associé les routes que nous avons déclarées au template correspondant. Vous pouvez tester que cela fonctionne correctement en changeant l'URL manuellement dans votre navigateur.
+Nous avons ici associé les routes que nous avons déclarées aux modèles correspondants. Vous pouvez vérifier que cela fonctionne correctement en modifiant manuellement l’URL dans votre navigateur.
 
-✅ Que se passe-t-il si vous entrez un chemin inconnu dans l'URL ? Comment pourrions-nous résoudre cela ?
+✅ Que se passe-t-il si vous saisissez un chemin inconnu dans l’URL ? Comment pourrions-nous résoudre ce problème ?
 
-## Ajout de la navigation
+## Ajouter la navigation
 
-Avec le routage établi, les utilisateurs ont besoin d'un moyen de naviguer dans l'application. Les sites web traditionnels rechargent des pages entières lorsqu'on clique sur des liens, mais nous voulons mettre à jour à la fois l'URL et le contenu sans rafraîchir la page. Cela crée une expérience plus fluide similaire à la manière dont les applications de bureau changent de vues.
+Une fois le routage configuré, les utilisateurs ont besoin d’un moyen de naviguer dans l’application. Les sites Web traditionnels rechargent les pages entières lorsque l’on clique sur des liens, mais nous voulons mettre à jour à la fois l’URL et le contenu sans actualiser la page. Cela offre une expérience plus fluide, similaire à la manière dont les applications de bureau passent d’une vue à l’autre.
 
-Nous devons coordonner deux choses : mettre à jour l'URL du navigateur pour que les utilisateurs puissent mettre des pages en favoris et partager des liens, et afficher le contenu approprié. Lorsqu'il est bien implémenté, cela crée la navigation fluide attendue des applications modernes.
+Nous devons coordonner deux éléments : mettre à jour l’URL du navigateur afin que les utilisateurs puissent ajouter des pages à leurs favoris et partager des liens, et afficher le contenu approprié. Lorsqu’elle est correctement mise en œuvre, cette approche crée la navigation fluide à laquelle les utilisateurs s’attendent dans les applications modernes.
 
 ```mermaid
 sequenceDiagram
@@ -445,76 +452,77 @@ sequenceDiagram
     participant App
     participant Template
     
-    User->>Browser: Clique sur le lien "Connexion"
-    Browser->>App: événement onclick déclenché
+    User->>Browser: Clicks "Login" link
+    Browser->>App: onclick event triggered
     App->>App: preventDefault() & navigate('/dashboard')
     App->>Browser: history.pushState('/dashboard')
-    Browser->>Browser: URL mise à jour vers /dashboard
-    App->>App: updateRoute() appelé
-    App->>Template: Trouver & cloner le modèle du tableau de bord
-    Template->>App: Retourner le contenu cloné
-    App->>Browser: Remplacer le contenu de l'app par le modèle
-    Browser->>User: Afficher l'écran du tableau de bord
+    Browser->>Browser: URL updates to /dashboard
+    App->>App: updateRoute() called
+    App->>Template: Find & clone dashboard template
+    Template->>App: Return cloned content
+    App->>Browser: Replace app content with template
+    Browser->>User: Display dashboard screen
     
-    Note over User,Template: L'utilisateur clique sur le bouton retour du navigateur
+    Note over User,Template: User clicks browser back button
     
-    User->>Browser: Clique sur le bouton retour
-    Browser->>Browser: L'historique recule vers /login
-    Browser->>App: événement popstate déclenché
-    App->>App: updateRoute() appelé automatiquement
-    App->>Template: Trouver & cloner le modèle de connexion
-    Template->>App: Retourner le contenu cloné
-    App->>Browser: Remplacer le contenu de l'app par le modèle
-    Browser->>User: Afficher l'écran de connexion
+    User->>Browser: Clicks back button
+    Browser->>Browser: History moves back to /login
+    Browser->>App: popstate event fired
+    App->>App: updateRoute() called automatically
+    App->>Template: Find & clone login template
+    Template->>App: Return cloned content
+    App->>Browser: Replace app content with template
+    Browser->>User: Display login screen
 ```
-### 🔄 **Vérification pédagogique**
-**Architecture d'une application monopage (SPA)** : Vérifiez votre compréhension du système complet :
+
+### 🔄 **Point de contrôle pédagogique**
+**Architecture des applications monopages** : vérifiez votre compréhension du système dans son ensemble :
 - ✅ En quoi le routage côté client diffère-t-il du routage traditionnel côté serveur ?
-- ✅ Pourquoi l'API History est-elle essentielle pour une navigation SPA correcte ?
-- ✅ Comment les templates permettent-ils un contenu dynamique sans rechargement de page ?
-- ✅ Quel rôle joue la gestion des événements dans l'interception de la navigation ?
+- ✅ Pourquoi l’API History est-elle essentielle à la navigation dans une SPA ?
+- ✅ Comment les modèles permettent-ils d’afficher du contenu dynamique sans recharger les pages ?
+- ✅ Quel rôle la gestion des événements joue-t-elle dans l’interception de la navigation ?
 
-**Intégration système** : Votre SPA démontre :
-- **Gestion des templates** : Composants UI réutilisables avec contenu dynamique
-- **Routage côté client** : Gestion de l'URL sans requêtes serveur
-- **Architecture pilotée par événements** : Navigation réactive et interactions utilisateur
-- **Intégration navigateur** : Support correct du bouton retour/avant et de l'historique
-- **Optimisation des performances** : Transitions rapides et charge serveur réduite
+**Intégration du système** : votre SPA illustre :
+- **Gestion des modèles** : des composants d’interface utilisateur réutilisables avec du contenu dynamique
+- **Routage côté client** : gestion des URL sans requêtes au serveur
+- **Architecture événementielle** : navigation réactive et interactions utilisateur
+- **Intégration au navigateur** : gestion correcte de l’historique et prise en charge des boutons précédent/suivant
+- **Optimisation des performances** : transitions rapides et charge réduite sur le serveur
 
-**Bonnes pratiques professionnelles** : Vous avez implémenté :
-- **Séparation Modèle-Vue** : Templates séparés de la logique applicative
-- **Gestion d'état** : État URL synchronisé avec le contenu affiché
-- **Amélioration progressive** : JavaScript qui améliore la fonctionnalité HTML basique
-- **Expérience utilisateur** : Navigation fluide et sans rafraîchissement de page
+**Modèles professionnels** : vous avez mis en œuvre :
+- **Séparation modèle-vue** : les modèles sont séparés de la logique de l’application
+- **Gestion de l’état** : l’état de l’URL est synchronisé avec le contenu affiché
+- **Amélioration progressive** : JavaScript améliore les fonctionnalités de base du HTML
+- **Expérience utilisateur** : navigation fluide, semblable à celle d’une application, sans actualisation des pages
 
-> � **Aperçu d'architecture** : Composants du système de navigation
+> � **Éclairage sur l’architecture** : composants du système de navigation
 >
 > **Ce que vous construisez :**
-> - **🔄 Gestion de l'URL** : Mise à jour de la barre d'adresse sans rechargement
-> - **📋 Système de templates** : Changement dynamique du contenu selon la route  
-> - **📚 Intégration de l'historique** : Maintien du fonctionnement des boutons retour/avant
-> - **🛡️ Gestion des erreurs** : Repli gracieux pour les routes invalides ou manquantes
+> - **🔄 Gestion des URL** : met à jour la barre d’adresse du navigateur sans recharger les pages
+> - **📋 Système de modèles** : remplace le contenu de façon dynamique selon la route actuelle  
+> - **📚 Intégration de l’historique** : conserve la fonctionnalité des boutons précédent/suivant du navigateur
+> - **🛡️ Gestion des erreurs** : solutions de repli adaptées pour les routes non valides ou manquantes
 >
-> **Fonctionnement des composants ensemble :**
-> - **Écoute** des événements de navigation (clics, changements d'historique)
-> - **Mise à jour** de l'URL via l'API History
-> - **Rendu** du template adapté à la nouvelle route
-> - **Maintien** d'une expérience utilisateur fluide
+> **Comment les composants fonctionnent ensemble :**
+> - **Écoute** les événements de navigation (clics, changements d’historique)
+> - **Met à jour** l’URL à l’aide de l’API History
+> - **Affiche** le modèle approprié pour la nouvelle route
+> - **Maintient** une expérience utilisateur fluide en permanence
 
-L'étape suivante pour notre application est d'ajouter la possibilité de naviguer entre les pages sans avoir à changer l'URL manuellement. Cela implique deux choses :
+L’étape suivante pour notre application consiste à permettre la navigation entre les pages sans avoir à modifier manuellement l’URL. Cela implique deux choses :
 
-  1. Mettre à jour l'URL actuelle
-  2. Mettre à jour le template affiché en fonction de la nouvelle URL
+  1. Mettre à jour l’URL actuelle
+  2. Mettre à jour le modèle affiché en fonction de la nouvelle URL
 
-Nous avons déjà pris en charge la deuxième partie avec la fonction `updateRoute`, il nous reste donc à trouver comment mettre à jour l'URL actuelle.
+Nous nous sommes déjà occupés de la deuxième partie avec la fonction `updateRoute` ; il nous faut donc trouver comment mettre à jour l’URL actuelle.
 
-Nous allons devoir utiliser JavaScript et plus particulièrement la fonction [`history.pushState`](https://developer.mozilla.org/docs/Web/API/History/pushState) qui permet de mettre à jour l'URL et créer une nouvelle entrée dans l'historique de navigation, sans recharger le HTML.
+Nous devrons utiliser JavaScript, et plus précisément [`history.pushState`](https://developer.mozilla.org/docs/Web/API/History/pushState), qui permet de mettre à jour l’URL et de créer une nouvelle entrée dans l’historique de navigation sans recharger le HTML.
 
-> ⚠️ **Note importante** : Alors que l'élément HTML ancre [`<a href>`](https://developer.mozilla.org/docs/Web/HTML/Element/a) peut être utilisé seul pour créer des liens vers différentes URLs, cela provoque par défaut le rechargement de la page HTML. Il est nécessaire d'empêcher ce comportement lors de la gestion du routage avec du JavaScript personnalisé, en utilisant la fonction preventDefault() sur l'événement de clic.
+> ⚠️ **Remarque importante** : même si l’élément d’ancrage HTML [`<a href>`](https://developer.mozilla.org/docs/Web/HTML/Element/a) peut être utilisé seul pour créer des liens hypertexte vers différentes URL, il entraînera par défaut le rechargement du HTML par le navigateur. Il est nécessaire d’empêcher ce comportement lors de la gestion du routage avec du JavaScript personnalisé, en utilisant la fonction preventDefault() sur l’événement de clic.
 
 ### Tâche
 
-Créons une nouvelle fonction que nous pouvons utiliser pour naviguer dans notre app :
+Créons une nouvelle fonction que nous pourrons utiliser pour naviguer dans notre application :
 
 ```js
 function navigate(path) {
@@ -523,15 +531,15 @@ function navigate(path) {
 }
 ```
 
-**Compréhension de cette fonction de navigation :**
-- **Met à jour** l'URL du navigateur avec le nouveau chemin via `history.pushState`
-- **Ajoute** une nouvelle entrée à la pile d'historique pour un support correct des boutons retour/avant
-- **Déclenche** la fonction `updateRoute()` pour afficher le template correspondant
-- **Maintient** l'expérience SPA sans rechargement de page
+**Comprendre cette fonction de navigation :**
+- **Met à jour** l’URL du navigateur vers le nouveau chemin à l’aide de `history.pushState`
+- **Ajoute** une nouvelle entrée à la pile d’historique du navigateur pour assurer la prise en charge des boutons précédent/suivant
+- **Déclenche** la fonction `updateRoute()` pour afficher le modèle correspondant
+- **Maintient** l’expérience d’application monopage sans recharger les pages
 
-Cette méthode met d'abord à jour l'URL actuelle en fonction du chemin donné, puis met à jour le template. La propriété `window.location.origin` retourne la racine de l'URL, ce qui permet de reconstruire une URL complète à partir d'un chemin donné.
+Cette méthode met d’abord à jour l’URL actuelle en fonction du chemin fourni, puis met à jour le modèle. La propriété `window.location.origin` renvoie la racine de l’URL, ce qui nous permet de reconstruire une URL complète à partir d’un chemin donné.
 
-Maintenant que nous avons cette fonction, nous pouvons régler le problème si un chemin ne correspond à aucune route définie. Nous allons modifier la fonction `updateRoute` en ajoutant une solution de secours vers une route existante si aucune correspondance n'est trouvée.
+Maintenant que nous disposons de cette fonction, nous pouvons résoudre le problème qui survient lorsqu’un chemin ne correspond à aucune route définie. Nous allons modifier la fonction `updateRoute` en ajoutant une solution de repli vers l’une des routes existantes si aucune correspondance n’est trouvée.
 
 ```js
 function updateRoute() {
@@ -552,13 +560,13 @@ function updateRoute() {
 
 **Points clés à retenir :**
 - **Vérifie** si une route existe pour le chemin actuel
-- **Redirige** vers la page de connexion lorsqu'une route invalide est utilisée
-- **Fournit** un mécanisme de secours pour éviter une navigation cassée
-- **Assure** que les utilisateurs voient toujours un écran valide, même avec une URL incorrecte
+- **Redirige** vers la page de connexion lorsqu’une route non valide est utilisée
+- **Fournit** un mécanisme de repli qui évite les problèmes de navigation
+- **Garantit** que les utilisateurs voient toujours un écran valide, même si l’URL est incorrecte
 
-Si une route ne peut pas être trouvée, nous redirigeons maintenant vers la page `login`.
+Si aucune route n’est trouvée, nous allons désormais rediriger vers la page `login`.
 
-Créons maintenant une fonction pour récupérer l'URL lorsqu'un lien est cliqué, et pour empêcher le comportement par défaut du navigateur pour les liens :
+Créons maintenant une fonction qui récupère l’URL lors d’un clic sur un lien et empêche le comportement par défaut des liens du navigateur :
 
 ```js
 function onLinkClick(event) {
@@ -567,11 +575,11 @@ function onLinkClick(event) {
 }
 ```
 
-**Décomposition de ce gestionnaire de clic :**
-- **Empêche** le comportement par défaut du navigateur grâce à `preventDefault()`
-- **Extrait** l'URL de destination à partir de l'élément de lien cliqué
+**Explication de ce gestionnaire de clic :**
+- **Empêche** le comportement par défaut des liens du navigateur à l’aide de `preventDefault()`
+- **Extrait** l’URL de destination depuis l’élément de lien sur lequel on a cliqué
 - **Appelle** notre fonction de navigation personnalisée au lieu de recharger la page
-- **Maintient** une expérience fluide de type application monopage
+- **Maintient** l’expérience fluide de l’application monopage
 
 ```html
 <a href="/dashboard" onclick="onLinkClick(event)">Login</a>
@@ -579,23 +587,23 @@ function onLinkClick(event) {
 <a href="/login" onclick="onLinkClick(event)">Logout</a>
 ```
 
-**Ce que réalise ce binding onclick :**
-- **Connecte** chaque lien à notre système de navigation personnalisé
-- **Transmet** l'événement de clic à notre fonction `onLinkClick` pour traitement
-- **Permet** une navigation fluide sans rechargement
-- **Maintient** une structure URL correcte que les utilisateurs peuvent mettre en favoris ou partager
+**Ce que permet cette liaison onclick :**
+- **Relie** chaque lien à notre système de navigation personnalisé
+- **Transmet** l’événement de clic à notre fonction `onLinkClick` pour traitement
+- **Permet** une navigation fluide sans recharger les pages
+- **Maintient** une structure d’URL correcte que les utilisateurs peuvent ajouter à leurs favoris ou partager
 
-L'attribut [`onclick`](https://developer.mozilla.org/docs/Web/API/GlobalEventHandlers/onclick) lie l'événement `click` au code JavaScript, ici l'appel à la fonction `navigate()`.
+L’attribut [`onclick`](https://developer.mozilla.org/docs/Web/API/GlobalEventHandlers/onclick) associe l’événement `click` à du code JavaScript, ici l’appel à la fonction `navigate()`.
 
-Essayez de cliquer sur ces liens, vous devriez maintenant pouvoir naviguer entre les différentes pages de votre app.
+Essayez de cliquer sur ces liens ; vous devriez maintenant pouvoir naviguer entre les différents écrans de votre application.
 
-✅ La méthode `history.pushState` fait partie de la norme HTML5 et est implémentée dans [tous les navigateurs modernes](https://caniuse.com/?search=pushState). Si vous développez une app web pour des navigateurs plus anciens, il existe un petit truc à utiliser à la place de cette API : en utilisant un [hash ("#")](https://fr.wikipedia.org/wiki/Fragment_URI) avant le chemin, vous pouvez implémenter un routage qui fonctionne avec la navigation ordinaire des ancres et sans rechargement de page, car son but était de créer des liens internes dans une page.
+✅ La méthode `history.pushState` fait partie de la norme HTML5 et est implémentée dans [tous les navigateurs modernes](https://caniuse.com/?search=pushState). Si vous développez une application Web pour des navigateurs plus anciens, vous pouvez utiliser une astuce à la place de cette API : en utilisant un [caractère dièse (`#`)](https://en.wikipedia.org/wiki/URI_fragment) avant le chemin, vous pouvez mettre en place un routage compatible avec la navigation par ancrage classique et qui ne recharge pas la page, car sa fonction était de créer des liens internes à une page.
 
-## Faire fonctionner les boutons retour et avant
+## Faire fonctionner les boutons précédent et suivant
 
-Les boutons retour et avant sont fondamentaux pour la navigation web, tout comme les contrôleurs de mission de la NASA peuvent revoir les états précédents d’un système lors des missions spatiales. Les utilisateurs attendent que ces boutons fonctionnent, et quand ce n’est pas le cas, l'expérience de navigation attendue est brisée.
+Les boutons précédent et suivant sont essentiels à la navigation sur le Web, un peu comme les contrôleurs de mission de la NASA qui peuvent consulter les états précédents du système pendant les missions spatiales. Les utilisateurs s’attendent à ce que ces boutons fonctionnent ; lorsqu’ils ne fonctionnent pas, l’expérience de navigation attendue est compromise.
 
-Notre application SPA nécessite une configuration supplémentaire pour supporter cela. Le navigateur maintient une pile d’historique (à laquelle nous avons ajouté des entrées avec `history.pushState`), mais lorsque les utilisateurs naviguent dans cet historique, notre app doit répondre en mettant à jour le contenu affiché en conséquence.
+Notre application monopage nécessite une configuration supplémentaire pour prendre cela en charge. Le navigateur conserve une pile d’historique (que nous alimentons avec `history.pushState`), mais lorsque les utilisateurs parcourent cet historique, notre application doit réagir en mettant à jour le contenu affiché en conséquence.
 
 ```mermaid
 sequenceDiagram
@@ -604,220 +612,222 @@ sequenceDiagram
     participant App
     participant Template
     
-    User->>Browser: Clique sur le lien "Connexion"
-    Browser->>App: événement onclick déclenché
-    App->>App: preventDefault() & naviguer('/dashboard')
+    User->>Browser: Clicks "Login" link
+    Browser->>App: onclick event triggered
+    App->>App: preventDefault() & navigate('/dashboard')
     App->>Browser: history.pushState('/dashboard')
-    Browser->>Browser: L'URL se met à jour vers /dashboard
-    App->>App: updateRoute() appelé
-    App->>Template: Trouver & cloner le modèle dashboard
-    Template->>App: Retourner le contenu cloné
-    App->>Browser: Remplacer le contenu de l'app par le modèle
-    Browser->>User: Afficher l'écran du tableau de bord
+    Browser->>Browser: URL updates to /dashboard
+    App->>App: updateRoute() called
+    App->>Template: Find & clone dashboard template
+    Template->>App: Return cloned content
+    App->>Browser: Replace app content with template
+    Browser->>User: Display dashboard screen
     
-    Note over User,Template: L'utilisateur clique sur le bouton retour du navigateur
+    Note over User,Template: User clicks browser back button
     
-    User->>Browser: Clique sur le bouton retour
-    Browser->>Browser: L'historique revient à /login
-    Browser->>App: événement popstate déclenché
-    App->>App: updateRoute() appelé automatiquement
-    App->>Template: Trouver & cloner le modèle login
-    Template->>App: Retourner le contenu cloné
-    App->>Browser: Remplacer le contenu de l'app par le modèle
-    Browser->>User: Afficher l'écran de connexion
+    User->>Browser: Clicks back button
+    Browser->>Browser: History moves back to /login
+    Browser->>App: popstate event fired
+    App->>App: updateRoute() called automatically
+    App->>Template: Find & clone login template
+    Template->>App: Return cloned content
+    App->>Browser: Replace app content with template
+    Browser->>User: Display login screen
 ```
-**Points d’interaction clés :**
-- **Actions utilisateur** déclenchent la navigation via clics ou boutons du navigateur
-- **App** intercepte les clics sur liens pour empêcher le rechargement de page
-- **API History** gère les changements d’URL et la pile d’historique du navigateur
-- **Templates** fournissent la structure du contenu pour chaque écran
-- **Écouteurs d'événements** assurent que l’app réagit à tous les types de navigation
 
-L’utilisation de `history.pushState` crée de nouvelles entrées dans l’historique de navigation du navigateur. Vous pouvez vérifier cela en maintenant appuyé le *bouton retour* de votre navigateur, cela devrait afficher quelque chose comme ceci :
+**Points d’interaction clés :**
+- **Les actions des utilisateurs** déclenchent la navigation par des clics ou des boutons du navigateur
+- **L’application intercepte** les clics sur les liens pour éviter le rechargement des pages
+- **L’API History** gère les changements d’URL et la pile d’historique du navigateur
+- **Les modèles** fournissent la structure de contenu de chaque écran
+- **Les écouteurs d’événements** garantissent que l’application réagit à tous les types de navigation
+
+L’utilisation de `history.pushState` crée de nouvelles entrées dans l’historique de navigation du navigateur. Vous pouvez le vérifier en maintenant le *bouton Précédent* de votre navigateur enfoncé : une liste similaire à celle-ci devrait s’afficher :
 
 ![Capture d’écran de l’historique de navigation](../../../../translated_images/fr/history.7fdabbafa521e064.webp)
 
-Si vous cliquez plusieurs fois sur le bouton retour, vous verrez que l’URL change et que l'historique est mis à jour, mais que le même template reste affiché.
+Si vous cliquez plusieurs fois sur le bouton Précédent, vous constaterez que l’URL actuelle change et que l’historique est mis à jour, mais que le même modèle continue de s’afficher.
 
-C’est parce que l’application ne sait pas qu’elle doit appeler `updateRoute()` à chaque changement d’historique. Si vous regardez la [documentation de `history.pushState`](https://developer.mozilla.org/docs/Web/API/History/pushState), vous pouvez voir que si l’état change – ce qui signifie que nous avons changé d’URL – l’événement [`popstate`](https://developer.mozilla.org/docs/Web/API/Window/popstate_event) est déclenché. Nous allons utiliser cela pour corriger ce problème.
+C’est parce que l’application ne sait pas qu’elle doit appeler `updateRoute()` à chaque changement de l’historique. Si vous consultez la [documentation de `history.pushState`](https://developer.mozilla.org/docs/Web/API/History/pushState), vous verrez que si l’état change — c’est-à-dire si nous accédons à une URL différente — l’événement [`popstate`](https://developer.mozilla.org/docs/Web/API/Window/popstate_event) est déclenché. Nous allons l’utiliser pour résoudre ce problème.
 
 ### Tâche
 
-Pour garantir que le template affiché est mis à jour lorsque l’historique du navigateur change, nous allons attacher une nouvelle fonction qui appelle `updateRoute()`. Nous ferons cela en bas de notre fichier `app.js` :
+Pour nous assurer que le modèle affiché est mis à jour lorsque l’historique du navigateur change, nous allons associer une nouvelle fonction qui appelle `updateRoute()`. Nous allons l’ajouter à la fin de notre fichier `app.js` :
 
 ```js
 window.onpopstate = () => updateRoute();
 updateRoute();
 ```
 
-**Compréhension de cette intégration de l’historique :**
-- **Écoute** les événements `popstate` qui se produisent quand l’utilisateur navigue avec les boutons du navigateur
-- **Utilise** une fonction fléchée pour une syntaxe plus concise du gestionnaire d’événements
-- **Appelle** automatiquement `updateRoute()` à chaque changement d’état de l’historique
-- **Initialise** l’app en appelant `updateRoute()` lorsque la page charge pour la première fois
-- **Garantit** que le bon template est affiché peu importe comment l’utilisateur navigue
+**Comprendre cette intégration de l’historique :**
+- **Écoute** les événements `popstate` qui se produisent lorsque les utilisateurs naviguent avec les boutons du navigateur
+- **Utilise** une fonction fléchée pour définir un gestionnaire d’événement de manière concise
+- **Appelle** automatiquement `updateRoute()` chaque fois que l’état de l’historique change
+- **Initialise** l’application en appelant `updateRoute()` au premier chargement de la page
+- **Garantit** que le bon modèle s’affiche, quelle que soit la manière dont les utilisateurs naviguent
 
-> 💡 **Astuce pro** : Nous avons utilisé une [fonction fléchée](https://developer.mozilla.org/docs/Web/JavaScript/Reference/Functions/Arrow_functions) ici pour déclarer notre gestionnaire d'événement `popstate` par souci de concision, mais une fonction classique fonctionnerait de la même manière.
+> 💡 **Conseil de pro** : nous avons utilisé une [fonction fléchée](https://developer.mozilla.org/docs/Web/JavaScript/Reference/Functions/Arrow_functions) ici pour déclarer notre gestionnaire d’événement `popstate` de manière concise, mais une fonction classique conviendrait tout aussi bien.
 
-Voici une vidéo de rappel sur les fonctions fléchées :
+Voici une vidéo de révision sur les fonctions fléchées :
 
-[![Fonctions Fléchées](https://img.youtube.com/vi/OP6eEbOj2sc/0.jpg)](https://youtube.com/watch?v=OP6eEbOj2sc "Fonctions Fléchées")
+[![Fonctions fléchées](https://img.youtube.com/vi/OP6eEbOj2sc/0.jpg)](https://youtube.com/watch?v=OP6eEbOj2sc "Fonctions fléchées")
 
-> 🎥 Cliquez sur l'image ci-dessus pour voir une vidéo sur les fonctions fléchées.
+> 🎥 Cliquez sur l’image ci-dessus pour regarder une vidéo sur les fonctions fléchées.
 
-Essayez maintenant d’utiliser les boutons retour et avant de votre navigateur, et vérifiez que la route affichée est bien mise à jour cette fois.
+Essayez maintenant d’utiliser les boutons précédent et suivant de votre navigateur et vérifiez que la route affichée est correctement mise à jour cette fois-ci.
 
 ### ⚡ **Ce que vous pouvez faire dans les 5 prochaines minutes**
-- [ ] Testez la navigation de votre application bancaire avec les boutons retour/avant du navigateur
-- [ ] Essayez de taper différentes URLs manuellement dans la barre d’adresse pour tester le routage
-- [ ] Ouvrez les outils de développement du navigateur et inspectez comment les templates sont clonés dans le DOM
-- [ ] Expérimentez avec des console.log pour suivre le flux du routage
+- [ ] Testez la navigation de votre application bancaire avec les boutons précédent/suivant du navigateur
+- [ ] Essayez de saisir manuellement différentes URL dans la barre d’adresse pour tester le routage
+- [ ] Ouvrez les outils de développement du navigateur et examinez comment les modèles sont clonés dans le DOM
+- [ ] Essayez d’ajouter des instructions console.log pour suivre le déroulement du routage
 
-### 🎯 **Ce que vous pouvez accomplir cette heure**
-- [ ] Terminez le quiz post-leçon et comprenez les concepts d’architecture SPA
-- [ ] Ajoutez des styles CSS pour rendre les templates de votre app bancaire professionnels
-- [ ] Implémentez la page d’erreur 404 avec gestion appropriée des erreurs
-- [ ] Créez la page de crédits avec des fonctionnalités de routage supplémentaires
-- [ ] Ajoutez des états de chargement et des transitions entre les changements de template
+### 🎯 **Ce que vous pouvez accomplir en une heure**
+- [ ] Répondez au questionnaire de fin de leçon et comprenez les concepts d’architecture des SPA
+- [ ] Ajoutez du style CSS pour donner un aspect professionnel aux modèles de votre application bancaire
+- [ ] Relevez le défi de créer une page d’erreur 404 avec une gestion correcte des erreurs
+- [ ] Relevez le défi de créer une page de crédits avec des fonctionnalités de routage supplémentaires
+- [ ] Ajoutez des états de chargement et des transitions lors du changement de modèle
 
-### 📅 **Votre parcours de développement SPA sur une semaine**
-- [ ] Complétez l’application bancaire complète avec formulaires, gestion de données et persistance
-- [ ] Ajoutez des fonctionnalités avancées de routage comme les paramètres de route et les routes imbriquées
-- [ ] Implémentez des gardes de navigation et du routage basé sur l’authentification
-- [ ] Créez des composants template réutilisables et une bibliothèque de composants
-- [ ] Ajoutez des animations et transitions pour une expérience utilisateur plus fluide
+### 📅 **Votre parcours de développement d’une SPA sur une semaine**
+- [ ] Terminez l’application bancaire complète avec des formulaires, la gestion des données et leur persistance
+- [ ] Ajoutez des fonctionnalités de routage avancées, comme les paramètres de route et les routes imbriquées
+- [ ] Mettez en place des gardes de navigation et un routage basé sur l’authentification
+- [ ] Créez des composants de modèle réutilisables et une bibliothèque de composants
+- [ ] Ajoutez des animations et des transitions pour une expérience utilisateur plus fluide
 - [ ] Déployez votre SPA sur une plateforme d’hébergement et configurez correctement le routage
 
-### 🌟 **Votre maîtrise de l’architecture frontend en un mois**
-- [ ] Construisez des SPA complexes avec des frameworks modernes comme React, Vue ou Angular
-- [ ] Apprenez des patterns avancés de gestion d’état et des bibliothèques associées
-- [ ] Maîtrisez les outils de build et les workflows de développement pour les SPA
-- [ ] Implémentez des fonctionnalités de Progressive Web App et de fonctionnement hors ligne
-- [ ] Étudiez des techniques d’optimisation des performances pour des SPA à grande échelle
-- [ ] Contribuez à des projets SPA open source et partagez vos connaissances
+### 🌟 **Maîtriser l’architecture frontend en un mois**
+- [ ] Créez des SPA complexes à l’aide de frameworks modernes comme React, Vue ou Angular
+- [ ] Apprenez les modèles et bibliothèques avancés de gestion de l’état
+- [ ] Maîtrisez les outils de build et les flux de développement pour créer des SPA
+- [ ] Mettez en œuvre des fonctionnalités d’application Web progressive et un fonctionnement hors ligne
+- [ ] Étudiez les techniques d’optimisation des performances pour les SPA de grande envergure
+- [ ] Contribuez à des projets de SPA open source et partagez vos connaissances
 
-## 🎯 Votre calendrier de maîtrise de l'application monopage
+## 🎯 Chronologie pour maîtriser votre application monopage
 
 ```mermaid
 timeline
-    title Progression d'apprentissage du développement SPA et de l'architecture web moderne
+    title SPA Development & Modern Web Architecture Learning Progression
     
-    section Fondation (20 minutes)
-        Systèmes de modèles : Éléments de modèles HTML
-                          : Manipulation du DOM
-                          : Clonage de contenu
-                          : Rendu dynamique
+    section Foundation (20 minutes)
+        Template Systems: HTML template elements
+                        : DOM manipulation
+                        : Content cloning
+                        : Dynamic rendering
         
-    section Notions de routage (30 minutes)
-        Navigation côté client : Gestion des URL
-                             : API Historique
-                             : Cartographie des routes
-                             : Gestion des événements
+    section Routing Basics (30 minutes)
+        Client-side Navigation: URL management
+                              : History API
+                              : Route mapping
+                              : Event handling
         
-    section Expérience utilisateur (40 minutes)
-        Finition de la navigation : Intégration au navigateur
-                               : Support du bouton retour
-                               : Gestion des erreurs
-                               : Transitions fluides
+    section User Experience (40 minutes)
+        Navigation Polish: Browser integration
+                         : Back button support
+                         : Error handling
+                         : Smooth transitions
         
-    section Modèles d'architecture (50 minutes)
-        SPAs professionnelles : Systèmes de composants
-                             : Gestion d'état
-                             : Optimisation des performances
-                             : Limites d'erreurs
+    section Architecture Patterns (50 minutes)
+        Professional SPAs: Component systems
+                         : State management
+                         : Performance optimization
+                         : Error boundaries
         
-    section Techniques avancées (1 semaine)
-        Intégration des frameworks : React Router
-                                 : Vue Router
-                                 : Angular Router
-                                 : Bibliothèques d'état
+    section Advanced Techniques (1 week)
+        Framework Integration: React Router
+                             : Vue Router
+                             : Angular Router
+                             : State libraries
         
-    section Compétences en production (1 mois)
-        Développement d'entreprise : Systèmes de construction
-                                   : Stratégies de test
-                                   : Pipelines de déploiement
-                                   : Surveillance des performances
+    section Production Skills (1 month)
+        Enterprise Development: Build systems
+                              : Testing strategies
+                              : Deployment pipelines
+                              : Performance monitoring
 ```
-### 🛠️ Résumé de votre boîte à outils de développement SPA
 
-Après avoir terminé cette leçon, vous avez maîtrisé :
-- **Architecture de template** : Composants HTML réutilisables avec rendu dynamique
-- **Routage côté client** : Gestion de l’URL et navigation sans rechargement
-- **Intégration navigateur** : Usage de l’API History et support boutons retour/avant
-- **Systèmes pilotés par événements** : Gestion de la navigation et interactions utilisateur
-- **Manipulation DOM** : Clonage de templates, changement de contenu et gestion d’éléments
-- **Gestion des erreurs** : Repli gracieux pour routes invalides et contenus manquants
-- **Patterns de performance** : Chargement et rendu efficaces du contenu
+### 🛠️ Récapitulatif de votre boîte à outils de développement SPA
 
-**Applications réelles** : Vos compétences en développement SPA s’appliquent directement à :
-- **Applications web modernes** : Développement avec React, Vue, Angular et autres frameworks
-- **Progressive Web Apps** : Applications fonctionnant hors ligne avec expérience semblable à une app native
-- **Tableaux de bord d’entreprise** : Applications métier complexes avec multiples vues
-- **Plateformes e-commerce** : Catalogues produits, paniers d’achat et processus de paiement
-- **Gestion de contenu** : Création et édition de contenu dynamique
-- **Développement mobile** : Applications hybrides utilisant des technologies web
+Après avoir terminé cette leçon, vous maîtrisez désormais :
+- **Architecture des modèles** : composants HTML réutilisables avec rendu de contenu dynamique
+- **Routage côté client** : gestion des URL et navigation sans recharger les pages
+- **Intégration au navigateur** : utilisation de l’API History et prise en charge des boutons précédent/suivant
+- **Systèmes événementiels** : gestion de la navigation et des interactions utilisateur
+- **Manipulation du DOM** : clonage de modèles, changement de contenu et gestion des éléments
+- **Gestion des erreurs** : solutions de repli adaptées en cas de routes non valides ou de contenu manquant
+- **Modèles de performance** : stratégies efficaces de chargement et de rendu du contenu
+
+**Applications concrètes** : vos compétences en développement de SPA s’appliquent directement aux domaines suivants :
+- **Applications Web modernes** : développement avec React, Vue, Angular et d’autres frameworks
+- **Applications Web progressives** : applications fonctionnant hors ligne et offrant une expérience semblable à celle d’une application
+- **Tableaux de bord d’entreprise** : applications professionnelles complexes comportant plusieurs vues
+- **Plateformes de commerce électronique** : catalogues de produits, paniers et processus de paiement
+- **Gestion de contenu** : interfaces de création et de modification de contenu dynamique
+- **Développement mobile** : applications hybrides utilisant des technologies Web
 
 **Compétences professionnelles acquises** : Vous pouvez désormais :
-- **Architecturer** des applications monopage avec une séparation appropriée des responsabilités
-- **Mettre en œuvre** des systèmes de routage côté client qui évoluent avec la complexité de l'application
-- **Déboguer** des flux de navigation complexes en utilisant les outils de développement du navigateur
-- **Optimiser** les performances de l'application grâce à une gestion efficace des modèles
-- **Concevoir** des expériences utilisateur qui semblent natives et réactives
+- **Concevoir l’architecture** d’applications monopages en séparant correctement les préoccupations
+- **Mettre en œuvre** des systèmes de routage côté client qui s’adaptent à la complexité de l’application
+- **Déboguer** des flux de navigation complexes à l’aide des outils de développement du navigateur
+- **Optimiser** les performances de l’application grâce à une gestion efficace des modèles
+- **Concevoir** des expériences utilisateur natives et réactives
 
 **Concepts de développement frontend maîtrisés** :
-- **Architecture composant** : Modèles UI réutilisables et systèmes de templates
-- **Synchronisation d'état** : Gestion de l'état via l'URL et historique du navigateur
-- **Programmation événementielle** : Gestion des interactions utilisateur et navigation
-- **Optimisation des performances** : Manipulation efficace du DOM et chargement de contenu
-- **Conception de l'expérience utilisateur** : Transitions fluides et navigation intuitive
+- **Architecture des composants** : modèles d’interface utilisateur réutilisables et systèmes de modèles
+- **Synchronisation de l’état** : gestion de l’état de l’URL et historique du navigateur
+- **Programmation événementielle** : gestion des interactions utilisateur et navigation
+- **Optimisation des performances** : manipulation efficace du DOM et chargement du contenu
+- **Conception de l’expérience utilisateur** : transitions fluides et navigation intuitive
 
-**Niveau suivant** : Vous êtes prêt à explorer les frameworks frontend modernes, la gestion avancée d'état, ou construire des applications d'entreprise complexes !
+**Étape suivante** : Vous êtes prêt à découvrir les frameworks frontend modernes, la gestion avancée de l’état ou à créer des applications d’entreprise complexes !
 
-🌟 **Succès débloqué** : Vous avez construit une base professionnelle pour une application monopage avec des patterns d'architecture web modernes !
+🌟 **Succès débloqué** : Vous avez créé les bases d’une application monopage professionnelle en utilisant des modèles d’architecture web moderne !
 
 ---
 
-## Défi Agent GitHub Copilot 🚀
+## Défi GitHub Copilot Agent 🚀
 
 Utilisez le mode Agent pour relever le défi suivant :
 
-**Description :** Améliorez l'application bancaire en implémentant la gestion des erreurs et un modèle de page 404 pour les routes invalides, améliorant ainsi l'expérience utilisateur lors de la navigation vers des pages inexistantes.
+**Description :** Améliorez l’application bancaire en mettant en œuvre la gestion des erreurs et un modèle de page 404 pour les routes non valides, afin d’améliorer l’expérience utilisateur lors de la navigation vers des pages inexistantes.
 
-**Prompt :** Créez un nouveau modèle HTML avec l'id "not-found" affichant une page d'erreur 404 conviviale avec du style. Puis modifiez la logique de routage JavaScript pour afficher ce modèle lorsque les utilisateurs naviguent vers des URLs invalides, et ajoutez un bouton "Retour à l'accueil" qui revient à la page de connexion.
+**Prompt :** Créez un nouveau modèle HTML avec l’identifiant "not-found" qui affiche une page d’erreur 404 conviviale avec une mise en forme. Modifiez ensuite la logique de routage JavaScript pour afficher ce modèle lorsque les utilisateurs accèdent à des URL non valides, et ajoutez un bouton « Retour à l’accueil » qui renvoie à la page de connexion.
 
-En savoir plus sur [le mode agent](https://code.visualstudio.com/blogs/2025/02/24/introducing-copilot-agent-mode) ici.
+Pour en savoir plus sur le [mode agent](https://code.visualstudio.com/blogs/2025/02/24/introducing-copilot-agent-mode), cliquez ici.
 
-## 🚀 Challenge
+## 🚀 Défi
 
-Ajoutez un nouveau template et une route pour une troisième page qui affiche les crédits de cette application.
+Ajoutez un nouveau modèle et une route pour une troisième page qui présente les crédits de cette application.
 
 **Objectifs du défi :**
-- **Créer** un nouveau template HTML avec une structure de contenu appropriée
-- **Ajouter** la nouvelle route à votre objet de configuration des routes
-- **Inclure** des liens de navigation vers et depuis la page des crédits
-- **Tester** que toute la navigation fonctionne correctement avec l'historique du navigateur
+- **Créer** un nouveau modèle HTML avec une structure de contenu adaptée
+- **Ajouter** la nouvelle route à l’objet de configuration des routes
+- **Inclure** des liens de navigation vers la page des crédits et depuis celle-ci
+- **Tester** le bon fonctionnement de toute la navigation avec l’historique du navigateur
 
-## Quiz post-conférence
+## Quiz après le cours
 
-[Quiz post-conférence](https://ff-quizzes.netlify.app/web/quiz/42)
+[Quiz après le cours](https://ff-quizzes.netlify.app/web/quiz/42)
 
-## Revue & Auto-apprentissage
+## Révision et étude personnelle
 
-Le routage est l'un des aspects étonnamment complexes du développement web, surtout lorsque le web passe des comportements de rafraîchissement de page aux rafraîchissements de page d'application monopage. Lisez un peu sur [comment le service Azure Static Web App](https://docs.microsoft.com/azure/static-web-apps/routes/?WT.mc_id=academic-77807-sagibbon) gère le routage. Pouvez-vous expliquer pourquoi certaines décisions décrites dans ce document sont nécessaires ?
+Le routage est l’un des aspects étonnamment délicats du développement web, en particulier à mesure que le web passe du rechargement des pages au rechargement des pages des applications monopages. Lisez un peu comment [le service Azure Static Web Apps](https://learn.microsoft.com/azure/static-web-apps/configuration?WT.mc_id=academic-77807-sagibbon) gère le routage. Pouvez-vous expliquer pourquoi certaines des décisions décrites dans ce document sont nécessaires ?
 
-**Ressources d'apprentissage supplémentaires :**
-- **Explorez** comment les frameworks populaires comme React Router et Vue Router implémentent le routage côté client
-- **Recherchez** les différences entre le routage basé sur le hash et le routage avec l'API history
-- **Apprenez** sur le rendu côté serveur (SSR) et comment il impacte les stratégies de routage
-- **Investiguez** comment les Progressive Web Apps (PWAs) gèrent le routage et la navigation
+**Ressources d’apprentissage supplémentaires :**
+- **Découvrez** comment des frameworks populaires comme React Router et Vue Router mettent en œuvre le routage côté client
+- **Recherchez** les différences entre le routage basé sur les fragments et le routage via l’API History
+- **Découvrez** le rendu côté serveur (SSR) et son effet sur les stratégies de routage
+- **Étudiez** la gestion du routage et de la navigation par les applications web progressives (PWA)
 
-## Travail à faire
+## Devoir
 
-[Améliorez le routage](assignment.md)
+[Améliorer le routage](assignment.md)
 
 ---
 
 <!-- CO-OP TRANSLATOR DISCLAIMER START -->
-**Avertissement** :  
-Ce document a été traduit à l’aide du service de traduction automatique [Co-op Translator](https://github.com/Azure/co-op-translator). Bien que nous nous efforcions d’être précis, veuillez noter que les traductions automatiques peuvent contenir des erreurs ou des inexactitudes. Le document original dans sa langue native doit être considéré comme la source faisant foi. Pour les informations critiques, une traduction professionnelle effectuée par un humain est recommandée. Nous déclinons toute responsabilité en cas de malentendus ou de mauvaises interprétations résultant de l’utilisation de cette traduction.
+**Avertissement** :
+Ce document a été traduit à l'aide du service de traduction automatique [Co-op Translator](https://github.com/Azure/co-op-translator). Bien que nous nous efforçions d'assurer l'exactitude, veuillez noter que les traductions automatisées peuvent contenir des erreurs ou des inexactitudes. Le document original dans sa langue native doit être considéré comme la source faisant autorité. Pour les informations critiques, il est recommandé de recourir à une traduction professionnelle réalisée par un humain. Nous ne saurions être tenus responsables des malentendus ou erreurs d'interprétation découlant de l'utilisation de cette traduction.
 <!-- CO-OP TRANSLATOR DISCLAIMER END -->

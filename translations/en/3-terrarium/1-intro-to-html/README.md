@@ -16,6 +16,7 @@ journey
       Enhance accessibility: 5: Student
       Build terrarium: 5: Student
 ```
+
 ![Introduction to HTML](../../../../translated_images/en/webdev101-html.4389c2067af68e98.webp)
 > Sketchnote by [Tomomi Imura](https://twitter.com/girlie_mac)
 
@@ -54,6 +55,7 @@ mindmap
       Descriptive Alt Text
       Organized Structure
 ```
+
 ## Pre-Lecture Quiz
 
 [Pre-lecture quiz](https://ff-quizzes.netlify.app/web/quiz/15)
@@ -93,6 +95,8 @@ code index.html
 - **Creates** an empty `index.html` file
 - **Opens** the file in Visual Studio Code for editing
 
+> On Windows, `touch` isn't available in PowerShell or Command Prompt. Use `New-Item index.html` in PowerShell, or `type nul > index.html` in Command Prompt.
+
 > 💡 **Pro Tip**: The filename `index.html` is special in web development. When someone visits a website, browsers automatically look for `index.html` as the default page to display. This means a URL like `https://mysite.com/projects/` will automatically serve the `index.html` file from the `projects` folder without needing to specify the filename in the URL.
 
 ## Understanding HTML Document Structure
@@ -116,6 +120,7 @@ flowchart TD
     style C fill:#fff3e0
     style G fill:#e8f5e8
 ```
+
 Let's start by adding the essential foundation that every HTML document needs.
 
 ### The DOCTYPE Declaration and Root Element
@@ -227,48 +232,48 @@ Now add the plant images organized in two columns between your `<body></body>` t
 <div id="page">
 	<div id="left-container" class="container">
 		<div class="plant-holder">
-			<img class="plant" alt="plant" id="plant1" src="../../../../translated_images/en/plant1.d87946a2ca70cc43.webp" />
+			<img class="plant" alt="plant" id="plant1" src="./images/plant1.png" />
 		</div>
 		<div class="plant-holder">
-			<img class="plant" alt="plant" id="plant2" src="../../../../translated_images/en/plant2.8daa1606c9c1ad89.webp" />
+			<img class="plant" alt="plant" id="plant2" src="./images/plant2.png" />
 		</div>
 		<div class="plant-holder">
-			<img class="plant" alt="plant" id="plant3" src="../../../../translated_images/en/plant3.8b0d484381a2a2a7.webp" />
+			<img class="plant" alt="plant" id="plant3" src="./images/plant3.png" />
 		</div>
 		<div class="plant-holder">
-			<img class="plant" alt="plant" id="plant4" src="../../../../translated_images/en/plant4.656e16ae1df37be2.webp" />
+			<img class="plant" alt="plant" id="plant4" src="./images/plant4.png" />
 		</div>
 		<div class="plant-holder">
-			<img class="plant" alt="plant" id="plant5" src="../../../../translated_images/en/plant5.2b41b9355f11ebcc.webp" />
+			<img class="plant" alt="plant" id="plant5" src="./images/plant5.png" />
 		</div>
 		<div class="plant-holder">
-			<img class="plant" alt="plant" id="plant6" src="../../../../translated_images/en/plant6.3d1827d03b656994.webp" />
+			<img class="plant" alt="plant" id="plant6" src="./images/plant6.png" />
 		</div>
 		<div class="plant-holder">
-			<img class="plant" alt="plant" id="plant7" src="../../../../translated_images/en/plant7.8152c302ac97f621.webp" />
+			<img class="plant" alt="plant" id="plant7" src="./images/plant7.png" />
 		</div>
 	</div>
 	<div id="right-container" class="container">
 		<div class="plant-holder">
-			<img class="plant" alt="plant" id="plant8" src="../../../../translated_images/en/plant8.38d6428174ffa850.webp" />
+			<img class="plant" alt="plant" id="plant8" src="./images/plant8.png" />
 		</div>
 		<div class="plant-holder">
-			<img class="plant" alt="plant" id="plant9" src="../../../../translated_images/en/plant9.f0e38d3327c37fc2.webp" />
+			<img class="plant" alt="plant" id="plant9" src="./images/plant9.png" />
 		</div>
 		<div class="plant-holder">
-			<img class="plant" alt="plant" id="plant10" src="../../../../translated_images/en/plant10.b159d6d6e985595f.webp" />
+			<img class="plant" alt="plant" id="plant10" src="./images/plant10.png" />
 		</div>
 		<div class="plant-holder">
-			<img class="plant" alt="plant" id="plant11" src="../../../../translated_images/en/plant11.2a03a1c2ec8ea84e.webp" />
+			<img class="plant" alt="plant" id="plant11" src="./images/plant11.png" />
 		</div>
 		<div class="plant-holder">
-			<img class="plant" alt="plant" id="plant12" src="../../../../translated_images/en/plant12.60e9b53e538fbaf3.webp" />
+			<img class="plant" alt="plant" id="plant12" src="./images/plant12.png" />
 		</div>
 		<div class="plant-holder">
-			<img class="plant" alt="plant" id="plant13" src="../../../../translated_images/en/plant13.07a51543c820bcf5.webp" />
+			<img class="plant" alt="plant" id="plant13" src="./images/plant13.png" />
 		</div>
 		<div class="plant-holder">
-			<img class="plant" alt="plant" id="plant14" src="../../../../translated_images/en/plant14.6e486371ba7d36ba.webp" />
+			<img class="plant" alt="plant" id="plant14" src="./images/plant14.png" />
 		</div>
 	</div>
 </div>
@@ -336,6 +341,7 @@ flowchart TD
     style I fill:#2196f3
     style J fill:#ff9800
 ```
+
 This approach makes your websites more accessible to users with disabilities and helps search engines better understand your content. It's a fundamental principle of modern web development that creates better experiences for everyone.
 
 ### Adding a Semantic Page Title
@@ -413,6 +419,7 @@ flowchart TD
     style C fill:#e8f5e8
     style H fill:#f3e5f5
 ```
+
 ### 🔄 **Pedagogical Check-in**
 **HTML Structure Mastery**: Before moving forward, ensure you can:
 - ✅ Explain the difference between HTML structure and visual appearance
@@ -477,7 +484,7 @@ HTML has been the foundation of the web for over 30 years, evolving from a simpl
    - Learn about ARIA attributes for enhanced accessibility
 
 3. **Modern Web Development**
-   - Explore [building responsive websites](https://docs.microsoft.com/learn/modules/build-simple-website/?WT.mc_id=academic-77807-sagibbon) on Microsoft Learn
+   - Explore [building responsive websites](https://learn.microsoft.com/training/modules/build-simple-website/?WT.mc_id=academic-77807-sagibbon) on Microsoft Learn
    - Understand how HTML integrates with CSS and JavaScript
    - Learn about web performance and SEO best practices
 
@@ -561,6 +568,7 @@ timeline
                             : Cross-browser compatibility
                             : HTML specification updates
 ```
+
 ### 🛠️ Your HTML Toolkit Summary
 
 After completing this lesson, you now have:
@@ -583,5 +591,5 @@ After completing this lesson, you now have:
 
 <!-- CO-OP TRANSLATOR DISCLAIMER START -->
 **Disclaimer**:
-This document has been translated using the AI translation service [Co-op Translator](https://github.com/Azure/co-op-translator). While we strive for accuracy, please be aware that automated translations may contain errors or inaccuracies. The original document in its native language should be considered the authoritative source. For critical information, professional human translation is recommended. We are not liable for any misunderstandings or misinterpretations arising from the use of this translation.
+This document has been translated using AI translation service [Co-op Translator](https://github.com/Azure/co-op-translator). While we strive for accuracy, please be aware that automated translations may contain errors or inaccuracies. The original document in its native language should be considered the authoritative source. For critical information, professional human translation is recommended. We are not liable for any misunderstandings or misinterpretations arising from the use of this translation.
 <!-- CO-OP TRANSLATOR DISCLAIMER END -->

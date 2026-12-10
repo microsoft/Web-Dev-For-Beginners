@@ -16,6 +16,7 @@ journey
       Enhance user experience: 5: Student
       Ensure data integrity: 5: Student
 ```
+
 ## Pre-Lecture Quiz
 
 [Pre-lecture quiz](https://ff-quizzes.netlify.app/web/quiz/43)
@@ -57,6 +58,7 @@ mindmap
       Form Data API
       Promise Handling
 ```
+
 ## Prerequisites
 
 Before we start building forms, let's make sure you've got everything set up correctly. This lesson picks up right where we left off in the previous one, so if you skipped ahead, you might want to go back and get the basics working first.
@@ -186,6 +188,7 @@ graph TD
     D --> H[Clear error messaging]
     E --> I[Better search ranking]
 ```
+
 **What proper labels accomplish:**
 - **Enables** screen readers to announce form fields clearly
 - **Expands** the clickable area (clicking the label focuses the input)
@@ -301,6 +304,7 @@ graph TD
     D --> I[Large data capacity]
     D --> J[More secure]
 ```
+
 **Understanding the differences:**
 
 | Method | Use Case | Data Location | Security Level | Size Limit |
@@ -386,6 +390,7 @@ sequenceDiagram
     
     Note over User,SPA: No page reload!
 ```
+
 **Benefits of JavaScript form handling:**
 - **Maintains** application state and user context
 - **Provides** instant feedback and loading indicators
@@ -458,7 +463,7 @@ const formData = new FormData(registerForm);
 // FormData automatically captures:
 // {
 //   "user": "john_doe",
-//   "currency": "$",
+//   "currency": "$", 
 //   "description": "Personal account",
 //   "balance": "100"
 // }
@@ -513,6 +518,7 @@ sequenceDiagram
     Fetch-->>JS: await response
     JS->>JS: Process data
 ```
+
 **What this modern implementation accomplishes:**
 - **Uses** `async/await` for readable asynchronous code
 - **Includes** proper error handling with try/catch blocks
@@ -651,6 +657,7 @@ graph TD
     C -->|Invalid| H[Custom Error Display]
     E -->|Invalid| I[Server Error Response]
 ```
+
 **Multi-layer validation strategy:**
 - **HTML5 validation**: Immediate browser-based checks
 - **JavaScript validation**: Custom logic and user experience
@@ -798,6 +805,7 @@ graph LR
     A -.-> I[Both Required]
     E -.-> I
 ```
+
 **Why you need both layers:**
 - **Client-side validation**: Provides immediate feedback and improves user experience
 - **Server-side validation**: Ensures security and handles complex business rules
@@ -877,6 +885,7 @@ timeline
                                : Performance optimization
                                : Security best practices
 ```
+
 ### 🛠️ Your Form Development Toolkit Summary
 
 After completing this lesson, you now have mastered:
@@ -925,6 +934,7 @@ After completing this lesson, you now have mastered:
 Use the Agent mode to complete the following challenge:
 
 **Description:** Enhance the registration form with comprehensive client-side validation and user feedback. This challenge will help you practice form validation, error handling, and improving user experience with interactive feedback.
+
 **Prompt:** Create a complete form validation system for the registration form that includes: 1) Real-time validation feedback for each field as the user types, 2) Custom validation messages that appear below each input field, 3) A password confirmation field with matching validation, 4) Visual indicators (like green checkmarks for valid fields and red warnings for invalid ones), 5) A submit button that only becomes enabled when all validations pass. Use HTML5 validation attributes, CSS for styling the validation states, and JavaScript for the interactive behavior.
 
 Learn more about [agent mode](https://code.visualstudio.com/blogs/2025/02/24/introducing-copilot-agent-mode) here.
@@ -943,7 +953,7 @@ Here's an example of what the final login page can look like after a bit of styl
 
 ## Review & Self Study
 
-Developers have gotten very creative about their form building efforts, especially regarding validation strategies. Learn about different form flows by looking through [CodePen](https://codepen.io/); can you find some interesting and inspiring forms?
+Developers have gotten very creative about their form building efforts, especially regarding validation strategies. Learn about different form flows by looking through [CodePen](https://codepen.io); can you find some interesting and inspiring forms?
 
 ## Assignment
 
@@ -953,5 +963,5 @@ Developers have gotten very creative about their form building efforts, especial
 
 <!-- CO-OP TRANSLATOR DISCLAIMER START -->
 **Disclaimer**:
-This document has been translated using the AI translation service [Co-op Translator](https://github.com/Azure/co-op-translator). While we strive for accuracy, please note that automated translations may contain errors or inaccuracies. The original document in its native language should be considered the authoritative source. For critical information, professional human translation is recommended. We are not responsible for any misunderstandings or misinterpretations resulting from the use of this translation.
+This document has been translated using AI translation service [Co-op Translator](https://github.com/Azure/co-op-translator). While we strive for accuracy, please be aware that automated translations may contain errors or inaccuracies. The original document in its native language should be considered the authoritative source. For critical information, professional human translation is recommended. We are not liable for any misunderstandings or misinterpretations arising from the use of this translation.
 <!-- CO-OP TRANSLATOR DISCLAIMER END -->

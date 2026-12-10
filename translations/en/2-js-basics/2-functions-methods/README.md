@@ -19,8 +19,9 @@ journey
       Anonymous Functions: 4: You
       Higher-Order Functions: 5: You
 ```
+
 ## Pre-Lecture Quiz
-[Pre-lecture quiz](https://ff-quizzes.netlify.app)
+[Pre-lecture quiz](https://ff-quizzes.netlify.app/web/quiz/9)
 
 Writing the same code repeatedly is one of programming's most common frustrations. Functions solve this problem by letting you package code into reusable blocks. Think of functions like the standardized parts that made Henry Ford's assembly line revolutionary – once you create a reliable component, you can use it wherever needed without rebuilding from scratch.
 
@@ -32,7 +33,7 @@ In this lesson, you'll learn how to create your own functions, pass information 
 
 > 🎥 Click the image above for a video about methods and functions.
 
-> You can take this lesson on [Microsoft Learn](https://docs.microsoft.com/learn/modules/web-development-101-functions/?WT.mc_id=academic-77807-sagibbon)!
+> You can take this lesson on [Microsoft Learn](https://learn.microsoft.com/training/modules/web-development-101-functions/?WT.mc_id=academic-77807-sagibbon)!
 
 ```mermaid
 mindmap
@@ -66,6 +67,7 @@ mindmap
         No name needed
         Inline definition
 ```
+
 ## Functions
 
 A function is a self-contained block of code that performs a specific task. It encapsulates logic that you can execute whenever needed.
@@ -132,6 +134,7 @@ flowchart TD
     style E fill:#e8f5e8
     style F fill:#fff3e0
 ```
+
 > **Note:** You've been using **methods** throughout these lessons. `console.log()` is a method – essentially a function that belongs to the `console` object. The key difference is that methods are attached to objects, while functions stand independently. Many developers use these terms interchangeably in casual conversation.
 
 ### Function best practices
@@ -200,6 +203,7 @@ flowchart LR
     style D fill:#fff3e0
     style E fill:#f3e5f5
 ```
+
 ## Default values
 
 What if we want to make some parameters optional? That's where default values come in handy!
@@ -252,6 +256,7 @@ stateDiagram-v2
         Backwards compatible
     end note
 ```
+
 > **Pro tip**: Default parameters make your functions more user-friendly. Users can get started quickly with sensible defaults, but still customize when needed!
 
 ## Return values
@@ -308,6 +313,7 @@ flowchart TD
     style D fill:#ffebee
     style I fill:#e3f2fd
 ```
+
 ### 🔄 **Return Values Check: Getting Results Back**
 
 **Evaluate your return value understanding:**
@@ -323,6 +329,7 @@ pie title "Common Return Value Types"
     "Booleans" : 15
     "Arrays" : 10
 ```
+
 > **Key insight**: Functions that return values are more versatile because the caller decides what to do with the result. This makes your code more modular and reusable!
 
 ## Functions as parameters for functions
@@ -405,6 +412,7 @@ flowchart LR
     style D fill:#f3e5f5
     style E fill:#e0f2f1
 ```
+
 ### When to use each strategy
 
 When should you use each approach? A practical guideline: if you'll use the function multiple times, give it a name and define it separately. If it's for one specific use, consider an anonymous function. Both arrow functions and traditional syntax are valid choices, though arrow functions are prevalent in modern JavaScript codebases.
@@ -432,6 +440,7 @@ quadrantChart
     Class Methods: [0.8, 0.7]
     Mathematical Operations: [0.4, 0.6]
 ```
+
 > **Modern trend**: Arrow functions are becoming the default choice for many developers because of their concise syntax, but traditional functions still have their place!
 
 ---
@@ -458,7 +467,7 @@ Use the Agent mode to complete the following challenge:
 Learn more about [agent mode](https://code.visualstudio.com/blogs/2025/02/24/introducing-copilot-agent-mode) here.
 
 ## Post-Lecture Quiz
-[Post-lecture quiz](https://ff-quizzes.netlify.app)
+[Post-lecture quiz](https://ff-quizzes.netlify.app/web/quiz/10)
 
 ## Review & Self Study
 
@@ -507,6 +516,7 @@ graph TD
     style E fill:#e0f2f1
     style F fill:#fce4ec
 ```
+
 ---
 
 ## 🚀 Your JavaScript Functions Mastery Timeline
@@ -564,6 +574,7 @@ journey
       Advanced Patterns: 5: You
       Teaching Others: 5: You
 ```
+
 > 🎉 **You've mastered one of programming's most powerful concepts!** Functions are the building blocks of larger programs. Every application you'll ever build will use functions to organize, reuse, and structure code. You now understand how to package logic into reusable components, making you a more efficient and effective programmer. Welcome to the world of modular programming! 🚀
 
 ---

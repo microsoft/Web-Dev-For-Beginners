@@ -19,6 +19,7 @@ journey
       Real-world Examples: 5: You
       Best Practices: 5: You
 ```
+
 Data types are one of the fundamental concepts in JavaScript that you'll encounter in every program you write. Think of data types like the filing system used by ancient librarians in Alexandria – they had specific places for scrolls containing poetry, mathematics, and historical records. JavaScript organizes information in a similar way with different categories for different kinds of data.
 
 In this lesson, we'll explore the core data types that make JavaScript work. You'll learn how to handle numbers, text, true/false values, and understand why choosing the correct type is essential for your programs. These concepts might seem abstract at first, but with practice, they'll become second nature.
@@ -26,11 +27,11 @@ In this lesson, we'll explore the core data types that make JavaScript work. You
 Understanding data types will make everything else in JavaScript much clearer. Just as architects need to understand different building materials before constructing a cathedral, these fundamentals will support everything you build going forward.
 
 ## Pre-Lecture Quiz
-[Pre-lecture quiz](https://ff-quizzes.netlify.app/web/)
+[Pre-lecture quiz](https://ff-quizzes.netlify.app/web/quiz/7)
 
 This lesson covers the basics of JavaScript, the language that provides interactivity on the web.
 
-> You can take this lesson on [Microsoft Learn](https://docs.microsoft.com/learn/modules/web-development-101-variables/?WT.mc_id=academic-77807-sagibbon)!
+> You can take this lesson on [Microsoft Learn](https://learn.microsoft.com/training/modules/web-development-101-variables/?WT.mc_id=academic-77807-sagibbon)!
 
 [![Variables](https://img.youtube.com/vi/JNIXfGiDWM8/0.jpg)](https://youtube.com/watch?v=JNIXfGiDWM8 "Variables in JavaScript")
 
@@ -71,6 +72,7 @@ mindmap
         implicit
         explicit
 ```
+
 ## Variables
 
 Variables are fundamental building blocks in programming. Like the labeled jars that medieval alchemists used to store different substances, variables let you store information and give it a descriptive name so you can reference it later. Need to remember someone's age? Store it in a variable called `age`. Want to track a user's name? Keep it in a variable called `userName`.
@@ -159,6 +161,7 @@ stateDiagram-v2
         the value 123
     end note
 ```
+
 > **Quick tip**: Think of variables as labeled storage boxes. You create the box (`let`), put something in it (`=`), and can later replace the contents if needed!
 
 ## Constants
@@ -246,7 +249,7 @@ let myVariable = 123;
 - You can perform mathematical operations with these variables
 - No explicit type declaration is required
 
-Variables can store all types of numbers, including decimals or negative numbers. Numbers also can be used with arithmetic operators, covered in the [next section](../../../../2-js-basics/1-data-types).
+Variables can store all types of numbers, including decimals or negative numbers. Numbers also can be used with arithmetic operators, covered in the [next section](#arithmetic-operators).
 
 ```mermaid
 flowchart LR
@@ -269,6 +272,7 @@ flowchart LR
     style E fill:#e0f2f1
     style F fill:#fce4ec
 ```
+
 ### Arithmetic Operators
 
 Arithmetic operators allow you to perform mathematical calculations in JavaScript. These operators follow the same principles mathematicians have used for centuries – the same symbols that appeared in the works of scholars like Al-Khwarizmi, who developed algebraic notation.
@@ -302,6 +306,7 @@ pie title "JavaScript Number Operations Usage"
     "Division (/)" : 15
     "Remainder (%)" : 10
 ```
+
 > **Real-world insight**: The remainder operator (%) is super useful for checking if numbers are even/odd, creating patterns, or cycling through arrays!
 
 ### Strings
@@ -349,6 +354,7 @@ flowchart TD
     style D fill:#e8f5e8
     style G fill:#e8f5e8
 ```
+
 ### Formatting Strings
 
 String manipulation allows you to combine text elements, incorporate variables, and create dynamic content that responds to program state. This technique enables you to construct text programmatically.
@@ -422,6 +428,7 @@ stateDiagram-v2
         Cleaner & more readable
     end note
 ```
+
 > **Pro tip**: Template literals are generally preferred for complex string building because they're more readable and handle multi-line strings beautifully!
 
 ### Booleans
@@ -430,7 +437,7 @@ Booleans represent the simplest form of data: they can only hold one of two valu
 
 Despite their simplicity, booleans are essential for program logic. They enable your code to make decisions based on conditions – whether a user is logged in, if a button was clicked, or if certain criteria are met.
 
-Booleans can be only two values: `true` or `false`. Booleans can help make decisions on which lines of code should run when certain conditions are met. In many cases, [operators](../../../../2-js-basics/1-data-types) assist with setting the value of a Boolean and you will often notice and write variables being initialized or their values being updated with an operator.
+Booleans can be only two values: `true` or `false`. Booleans can help make decisions on which lines of code should run when certain conditions are met. In many cases, [operators](#arithmetic-operators) assist with setting the value of a Boolean and you will often notice and write variables being initialized or their values being updated with an operator.
 
 ```javascript
 let myTrueBool = true;
@@ -467,6 +474,7 @@ flowchart LR
     style D fill:#e3f2fd
     style E fill:#fff3e0
 ```
+
 ### 🎯 **Boolean Logic Check: Decision Making Skills**
 
 **Test your boolean understanding:**
@@ -481,6 +489,7 @@ pie title "Common Boolean Use Cases"
     "Feature Toggles" : 20
     "Validation" : 15
 ```
+
 > **Remember**: In JavaScript, only 6 values are falsy: `false`, `0`, `""`, `null`, `undefined`, and `NaN`. Everything else is truthy!
 
 ---
@@ -518,6 +527,7 @@ graph TD
     style E fill:#e0f2f1
     style F fill:#fce4ec
 ```
+
 ## GitHub Copilot Agent Challenge 🚀
 
 Use the Agent mode to complete the following challenge:
@@ -535,7 +545,7 @@ JavaScript has some behaviors that can catch developers off guard. Here's a clas
 This represents one of many JavaScript behaviors worth understanding. Familiarity with these quirks will help you write more reliable code and debug issues more effectively.
 
 ## Post-Lecture Quiz
-[Post-lecture quiz](https://ff-quizzes.netlify.app)
+[Post-lecture quiz](https://ff-quizzes.netlify.app/web/quiz/8)
 
 ## Review & Self Study
 
@@ -600,11 +610,12 @@ journey
       Teaching Others: 5: You
       Real Projects: 5: You
 ```
+
 > 💡 **You've built the foundation!** Understanding data types is like learning the alphabet before writing stories. Every JavaScript program you'll ever write will use these fundamental concepts. You now have the building blocks to create interactive websites, dynamic applications, and solve real-world problems with code. Welcome to the wonderful world of JavaScript! 🎉
 
 ---
 
 <!-- CO-OP TRANSLATOR DISCLAIMER START -->
 **Disclaimer**:
-This document has been translated using the AI translation service [Co-op Translator](https://github.com/Azure/co-op-translator). While we strive for accuracy, please be aware that automated translations may contain errors or inaccuracies. The original document in its native language should be considered the authoritative source. For critical information, professional human translation is recommended. We are not liable for any misunderstandings or misinterpretations arising from the use of this translation.
+This document has been translated using AI translation service [Co-op Translator](https://github.com/Azure/co-op-translator). While we strive for accuracy, please be aware that automated translations may contain errors or inaccuracies. The original document in its native language should be considered the authoritative source. For critical information, professional human translation is recommended. We are not liable for any misunderstandings or misinterpretations arising from the use of this translation.
 <!-- CO-OP TRANSLATOR DISCLAIMER END -->

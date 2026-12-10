@@ -1,38 +1,38 @@
-# Pratique des Types de Données : Panier d’Achat E-commerce
+# Pratique des types de données : panier d’achat en ligne
 
 ## Instructions
 
-Imaginez que vous développez un système moderne de panier d’achat e-commerce. Cet exercice vous aidera à comprendre comment différents types de données JavaScript travaillent ensemble pour créer des applications réelles.
+Imaginez que vous construisez un système moderne de panier d’achat en ligne. Ce devoir vous aidera à comprendre comment les différents types de données JavaScript fonctionnent ensemble pour créer des applications du monde réel.
 
-### Votre Tâche
+### Votre tâche
 
-Réalisez une analyse approfondie de la manière dont vous utiliseriez les types de données JavaScript dans une application de panier d’achat. Pour chacun des sept types primitifs et des objets, vous devez :
+Créez une analyse complète de la façon dont vous utiliseriez les types de données JavaScript dans une application de panier d’achat. Pour chacun des sept types de données primitifs et des objets, vous devez :
 
-1. **Identifier** le type de donnée et son objectif
-2. **Expliquer** pourquoi ce type de donnée est le meilleur choix pour des fonctionnalités spécifiques du panier d’achat
-3. **Fournir** des exemples de code réalistes montrant le type de donnée en action
-4. **Décrire** comment ce type de donnée interagit avec d’autres parties du panier d’achat
+1. **Identifier** le type de données et son objectif
+2. **Expliquer** pourquoi ce type de données est le meilleur choix pour certaines fonctionnalités spécifiques du panier d’achat
+3. **Fournir** des exemples de code réalistes montrant ce type de données en action
+4. **Décrire** comment ce type de données interagit avec les autres parties du panier d’achat
 
-### Types de Données à Couvrir
+### Types de données à traiter obligatoirement
 
-**Types de Données Primitifs :**
-- **String** : Noms de produits, descriptions, informations utilisateur
-- **Number** : Prix, quantités, calculs de taxes
-- **Boolean** : Disponibilité des articles, préférences utilisateur, statut du panier
-- **Null** : Valeurs intentionnellement vides (comme les codes de réduction absents)
-- **Undefined** : Valeurs non initialisées ou données manquantes
-- **Symbol** : Identifiants uniques (usage avancé)
-- **BigInt** : Calculs financiers importants (usage avancé)
+**Types de données primitifs :**
+- **String** : noms de produits, descriptions, informations utilisateur
+- **Number** : prix, quantités, calculs des taxes
+- **Boolean** : disponibilité des articles, préférences utilisateur, état du panier
+- **Null** : valeurs intentionnellement vides (comme les codes de réduction manquants)
+- **Undefined** : valeurs non initialisées ou données manquantes
+- **Symbol** : identifiants uniques (utilisation avancée)
+- **BigInt** : calculs financiers de grande ampleur (utilisation avancée)
 
-**Types de Référence :**
-- **Object** : Détails produits, profils utilisateur, contenu du panier
-- **Array** : Liste de produits, historique des commandes, catégories
+**Types de référence :**
+- **Object** : détails des produits, profils utilisateur, contenu du panier
+- **Array** : liste de produits, historique des commandes, catégories
 
-### Format d’Exemple pour Chaque Type de Donnée
+### Format d’exemple pour chaque type de données
 
-Pour chaque type de donnée, structurez votre réponse ainsi :
+Pour chaque type de données, structurez votre réponse comme suit :
 
-```markdown
+````markdown
 ## [Data Type Name]
 
 **Purpose in Shopping Cart:** [Explain what this data type does]
@@ -44,51 +44,51 @@ Pour chaque type de donnée, structurez votre réponse ainsi :
 // Your realistic code example here
 ```
 
-**Utilisation en pratique :** [Décrivez comment cela fonctionnerait en pratique]
+**Real-world Usage:** [Describe how this would work in practice]
 
-**Interactions :** [Expliquez comment ce type de donnée fonctionne avec les autres]
-```
+**Interactions:** [Explain how this data type works with others]
+````
 
-### Bonus Challenges
+### Défis bonus
 
-1. **Type Coercion**: Show an example where JavaScript automatically converts between data types in your shopping cart (e.g., string "5" + number 10)
+1. **Conversion de types** : montrez un exemple où JavaScript convertit automatiquement des types de données dans votre panier d’achat (par exemple, la chaîne de caractères "5" + le nombre 10)
 
-2. **Data Validation**: Demonstrate how you would check if user input is the correct data type before processing
+2. **Validation des données** : montrez comment vous vérifieriez que l’entrée utilisateur est du bon type de données avant de la traiter
 
-3. **Performance Considerations**: Explain when you might choose one data type over another for performance reasons
+3. **Considérations sur les performances** : expliquez quand vous pourriez choisir un type de données plutôt qu’un autre pour des raisons de performance
 
-### Submission Guidelines
+### Consignes de remise
 
-- Create a markdown document with clear headings for each data type
-- Include working JavaScript code examples
-- Use realistic e-commerce scenarios in your examples
-- Explain your reasoning clearly for beginners to understand
-- Test your code examples to ensure they work correctly
+- Créez un document Markdown avec des titres clairs pour chaque type de données
+- Incluez des exemples de code JavaScript fonctionnels
+- Utilisez des scénarios réalistes de commerce en ligne dans vos exemples
+- Expliquez clairement votre raisonnement afin que les débutants puissent le comprendre
+- Testez vos exemples de code pour vous assurer qu’ils fonctionnent correctement
 
-## Rubric
+## Barème
 
-| Criteria | Exemplary (90-100%) | Proficient (80-89%) | Developing (70-79%) | Needs Improvement (Below 70%) |
+| Critères | Excellent (90-100 %) | Compétent (80-89 %) | En développement (70-79 %) | À améliorer (moins de 70 %) |
 |----------|---------------------|---------------------|---------------------|------------------------------|
-| **Data Type Coverage** | All 7 primitive types and objects/arrays covered with detailed explanations | 6-7 data types covered with good explanations | 4-5 data types covered with basic explanations | Fewer than 4 data types or minimal explanations |
-| **Code Examples** | All examples are realistic, working, and well-commented | Most examples work and are relevant to e-commerce | Some examples work but may be generic | Code examples are incomplete or non-functional |
-| **Real-world Application** | Clearly connects each data type to practical shopping cart features | Good connection to e-commerce scenarios | Some connection to shopping cart context | Limited real-world application demonstrated |
-| **Technical Accuracy** | All technical information is correct and demonstrates deep understanding | Most technical information is accurate | Generally accurate with minor errors | Contains significant technical errors |
-| **Communication** | Explanations are clear, beginner-friendly, and well-organized | Good explanations that are mostly clear | Explanations are understandable but may lack clarity | Explanations are unclear or poorly organized |
-| **Bonus Elements** | Includes multiple bonus challenges with excellent execution | Includes one or more bonus challenges well done | Attempts bonus challenges with mixed success | No bonus challenges attempted |
+| **Couverture des types de données** | Les 7 types primitifs et les objets/tableaux sont couverts avec des explications détaillées | 6 à 7 types de données sont couverts avec de bonnes explications | 4 à 5 types de données sont couverts avec des explications élémentaires | Moins de 4 types de données ou explications minimales |
+| **Exemples de code** | Tous les exemples sont réalistes, fonctionnels et bien commentés | La plupart des exemples fonctionnent et sont pertinents pour le commerce en ligne | Certains exemples fonctionnent, mais peuvent être génériques | Les exemples de code sont incomplets ou ne fonctionnent pas |
+| **Application au monde réel** | Chaque type de données est clairement associé à des fonctionnalités pratiques de panier d’achat | Bonne association avec des scénarios de commerce en ligne | Certaines associations avec le contexte du panier d’achat | Application limitée au monde réel démontrée |
+| **Exactitude technique** | Toutes les informations techniques sont correctes et témoignent d’une compréhension approfondie | La plupart des informations techniques sont exactes | Généralement exact, avec de légères erreurs | Contient des erreurs techniques importantes |
+| **Communication** | Les explications sont claires, adaptées aux débutants et bien organisées | Bonnes explications, généralement claires | Les explications sont compréhensibles, mais peuvent manquer de clarté | Les explications sont obscures ou mal organisées |
+| **Éléments bonus** | Plusieurs défis bonus sont inclus et remarquablement réussis | Un ou plusieurs défis bonus sont inclus et bien réussis | Les défis bonus sont tentés avec des résultats mitigés | Aucun défi bonus tenté |
 
-### Learning Objectives
+### Objectifs d’apprentissage
 
-By completing this assignment, you will:
-- ✅ **Understand** the seven JavaScript primitive data types and their uses
-- ✅ **Apply** data types to real-world programming scenarios
-- ✅ **Analyze** when to choose specific data types for different purposes
-- ✅ **Create** working code examples that demonstrate data type usage
-- ✅ **Explain** technical concepts in beginner-friendly language
-- ✅ **Connect** fundamental programming concepts to practical applications
+En terminant ce devoir, vous pourrez :
+- ✅ **Comprendre** les sept types de données primitifs de JavaScript et leurs usages
+- ✅ **Appliquer** les types de données à des situations de programmation du monde réel
+- ✅ **Analyser** le moment où choisir des types de données spécifiques selon différents objectifs
+- ✅ **Créer** des exemples de code fonctionnels qui illustrent l’utilisation des types de données
+- ✅ **Expliquer** des concepts techniques dans un langage adapté aux débutants
+- ✅ **Relier** les concepts fondamentaux de programmation aux applications pratiques
 
 ---
 
 <!-- CO-OP TRANSLATOR DISCLAIMER START -->
-**Avertissement** :  
-Ce document a été traduit à l’aide du service de traduction automatique [Co-op Translator](https://github.com/Azure/co-op-translator). Bien que nous fassions de notre mieux pour garantir l’exactitude, veuillez noter que les traductions automatiques peuvent contenir des erreurs ou des inexactitudes. Le document original dans sa langue d’origine doit être considéré comme la source faisant foi. Pour les informations critiques, une traduction professionnelle réalisée par un humain est recommandée. Nous déclinons toute responsabilité en cas de malentendus ou de mauvaises interprétations résultant de l’utilisation de cette traduction.
+**Avertissement** :
+Ce document a été traduit à l'aide du service de traduction automatique [Co-op Translator](https://github.com/Azure/co-op-translator). Bien que nous nous efforçions d'assurer l'exactitude, veuillez noter que les traductions automatisées peuvent contenir des erreurs ou des inexactitudes. Le document original dans sa langue native doit être considéré comme la source faisant autorité. Pour les informations critiques, il est recommandé de recourir à une traduction professionnelle réalisée par un humain. Nous ne saurions être tenus responsables des malentendus ou erreurs d'interprétation découlant de l'utilisation de cette traduction.
 <!-- CO-OP TRANSLATOR DISCLAIMER END -->

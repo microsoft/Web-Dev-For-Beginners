@@ -1,79 +1,81 @@
-# Browser Extension Project Part 1: Todo sobre Navegadores
+# Proyecto de extensión del navegador, parte 1: Todo sobre los navegadores
 
 ```mermaid
 journey
-    title Tu viaje de desarrollo de extensiones de navegador
-    section Fundación
+    title Your Browser Extension Development Journey
+    section Foundation
       Understand browsers: 3: Student
       Learn extension types: 4: Student
       Setup development: 4: Student
-    section Desarrollo
+    section Development
       Build interface: 4: Student
       Add functionality: 5: Student
       Handle data: 5: Student
-    section Integración
+    section Integration
       Test in browser: 5: Student
       Debug issues: 4: Student
       Polish experience: 5: Student
 ```
-![Browser sketchnote](../../../../translated_images/es/browser.60317c9be8b7f84a.webp)
-> Sketchnote por [Wassim Chegham](https://dev.to/wassimchegham/ever-wondered-what-happens-when-you-type-in-a-url-in-an-address-bar-in-a-browser-3dob)
 
-## Pre-Lecture Quiz
+![Apunte visual sobre navegadores](../../../../translated_images/es/browser.60317c9be8b7f84a.webp)
+> Apunte visual de [Wassim Chegham](https://dev.to/wassimchegham/ever-wondered-what-happens-when-you-type-in-a-url-in-an-address-bar-in-a-browser-3dob)
 
-[Pre-lecture quiz](https://ff-quizzes.netlify.app/web/quiz/23)
+## Cuestionario previo a la lección
+
+[Cuestionario previo a la lección](https://ff-quizzes.netlify.app/web/quiz/23)
 
 ### Introducción
 
-Las extensiones de navegador son mini-aplicaciones que mejoran tu experiencia de navegación web. Al igual que la visión original de Tim Berners-Lee de una web interactiva, las extensiones amplían las capacidades del navegador más allá de la simple visualización de documentos. Desde gestores de contraseñas que mantienen tus cuentas seguras hasta selectores de colores que ayudan a diseñadores a obtener tonos perfectos, las extensiones resuelven desafíos cotidianos de navegación.
+Las extensiones de navegador son miniaplicaciones que mejoran tu experiencia de navegación web. Al igual que la visión original de Tim Berners-Lee de una web interactiva, las extensiones amplían las capacidades del navegador más allá de la simple visualización de documentos. Desde administradores de contraseñas que mantienen seguras tus cuentas hasta selectores de color que ayudan a los diseñadores a encontrar los tonos perfectos, las extensiones resuelven desafíos cotidianos de navegación.
 
-Antes de construir tu primera extensión, entendamos cómo funcionan los navegadores. Igual que Alexander Graham Bell necesitó entender la transmisión del sonido antes de inventar el teléfono, conocer los fundamentos del navegador te ayudará a crear extensiones que se integren perfectamente con los sistemas existentes del navegador.
+Antes de crear tu primera extensión, entendamos cómo funcionan los navegadores. Así como Alexander Graham Bell necesitó entender la transmisión del sonido antes de inventar el teléfono, conocer los fundamentos de los navegadores te ayudará a crear extensiones que se integren a la perfección con los sistemas existentes del navegador.
 
-Al final de esta lección, comprenderás la arquitectura del navegador y habrás empezado a construir tu primera extensión.
+Al final de esta lección, entenderás la arquitectura de los navegadores y habrás comenzado a crear tu primera extensión.
 
 ```mermaid
 mindmap
-  root((Arquitectura del Navegador))
+  root((Browser Architecture))
     Core Components
       Rendering Engine
       JavaScript Engine
       Network Stack
       Storage APIs
     User Interface
-      Barra de Direcciones
-      Gestión de Pestañas
-      Marcadores
-      Iconos de Extensiones
+      Address Bar
+      Tab Management
+      Bookmarks
+      Extension Icons
     Extension System
-      Archivos de Manifiesto
-      Scripts de Contenido
-      Páginas en Segundo Plano
-      Ventanas Emergentes
+      Manifest Files
+      Content Scripts
+      Background Pages
+      Popup Windows
     Security Model
-      Política del Mismo Origen
-      API de Permisos
-      Seguridad de Contenido
-      Mundos Aislados
+      Same-Origin Policy
+      Permissions API
+      Content Security
+      Isolated Worlds
     Development Tools
-      Integración de DevTools
-      Consola de Depuración
-      Monitor de Rendimiento
-      Inspector de Extensiones
+      DevTools Integration
+      Debug Console
+      Performance Monitor
+      Extension Inspector
 ```
-## Entendiendo los Navegadores Web
 
-Un navegador web es esencialmente un intérprete sofisticado de documentos. Cuando escribes “google.com” en la barra de direcciones, el navegador realiza una compleja serie de operaciones: solicita contenido a servidores alrededor del mundo, luego analiza y renderiza ese código en las páginas web interactivas que ves.
+## Cómo entender los navegadores web
 
-Este proceso refleja cómo se diseñó el primer navegador web, WorldWideWeb, por Tim Berners-Lee en 1990 para hacer accesibles los documentos hipervinculados a todos.
+Un navegador web es, en esencia, un sofisticado intérprete de documentos. Cuando escribes "google.com" en la barra de direcciones, el navegador realiza una compleja serie de operaciones: solicita contenido a servidores de todo el mundo y luego analiza y representa ese código como las páginas web interactivas que ves.
+
+Este proceso refleja la forma en que Tim Berners-Lee diseñó en 1990 el primer navegador web, WorldWideWeb, para que los documentos con hipervínculos fueran accesibles para todos.
 
 ✅ **Un poco de historia**: El primer navegador se llamó 'WorldWideWeb' y fue creado por Sir Timothy Berners-Lee en 1990.
 
-![early browsers](../../../../translated_images/es/earlybrowsers.d984b711cdf3a42d.webp)
-> Algunos navegadores tempranos, vía [Karen McGrane](https://www.slideshare.net/KMcGrane/week-4-ixd-history-personal-computing)
+![navegadores antiguos](../../../../translated_images/es/earlybrowsers.d984b711cdf3a42d.webp)
+> Algunos navegadores antiguos, vía [Karen McGrane](https://www.slideshare.net/KMcGrane/week-4-ixd-history-personal-computing)
 
-### Cómo los Navegadores Procesan Contenido Web
+### Cómo procesan los navegadores el contenido web
 
-El proceso entre ingresar una URL y ver una página web involucra varios pasos coordinados que suceden en segundos:
+El proceso entre introducir una URL y ver una página web implica varios pasos coordinados que ocurren en cuestión de segundos:
 
 ```mermaid
 sequenceDiagram
@@ -83,72 +85,73 @@ sequenceDiagram
     participant DNS
     participant Server
     
-    User->>Browser: Escribe URL y presiona Enter
-    Browser->>Extension: Dispara evento beforeRequest
-    Extension->>Extension: Verifica si la URL necesita modificación
-    Browser->>DNS: Busca dirección IP del servidor
-    DNS->>Browser: Retorna dirección IP
-    Browser->>Server: Solicita contenido de la página web
-    Server->>Browser: Envía HTML, CSS y JavaScript
-    Browser->>Extension: Dispara evento beforeResponse
-    Extension->>Extension: Modifica contenido si es necesario
-    Browser->>User: Renderiza página web completa
-    Extension->>User: Muestra actualizaciones de la UI de la extensión
+    User->>Browser: Types URL and presses Enter
+    Browser->>Extension: Trigger beforeRequest event
+    Extension->>Extension: Check if URL needs modification
+    Browser->>DNS: Looks up server IP address
+    DNS->>Browser: Returns IP address
+    Browser->>Server: Requests web page content
+    Server->>Browser: Sends HTML, CSS, and JavaScript
+    Browser->>Extension: Trigger beforeResponse event
+    Extension->>Extension: Modify content if needed
+    Browser->>User: Renders complete web page
+    Extension->>User: Show extension UI updates
 ```
-**Esto es lo que este proceso realiza:**
-- **Traduce** la URL legible por humanos en una dirección IP de servidor mediante búsqueda DNS
-- **Establece** una conexión segura con el servidor web usando protocolos HTTP o HTTPS
-- **Solicita** el contenido específico de la página web al servidor
-- **Recibe** el marcado HTML, el estilo CSS y el código JavaScript del servidor
-- **Renderiza** todo el contenido en la página web interactiva que ves
 
-### Características Principales del Navegador
+**Esto es lo que logra este proceso:**
+- **Traduce** la URL legible para los humanos a una dirección IP del servidor mediante una búsqueda DNS
+- **Establece** una conexión segura con el servidor web mediante los protocolos HTTP o HTTPS
+- **Solicita** al servidor el contenido específico de la página web
+- **Recibe** del servidor el marcado HTML, los estilos CSS y el código JavaScript
+- **Representa** todo el contenido en la página web interactiva que ves
 
-Los navegadores modernos ofrecen numerosas características que los desarrolladores de extensiones pueden aprovechar:
+### Funciones principales del navegador
 
-| Característica | Propósito | Oportunidades para Extensiones |
+Los navegadores modernos ofrecen numerosas funciones que los desarrolladores de extensiones pueden aprovechar:
+
+| Función | Propósito | Oportunidades para extensiones |
 |---------|---------|------------------------|
-| **Motor de Renderizado** | Muestra HTML, CSS y JavaScript | Modificación de contenido, inyección de estilos |
-| **Motor de JavaScript** | Ejecuta código JavaScript | Scripts personalizados, interacciones con APIs |
-| **Almacenamiento Local** | Guarda datos localmente | Preferencias de usuario, datos en caché |
-| **Pila de Red** | Maneja solicitudes web | Monitorización de solicitudes, análisis de datos |
-| **Modelo de Seguridad** | Protege a usuarios de contenido malicioso | Filtrado de contenido, mejoras de seguridad |
+| **Motor de representación** | Muestra HTML, CSS y JavaScript | Modificación del contenido, inyección de estilos |
+| **Motor de JavaScript** | Ejecuta código JavaScript | Scripts personalizados, interacciones con API |
+| **Almacenamiento local** | Guarda datos localmente | Preferencias del usuario, datos en caché |
+| **Pila de red** | Gestiona solicitudes web | Supervisión de solicitudes, análisis de datos |
+| **Modelo de seguridad** | Protege a los usuarios del contenido malicioso | Filtrado de contenido, mejoras de seguridad |
 
-**Entender estas características te ayuda a:**
-- **Identificar** dónde tu extensión puede agregar mayor valor
-- **Elegir** las APIs correctas del navegador para la funcionalidad de tu extensión
-- **Diseñar** extensiones que trabajen eficientemente con los sistemas del navegador
-- **Asegurar** que tu extensión siga las mejores prácticas de seguridad del navegador
+**Entender estas funciones te ayuda a:**
+- **Identificar** dónde puede aportar más valor tu extensión
+- **Elegir** las API del navegador adecuadas para la funcionalidad de tu extensión
+- **Diseñar** extensiones que funcionen eficazmente con los sistemas del navegador
+- **Asegurarte** de que tu extensión siga las prácticas recomendadas de seguridad del navegador
 
-### Consideraciones para Desarrollo Multi-Navegador
+### Consideraciones para el desarrollo en distintos navegadores
 
-Diferentes navegadores implementan los estándares con ligeras variaciones, similar a cómo diferentes lenguajes de programación pueden manejar el mismo algoritmo de forma distinta. Chrome, Firefox y Safari tienen características únicas que los desarrolladores deben considerar durante el desarrollo de extensiones.
+Los distintos navegadores implementan los estándares con pequeñas variaciones, de forma similar a cómo distintos lenguajes de programación pueden procesar el mismo algoritmo de maneras diferentes. Chrome, Firefox y Safari tienen características únicas que los desarrolladores deben tener en cuenta al desarrollar extensiones.
 
-> 💡 **Consejo Profesional**: Usa [caniuse.com](https://www.caniuse.com) para verificar qué tecnologías web son compatibles en diferentes navegadores. ¡Esto es invaluable al planificar las funciones de tu extensión!
+> 💡 **Consejo profesional**: Usa [caniuse.com](https://www.caniuse.com) para comprobar qué tecnologías web son compatibles con los distintos navegadores. ¡Es un recurso muy valioso a la hora de planificar las funciones de tu extensión!
 
 **Consideraciones clave para el desarrollo de extensiones:**
-- **Prueba** tu extensión en navegadores Chrome, Firefox y Edge
-- **Adáptate** a diferentes APIs de extensión y formatos de manifiesto
-- **Gestiona** características y limitaciones de rendimiento variadas
-- **Proporciona** alternativas para características específicas de navegadores que puedan no estar disponibles
+- **Prueba** tu extensión en los navegadores Chrome, Firefox y Edge
+- **Adáptate** a las distintas API de extensiones y formatos de manifiesto de los navegadores
+- **Gestiona** las diferencias en las características y limitaciones de rendimiento
+- **Proporciona** alternativas para las funciones específicas de ciertos navegadores que podrían no estar disponibles
 
-✅ **Insight Analítico**: Puedes determinar qué navegadores prefieren tus usuarios instalando paquetes de análisis en tus proyectos de desarrollo web. Estos datos te ayudan a priorizar qué navegadores soportar primero.
+✅ **Perspectiva analítica**: Puedes determinar qué navegadores prefieren tus usuarios instalando paquetes de análisis en tus proyectos de desarrollo web. Estos datos te ayudan a priorizar qué navegadores admitir primero.
 
-## Entendiendo las Extensiones de Navegador
+## Cómo entender las extensiones del navegador
 
-Las extensiones de navegador resuelven desafíos comunes de navegación web añadiendo funcionalidad directamente a la interfaz del navegador. En lugar de requerir aplicaciones separadas o flujos de trabajo complejos, las extensiones proporcionan acceso inmediato a herramientas y funciones.
+Las extensiones de navegador resuelven problemas comunes de navegación web al añadir funcionalidad directamente a la interfaz del navegador. En lugar de requerir aplicaciones separadas o flujos de trabajo complejos, las extensiones brindan acceso inmediato a herramientas y funciones.
 
-Este concepto refleja cómo los pioneros de la informática como Douglas Engelbart imaginaron aumentar las capacidades humanas con tecnología; las extensiones aumentan la funcionalidad básica de tu navegador.
+Este concepto refleja la forma en que pioneros de la informática como Douglas Engelbart imaginaron potenciar las capacidades humanas con la tecnología: las extensiones potencian la funcionalidad básica de tu navegador.
 
 ```mermaid
 quadrantChart
-    title Categorías de Extensiones del Navegador
-    x-axis Simple --> Complejo
-    y-axis Uso Personal --> Herramientas Profesionales
-    quadrant-1 Herramientas para Desarrolladores
-    quadrant-2 Soluciones Empresariales
-    quadrant-3 Utilidades Personales
-    quadrant-4 Aplicaciones de Productividad
+    title Browser Extension Categories
+    x-axis Simple --> Complex
+    y-axis Personal Use --> Professional Tools
+    quadrant-1 Developer Tools
+    quadrant-2 Enterprise Solutions
+    quadrant-3 Personal Utilities
+    quadrant-4 Productivity Apps
     
     Ad Blockers: [0.3, 0.2]
     Password Managers: [0.7, 0.3]
@@ -159,112 +162,114 @@ quadrantChart
     Time Trackers: [0.7, 0.6]
     Screenshot Tools: [0.4, 0.4]
 ```
-**Categorías populares de extensiones y sus beneficios:**
-- **Herramientas de Productividad**: Gestores de tareas, aplicaciones de notas y rastreadores de tiempo que te ayudan a mantenerte organizado
-- **Mejoras de Seguridad**: Gestores de contraseñas, bloqueadores de anuncios y herramientas de privacidad que protegen tus datos
-- **Herramientas para Desarrolladores**: Formateadores de código, selectores de color y utilidades de depuración que agilizan el desarrollo
-- **Mejoras de Contenido**: Modos de lectura, descargadores de video y herramientas para capturas de pantalla que mejoran tu experiencia web
 
-✅ **Pregunta de Reflexión**: ¿Cuáles son tus extensiones favoritas? ¿Qué tareas específicas realizan y cómo mejoran tu experiencia de navegación?
+**Categorías populares de extensiones y sus ventajas:**
+- **Herramientas de productividad**: Administradores de tareas, aplicaciones para tomar notas y rastreadores de tiempo que te ayudan a mantenerte organizado
+- **Mejoras de seguridad**: Administradores de contraseñas, bloqueadores de anuncios y herramientas de privacidad que protegen tus datos
+- **Herramientas para desarrolladores**: Formateadores de código, selectores de color y utilidades de depuración que agilizan el desarrollo
+- **Mejoras de contenido**: Modos de lectura, descargadores de videos y herramientas para capturar pantallas que mejoran tu experiencia web
 
-### 🔄 **Chequéo Pedagógico**
-**Comprensión de la Arquitectura del Navegador**: Antes de avanzar en el desarrollo de extensiones, asegúrate de que puedes:
-- ✅ Explicar cómo los navegadores procesan solicitudes web y renderizan contenido
+✅ **Pregunta de reflexión**: ¿Cuáles son tus extensiones de navegador favoritas? ¿Qué tareas específicas realizan y cómo mejoran tu experiencia de navegación?
+
+### 🔄 **Pausa de reflexión pedagógica**
+**Comprensión de la arquitectura del navegador**: Antes de pasar al desarrollo de extensiones, asegúrate de poder:
+- ✅ Explicar cómo los navegadores procesan las solicitudes web y representan el contenido
 - ✅ Identificar los componentes principales de la arquitectura del navegador
-- ✅ Entender cómo las extensiones se integran con la funcionalidad del navegador
+- ✅ Entender cómo se integran las extensiones con la funcionalidad del navegador
 - ✅ Reconocer el modelo de seguridad que protege a los usuarios
 
-**Autoevaluación Rápida**: ¿Puedes trazar el camino desde escribir una URL hasta ver una página web?
-1. La **búsqueda DNS** convierte la URL en dirección IP
-2. La **solicitud HTTP** obtiene contenido del servidor
-3. El **análisis** procesa HTML, CSS y JavaScript
-4. El **renderizado** muestra la página final
-5. Las **extensiones** pueden modificar contenido en varios pasos
+**Autoevaluación rápida**: ¿Puedes seguir el recorrido desde que escribes una URL hasta que ves una página web?
+1. **La búsqueda DNS** convierte la URL en una dirección IP
+2. **La solicitud HTTP** obtiene el contenido del servidor
+3. **El análisis** procesa HTML, CSS y JavaScript
+4. **La representación** muestra la página web final
+5. **Las extensiones** pueden modificar el contenido en varias etapas
 
-## Instalación y Gestión de Extensiones
+## Instalación y gestión de extensiones
 
-Entender el proceso de instalación de extensiones te ayuda a anticipar la experiencia del usuario cuando las personas instalen tu extensión. El proceso de instalación está estandarizado en navegadores modernos, con ligeras variaciones en el diseño de interfaz.
+Entender el proceso de instalación de extensiones te ayuda a anticipar la experiencia de los usuarios cuando instalen tu extensión. El proceso de instalación está estandarizado en los navegadores modernos, con pequeñas variaciones en el diseño de la interfaz.
 
-![screenshot of the Edge browser showing the open edge://extensions page and open settings menu](../../../../translated_images/es/install-on-edge.d68781acaf0b3d3d.webp)
+![captura de pantalla del navegador Edge que muestra la página edge://extensions abierta y el menú de configuración abierto](../../../../translated_images/es/install-on-edge.d68781acaf0b3d3d.webp)
 
-> **Importante**: Asegúrate de activar el modo desarrollador y permitir extensiones de otras tiendas al probar tus propias extensiones.
+> **Importante**: Asegúrate de activar el modo de desarrollador y permitir extensiones de otras tiendas cuando pruebes tus propias extensiones.
 
-### Proceso de Instalación para Extensiones en Desarrollo
+### Proceso de instalación de extensiones para desarrollo
 
-Cuando desarrollas y pruebas tus propias extensiones, sigue este flujo de trabajo:
+Cuando desarrolles y pruebes tus propias extensiones, sigue este flujo de trabajo:
 
 ```mermaid
 flowchart TD
-    A[Escribir Código] --> B[Construir Extensión]
-    B --> C{¿Primera Instalación?}
-    C -->|Sí| D[Cargar Sin Empaquetar]
-    C -->|No| E[Recargar Extensión]
-    D --> F[Probar Funcionalidad]
+    A[Write Code] --> B[Build Extension]
+    B --> C{First Install?}
+    C -->|Yes| D[Load Unpacked]
+    C -->|No| E[Reload Extension]
+    D --> F[Test Functionality]
     E --> F
-    F --> G{¿Funciona Correctamente?}
-    G -->|No| H[Depurar Problemas]
-    G -->|Sí| I[Listo para Usuarios]
+    F --> G{Working Correctly?}
+    G -->|No| H[Debug Issues]
+    G -->|Yes| I[Ready for Users]
     H --> A
-    I --> J[Publicar en la Tienda]
+    I --> J[Publish to Store]
     
     style A fill:#e1f5fe
     style F fill:#e8f5e8
     style I fill:#f3e5f5
     style J fill:#fff3e0
 ```
+
 ```bash
-# Paso 1: Construye tu extensión
+# Step 1: Build your extension
 npm run build
 ```
 
-**Lo que logra este comando:**
-- **Compila** tu código fuente en archivos listos para el navegador
-- **Agrupa** módulos de JavaScript en paquetes optimizados
+**Lo que hace este comando:**
+- **Compila** el código fuente en archivos listos para el navegador
+- **Agrupa** los módulos JavaScript en paquetes optimizados
 - **Genera** los archivos finales de la extensión en la carpeta `/dist`
-- **Prepara** tu extensión para instalación y pruebas
+- **Prepara** tu extensión para instalarla y probarla
 
-**Paso 2: Navega a Extensiones del Navegador**
-1. **Abre** la página de gestión de extensiones del navegador
-2. **Haz clic** en el botón "Configuración y más" (ícono `...`) en la parte superior derecha
+**Paso 2: Ve a las extensiones del navegador**
+1. **Abre** la página de gestión de extensiones de tu navegador
+2. **Haz clic** en el botón "Configuración y más" (el icono `...`) en la parte superior derecha
 3. **Selecciona** "Extensiones" en el menú desplegable
 
-**Paso 3: Carga tu Extensión**
-- **Para instalaciones nuevas**: Elige `load unpacked` y selecciona tu carpeta `/dist`
-- **Para actualizaciones**: Haz clic en `reload` junto a tu extensión ya instalada
-- **Para pruebas**: Habilita "Modo desarrollador" para acceder a funciones adicionales de depuración
+**Paso 3: Carga tu extensión**
+- **Para nuevas instalaciones**: Elige `load unpacked` y selecciona tu carpeta `/dist`
+- **Para actualizaciones**: Haz clic en `reload` junto a la extensión que ya tienes instalada
+- **Para hacer pruebas**: Activa el "Modo de desarrollador" para acceder a funciones de depuración adicionales
 
-### Instalación de Extensiones en Producción
+### Instalación de extensiones de producción
 
-> ✅ **Nota**: Estas instrucciones de desarrollo son específicamente para extensiones que construyes tú mismo. Para instalar extensiones publicadas, visita las tiendas oficiales de extensiones como la [Microsoft Edge Add-ons store](https://microsoftedge.microsoft.com/addons/Microsoft-Edge-Extensions-Home).
+> ✅ **Nota**: Estas instrucciones de desarrollo son específicamente para las extensiones que crees tú mismo. Para instalar extensiones publicadas, visita las tiendas oficiales de extensiones de los navegadores, como la [tienda de complementos de Microsoft Edge](https://microsoftedge.microsoft.com/addons/Microsoft-Edge-Extensions-Home).
 
-**Entendiendo la diferencia:**
-- Las **instalaciones de desarrollo** te permiten probar extensiones no publicadas durante el desarrollo
-- Las **instalaciones desde tienda** ofrecen extensiones verificadas y publicadas con actualizaciones automáticas
-- El **sideloading** permite instalar extensiones fuera de las tiendas oficiales (requiere modo desarrollador)
+**Entender la diferencia:**
+- **Las instalaciones de desarrollo** te permiten probar extensiones no publicadas durante el desarrollo
+- **Las instalaciones desde tiendas** ofrecen extensiones publicadas y verificadas con actualizaciones automáticas
+- **La instalación manual** permite instalar extensiones desde fuera de las tiendas oficiales (requiere el modo de desarrollador)
 
-## Construyendo tu Extensión de Huella de Carbono
+## Creación de tu extensión sobre la huella de carbono
 
-Crearemos una extensión del navegador que muestra la huella de carbono del uso energético de tu región. Este proyecto demuestra conceptos esenciales de desarrollo de extensiones mientras creas una herramienta práctica para la conciencia ambiental.
+Crearemos una extensión de navegador que muestre la huella de carbono del uso de energía de tu región. Este proyecto demuestra conceptos esenciales para desarrollar extensiones y, al mismo tiempo, crea una herramienta práctica para promover la conciencia ambiental.
 
-Este enfoque sigue el principio de "aprender haciendo" que ha demostrado ser efectivo desde las teorías educativas de John Dewey: combinar habilidades técnicas con aplicaciones significativas en el mundo real.
+Este enfoque sigue el principio de «aprender haciendo», que ha demostrado su eficacia desde las teorías educativas de John Dewey: combinar habilidades técnicas con aplicaciones significativas del mundo real.
 
-### Requisitos del Proyecto
+### Requisitos del proyecto
 
-Antes de comenzar el desarrollo, reunamos los recursos y dependencias necesarios:
+Antes de comenzar el desarrollo, reunamos los recursos y las dependencias necesarios:
 
-**Acceso API Requerido:**
-- **[Clave API de CO2 Signal](https://www.co2signal.com/)**: Ingresa tu correo electrónico para recibir tu clave API gratuita
-- **[Código de región](http://api.electricitymap.org/v3/zones)**: Encuentra el código de tu región usando el [Electricity Map](https://www.electricitymap.org/map) (por ejemplo, Boston usa 'US-NEISO')
+**Fuente de datos (gratuita, no se necesita clave de API):**
+- **[API de intensidad de carbono](https://carbon-intensity.github.io/api-definitions/)**: La gestiona el Operador Nacional del Sistema Energético de Gran Bretaña (NESO). Informa cuánto CO₂ produce la electricidad de cada región y se actualiza cada media hora. No hace falta registrarse.
+- **Un área de código postal del Reino Unido**: La primera parte de un código postal, por ejemplo `SW1A`, `RG41` o `TF8`. La API solo cubre Gran Bretaña (Inglaterra, Escocia y Gales, no Irlanda del Norte), así que si vives en otro lugar, usa uno de estos ejemplos.
 
-**Herramientas de Desarrollo:**
-- **[Node.js y NPM](https://www.npmjs.com)**: Herramienta de gestión de paquetes para instalar dependencias del proyecto
+**Herramientas de desarrollo:**
+- **[Node.js y npm](https://nodejs.org/en/download)**: Instala Node.js para obtener npm, la herramienta que instala las dependencias de este proyecto.
 - **[Código inicial](../../../../5-browser-extension/start)**: Descarga la carpeta `start` para comenzar el desarrollo
 
-✅ **Aprende Más**: Mejora tus habilidades de gestión de paquetes con este [módulo completo de Learn](https://docs.microsoft.com/learn/modules/create-nodejs-project-dependencies/?WT.mc_id=academic-77807-sagibbon)
+✅ **Más información**: Mejora tus habilidades de gestión de paquetes con este [módulo completo de Learn](https://learn.microsoft.com/training/modules/create-nodejs-project-dependencies/?WT.mc_id=academic-77807-sagibbon)
 
-### Entendiendo la Estructura del Proyecto
+### Cómo entender la estructura del proyecto
 
-Entender la estructura del proyecto ayuda a organizar el trabajo de desarrollo eficientemente. Así como la Biblioteca de Alejandría estaba organizada para facilitar el acceso al conocimiento, una base de código bien estructurada hace más eficiente el desarrollo:
+Entender la estructura del proyecto ayuda a organizar el trabajo de desarrollo de manera eficiente. Así como la Biblioteca de Alejandría se organizaba para facilitar la recuperación de conocimientos, una base de código bien estructurada hace que el desarrollo sea más eficiente:
 
 ```
 project-root/
@@ -279,36 +284,36 @@ project-root/
 └── webpack.config.js        # Build configuration
 ```
 
-**Desglosando lo que hace cada archivo:**
-- **`manifest.json`**: **Define** metadatos, permisos y puntos de entrada de la extensión
-- **`index.html`**: **Crea** la interfaz de usuario que aparece al hacer clic en la extensión
-- **`background.js`**: **Maneja** tareas en segundo plano y escuchas de eventos del navegador
-- **`main.js`**: **Contiene** el JavaScript final empaquetado tras la compilación
-- **`src/index.js`**: **Alberga** tu código principal de desarrollo que se compila en `main.js`
+**Qué hace cada archivo:**
+- **`manifest.json`**: **Define** los metadatos, los permisos y los puntos de entrada de la extensión
+- **`index.html`**: **Crea** la interfaz de usuario que aparece cuando los usuarios hacen clic en tu extensión
+- **`background.js`**: **Gestiona** tareas en segundo plano y detectores de eventos del navegador
+- **`main.js`**: **Contiene** el JavaScript final agrupado después del proceso de compilación
+- **`src/index.js`**: **Alberga** el código principal de desarrollo que se compila en `main.js`
 
-> 💡 **Consejo de Organización**: Guarda tu clave API y código de región en una nota segura para referencia fácil durante el desarrollo. Necesitarás estos valores para probar la funcionalidad de tu extensión.
+> 💡 **Consejo de organización**: Elige el área de código postal con la que harás las pruebas, como `SW1A`, y tenla a mano. La introducirás en tu extensión para comprobar que funciona.
 
-✅ **Nota de Seguridad**: Nunca subas claves API ni credenciales sensibles a tu repositorio de código. Te mostraremos cómo manejarlas con seguridad en los siguientes pasos.
+✅ **Nota de seguridad**: Esta API es abierta, así que no necesitas una clave. Muchas API sí la necesitan. Cuando sea así, nunca incluyas claves de API ni otras credenciales en tu repositorio de código.
 
-## Creando la Interfaz de la Extensión
+## Creación de la interfaz de la extensión
 
-Ahora construiremos los componentes de interfaz de usuario. La extensión usa un enfoque de dos pantallas: una pantalla de configuración para la configuración inicial y una pantalla de resultados para mostrar datos.
+Ahora crearemos los componentes de la interfaz de usuario. La extensión usa un enfoque de dos pantallas: una pantalla de configuración inicial y una pantalla de resultados para mostrar los datos.
 
-Esto sigue el principio de divulgación progresiva usado en diseño de interfaces desde los primeros días de la informática: revelar información y opciones en secuencia lógica para evitar abrumar a los usuarios.
+Esto sigue el principio de divulgación progresiva utilizado en el diseño de interfaces desde los primeros días de la informática: presentar la información y las opciones en una secuencia lógica para no abrumar a los usuarios.
 
-### Visión General de Vistas de la Extensión
+### Descripción general de las vistas de la extensión
 
-**Vista de Configuración** - Configuración inicial para usuarios primerizos:
-![screenshot of the completed extension open in a browser, displaying a form with inputs for region name and API key.](../../../../translated_images/es/1.b6da8c1394b07491.webp)
+**Vista de configuración** - Configuración inicial para quienes usan la extensión por primera vez:
+![captura de pantalla de la extensión terminada, que muestra un formulario con un campo para un área de código postal del Reino Unido.](../../../../translated_images/es/1.b6da8c1394b07491.webp)
 
-**Vista de Resultados** - Visualización de datos de huella de carbono:
-![screenshot of the completed extension displaying values for carbon usage and fossil fuel percentage for the US-NEISO region.](../../../../translated_images/es/2.1dae52ff08042246.webp)
+**Vista de resultados** - Visualización de datos de la huella de carbono:
+![captura de pantalla de la extensión terminada que muestra valores de uso de carbono y porcentaje de combustibles fósiles para el área de Londres (SW1A).](../../../../translated_images/es/2.1dae52ff08042246.webp)
 
-### Construyendo el Formulario de Configuración
+### Creación del formulario de configuración
 
-El formulario de configuración recopila datos de configuración del usuario durante el uso inicial. Una vez configurada, esta información persiste en el almacenamiento del navegador para sesiones futuras.
+El formulario de configuración recopila los datos de configuración del usuario durante el primer uso. Una vez configurada, esta información se conserva en el almacenamiento del navegador para futuras sesiones.
 
-En el archivo `/dist/index.html`, agrega esta estructura de formulario:
+En el archivo `/dist/index.html`, añade esta estructura de formulario:
 
 ```html
 <form class="form-data" autocomplete="on">
@@ -316,27 +321,24 @@ En el archivo `/dist/index.html`, agrega esta estructura de formulario:
         <h2>New? Add your Information</h2>
     </div>
     <div>
-        <label for="region">Region Name</label>
-        <input type="text" id="region" required class="region-name" />
-    </div>
-    <div>
-        <label for="api">Your API Key from tmrow</label>
-        <input type="text" id="api" required class="api-key" />
+        <label for="region">UK postcode area</label>
+        <input type="text" id="region" required class="region-name" placeholder="SW1A" />
     </div>
     <button class="search-btn">Submit</button>
 </form>
 ```
 
-**Esto es lo que logra este formulario:**
-- **Crea** una estructura de formulario semántica con etiquetas adecuadas y asociaciones de entrada
-- **Habilita** la función de autocompletado del navegador para mejorar la experiencia de usuario
-- **Requiere** que ambos campos se llenen antes de enviar usando el atributo `required`
-- **Organiza** las entradas con nombres de clases descriptivos para facilitar estilos y apuntado de JavaScript
-- **Proporciona** instrucciones claras para usuarios configurando la extensión por primera vez
+**Esto es lo que hace este formulario:**
+- **Crea** una estructura de formulario semántica con etiquetas y asociaciones de campos adecuadas
+- **Habilita** la función de autocompletado del navegador para mejorar la experiencia del usuario
+- **Exige** que se rellene el campo antes del envío mediante el atributo `required`
+- **Muestra** un valor de ejemplo con el atributo `placeholder`
+- **Organiza** los campos con nombres de clase descriptivos para facilitar su aplicación de estilos y selección desde JavaScript
+- **Proporciona** instrucciones claras a quienes configuran la extensión por primera vez
 
-### Construyendo la Visualización de Resultados
+### Creación de la visualización de resultados
 
-A continuación, crea el área de resultados que mostrará los datos de huella de carbono. Añade este HTML debajo del formulario:
+A continuación, crea el área de resultados que mostrará los datos de la huella de carbono. Añade este HTML debajo del formulario:
 
 ```html
 <div class="result">
@@ -352,16 +354,16 @@ A continuación, crea el área de resultados que mostrará los datos de huella d
 </div>
 ```
 
-**Desglosando lo que esta estructura provee:**
-- **`loading`**: **Muestra** un mensaje de carga mientras se obtienen datos de la API
-- **`errors`**: **Muestra** mensajes de error si las llamadas a la API fallan o los datos son inválidos
-- **`data`**: **Contiene** datos crudos para depuración durante el desarrollo
-- **`result-container`**: **Presenta** la información formateada de huella de carbono a los usuarios
-- **`clear-btn`**: **Permite** a los usuarios cambiar su región y reconfigurar la extensión
+**Qué proporciona esta estructura:**
+- **`loading`**: **Muestra** un mensaje de carga mientras se obtienen los datos de la API
+- **`errors`**: **Muestra** mensajes de error si falla una llamada a la API o los datos no son válidos
+- **`data`**: **Almacena** datos sin procesar con fines de depuración durante el desarrollo
+- **`result-container`**: **Presenta** a los usuarios información formateada sobre la huella de carbono
+- **`clear-btn`**: **Permite** a los usuarios cambiar de región y volver a configurar la extensión
 
-### Configurando el Proceso de Construcción
+### Configuración del proceso de compilación
 
-Ahora instalemos las dependencias del proyecto y probemos el proceso de construcción:
+Ahora instalemos las dependencias del proyecto y probemos el proceso de compilación:
 
 ```bash
 npm install
@@ -369,178 +371,180 @@ npm install
 
 **Lo que logra este proceso de instalación:**
 - **Descarga** Webpack y otras dependencias de desarrollo especificadas en `package.json`
-- **Configura** la cadena de herramientas para compilar JavaScript moderno
-- **Prepara** el entorno de desarrollo para construcción y prueba de extensiones
-- **Habilita** empaquetado de código, optimización y características de compatibilidad entre navegadores
+- **Configura** la cadena de herramientas de compilación para compilar JavaScript moderno
+- **Prepara** el entorno de desarrollo para crear y probar extensiones
+- **Habilita** la agrupación y optimización del código, así como funciones de compatibilidad entre navegadores
 
-> 💡 **Insight sobre el Proceso de Construcción**: Webpack agrupa tu código fuente desde `/src/index.js` en `/dist/main.js`. Este proceso optimiza tu código para producción y asegura compatibilidad con navegadores.
+> 💡 **Información sobre el proceso de compilación**: Webpack agrupa el código fuente de `/src/index.js` en `/dist/main.js`. Este proceso optimiza el código para producción y garantiza la compatibilidad con los navegadores.
 
-### Probando tu Progreso
+### Cómo probar tu progreso
 
 En este punto, puedes probar tu extensión:
-1. **Ejecuta** el comando de compilación para compilar tu código  
-2. **Carga** la extensión en tu navegador usando el modo desarrollador  
-3. **Verifica** que el formulario se muestre correctamente y tenga un aspecto profesional  
-4. **Revisa** que todos los elementos del formulario estén correctamente alineados y funcionales  
 
-**Lo que has logrado:**  
-- **Construiste** la estructura HTML fundamental para tu extensión  
-- **Creaste** tanto las interfaces de configuración como de resultados con marcado semántico adecuado  
-- **Configuraste** un flujo de trabajo moderno usando herramientas estándar de la industria  
-- **Preparaste** la base para añadir funcionalidad interactiva en JavaScript  
+1. **Ejecuta** el comando de compilación para compilar tu código
+2. **Carga** la extensión en tu navegador mediante el modo de desarrollador
+3. **Verifica** que el formulario se muestre correctamente y tenga un aspecto profesional
+4. **Comprueba** que todos los elementos del formulario estén bien alineados y funcionen correctamente
 
-### 🔄 **Chequeo pedagógico**  
-**Progreso en el desarrollo de la extensión**: Verifica tu comprensión antes de continuar:  
-- ✅ ¿Puedes explicar el propósito de cada archivo en la estructura del proyecto?  
-- ✅ ¿Entiendes cómo el proceso de compilación transforma tu código fuente?  
-- ✅ ¿Por qué separamos configuración y resultados en diferentes secciones de la interfaz?  
-- ✅ ¿Cómo apoya la estructura del formulario tanto la usabilidad como la accesibilidad?  
+**Lo que has logrado:**
+- **Creaste** la estructura HTML fundamental para tu extensión
+- **Creaste** las interfaces de configuración y de resultados con un marcado semántico adecuado
+- **Configuraste** un flujo de trabajo de desarrollo moderno con herramientas estándar del sector
+- **Preparaste** la base para añadir funcionalidad interactiva con JavaScript
 
-**Comprensión del flujo de trabajo de desarrollo**: Ahora deberías poder:  
-1. **Modificar** el HTML y CSS de la interfaz de tu extensión  
-2. **Ejecutar** el comando de compilación para compilar tus cambios  
-3. **Recargar** la extensión en tu navegador para probar actualizaciones  
-4. **Depurar** problemas usando las herramientas para desarrolladores del navegador  
+### 🔄 **Repaso pedagógico**
+**Progreso del desarrollo de extensiones**: Verifica que lo has entendido antes de continuar:
+- ✅ ¿Puedes explicar el propósito de cada archivo en la estructura del proyecto?
+- ✅ ¿Entiendes cómo el proceso de compilación transforma el código fuente?
+- ✅ ¿Por qué separamos la configuración y los resultados en distintas secciones de la interfaz?
+- ✅ ¿Cómo permite la estructura del formulario que sea fácil de usar y accesible?
 
-Has completado la primera fase del desarrollo de extensiones para navegador. Así como los hermanos Wright primero necesitaron entender la aerodinámica antes de lograr el vuelo, comprender estos conceptos fundamentales te prepara para construir características interactivas más complejas en la próxima lección.  
+**Comprensión del flujo de trabajo de desarrollo**: Ahora deberías poder:
+1. **Modificar** el HTML y el CSS de la interfaz de tu extensión
+2. **Ejecutar** el comando de compilación para compilar tus cambios
+3. **Volver a cargar** la extensión en el navegador para probar las actualizaciones
+4. **Depurar** problemas con las herramientas para desarrolladores del navegador
 
-## Desafío del Agente GitHub Copilot 🚀  
+Has completado la primera fase del desarrollo de extensiones para navegadores. Así como los hermanos Wright primero tuvieron que entender la aerodinámica antes de lograr volar, comprender estos conceptos fundamentales te prepara para crear funciones interactivas más complejas en la próxima lección.
 
-Usa el modo Agente para completar el siguiente desafío:  
+## Reto de GitHub Copilot Agent 🚀
 
-**Descripción:** Mejora la extensión del navegador añadiendo validación de formularios y funciones de retroalimentación para el usuario con el fin de mejorar la experiencia al ingresar claves API y códigos de región.  
+Usa el modo Agent para completar el siguiente reto:
 
-**Indicaciones:** Crea funciones de validación en JavaScript que verifiquen si el campo de clave API contiene al menos 20 caracteres y si el código de región sigue el formato correcto (como 'US-NEISO'). Añade retroalimentación visual cambiando el borde del input a verde para entradas válidas y rojo para las inválidas. También agrega una función de alternancia para mostrar/ocultar la clave API por motivos de seguridad.  
+**Descripción:** Mejora la extensión para navegadores añadiendo validación de formularios y funciones para dar comentarios al usuario, a fin de mejorar la experiencia al introducir un área de código postal.
 
-Aprende más sobre [modo agente](https://code.visualstudio.com/blogs/2025/02/24/introducing-copilot-agent-mode) aquí.  
+**Instrucción:** Crea una función de validación en JavaScript que compruebe si el campo del área de código postal tiene el formato de la primera parte de un código postal del Reino Unido: una o dos letras, luego un dígito y, opcionalmente, una letra o un dígito (como «SW1A», «RG41» o «TF8»). Añade una indicación visual cambiando el color del borde del campo a verde si la entrada es válida y a rojo si no lo es. También muestra una breve sugerencia debajo del campo con ejemplos de áreas de códigos postales.
 
-## 🚀 Desafío  
+Encontrarás más información sobre el [modo Agent](https://code.visualstudio.com/blogs/2025/02/24/introducing-copilot-agent-mode) aquí.
 
-Mira una tienda de extensiones para navegador y instala una en tu navegador. Puedes examinar sus archivos de formas interesantes. ¿Qué descubres?  
+## 🚀 Reto
 
-## Quiz Posterior a la Lección  
+Echa un vistazo a una tienda de extensiones para navegadores e instala una en tu navegador. Puedes examinar sus archivos de formas interesantes. ¿Qué descubres?
 
-[Quiz posterior a la lección](https://ff-quizzes.netlify.app/web/quiz/24)  
+## Cuestionario posterior a la lección
 
-## Repaso y Estudio Autónomo  
+[Cuestionario posterior a la lección](https://ff-quizzes.netlify.app/web/quiz/24)
 
-En esta lección aprendiste un poco sobre la historia del navegador web; aprovecha esta oportunidad para aprender cómo los inventores de la World Wide Web imaginaron su uso leyendo más sobre su historia. Algunos sitios útiles incluyen:  
+## Repaso y estudio independiente
 
-[La historia de los navegadores web](https://www.mozilla.org/firefox/browsers/browser-history/)  
+En esta lección aprendiste un poco sobre la historia de los navegadores web; aprovecha esta oportunidad para descubrir cómo los inventores de la World Wide Web imaginaron su uso leyendo más sobre su historia. Algunos sitios útiles son:
 
-[Historia de la Web](https://webfoundation.org/about/vision/history-of-the-web/)  
+[La historia de los navegadores web](https://www.mozilla.org/firefox/browsers/browser-history/)
 
-[Una entrevista con Tim Berners-Lee](https://www.theguardian.com/technology/2019/mar/12/tim-berners-lee-on-30-years-of-the-web-if-we-dream-a-little-we-can-get-the-web-we-want)  
+[Cómo comenzó la World Wide Web y cómo funciona](https://developer.mozilla.org/en-US/docs/Glossary/World_Wide_Web)
 
-### ⚡ **Lo que puedes hacer en los próximos 5 minutos**  
-- [ ] Abre la página de extensiones de Chrome/Edge (chrome://extensions) y explora las que tienes instaladas  
-- [ ] Observa la pestaña de Red en las DevTools de tu navegador mientras cargas una página web  
-- [ ] Intenta ver el código fuente de la página (Ctrl+U) para ver la estructura HTML  
-- [ ] Inspecciona cualquier elemento de una página web y modifica su CSS en las DevTools  
+[Una entrevista con Tim Berners-Lee](https://www.theguardian.com/technology/2019/mar/12/tim-berners-lee-on-30-years-of-the-web-if-we-dream-a-little-we-can-get-the-web-we-want)
 
-### 🎯 **Lo que puedes lograr en esta hora**  
-- [ ] Completar el quiz posterior a la lección y entender los fundamentos del navegador  
-- [ ] Crear un archivo manifest.json básico para una extensión de navegador  
-- [ ] Construir una extensión simple de "Hola Mundo" que muestre un popup  
-- [ ] Probar la carga de tu extensión en modo desarrollador  
-- [ ] Explorar la documentación de extensiones del navegador elegido  
+### ⚡ **Lo que puedes hacer en los próximos 5 minutos**
+- [ ] Abre la página de extensiones de Chrome/Edge (chrome://extensions) y explora lo que tienes instalado
+- [ ] Observa la pestaña Red de las herramientas para desarrolladores de tu navegador mientras cargas una página web
+- [ ] Prueba a ver el código fuente de una página (Ctrl+U) para observar su estructura HTML
+- [ ] Inspecciona cualquier elemento de una página web y modifica su CSS en las herramientas para desarrolladores
 
-### 📅 **Tu recorrido semanal desarrollando extensiones**  
-- [ ] Completar una extensión funcional con utilidad real  
-- [ ] Aprender sobre scripts de contenido, scripts de fondo e interacciones en popups  
-- [ ] Dominar APIs del navegador como almacenamiento, pestañas y mensajería  
-- [ ] Diseñar interfaces amigables para el usuario en tu extensión  
-- [ ] Probar tu extensión en diferentes sitios web y escenarios  
-- [ ] Publicar tu extensión en la tienda de extensiones del navegador  
+### 🎯 **Lo que puedes lograr en esta hora**
+- [ ] Completa el cuestionario posterior a la lección y comprende los fundamentos de los navegadores
+- [ ] Crea un archivo manifest.json básico para una extensión de navegador
+- [ ] Crea una extensión sencilla de «Hola, mundo» que muestre una ventana emergente
+- [ ] Prueba a cargar tu extensión en el modo de desarrollador
+- [ ] Explora la documentación de extensiones para el navegador que hayas elegido
 
-### 🌟 **Tu desarrollo mensual en navegador**  
-- [ ] Construir múltiples extensiones que resuelvan diferentes problemas de usuario  
-- [ ] Aprender APIs avanzadas y mejores prácticas de seguridad  
-- [ ] Contribuir a proyectos de extensiones open source y estándares web  
-- [ ] Dominar compatibilidad entre navegadores y mejora progresiva  
-- [ ] Crear herramientas y plantillas para desarrollo de extensiones para otros  
-- [ ] Convertirte en un experto en extensiones de navegador que ayuda a otros desarrolladores  
+### 📅 **Tu recorrido de una semana para crear extensiones**
+- [ ] Completa una extensión funcional para navegadores que resulte útil
+- [ ] Aprende sobre los scripts de contenido, los scripts en segundo plano y las interacciones de las ventanas emergentes
+- [ ] Domina las API del navegador, como las de almacenamiento, pestañas y mensajería
+- [ ] Diseña interfaces fáciles de usar para tu extensión
+- [ ] Prueba tu extensión en distintos sitios web y situaciones
+- [ ] Publica tu extensión en la tienda de extensiones del navegador
 
-## 🎯 Tu cronograma de maestría en extensiones de navegador  
+### 🌟 **Tu desarrollo de navegadores a lo largo de un mes**
+- [ ] Crea varias extensiones que resuelvan distintos problemas de los usuarios
+- [ ] Aprende sobre API avanzadas del navegador y prácticas recomendadas de seguridad
+- [ ] Contribuye a proyectos de extensiones para navegadores de código abierto
+- [ ] Domina la compatibilidad entre navegadores y la mejora progresiva
+- [ ] Crea herramientas y plantillas para que otros desarrollen extensiones
+- [ ] Conviértete en un experto en extensiones para navegadores que ayude a otros desarrolladores
+
+## 🎯 Cronograma para dominar las extensiones de navegador
 
 ```mermaid
 timeline
-    title Progresión del Desarrollo de Extensiones de Navegador
+    title Browser Extension Development Progression
     
-    section Fundamentos (15 minutos)
-        Comprensión del Navegador: Arquitectura central
-                              : Proceso de renderizado
-                              : Puntos de integración de extensiones
+    section Foundation (15 minutes)
+        Browser Understanding: Core architecture
+                              : Rendering process
+                              : Extension integration points
         
-    section Configuración (20 minutos)
-        Entorno de Desarrollo: Estructura del proyecto
-                               : Configuración de herramientas de compilación
-                               : Modo desarrollador del navegador
-                               : Proceso de carga de extensiones
+    section Setup (20 minutes)
+        Development Environment: Project structure
+                               : Build tools configuration
+                               : Browser developer mode
+                               : Extension loading process
         
-    section Diseño de Interfaz (25 minutos)
-        Experiencia de Usuario: Estructura HTML
-                       : Estilizado CSS
-                       : Validación de formularios
-                       : Diseño responsivo
+    section Interface Design (25 minutes)
+        User Experience: HTML structure
+                       : CSS styling
+                       : Form validation
+                       : Responsive design
         
-    section Funcionalidad Principal (35 minutos)
-        Integración JavaScript: Manejo de eventos
-                              : Interacciones con API
-                              : Almacenamiento de datos
-                              : Manejo de errores
+    section Core Functionality (35 minutes)
+        JavaScript Integration: Event handling
+                              : API interactions
+                              : Data storage
+                              : Error handling
         
-    section APIs del Navegador (45 minutos)
-        Integración de Plataforma: Sistema de permisos
-                            : APIs de almacenamiento
-                            : Gestión de pestañas
-                            : Menús contextuales
+    section Browser APIs (45 minutes)
+        Platform Integration: Permissions system
+                            : Storage APIs
+                            : Tab management
+                            : Context menus
         
-    section Funciones Avanzadas (1 semana)
-        Extensiones Profesionales: Scripts en segundo plano
-                               : Scripts de contenido
-                               : Compatibilidad entre navegadores
-                               : Optimización de rendimiento
+    section Advanced Features (1 week)
+        Professional Extensions: Background scripts
+                               : Content scripts
+                               : Cross-browser compatibility
+                               : Performance optimization
         
-    section Publicación (2 semanas)
-        Distribución: Envío a tienda
-                   : Proceso de revisión
-                   : Retroalimentación de usuarios
-                   : Gestión de actualizaciones
+    section Publishing (2 weeks)
+        Distribution: Store submission
+                   : Review process
+                   : User feedback
+                   : Update management
         
-    section Nivel Experto (1 mes)
-        Ecosistema de Extensiones: APIs avanzadas
-                           : Mejores prácticas de seguridad
-                           : Funciones empresariales
-                           : Integración con frameworks
-```  
-### 🛠️ Resumen de tu kit de herramientas para desarrollo de extensiones  
+    section Expert Level (1 month)
+        Extension Ecosystem: Advanced APIs
+                           : Security best practices
+                           : Enterprise features
+                           : Framework integration
+```
 
-Después de completar esta lección, ahora cuentas con:  
-- **Conocimiento de la arquitectura del navegador**: Entendimiento de motores de renderizado, modelos de seguridad e integración de extensiones  
-- **Entorno de desarrollo**: Cadena de herramientas modernas con Webpack, NPM y capacidades de depuración  
-- **Fundamentos UI/UX**: Estructura HTML semántica con patrones de revelado progresivo  
-- **Conciencia de seguridad**: Entendimiento de permisos y prácticas seguras de desarrollo  
-- **Conceptos cross-browser**: Conocimiento de consideraciones de compatibilidad y enfoques de prueba  
-- **Integración de API**: Base para trabajar con fuentes de datos externas  
-- **Flujo de trabajo profesional**: Procedimientos estándar de la industria para desarrollo y pruebas  
+### 🛠️ Resumen de tu conjunto de herramientas para desarrollar extensiones
 
-**Aplicaciones en el mundo real**: Estas habilidades se aplican directamente a:  
-- **Desarrollo web**: Aplicaciones de página única y aplicaciones web progresivas  
-- **Aplicaciones de escritorio**: Electron y software de escritorio basado en web  
-- **Desarrollo móvil**: Aplicaciones híbridas y soluciones móviles basadas en web  
-- **Herramientas empresariales**: Aplicaciones de productividad internas y automatización de flujos de trabajo  
-- **Código abierto**: Contribuciones a proyectos de extensiones y estándares web  
+Al terminar esta lección, ya cuentas con:
+- **Conocimientos sobre la arquitectura de los navegadores**: Comprensión de los motores de renderizado, los modelos de seguridad y la integración de extensiones
+- **Entorno de desarrollo**: Cadena de herramientas moderna con Webpack, NPM y capacidades de depuración
+- **Fundamentos de UI/UX**: Estructura HTML semántica con patrones de divulgación progresiva
+- **Conciencia sobre seguridad**: Comprensión de los permisos del navegador y las prácticas de desarrollo seguras
+- **Conceptos de compatibilidad entre navegadores**: Conocimientos sobre consideraciones de compatibilidad y métodos de prueba
+- **Integración de API**: Fundamentos para trabajar con fuentes de datos externas
+- **Flujo de trabajo profesional**: Procedimientos de desarrollo y pruebas estándar del sector
 
-**Siguiente nivel**: ¡Estás listo para añadir funcionalidad interactiva, trabajar con APIs del navegador y crear extensiones que resuelvan problemas reales de usuarios!  
+**Aplicaciones en el mundo real**: Estas habilidades se aplican directamente a:
+- **Desarrollo web**: Aplicaciones de una sola página y aplicaciones web progresivas
+- **Aplicaciones de escritorio**: Electron y software de escritorio basado en la web
+- **Desarrollo móvil**: Aplicaciones híbridas y soluciones móviles basadas en la web
+- **Herramientas empresariales**: Aplicaciones internas de productividad y automatización de flujos de trabajo
+- **Código abierto**: Contribución a proyectos de extensiones para navegadores y estándares web
 
-## Tarea  
+**Siguiente nivel**: ¡Estás listo para añadir funciones interactivas, trabajar con API del navegador y crear extensiones que resuelvan problemas reales de los usuarios!
 
-[Vuelve a dar estilo a tu extensión](assignment.md)
+## Tarea 
+
+[Cambia el estilo de tu extensión](assignment.md)
 
 ---
 
 <!-- CO-OP TRANSLATOR DISCLAIMER START -->
-**Aviso Legal**:
-Este documento ha sido traducido utilizando el servicio de traducción por IA [Co-op Translator](https://github.com/Azure/co-op-translator). Aunque nos esforzamos por la precisión, tenga en cuenta que las traducciones automatizadas pueden contener errores o inexactitudes. El documento original en su idioma nativo debe considerarse la fuente autorizada. Para información crítica, se recomienda una traducción profesional realizada por humanos. No nos responsabilizamos por malentendidos o interpretaciones erróneas derivadas del uso de esta traducción.
+**Descargo de responsabilidad**:
+Este documento ha sido traducido utilizando el servicio de traducción automática [Co-op Translator](https://github.com/Azure/co-op-translator). Aunque nos esforzamos por la precisión, tenga en cuenta que las traducciones automatizadas pueden contener errores o inexactitudes. El documento original en su idioma nativo debe considerarse la fuente autorizada. Para información crítica, se recomienda una traducción profesional humana. No somos responsables de cualquier malentendido o interpretación errónea que surja del uso de esta traducción.
 <!-- CO-OP TRANSLATOR DISCLAIMER END -->

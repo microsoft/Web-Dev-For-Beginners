@@ -1,14 +1,14 @@
 # Quiz app
 
-These quizzes are the pre- and post-lecture quizzes for the data science curriculum at https://aka.ms/webdev-beginners
+These quizzes are the pre- and post-lecture quizzes for the web development curriculum at https://aka.ms/webdev-beginners
 
 ## Adding a translated quiz set
 
-Add a quiz translation by creating matching quiz structures in the `assets/translations` folders. The original quizzes are located in `assets/translations/en`. The quizzes are divided into several sections. Ensure the numbering matches the correct quiz section. There are 40 quizzes in total in this curriculum, starting from 0.
+Add a quiz translation by creating matching quiz structures in the `src/assets/locales` folder. The canonical quizzes are in `src/assets/locales/en.json`. The quizzes are broken into several groupings. Make sure to align the numbering with the proper quiz section. There are 48 quizzes total in this curriculum, numbered from 1, and each quiz has exactly 3 questions with one correct answer each.
 
   
 <details>
-<summary>Here's the structure of a translation file:</summary>
+<summary>Here's the shape of a translation file:</summary>
 
 ```
 [
@@ -26,11 +26,11 @@ Add a quiz translation by creating matching quiz structures in the `assets/trans
                         "answerOptions": [
                             {
                                 "answerText": "Option 1 title",
-                                "isCorrect": true
+                                "isCorrect": "true"
                             },
                             {
                                 "answerText": "Option 2 title",
-                                "isCorrect": false
+                                "isCorrect": "false"
                             }
                         ]
                     }
@@ -42,51 +42,28 @@ Add a quiz translation by creating matching quiz structures in the `assets/trans
 ```
 </details>
 
-After editing the translations, update the `index.js` file in the translation folder to import all the files according to the conventions in `en`.
+> Write `isCorrect` as the string `"true"` or `"false"`, as in `en.json`. The app compares it with the string `"true"`.
 
-Edit the `index.js` file in `assets/translations` to import the newly translated files. 
-
-For example, if your translation JSON file is named `ex.json`, use 'ex' as the localization key, and include it as shown below to import it:
-
-<details>
-<summary>index.js</summary>
-
-```
-import ex from "./ex.json";
-
-// if 'ex' is localization key then enter it like so in `messages` to expose it 
-
-const messages = {
-  ex: ex[0],
-};
-
-export default messages;
-```
-
-</details>
+Name the file for the browser language (for example `fr.json` or `pt-BR.json`). The [locale loader](../../../quiz-app/src/assets/locales/index.js) discovers the JSON files at build time. It downloads only the matching file, looking first for the full language tag, then for the language, and finally falling back to English. Persian quiz text reads right to left; the English navigation keeps its own direction.
 
 ## Run the Quiz App locally
 
 ### Prerequisites
 
-- A GitHub account
-- [Node.js and Git](https://nodejs.org/)
+- [Node.js](https://nodejs.org/) 26 (the current Active LTS) or later, and [Git](https://git-scm.com/)
 
 ### Install & Setup
 
-1. Create a repository using this [template](https://github.com/new?template_name=Web-Dev-For-Beginners&template_owner=microsoft) 
-
-1. Clone your new repository and navigate to the quiz-app directory:
+1. From the root of your course checkout, navigate to the quiz app:
 
    ```bash
-   git clone https://github.com/your-github-organization/repo-name
-   cd repo-name/quiz-app
+   cd quiz-app
    ```
 
-1. Install the npm packages and dependencies:
+1. Install the npm packages & dependencies
 
    ```bash
-   npm install
+   npm ci
    ```
 
 ### Build the app
@@ -99,7 +76,7 @@ export default messages;
 
 ### Start the App
 
-1. To run the solution, execute:
+1. To run the solution, run:
 
     ```bash
     npm run dev
@@ -107,7 +84,7 @@ export default messages;
 
 ### [Optional] Linting
 
-1. To ensure the code is properly linted, run:
+1. To ensure the code is linted, run:
 
     ```bash
     npm run lint
@@ -116,67 +93,71 @@ export default messages;
 ## Deploy the Quiz-app to Azure 
 
 ### Prerequisites
-- An Azure Subscription. You can sign up for a free one [here](https://aka.ms/azure-free).
+- An Azure Subscription. Sign up for one for free [here](https://aka.ms/azure-free).
 
-    _Estimated cost to deploy this quiz-app: FREE_
+    _Cost Estimate to deploy this quiz-app: FREE_
 
 [![Deploy to Azure](https://aka.ms/deploytoazurebutton)](https://portal.azure.com/#create/Microsoft.StaticApp)
 
-Once signed in to Azure via the link above, select a subscription and resource group, then:
+Once you are signed in on Azure through the link above, select a subscription and resource group then:
 
-- Static Web App details: Provide a name and choose a hosting plan.
-- GitHub Login: Set your deployment source to GitHub, then log in and complete the required fields in the form:
-    - *Organization* – Select your organization.
-    - *Repository* – Choose the Web Dev for Beginners curriculum repository. 
-    - *Branch* - Select a branch (main). 
-- Build Presets: Azure Static Web Apps uses a detection algorithm to identify the framework used in your application. 
+- Static Web App details: Provide a name and select a hosting plan
+- GitHub Login: Set your deployment source as GitHub then log in and fill in the required fields on the form:
+    - *Organization* – Choose your organization.
+    - *Repository* – Select the Web Dev for Beginners curriculum repository. 
+    - *Branch* - Select a branch (main) 
+- Build Presets: Azure Static Web Apps uses a detection algorithm to detect the framework used in your application. 
     - *App location* - ./quiz-app
     - *Api location* -
     - *Output location* - dist
-- Deployment: Click 'Review + Create', then 'Create'.
+- Deployment: Click 'Review + Create', then 'Create'
 
-    After deployment, a workflow file will be created in the *.github* directory of your repository. This workflow file contains instructions for events that will trigger a re-deployment of the app to Azure, such as _a **push** to branch **main**, etc._
+    Once deployed, a workflow file will be created in the *.github* directory of your repo.  This workflow file contains instructions of events that will trigger a re-deployment of the app to Azure, for example, _a **push** on branch **main**_ etc.
 
     <details>
     <summary>Example Workflow File</summary>
-    Here’s an example of what the GitHub Actions workflow file might look like:
+
+    Here’s an example of what the GitHub Actions workflow file might look like. Azure generates the real file, so names and versions may differ.
+
+    ```yaml
     name: Azure Static Web Apps CI/CD
 
-    ```
     on:
-    push:
+      push:
         branches:
-        - main
-    pull_request:
+          - main
+      pull_request:
         types: [opened, synchronize, reopened, closed]
         branches:
-        - main
+          - main
 
     jobs:
-    build_and_deploy_job:
+      build_and_deploy_job:
         runs-on: ubuntu-latest
         name: Build and Deploy Job
         steps:
-        - uses: actions/checkout@v2
-        - name: Build And Deploy
+          - uses: actions/checkout@v7
+          - name: Build And Deploy
             id: builddeploy
             uses: Azure/static-web-apps-deploy@v1
             with:
-            azure_static_web_apps_api_token: ${{ secrets.AZURE_STATIC_WEB_APPS_API_TOKEN }}
-            repo_token: ${{ secrets.GITHUB_TOKEN }}
-            action: "upload"
-            app_location: "quiz-app" # App source code path
-            api_location: ""API source code path optional
-            output_location: "dist" #Built app content directory - optional
+              azure_static_web_apps_api_token: ${{ secrets.AZURE_STATIC_WEB_APPS_API_TOKEN }}
+              repo_token: ${{ secrets.GITHUB_TOKEN }}
+              action: "upload"
+              app_location: "quiz-app" # App source code path
+              api_location: "" # API source code path - optional
+              output_location: "dist" # Built app content directory - optional
     ```
 
     </details>
 
-- Post-Deployment: Once deployment is complete, click 'Go to Deployment' and then 'View app in browser'.
+- Post-Deployment: After deployment is complete, click on 'Go to Deployment' then 'View app in browser'.
 
-After your GitHub Action (workflow) runs successfully, refresh the live page to see your application.
+Once your GitHub Action (workflow) is executed successfully, refresh the live page to view your application.
 
 ---
 
-**Disclaimer**:  
-This document has been translated using the AI translation service [Co-op Translator](https://github.com/Azure/co-op-translator). While we aim for accuracy, please note that automated translations may include errors or inaccuracies. The original document in its native language should be regarded as the authoritative source. For critical information, professional human translation is advised. We are not responsible for any misunderstandings or misinterpretations resulting from the use of this translation.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Disclaimer**:
+This document has been translated using AI translation service [Co-op Translator](https://github.com/Azure/co-op-translator). While we strive for accuracy, please be aware that automated translations may contain errors or inaccuracies. The original document in its native language should be considered the authoritative source. For critical information, professional human translation is recommended. We are not liable for any misunderstandings or misinterpretations arising from the use of this translation.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

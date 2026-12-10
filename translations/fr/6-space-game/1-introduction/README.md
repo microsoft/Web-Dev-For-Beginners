@@ -1,80 +1,82 @@
-# Construire un jeu spatial Partie 1 : Introduction
+# Créer un jeu spatial, partie 1 : Introduction
 
 ```mermaid
 journey
-    title Votre Parcours de Développement de Jeu
-    section Fondation
-      Apprendre l'architecture du jeu: 3: Student
-      Comprendre l'héritage: 4: Student
-      Explorer la composition: 4: Student
+    title Your Game Development Journey
+    section Foundation
+      Learn game architecture: 3: Student
+      Understand inheritance: 4: Student
+      Explore composition: 4: Student
     section Communication
-      Construire un système pub/sub: 4: Student
-      Concevoir le flux d'événements: 5: Student
-      Connecter les composants: 5: Student
+      Build pub/sub system: 4: Student
+      Design event flow: 5: Student
+      Connect components: 5: Student
     section Application
-      Créer des objets de jeu: 5: Student
-      Implémenter des modèles: 5: Student
-      Planifier la structure du jeu: 5: Student
+      Create game objects: 5: Student
+      Implement patterns: 5: Student
+      Plan game structure: 5: Student
 ```
-![Animation de jeu spatial montrant le gameplay](../../../../6-space-game/images/pewpew.gif)
 
-Tout comme le centre de contrôle de la NASA coordonne plusieurs systèmes lors d'un lancement spatial, nous allons créer un jeu spatial qui démontre comment différentes parties d’un programme peuvent fonctionner ensemble de manière fluide. En créant quelque chose que vous pouvez vraiment jouer, vous apprendrez des concepts essentiels de programmation applicables à tout projet logiciel.
+![Animation d'un jeu spatial montrant une partie](../../../../6-space-game/images/pewpew.gif)
 
-Nous explorerons deux approches fondamentales pour organiser le code : l’héritage et la composition. Ce ne sont pas seulement des concepts académiques – ce sont les mêmes schémas qui alimentent tout, des jeux vidéo aux systèmes bancaires. Nous implémenterons également un système de communication appelé pub/sub qui fonctionne comme les réseaux de communication utilisés dans les engins spatiaux, permettant à différents composants de partager des informations sans créer de dépendances.
+Tout comme le centre de contrôle de la NASA coordonne plusieurs systèmes pendant un lancement spatial, nous allons créer un jeu spatial qui montre comment différentes parties d'un programme peuvent fonctionner ensemble harmonieusement. En créant quelque chose auquel vous pourrez réellement jouer, vous apprendrez des concepts de programmation essentiels qui s'appliquent à tout projet logiciel.
 
-À la fin de cette série, vous comprendrez comment construire des applications capables de s’adapter et d’évoluer – que vous développiez des jeux, des applications web, ou tout autre système logiciel.
+Nous allons explorer deux approches fondamentales pour organiser le code : l'héritage et la composition. Il ne s'agit pas seulement de concepts théoriques : ce sont les mêmes modèles qui sont à la base de tout, des jeux vidéo aux systèmes bancaires. Nous allons également implémenter un système de communication appelé pub/sub, qui fonctionne comme les réseaux de communication utilisés dans les engins spatiaux et permet à différents composants de partager des informations sans créer de dépendances.
+
+À la fin de cette série, vous comprendrez comment créer des applications évolutives qui peuvent évoluer, que vous développiez des jeux, des applications web ou tout autre système logiciel.
 
 ```mermaid
 mindmap
-  root((Architecture de Jeu))
+  root((Game Architecture))
     Object Organization
-      Héritage
+      Inheritance
       Composition
-      Hiérarchies de Classes
-      Mixage de Comportements
+      Class Hierarchies
+      Behavior Mixing
     Communication Patterns
-      Système Pub/Sub
-      Émetteurs d'Événements
-      Passage de Messages
-      Couplage Faible
+      Pub/Sub System
+      Event Emitters
+      Message Passing
+      Loose Coupling
     Game Objects
-      Propriétés (x, y)
-      Comportements (déplacer, entrer en collision)
-      Gestion du Cycle de Vie
-      Gestion de l'État
+      Properties (x, y)
+      Behaviors (move, collide)
+      Lifecycle Management
+      State Management
     Design Patterns
-      Fonctions Usines
-      Pattern Observateur
-      Système de Composants
-      Architecture Pilotée par les Événements
+      Factory Functions
+      Observer Pattern
+      Component System
+      Event-Driven Architecture
     Scalability
-      Conception Modulaire
-      Code Maintenable
-      Stratégies de Test
-      Optimisation des Performances
+      Modular Design
+      Maintainable Code
+      Testing Strategies
+      Performance Optimization
 ```
-## Quiz avant la conférence
 
-[Quiz avant la conférence](https://ff-quizzes.netlify.app/web/quiz/29)
+## Quiz préalable au cours
+
+[Quiz préalable au cours](https://ff-quizzes.netlify.app/web/quiz/29)
 
 ## Héritage et composition dans le développement de jeux
 
-À mesure que les projets gagnent en complexité, l’organisation du code devient critique. Ce qui commence comme un simple script peut devenir difficile à maintenir sans structure adéquate – tout comme les missions Apollo nécessitaient une coordination minutieuse entre des milliers de composants.
+À mesure que les projets gagnent en complexité, l'organisation du code devient essentielle. Ce qui commence comme un simple script peut devenir difficile à maintenir sans une structure adéquate, un peu comme les missions Apollo, qui exigeaient une coordination minutieuse entre des milliers de composants.
 
-Nous explorerons deux approches fondamentales pour organiser le code : l’héritage et la composition. Chacune a des avantages distincts, et comprendre les deux vous aide à choisir l’approche appropriée selon les situations. Nous illustrerons ces concepts à travers notre jeu spatial, où héros, ennemis, bonus, et autres objets doivent interagir efficacement.
+Nous allons explorer deux approches fondamentales pour organiser le code : l'héritage et la composition. Chacune présente des avantages distincts, et comprendre les deux vous aidera à choisir la bonne approche selon la situation. Nous illustrerons ces concepts avec notre jeu spatial, où les héros, les ennemis, les bonus et d'autres objets doivent interagir efficacement.
 
-✅ Un des livres sur la programmation les plus célèbres a trait aux [design patterns](https://fr.wikipedia.org/wiki/Motif_de_conception).
+✅ L'un des livres de programmation les plus célèbres jamais écrits traite des [patrons de conception](https://en.wikipedia.org/wiki/Design_Patterns).
 
-Dans tout jeu, vous avez des `objets de jeu` – les éléments interactifs qui peuplent votre univers. Héros, ennemis, bonus et effets visuels sont tous des objets de jeu. Chacun existe à des coordonnées d’écran spécifiques en utilisant des valeurs `x` et `y`, comme sur un plan cartésien.
+Dans n'importe quel jeu, il y a des `game objects` : les éléments interactifs qui peuplent votre univers de jeu. Les héros, les ennemis, les bonus et les effets visuels sont tous des objets de jeu. Chacun se trouve à des coordonnées précises à l'écran, à l'aide des valeurs `x` et `y`, comme lorsqu'on place des points sur un plan cartésien.
 
 Malgré leurs différences visuelles, ces objets partagent souvent des comportements fondamentaux :
 
-- **Ils existent quelque part** – Chaque objet a des coordonnées x et y pour que le jeu sache où l’afficher
-- **Beaucoup peuvent se déplacer** – Les héros courent, les ennemis poursuivent, les projectiles volent à l’écran
-- **Ils ont une durée de vie** – Certains restent toujours, d’autres (comme les explosions) apparaissent brièvement puis disparaissent
-- **Ils réagissent à leur environnement** – Lorsqu’il y a collision, les bonus sont collectés, les barres de vie se mettent à jour
+- **Ils existent quelque part** – Chaque objet a des coordonnées x et y pour que le jeu sache où l'afficher
+- **Beaucoup peuvent se déplacer** – Les héros courent, les ennemis poursuivent, les balles traversent l'écran
+- **Ils ont une durée de vie** – Certains restent pour toujours, d'autres (comme les explosions) apparaissent brièvement puis disparaissent
+- **Ils réagissent aux événements** – Quand des objets entrent en collision, les bonus sont ramassés et les barres de santé sont mises à jour
 
-✅ Pensez à un jeu comme Pac-Man. Pouvez-vous identifier les quatre types d’objets listés ci-dessus dans ce jeu ?
+✅ Pensez à un jeu comme Pac-Man. Pouvez-vous repérer dans ce jeu les quatre types d'objets énumérés ci-dessus ?
 
 ```mermaid
 classDiagram
@@ -87,17 +89,17 @@ classDiagram
     
     class MovableObject {
         +moveTo(x, y)
-        +peut_se_déplacer()
+        +can_move_around()
     }
     
     class TemporaryObject {
-        +durée_de_vie: number
-        +a_une_durée_de_vie()
+        +lifespan: number
+        +has_lifespan()
     }
     
     class InteractiveObject {
-        +enCollision()
-        +réagit_aux_choses()
+        +onCollision()
+        +reacts_to_stuff()
     }
     
     GameObject <|-- MovableObject
@@ -114,20 +116,21 @@ classDiagram
     InteractiveObject <|-- Collectible
     InteractiveObject <|-- Obstacle
 ```
-### Exprimer le comportement par le code
 
-Maintenant que vous comprenez les comportements communs partagés par les objets de jeu, explorons comment les implémenter en JavaScript. Vous pouvez exprimer le comportement des objets via des méthodes attachées soit aux classes soit aux objets individuels, et plusieurs approches sont possibles.
+### Exprimer le comportement avec du code
 
-**L’approche par classes**
+Maintenant que vous comprenez les comportements communs aux objets de jeu, voyons comment les implémenter en JavaScript. Vous pouvez exprimer le comportement d'un objet au moyen de méthodes associées à des classes ou à des objets individuels, et vous avez plusieurs approches possibles.
 
-Les classes et l’héritage offrent une manière structurée d’organiser les objets de jeu. À l’image du système de classification taxonomique développé par Carl Linnaeus, vous commencez par une classe de base contenant des propriétés communes, puis créez des classes spécialisées qui héritent de ces fondamentaux tout en ajoutant des capacités spécifiques.
+**L'approche fondée sur les classes**
 
-✅ L’héritage est un concept important à comprendre. En savoir plus sur [l’héritage dans l’article MDN](https://developer.mozilla.org/docs/Web/JavaScript/Inheritance_and_the_prototype_chain).
+Les classes et l'héritage offrent une approche structurée pour organiser les objets de jeu. Comme le système de classification taxonomique élaboré par Carl Linnaeus, vous commencez par une classe de base contenant des propriétés communes, puis créez des classes spécialisées qui héritent de ces éléments fondamentaux tout en ajoutant des capacités spécifiques.
 
-Voici comment vous pouvez implémenter des objets de jeu en utilisant les classes et l’héritage :
+✅ L'héritage est un concept important à comprendre. Pour en savoir plus, consultez [l'article de MDN sur l'héritage](https://developer.mozilla.org/docs/Web/JavaScript/Inheritance_and_the_prototype_chain).
+
+Voici comment implémenter des objets de jeu à l'aide de classes et de l'héritage :
 
 ```javascript
-// Étape 1 : Créez la classe de base GameObject
+// Step 1: Create the base GameObject class
 class GameObject {
   constructor(x, y, type) {
     this.x = x;
@@ -137,19 +140,19 @@ class GameObject {
 }
 ```
 
-**Décomposons cela pas à pas :**
-- Nous créons un modèle basique que chaque objet de jeu peut utiliser
-- Le constructeur enregistre où se trouve l’objet (`x`, `y`) et quel type d’objet c’est
-- Cela devient la base sur laquelle tous vos objets de jeu vont se construire
+**Décomposons cela étape par étape :**
+- Nous créons un modèle de base que chaque objet de jeu peut utiliser
+- Le constructeur enregistre la position de l'objet (`x`, `y`) et son type
+- Cela constitue la base sur laquelle s'appuieront tous vos objets de jeu
 
 ```javascript
-// Étape 2 : Ajouter la capacité de mouvement via l'héritage
+// Step 2: Add movement capability through inheritance
 class Movable extends GameObject {
   constructor(x, y, type) {
-    super(x, y, type); // Appeler le constructeur parent
+    super(x, y, type); // Call parent constructor
   }
 
-  // Ajouter la capacité de se déplacer à une nouvelle position
+  // Add the ability to move to a new position
   moveTo(x, y) {
     this.x = x;
     this.y = y;
@@ -157,47 +160,47 @@ class Movable extends GameObject {
 }
 ```
 
-**Dans l’exemple ci-dessus, nous avons :**
+**Dans ce qui précède, nous avons :**
 - **Étendu** la classe GameObject pour ajouter une fonctionnalité de déplacement
 - **Appelé** le constructeur parent avec `super()` pour initialiser les propriétés héritées
-- **Ajouté** une méthode `moveTo()` qui met à jour la position de l’objet
+- **Ajouté** une méthode `moveTo()` qui met à jour la position de l'objet
 
 ```javascript
-// Étape 3 : Créez des types d'objets de jeu spécifiques
+// Step 3: Create specific game object types
 class Hero extends Movable {
   constructor(x, y) {
-    super(x, y, 'Hero'); // Définir le type automatiquement
+    super(x, y, 'Hero'); // Set type automatically
   }
 }
 
 class Tree extends GameObject {
   constructor(x, y) {
-    super(x, y, 'Tree'); // Les arbres n'ont pas besoin de mouvement
+    super(x, y, 'Tree'); // Trees don't need movement
   }
 }
 
-// Étape 4 : Utilisez vos objets de jeu
+// Step 4: Use your game objects
 const hero = new Hero(0, 0);
-hero.moveTo(5, 5); // Le héros peut bouger !
+hero.moveTo(5, 5); // Hero can move!
 
 const tree = new Tree(10, 15);
-// tree.moveTo() provoquerait une erreur - les arbres ne peuvent pas bouger
+// tree.moveTo() would cause an error - trees can't move
 ```
 
 **Comprendre ces concepts :**
-- **Crée** des types d’objets spécialisés qui héritent des comportements appropriés
-- **Démontre** comment l’héritage permet une inclusion sélective des fonctionnalités
+- **Crée** des types d'objets spécialisés qui héritent des comportements appropriés
+- **Montre** comment l'héritage permet d'inclure certaines fonctionnalités de manière sélective
 - **Montre** que les héros peuvent se déplacer tandis que les arbres restent immobiles
-- **Illustre** comment la hiérarchie de classes empêche des actions inappropriées
+- **Illustre** comment la hiérarchie des classes empêche les actions inappropriées
 
-✅ Prenez quelques minutes pour ré-imaginer un héros de Pac-Man (Inky, Pinky ou Blinky, par exemple) et comment il serait écrit en JavaScript.
+✅ Prenez quelques minutes pour imaginer à nouveau un héros de Pac-Man (Inky, Pinky ou Blinky, par exemple) et réfléchir à la façon dont il serait écrit en JavaScript.
 
-**L’approche par composition**
+**L'approche par composition**
 
-La composition suit une philosophie de conception modulaire, similaire à la manière dont les ingénieurs conçoivent des engins spatiaux avec des composants interchangeables. Plutôt que d’hériter d’une classe parente, vous combinez des comportements spécifiques pour créer des objets avec exactement les fonctionnalités dont ils ont besoin. Cette approche offre une flexibilité sans les contraintes hiérarchiques rigides.
+La composition suit une philosophie de conception modulaire, similaire à la manière dont les ingénieurs conçoivent des engins spatiaux avec des composants interchangeables. Au lieu d'hériter d'une classe parente, vous combinez des comportements spécifiques pour créer des objets dotés exactement des fonctionnalités dont ils ont besoin. Cette approche offre de la flexibilité sans les contraintes rigides d'une hiérarchie.
 
 ```javascript
-// Étape 1 : Créer des objets de comportement de base
+// Step 1: Create base behavior objects
 const gameObject = {
   x: 0,
   y: 0,
@@ -213,15 +216,15 @@ const movable = {
 ```
 
 **Voici ce que fait ce code :**
-- **Définit** un objet de base `gameObject` avec des propriétés de position et de type
-- **Crée** un objet comportement `movable` séparé avec des fonctionnalités de déplacement
-- **Sépare** les préoccupations en gardant les données de position et la logique de mouvement indépendantes
+- **Définit** un `gameObject` de base avec des propriétés de position et de type
+- **Crée** un objet comportemental `movable` distinct, doté de fonctionnalités de déplacement
+- **Sépare** les responsabilités en maintenant indépendantes les données de position et la logique de déplacement
 
 ```javascript
-// Étape 2 : Composer des objets en combinant des comportements
+// Step 2: Compose objects by combining behaviors
 const movableObject = { ...gameObject, ...movable };
 
-// Étape 3 : Créer des fonctions usine pour différents types d'objets
+// Step 3: Create factory functions for different object types
 function createHero(x, y) {
   return {
     ...movableObject,
@@ -241,31 +244,28 @@ function createStatic(x, y, type) {
 }
 ```
 
-**Dans l’exemple ci-dessus, nous avons :**
-- **Combiné** les propriétés de l’objet de base avec le comportement de déplacement en utilisant la syntaxe spread
-- **Créé** des fonctions fabriques qui retournent des objets personnalisés
-- **Permis** une création d’objets flexible sans hiérarchies rigides de classes
-- **Autorisé** les objets à avoir exactement les comportements dont ils ont besoin
+**Dans ce qui précède, nous avons :**
+- **Combiné** les propriétés de l'objet de base avec le comportement de déplacement à l'aide de la syntaxe de décomposition
+- **Créé** des fonctions de fabrique qui renvoient des objets personnalisés
+- **Permis** une création flexible d'objets sans hiérarchies de classes rigides
+- **Permis** aux objets de disposer précisément des comportements dont ils ont besoin
 
 ```javascript
-// Étape 4 : Créez et utilisez vos objets composés
+// Step 4: Create and use your composed objects
 const hero = createHero(10, 10);
-hero.moveTo(5, 5); // Fonctionne parfaitement !
+hero.moveTo(5, 5); // Works perfectly!
 
 const tree = createStatic(0, 0, 'Tree');
-// tree.moveTo() est indéfini - aucun comportement de déplacement n'a été composé
+// tree.moveTo() is undefined - no movement behavior was composed
 ```
 
-**Points clés à retenir :**
-- **Compose** les objets en mélangeant des comportements plutôt qu’en les héritant
-- **Offre** plus de flexibilité que les hiérarchies rigides d’héritage
-- **Permet** aux objets d’avoir exactement les fonctionnalités dont ils ont besoin
-- **Utilise** la syntaxe spread moderne de JavaScript pour une combinaison propre des objets
-```
+**Points importants à retenir :**
+- **Compose** les objets en mélangeant leurs comportements plutôt qu'en les faisant hériter
+- **Offre** plus de flexibilité que les hiérarchies d'héritage rigides
+- **Permet** aux objets d'avoir précisément les fonctionnalités dont ils ont besoin
+- **Utilise** la syntaxe moderne de décomposition de JavaScript pour combiner proprement les objets
 
-**Which Pattern Should You Choose?**
-
-**Which Pattern Should You Choose?**
+**Quel modèle choisir ?**
 
 ```mermaid
 quadrantChart
@@ -285,52 +285,52 @@ quadrantChart
     Prototype Chain: [0.4, 0.3]
 ```
 
-> 💡 **Astuce Pro** : Les deux schémas ont leur place dans le développement moderne JavaScript. Les classes fonctionnent bien pour des hiérarchies clairement définies, tandis que la composition brille lorsqu’il faut une flexibilité maximale.
+> 💡 **Conseil de pro** : Les deux modèles ont leur place dans le développement JavaScript moderne. Les classes conviennent bien aux hiérarchies clairement définies, tandis que la composition se démarque lorsque vous avez besoin d'une flexibilité maximale.
 > 
 **Voici quand utiliser chaque approche :**
-- **Choisissez** l’héritage quand vous avez de claires relations « est-un » (un Héros *est un* objet Déplacable)
-- **Privilégiez** la composition quand vous avez des relations « a-un » (un Héros *a* des capacités de déplacement)
-- **Considérez** les préférences de votre équipe et les exigences du projet
-- **Rappelez-vous** que vous pouvez mélanger les deux approches dans la même application
+- **Choisissez** l'héritage lorsque les relations « est-un » sont clairement établies (un Hero *est un* objet Movable)
+- **Optez pour** la composition lorsque vous avez des relations « possède-un » (un Hero *possède* des capacités de déplacement)
+- **Tenez compte** des préférences de votre équipe et des exigences du projet
+- **N'oubliez pas** que vous pouvez combiner les deux approches dans la même application
 
-### 🔄 **Vérification pédagogique**
-**Compréhension de l’organisation des objets** : Avant de passer aux schémas de communication, assurez-vous d’être capable de :
-- ✅ Expliquer la différence entre héritage et composition
-- ✅ Identifier quand utiliser des classes contre des fonctions fabriques
-- ✅ Comprendre le fonctionnement du mot-clé `super()` dans l’héritage
-- ✅ Reconnaître les avantages de chaque approche pour le développement de jeu
+### 🔄 **Point pédagogique**
+**Comprendre l'organisation des objets** : Avant de passer aux modèles de communication, assurez-vous de pouvoir :
+- ✅ Expliquer la différence entre l'héritage et la composition
+- ✅ Déterminer quand utiliser des classes plutôt que des fonctions de fabrique
+- ✅ Comprendre le fonctionnement du mot-clé `super()` dans l'héritage
+- ✅ Reconnaître les avantages de chaque approche pour le développement de jeux
 
-**Auto-test rapide** : Comment créeriez-vous un Ennemi Volant qui peut à la fois se déplacer et voler ?
-- **Approche héritage** : `class FlyingEnemy extends Movable`
-- **Approche composition** : `{ ...movable, ...flyable, ...gameObject }`
+**Petit test** : Comment créeriez-vous un Enemy volant capable à la fois de se déplacer et de voler ?
+- **Approche par héritage** : `class FlyingEnemy extends Movable`
+- **Approche par composition** : `{ ...movable, ...flyable, ...gameObject }`
 
-**Lien avec le réel** : Ces modèles apparaissent partout :
-- **Composants React** : Props (composition) contre héritage de classes
-- **Moteurs de jeux** : systèmes entité-composant utilisant la composition
-- **Applications mobiles** : frameworks UI souvent basés sur des hiérarchies d’héritage
+**Lien avec le monde réel** : Ces modèles sont partout :
+- **Composants React** : les propriétés (composition) par opposition à l'héritage de classes
+- **Moteurs de jeu** : les systèmes à entités-composants utilisent la composition
+- **Applications mobiles** : les frameworks d'interface utilisateur utilisent souvent des hiérarchies d'héritage
 
-## Schémas de communication : le système Pub/Sub
+## Modèles de communication : le système pub/sub
 
-À mesure que les applications deviennent complexes, gérer la communication entre les composants devient un défi. Le modèle d’édition-abonnement (pub/sub) résout ce problème en suivant des principes similaires à la radiodiffusion – un émetteur peut atteindre plusieurs récepteurs sans savoir qui écoute.
+À mesure que les applications gagnent en complexité, la gestion de la communication entre les composants devient difficile. Le modèle publication-abonnement (pub/sub) résout ce problème grâce à des principes similaires à ceux de la radiodiffusion : un émetteur peut atteindre plusieurs récepteurs sans savoir qui écoute.
 
-Considérez ce qui se passe lorsqu’un héros subit des dégâts : la barre de vie s’actualise, des effets sonores jouent, un retour visuel apparaît. Plutôt que de coupler directement l’objet héros à ces systèmes, le pub/sub permet au héros de diffuser un message « dommage reçu ». Tout système qui doit répondre à ce type de message peut s’abonner et réagir en conséquence.
+Voyons ce qui se passe quand un héros subit des dégâts : la barre de santé se met à jour, des effets sonores sont joués et un retour visuel apparaît. Au lieu de coupler directement l'objet héros à ces systèmes, pub/sub permet au héros de diffuser un message « dégâts subis ». Tout système qui doit y réagir peut s'abonner à ce type de message et réagir en conséquence.
 
-✅ **Pub/Sub** signifie « publish-subscribe » (publication-abonnement)
+✅ **Pub/Sub** signifie « publication-abonnement »
 
 ```mermaid
 flowchart TD
-    A[Le héros subit des dégâts] --> B[Publier : HERO_DAMAGED]
-    B --> C[Système d'événements]
+    A[Hero Takes Damage] --> B[Publish: HERO_DAMAGED]
+    B --> C[Event System]
     
-    C --> D[Abonné à la barre de santé]
-    C --> E[Abonné au système sonore]
-    C --> F[Abonné aux effets visuels]
-    C --> G[Abonné au système de succès]
+    C --> D[Health Bar Subscriber]
+    C --> E[Sound System Subscriber]
+    C --> F[Visual Effects Subscriber]
+    C --> G[Achievement System Subscriber]
     
-    D --> H[Mettre à jour l'affichage de la santé]
-    E --> I[Jouer le son des dégâts]
-    F --> J[Afficher un flash rouge]
-    G --> K[Vérifier les succès de survie]
+    D --> H[Update Health Display]
+    E --> I[Play Damage Sound]
+    F --> J[Show Red Flash]
+    G --> K[Check Survival Achievements]
     
     style A fill:#ffebee
     style B fill:#e1f5fe
@@ -340,28 +340,29 @@ flowchart TD
     style J fill:#fff3e0
     style K fill:#fff3e0
 ```
-### Comprendre l’architecture Pub/Sub
 
-Le modèle pub/sub garde les différentes parties de votre application faiblement couplées, ce qui signifie qu’elles peuvent collaborer sans dépendre directement les unes des autres. Cette séparation rend votre code plus maintenable, testable, et flexible face aux changements.
+### Comprendre l'architecture pub/sub
 
-**Les principaux acteurs du pub/sub :**
-- **Messages** – Des étiquettes textuelles simples comme `'PLAYER_SCORED'` qui décrivent ce qui s’est passé (avec des infos supplémentaires)
-- **Émetteurs (publishers)** – Les objets qui crient « Quelque chose s’est passé ! » à tous ceux qui écoutent
-- **Abonnés (subscribers)** – Les objets qui disent « Cet événement m’intéresse » et réagissent lorsqu’il arrive
-- **Système d’événements** – L’intermédiaire qui assure que les messages atteignent les bons auditeurs
+Le modèle pub/sub maintient un faible couplage entre les différentes parties de votre application, ce qui signifie qu'elles peuvent fonctionner ensemble sans dépendre directement les unes des autres. Cette séparation rend votre code plus facile à maintenir, à tester et à adapter aux changements.
 
-### Construire un système d’événements
+**Les acteurs clés du modèle pub/sub :**
+- **Messages** – De simples libellés textuels comme `'PLAYER_SCORED'` qui décrivent ce qui s'est passé (ainsi que toute information supplémentaire)
+- **Éditeurs** – Les objets qui annoncent « Quelque chose s'est passé ! » à toutes les personnes à l'écoute
+- **Abonnés** – Les objets qui indiquent « Cet événement m'intéresse » et réagissent lorsqu'il se produit
+- **Système d'événements** – L'intermédiaire qui veille à ce que les messages parviennent aux bons destinataires
 
-Créons un système d’événement simple mais puissant qui illustre ces concepts :
+### Créer un système d'événements
+
+Créons un système d'événements simple mais puissant qui illustre ces concepts :
 
 ```javascript
-// Étape 1 : Créez la classe EventEmitter
+// Step 1: Create the EventEmitter class
 class EventEmitter {
   constructor() {
-    this.listeners = {}; // Stocker tous les écouteurs d'événements
+    this.listeners = {}; // Store all event listeners
   }
   
-  // Enregistrer un écouteur pour un type de message spécifique
+  // Register a listener for a specific message type
   on(message, listener) {
     if (!this.listeners[message]) {
       this.listeners[message] = [];
@@ -369,7 +370,7 @@ class EventEmitter {
     this.listeners[message].push(listener);
   }
   
-  // Envoyer un message à tous les écouteurs enregistrés
+  // Send a message to all registered listeners
   emit(message, payload = null) {
     if (this.listeners[message]) {
       this.listeners[message].forEach(listener => {
@@ -381,36 +382,36 @@ class EventEmitter {
 ```
 
 **Décomposons ce qui se passe ici :**
-- **Crée** un gestionnaire d’événements central via une classe simple
-- **Stocke** les auditeurs dans un objet organisé par type de message
-- **Enregistre** de nouveaux auditeurs avec la méthode `on()`
-- **Diffuse** les messages à tous les auditeurs intéressés avec `emit()`
-- **Supporte** les données optionnelles pour passer des informations pertinentes
+- **Crée** un système central de gestion des événements à l'aide d'une classe simple
+- **Stocke** les écouteurs dans un objet organisé par type de message
+- **Enregistre** de nouveaux écouteurs à l'aide de la méthode `on()`
+- **Diffuse** les messages à tous les écouteurs concernés à l'aide de `emit()`
+- **Prend en charge** des données utiles facultatives pour transmettre les informations pertinentes
 
-### Mettre tout ensemble : un exemple pratique
+### Tout assembler : un exemple pratique
 
-Voyons cela en action ! Nous allons créer un système de déplacement simple qui montre à quel point pub/sub est propre et flexible :
+Très bien, voyons cela en action ! Nous allons créer un système de déplacement simple qui montre à quel point pub/sub peut être clair et flexible :
 
 ```javascript
-// Étape 1 : Définissez vos types de messages
+// Step 1: Define your message types
 const Messages = {
   HERO_MOVE_LEFT: 'HERO_MOVE_LEFT',
   HERO_MOVE_RIGHT: 'HERO_MOVE_RIGHT',
   ENEMY_SPOTTED: 'ENEMY_SPOTTED'
 };
 
-// Étape 2 : Créez votre système d'événements et vos objets de jeu
+// Step 2: Create your event system and game objects
 const eventEmitter = new EventEmitter();
 const hero = createHero(0, 0);
 ```
 
 **Voici ce que fait ce code :**
-- **Définit** un objet constant pour éviter les fautes de frappe dans les noms de messages
-- **Crée** une instance de l’émetteur d’événements pour gérer toute la communication
-- **Initialise** un objet héros à la position de départ
+- **Définit** un objet de constantes pour éviter les fautes de frappe dans les noms de messages
+- **Crée** une instance d'émetteur d'événements pour gérer toutes les communications
+- **Initialise** un objet héros à sa position de départ
 
 ```javascript
-// Étape 3 : Configurer les écouteurs d'événements (abonnés)
+// Step 3: Set up event listeners (subscribers)
 eventEmitter.on(Messages.HERO_MOVE_LEFT, () => {
   hero.moveTo(hero.x - 5, hero.y);
   console.log(`Hero moved to position: ${hero.x}, ${hero.y}`);
@@ -422,14 +423,14 @@ eventEmitter.on(Messages.HERO_MOVE_RIGHT, () => {
 });
 ```
 
-**Dans l’exemple ci-dessus, nous avons :**
-- **Enregistré** des auditeurs d’événements qui répondent aux messages de déplacement
+**Dans ce qui précède, nous avons :**
+- **Enregistré** des écouteurs d'événements qui réagissent aux messages de déplacement
 - **Mis à jour** la position du héros en fonction de la direction du déplacement
-- **Ajouté** des logs console pour suivre les changements de position du héros
-- **Séparé** la logique de déplacement du traitement des entrées claviers
+- **Ajouté** des journaux dans la console pour suivre les changements de position du héros
+- **Séparé** la logique de déplacement de la gestion des entrées
 
 ```javascript
-// Étape 4 : Connecter la saisie du clavier aux événements (éditeurs)
+// Step 4: Connect keyboard input to events (publishers)
 window.addEventListener('keydown', (event) => {
   switch(event.key) {
     case 'ArrowLeft':
@@ -443,10 +444,10 @@ window.addEventListener('keydown', (event) => {
 ```
 
 **Comprendre ces concepts :**
-- **Connecte** la saisie clavier aux événements du jeu sans couplage étroit
-- **Permet** au système d’entrée de communiquer avec les objets jeu indirectement
-- **Autorise** plusieurs systèmes à répondre aux mêmes événements clavier
-- **Facilite** le changement des touches ou l’ajout de nouvelles méthodes d’entrée
+- **Relie** les entrées du clavier aux événements du jeu sans couplage étroit
+- **Permet** au système de gestion des entrées de communiquer indirectement avec les objets du jeu
+- **Permet** à plusieurs systèmes de réagir aux mêmes événements du clavier
+- **Facilite** la modification des touches ou l'ajout de nouvelles méthodes de saisie
 
 ```mermaid
 sequenceDiagram
@@ -457,197 +458,200 @@ sequenceDiagram
     participant SoundSystem
     participant Camera
     
-    User->>Keyboard: Presse FlècheGauche
+    User->>Keyboard: Presses ArrowLeft
     Keyboard->>EventEmitter: emit('HERO_MOVE_LEFT')
-    EventEmitter->>Hero: Déplacer vers la gauche de 5 pixels
-    EventEmitter->>SoundSystem: Jouer le son des pas
-    EventEmitter->>Camera: Suivre le héros
+    EventEmitter->>Hero: Move left 5 pixels
+    EventEmitter->>SoundSystem: Play footstep sound
+    EventEmitter->>Camera: Follow hero
     
-    Hero->>Hero: Mettre à jour la position
-    SoundSystem->>SoundSystem: Jouer l'audio
-    Camera->>Camera: Ajuster la vue
+    Hero->>Hero: Update position
+    SoundSystem->>SoundSystem: Play audio
+    Camera->>Camera: Adjust viewport
 ```
-> 💡 **Astuce Pro** : La beauté de ce schéma réside dans la flexibilité ! Vous pouvez facilement ajouter des effets sonores, des secousses d’écran, ou des effets particulaires simplement en ajoutant plus d’auditeurs – sans modifier le code clavier ou déplacement existant.
+
+> 💡 **Conseil de pro** : La beauté de ce modèle réside dans sa flexibilité ! Vous pouvez facilement ajouter des effets sonores, des secousses d'écran ou des effets de particules en ajoutant simplement d'autres écouteurs d'événements : inutile de modifier le code existant du clavier ou du déplacement.
 > 
-**Voici pourquoi vous allez aimer cette approche :**
-- Ajouter des nouvelles fonctionnalités devient ultra simple – il suffit d’écouter les événements qui vous intéressent
-- Plusieurs composants peuvent réagir au même événement sans se gêner
-- Les tests sont beaucoup plus simples car chaque partie fonctionne indépendamment
-- Quand un problème survient, vous savez exactement où chercher
+**Voici pourquoi cette approche vous plaira :**
+- L'ajout de nouvelles fonctionnalités devient très simple : il suffit d'écouter les événements qui vous intéressent
+- Plusieurs éléments peuvent réagir au même événement sans se gêner
+- Les tests sont bien plus simples, car chaque élément fonctionne indépendamment
+- En cas de problème, vous savez exactement où chercher
 
-### Pourquoi Pub/Sub évolue efficacement
+### Pourquoi pub/sub s'adapte efficacement à grande échelle
 
-Le modèle pub/sub garde sa simplicité à mesure que les applications deviennent plus complexes. Que ce soit pour gérer des dizaines d’ennemis, des interfaces dynamiques, ou des systèmes audio, ce schéma supporte l’évolution sans changer l’architecture. Les nouvelles fonctionnalités s’intègrent dans l’existant sans compromettre la fonctionnalité établie.
+Le modèle pub/sub reste simple à mesure que les applications gagnent en complexité. Qu'il s'agisse de gérer des dizaines d'ennemis, des mises à jour dynamiques de l'interface utilisateur ou des systèmes sonores, ce modèle gère une charge accrue sans nécessiter de changements architecturaux. Les nouvelles fonctionnalités s'intègrent au système d'événements existant sans affecter les fonctionnalités déjà en place.
 
-> ⚠️ **Erreur fréquente** : Ne créez pas trop tôt trop de types de messages spécifiques. Commencez avec des catégories larges et affinez-les au fur et à mesure que les besoins de votre jeu se précisent.
+> ⚠️ **Erreur courante** : Ne créez pas trop tôt un grand nombre de types de messages très spécifiques. Commencez par des catégories générales et affinez-les à mesure que les besoins de votre jeu se précisent.
 > 
-**Bonnes pratiques à respecter :**
-- **Groupez** les messages liés dans des catégories logiques
-- **Utilisez** des noms descriptifs qui indiquent clairement ce qui s’est passé
-- **Gardez** le contenu des messages simple et ciblé
-- **Documentez** vos types de messages pour faciliter la collaboration d’équipe
+**Bonnes pratiques à suivre :**
+- **Regroupez** les messages associés dans des catégories logiques
+- **Utilisez** des noms descriptifs qui indiquent clairement ce qui s'est passé
+- **Gardez** les données utiles des messages simples et ciblées
+- **Documentez** vos types de messages pour faciliter la collaboration en équipe
 
-### 🔄 **Vérification pédagogique**
-**Compréhension de l’architecture événementielle** : Vérifiez votre maîtrise du système complet :
-- ✅ Comment le modèle pub/sub évite-t-il le couplage fort entre composants ?
-- ✅ Pourquoi est-il plus facile d’ajouter des fonctionnalités avec une architecture événementielle ?
-- ✅ Quel rôle joue le EventEmitter dans le flux de communication ?
-- ✅ Comment les constantes de message évitent-elles les bugs et améliorent la maintenabilité ?
+### 🔄 **Point pédagogique**
+**Comprendre l'architecture événementielle** : Vérifiez que vous maîtrisez l'ensemble du système :
+- ✅ Comment le modèle pub/sub évite-t-il le couplage étroit entre les composants ?
+- ✅ Pourquoi est-il plus facile d'ajouter de nouvelles fonctionnalités avec une architecture événementielle ?
+- ✅ Quel rôle joue EventEmitter dans le flux de communication ?
+- ✅ Comment les constantes de message évitent-elles les bogues et améliorent-elles la maintenabilité ?
 
-**Défi de conception** : Comment géreriez-vous ces scénarios de jeu avec le pub/sub ?
-1. **Mort d’un ennemi** : Mettre à jour le score, jouer un son, faire apparaître un bonus, retirer de l’écran
-2. **Niveau terminé** : Arrêter la musique, afficher UI, sauvegarder la progression, charger le niveau suivant
-3. **Bonus collecté** : Améliorer les capacités, mettre à jour l’UI, jouer un effet, lancer un compte à rebours
+**Défi de conception** : Comment géreriez-vous les situations suivantes dans un jeu avec pub/sub ?
+1. **Un ennemi meurt** : mettre à jour le score, jouer un son, faire apparaître un bonus, le retirer de l'écran
+2. **Niveau terminé** : arrêter la musique, afficher l'interface, enregistrer la progression, charger le niveau suivant
+3. **Un bonus est ramassé** : améliorer les capacités, mettre à jour l'interface, jouer un effet, démarrer un minuteur
 
-**Lien professionnel** : Ce modèle apparaît dans :
-- **Frameworks Frontend** : systèmes d’événements React/Vue
-- **Services Backend** : communication microservices
-- **Moteurs de jeux** : système d’événements Unity
-- **Développement mobile** : systèmes de notification iOS/Android
+**Lien avec le monde professionnel** : Ce modèle apparaît dans :
+- **Frameworks front-end** : les systèmes d'événements de React/Vue
+- **Services back-end** : la communication entre microservices
+- **Moteurs de jeu** : le système d'événements de Unity
+- **Développement mobile** : les systèmes de notifications iOS/Android
 
 ---
 
-## Défi GitHub Copilot Agent 🚀
+## Défi de l'agent GitHub Copilot 🚀
 
 Utilisez le mode Agent pour relever le défi suivant :
 
-**Description :** Créez un système d’objets de jeu simple utilisant à la fois l’héritage et le modèle pub/sub. Vous implémenterez un jeu basique où différents objets peuvent communiquer par événements sans se connaître directement.
+**Description :** Créez un système simple d'objets de jeu utilisant à la fois l'héritage et le modèle pub/sub. Vous allez implémenter un jeu de base dans lequel différents objets peuvent communiquer par des événements sans savoir directement les uns ce que font les autres.
 
-**Consigne :** Créez un système de jeu JavaScript avec ces exigences : 1) Créez une classe GameObject de base avec les coordonnées x, y et une propriété type. 2) Créez une classe Hero qui étend GameObject et peut se déplacer. 3) Créez une classe Enemy qui étend GameObject et peut poursuivre le héros. 4) Implémentez une classe EventEmitter pour le modèle pub/sub. 5) Configurez des auditeurs d’événements pour que lorsque le héros se déplace, les ennemis proches reçoivent un événement 'HERO_MOVED' et mettent à jour leur position pour se diriger vers le héros. Incluez des consoles.log pour montrer la communication entre objets.
+**Prompt :** Créez un système de jeu JavaScript répondant aux exigences suivantes : 1) Créez une classe GameObject de base avec des coordonnées x et y ainsi qu'une propriété type. 2) Créez une classe Hero qui étend GameObject et peut se déplacer. 3) Créez une classe Enemy qui étend GameObject et peut poursuivre le héros. 4) Implémentez une classe EventEmitter pour le modèle pub/sub. 5) Configurez des écouteurs d'événements afin que, lorsque le héros se déplace, les ennemis proches reçoivent un événement 'HERO_MOVED' et mettent à jour leur position pour se diriger vers le héros. Ajoutez des instructions console.log pour montrer la communication entre les objets.
 
-En savoir plus sur [le mode agent](https://code.visualstudio.com/blogs/2025/02/24/introducing-copilot-agent-mode).
+Pour en savoir plus sur le [mode Agent](https://code.visualstudio.com/blogs/2025/02/24/introducing-copilot-agent-mode), cliquez ici.
 
 ## 🚀 Défi
-Considérez comment le modèle pub-sub peut améliorer l’architecture d’un jeu. Identifiez quels composants doivent émettre des événements et comment le système doit y répondre. Concevez un concept de jeu et cartographiez les schémas de communication entre ses composants.
 
-## Quiz post-conférence
+Réfléchissez à la façon dont le modèle pub/sub peut améliorer l’architecture d’un jeu. Identifiez les composants qui devraient émettre des événements et la manière dont le système devrait y répondre. Concevez un concept de jeu et cartographiez les modes de communication entre ses composants.
 
-[Quiz post-conférence](https://ff-quizzes.netlify.app/web/quiz/30)
+## Quiz après le cours
 
-## Révision & auto-apprentissage
+[Quiz après le cours](https://ff-quizzes.netlify.app/web/quiz/30)
 
-Apprenez-en plus sur Pub/Sub en [lisant à ce sujet](https://docs.microsoft.com/azure/architecture/patterns/publisher-subscriber/?WT.mc_id=academic-77807-sagibbon).
+## Révision et autoformation
+
+Pour en savoir plus sur Pub/Sub, [lisez cet article](https://learn.microsoft.com/azure/architecture/patterns/publisher-subscriber/?WT.mc_id=academic-77807-sagibbon).
 
 ### ⚡ **Ce que vous pouvez faire dans les 5 prochaines minutes**
-- [ ] Ouvrez un jeu HTML5 en ligne et inspectez son code avec DevTools
-- [ ] Créez un élément Canvas HTML5 simple et dessinez une forme basique
+- [ ] Ouvrez un jeu HTML5 en ligne et inspectez son code à l’aide des DevTools
+- [ ] Créez un élément HTML5 Canvas simple et dessinez une forme de base
 - [ ] Essayez d’utiliser `setInterval` pour créer une boucle d’animation simple
-- [ ] Explorez la documentation de l’API Canvas et testez une méthode de dessin
+- [ ] Explorez la documentation de l’API Canvas et essayez une méthode de dessin
 
-### 🎯 **Ce que vous pouvez accomplir cette heure**
-- [ ] Terminez le quiz post-lesson et comprenez les concepts du développement de jeu
-- [ ] Mettez en place la structure de votre projet de jeu avec des fichiers HTML, CSS et JavaScript
-- [ ] Créez une boucle de jeu basique qui met à jour et affiche en continu
+### 🎯 **Ce que vous pouvez accomplir en une heure**
+- [ ] Terminez le quiz de fin de leçon et comprenez les concepts du développement de jeux
+- [ ] Configurez la structure de votre projet de jeu avec des fichiers HTML, CSS et JavaScript
+- [ ] Créez une boucle de jeu de base qui effectue continuellement les mises à jour et le rendu
 - [ ] Dessinez vos premiers sprites de jeu sur le canevas
-- [ ] Implémentez le chargement basique des assets pour les images et sons
+- [ ] Mettez en place le chargement de base des images et des sons
 
-### 📅 **Votre création de jeu sur une semaine**
-- [ ] Complétez le jeu spatial complet avec toutes les fonctionnalités prévues
+### 📅 **Votre création de jeu en une semaine**
+- [ ] Terminez le jeu spatial avec toutes les fonctionnalités prévues
 - [ ] Ajoutez des graphismes soignés, des effets sonores et des animations fluides
-- [ ] Implémentez les états du jeu (écran de démarrage, gameplay, fin de jeu)
+- [ ] Implémentez les états du jeu (écran de démarrage, jeu, fin de partie)
 - [ ] Créez un système de score et un suivi de la progression du joueur
-- [ ] Rendez votre jeu responsive et accessible sur différents appareils
-- [ ] Partagez votre jeu en ligne et recueillez les retours des joueurs
+- [ ] Rendez votre jeu adaptatif et accessible sur différents appareils
+- [ ] Partagez votre jeu en ligne et recueillez les commentaires des joueurs
 
-### 🌟 **Votre développement de jeu sur un mois**
-- [ ] Créez plusieurs jeux explorant différents genres et mécaniques
+### 🌟 **Votre développement de jeux sur un mois**
+- [ ] Créez plusieurs jeux explorant différents genres et mécanismes
 - [ ] Apprenez un framework de développement de jeux comme Phaser ou Three.js
 - [ ] Contribuez à des projets open source de développement de jeux
-- [ ] Maîtrisez les patterns avancés de programmation de jeux et l’optimisation
-- [ ] Constituez un portfolio démontrant vos compétences en développement de jeux
-- [ ] Devenez mentor pour d’autres intéressés par le développement de jeux et les médias interactifs
+- [ ] Maîtrisez les modèles avancés de programmation de jeux et l’optimisation
+- [ ] Créez un portfolio mettant en valeur vos compétences en développement de jeux
+- [ ] Accompagnez d’autres personnes intéressées par le développement de jeux et les médias interactifs
 
-## 🎯 Votre calendrier de maîtrise du développement de jeux
+## 🎯 Votre parcours vers la maîtrise du développement de jeux
 
 ```mermaid
 timeline
-    title Progression d'Apprentissage de l'Architecture de Jeu
+    title Game Architecture Learning Progression
     
-    section Modèles d'Objets (20 minutes)
-        Organisation du Code: Héritage de classe
-                         : Modèles de composition
-                         : Fonctions usine
-                         : Fusion de comportements
+    section Object Patterns (20 minutes)
+        Code Organization: Class inheritance
+                         : Composition patterns
+                         : Factory functions
+                         : Behavior mixing
         
-    section Systèmes de Communication (25 minutes)
-        Architecture d'Événements: Implémentation Pub/Sub
-                          : Conception des messages
-                          : Émetteurs d'événements
-                          : Couplage lâche
+    section Communication Systems (25 minutes)
+        Event Architecture: Pub/Sub implementation
+                          : Message design
+                          : Event emitters
+                          : Loose coupling
         
-    section Conception d'Objets de Jeu (30 minutes)
-        Systèmes d'Entités: Gestion des propriétés
-                      : Composition de comportements
-                      : Gestion des états
-                      : Gestion du cycle de vie
+    section Game Object Design (30 minutes)
+        Entity Systems: Property management
+                      : Behavior composition
+                      : State handling
+                      : Lifecycle management
         
-    section Modèles d'Architecture (35 minutes)
-        Conception de Systèmes: Systèmes de composants
-                     : Modèle observateur
-                     : Modèle commande
-                     : Machines à états
+    section Architecture Patterns (35 minutes)
+        System Design: Component systems
+                     : Observer pattern
+                     : Command pattern
+                     : State machines
         
-    section Concepts Avancés (45 minutes)
-        Architecture évolutive: Optimisation des performances
-                             : Gestion de la mémoire
-                             : Conception modulaire
-                             : Stratégies de test
+    section Advanced Concepts (45 minutes)
+        Scalable Architecture: Performance optimization
+                             : Memory management
+                             : Modular design
+                             : Testing strategies
         
-    section Concepts de Moteur de Jeu (1 semaine)
-        Développement Professionnel: Graphes de scène
-                                 : Gestion des ressources
-                                 : Pipelines de rendu
-                                 : Intégration physique
+    section Game Engine Concepts (1 week)
+        Professional Development: Scene graphs
+                                 : Asset management
+                                 : Rendering pipelines
+                                 : Physics integration
         
-    section Maîtrise du Framework (2 semaines)
-        Développement de Jeux Modernes: Modèles de jeu React
-                               : Optimisation du Canvas
-                               : Bases de WebGL
-                               : Jeux PWA
+    section Framework Mastery (2 weeks)
+        Modern Game Development: React game patterns
+                               : Canvas optimization
+                               : WebGL basics
+                               : PWA games
         
-    section Pratiques Industrielles (1 mois)
-        Compétences Professionnelles: Collaboration en équipe
-                           : Revues de code
-                           : Modèles de conception de jeux
-                           : Profilage des performances
+    section Industry Practices (1 month)
+        Professional Skills: Team collaboration
+                           : Code reviews
+                           : Game design patterns
+                           : Performance profiling
 ```
-### 🛠️ Résumé de votre boîte à outils pour l’architecture de jeux
 
-Après avoir terminé cette leçon, vous avez désormais :
-- **Maîtrise des patterns de conception** : Compréhension des compromis héritage vs composition
-- **Architecture événementielle** : Implémentation pub/sub pour une communication évolutive
-- **Conception orientée objet** : Hiérarchies de classes et composition de comportements
-- **JavaScript moderne** : Fonctions factory, syntaxe spread et patterns ES6+
-- **Architecture évolutive** : Principes de découplage et de conception modulaire
-- **Fondations du développement de jeux** : Systèmes d’entités et patterns de composants
-- **Patterns professionnels** : Approches industrielles pour l’organisation du code
+### 🛠️ Résumé de votre boîte à outils d’architecture de jeu
 
-**Applications réelles** : Ces patterns s’appliquent directement à :
-- **Frameworks frontend** : Architecture des composants React/Vue et gestion d’état
-- **Services backend** : Communication microservices et systèmes événementiels
-- **Développement mobile** : Architecture d’applications iOS/Android et systèmes de notifications
-- **Moteurs de jeux** : Unity, Unreal et développement de jeux web
-- **Logiciels d’entreprise** : Event sourcing et conception de systèmes distribués
-- **Conception d’API** : Services RESTful et communication en temps réel
+À l’issue de cette leçon, vous disposez maintenant des compétences suivantes :
+- **Maîtrise des modèles de conception** : compréhension des compromis entre héritage et composition
+- **Architecture événementielle** : mise en œuvre de pub/sub pour une communication évolutive
+- **Conception orientée objet** : hiérarchies de classes et composition des comportements
+- **JavaScript moderne** : fonctions factory, syntaxe spread et modèles ES6+
+- **Architecture évolutive** : principes de couplage faible et de conception modulaire
+- **Fondements du développement de jeux** : systèmes d’entités et modèles de composants
+- **Modèles professionnels** : approches standard du secteur pour organiser le code
 
-**Compétences professionnelles acquises** : Vous pouvez désormais :
-- **Concevoir** des architectures logicielles évolutives avec des patterns éprouvés
-- **Implémenter** des systèmes événementiels gérant des interactions complexes
+**Applications concrètes** : ces modèles s’appliquent directement aux domaines suivants :
+- **Frameworks frontend** : architecture des composants et gestion d’état de React/Vue
+- **Services backend** : communication entre microservices et systèmes événementiels
+- **Développement mobile** : architecture des applications iOS/Android et systèmes de notification
+- **Moteurs de jeu** : Unity, Unreal et développement de jeux sur le Web
+- **Logiciels d’entreprise** : event sourcing et conception de systèmes distribués
+- **Conception d’API** : services RESTful et communication en temps réel
+
+**Compétences professionnelles acquises** : vous pouvez maintenant :
+- **Concevoir** des architectures logicielles évolutives à l’aide de modèles éprouvés
+- **Mettre en œuvre** des systèmes événementiels capables de gérer des interactions complexes
 - **Choisir** des stratégies d’organisation du code adaptées à différents scénarios
 - **Déboguer** et maintenir efficacement des systèmes faiblement couplés
-- **Communiquer** les décisions techniques en utilisant une terminologie standard
+- **Communiquer** des décisions techniques à l’aide de la terminologie standard du secteur
 
-**Niveau supérieur** : Vous êtes prêt à implémenter ces patterns dans un vrai jeu, explorer des sujets avancés du développement de jeux, ou appliquer ces concepts architecturaux aux applications web !
+**Niveau supérieur** : vous êtes prêt à mettre en œuvre ces modèles dans un vrai jeu, à explorer des sujets avancés du développement de jeux ou à appliquer ces concepts architecturaux à des applications Web !
 
-🌟 **Succès débloqué** : Vous maîtrisez désormais les patterns fondamentaux d’architecture logicielle qui alimentent tout, des jeux simples aux systèmes d’entreprise complexes !
+🌟 **Succès débloqué** : vous maîtrisez les modèles fondamentaux d’architecture logicielle qui alimentent tout, des jeux simples aux systèmes d’entreprise complexes !
 
 ## Devoir
 
-[Maquettage d’un jeu](assignment.md)
+[Réalisez une maquette de jeu](assignment.md)
 
 ---
 
 <!-- CO-OP TRANSLATOR DISCLAIMER START -->
-**Avertissement** :  
-Ce document a été traduit à l'aide du service de traduction automatique [Co-op Translator](https://github.com/Azure/co-op-translator). Bien que nous nous efforcions d'assurer son exactitude, veuillez noter que les traductions automatisées peuvent contenir des erreurs ou des inexactitudes. Le document original dans sa langue d'origine doit être considéré comme la source faisant foi. Pour les informations critiques, il est recommandé de faire appel à une traduction professionnelle réalisée par un humain. Nous déclinons toute responsabilité en cas de malentendus ou d’interprétations erronées résultant de l’utilisation de cette traduction.
+**Avertissement** :
+Ce document a été traduit à l'aide du service de traduction automatique [Co-op Translator](https://github.com/Azure/co-op-translator). Bien que nous nous efforçions d'assurer l'exactitude, veuillez noter que les traductions automatisées peuvent contenir des erreurs ou des inexactitudes. Le document original dans sa langue native doit être considéré comme la source faisant autorité. Pour les informations critiques, il est recommandé de recourir à une traduction professionnelle réalisée par un humain. Nous ne saurions être tenus responsables des malentendus ou erreurs d'interprétation découlant de l'utilisation de cette traduction.
 <!-- CO-OP TRANSLATOR DISCLAIMER END -->

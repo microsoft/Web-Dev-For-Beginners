@@ -27,11 +27,12 @@ journey
       Tool Exploration: 5: You
       Community Connection: 5: You
 ```
+
 ## Let's See What You Already Know!
 
 Before we jump into the fun stuff, I'm curious – what do you already know about this programming world? And listen, if you're looking at these questions thinking "I literally have zero clue about any of this," that's not just okay, it's perfect! That means you're in exactly the right place. Think of this quiz like stretching before a workout – we're just warming up those brain muscles!
 
-[Take the pre-lesson quiz](https://ff-quizzes.netlify.app/web/)
+[Take the pre-lesson quiz](https://ff-quizzes.netlify.app/web/quiz/1)
 
 
 ## The Adventure We're About to Go On Together
@@ -121,6 +122,7 @@ mindmap
         Cloud Services
         Scalable Backend
 ```
+
 | Language | Best For | Why It's Popular |
 |----------|----------|------------------|
 | **JavaScript** | Web development, user interfaces | Runs in browsers and powers interactive websites |
@@ -164,6 +166,7 @@ flowchart TB
     style D fill:#fff3e0
     style H fill:#e8f5e8
 ```
+
 ### Let Me Show You Why High-Level Languages Are So Much Friendlier
 
 Alright, I'm about to show you something that perfectly demonstrates why I fell in love with high-level languages, but first – I need you to promise me something. When you see that first code example, don't panic! It's supposed to look intimidating. That's exactly the point I'm making!
@@ -293,7 +296,7 @@ const sum = 5 + 3;
 - **Calculate** and store the result of a mathematical operation
 
 ```javascript
-// Instructions that interact with web pages
+// Statements that interact with web pages
 document.title = "My Awesome Website";      
 document.body.style.backgroundColor = "lightblue";
 ```
@@ -473,6 +476,7 @@ flowchart LR
     style C fill:#2196f3
     style D fill:#ff4081
 ```
+
 ✅ **What's coming up next**: We're going to have an absolute blast diving deeper into these concepts as we continue this incredible journey together! Right now, just focus on feeling that excitement about all the amazing possibilities ahead of you. The specific skills and techniques will stick naturally as we practice together – I promise this is going to be so much more fun than you might expect!
 
 ## Tools of the Trade
@@ -505,6 +509,7 @@ graph TD
     style I fill:#ffccbc
     style J fill:#e8eaf6
 ```
+
 ### Code Editors and IDEs: Your New Digital Best Friends
 
 Let's talk about code editors – these are seriously about to become your new favorite places to hang out! Think of them as your personal coding sanctuary where you'll spend most of your time crafting and perfecting your digital creations.
@@ -534,7 +539,7 @@ Modern code editors offer an impressive array of features designed to boost your
 - Excellent extension ecosystem
 - Built-in terminal and Git integration
 - **Must-have extensions**:
-  - [GitHub Copilot](https://marketplace.visualstudio.com/items?itemName=GitHub.copilot) - AI-powered code suggestions
+  - [GitHub Copilot Chat](https://marketplace.visualstudio.com/items?itemName=GitHub.copilot-chat) - AI-powered code suggestions
   - [Live Share](https://marketplace.visualstudio.com/items?itemName=MS-vsliveshare.vsliveshare) - Real-time collaboration
   - [Prettier](https://marketplace.visualstudio.com/items?itemName=esbenp.prettier-vscode) - Automatic code formatting
   - [Code Spell Checker](https://marketplace.visualstudio.com/items?itemName=streetsidesoftware.code-spell-checker) - Catch typos in your code
@@ -557,6 +562,7 @@ Modern code editors offer an impressive array of features designed to boost your
 Okay, prepare to have your mind completely blown! You know how you've been using browsers to scroll through social media and watch videos? Well, it turns out they've been hiding this incredible secret developer laboratory this entire time, just waiting for you to discover it!
 
 Every single time you right-click on a webpage and select "Inspect Element," you're opening up a hidden world of developer tools that are honestly more powerful than some expensive software I used to pay hundreds of dollars for. It's like discovering that your regular old kitchen has been concealing a professional chef's laboratory behind a secret panel!
+
 The first time someone showed me browser DevTools, I spent like three hours just clicking around and going "WAIT, IT CAN DO THAT TOO?!" You can literally edit any website in real-time, see exactly how fast everything loads, test how your site looks on different devices, and even debug JavaScript like a total pro. It's absolutely mind-blowing!
 
 **Here's why browsers are your secret weapon:**
@@ -579,7 +585,7 @@ Modern browsers include comprehensive development suites:
 
 - **[Chrome](https://developers.google.com/web/tools/chrome-devtools/)** - Industry-standard DevTools with extensive documentation
 - **[Firefox](https://developer.mozilla.org/docs/Tools)** - Excellent CSS Grid and accessibility tools
-- **[Edge](https://docs.microsoft.com/microsoft-edge/devtools-guide-chromium/?WT.mc_id=academic-77807-sagibbon)** - Built on Chromium with Microsoft's developer resources
+- **[Edge](https://learn.microsoft.com/microsoft-edge/devtools-guide-chromium/?WT.mc_id=academic-77807-sagibbon)** - Built on Chromium with Microsoft's developer resources
 
 > ⚠️ **Important Testing Tip**: Always test your websites in multiple browsers! What works perfectly in Chrome might look different in Safari or Firefox. Professional developers test across all major browsers to ensure consistent user experiences.
 
@@ -597,7 +603,7 @@ The command line is where developers go to feel like absolute wizards. You type 
 While graphical interfaces are great for many tasks, the command line excels at automation, precision, and speed. Many development tools work primarily through command line interfaces, and learning to use them efficiently can dramatically improve your productivity.
 
 ```bash
-# Step 1: Create and navigate to the project directory
+# Step 1: Create and navigate to project directory
 mkdir my-awesome-website
 cd my-awesome-website
 ```
@@ -648,8 +654,8 @@ npx vite
 #### Platform-Specific Options
 
 **Windows:**
-- **[Windows Terminal](https://docs.microsoft.com/windows/terminal/?WT.mc_id=academic-77807-sagibbon)** - Modern, feature-rich terminal
-- **[PowerShell](https://docs.microsoft.com/powershell/?WT.mc_id=academic-77807-sagibbon)** 💻 - Powerful scripting environment
+- **[Windows Terminal](https://learn.microsoft.com/windows/terminal/?WT.mc_id=academic-77807-sagibbon)** - Modern, feature-rich terminal
+- **[PowerShell](https://learn.microsoft.com/powershell/?WT.mc_id=academic-77807-sagibbon)** 💻 - Powerful scripting environment
 - **[Command Prompt](https://learn.microsoft.com/windows-server/administration/windows-commands/windows-commands)** 💻 - Traditional Windows command line
 
 **macOS:**
@@ -658,7 +664,7 @@ npx vite
 
 **Linux:**
 - **[Bash](https://www.gnu.org/software/bash/)** 💻 - Standard Linux shell
-- **[KDE Konsole](https://docs.kde.org/trunk5/en/konsole/konsole/index.html)** - Advanced terminal emulator
+- **[KDE Konsole](https://docs.kde.org/stable_kf6/en/konsole/konsole/index.html)** - Advanced terminal emulator
 
 > 💻 = Pre-installed on the operating system
 
@@ -691,7 +697,7 @@ Professional developers spend a significant portion of their time reading docume
 - Accessibility and inclusive design principles
 - Case studies from real-world projects
 
-**[Microsoft Developer Documentation](https://docs.microsoft.com/microsoft-edge/#microsoft-edge-for-developers)**
+**[Microsoft Developer Documentation](https://learn.microsoft.com/microsoft-edge/)**
 - Edge browser development resources
 - Progressive Web App guides
 - Cross-platform development insights
@@ -718,6 +724,7 @@ pie title "Developer Time Spent With Tools"
     "Reading Docs" : 15
     "Debugging" : 5
 ```
+
 > **Fun insight**: Most developers spend about 40% of their time in their code editor, but notice how much time goes to testing, learning, and problem-solving. Programming isn't just about writing code – it's about crafting experiences!
 
 ✅ **Food for thought**: Here's something interesting to ponder – how do you think the tools for building websites (development) might be different from tools for designing how they look (design)? It's like the difference between being an architect who designs a beautiful house and the contractor who actually builds it. Both are crucial, but they need different toolboxes! This kind of thinking will really help you see the bigger picture of how websites come to life.
@@ -755,11 +762,12 @@ Now that you've got this awesome foundation, I've got an adventure that's going 
 
 Holy moly, you've absorbed so much incredible information today! I'm genuinely excited to see how much of this amazing journey has stuck with you. And remember – this isn't a test where you need to get everything perfect. This is more like a celebration of all the cool stuff you've learned about this fascinating world you're about to dive into!
 
-[Take the post-lesson quiz](https://ff-quizzes.netlify.app/web/)
+[Take the post-lesson quiz](https://ff-quizzes.netlify.app/web/quiz/2)
 
 ## Review & Self Study
 
 **Take your time to explore and have fun with it!**
+
 You've covered a lot of ground today, and that's something to be proud of! Now comes the fun part – exploring the topics that sparked your curiosity. Remember, this isn't homework – it's an adventure!
 
 **Dive deeper into what excites you:**
@@ -846,11 +854,12 @@ journey
       Confident: 5: You
       Helping Others: 5: You
 ```
+
 > 🌟 **Remember**: Every expert was once a beginner. Every senior developer once felt exactly like you do right now – excited, maybe a little overwhelmed, and definitely curious about what's possible. You're in amazing company, and this journey is going to be incredible. Welcome to the wonderful world of programming! 🎉
 
 ---
 
 <!-- CO-OP TRANSLATOR DISCLAIMER START -->
-**Disclaimer**:  
+**Disclaimer**:
 This document has been translated using AI translation service [Co-op Translator](https://github.com/Azure/co-op-translator). While we strive for accuracy, please be aware that automated translations may contain errors or inaccuracies. The original document in its native language should be considered the authoritative source. For critical information, professional human translation is recommended. We are not liable for any misunderstandings or misinterpretations arising from the use of this translation.
 <!-- CO-OP TRANSLATOR DISCLAIMER END -->

@@ -16,14 +16,15 @@ journey
       Apply best practices: 5: Student
       Create user experiences: 5: Student
 ```
+
 When Apollo 11's guidance computer navigated to the moon in 1969, it had to switch between different programs without restarting the entire system. Modern web applications work similarly – they change what you see without reloading everything from scratch. This creates the smooth, responsive experience users expect today.
 
 Unlike traditional websites that reload entire pages for every interaction, modern web apps update only the parts that need changing. This approach, much like how mission control switches between different displays while maintaining constant communication, creates that fluid experience we've come to expect.
 
 Here's what makes the difference so dramatic:
 
-| Traditional Multi-Page Apps | Modern Single-Page Apps |
-|----------------------------|-------------------------|
+| Aspect | Traditional Multi-Page Apps | Modern Single-Page Apps |
+|--------|----------------------------|-------------------------|
 | **Navigation** | Full page reload for each screen | Instant content switching |
 | **Performance** | Slower due to complete HTML downloads | Faster with partial updates |
 | **User Experience** | Jarring page flashes | Smooth, app-like transitions |
@@ -71,13 +72,14 @@ mindmap
       Efficient Resource Usage
       Better Responsiveness
 ```
+
 ## Pre-Lecture Quiz
 
 [Pre-lecture quiz](https://ff-quizzes.netlify.app/web/quiz/41)
 
 ### What You'll Need
 
-We'll need a local web server to test our banking app – don't worry, it's easier than it sounds! If you don't already have one set up, just install [Node.js](https://nodejs.org) and run `npx lite-server` from your project folder. This handy command spins up a local server and automatically opens your app in the browser.
+We'll need a local web server to test our banking app. Install [Node.js](https://nodejs.org) and run `npx http-server . -a localhost -p 3000 --proxy "http://localhost:3000?"` from the folder with your `index.html`. Open `http://localhost:3000` in your browser. The proxy option serves your app even if you refresh a route such as `/login`.
 
 ### Preparation
 
@@ -142,6 +144,7 @@ flowchart TD
     style F fill:#fff3e0
     style B fill:#f3e5f5
 ```
+
 Think of templates as blueprints for different parts of your app. Just as an architect creates one blueprint and uses it multiple times rather than redrawing identical rooms, we create templates once and instantiate them as needed. The browser keeps these templates hidden until JavaScript activates them.
 
 If you want to create multiple screens for a web page, one solution would be to create one HTML file for every screen you want to display. However, this solution comes with some inconvenience:
@@ -274,6 +277,7 @@ flowchart TD
     style C fill:#e8f5e8
     style D fill:#fff3e0
 ```
+
 **Visual breakdown of the process:**
 - **Step 1** locates the hidden template in the DOM structure
 - **Step 2** creates a working copy that can be safely modified
@@ -348,6 +352,7 @@ flowchart LR
     style I fill:#ffebee
     style J fill:#fff3e0
 ```
+
 Traditionally, web servers handled this by serving different HTML files for different URLs. Since we're building a single-page app, we need to handle this routing ourselves with JavaScript. This approach gives us more control over the user experience and performance.
 
 ```mermaid
@@ -366,6 +371,7 @@ flowchart LR
     style I fill:#ffebee
     style J fill:#fff3e0
 ```
+
 **Understanding the routing flow:**
 - **URL changes** trigger a lookup in our routes configuration
 - **Valid routes** map to specific template IDs for rendering
@@ -406,6 +412,7 @@ const routes = {
 - **Uses** object syntax where keys are URL paths and values contain template information
 - **Enables** easy lookup of which template to display for any given URL
 - **Provides** a scalable structure for adding new routes in the future
+
 Now let's modify a bit the `updateRoute` function. Instead of passing directly the `templateId` as an argument, we want to retrieve it by first looking at the current URL, and then use our map to get the corresponding template ID value. We can use [`window.location.pathname`](https://developer.mozilla.org/docs/Web/API/Location/pathname) to get only the path section from the URL.
 
 ```js
@@ -467,6 +474,7 @@ sequenceDiagram
     App->>Browser: Replace app content with template
     Browser->>User: Display login screen
 ```
+
 ### 🔄 **Pedagogical Check-in**
 **Single-Page Application Architecture**: Verify your understanding of the complete system:
 - ✅ How does client-side routing differ from traditional server-side routing?
@@ -626,6 +634,7 @@ sequenceDiagram
     App->>Browser: Replace app content with template
     Browser->>User: Display login screen
 ```
+
 **Key interaction points:**
 - **User actions** trigger navigation through clicks or browser buttons
 - **App intercepts** link clicks to prevent page reloads
@@ -738,6 +747,7 @@ timeline
                               : Deployment pipelines
                               : Performance monitoring
 ```
+
 ### 🛠️ Your SPA Development Toolkit Summary
 
 After completing this lesson, you now have mastered:
@@ -758,22 +768,22 @@ After completing this lesson, you now have mastered:
 - **Mobile Development**: Hybrid apps using web technologies
 
 **Professional Skills Gained**: You can now:
-- **Architect** single-page applications with proper separation of concerns  
-- **Implement** client-side routing systems that scale with application complexity  
-- **Debug** complex navigation flows using browser developer tools  
-- **Optimize** application performance through efficient template management  
-- **Design** user experiences that feel native and responsive  
+- **Architect** single-page applications with proper separation of concerns
+- **Implement** client-side routing systems that scale with application complexity
+- **Debug** complex navigation flows using browser developer tools
+- **Optimize** application performance through efficient template management
+- **Design** user experiences that feel native and responsive
 
-**Frontend Development Concepts Mastered**:  
-- **Component Architecture**: Reusable UI patterns and template systems  
-- **State Synchronization**: URL state management and browser history  
-- **Event-driven Programming**: User interaction handling and navigation  
-- **Performance Optimization**: Efficient DOM manipulation and content loading  
-- **User Experience Design**: Smooth transitions and intuitive navigation  
+**Frontend Development Concepts Mastered**:
+- **Component Architecture**: Reusable UI patterns and template systems
+- **State Synchronization**: URL state management and browser history
+- **Event-driven Programming**: User interaction handling and navigation
+- **Performance Optimization**: Efficient DOM manipulation and content loading
+- **User Experience Design**: Smooth transitions and intuitive navigation
 
-**Next Level**: You're ready to explore modern frontend frameworks, advanced state management, or build complex enterprise applications!  
+**Next Level**: You're ready to explore modern frontend frameworks, advanced state management, or build complex enterprise applications!
 
-🌟 **Achievement Unlocked**: You've built a professional single-page application foundation with modern web architecture patterns!  
+🌟 **Achievement Unlocked**: You've built a professional single-page application foundation with modern web architecture patterns!
 
 ---
 
@@ -791,11 +801,11 @@ Learn more about [agent mode](https://code.visualstudio.com/blogs/2025/02/24/int
 
 Add a new template and route for a third page that shows the credits for this app.
 
-**Challenge goals:**  
-- **Create** a new HTML template with appropriate content structure  
-- **Add** the new route to your routes configuration object  
-- **Include** navigation links to and from the credits page  
-- **Test** that all navigation works correctly with browser history  
+**Challenge goals:**
+- **Create** a new HTML template with appropriate content structure
+- **Add** the new route to your routes configuration object
+- **Include** navigation links to and from the credits page
+- **Test** that all navigation works correctly with browser history
 
 ## Post-Lecture Quiz
 
@@ -803,13 +813,13 @@ Add a new template and route for a third page that shows the credits for this ap
 
 ## Review & Self Study
 
-Routing is one of the surprisingly tricky parts of web development, especially as the web moves from page refresh behaviors to Single Page Application page refreshes. Read a little about [how the Azure Static Web App service](https://docs.microsoft.com/azure/static-web-apps/routes/?WT.mc_id=academic-77807-sagibbon) handles routing. Can you explain why some of the decisions described on that document are necessary?
+Routing is one of the surprisingly tricky parts of web development, especially as the web moves from page refresh behaviors to Single Page Application page refreshes. Read a little about [how the Azure Static Web App service](https://learn.microsoft.com/azure/static-web-apps/configuration?WT.mc_id=academic-77807-sagibbon) handles routing. Can you explain why some of the decisions described on that document are necessary?
 
-**Additional learning resources:**  
-- **Explore** how popular frameworks like React Router and Vue Router implement client-side routing  
-- **Research** the differences between hash-based routing and history API routing  
-- **Learn** about server-side rendering (SSR) and how it affects routing strategies  
-- **Investigate** how Progressive Web Apps (PWAs) handle routing and navigation  
+**Additional learning resources:**
+- **Explore** how popular frameworks like React Router and Vue Router implement client-side routing
+- **Research** the differences between hash-based routing and history API routing
+- **Learn** about server-side rendering (SSR) and how it affects routing strategies
+- **Investigate** how Progressive Web Apps (PWAs) handle routing and navigation
 
 ## Assignment
 
@@ -819,5 +829,5 @@ Routing is one of the surprisingly tricky parts of web development, especially a
 
 <!-- CO-OP TRANSLATOR DISCLAIMER START -->
 **Disclaimer**:
-This document has been translated using the AI translation service [Co-op Translator](https://github.com/Azure/co-op-translator). While we strive for accuracy, please be aware that automated translations may contain errors or inaccuracies. The original document in its native language should be considered the authoritative source. For critical information, professional human translation is recommended. We are not liable for any misunderstandings or misinterpretations arising from the use of this translation.
+This document has been translated using AI translation service [Co-op Translator](https://github.com/Azure/co-op-translator). While we strive for accuracy, please be aware that automated translations may contain errors or inaccuracies. The original document in its native language should be considered the authoritative source. For critical information, professional human translation is recommended. We are not liable for any misunderstandings or misinterpretations arising from the use of this translation.
 <!-- CO-OP TRANSLATOR DISCLAIMER END -->

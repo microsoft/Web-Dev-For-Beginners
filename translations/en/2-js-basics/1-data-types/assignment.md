@@ -32,7 +32,7 @@ Create a comprehensive analysis of how you would use JavaScript data types in a 
 
 For each data type, structure your response like this:
 
-```markdown
+````markdown
 ## [Data Type Name]
 
 **Purpose in Shopping Cart:** [Explain what this data type does]
@@ -47,7 +47,7 @@ For each data type, structure your response like this:
 **Real-world Usage:** [Describe how this would work in practice]
 
 **Interactions:** [Explain how this data type works with others]
-```
+````
 
 ### Bonus Challenges
 
@@ -90,5 +90,5 @@ By completing this assignment, you will:
 
 <!-- CO-OP TRANSLATOR DISCLAIMER START -->
 **Disclaimer**:
-This document has been translated using the AI translation service [Co-op Translator](https://github.com/Azure/co-op-translator). While we strive for accuracy, please be aware that automated translations may contain errors or inaccuracies. The original document in its native language should be considered the authoritative source. For critical information, professional human translation is recommended. We are not liable for any misunderstandings or misinterpretations arising from the use of this translation.
+This document has been translated using AI translation service [Co-op Translator](https://github.com/Azure/co-op-translator). While we strive for accuracy, please be aware that automated translations may contain errors or inaccuracies. The original document in its native language should be considered the authoritative source. For critical information, professional human translation is recommended. We are not liable for any misunderstandings or misinterpretations arising from the use of this translation.
 <!-- CO-OP TRANSLATOR DISCLAIMER END -->

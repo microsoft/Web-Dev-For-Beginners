@@ -1,200 +1,202 @@
 # Introduction à GitHub
 
-Salut toi, futur développeur ! 👋 Prêt à rejoindre des millions de codeurs dans le monde ? Je suis vraiment enthousiaste à l'idée de te présenter GitHub – imagine-le comme le réseau social des programmeurs, sauf qu'au lieu de partager des photos de ton déjeuner, nous partageons du code et construisons des choses incroyables ensemble !
+Salut, futur développeur ! 👋 Prêt à rejoindre des millions de codeurs du monde entier ? Je suis vraiment ravi de te présenter GitHub – imagine un réseau social pour les programmeurs, sauf qu'au lieu de partager des photos de ton déjeuner, on partage du code et on crée ensemble des choses incroyables !
 
-Voici ce qui me fascine vraiment : chaque application sur ton téléphone, chaque site web que tu visites, et la plupart des outils que tu vas apprendre à utiliser ont été créés par des équipes de développeurs collaborant sur des plateformes comme GitHub. Cette appli musicale que tu adores ? Quelqu’un comme toi y a contribué. Ce jeu auquel tu ne peux pas résister ? Yep, il a probablement été créé grâce à une collaboration sur GitHub. Et maintenant, TU vas apprendre à faire partie de cette communauté incroyable !
+Voici ce qui me sidère vraiment : chaque appli sur ton téléphone, chaque site Web que tu consultes et la plupart des outils que tu apprendras à utiliser ont été créés par des équipes de développeurs qui collaborent sur des plateformes comme GitHub. Cette appli musicale que tu adores ? Quelqu'un comme toi y a contribué. Ce jeu dont tu ne peux plus te passer ? Oui, il a probablement été créé grâce à la collaboration sur GitHub. Et maintenant, TU vas apprendre à faire partie de cette incroyable communauté !
 
-Je sais que tout cela peut sembler beaucoup au début – franchement, je me souviens avoir regardé ma première page GitHub en me disant « Mais qu’est-ce que tout ça veut dire ? » Mais voilà la chose : chaque développeur a commencé exactement là où tu es à cet instant. À la fin de cette leçon, tu auras ton propre dépôt GitHub (pense à ça comme ta vitrine personnelle de projets dans le cloud), et tu sauras comment sauvegarder ton travail, le partager avec d’autres, et même contribuer à des projets utilisés par des millions de personnes.
+Je sais que ça peut sembler beaucoup au début – franchement, je me souviens d'avoir fixé ma première page GitHub en me demandant : « Mais qu'est-ce que tout ça veut dire ? » Mais voilà : chaque développeur a commencé exactement là où tu en es maintenant. À la fin de cette leçon, tu auras ton propre dépôt GitHub (imagine une vitrine personnelle de tes projets dans le nuage) et tu sauras comment sauvegarder ton travail, le partager avec d'autres et même contribuer à des projets utilisés par des millions de personnes. 
 
-Nous allons faire ce voyage ensemble, étape par étape. Pas de précipitation, pas de pression – juste toi, moi, et quelques outils vraiment sympas qui vont devenir tes nouveaux meilleurs amis !
+Nous allons faire ce parcours ensemble, une étape à la fois. Pas de précipitation, pas de pression – juste toi, moi et quelques outils vraiment géniaux qui vont devenir tes nouveaux meilleurs amis !
 
-![Intro to GitHub](../../../../translated_images/fr/webdev101-github.8846d7971abef6f9.webp)
-> Sketchnote par [Tomomi Imura](https://twitter.com/girlie_mac)
+![Introduction à GitHub](../../../../translated_images/fr/webdev101-github.8846d7971abef6f9.webp)
+> Croquis-notes par [Tomomi Imura](https://twitter.com/girlie_mac)
 
 ```mermaid
 journey
-    title Votre aventure GitHub aujourd'hui
-    section Configuration
+    title Your GitHub Adventure Today
+    section Setup
       Install Git: 4: You
       Create Account: 5: You
       First Repository: 5: You
-    section Maîtriser Git
+    section Master Git
       Local Changes: 4: You
       Commits & Pushes: 5: You
       Branching: 4: You
-    section Collaborer
+    section Collaborate
       Fork Projects: 4: You
       Pull Requests: 5: You
       Open Source: 5: You
 ```
-## Quiz Avant la Leçon
-[Pre-lecture quiz](https://ff-quizzes.netlify.app)
+
+## Quiz pré-cours
+[Quiz pré-cours](https://ff-quizzes.netlify.app/web/quiz/3)
 
 ## Introduction
 
-Avant de plonger dans les choses vraiment passionnantes, préparons ton ordinateur pour un peu de magie GitHub ! Imagine ça comme organiser tes fournitures d’art avant de créer un chef-d’œuvre – avoir les bons outils à portée de main rend tout plus fluide et bien plus amusant.
+Avant de plonger dans les choses vraiment passionnantes, préparons ton ordinateur à la magie de GitHub ! Imagine que tu ranges ton matériel artistique avant de créer un chef-d'œuvre : avoir les bons outils à portée de main rend tout beaucoup plus simple et amusant.
 
-Je vais te guider personnellement à travers chaque étape de l’installation, et je te promets que ce n’est pas aussi intimidant que ça en a l’air au premier abord. Si quelque chose ne fait pas sens tout de suite, c’est complètement normal ! Je me souviens avoir configuré mon premier environnement de développement et avoir eu l’impression d’essayer de lire des hiéroglyphes anciens. Chaque développeur est passé exactement par là où tu es maintenant, se demandant s’il faisait les choses correctement. Spoiler : si tu es là en train d’apprendre, c’est que tu fais déjà les choses correctement ! 🌟
+Je vais te guider personnellement à travers chaque étape de configuration, et je te promets que ce n'est pas aussi intimidant que ça peut en avoir l'air au premier abord. Si tu ne comprends pas quelque chose tout de suite, c'est tout à fait normal ! Je me souviens avoir configuré mon premier environnement de développement et avoir eu l'impression d'essayer de lire d'anciens hiéroglyphes. Tous les développeurs sont passés exactement par là, en se demandant s'ils faisaient les choses correctement. La bonne nouvelle, c'est que si tu es là pour apprendre, tu t'y prends déjà bien ! 🌟
 
-Dans cette leçon, nous allons couvrir :
+Dans cette leçon, nous allons voir :
 
 - suivre le travail que tu fais sur ta machine
-- travailler sur des projets avec d’autres
-- comment contribuer à des logiciels open source
+- travailler sur des projets avec d'autres personnes
+- comment contribuer à des logiciels libres
 
 ### Prérequis
 
-Préparons ton ordinateur pour un peu de magie GitHub ! Ne t’inquiète pas – cette configuration ne se fait qu’une seule fois, et ensuite tu seras prêt pour toute ta carrière de codeur.
+Préparons ton ordinateur à la magie de GitHub ! Ne t'inquiète pas : tu n'as besoin de faire cette configuration qu'une seule fois, et tu seras ensuite prêt pour tout ton parcours de programmation.
 
-Bien, commençons par la base ! D’abord, il faut vérifier si Git est déjà présent sur ton ordinateur. Git, c’est un peu comme avoir un assistant super intelligent qui se souvient de chaque modification que tu fais dans ton code – bien mieux que d’appuyer frénétiquement sur Ctrl+S toutes les deux secondes (on est tous passés par là !).
+Très bien, commençons par les bases ! D'abord, nous devons vérifier si Git est déjà installé sur ton ordinateur. Git, c'est comme un assistant super malin qui se souvient de chacun des changements que tu apportes à ton code – bien mieux que d'appuyer frénétiquement sur Ctrl+S toutes les deux secondes (on est tous passés par là !).
 
-Vérifions si Git est déjà installé en tapant cette commande magique dans ton terminal :  
+Voyons si Git est déjà installé en saisissant cette commande magique dans ton terminal :
 `git --version`
 
-Si Git n’est pas encore là, pas de panique ! Va simplement sur [télécharger Git](https://git-scm.com/downloads) et télécharge-le. Une fois installé, il faut bien présenter Git :
+Si Git n'est pas encore installé, pas de souci ! Va simplement sur [télécharger Git](https://git-scm.com/downloads) pour le récupérer. Une fois installé, nous devons bien te présenter à Git :
 
-> 💡 **Configuration Initiale** : Ces commandes indiquent à Git qui tu es. Ces informations seront liées à chaque commit que tu feras, alors choisis un nom et un e-mail que tu es à l’aise de partager publiquement.
+> 💡 **Configuration initiale** : Ces commandes indiquent à Git qui tu es. Ces informations seront associées à chacun de tes commits ; choisis donc un nom et une adresse e-mail que tu acceptes de partager publiquement.
 
 ```bash
 git config --global user.name "your-name"
 git config --global user.email "your-email"
 ```
 
-Pour vérifier si Git est déjà configuré, tu peux taper :  
+Pour vérifier si Git est déjà configuré, tu peux saisir :
 ```bash
 git config --list
 ```
-  
-Tu auras aussi besoin d’un compte GitHub, d’un éditeur de code (comme Visual Studio Code), et tu devras ouvrir ton terminal (ou : invite de commandes).
 
-Va sur [github.com](https://github.com/) et crée un compte si tu n’en as pas déjà un, ou connecte-toi et complète ton profil.
+Tu auras également besoin d'un compte GitHub, d'un éditeur de code (comme Visual Studio Code) et d'ouvrir ton terminal (ou l'invite de commandes).
 
-💡 **Astuce moderne** : Pense à configurer des [clés SSH](https://docs.github.com/en/authentication/connecting-to-github-with-ssh) ou utiliser [GitHub CLI](https://cli.github.com/) pour une authentification plus simple sans mots de passe.
+Va sur [github.com](https://github.com/) et crée un compte si tu ne l'as pas encore fait, ou connecte-toi et complète ton profil. 
 
-✅ GitHub n’est pas le seul dépôt de code au monde ; il en existe d’autres, mais GitHub est le plus connu.
+💡 **Conseil moderne** : Pense à configurer des [clés SSH](https://docs.github.com/en/authentication/connecting-to-github-with-ssh) ou à utiliser [GitHub CLI](https://cli.github.com/) pour t'authentifier plus facilement, sans mot de passe. 
+
+✅ GitHub n'est pas le seul dépôt de code au monde ; il en existe d'autres, mais GitHub est le plus connu
 
 ### Préparation
 
-Tu auras besoin à la fois d’un dossier avec un projet de code sur ta machine locale (laptop ou PC), et d’un dépôt public sur GitHub, qui servira d’exemple pour apprendre à contribuer aux projets des autres.
+Tu auras besoin à la fois d'un dossier contenant un projet de code sur ta machine locale (ordinateur portable ou PC) et d'un dépôt public sur GitHub, qui servira d'exemple pour apprendre à contribuer aux projets d'autres personnes.  
 
-### Sécuriser Ton Code
+### Garder ton code en sécurité
 
-Parlons un instant de sécurité – mais ne t’inquiète pas, on ne va pas te submerger avec des trucs effrayants ! Pense à ces pratiques de sécurité comme à verrouiller ta voiture ou ta maison. Ce sont des habitudes simples qui deviennent naturelles et qui protègent ton travail acharné.
+Parlons un instant de sécurité – mais ne t'inquiète pas, nous n'allons pas te submerger avec des choses effrayantes ! Imagine ces pratiques de sécurité comme le fait de verrouiller ta voiture ou ta maison. Ce sont de simples habitudes qui deviennent naturelles et protègent tout le travail que tu as accompli.
 
-Nous allons te montrer les manières modernes et sécurisées de travailler avec GitHub dès le début. Comme ça, tu prendras de bonnes habitudes qui te serviront tout au long de ta carrière de codeur.
+Nous allons te montrer dès le départ les façons modernes et sécurisées de travailler avec GitHub. Tu prendras ainsi de bonnes habitudes qui te seront utiles tout au long de ta carrière de programmeur.
 
 Quand tu travailles avec GitHub, il est important de suivre les bonnes pratiques de sécurité :
 
-| Domaine de Sécurité | Meilleure Pratique | Pourquoi c’est Important |
-|---------------------|--------------------|-------------------------|
-| **Authentification** | Utiliser des clés SSH ou des jetons d’accès personnel | Les mots de passe sont moins sécurisés et sont progressivement abandonnés |
-| **Authentification à Deux Facteurs** | Activer la 2FA sur ton compte GitHub | Ajoute une couche supplémentaire de protection du compte |
-| **Sécurité des Dépôts** | Ne jamais commettre d’informations sensibles | Les clés API et mots de passe ne doivent jamais être dans des dépôts publics |
-| **Gestion des Dépendances** | Activer Dependabot pour les mises à jour | Permet de garder tes dépendances sécurisées et à jour |
+| Domaine de sécurité | Bonne pratique | Pourquoi c'est important |
+|---------------|---------------|----------------|
+| **Authentification** | Utiliser des clés SSH ou des jetons d'accès personnels | Les mots de passe sont moins sûrs et sont progressivement abandonnés |
+| **Authentification à deux facteurs** | Activer l'authentification à deux facteurs sur ton compte GitHub | Ajoute une couche de protection supplémentaire à ton compte |
+| **Sécurité des dépôts** | Ne jamais enregistrer d'informations sensibles dans un commit | Les clés d'API et les mots de passe ne doivent jamais se trouver dans des dépôts publics |
+| **Gestion des dépendances** | Activer Dependabot pour les mises à jour | Garantit que tes dépendances restent sécurisées et à jour |
 
-> ⚠️ **Rappel Critique de Sécurité** : Ne commets jamais de clés API, mots de passe, ou autres informations sensibles dans un dépôt. Utilise des variables d’environnement et le fichier `.gitignore` pour protéger ces données sensibles.
+> ⚠️ **Rappel de sécurité essentiel** : N'enregistre jamais de clés d'API, de mots de passe ou d'autres informations sensibles dans un dépôt. Utilise des variables d'environnement et des fichiers `.gitignore` pour protéger les données sensibles.
 
-**Configuration Moderne de l’Authentification :**
+**Configuration de l'authentification moderne :**
 
 ```bash
-# Générer une clé SSH (algorithme ed25519 moderne)
+# Generate SSH key (modern ed25519 algorithm)
 ssh-keygen -t ed25519 -C "your_email@example.com"
 
-# Configurer Git pour utiliser SSH
+# Set up Git to use SSH
 git remote set-url origin git@github.com:username/repository.git
 ```
 
-> 💡 **Astuce de Pro** : Les clés SSH évitent de devoir saisir des mots de passe à répétition et sont plus sécurisées que les méthodes d’authentification traditionnelles.
+> 💡 **Conseil de pro** : Les clés SSH évitent d'avoir à saisir sans cesse des mots de passe et sont plus sécurisées que les méthodes d'authentification traditionnelles.
 
 ---
 
-## Gérer Ton Code Comme un Pro
+## Gérer ton code comme un pro
 
-OK, C’EST là que ça devient vraiment excitant ! 🎉 Nous allons apprendre à suivre et gérer ton code comme font les pros, et franchement, c’est l’une de mes parties préférées à enseigner parce que ça change radicalement la donne.
+Bon, c'est LÀ que ça devient vraiment passionnant ! 🎉 Nous allons apprendre à suivre et à gérer ton code comme les pros, et honnêtement, c'est l'une de mes choses préférées à enseigner, parce que ça change vraiment la donne.
 
-Imagine ça : tu écris une histoire incroyable, et tu veux garder une trace de chaque brouillon, chaque modification géniale, et chaque moment “attends, c’est un coup de génie !” en cours de route. C’est exactement ce que Git fait pour ton code ! C’est comme avoir un carnet de notes de voyage dans le temps qui se souvient de TOUT – chaque frappe, chaque changement, chaque moment “oups, j’ai tout cassé” que tu peux annuler instantanément.
+Imagine que tu écris une histoire géniale et que tu veux garder une trace de chaque brouillon, de chaque retouche brillante et de chaque moment où tu te dis « Attends, c'est génial ! ». C'est exactement ce que Git fait pour ton code ! C'est comme un incroyable carnet qui voyage dans le temps et se souvient de TOUT – chaque frappe au clavier, chaque modification, chaque moment où tu te dis « Oups, j'ai tout cassé », que tu peux annuler instantanément.
 
-Je vais être honnête – ça peut sembler complexe au début. Quand j’ai commencé, je pensais “Pourquoi je ne peux pas juste sauvegarder comme d’habitude ?” Mais fais-moi confiance : une fois que Git aura fait tilt pour toi (et ça arrivera !), tu auras un de ces moments de révélation où tu te diras “Comment ai-je PU coder sans ça ?” C’est comme découvrir que tu peux voler alors que tu marchais partout toute ta vie !
+Je vais être honnête : ça peut sembler un peu intimidant au début. Quand j'ai commencé, je me disais : « Pourquoi je ne peux pas simplement enregistrer mes fichiers normalement ? » Mais crois-moi : une fois que tu auras compris Git (et tu y arriveras !), tu auras l'une de ces révélations où tu te diras : « Comment ai-je pu programmer SANS ça ? » C'est comme découvrir que tu peux voler alors que tu as toujours marché partout !
 
-Supposons que tu as un dossier local avec un projet de code et que tu veux commencer à suivre tes progrès avec git – le système de contrôle de version. Certains comparent l’utilisation de git à écrire une lettre d’amour à ton futur toi. En relisant tes messages de commit des jours, semaines ou mois plus tard, tu pourras te rappeler pourquoi tu as pris telle décision, ou “revenir en arrière” sur un changement – à condition, bien sûr, d’écrire de bons messages de commit.
+Imaginons que tu aies un dossier local contenant un projet de code et que tu souhaites suivre tes progrès à l'aide de git, le système de contrôle de version. Certaines personnes comparent l'utilisation de git à l'écriture d'une lettre d'amour à ton futur toi. En relisant tes messages de commit quelques jours, semaines ou mois plus tard, tu pourras te rappeler pourquoi tu as pris une décision ou « revenir en arrière » sur une modification – à condition d'écrire de bons « messages de commit ».
 
 ```mermaid
 flowchart TD
-    A[📁 Vos fichiers de projet] --> B{Est-ce un dépôt Git ?}
-    B -->|Non| C[git init]
-    B -->|Oui| D[Effectuer des modifications]
+    A[📁 Your Project Files] --> B{Is it a Git Repository?}
+    B -->|No| C[git init]
+    B -->|Yes| D[Make Changes]
     C --> D
     D --> E[git add .]
     E --> F["git commit -m 'message'"]
     F --> G[git push]
-    G --> H[🌟 Code sur GitHub !]
+    G --> H[🌟 Code on GitHub!]
     
-    H --> I{Voulez-vous collaborer ?}
-    I -->|Oui| J[Forker & Cloner]
-    I -->|Non| D
-    J --> K[Créer une branche]
-    K --> L[Effectuer des modifications]
+    H --> I{Want to collaborate?}
+    I -->|Yes| J[Fork & Clone]
+    I -->|No| D
+    J --> K[Create Branch]
+    K --> L[Make Changes]
     L --> M[Pull Request]
-    M --> N[🎉 Contribution !]
+    M --> N[🎉 Contributing!]
     
     style A fill:#fff59d
     style H fill:#c8e6c9
     style N fill:#ff4081,color:#fff
 ```
-### Tâche : Crée Ton Premier Dépôt !
 
-> 🎯 **Ta Mission (et je suis trop content pour toi !)** : Nous allons créer ensemble ton tout premier dépôt GitHub ! À la fin de cette étape, tu auras ton petit coin d’internet où ton code vivra, et tu auras effectué ton premier “commit” (c’est le langage des développeurs pour dire que tu as sauvegardé ton travail de façon intelligente).  
->  
-> C’est franchement un moment très spécial – tu vas officiellement rejoindre la communauté mondiale des développeurs ! Je me rappelle encore l’excitation de ma première création de repo et de me dire “Wow, je fais vraiment ça !”
+### Tâche : crée ton premier dépôt !
 
-Faisons cette aventure ensemble, étape par étape. Prends ton temps pour chaque partie – pas de course, et je te promets que chaque étape aura du sens. Souviens-toi, chaque superstar du code que tu admires était assise exactement là où tu es, sur le point de créer son premier dépôt. C’est trop cool, non ?
+> 🎯 **Ta mission (et j'en suis tellement ravi pour toi !)** : Nous allons créer ensemble ton tout premier dépôt GitHub ! À la fin, tu auras ton propre petit coin d'Internet où se trouvera ton code, et tu auras effectué ton premier « commit » (c'est le terme des développeurs pour désigner une façon très intelligente d'enregistrer ton travail). 
+>
+> C'est vraiment un moment spécial : tu vas officiellement rejoindre la communauté mondiale des développeurs ! Je me souviens encore de l'excitation ressentie en créant mon premier dépôt et en me disant : « Waouh, je le fais vraiment ! »
 
-> Regarde la vidéo  
->  
-> [![Vidéo des bases de Git et GitHub](https://img.youtube.com/vi/9R31OUPpxU4/0.jpg)](https://www.youtube.com/watch?v=9R31OUPpxU4)
+Parcourons cette aventure ensemble, étape par étape. Prends ton temps pour chacune d'elles : il n'y a aucun prix à gagner en allant vite, et je te promets que chaque étape aura du sens. N'oublie pas que toutes les stars de la programmation que tu admires se sont un jour retrouvées exactement là où tu en es, sur le point de créer leur premier dépôt. C'est génial, non ?
 
-**Faisons Ça Ensemble :**
+> Regarde la vidéo
+> 
+> [![Vidéo sur les bases de Git et GitHub](https://img.youtube.com/vi/9R31OUPpxU4/0.jpg)](https://www.youtube.com/watch?v=9R31OUPpxU4)
 
-1. **Crée ton dépôt sur GitHub**. Va sur GitHub.com et cherche le bouton vert vif **New** (ou le signe **+** en haut à droite). Clique dessus et choisis **New repository**.
+**Faisons-le ensemble :**
 
-   Voici ce qu’il faut faire :  
-   1. Donne un nom à ton dépôt – choisis quelque chose de significatif pour toi !  
-   1. Ajoute une description si tu veux (ça aide les autres à comprendre ton projet)  
-   1. Décide si tu veux qu’il soit public (tout le monde peut le voir) ou privé (juste pour toi)  
-   1. Je te conseille de cocher la case pour ajouter un fichier README – c’est comme la page d’accueil de ton projet  
-   1. Clique sur **Create repository** et célèbre – tu viens de créer ton premier repo ! 🎉
+1. **Crée ton dépôt sur GitHub**. Va sur GitHub.com et repère le bouton vert vif **Nouveau** (ou le signe **+** dans le coin supérieur droit). Clique dessus et sélectionne **Nouveau dépôt**.
 
-2. **Navigue jusqu’à ton dossier de projet**. Ouvre maintenant ton terminal (pas de panique, ce n’est pas aussi effrayant que ça en a l’air !). On doit dire à ton ordinateur où se trouvent tes fichiers de projet. Tape cette commande :
+   Voici la marche à suivre :
+   1. Donne un nom à ton dépôt – choisis quelque chose qui a du sens pour toi !
+   1. Ajoute une description si tu le souhaites (cela aidera les autres à comprendre le sujet de ton projet)
+   1. Décide si tu veux qu'il soit public (tout le monde peut le voir) ou privé (réservé à toi)
+   1. Je te recommande de cocher la case pour ajouter un fichier README – c'est comme la page d'accueil de ton projet
+   1. Clique sur **Créer un dépôt** et célèbre ça : tu viens de créer ton premier dépôt ! 🎉
+
+2. **Accède au dossier de ton projet**. Ouvrons maintenant ton terminal (ne t'inquiète pas, ce n'est pas aussi effrayant que ça en a l'air !). Nous devons indiquer à ton ordinateur où se trouvent les fichiers de ton projet. Saisis cette commande :
 
    ```bash
    cd [name of your folder]
    ```
 
-   **Ce qu’on fait ici :**  
-   - On dit au fond “Hé ordinateur, emmène-moi dans mon dossier de projet”  
-   - C’est comme ouvrir un dossier spécifique sur ton bureau, mais on le fait avec des commandes texte  
-   - Remplace `[name of your folder]` par le vrai nom de ton dossier de projet
+   **Voici ce que nous faisons :**
+   - Nous disons en gros : « Hé, ordinateur, emmène-moi dans le dossier de mon projet »
+   - C'est comme ouvrir un dossier précis sur ton bureau, mais en utilisant des commandes textuelles
+   - Remplace `[name of your folder]` par le nom réel du dossier de ton projet
 
-3. **Transforme ton dossier en dépôt Git**. Ici, c’est là que la magie opère ! Tape :
+3. **Transforme ton dossier en dépôt Git**. C'est là que la magie opère ! Saisis :
 
    ```bash
    git init
    ```
 
-   **Voilà ce qui vient de se passer (c’est pas mal du tout) :**  
-   - Git vient de créer un dossier caché `.git` dans ton projet – tu ne le verras pas, mais il est là !  
-   - Ton dossier normal devient un “dépôt” capable de suivre chaque modification que tu fais  
-   - Pense à ça comme donner des super-pouvoirs à ton dossier pour tout se souvenir
+   **Voici ce qui vient de se passer (plutôt génial, non ?) :**
+   - Git vient de créer un dossier caché `.git` dans ton projet – tu ne le verras pas, mais il est bien là !
+   - Ton dossier habituel est maintenant un « dépôt » capable de suivre chaque modification que tu apportes
+   - Imagine que tu as donné à ton dossier des superpouvoirs pour tout mémoriser
 
-4. **Vérifie ce qui se passe**. Voyons ce que Git pense de ton projet à cet instant :
+4. **Vérifie ce qui se passe**. Voyons ce que Git pense de ton projet en ce moment :
 
    ```bash
    git status
    ```
 
-   **Comprendre ce que Git te dit :**  
+   **Comprendre ce que Git te dit :**
    
-   Tu peux voir quelque chose qui ressemble à ça :
+   Tu pourrais voir quelque chose qui ressemble à ceci :
 
    ```output
    Changes not staged for commit:
@@ -205,79 +207,79 @@ Faisons cette aventure ensemble, étape par étape. Prends ton temps pour chaque
         modified:   file2.txt
    ```
 
-   **Pas de panique ! Voilà ce que ça veut dire :**  
-   - Les fichiers en **rouge** sont ceux qui ont des changements mais ne sont pas prêts à être sauvegardés  
-   - Les fichiers en **vert** (quand tu les vois) sont prêts à être sauvegardés  
-   - Git t’aide en te disant exactement ce que tu peux faire ensuite
+   **Pas de panique ! Voici ce que cela signifie :**
+   - Les fichiers en **rouge** sont des fichiers qui ont été modifiés, mais qui ne sont pas encore prêts à être enregistrés
+   - Les fichiers en **vert** (quand tu en vois) sont prêts à être enregistrés
+   - Git t'aide en t'indiquant précisément ce que tu peux faire ensuite
 
-   > 💡 **Astuce de pro** : La commande `git status` est ton meilleur allié ! Utilise-la chaque fois que tu es perdu. C’est comme demander à Git “Hé, quelle est la situation maintenant ?”
+   > 💡 **Conseil de pro** : La commande `git status` est ta meilleure amie ! Utilise-la chaque fois que tu ne sais pas ce qui se passe. C'est comme demander à Git : « Hé, où en sommes-nous ? »
 
-5. **Prépare tes fichiers à être sauvegardés** (on appelle ça “staging”) :
+5. **Prépare tes fichiers pour l'enregistrement** (c'est ce qu'on appelle la « préparation ») :
 
    ```bash
    git add .
    ```
 
-   **Ce qu’on vient de faire :**  
-   - On a dit à Git “Hey, je veux inclure TOUS mes fichiers dans la prochaine sauvegarde”  
-   - Le `.` veut dire “tout ce qu’il y a dans ce dossier”  
-   - Maintenant tes fichiers sont “mis en scène” et prêts pour l’étape suivante
+   **Voici ce que nous venons de faire :**
+   - Nous avons dit à Git : « Hé, je veux inclure TOUS mes fichiers dans le prochain enregistrement »
+   - Le `.` revient à dire « tout ce qui se trouve dans ce dossier »
+   - Tes fichiers sont maintenant « préparés » et prêts pour l'étape suivante
 
-   **Tu veux être plus sélectif ?** Tu peux ajouter juste certains fichiers spécifiques :
+   **Tu veux être plus sélectif ?** Tu peux ajouter uniquement certains fichiers :
 
    ```bash
    git add [file or folder name]
    ```
 
-   **Pourquoi faire ça ?**  
-   - Parfois tu veux sauvegarder des changements liés ensemble  
-   - Ça t’aide à organiser ton travail en morceaux logiques  
-   - Ça rend plus facile de comprendre ce qui a changé et quand
+   **Pourquoi faire cela ?**
+   - Parfois, tu veux enregistrer ensemble des modifications liées
+   - Cela t'aide à organiser ton travail en parties cohérentes
+   - Cela permet de comprendre plus facilement ce qui a changé et quand
 
-   **Tu as changé d’avis ?** Pas de souci ! Tu peux retirer des fichiers de la mise en scène comme ceci :
+   **Tu as changé d'avis ?** Pas de souci ! Tu peux retirer des fichiers de la préparation comme ceci :
 
    ```bash
-   # Désindexer tout
+   # Unstage everything
    git reset
    
-   # Désindexer un seul fichier
+   # Unstage just one file
    git reset [file name]
    ```
 
-   Ne t’inquiète pas – ça ne supprime pas ton travail, ça enlève juste les fichiers de la pile “prêt à sauvegarder”.
+   Ne t'inquiète pas : cela ne supprime pas ton travail, cela retire simplement les fichiers de la pile « prêts à être enregistrés ».
 
-6. **Sauvegarde ton travail définitivement** (tu fais ton premier commit !) :
+6. **Enregistre ton travail définitivement** (en faisant ton premier commit !) :
 
    ```bash
    git commit -m "first commit"
    ```
 
-   **🎉 Félicitations ! Tu viens de faire ton premier commit !**  
+   **🎉 Félicitations ! Tu viens de faire ton premier commit !**
    
-   **Voici ce qui vient de se passer :**  
-   - Git a pris un “instantané” de tous tes fichiers mis en scène à ce moment précis  
-   - Ton message de commit “first commit” explique ce qu’est ce point de sauvegarde  
-   - Git a donné à cet instantané un ID unique pour que tu puisses toujours le retrouver  
-   - Tu as officiellement commencé à suivre l’historique de ton projet !
+   **Voici ce qui vient de se passer :**
+   - Git a pris un « instantané » de tous les fichiers préparés à cet instant précis
+   - Ton message de commit « first commit » explique le contenu de ce point d'enregistrement
+   - Git a attribué un identifiant unique à cet instantané pour que tu puisses toujours le retrouver plus tard
+   - Tu as officiellement commencé à suivre l'historique de ton projet !
 
-   > 💡 **Messages de commit futurs** : Pour les prochains commits, sois plus descriptif ! Au lieu de “updated stuff”, essaye “Ajout du formulaire de contact sur la page d’accueil” ou “Correction du bug du menu de navigation”. Ton futur toi te remerciera !
+   > 💡 **Pour tes prochains messages de commit** : Sois plus précis pour tes prochains commits ! Au lieu d'écrire « trucs mis à jour », essaie « Ajouter un formulaire de contact à la page d'accueil » ou « Corriger le bogue du menu de navigation ». Ton futur toi te remerciera !
 
-7. **Connecte ton projet local à GitHub**. Pour l’instant, ton projet n’existe que sur ton ordinateur. Connectons-le à ton dépôt GitHub pour que tu puisses le partager avec le monde !
+7. **Relie ton projet local à GitHub**. Pour le moment, ton projet n'existe que sur ton ordinateur. Relions-le à ton dépôt GitHub pour que tu puisses le partager avec le monde entier !
 
-   D’abord, va sur la page de ton dépôt GitHub et copie l’URL. Puis reviens ici et tape :
+Commence par aller sur la page de ton dépôt GitHub et copier l'URL. Reviens ensuite ici et saisis :
 
    ```bash
    git remote add origin https://github.com/username/repository_name.git
    ```
    
-   (Remplace cette URL par l’URL réelle de ton dépôt !)
+   (Remplace cette URL par l'URL réelle de ton dépôt !)
 
-   **Ce que nous venons de faire :**
-   - Nous avons créé une connexion entre votre projet local et votre dépôt GitHub
-   - "Origin" est juste un surnom pour votre dépôt GitHub – c’est comme ajouter un contact dans votre téléphone
-   - Maintenant, votre Git local sait où envoyer votre code quand vous êtes prêt à le partager
+   **Voici ce que nous venons de faire :**
+   - Nous avons établi une connexion entre ton projet local et ton dépôt GitHub
+   - « Origin » n’est qu’un surnom pour votre dépôt GitHub : c’est comme ajouter un contact à votre téléphone
+   - Votre dépôt Git local sait maintenant où envoyer votre code lorsque vous serez prêt à le partager
 
-   💡 **Façon plus simple** : Si vous avez GitHub CLI installé, vous pouvez faire cela en une seule commande :
+   💡 **Méthode plus simple** : Si GitHub CLI est installé, vous pouvez faire cela en une seule commande :
    ```bash
    gh repo create my-repo --public --push --source=.
    ```
@@ -288,19 +290,19 @@ Faisons cette aventure ensemble, étape par étape. Prends ton temps pour chaque
    git push -u origin main
    ```
 
-   **🚀 Voilà ! Vous téléchargez votre code sur GitHub !**
+   **🚀 Ça y est ! Vous téléversez votre code sur GitHub !**
    
-   **Ce qui se passe :**
+   **Voici ce qui se passe :**
    - Vos commits voyagent de votre ordinateur vers GitHub
-   - L’option `-u` établit une connexion permanente pour que les futurs pushs soient plus simples
-   - "main" est le nom de votre branche principale (comme le dossier principal)
-   - Après cela, vous pouvez juste taper `git push` pour les futurs envois !
+   - L’option `-u` configure une connexion permanente pour faciliter les prochains envois
+   - « main » est le nom de votre branche principale (comme le dossier principal)
+   - Après cela, il vous suffira de saisir `git push` pour les prochains envois !
 
-   💡 **Note rapide** : Si votre branche porte un autre nom (comme "master"), utilisez ce nom à la place. Vous pouvez vérifier avec `git branch --show-current`.
+   💡 **Petite remarque** : Si votre branche porte un autre nom (comme « master »), utilisez ce nom à la place. Vous pouvez le vérifier avec `git branch --show-current`.
 
-9. **Votre nouveau rythme quotidien de codage** (c’est ici que ça devient addictif !) :
+9. **Votre nouveau rythme de codage quotidien** (c’est là que ça devient addictif !) :
 
-   Désormais, chaque fois que vous faites des modifications à votre projet, vous avez cette simple danse en trois étapes :
+   À partir de maintenant, chaque fois que vous apporterez des modifications à votre projet, vous suivrez cette petite danse en trois étapes :
 
    ```bash
    git add .
@@ -308,459 +310,467 @@ Faisons cette aventure ensemble, étape par étape. Prends ton temps pour chaque
    git push
    ```
 
-   **Cela devient votre rythme de codage :**
-   - Faites des changements géniaux dans votre code ✨
-   - Mettez-les en scène avec `git add` (« Hé Git, fais attention à ces changements ! »)
-   - Enregistrez-les avec `git commit` et un message descriptif (vous vous remerciera à l’avenir !)
-   - Partagez-les avec le monde en utilisant `git push` 🚀
-   - Rincez et répétez – sérieusement, cela devient aussi naturel que respirer !
+   **Cela devient le rythme de votre codage :**
+   - Apportez des modifications géniales à votre code ✨
+   - Préparez-les avec `git add` (« Hé Git, prête attention à ces modifications ! »)
+   - Enregistrez-les avec `git commit` et un message descriptif (vous vous en remercierez plus tard !)
+   - Partagez-les avec le monde entier grâce à `git push` 🚀
+   - Et recommencez — sérieusement, cela devient aussi naturel que de respirer !
 
-   J’adore ce flux de travail parce que c’est comme avoir plusieurs points de sauvegarde dans un jeu vidéo. Vous avez fait un changement que vous aimez ? Commitez-le ! Vous voulez essayer quelque chose de risqué ? Pas de problème – vous pouvez toujours revenir à votre dernier commit si ça tourne mal !
+   J’adore ce flux de travail, car c’est comme avoir plusieurs points de sauvegarde dans un jeu vidéo. Vous avez fait une modification qui vous plaît ? Validez-la ! Vous voulez tenter quelque chose de risqué ? Pas de problème : vous pouvez toujours revenir à votre dernier commit si les choses tournent mal !
 
-   > 💡 **Astuce** : Vous voudrez peut-être aussi adopter un fichier `.gitignore` pour empêcher certains fichiers que vous ne voulez pas suivre d’apparaître sur GitHub – comme ce fichier de notes que vous stockez dans le même dossier mais qui n’a pas sa place dans un dépôt public. Vous pouvez trouver des modèles de fichiers `.gitignore` sur [.gitignore templates](https://github.com/github/gitignore) ou en créer un avec [gitignore.io](https://www.toptal.com/developers/gitignore).
+   > 💡 **Conseil** : Vous pourriez aussi créer un fichier `.gitignore` pour empêcher les fichiers que vous ne souhaitez pas suivre d’apparaître sur GitHub — comme ce fichier de notes que vous conservez dans le même dossier, mais qui n’a pas sa place dans un dépôt public. Vous trouverez des modèles de fichiers `.gitignore` sur [.gitignore templates](https://github.com/github/gitignore) ou vous pouvez en créer un avec [gitignore.io](https://www.toptal.com/developers/gitignore).
 
-### 🧠 **Premier enregistrement dans le dépôt : Qu’en avez-vous pensé ?**
+### 🧠 **Premier envoi dans un dépôt : qu’avez-vous ressenti ?**
 
 **Prenez un moment pour célébrer et réfléchir :**
 - Qu’avez-vous ressenti en voyant votre code apparaître sur GitHub pour la première fois ?
-- Quelle étape vous a semblé la plus confuse, et laquelle a été étonnamment facile ?
-- Pouvez-vous expliquer la différence entre `git add`, `git commit` et `git push` avec vos propres mots ?
+- Quelle étape vous a semblé la plus déroutante, et laquelle vous a paru étonnamment facile ?
+- Pouvez-vous expliquer avec vos propres mots la différence entre `git add`, `git commit` et `git push` ?
 
 ```mermaid
 stateDiagram-v2
-    [*] --> LocalFiles: Créer un projet
+    [*] --> LocalFiles: Create project
     LocalFiles --> Staged: git add .
     Staged --> Committed: git commit
     Committed --> GitHub: git push
-    GitHub --> [*]: Succès ! 🎉
+    GitHub --> [*]: Success! 🎉
     
     note right of Staged
-        Fichiers prêts à être enregistrés
+        Files ready to save
     end note
     
     note right of Committed
-        Instantané créé
+        Snapshot created
     end note
 ```
-> **Rappelez-vous** : Même les développeurs expérimentés oublient parfois les commandes exactes. Apprendre ce flux de travail jusqu’à ce qu’il devienne une habitude demande de la pratique – vous faites du bon boulot !
+
+> **N’oubliez pas** : Même les développeurs expérimentés oublient parfois les commandes exactes. Il faut s’exercer pour que ce flux de travail devienne un réflexe — vous vous en sortez très bien !
 
 #### Flux de travail Git modernes
 
-Pensez à adopter ces pratiques modernes :
+Envisagez d’adopter ces pratiques modernes :
 
-- **Commits conventionnels** : Utilisez un format standardisé de messages de commit comme `feat:`, `fix:`, `docs:`, etc. En savoir plus sur [conventionalcommits.org](https://www.conventionalcommits.org/)
-- **Commits atomiques** : Faites en sorte que chaque commit représente un seul changement logique
-- **Commits fréquents** : Commitez souvent avec des messages descriptifs plutôt que des commits volumineux et rares
+- **Conventional Commits** : Utilisez un format standardisé pour les messages de commit, comme `feat:`, `fix:`, `docs:`, etc. Pour en savoir plus, consultez [conventionalcommits.org](https://www.conventionalcommits.org/)
+- **Commits atomiques** : Faites en sorte que chaque commit corresponde à une seule modification logique
+- **Commits fréquents** : Faites souvent des commits avec des messages descriptifs plutôt que de gros commits peu fréquents
 
 #### Messages de commit
 
-Une bonne ligne de sujet de commit Git complète la phrase suivante :
-Si ce commit est appliqué, il <votre ligne de sujet ici>
+Un excellent sujet de commit Git complète la phrase suivante :
+Si appliqué, ce commit va <votre sujet ici>
 
-Pour le sujet, utilisez l’impératif au présent : "change" et non "changed" ou "changes".  
-Comme pour le sujet, dans le corps (optionnel), utilisez aussi l’impératif au présent. Le corps doit inclure la motivation du changement et le comparer au comportement précédent. Vous expliquez le `pourquoi`, pas le `comment`.
+Pour le sujet, utilisez l’impératif au présent : « modifier » et non « modifié » ou « modifie ». 
+Comme pour le sujet, utilisez aussi l’impératif au présent dans le corps du message (facultatif). Le corps doit expliquer la motivation du changement et le comparer au comportement précédent. Vous expliquez le `why`, pas le `how`.
 
-✅ Prenez quelques minutes pour parcourir GitHub. Pouvez-vous trouver un message de commit vraiment bien fait ? En trouvez-vous un très minimal ? Quelle information pensez-vous être la plus importante et utile à transmettre dans un message de commit ?
+✅ Prenez quelques minutes pour parcourir GitHub. Pouvez-vous trouver un excellent message de commit ? Et un message très minimaliste ? Quelles informations vous semblent les plus importantes et utiles à transmettre dans un message de commit ?
 
-## Travailler avec les autres (La partie fun !)
+## Travailler avec les autres (la partie amusante !)
 
-Accrochez-vous, car C’EST ici que GitHub devient absolument magique ! 🪄 Vous avez maîtrisé la gestion de votre propre code, mais maintenant nous plongeons dans ma partie préférée – collaborer avec des personnes incroyables du monde entier.
+Accrochez-vous, car c’est LÀ que GitHub devient absolument magique ! 🪄 Vous avez maîtrisé la gestion de votre propre code, mais nous allons maintenant découvrir ma partie préférée : collaborer avec des personnes formidables du monde entier.
 
-Imaginez ceci : vous vous réveillez demain et voyez que quelqu’un à Tokyo a amélioré votre code pendant que vous dormiez. Puis quelqu’un à Berlin corrige un bug qui vous bloquait. L’après-midi, un développeur à São Paulo a ajouté une fonctionnalité à laquelle vous n’aviez même pas pensé. Ce n’est pas de la science-fiction – c’est juste un mardi dans l’univers GitHub !
+Imaginez : demain matin, vous vous réveillez et découvrez qu’une personne à Tokyo a amélioré votre code pendant que vous dormiez. Puis quelqu’un à Berlin corrige un bogue sur lequel vous butiez depuis longtemps. Dans l’après-midi, un développeur de São Paulo a ajouté une fonctionnalité à laquelle vous n’aviez même pas pensé. Ce n’est pas de la science-fiction : c’est juste un mardi dans l’univers GitHub !
 
-Ce qui me passionne vraiment, ce sont les compétences de collaboration que vous allez apprendre. Ce sont EXATEMENT les mêmes flux de travail que les équipes de Google, Microsoft, et vos startups préférées utilisent chaque jour. Vous n’apprenez pas juste un outil cool – vous apprenez le langage secret qui fait fonctionner toute la communauté du logiciel ensemble.
+Ce qui m’enthousiasme vraiment, c’est que les compétences de collaboration que vous allez apprendre ? Ce sont EXACTEMENT les mêmes méthodes de travail qu’utilisent chaque jour les équipes de Google, Microsoft et de vos jeunes entreprises préférées. Vous n’apprenez pas seulement à utiliser un outil génial : vous apprenez le langage secret qui permet à tout le monde du logiciel de travailler ensemble. 
 
-Sérieusement, une fois que vous aurez ressenti la joie de voir quelqu’un fusionner votre première pull request, vous comprendrez pourquoi les développeurs sont si passionnés par l’open source. C’est comme faire partie du plus grand projet d’équipe créatif au monde !
+Sérieusement, une fois que vous aurez ressenti l’excitation de voir quelqu’un fusionner votre première pull request, vous comprendrez pourquoi les développeurs sont si passionnés par l’open source. C’est comme faire partie du plus grand et du plus créatif des projets d’équipe au monde !
 
-> Regardez cette vidéo
+> Regardez la vidéo
 >
-> [![Introduction à Git et GitHub](https://img.youtube.com/vi/bFCM-PC3cu8/0.jpg)](https://www.youtube.com/watch?v=bFCM-PC3cu8)
+> [![Vidéo sur les bases de Git et GitHub](https://img.youtube.com/vi/bFCM-PC3cu8/0.jpg)](https://www.youtube.com/watch?v=bFCM-PC3cu8)
 
-La principale raison de mettre des choses sur GitHub était de permettre la collaboration avec d’autres développeurs.
+La principale raison de publier des éléments sur GitHub était de permettre la collaboration avec d’autres développeurs.
 
 ```mermaid
 flowchart LR
-    A[🔍 Trouver le projet] --> B[🍴 Fork du dépôt]
-    B --> C[📥 Cloner localement]
-    C --> D[🌿 Créer une branche]
-    D --> E[✏️ Faire des modifications]
-    E --> F[💾 Commit des modifications]
-    F --> G[📤 Pousser la branche]
-    G --> H[🔄 Créer une pull request]
-    H --> I{Revue par le mainteneur}
-    I -->|✅ Approuvé| J[🎉 Fusion !]
-    I -->|❓ Modifications demandées| K[📝 Faire des mises à jour]
+    A[🔍 Find Project] --> B[🍴 Fork Repository]
+    B --> C[📥 Clone to Local]
+    C --> D[🌿 Create Branch]
+    D --> E[✏️ Make Changes]
+    E --> F[💾 Commit Changes]
+    F --> G[📤 Push Branch]
+    G --> H[🔄 Create Pull Request]
+    H --> I{Maintainer Review}
+    I -->|✅ Approved| J[🎉 Merge!]
+    I -->|❓ Changes Requested| K[📝 Make Updates]
     K --> F
-    J --> L[🧹 Nettoyer les branches]
+    J --> L[🧹 Clean Up Branches]
     
     style A fill:#e3f2fd
     style J fill:#e8f5e8
     style L fill:#fff3e0
 ```
-Dans votre dépôt, allez dans `Insights > Community` pour voir comment votre projet se compare aux standards recommandés de la communauté.
 
-Vous voulez rendre votre dépôt professionnel et accueillant ? Rendez-vous sur votre dépôt et cliquez sur `Insights > Community`. Cette fonctionnalité intéressante vous montre comment votre projet se compare à ce que la communauté GitHub considère comme de « bonnes pratiques pour un dépôt ».
+Dans votre dépôt, accédez à `Insights > Community` pour voir comment votre projet se compare aux normes recommandées par la communauté.
 
-> 🎯 **Faites briller votre projet** : Un dépôt bien organisé avec une bonne documentation est comme une vitrine propre et accueillante. Cela montre aux gens que vous vous souciez de votre travail et donne envie aux autres de contribuer !
+Vous voulez donner à votre dépôt une apparence professionnelle et accueillante ? Rendez-vous sur votre dépôt et cliquez sur `Insights > Community`. Cette fonctionnalité pratique vous montre comment votre projet se compare aux pratiques que la communauté GitHub considère comme de « bonnes pratiques pour les dépôts ».
 
-**Voici ce qui rend un dépôt génial :**
+> 🎯 **Faites rayonner votre projet** : Un dépôt bien organisé et bien documenté, c’est comme une boutique propre et accueillante. Il montre aux gens que vous vous souciez de votre travail et donne envie aux autres de contribuer !
 
-| Quoi ajouter | Pourquoi c’est important | Ce que ça vous apporte |
-|-------------|--------------------------|-----------------------|
-| **Description** | La première impression compte ! | Les gens savent instantanément à quoi sert votre projet |
-| **README** | La page d’accueil de votre projet | Comme un guide touristique amical pour les nouveaux visiteurs |
-| **Directives de contribution** | Montre que vous êtes ouvert à l’aide | Les gens savent exactement comment ils peuvent vous aider |
-| **Code de conduite** | Crée un espace amical | Tout le monde se sent bienvenu à participer |
-| **Licence** | Clarté légale | Les autres savent comment ils peuvent utiliser votre code |
-| **Politique de sécurité** | Montre que vous êtes responsable | Démontre des pratiques professionnelles |
+**Voici ce qui fait la qualité d’un dépôt :**
 
-> 💡 **Astuce de pro** : GitHub fournit des modèles pour tous ces fichiers. Lors de la création d’un nouveau dépôt, cochez les cases pour générer automatiquement ces fichiers.
+| À ajouter | Pourquoi c’est important | Ce que cela vous apporte |
+|-------------|-------------------|---------------------|
+| **Description** | La première impression compte ! | Les gens comprennent immédiatement ce que fait votre projet |
+| **README** | La page d’accueil de votre projet | Comme un guide sympathique pour les nouveaux visiteurs |
+| **Consignes de contribution** | Montrent que vous êtes ouvert à l’aide | Les gens savent exactement comment vous aider |
+| **Code de conduite** | Crée un espace accueillant | Tout le monde se sent le bienvenu pour participer |
+| **Licence** | Clarté juridique | Les autres savent comment ils peuvent utiliser votre code |
+| **Politique de sécurité** | Montre que vous êtes responsable | Témoigne de pratiques professionnelles |
 
-**Fonctionnalités GitHub modernes à explorer :**
+> 💡 **Conseil de pro** : GitHub fournit des modèles pour tous ces fichiers. Lors de la création d’un nouveau dépôt, cochez les cases pour générer automatiquement ces fichiers.
 
-🤖 **Automatisation & CI/CD :**
-- **GitHub Actions** pour les tests automatisés et le déploiement
+**Fonctionnalités modernes de GitHub à découvrir :**
+
+🤖 **Automatisation et CI/CD :**
+- **GitHub Actions** pour les tests et le déploiement automatisés
 - **Dependabot** pour les mises à jour automatiques des dépendances
 
-💬 **Communauté & gestion de projet :**
-- **GitHub Discussions** pour les conversations communautaires au-delà des issues
-- **GitHub Projects** pour la gestion de projet style kanban
-- **Règles de protection des branches** pour appliquer les standards de qualité de code
+💬 **Communauté et gestion de projet :**
+- **GitHub Discussions** pour les échanges communautaires au-delà des problèmes
+- **GitHub Projects** pour la gestion de projet de type kanban
+- **Règles de protection des branches** pour faire respecter les normes de qualité du code
 
-Toutes ces ressources seront utiles pour intégrer de nouveaux membres dans l’équipe. Et ce sont généralement les aspects que les nouveaux contributeurs regardent avant même de scruter votre code, pour savoir si votre projet est l’endroit où ils veulent passer leur temps.
 
-✅ Les fichiers README, bien qu’ils prennent du temps à préparer, sont souvent négligés par les mainteneurs occupés. Pouvez-vous trouver un exemple particulièrement descriptif ? Note : il existe des [outils pour créer de bons README](https://www.makeareadme.com/) que vous pourriez aimer essayer.
+Toutes ces ressources faciliteront l’intégration des nouveaux membres de l’équipe. Ce sont généralement le genre de choses que les nouveaux contributeurs consultent avant même de regarder votre code, afin de déterminer si votre projet est le bon endroit où consacrer leur temps.
+
+✅ Les fichiers README, bien qu’ils prennent du temps à préparer, sont souvent négligés par les responsables de projet débordés. Pouvez-vous trouver un exemple particulièrement descriptif ? Remarque : il existe des [outils pour vous aider à créer de bons fichiers README](https://www.makeareadme.com/) que vous pourriez essayer.
 
 ### Tâche : Fusionner du code
 
-Les documents de contribution aident les gens à contribuer au projet. Ils expliquent quels types de contributions vous recherchez et comment fonctionne le processus. Les contributeurs devront passer par plusieurs étapes pour pouvoir contribuer à votre repo sur GitHub :
+Les documents de contribution aident les gens à contribuer au projet. Ils expliquent les types de contributions que vous recherchez et le fonctionnement du processus. Les contributeurs devront suivre une série d’étapes pour pouvoir contribuer à votre dépôt sur GitHub :
 
-1. **Forker votre repo** Vous voudrez probablement que les gens _forkent_ votre projet. Forker signifie créer une réplique de votre dépôt sur leur profil GitHub.
-1. **Cloner**. Ensuite, ils cloneront le projet sur leur machine locale.
-1. **Créer une branche**. Vous devrez leur demander de créer une _branche_ pour leur travail.
-1. **Concentrez leur changement sur une seule zone**. Demandez aux contributeurs de se concentrer sur une seule chose à la fois – ainsi, les chances que vous puissiez _fusionner_ leur travail sont plus élevées. Imaginez qu’ils écrivent un correctif, ajoutent une nouvelle fonctionnalité, et mettent à jour plusieurs tests – que faire si vous voulez, ou ne pouvez, en implémenter que 2 sur 3, ou 1 sur 3 changements ?
 
-✅ Imaginez une situation où les branches sont particulièrement critiques pour écrire et livrer du bon code. À quels cas d’usage pouvez-vous penser ?
+1. **Créer un fork de votre dépôt** Vous voudrez probablement que les gens _forkent_ votre projet. Créer un fork signifie créer une réplique de votre dépôt sur leur profil GitHub.
+1. **Cloner**. À partir de là, ils cloneront le projet sur leur ordinateur local. 
+1. **Créer une branche**. Vous leur demanderez de créer une _branche_ pour leur travail. 
+1. **Concentrer leurs modifications sur un seul sujet**. Demandez aux contributeurs de concentrer leurs contributions sur une seule chose à la fois : ils auront ainsi plus de chances de pouvoir _fusionner_ leur travail. Imaginez qu’ils corrigent un bogue, ajoutent une nouvelle fonctionnalité et mettent à jour plusieurs tests : et si vous vouliez, ou ne pouviez, implémenter que 2 modifications sur 3, ou 1 sur 3 ?
 
-> Notez, soyez le changement que vous voulez voir dans le monde, et créez aussi des branches pour votre propre travail. Tous les commits que vous faites le seront sur la branche sur laquelle vous êtes actuellement « checked out ». Utilisez `git status` pour voir sur quelle branche vous êtes.
+✅ Imaginez une situation où les branches sont particulièrement cruciales pour écrire et livrer du code de qualité. Quels cas d’utilisation vous viennent à l’esprit ?
 
-Passons en revue un flux de travail de contributeur. Supposons que le contributeur ait déjà _forké_ et _clonné_ le repo, donc qu’il ait un dépôt Git prêt à être travaillé sur sa machine locale :
+> Remarque : soyez le changement que vous voulez voir dans le monde et créez aussi des branches pour votre propre travail. Tous les commits que vous effectuez seront créés sur la branche sur laquelle vous êtes actuellement « positionné ». Utilisez `git status` pour voir de quelle branche il s’agit.
 
-1. **Créer une branche**. Utilisez la commande `git branch` pour créer une branche qui contiendra les changements qu’il souhaite contribuer :
+Passons en revue le flux de travail d’un contributeur. Supposons que le contributeur ait déjà _forké_ et _cloné_ le dépôt, afin de disposer d’un dépôt Git prêt à être utilisé sur son ordinateur local :
+
+1. **Créer une branche**. Utilisez la commande `git branch` pour créer une branche qui contiendra les modifications qu’il souhaite proposer :
 
    ```bash
    git branch [branch-name]
    ```
 
-   > 💡 **Approche moderne** : Vous pouvez aussi créer et passer à la nouvelle branche en une seule commande :
+   > 💡 **Approche moderne** : Vous pouvez aussi créer la branche et basculer dessus en une seule commande :
    ```bash
    git switch -c [branch-name]
    ```
 
-1. **Passer à la branche de travail**. Switcher sur la branche spécifiée et mettre à jour le répertoire de travail avec `git switch` :
+1. **Basculer vers la branche de travail**. Basculez vers la branche spécifiée et mettez à jour le répertoire de travail avec `git switch` :
 
    ```bash
    git switch [branch-name]
    ```
 
-   > 💡 **Note moderne** : `git switch` est le remplaçant moderne de `git checkout` pour changer de branches. C’est plus clair et plus sûr pour les débutants.
+   > 💡 **Remarque moderne** : `git switch` est le remplacement moderne de `git checkout` pour changer de branche. C’est plus clair et plus sûr pour les débutants.
 
-1. **Faire le travail**. À ce stade, vous voulez ajouter vos changements. N’oubliez pas d’en informer Git avec les commandes suivantes :
+1. **Effectuer le travail**. À ce stade, vous devez ajouter vos modifications. N’oubliez pas de les signaler à Git avec les commandes suivantes :
 
    ```bash
    git add .
    git commit -m "my changes"
    ```
 
-   > ⚠️ **Qualité du message de commit** : Assurez-vous de donner un bon nom à votre commit, autant pour vous que pour le mainteneur du repo que vous aidez. Soyez précis sur ce que vous avez changé !
+   > ⚠️ **Qualité du message de commit** : Veillez à donner un bon nom à votre commit, pour vous-même et pour le responsable du dépôt auquel vous apportez votre aide. Soyez précis sur les modifications effectuées !
 
-1. **Combiner votre travail avec la branche `main`**. À un moment donné vous aurez fini de travailler et voudrez combiner votre travail avec celui de la branche `main`. La branche `main` aura peut-être changé entre-temps, alors assurez-vous d’abord de la mettre à jour avec les commandes suivantes :
+1. **Combiner votre travail avec la branche `main`**. À un moment donné, vous aurez terminé votre travail et voudrez le combiner avec celui de la branche `main`. La branche `main` a peut-être changé entre-temps ; veillez donc d’abord à la mettre à jour avec la dernière version à l’aide des commandes suivantes :
 
    ```bash
    git switch main
    git pull
    ```
 
-   À ce stade, vous voulez vous assurer que tous les _conflits_, situations où Git ne peut pas facilement _combiner_ les changements, aient lieu dans votre branche de travail. Exécutez donc les commandes suivantes :
+   À ce stade, vous devez vous assurer que tout _conflit_ — une situation où Git ne peut pas facilement _combiner_ les modifications — se produit dans votre branche de travail. Exécutez donc les commandes suivantes :
 
    ```bash
    git switch [branch_name]
    git merge main
    ```
 
-   La commande `git merge main` va intégrer tous les changements depuis `main` dans votre branche. Espérons que vous pouvez continuer normalement. Sinon, VS Code vous indiquera où Git est _confus_ et vous devrez modifier les fichiers concernés pour indiquer quel contenu est le plus correct.
+   La commande `git merge main` intégrera toutes les modifications de `main` à votre branche. Avec un peu de chance, vous pourrez simplement continuer. Sinon, VS Code vous indiquera où Git est _perdu_, et vous n’aurez qu’à modifier les fichiers concernés pour indiquer quel contenu est le plus exact.
 
-   💡 **Alternative moderne** : Envisagez d’utiliser `git rebase` pour un historique plus propre :
+   💡 **Alternative moderne** : Envisagez d’utiliser `git rebase` pour obtenir un historique plus propre :
    ```bash
    git rebase main
    ```
-   Cela rejoue vos commits par-dessus la branche main la plus récente, créant un historique linéaire.
+   Cette commande rejoue vos commits au-dessus de la dernière branche main, créant ainsi un historique linéaire.
 
-1. **Envoyer votre travail sur GitHub**. Envoyer votre travail sur GitHub signifie deux choses : pousser votre branche vers votre repo puis ouvrir une PR, Pull Request.
+1. **Envoyer votre travail sur GitHub**. Envoyer votre travail sur GitHub implique deux choses : pousser votre branche vers votre dépôt, puis ouvrir une PR, ou pull request.
 
    ```bash
    git push --set-upstream origin [branch-name]
    ```
 
-   La commande ci-dessus crée la branche sur votre fork.
+   La commande ci-dessus crée la branche dans votre dépôt forké.
 
-### 🤝 **Vérification des compétences de collaboration : Prêt à travailler avec les autres ?**
+### 🤝 **Vérification de vos compétences de collaboration : prêt à travailler avec les autres ?**
 
-**Voyons comment vous vous sentez à propos de la collaboration :**
-- L’idée de forker et faire des pull requests vous paraît-elle claire maintenant ?
-- Qu’est-ce que vous voulez pratiquer davantage concernant le travail avec les branches ?
-- À quel point vous sentez-vous à l’aise de contribuer au projet de quelqu’un d’autre ?
+**Voyons ce que vous pensez de la collaboration :**
+- L’idée des forks et des pull requests vous paraît-elle claire maintenant ?
+- Quel aspect du travail avec des branches aimeriez-vous davantage pratiquer ?
+- Dans quelle mesure vous sentez-vous à l’aise à l’idée de contribuer au projet de quelqu’un d’autre ?
 
 ```mermaid
 mindmap
-  root((Collaboration Git))
+  root((Git Collaboration))
     Branching
-      Branches de fonctionnalités
-      Branches de correction de bugs
-      Travaux expérimentaux
+      Feature branches
+      Bug fix branches
+      Experimental work
     Pull Requests
-      Revue de code
+      Code review
       Discussion
-      Tests
+      Testing
     Best Practices
-      Messages de commit clairs
-      Petits changements ciblés
-      Bonne documentation
+      Clear commit messages
+      Small focused changes
+      Good documentation
 ```
-> **Booster de confiance** : Chaque développeur que vous admirez était un jour nerveux à propos de sa première pull request. La communauté GitHub est incroyablement accueillante envers les débutants !
 
-1. **Ouvrir une PR**. Ensuite, vous voudrez ouvrir une PR. Pour cela, allez dans le dépôt forké sur GitHub. Vous verrez une indication sur GitHub vous demandant si vous voulez créer une nouvelle PR, cliquez dessus, vous êtes redirigé vers une interface où vous pouvez modifier le titre du message de commit, lui donner une description plus appropriée. Maintenant, le mainteneur du dépôt que vous avez forké verra cette PR et _croisons les doigts_ qu’il apprécie et _fusionne_ votre PR. Vous êtes maintenant un contributeur, yay :)
+> **De quoi vous donner confiance** : Tous les développeurs que vous admirez ont un jour été nerveux à l’idée de leur première pull request. La communauté GitHub est incroyablement accueillante envers les nouveaux venus !
 
-   💡 **Astuce moderne** : Vous pouvez aussi créer des PR avec GitHub CLI :
+1. **Ouvrir une PR**. Ensuite, vous devez ouvrir une PR. Pour cela, accédez au dépôt forké sur GitHub. GitHub vous indiquera que vous pouvez créer une nouvelle PR ; cliquez dessus pour accéder à une interface où vous pourrez modifier le titre du message de commit et ajouter une description plus appropriée. Le responsable du dépôt que vous avez forké verra alors cette PR et, avec un peu de chance, l’appréciera et la _fusionnera_. Vous êtes maintenant contributeur, bravo :)
+
+   💡 **Conseil moderne** : Vous pouvez aussi créer des PR à l’aide de GitHub CLI :
    ```bash
    gh pr create --title "Your PR title" --body "Description of changes"
    ```
 
-   🔧 **Bonnes pratiques pour les PRs** :
-   - Liez aux issues associées avec des mots-clés comme "Fixes #123"
-   - Ajoutez des captures d’écran pour les changements d’interface
-   - Demandez des relecteurs spécifiques
-   - Utilisez des PR brouillons pour le travail en cours
-   - Assurez-vous que tous les tests CI passent avant de demander une revue
-1. **Nettoyage**. Il est considéré comme une bonne pratique de _nettoyer_ après avoir réussi à fusionner une PR. Vous voulez nettoyer à la fois votre branche locale et la branche que vous avez poussée sur GitHub. Commençons par la supprimer localement avec la commande suivante : 
+   🔧 **Bonnes pratiques pour les PR :**
+   - Liez les problèmes associés à l’aide de mots-clés comme « Fixes #123 »
+   - Ajoutez des captures d’écran pour les modifications de l’interface utilisateur
+   - Demandez à des réviseurs précis de participer à la revue
+   - Utilisez des PR en brouillon pour les travaux en cours
+   - Vérifiez que tous les contrôles CI réussissent avant de demander une revue
+
+1. **Nettoyage**. Il est considéré comme une bonne pratique de _faire le ménage_ après avoir réussi à fusionner une PR. Vous devez nettoyer à la fois votre branche locale et la branche que vous avez envoyée sur GitHub. Commençons par la supprimer localement avec la commande suivante : 
 
    ```bash
    git branch -d [branch-name]
    ```
 
-   Assurez-vous ensuite d’aller sur la page GitHub du dépôt forké et de supprimer la branche distante que vous venez d’y pousser.
+   Veillez ensuite à accéder à la page GitHub du dépôt forké et à supprimer la branche distante que vous venez d'y envoyer.
 
-`Pull request` semble être un terme un peu absurde parce qu'en réalité vous voulez pousser vos changements vers le projet. Mais le mainteneur (propriétaire du projet) ou l'équipe principale doivent examiner vos modifications avant de les fusionner avec la branche "main" du projet, donc vous demandez en fait une décision de changement à un mainteneur.  
+`Pull request` semble être un terme étrange, car en réalité, vous voulez envoyer vos modifications au projet. Mais le responsable du projet (propriétaire du projet) ou l'équipe principale doit examiner vos modifications avant de les fusionner avec la branche « main » du projet ; vous demandez donc réellement à un responsable de décider s'il convient d'apporter une modification.  
 
-Une pull request est l’endroit pour comparer et discuter des différences introduites sur une branche avec des revues, commentaires, tests intégrés, et plus encore. Une bonne pull request suit à peu près les mêmes règles qu’un message de commit. Vous pouvez ajouter une référence à un problème dans le gestionnaire d’issues, lorsque votre travail par exemple corrige un problème. Cela se fait en utilisant un `#` suivi du numéro de votre issue. Par exemple `#97`.
+Une pull request est l'endroit où l'on peut comparer et discuter des différences introduites dans une branche, avec des revues, des commentaires, des tests intégrés, et bien plus encore. Une bonne pull request suit à peu près les mêmes règles qu'un message de commit. Vous pouvez faire référence à un problème dans le suivi des problèmes, par exemple lorsque votre travail résout un problème. Pour cela, utilisez `#` suivi du numéro de votre problème. Par exemple `#97`.
 
-🤞Croisons les doigts pour que tous les contrôles passent et que le(s) propriétaire(s) du projet fusionnent vos modifications dans le projet🤞
+🤞Croisons les doigts pour que toutes les vérifications réussissent et que le ou les propriétaires du projet fusionnent vos modifications dans le projet🤞
 
 Mettez à jour votre branche de travail locale actuelle avec tous les nouveaux commits de la branche distante correspondante sur GitHub :
 
 `git pull`
 
-## Contribuer à l’Open Source (Votre chance de faire la différence !)
+## Contribuer à l'open source (une occasion d'avoir un impact !)
 
-Êtes-vous prêt pour quelque chose qui va absolument vous épater ? 🤯 Parlons de contribuer aux projets open source – et j’ai des frissons rien que d’y penser à partager ça avec vous !
+Êtes-vous prêt pour quelque chose qui va absolument vous époustoufler ? 🤯 Parlons de la contribution aux projets open source – rien que de penser à partager cela avec vous, j'en ai la chair de poule !
 
-C’est votre chance de faire partie de quelque chose de vraiment extraordinaire. Imaginez améliorer les outils que des millions de développeurs utilisent chaque jour, ou corriger un bug dans une application que vos amis adorent. Ce n’est pas juste un rêve – c’est ce qu’implique la contribution open source !
+C'est l'occasion de faire partie de quelque chose de vraiment extraordinaire. Imaginez améliorer les outils que des millions de développeurs utilisent chaque jour, ou corriger un bug dans une application que vos amis adorent. Ce n'est pas qu'un rêve – c'est tout l'intérêt de contribuer à l'open source !
 
-Voici ce qui me donne des frissons à chaque fois que j’y pense : chaque outil que vous avez appris à utiliser – votre éditeur de code, les frameworks que nous allons explorer, même le navigateur dans lequel vous lisez ceci – a commencé avec quelqu’un exactement comme vous faisant sa toute première contribution. Ce développeur brillant qui a créé votre extension VS Code préférée ? Il était autrefois un débutant cliquant sur "create pull request" avec des mains tremblantes, tout comme vous êtes sur le point de le faire.
+Voici ce qui me donne des frissons à chaque fois que j'y pense : chacun des outils avec lesquels vous avez appris – votre éditeur de code, les frameworks que nous allons découvrir, et même le navigateur dans lequel vous lisez ceci – a commencé grâce à quelqu'un exactement comme vous qui faisait sa toute première contribution. Ce brillant développeur qui a créé votre extension VS Code préférée ? Il a lui aussi été débutant et a cliqué sur « créer une pull request » d'une main tremblante, comme vous êtes sur le point de le faire.
 
-Et voici la partie la plus belle : la communauté open source est comme le plus gros câlin collectif d’Internet. La plupart des projets recherchent activement des nouveaux venus et ont des issues étiquetées "good first issue" spécialement pour des personnes comme vous ! Les mainteneurs s’enthousiasment vraiment quand ils voient de nouveaux contributeurs parce qu’ils se souviennent de leurs propres premiers pas.
+Et voici le plus beau : la communauté open source ressemble à la plus grande étreinte collective d'Internet. La plupart des projets recherchent activement de nouveaux contributeurs et comportent des problèmes portant l'étiquette « good first issue », spécialement destinés à des personnes comme vous ! Les responsables sont vraiment ravis de voir de nouveaux contributeurs, car ils se souviennent de leurs propres débuts.
 
 ```mermaid
 flowchart TD
-    A[🔍 Explorer GitHub] --> B[🏷️ Trouver "bonne première issue"]
-    B --> C[📖 Lire les directives de contribution]
-    C --> D[🍴 Fork du dépôt]
-    D --> E[💻 Configurer l'environnement local]
-    E --> F[🌿 Créer une branche de fonctionnalité]
-    F --> G[✨ Faire votre contribution]
-    G --> H[🧪 Tester vos modifications]
-    H --> I[📝 Écrire un commit clair]
-    I --> J[📤 Pousser & créer une PR]
-    J --> K[💬 Interagir avec les retours]
-    K --> L[🎉 Fusionné ! Vous êtes un contributeur !]
-    L --> M[🌟 Trouver la prochaine issue]
+    A[🔍 Explore GitHub] --> B[🏷️ Find "good first issue"]
+    B --> C[📖 Read Contributing Guidelines]
+    C --> D[🍴 Fork Repository]
+    D --> E[💻 Set Up Local Environment]
+    E --> F[🌿 Create Feature Branch]
+    F --> G[✨ Make Your Contribution]
+    G --> H[🧪 Test Your Changes]
+    H --> I[📝 Write Clear Commit]
+    I --> J[📤 Push & Create PR]
+    J --> K[💬 Engage with Feedback]
+    K --> L[🎉 Merged! You're a Contributor!]
+    L --> M[🌟 Find Next Issue]
     
     style A fill:#e1f5fe
     style L fill:#c8e6c9
     style M fill:#fff59d
 ```
-Vous n’êtes pas juste en train d’apprendre à coder ici – vous vous préparez à rejoindre une famille mondiale de bâtisseurs qui se réveillent tous les jours en se demandant "Comment pouvons-nous rendre le monde numérique un peu meilleur ?" Bienvenue dans le club ! 🌟
 
-Tout d’abord, trouvons un dépôt (ou **repo**) sur GitHub qui vous intéresse et auquel vous aimeriez contribuer un changement. Vous voudrez copier son contenu sur votre machine.
+Vous n'apprenez pas seulement à coder ici – vous vous préparez à rejoindre une famille mondiale de créateurs qui se réveillent chaque jour en se demandant : « Comment rendre le monde numérique un peu meilleur ? » Bienvenue dans le club ! 🌟
 
-✅ Un bon moyen de trouver des dépôts "accessibles aux débutants" est de [chercher avec le tag 'good-first-issue'](https://github.blog/2020-01-22-browse-good-first-issues-to-start-contributing-to-open-source/).
+Tout d'abord, trouvons sur GitHub un dépôt (ou **repo**) qui vous intéresse et auquel vous aimeriez apporter une modification. Vous voudrez en copier le contenu sur votre machine.
 
-![Copier un repo localement](../../../../translated_images/fr/clone_repo.5085c48d666ead57.webp)
+✅ Pour trouver des dépôts adaptés aux débutants, vous pouvez [effectuer une recherche avec l'étiquette « good-first-issue »](https://github.blog/2020-01-22-browse-good-first-issues-to-start-contributing-to-open-source/).
 
-Il existe plusieurs façons de copier du code. Une façon est de "cloner" le contenu du dépôt, en utilisant HTTPS, SSH, ou l’interface en ligne de commande GitHub CLI.
+![Copier un dépôt localement](../../../../translated_images/fr/clone_repo.5085c48d666ead57.webp)
 
-Ouvrez votre terminal et clonez le dépôt comme suit :
+Il existe plusieurs façons de copier du code. L'une d'elles consiste à « cloner » le contenu du dépôt, en utilisant HTTPS, SSH ou GitHub CLI (interface en ligne de commande GitHub). 
+
+Ouvrez votre terminal et clonez le dépôt comme ceci :
 ```bash
-# Utilisation de HTTPS
+# Using HTTPS
 git clone https://github.com/ProjectURL
 
-# Utilisation de SSH (nécessite la configuration d'une clé SSH)
+# Using SSH (requires SSH key setup)
 git clone git@github.com:username/repository.git
 
-# Utilisation de l'interface GitHub CLI
+# Using GitHub CLI
 gh repo clone username/repository
 ```
 
-Pour travailler sur le projet, basculez dans le bon dossier :
+Pour travailler sur le projet, accédez au bon dossier :
 `cd ProjectURL`
 
-Vous pouvez aussi ouvrir le projet entier en utilisant :
-- **[GitHub Codespaces](https://github.com/features/codespaces)** – L’environnement de développement cloud de GitHub avec VS Code dans le navigateur
-- **[GitHub Desktop](https://desktop.github.com/)** – Une application GUI pour les opérations Git  
-- **[GitHub.dev](https://github.dev)** – Appuyez sur la touche `.` sur n’importe quel repo GitHub pour ouvrir VS Code dans le navigateur
-- **VS Code** avec l’extension des Pull Requests GitHub
+Vous pouvez également ouvrir l'ensemble du projet avec :
+- **[GitHub Codespaces](https://github.com/features/codespaces)** - L'environnement de développement cloud de GitHub avec VS Code dans le navigateur
+- **[GitHub Desktop](https://desktop.github.com/)** - Une application graphique pour les opérations Git  
+- **[GitHub.dev](https://github.dev)** - Appuyez sur la touche `.` dans n'importe quel dépôt GitHub pour ouvrir VS Code dans le navigateur
+- **VS Code** avec l'extension GitHub Pull Requests
 
-Enfin, vous pouvez télécharger le code dans un dossier compressé.
+Enfin, vous pouvez télécharger le code dans un dossier compressé. 
 
-### Quelques autres choses intéressantes sur GitHub
+### Quelques autres choses intéressantes à propos de GitHub
 
-Vous pouvez mettre une étoile, suivre et/ou "forker" n’importe quel dépôt public sur GitHub. Vous pouvez trouver vos dépôts étoilés dans le menu déroulant en haut à droite. C’est comme un favori, mais pour du code.
+Vous pouvez ajouter une étoile, suivre et/ou « forker » n'importe quel dépôt public sur GitHub. Vous trouverez les dépôts auxquels vous avez ajouté une étoile dans le menu déroulant en haut à droite. C'est comme ajouter un favori, mais pour du code. 
 
-Les projets ont un gestionnaire d’issues, principalement sur GitHub dans l’onglet "Issues" sauf indication contraire, où les gens discutent des problèmes liés au projet. Et l’onglet Pull Requests est l’endroit où l’on discute et révise les changements en cours.
+Les projets ont un suivi des problèmes, généralement sur GitHub dans l'onglet « Issues », sauf indication contraire, où les gens discutent des problèmes liés au projet. L'onglet Pull Requests est l'endroit où les gens discutent et examinent les modifications en cours.
 
-Les projets peuvent aussi avoir des discussions dans des forums, listes de diffusion, ou canaux de chat tels que Slack, Discord ou IRC.
+Les projets peuvent aussi avoir des discussions sur des forums, des listes de diffusion ou des canaux de discussion comme Slack, Discord ou IRC.
 
 🔧 **Fonctionnalités modernes de GitHub** :
-- **GitHub Discussions** – Forum intégré pour les conversations communautaires
-- **GitHub Sponsors** – Soutien financier aux mainteneurs  
-- **Onglet Sécurité** – Rapports de vulnérabilités et avis de sécurité
-- **Onglet Actions** – Voir les workflows automatisés et pipelines CI/CD
-- **Onglet Insights** – Analyses sur les contributeurs, commits, et santé du projet
-- **Onglet Projets** – Outils intégrés de gestion de projet GitHub
+- **GitHub Discussions** - Forum intégré pour les échanges de la communauté
+- **GitHub Sponsors** - Soutenez financièrement les responsables  
+- **Onglet Security** - Rapports de vulnérabilités et avis de sécurité
+- **Onglet Actions** - Consultez les workflows automatisés et les pipelines CI/CD
+- **Onglet Insights** - Analyses des contributeurs, des commits et de l'état du projet
+- **Onglet Projects** - Outils de gestion de projet intégrés à GitHub
 
-✅ Explorez votre nouveau dépôt GitHub et essayez quelques fonctionnalités, comme modifier les paramètres, ajouter des informations à votre dépôt, créer un projet (comme un tableau Kanban), et configurer GitHub Actions pour l’automatisation. Il y a beaucoup à faire !
+✅ Explorez votre nouveau dépôt GitHub et essayez quelques fonctionnalités, comme modifier les paramètres, ajouter des informations à votre dépôt, créer un projet (comme un tableau Kanban) et configurer GitHub Actions pour automatiser certaines tâches. Vous pouvez faire beaucoup de choses !
 
 ---
 
-## 🚀 Défi
+## 🚀 Défi 
 
-D’accord, il est temps de mettre à l’épreuve vos nouveaux super pouvoirs GitHub ! 🚀 Voici un défi qui va faire que tout s’emboîte de la manière la plus satisfaisante :
+Très bien, il est temps de mettre à l'épreuve vos nouveaux superpouvoirs GitHub tout neufs ! 🚀 Voici un défi qui va vous aider à tout comprendre de la manière la plus satisfaisante qui soit :
 
-Prenez un ami (ou ce membre de la famille qui vous demande toujours ce que vous faites avec tout ce "truc d’ordinateur") et lancez-vous dans une aventure de codage collaborative ! C’est là que la vraie magie opère – créez un projet, laissez-les faire un fork, créez quelques branches, et fusionnez des changements comme les pros que vous devenez.
+Trouvez un ami (ou ce membre de la famille qui vous demande toujours ce que vous faites avec tout ce « truc d'informatique ») et lancez-vous ensemble dans une aventure de programmation collaborative ! C'est là que la vraie magie opère : créez un projet, demandez-lui de le forker, créez quelques branches et fusionnez des modifications comme les pros que vous êtes en train de devenir.
 
-Je ne vais pas mentir – vous allez probablement rire à un moment donné (surtout quand vous essayerez tous les deux de modifier la même ligne), peut-être vous gratter la tête par confusion, mais vous aurez définitivement ces moments "aha !" incroyables qui rendent tout l’apprentissage utile. De plus, il y a quelque chose de spécial à partager ce premier merge réussi avec quelqu’un d’autre – c’est comme une petite célébration de votre progression !
+Je ne vais pas vous mentir : vous allez probablement rire à un moment (surtout si vous essayez tous les deux de modifier la même ligne), peut-être vous gratter la tête en pleine confusion, mais vous vivrez certainement ces merveilleux moments de révélation qui rendent tout cet apprentissage si précieux. En plus, partager cette première fusion réussie avec quelqu'un d'autre a quelque chose de spécial : c'est comme une petite célébration du chemin parcouru !
 
-Vous n’avez pas encore de compagnon de code ? Pas de souci ! La communauté GitHub est remplie de personnes incroyablement accueillantes qui se souviennent comment c’était d’être débutant. Cherchez des dépôts avec l’étiquette "good first issue" – c’est en gros un "Hé débutants, venez apprendre avec nous !" C’est génial, non ?
+Vous n'avez pas encore de partenaire de programmation ? Pas de souci ! La communauté GitHub regorge de personnes incroyablement accueillantes qui se souviennent de ce que c'était que de débuter. Cherchez des dépôts portant l'étiquette « good first issue » : ils vous disent en gros « Hé, les débutants, venez apprendre avec nous ! » N'est-ce pas génial ?
 
-## Quiz post-conférence
-[Quiz post-conférence](https://ff-quizzes.netlify.app/web/en/)
+## Quiz de fin de cours
+[Quiz de fin de cours](https://ff-quizzes.netlify.app/web/quiz/4)
 
-## Révision & Continuer à apprendre
+## Révision et poursuite de l'apprentissage
 
-Ouf ! 🎉 Regardez-vous – vous venez de maîtriser les bases de GitHub comme un vrai champion ! Si votre cerveau est un peu plein en ce moment, c’est tout à fait normal et honnêtement un bon signe. Vous venez d’apprendre des outils qui m’ont pris des semaines à maîtriser quand j’ai commencé.
+Ouf ! 🎉 Regardez-vous : vous venez de maîtriser les bases de GitHub comme un véritable champion ! Si vous avez l'esprit un peu saturé en ce moment, c'est tout à fait normal et, honnêtement, c'est bon signe. Vous venez d'apprendre des outils avec lesquels il m'a fallu des semaines pour me sentir à l'aise quand j'ai commencé.
 
-Git et GitHub sont incroyablement puissants (vraiment puissants), et chaque développeur que je connais – y compris ceux qui semblent être des sorciers maintenant – a dû s’entraîner et tâtonner un peu avant que tout ne clique. Le fait que vous ayez terminé cette leçon signifie que vous êtes déjà en route pour maîtriser certains des outils les plus importants dans la boîte à outils d’un développeur.
+Git et GitHub sont incroyablement puissants (vraiment, très puissants), et tous les développeurs que je connais – y compris ceux qui semblent être des magiciens aujourd'hui – ont dû s'entraîner et tâtonner un peu avant que tout ne devienne clair. Le fait que vous soyez arrivé au bout de cette leçon signifie que vous êtes déjà en bonne voie pour maîtriser certains des outils les plus importants de la boîte à outils d'un développeur.
 
-Voici quelques ressources absolument fantastiques pour vous entraîner et devenir encore plus génial :
+Voici quelques ressources absolument fantastiques pour vous aider à vous entraîner et à devenir encore plus formidable :
 
-- [Guide pour contribuer à un logiciel open source](https://opensource.guide/how-to-contribute/#how-to-submit-a-contribution) – Votre feuille de route pour faire la différence
-- [Cheatsheet Git](https://training.github.com/downloads/github-git-cheat-sheet/) – Gardez-la à portée de main pour référence rapide !
+- [Guide de contribution aux logiciels open source](https://opensource.guide/how-to-contribute/#how-to-submit-a-contribution) – Votre feuille de route pour faire la différence
+- [Antisèche Git](https://training.github.com/downloads/github-git-cheat-sheet/) – Gardez-la à portée de main pour pouvoir la consulter rapidement !
 
-Et rappelez-vous : la pratique fait progresser, pas la perfection ! Plus vous utilisez Git et GitHub, plus cela devient naturel. GitHub a créé des cours interactifs étonnants qui vous permettent de pratiquer dans un environnement sécurisé :
+Et n'oubliez pas : c'est en pratiquant qu'on progresse, pas en cherchant la perfection ! Plus vous utilisez Git et GitHub, plus cela devient naturel. GitHub a créé des cours interactifs formidables qui vous permettent de vous entraîner dans un environnement sécurisé :
 
 - [Introduction à GitHub](https://github.com/skills/introduction-to-github)
 - [Communiquer avec Markdown](https://github.com/skills/communicate-using-markdown)  
-- [Pages GitHub](https://github.com/skills/github-pages)
+- [GitHub Pages](https://github.com/skills/github-pages)
 - [Gérer les conflits de fusion](https://github.com/skills/resolve-merge-conflicts)
 
-**Envie d’aventure ? Découvrez ces outils modernes :**
-- [Documentation GitHub CLI](https://cli.github.com/manual/) – Pour quand vous voulez vous sentir comme un magicien de la ligne de commande
-- [Documentation GitHub Codespaces](https://docs.github.com/en/codespaces) – Codez dans le cloud !
-- [Documentation GitHub Actions](https://docs.github.com/en/actions) – Automatisez tout
-- [Bonnes pratiques Git](https://www.atlassian.com/git/tutorials/comparing-workflows) – Améliorez votre workflow
+**Envie d'aller à l'aventure ? Découvrez ces outils modernes :**
+- [Documentation de GitHub CLI](https://cli.github.com/manual/) – Pour vous sentir comme un magicien de la ligne de commande
+- [Documentation de GitHub Codespaces](https://docs.github.com/en/codespaces) – Codez dans le cloud !
+- [Documentation de GitHub Actions](https://docs.github.com/en/actions) – Automatisez tout
+- [Bonnes pratiques Git](https://www.atlassian.com/git/tutorials/comparing-workflows) – Passez au niveau supérieur dans votre workflow 
 
 ## Défi GitHub Copilot Agent 🚀
 
-Utilisez le mode Agent pour compléter le défi suivant :
+Utilisez le mode Agent pour relever le défi suivant :
 
-**Description :** Créez un projet de développement web collaboratif qui démontre le workflow complet GitHub que vous avez appris dans cette leçon. Ce défi vous aidera à pratiquer la création de dépôts, les fonctionnalités de collaboration, et les workflows Git modernes dans un scénario réel.
+**Description :** Créez un projet collaboratif de développement web qui illustre le workflow GitHub complet que vous avez appris dans cette leçon. Ce défi vous permettra de vous exercer à créer un dépôt, à utiliser les fonctionnalités de collaboration et à suivre des workflows Git modernes dans un scénario concret.
 
-**Consigne :** Créez un nouveau dépôt public GitHub pour un projet simple "Ressources de développement web". Le dépôt doit inclure un fichier README.md bien structuré listant les outils et ressources utiles pour le développement web, organisés par catégories (HTML, CSS, JavaScript, etc.). Configurez le dépôt avec les bonnes pratiques communautaires incluant une licence, des directives de contribution, et un code de conduite. Créez au moins deux branches de fonctionnalité : une pour ajouter des ressources CSS et une autre pour les ressources JavaScript. Faites des commits sur chaque branche avec des messages de commit descriptifs, puis créez des pull requests pour fusionner les changements vers main. Activez les fonctionnalités GitHub comme Issues, Discussions, et configurez un workflow GitHub Actions simple pour les vérifications automatisées.
+**Consigne :** Créez un nouveau dépôt GitHub public pour un projet simple intitulé « Ressources de développement web ». Le dépôt doit contenir un fichier README.md bien structuré, répertoriant des outils et des ressources utiles au développement web, organisés par catégories (HTML, CSS, JavaScript, etc.). Configurez le dépôt conformément aux normes communautaires, notamment en ajoutant une licence, des consignes de contribution et un code de conduite. Créez au moins deux branches de fonctionnalités : l'une pour ajouter des ressources CSS et l'autre pour ajouter des ressources JavaScript. Effectuez des commits sur chaque branche avec des messages descriptifs, puis créez des pull requests pour fusionner les modifications dans main. Activez des fonctionnalités GitHub telles que Issues et Discussions, et configurez un workflow GitHub Actions de base pour les vérifications automatisées.
 
-## Mission
+## Devoir 
 
-Votre mission, si vous l’acceptez : Terminez le cours [Introduction à GitHub](https://github.com/skills/introduction-to-github) sur GitHub Skills. Ce cours interactif vous permettra de pratiquer tout ce que vous avez appris dans un environnement sécurisé et guidé. De plus, vous obtiendrez un badge sympa à la fin ! 🏅
+Votre mission, si vous décidez de l'accepter : suivez le cours [Introduction à GitHub](https://github.com/skills/introduction-to-github) sur GitHub Skills. Ce cours interactif vous permettra de mettre en pratique tout ce que vous avez appris dans un environnement sécurisé et guidé. En plus, vous obtiendrez un badge sympa à la fin ! 🏅
 
-**Envie de relever plus de défis ?**
-- Configurez l’authentification SSH pour votre compte GitHub (plus besoin de mot de passe !)
-- Essayez d’utiliser le GitHub CLI pour vos opérations Git quotidiennes
+**Prêt à relever d'autres défis ?**
+- Configurez l'authentification SSH pour votre compte GitHub (fini les mots de passe !)
+- Essayez d'utiliser GitHub CLI pour vos opérations Git quotidiennes
 - Créez un dépôt avec un workflow GitHub Actions
-- Explorez GitHub Codespaces en ouvrant ce dépôt même dans un éditeur cloud
+- Découvrez GitHub Codespaces en ouvrant ce dépôt dans un éditeur cloud
 
 ---
 
-## 🚀 Votre calendrier de maîtrise GitHub
+## 🚀 Votre parcours vers la maîtrise de GitHub
 
 ### ⚡ **Ce que vous pouvez faire dans les 5 prochaines minutes**
-- [ ] Mettre une étoile à ce dépôt et à 3 autres projets qui vous intéressent
-- [ ] Activer l’authentification à deux facteurs sur votre compte GitHub
-- [ ] Créer un README simple pour votre premier dépôt
-- [ ] Suivre 5 développeurs dont le travail vous inspire
+- [ ] Ajoutez une étoile à ce dépôt et à 3 autres projets qui vous intéressent
+- [ ] Configurez l'authentification à deux facteurs sur votre compte GitHub
+- [ ] Créez un README simple pour votre premier dépôt
+- [ ] Suivez 5 développeurs dont le travail vous inspire
 
-### 🎯 **Ce que vous pouvez accomplir cette heure**
-- [ ] Terminer le quiz post-leçon et réfléchir à votre parcours GitHub
-- [ ] Configurer les clés SSH pour une authentification GitHub sans mot de passe
-- [ ] Faire votre premier commit significatif avec un bon message de commit
-- [ ] Explorer l’onglet "Explore" de GitHub pour découvrir des projets tendance
-- [ ] Pratiquer le fork d’un dépôt et effectuer un petit changement
+### 🎯 **Ce que vous pouvez accomplir en une heure**
+- [ ] Terminez le quiz de fin de leçon et faites le point sur votre parcours avec GitHub
+- [ ] Configurez des clés SSH pour vous authentifier sur GitHub sans mot de passe
+- [ ] Effectuez votre premier commit significatif avec un excellent message de commit
+- [ ] Explorez l'onglet « Explore » de GitHub pour découvrir les projets tendance
+- [ ] Entraînez-vous à forker un dépôt et à y apporter une petite modification
 
-### 📅 **Votre aventure GitHub sur une semaine**
-- [ ] Terminer les cours GitHub Skills (Introduction à GitHub, Markdown)
-- [ ] Faire votre première pull request sur un projet open source
-- [ ] Configurer un site GitHub Pages pour présenter votre travail
-- [ ] Participer aux Discussions GitHub sur des projets que vous aimez
-- [ ] Créer un dépôt avec les bonnes pratiques communautaires (README, Licence, etc.)
-- [ ] Tester GitHub Codespaces pour le développement dans le cloud
+### 📅 **Votre aventure GitHub d'une semaine**
+- [ ] Suivez les cours GitHub Skills (Introduction à GitHub, Markdown)
+- [ ] Effectuez votre première pull request sur un projet open source
+- [ ] Configurez un site GitHub Pages pour présenter votre travail
+- [ ] Participez aux discussions GitHub sur les projets qui vous intéressent
+- [ ] Créez un dépôt respectant les normes communautaires (README, licence, etc.)
+- [ ] Essayez GitHub Codespaces pour le développement dans le cloud
 
-### 🌟 **Votre transformation GitHub sur un mois**
-- [ ] Contribuer à 3 projets open source différents
-- [ ] Encadrer quelqu’un de nouveau sur GitHub (transmettre le flambeau !)
-- [ ] Mettre en place des workflows automatisés avec GitHub Actions
-- [ ] Construire un portfolio montrant vos contributions GitHub
-- [ ] Participer à Hacktoberfest ou à des événements similaires
-- [ ] Devenir mainteneur de votre propre projet auquel d’autres contribuent
+### 🌟 **Votre transformation en un mois**
+- [ ] Contribuez à 3 projets open source différents
+- [ ] Accompagnez une personne qui débute sur GitHub (et faites passer le message !)
+- [ ] Configurez des workflows automatisés avec GitHub Actions
+- [ ] Créez un portfolio présentant vos contributions sur GitHub
+- [ ] Participez à Hacktoberfest ou à d'autres événements communautaires similaires
+- [ ] Devenez responsable de votre propre projet auquel d'autres personnes contribuent
 
-### 🎓 **Bilan final de maîtrise GitHub**
+### 🎓 **Bilan final de votre maîtrise de GitHub**
 
-**Célébrez votre chemin parcouru :**
-- Quelle est votre fonctionnalité préférée de GitHub ?
+**Célébrez le chemin parcouru :**
+- Qu'est-ce que vous préférez dans l'utilisation de GitHub ?
 - Quelle fonctionnalité de collaboration vous enthousiasme le plus ?
-- À quel point vous sentez-vous confiant pour contribuer à l’open source maintenant ?
-- Quel est le premier projet auquel vous voulez contribuer ?
+- À quel point vous sentez-vous prêt à contribuer à l'open source maintenant ?
+- Quel est le premier projet auquel vous souhaitez contribuer ?
 
 ```mermaid
 journey
-    title Votre Parcours de Confiance sur GitHub
-    section Aujourd'hui
+    title Your GitHub Confidence Journey
+    section Today
       Nervous: 3: You
       Curious: 4: You
       Excited: 5: You
-    section Cette Semaine
+    section This Week
       Practicing: 4: You
       Contributing: 5: You
       Connecting: 5: You
-    section Le Mois Prochain
+    section Next Month
       Collaborating: 5: You
       Leading: 5: You
       Inspiring Others: 5: You
 ```
-> 🌍 **Bienvenue dans la communauté mondiale des développeurs !** Vous disposez désormais des outils pour collaborer avec des millions de développeurs à travers le monde. Votre première contribution peut sembler petite, mais souvenez-vous – chaque grand projet open source a commencé avec quelqu’un qui a fait son tout premier commit. La question n’est pas si vous allez avoir un impact, mais quel incroyable projet bénéficiera en premier de votre perspective unique ! 🚀
 
-Souvenez-vous : chaque expert a été un jour débutant. Vous maîtrisez ça ! 💪
+> 🌍 **Bienvenue dans la communauté mondiale des développeurs !** Vous avez désormais les outils pour collaborer avec des millions de développeurs dans le monde entier. Votre première contribution peut vous sembler modeste, mais n'oubliez pas que chaque grand projet open source a commencé par quelqu'un qui effectuait son tout premier commit. La question n'est pas de savoir si vous aurez un impact, mais quel merveilleux projet bénéficiera en premier de votre point de vue unique ! 🚀
+
+N'oubliez pas : tous les experts ont un jour été débutants. Vous en êtes capable ! 💪
 
 ---
 
 <!-- CO-OP TRANSLATOR DISCLAIMER START -->
 **Avertissement** :
-Ce document a été traduit à l’aide du service de traduction automatique [Co-op Translator](https://github.com/Azure/co-op-translator). Bien que nous nous efforçons d’assurer l’exactitude, veuillez noter que les traductions automatiques peuvent contenir des erreurs ou des imprécisions. Le document original dans sa langue d’origine doit être considéré comme la source faisant autorité. Pour les informations cruciales, une traduction professionnelle réalisée par un humain est recommandée. Nous ne sommes pas responsables des malentendus ou des mauvaises interprétations résultant de l’utilisation de cette traduction.
+Ce document a été traduit à l'aide du service de traduction automatique [Co-op Translator](https://github.com/Azure/co-op-translator). Bien que nous nous efforçions d'assurer l'exactitude, veuillez noter que les traductions automatisées peuvent contenir des erreurs ou des inexactitudes. Le document original dans sa langue native doit être considéré comme la source faisant autorité. Pour les informations critiques, il est recommandé de recourir à une traduction professionnelle réalisée par un humain. Nous ne saurions être tenus responsables des malentendus ou erreurs d'interprétation découlant de l'utilisation de cette traduction.
 <!-- CO-OP TRANSLATOR DISCLAIMER END -->

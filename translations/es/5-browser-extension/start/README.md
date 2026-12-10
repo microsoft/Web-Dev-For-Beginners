@@ -1,30 +1,34 @@
-# Extensión de Navegador Carbon Trigger: Código Inicial
+# Extensión de navegador Carbon Trigger: código inicial
 
-Usando la API de C02 Signal de tmrow para rastrear el uso de electricidad, construye una extensión de navegador para tener un recordatorio directamente en tu navegador sobre el nivel de consumo eléctrico en tu región. Usar esta extensión de manera ocasional te ayudará a tomar decisiones sobre tus actividades basándote en esta información.
+Crea una ventana emergente que consulte la intensidad de carbono prevista de la electricidad en un área de código postal de Gran Bretaña. La [API de intensidad de carbono](https://carbon-intensity.github.io/api-definitions/) gratuita informa de los gramos de CO₂ por kilovatio-hora, no de cuánta electricidad consume tu hogar.
 
-![captura de pantalla de la extensión](../../../../5-browser-extension/extension-screenshot.png)
+![la extensión terminada muestra datos de carbono de Londres (SW1A)](../../../../translated_images/es/2.1dae52ff08042246.webp)
 
-## Primeros Pasos
+## Primeros pasos
 
-Necesitarás tener [npm](https://npmjs.com) instalado. Descarga una copia de este código en una carpeta de tu computadora.
+Instala [Node.js y npm](https://nodejs.org/en/download) y, luego, abre una terminal en esta carpeta.
 
 Instala todos los paquetes necesarios:
 
 ```
-npm install
+npm ci
 ```
 
-Construye la extensión usando webpack:
+Compila la extensión con webpack
 
 ```
 npm run build
 ```
 
-Para instalar en Edge, utiliza el menú de 'tres puntos' en la esquina superior derecha del navegador para encontrar el panel de Extensiones. Desde allí, selecciona 'Cargar sin empaquetar' para cargar una nueva extensión. Abre la carpeta 'dist' cuando se te solicite y la extensión se cargará. Para usarla, necesitarás una clave de API para la API de CO2 Signal ([obtén una aquí por correo electrónico](https://www.co2signal.com/) - ingresa tu correo en el cuadro de esta página) y el [código de tu región](http://api.electricitymap.org/v3/zones) correspondiente al [Electricity Map](https://www.electricitymap.org/map) (en Boston, por ejemplo, uso 'US-NEISO').
+En Edge, abre el panel Extensiones, activa el **Modo de desarrollador**, elige **Cargar descomprimida** y selecciona la carpeta `dist`. El código inicial muestra la ventana emergente, pero al enviar el formulario todavía no se obtiene ninguna lectura. Sigue la [lección sobre formularios y almacenamiento local](../2-forms-browsers-local-storage/README.md) para añadir esa funcionalidad.
 
-![instalando](../../../../5-browser-extension/install-on-edge.png)
+![instalación](../../../../translated_images/es/install-on-edge.78634f02842c4828.webp)
 
-Una vez que ingreses la clave de API y la región en la interfaz de la extensión, el punto de color en la barra de extensiones del navegador debería cambiar para reflejar el consumo energético de tu región y darte una indicación sobre qué actividades intensivas en energía serían apropiadas para realizar. El concepto detrás de este sistema de 'punto' me fue inspirado por la extensión [Energy Lollipop](https://energylollipop.com/) para emisiones en California.
+Para comparar tu trabajo con un ejemplo en funcionamiento, prueba la [extensión terminada](../solution/README.md) con el área de código postal `SW1A`. No necesitas una clave de API ni una dirección local.
 
-**Descargo de responsabilidad**:  
-Este documento ha sido traducido utilizando el servicio de traducción automática [Co-op Translator](https://github.com/Azure/co-op-translator). Si bien nos esforzamos por lograr precisión, tenga en cuenta que las traducciones automáticas pueden contener errores o imprecisiones. El documento original en su idioma nativo debe considerarse como la fuente autorizada. Para información crítica, se recomienda una traducción profesional realizada por humanos. No nos hacemos responsables de malentendidos o interpretaciones erróneas que puedan surgir del uso de esta traducción.
+---
+
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Descargo de responsabilidad**:
+Este documento ha sido traducido utilizando el servicio de traducción automática [Co-op Translator](https://github.com/Azure/co-op-translator). Aunque nos esforzamos por la precisión, tenga en cuenta que las traducciones automatizadas pueden contener errores o inexactitudes. El documento original en su idioma nativo debe considerarse la fuente autorizada. Para información crítica, se recomienda una traducción profesional humana. No somos responsables de cualquier malentendido o interpretación errónea que surja del uso de esta traducción.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

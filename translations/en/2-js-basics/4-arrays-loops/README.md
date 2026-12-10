@@ -19,6 +19,7 @@ journey
       Real-world Applications: 4: You
       Performance Optimization: 5: You
 ```
+
 ## Pre-Lecture Quiz
 [Pre-lecture quiz](https://ff-quizzes.netlify.app/web/quiz/13)
 
@@ -34,7 +35,7 @@ By the end of this lesson, you'll understand how to accomplish complex data task
 
 > 🎥 Click the images above for videos about arrays and loops.
 
-> You can take this lesson on [Microsoft Learn](https://docs.microsoft.com/learn/modules/web-development-101-arrays/?WT.mc_id=academic-77807-sagibbon)!
+> You can take this lesson on [Microsoft Learn](https://learn.microsoft.com/training/modules/web-development-101-arrays/?WT.mc_id=academic-77807-sagibbon)!
 
 ```mermaid
 mindmap
@@ -75,6 +76,7 @@ mindmap
         Menus
         Galleries
 ```
+
 ## Arrays
 
 Think of arrays as a digital filing cabinet - instead of storing one document per drawer, you can organize multiple related items in a single, structured container. In programming terms, arrays let you store multiple pieces of information in one organized package.
@@ -142,6 +144,7 @@ flowchart LR
     style D fill:#f3e5f5
     style E fill:#e0f2f1
 ```
+
 ### Array Indexing
 
 Here's something that might seem unusual at first: arrays number their items starting from 0, not 1. This zero-based indexing has its roots in how computer memory works - it's been a programming convention since the early days of computing languages like C. Each spot in the array gets its own address number called an **index**.
@@ -263,6 +266,7 @@ stateDiagram-v2
         Dynamic operations
     end note
 ```
+
 > **Real-world insight**: Arrays are everywhere in programming! Social media feeds, shopping carts, photo galleries, playlist songs - they're all arrays behind the scenes!
 
 ## Loops
@@ -308,6 +312,7 @@ flowchart TD
     style E fill:#e0f2f1
     style F fill:#fce4ec
 ```
+
 ### For Loop
 
 The `for` loop is like setting a timer - you know exactly how many times you want something to happen. It's super organized and predictable, which makes it perfect when you're working with arrays or need to count things.
@@ -366,6 +371,7 @@ flowchart TD
     style F fill:#e8f5e8
     style G fill:#fff3e0
 ```
+
 > **Loop wisdom**: For loops are perfect when you know exactly how many times you need to repeat something. They're the most common choice for array processing!
 
 ### While Loop
@@ -438,6 +444,7 @@ flowchart LR
     style C fill:#e8f5e8
     style D fill:#ffebee
 ```
+
 > **Safety first**: While loops are powerful but require careful condition management. Always ensure your loop condition will eventually become false!
 
 ### Modern Loop Alternatives
@@ -485,7 +492,7 @@ prices.forEach(price => console.log(`Price: $${price}`));
 - **Cannot** be stopped early (unlike traditional loops)
 - **Returns** undefined (doesn't create a new array)
 
-✅ Why would you choose a for loop vs. a while loop? 17K viewers had the same question on StackOverflow, and some of the opinions [might be interesting to you](https://stackoverflow.com/questions/39969145/while-loops-vs-for-loops-in-javascript).
+✅ When would you choose a `for` loop instead of a `while` loop? Compare the two examples in [MDN's guide to loops and iteration](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Loops_and_iteration). Which would you choose to visit every item in an array?
 
 ### 🎨 **Modern Loop Syntax Check: Embracing ES6+**
 
@@ -510,6 +517,7 @@ quadrantChart
     forEach: [0.9, 0.4]
     Array Methods: [0.8, 0.8]
 ```
+
 > **Modern trend**: ES6+ syntax like `for...of` and `forEach` is becoming the preferred approach for array iteration because it's cleaner and less error-prone!
 
 ## Loops and Arrays
@@ -602,6 +610,7 @@ flowchart TD
     style C fill:#e8f5e8
     style D fill:#f3e5f5
 ```
+
 ---
 
 ## GitHub Copilot Agent Challenge 🚀
@@ -615,6 +624,7 @@ Use the Agent mode to complete the following challenge:
 Learn more about [agent mode](https://code.visualstudio.com/blogs/2025/02/24/introducing-copilot-agent-mode) here.
 
 ## 🚀 Challenge
+
 JavaScript offers several modern array methods that can replace traditional loops for specific tasks. Explore [forEach](https://developer.mozilla.org/docs/Web/JavaScript/Reference/Global_Objects/Array/forEach), [for-of](https://developer.mozilla.org/docs/Web/JavaScript/Reference/Statements/for...of), [map](https://developer.mozilla.org/docs/Web/JavaScript/Reference/Global_Objects/Array/map), [filter](https://developer.mozilla.org/docs/Web/JavaScript/Reference/Global_Objects/Array/filter), and [reduce](https://developer.mozilla.org/docs/Web/JavaScript/Reference/Global_Objects/Array/reduce). 
 
 **Your challenge:** Refactor the student grades example using at least three different array methods. Notice how much cleaner and more readable the code becomes with modern JavaScript syntax.
@@ -674,6 +684,7 @@ graph TD
     style E fill:#e0f2f1
     style F fill:#fce4ec
 ```
+
 ---
 
 ## 🚀 Your Arrays & Loops Mastery Timeline
@@ -731,11 +742,12 @@ journey
       Performance Optimization: 5: You
       Teaching Others: 5: You
 ```
+
 > 📦 **You've unlocked the power of data organization and processing!** Arrays and loops are the foundation of almost every application you'll ever build. From simple lists to complex data analysis, you now have the tools to handle information efficiently and elegantly. Every dynamic website, mobile app, and data-driven application relies on these fundamental concepts. Welcome to the world of scalable data processing! 🎉
 
 ---
 
 <!-- CO-OP TRANSLATOR DISCLAIMER START -->
 **Disclaimer**:
-This document has been translated using the AI translation service [Co-op Translator](https://github.com/Azure/co-op-translator). While we strive for accuracy, please be aware that automated translations may contain errors or inaccuracies. The original document in its native language should be considered the authoritative source. For critical information, professional human translation is recommended. We are not liable for any misunderstandings or misinterpretations arising from the use of this translation.
+This document has been translated using AI translation service [Co-op Translator](https://github.com/Azure/co-op-translator). While we strive for accuracy, please be aware that automated translations may contain errors or inaccuracies. The original document in its native language should be considered the authoritative source. For critical information, professional human translation is recommended. We are not liable for any misunderstandings or misinterpretations arising from the use of this translation.
 <!-- CO-OP TRANSLATOR DISCLAIMER END -->

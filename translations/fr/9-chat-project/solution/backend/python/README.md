@@ -2,20 +2,42 @@
 
 ## Configuration
 
-Créer un environnement virtuel
+Utilisez Python 3.12 ou une version plus récente. Ouvrez un terminal dans ce dossier et créez un environnement virtuel. Sur macOS ou Linux :
 
 ```sh
-python -m venv venv
+python3 -m venv venv
 source ./venv/bin/activate
 ```
+
+Sous Windows, exécutez `py -3 -m venv venv`, puis `.\venv\Scripts\Activate.ps1` dans PowerShell ou `venv\Scripts\activate.bat` dans l’invite de commandes.
 
 ## Installer les dépendances
 
 ```sh
-pip install openai fastapi uvicorn python-dotenv
+python -m pip install openai fastapi uvicorn python-dotenv
 ```
 
-## Lancer l'API
+## Choisir un fournisseur de modèles d’IA
+
+Créez un fichier `.env` dans ce dossier contenant les paramètres de votre fournisseur. Consultez [Choisir un fournisseur de modèles d’IA](../../../README.md#choosing-an-ai-model-provider) pour savoir comment les obtenir. Pour essayer le frontend et le backend sans abonnement ni téléchargement de modèle, suivez [l’exercice d’écho local](../../../../10-ai-framework-project/solution/README.md#practice-without-a-model) et utilisez ses trois valeurs d’exercice à la place.
+
+Microsoft Foundry :
+
+```sh
+LLM_BASE_URL=https://<your-resource-name>.services.ai.azure.com/openai/v1/
+LLM_API_KEY=<your-foundry-api-key>
+LLM_MODEL=gpt-5-mini
+```
+
+Ollama (gratuit, fonctionne sur votre ordinateur) :
+
+```sh
+LLM_BASE_URL=http://localhost:11434/v1/
+LLM_API_KEY=ollama
+LLM_MODEL=gemma4:e4b
+```
+
+## Exécuter l’API
 
 ```sh
 # Method 1: Direct execution
@@ -25,31 +47,17 @@ python api.py
 uvicorn api:app --host 0.0.0.0 --port 5000 --reload
 ```
 
-## Tester l'API
+## Tester l’API
 
-Visitez la documentation interactive de l'API à l'adresse : `http://localhost:5000/docs`
+Consultez la documentation interactive de l’API à l’adresse suivante : `http://localhost:5000/docs`
 
-## Lancer le frontend
+## Exécuter le frontend
 
-Assurez-vous d'être dans le dossier frontend
-
-Localisez *app.js*, changez `BASE_URL` par l'URL de votre backend
-
-Lancez-le
-
-```
-npx http-server -p 8000
-```
-
-Essayez de taper un message dans le chat, vous devriez voir une réponse (à condition que vous exécutiez cela dans un Codespace ou que vous ayez configuré un jeton d'accès).
-
-## Configuration du jeton d'accès (si vous n'exécutez pas cela dans un Codespace)
-
-Voir [Configurer un PAT](https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/managing-your-personal-access-tokens)
+Laissez le backend en cours d’exécution et suivez les [instructions du frontend](../../frontend/README.md) dans un deuxième terminal. Avec les ports locaux par défaut, vous n’avez pas besoin de modifier le JavaScript.
 
 ---
 
 <!-- CO-OP TRANSLATOR DISCLAIMER START -->
-**Avertissement** :  
-Ce document a été traduit à l’aide du service de traduction automatique [Co-op Translator](https://github.com/Azure/co-op-translator). Bien que nous nous efforcions d’assurer l’exactitude, veuillez noter que les traductions automatiques peuvent contenir des erreurs ou des inexactitudes. Le document original dans sa langue d’origine doit être considéré comme la source faisant autorité. Pour les informations critiques, une traduction professionnelle réalisée par un humain est recommandée. Nous ne saurions être tenus responsables des malentendus ou des mauvaises interprétations résultant de l’utilisation de cette traduction.
+**Avertissement** :
+Ce document a été traduit à l'aide du service de traduction automatique [Co-op Translator](https://github.com/Azure/co-op-translator). Bien que nous nous efforçions d'assurer l'exactitude, veuillez noter que les traductions automatisées peuvent contenir des erreurs ou des inexactitudes. Le document original dans sa langue native doit être considéré comme la source faisant autorité. Pour les informations critiques, il est recommandé de recourir à une traduction professionnelle réalisée par un humain. Nous ne saurions être tenus responsables des malentendus ou erreurs d'interprétation découlant de l'utilisation de cette traduction.
 <!-- CO-OP TRANSLATOR DISCLAIMER END -->

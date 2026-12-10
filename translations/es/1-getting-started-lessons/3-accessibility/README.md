@@ -1,113 +1,115 @@
-# Creación de Páginas Web Accesibles
+# Creación de páginas web accesibles
 
 ![Todo sobre accesibilidad](../../../../translated_images/es/webdev101-a11y.8ef3025c858d897a.webp)
-> Sketchnote por [Tomomi Imura](https://twitter.com/girlie_mac)
+> Apunte visual de [Tomomi Imura](https://twitter.com/girlie_mac)
 
 ```mermaid
 journey
-    title Tu aventura de aprendizaje sobre accesibilidad
-    section Fundamentos
-      Entendiendo a los usuarios: 5: You
-      Herramientas de prueba: 4: You
-      Principios POUR: 5: You
-    section Desarrollo de habilidades
-      HTML semántico: 4: You
-      Diseño visual: 5: You
-      Técnicas ARIA: 4: You
-    section Práctica avanzada
-      Navegación con teclado: 5: You
-      Accesibilidad de formularios: 4: You
-      Pruebas en el mundo real: 5: You
+    title Your Accessibility Learning Adventure
+    section Foundation
+      Understanding Users: 5: You
+      Testing Tools: 4: You
+      POUR Principles: 5: You
+    section Build Skills
+      Semantic HTML: 4: You
+      Visual Design: 5: You
+      ARIA Techniques: 4: You
+    section Master Practice
+      Keyboard Navigation: 5: You
+      Form Accessibility: 4: You
+      Real-world Testing: 5: You
 ```
-## Cuestionario previo a la clase
-[Cuestionario previo a la clase](https://ff-quizzes.netlify.app/web/)
 
-> El poder de la Web está en su universalidad. El acceso para todos, independientemente de la discapacidad, es un aspecto esencial.
+## Cuestionario previo a la lección
+[Cuestionario previo a la lección](https://ff-quizzes.netlify.app/web/quiz/5)
+
+> El poder de la Web reside en su universalidad. El acceso de todas las personas, independientemente de su discapacidad, es un aspecto esencial.
 >
-> \- Sir Timothy Berners-Lee, Director del W3C e inventor de la World Wide Web
+> \- Sir Timothy Berners-Lee, director del W3C e inventor de la World Wide Web
 
-Aquí hay algo que podría sorprenderte: cuando construyes sitios web accesibles, no solo ayudas a personas con discapacidades, ¡sino que en realidad mejoras la web para todos!
+Aquí tienes algo que podría sorprenderte: cuando creas sitios web accesibles, no solo ayudas a las personas con discapacidades, sino que, en realidad, haces que la web sea mejor para todo el mundo.
 
-¿Alguna vez has notado esos rebajes en las esquinas de las calles? Originalmente fueron diseñados para sillas de ruedas, pero ahora ayudan a personas con cochecitos, trabajadores de entregas con carros, viajeros con maletas con ruedas y también a ciclistas. Así es exactamente como funciona el diseño web accesible: soluciones que ayudan a un grupo a menudo terminan beneficiando a todos. ¿Bastante genial, verdad?
+¿Te has fijado alguna vez en los rebajes de las aceras en las esquinas? Originalmente se diseñaron para sillas de ruedas, pero ahora también ayudan a las personas con cochecitos, al personal de reparto con carretillas, a quienes viajan con maletas con ruedas y a los ciclistas. Así es exactamente como funciona el diseño web accesible: las soluciones que ayudan a un grupo suelen acabar beneficiando a todo el mundo. Genial, ¿verdad?
 
-En esta lección, exploraremos cómo crear sitios web que realmente funcionen para todos, sin importar cómo naveguen por la web. Descubrirás técnicas prácticas que ya están integradas en los estándares web, practicarás con herramientas de prueba y verás cómo la accesibilidad hace que tus sitios sean más usables para todos los usuarios.
+En esta lección, exploraremos cómo crear sitios web que realmente funcionen para todo el mundo, sin importar cómo navegue por la web. Descubrirás técnicas prácticas que ya están integradas en los estándares web, experimentarás con herramientas de prueba y verás cómo la accesibilidad hace que tus sitios sean más fáciles de usar para todas las personas.
 
-Al final de esta lección, tendrás la confianza para hacer de la accesibilidad una parte natural de tu flujo de trabajo de desarrollo. ¿Listo para explorar cómo las decisiones de diseño reflexivas pueden abrir la web a miles de millones de usuarios? ¡Vamos a sumergirnos!
+Al final de esta lección, tendrás la confianza necesaria para integrar la accesibilidad de forma natural en tu flujo de trabajo de desarrollo. ¿Listo para descubrir cómo las decisiones de diseño bien pensadas pueden abrir la web a miles de millones de usuarios? ¡Vamos allá!
 
 ```mermaid
 mindmap
-  root((Accesibilidad Web))
+  root((Web Accessibility))
     Users
-      Lectores de pantalla
-      Navegación por teclado
-      Control por voz
-      Magnificación
+      Screen readers
+      Keyboard navigation
+      Voice control
+      Magnification
     Technologies
-      Semántica HTML
-      Atributos ARIA
-      Indicadores de enfoque CSS
-      Eventos de teclado
+      HTML semantics
+      ARIA attributes
+      CSS focus indicators
+      Keyboard events
     Benefits
-      Audiencia más amplia
-      Mejor SEO
-      Cumplimiento legal
-      Diseño universal
+      Wider audience
+      Better SEO
+      Legal compliance
+      Universal design
     Testing
-      Herramientas automatizadas
-      Pruebas manuales
-      Retroalimentación de usuarios
-      Tecnología asistiva real
+      Automated tools
+      Manual testing
+      User feedback
+      Real assistive tech
 ```
-> ¡Puedes tomar esta lección en [Microsoft Learn](https://docs.microsoft.com/learn/modules/web-development-101/accessibility/?WT.mc_id=academic-77807-sagibbon)!
 
-## Comprendiendo las Tecnologías Asistivas
+> ¡Puedes hacer esta lección en [Microsoft Learn](https://learn.microsoft.com/training/modules/web-development-101/accessibility/?WT.mc_id=academic-77807-sagibbon)!
 
-Antes de lanzarnos a codificar, tomemos un momento para entender cómo las personas con diferentes habilidades realmente experimentan la web. Esto no es solo teoría: comprender estos patrones reales de navegación te hará un desarrollador mucho mejor.
+## Comprender las tecnologías de asistencia
 
-Las tecnologías asistivas son herramientas bastante increíbles que ayudan a las personas con discapacidades a interactuar con los sitios web de maneras que podrían sorprenderte. Una vez que entiendes cómo funcionan estas tecnologías, crear experiencias web accesibles se vuelve mucho más intuitivo. Es como aprender a ver tu código a través de los ojos de otra persona.
+Antes de empezar a programar, dediquemos un momento a entender cómo experimentan la web las personas con distintas capacidades. Esto no es solo teoría: comprender estos patrones reales de navegación te convertirá en un desarrollador mucho mejor.
+
+Las tecnologías de asistencia son herramientas increíbles que ayudan a las personas con discapacidades a interactuar con los sitios web de maneras que podrían sorprenderte. Cuando entiendas cómo funcionan, crear experiencias web accesibles te resultará mucho más intuitivo. Es como aprender a ver tu código con los ojos de otra persona.
 
 ### Lectores de pantalla
 
-[Los lectores de pantalla](https://en.wikipedia.org/wiki/Screen_reader) son piezas de tecnología bastante sofisticadas que convierten texto digital en salida hablada o braille. Aunque son usados principalmente por personas con discapacidades visuales, también son muy útiles para usuarios con discapacidades de aprendizaje como la dislexia.
+Los [lectores de pantalla](https://en.wikipedia.org/wiki/Screen_reader) son herramientas tecnológicas bastante sofisticadas que convierten el texto digital en voz o en salida braille. Aunque los usan principalmente las personas con discapacidad visual, también son muy útiles para usuarios con dificultades de aprendizaje como la dislexia.
 
-Me gusta pensar en un lector de pantalla como tener un narrador muy inteligente que te lee un libro. Lee el contenido en voz alta en un orden lógico, anuncia elementos interactivos como "botón" o "enlace" y proporciona atajos de teclado para saltar por una página. Pero aquí está la cosa: los lectores de pantalla solo pueden hacer su magia si construimos sitios web con estructura adecuada y contenido significativo. ¡Ahí es donde entras tú como desarrollador!
+Me gusta imaginar que un lector de pantalla tiene un narrador muy inteligente que te lee un libro. Lee el contenido en voz alta en un orden lógico, anuncia los elementos interactivos como «botón» o «enlace» y ofrece atajos de teclado para desplazarse por una página. Pero aquí está la clave: los lectores de pantalla solo pueden hacer su magia si creamos sitios web con una estructura adecuada y contenido significativo. ¡Ahí es donde entras tú como desarrollador!
 
 **Lectores de pantalla populares en distintas plataformas:**
-- **Windows**: [NVDA](https://www.nvaccess.org/about-nvda/) (gratuito y el más popular), [JAWS](https://webaim.org/articles/jaws/), [Narrador](https://support.microsoft.com/windows/complete-guide-to-narrator-e4397a0d-ef4f-b386-d8ae-c172f109bdb1/?WT.mc_id=academic-77807-sagibbon) (integrado)
-- **macOS/iOS**: [VoiceOver](https://support.apple.com/guide/voiceover/welcome/10) (integrado y muy capaz)
+- **Windows**: [NVDA](https://www.nvaccess.org/about-nvda/) (gratuito y el más popular), [JAWS](https://webaim.org/articles/jaws/), [Narrator](https://support.microsoft.com/en-us/accessibility/windows/narrator/complete-guide-to-narrator) (integrado)
+- **macOS/iOS**: [VoiceOver](https://support.apple.com/guide/voiceover/welcome/10) (integrado y muy completo)
 - **Android**: [TalkBack](https://support.google.com/accessibility/android/answer/6283677) (integrado)
-- **Linux**: [Orca](https://wiki.gnome.org/Projects/Orca) (libre y de código abierto)
+- **Linux**: [Orca](https://wiki.gnome.org/Projects/Orca) (gratuito y de código abierto)
 
-**Cómo navegan los lectores de pantalla el contenido web:**
+**Cómo navegan los lectores de pantalla por el contenido web:**
 
-Los lectores de pantalla ofrecen múltiples métodos de navegación que hacen que la exploración sea eficiente para usuarios experimentados:
-- **Lectura secuencial**: Lee el contenido de arriba a abajo, como seguir un libro
-- **Navegación por puntos de referencia**: Salta entre secciones de la página (encabezado, navegación, principal, pie de página)
-- **Navegación por encabezados**: Salta entre encabezados para entender la estructura de la página
-- **Listas de enlaces**: Genera una lista de todos los enlaces para acceso rápido
-- **Controles de formularios**: Navega directamente entre campos de entrada y botones
+Los lectores de pantalla ofrecen varios métodos de navegación que facilitan la exploración a los usuarios con experiencia:
+- **Lectura secuencial**: Lee el contenido de arriba abajo, como si siguiera un libro
+- **Navegación por puntos de referencia**: Salta entre las secciones de la página (encabezado, navegación, contenido principal, pie de página)
+- **Navegación por encabezados**: Salta entre encabezados para comprender la estructura de la página
+- **Listas de enlaces**: Genera una lista de todos los enlaces para acceder a ellos rápidamente
+- **Controles de formulario**: Navega directamente entre campos de entrada y botones
 
-> 💡 **Esto me sorprendió mucho**: El 68 % de usuarios de lectores de pantalla navegan principalmente por encabezados ([Encuesta WebAIM](https://webaim.org/projects/screenreadersurvey9/#finding)). Esto significa que tu estructura de encabezados es como un mapa para los usuarios—cuando la haces bien, literalmente ayudas a las personas a orientarse y encontrar contenido más rápido.
+> 💡 **Esto me dejó boquiabierto**: el 68 % de los usuarios de lectores de pantalla navega principalmente por encabezados ([encuesta de WebAIM](https://webaim.org/projects/screenreadersurvey9/#finding)). Esto significa que la estructura de encabezados es como un mapa para los usuarios: si la organizas bien, ¡ayudas literalmente a las personas a encontrar el contenido más rápido!
 
-### Construyendo tu flujo de trabajo de pruebas
+### Crear tu flujo de trabajo de pruebas
 
-Aquí hay una buena noticia: ¡las pruebas efectivas de accesibilidad no tienen que ser abrumadoras! Querrás combinar herramientas automáticas (son fantásticas para detectar problemas evidentes) con algunas pruebas manuales. Aquí tienes un enfoque sistemático que he encontrado que detecta la mayoría de problemas sin comerse todo tu día:
+Aquí tienes una buena noticia: ¡hacer pruebas de accesibilidad eficaces no tiene por qué ser abrumador! Conviene combinar herramientas automatizadas (son fantásticas para detectar problemas evidentes) con algunas pruebas prácticas. Este es un método sistemático que, según mi experiencia, detecta la mayoría de los problemas sin ocupar todo el día:
 
-**Flujo de trabajo esencial para pruebas manuales:**
+**Flujo de trabajo esencial para las pruebas manuales:**
 
 ```mermaid
 flowchart TD
-    A[🚀 Iniciar Pruebas] --> B{⌨️ Navegación por Teclado}
-    B --> C[Tabular por todos los elementos interactivos]
-    C --> D{🎧 Prueba de Lector de Pantalla}
-    D --> E[Probar con NVDA/VoiceOver]
-    E --> F{🔍 Prueba de Zoom}
-    F --> G[Ampliar al 200% y probar funcionalidad]
-    G --> H{🎨 Comprobación de Color/Contraste}
-    H --> I[Verificar que todo el texto cumpla con los ratios de contraste]
-    I --> J{👁️ Gestión del Foco}
-    J --> K[Asegurar que los indicadores de foco sean visibles]
-    K --> L[✅ Pruebas Completadas]
+    A[🚀 Start Testing] --> B{⌨️ Keyboard Navigation}
+    B --> C[Tab through all interactive elements]
+    C --> D{🎧 Screen Reader Testing}
+    D --> E[Test with NVDA/VoiceOver]
+    E --> F{🔍 Zoom Testing}
+    F --> G[Zoom to 200% and test functionality]
+    G --> H{🎨 Color/Contrast Check}
+    H --> I[Verify all text meets contrast ratios]
+    I --> J{👁️ Focus Management}
+    J --> K[Ensure focus indicators are visible]
+    K --> L[✅ Testing Complete]
     
     style A fill:#e3f2fd
     style L fill:#e8f5e8
@@ -117,173 +119,176 @@ flowchart TD
     style H fill:#fce4ec
     style J fill:#e8eaf6
 ```
-**Lista de verificación paso a paso para pruebas:**
-1. **Navegación solo con teclado**: Usa solo Tab, Shift+Tab, Enter, Espacio y teclas de flechas
-2. **Prueba con lector de pantalla**: Activa NVDA, VoiceOver o Narrador y navega con los ojos cerrados
-3. **Pruebas de zoom**: Prueba en niveles de zoom 200 % y 400 %
-4. **Verificación contra contraste de color**: Revisa todos los textos y componentes de la interfaz
-5. **Prueba del indicador de enfoque**: Asegúrate que todos los elementos interactivos tengan estados visibles de enfoque
 
-✅ **Comienza con Lighthouse**: Abre las DevTools de tu navegador, realiza una auditoría de accesibilidad con Lighthouse, y usa los resultados para guiar tu enfoque en pruebas manuales.
+**Lista de comprobación paso a paso:**
+1. **Navegación con teclado**: Usa solo Tab, Mayús+Tab, Intro, Espacio y las teclas de flecha
+2. **Pruebas con lectores de pantalla**: Activa NVDA, VoiceOver o Narrator y navega con los ojos cerrados
+3. **Pruebas de zoom**: Prueba con niveles de zoom del 200 % y del 400 %
+4. **Verificación del contraste de color**: Comprueba todo el texto y los componentes de la interfaz
+5. **Pruebas de indicadores de foco**: Asegúrate de que todos los elementos interactivos tengan estados de foco visibles
+
+✅ **Empieza con Lighthouse**: Abre las herramientas de desarrollo del navegador, ejecuta una auditoría de accesibilidad de Lighthouse y usa los resultados para orientar las áreas en las que centrar las pruebas manuales.
 
 ### Herramientas de zoom y ampliación
 
-¿Sabes cómo a veces haces pellizco para hacer zoom en tu teléfono cuando el texto es muy pequeño, o entrecierras los ojos frente a la pantalla de la laptop a plena luz solar? Muchos usuarios confían en herramientas de ampliación para hacer que el contenido sea legible todos los días. Esto incluye a personas con baja visión, adultos mayores y cualquiera que haya intentado leer un sitio web al aire libre.
+¿Sabes cuando pellizcas la pantalla del teléfono para ampliar el texto porque es demasiado pequeño, o entrecierras los ojos para ver la pantalla del portátil bajo la luz del sol? Muchas personas usan herramientas de ampliación todos los días para poder leer el contenido. Entre ellas se encuentran las personas con baja visión, los adultos mayores y cualquiera que haya intentado leer un sitio web al aire libre.
 
-Las tecnologías modernas de zoom han evolucionado más allá de solo hacer las cosas más grandes. Entender cómo funcionan estas herramientas te ayudará a crear diseños responsivos que sigan siendo funcionales y atractivos a cualquier nivel de ampliación.
+Las tecnologías modernas de zoom han evolucionado y ya no se limitan a agrandar el contenido. Comprender cómo funcionan estas herramientas te ayudará a crear diseños adaptables que sigan siendo funcionales y atractivos con cualquier nivel de ampliación.
 
-**Capacidades modernas de zoom en navegadores:**
-- **Zoom de página**: Escala todo el contenido proporcionalmente (texto, imágenes, diseño) - este es el método preferido
-- **Zoom solo en texto**: Aumenta el tamaño de fuente manteniendo el diseño original
-- **Pellizcar para hacer zoom**: Soporte con gestos móviles para ampliación temporal
-- **Soporte en navegadores**: Todos los navegadores modernos soportan zoom hasta 500 % sin romper funcionalidad
+**Capacidades de zoom de los navegadores modernos:**
+- **Zoom de página**: Escala proporcionalmente todo el contenido (texto, imágenes y diseño); este es el método recomendado
+- **Zoom solo de texto**: Aumenta el tamaño de la fuente y mantiene el diseño original
+- **Ampliación con pellizco**: Compatibilidad con el gesto móvil de ampliación temporal
+- **Compatibilidad con navegadores**: Todos los navegadores modernos admiten un zoom de hasta el 500 % sin que se pierda la funcionalidad
 
-**Software especializado de ampliación:**
-- **Windows**: [Lupa](https://support.microsoft.com/windows/use-magnifier-to-make-things-on-the-screen-easier-to-see-414948ba-8b1c-d3bd-8615-0e5e32204198) (integrado), [ZoomText](https://www.freedomscientific.com/training/zoomtext/getting-started/)
-- **macOS/iOS**: [Zoom](https://www.apple.com/accessibility/mac/vision/) (integrado con funciones avanzadas)
+**Software de ampliación especializado:**
+- **Windows**: [Magnifier](https://support.microsoft.com/windows/use-magnifier-to-make-things-on-the-screen-easier-to-see-414948ba-8b1c-d3bd-8615-0e5e32204198) (integrado), [ZoomText](https://www.freedomscientific.com/training/zoomtext/getting-started/)
+- **macOS/iOS**: [Zoom](https://www.apple.com/accessibility/mac/vision/) (integrado y con funciones avanzadas)
 
-> ⚠️ **Consideración de diseño**: WCAG exige que el contenido siga siendo funcional con zoom al 200%. En este nivel, el desplazamiento horizontal debe ser mínimo y todos los elementos interactivos deben seguir siendo accesibles.
+> ⚠️ **Consideración de diseño**: WCAG exige que el contenido siga siendo funcional al ampliarlo al 200 %. A este nivel, el desplazamiento horizontal debe ser mínimo y todos los elementos interactivos deben seguir siendo accesibles.
 
-✅ **Prueba tu diseño responsivo**: Haz zoom en tu navegador a 200 % y 400 %. ¿Tu diseño se adapta con elegancia? ¿Puedes acceder a toda la funcionalidad sin desplazamientos excesivos?
+✅ **Pon a prueba tu diseño adaptable**: Amplía el navegador al 200 % y al 400 %. ¿Se adapta bien el diseño? ¿Puedes seguir accediendo a todas las funciones sin desplazarte demasiado?
 
-## Herramientas modernas para pruebas de accesibilidad
+## Herramientas modernas para probar la accesibilidad
 
-Ahora que entiendes cómo las personas navegan por la web con tecnologías asistivas, exploremos las herramientas que te ayudan a construir y probar sitios web accesibles.
+Ahora que ya sabes cómo navegan por la web las personas que utilizan tecnologías de asistencia, exploremos las herramientas que te ayudan a crear y probar sitios web accesibles.
 
-Piénsalo así: las herramientas automáticas son geniales para detectar problemas obvios (como texto alternativo faltante), mientras que las pruebas manuales te ayudan a asegurar que tu sitio se sienta bien en el uso real. Juntas, te dan confianza de que tus sitios funcionan para todos.
+Piénsalo así: las herramientas automatizadas son excelentes para detectar problemas evidentes (como la falta de texto alternativo), mientras que las pruebas prácticas te ayudan a asegurarte de que tu sitio resulte cómodo de usar en la vida real. Juntas, te dan la confianza de que tus sitios funcionan para todo el mundo.
 
-### Prueba de contraste de color
+### Pruebas de contraste de color
 
-Aquí una buena noticia: el contraste de color es uno de los problemas de accesibilidad más comunes, pero también uno de los más fáciles de solucionar. Un buen contraste beneficia a todos: desde usuarios con discapacidades visuales hasta personas que intentan leer sus teléfonos en la playa.
+Aquí tienes una buena noticia: el contraste de color es uno de los problemas de accesibilidad más habituales, pero también uno de los más fáciles de resolver. Un buen contraste beneficia a todo el mundo, desde las personas con discapacidad visual hasta quienes intentan leer en el teléfono en la playa.
 
-**Requisitos de contraste según WCAG:**
+**Requisitos de contraste de WCAG:**
 
-| Tipo de texto | WCAG AA (Mínimo) | WCAG AAA (Mejorado) |
-|---------------|------------------|---------------------|
-| **Texto normal** (menor a 18pt) | Ratio de contraste 4.5:1 | Ratio de contraste 7:1 |
-| **Texto grande** (18pt+ o 14pt+ en negrita) | Ratio de contraste 3:1 | Ratio de contraste 4.5:1 |
-| **Componentes de UI** (botones, bordes de formularios) | Ratio de contraste 3:1 | Ratio de contraste 3:1 |
+| Tipo de texto | WCAG AA (mínimo) | WCAG AAA (mejorado) |
+|-----------|-------------------|---------------------|
+| **Texto normal** (menos de 18 pt) | Relación de contraste de 4.5:1 | Relación de contraste de 7:1 |
+| **Texto grande** (18 pt o más, o 14 pt o más en negrita) | Relación de contraste de 3:1 | Relación de contraste de 4.5:1 |
+| **Componentes de la interfaz** (botones, bordes de formularios) | Relación de contraste de 3:1 | Relación de contraste de 3:1 |
 
-**Herramientas esenciales para pruebas:**
-- [Colour Contrast Analyser](https://www.tpgi.com/color-contrast-checker/) - App de escritorio con selector de color
-- [WebAIM Contrast Checker](https://webaim.org/resources/contrastchecker/) - Basado en web con retroalimentación instantánea
-- [Stark](https://www.getstark.co/) - Plugin para herramientas de diseño Figma, Sketch, Adobe XD
-- [Accessible Colors](https://accessible-colors.com/) - Encuentra paletas de colores accesibles
+**Herramientas de prueba esenciales:**
+- [Colour Contrast Analyser](https://www.tpgi.com/color-contrast-checker/) - Aplicación de escritorio con selector de color
+- [Comprobador de contraste de WebAIM](https://webaim.org/resources/contrastchecker/) - Herramienta web con resultados instantáneos
+- [Stark](https://www.getstark.co/) - Complemento para Figma, Sketch y Adobe XD
+- [Colores accesibles](https://accessible-colors.com/) - Encuentra paletas de colores accesibles
 
-✅ **Crea mejores paletas de colores**: Comienza con los colores de tu marca y usa verificadores de contraste para crear variaciones accesibles. Documenta estas como los tokens de color accesibles de tu sistema de diseño.
+✅ **Crea mejores paletas de colores**: Empieza con los colores de tu marca y usa comprobadores de contraste para crear variaciones accesibles. Documéntalas como tokens de color accesibles en tu sistema de diseño.
 
-### Auditorías comprensivas de accesibilidad
+### Auditoría integral de accesibilidad
 
-La prueba de accesibilidad más efectiva combina múltiples enfoques. Ninguna herramienta sola detecta todo, así que crear una rutina de pruebas con varios métodos asegura una cobertura completa.
+Las pruebas de accesibilidad más eficaces combinan varios métodos. Ninguna herramienta por sí sola lo detecta todo, así que crear una rutina de pruebas con distintos métodos garantiza una cobertura exhaustiva.
 
-**Pruebas basadas en navegador (integradas en DevTools):**
-- **Chrome/Edge**: Auditoría de accesibilidad con Lighthouse + Panel de accesibilidad
-- **Firefox**: Inspector de accesibilidad con vista detallada del árbol
+**Pruebas integradas en el navegador (incluidas en las herramientas de desarrollo):**
+- **Chrome/Edge**: Auditoría de accesibilidad de Lighthouse y panel de accesibilidad
+- **Firefox**: Inspector de accesibilidad con vista detallada en árbol
 - **Safari**: Pestaña de auditoría en Web Inspector con simulación de VoiceOver
 
 **Extensiones profesionales para pruebas:**
-- [axe DevTools](https://www.deque.com/axe/devtools/) - Pruebas automatizadas estándar en la industria
-- [WAVE](https://wave.webaim.org/extension/) - Retroalimentación visual con resaltado de errores
-- [Accessibility Insights](https://accessibilityinsights.io/) - Suite completa de pruebas de Microsoft
+- [axe DevTools](https://www.deque.com/axe/devtools/) - Herramienta de pruebas automatizadas estándar del sector
+- [WAVE](https://wave.webaim.org/extension/) - Información visual con errores resaltados
+- [Accessibility Insights](https://accessibilityinsights.io/) - Suite integral de pruebas de Microsoft
 
-**Integración en línea de comandos y CI/CD:**
-- [axe-core](https://github.com/dequelabs/axe-core) - Biblioteca JavaScript para pruebas automatizadas
-- [Pa11y](https://pa11y.org/) - Herramienta de pruebas de accesibilidad en línea de comandos
-- [Lighthouse CI](https://github.com/GoogleChrome/lighthouse-ci) - Puntuación automática de accesibilidad
+**Integración con la línea de comandos y CI/CD:**
+- [axe-core](https://github.com/dequelabs/axe-core) - Biblioteca de JavaScript para pruebas automatizadas
+- [Pa11y](https://pa11y.org/) - Herramienta de pruebas de accesibilidad para la línea de comandos
+- [Lighthouse CI](https://github.com/GoogleChrome/lighthouse-ci) - Evaluación automatizada de accesibilidad
 
-> 🎯 **Meta de pruebas**: Apunta a una puntuación de accesibilidad de Lighthouse de 95+ como línea base. Recuerda, las herramientas automáticas solo detectan cerca del 30-40 % de los problemas de accesibilidad—las pruebas manuales siguen siendo esenciales.
+> 🎯 **Objetivo de las pruebas**: Procura obtener una puntuación de accesibilidad de Lighthouse de 95 o más como punto de partida. Recuerda: las herramientas automatizadas solo detectan alrededor del 30-40 % de los problemas de accesibilidad; ¡las pruebas manuales siguen siendo esenciales!
 
-### 🧠 **Chequeo de habilidades en pruebas: ¿Listo para encontrar problemas?**
+### 🧠 **Comprueba tus habilidades de prueba: ¿Listo para encontrar problemas?**
 
-**Veamos cómo te sientes respecto a las pruebas de accesibilidad:**
-- ¿Qué método de prueba te parece más accesible ahora mismo?
-- ¿Puedes imaginarte navegando solo con teclado durante un día completo?
-- ¿Cuál es una barrera de accesibilidad que hayas experimentado personalmente en línea?
+**Veamos qué te parece hacer pruebas de accesibilidad:**
+- ¿Qué método de prueba te parece más fácil de abordar ahora mismo?
+- ¿Te imaginas usando únicamente la navegación con teclado durante un día entero?
+- ¿Cuál es una barrera de accesibilidad que hayas encontrado personalmente en internet?
 
 ```mermaid
-pie title "Problemas de Accesibilidad Detectados por Diferentes Métodos"
-    "Herramientas Automatizadas" : 35
-    "Pruebas Manuales" : 40
-    "Comentarios de Usuarios" : 25
+pie title "Accessibility Issues Caught by Different Methods"
+    "Automated Tools" : 35
+    "Manual Testing" : 40
+    "User Feedback" : 25
 ```
-> **Refuerzo de confianza**: Los testers profesionales de accesibilidad usan esta misma combinación de métodos. ¡Estás aprendiendo prácticas estándar de la industria!
 
-## Construyendo la accesibilidad desde cero
+> **Un impulso de confianza**: Los profesionales de pruebas de accesibilidad usan exactamente esta combinación de métodos. ¡Estás aprendiendo prácticas estándar del sector!
 
-La clave del éxito en accesibilidad es integrarla desde el principio, desde el primer día. Sé que es tentador pensar "añadiré accesibilidad después," pero eso es como intentar agregar una rampa a una casa ya construida. ¿Posible? Sí. ¿Fácil? No realmente.
+## Crear accesibilidad desde los cimientos
 
-Piensa en la accesibilidad como planear una casa: es mucho más fácil incluir accesibilidad para silla de ruedas en tus planes arquitectónicos iniciales que hacer una adaptación después.
+La clave para lograr la accesibilidad es integrarla en los cimientos desde el primer día. Sé que resulta tentador pensar «ya añadiré la accesibilidad más adelante», pero es como intentar añadir una rampa a una casa una vez construida. ¿Es posible? Sí. ¿Es fácil? No mucho.
 
-### Los principios POUR: tu base de accesibilidad
+Piensa en la accesibilidad como en la planificación de una casa: es mucho más fácil incluir la accesibilidad para sillas de ruedas en los planos arquitectónicos iniciales que adaptarlo todo después.
 
-Las Pautas de Accesibilidad para el Contenido Web (WCAG) están construidas alrededor de cuatro principios fundamentales que forman la palabra POUR. No te preocupes—¡no son conceptos académicos aburridos! Son guías prácticas para hacer contenido que funcione para todos.
+### Los principios POUR: los cimientos de la accesibilidad
 
-Una vez que comprendes POUR, tomar decisiones de accesibilidad se vuelve mucho más intuitivo. Es como tener una lista mental que guía tus elecciones de diseño. Vamos a desglosarlo:
+Las Pautas de Accesibilidad para el Contenido Web (WCAG) se basan en cuatro principios fundamentales cuyas iniciales forman POUR. ¡No te preocupes, no son conceptos académicos aburridos! En realidad, son pautas prácticas para crear contenido que funcione para todo el mundo.
+
+Cuando comprendas POUR, tomar decisiones de accesibilidad te resultará mucho más intuitivo. Es como tener una lista mental que guía tus decisiones de diseño. Veámoslo en detalle:
 
 ```mermaid
 flowchart LR
-    A[🔍 PERCEBIBLE<br/>¿Pueden los usuarios percibirlo?] --> B[🎮 OPERABLE<br/>¿Pueden los usuarios usarlo?]
-    B --> C[📖 COMPRENSIBLE<br/>¿Pueden los usuarios entenderlo?]
-    C --> D[💪 ROBUSTO<br/>¿Funciona en todas partes?]
+    A[🔍 PERCEIVABLE<br/>Can users sense it?] --> B[🎮 OPERABLE<br/>Can users use it?]
+    B --> C[📖 UNDERSTANDABLE<br/>Can users get it?]
+    C --> D[💪 ROBUST<br/>Does it work everywhere?]
     
-    A1[Texto alternativo<br/>Subtítulos<br/>Contraste] --> A
-    B1[Acceso por teclado<br/>Sin convulsiones<br/>Límites de tiempo] --> B
-    C1[Lenguaje claro<br/>Predecible<br/>Ayuda con errores] --> C
-    D1[Código válido<br/>Compatible<br/>Preparado para el futuro] --> D
+    A1[Alt text<br/>Captions<br/>Contrast] --> A
+    B1[Keyboard access<br/>No seizures<br/>Time limits] --> B
+    C1[Clear language<br/>Predictable<br/>Error help] --> C
+    D1[Valid code<br/>Compatible<br/>Future-proof] --> D
     
     style A fill:#e1f5fe
     style B fill:#e8f5e8
     style C fill:#fff3e0
     style D fill:#f3e5f5
 ```
-**🔍 Percibible**: La información debe ser presentable de maneras en que los usuarios puedan percibirla a través de sus sentidos disponibles
 
-- Proporciona alternativas de texto para contenido no textual (imágenes, videos, audio)
-- Asegura suficiente contraste de color para todo texto y componentes de interfaz
-- Ofrece subtítulos y transcripciones para contenido multimedia
-- Diseña contenido que siga siendo funcional al redimensionar hasta el 200%
-- Usa múltiples características sensoriales (no solo color) para transmitir información
+**🔍 Perceptible**: La información debe presentarse de manera que los usuarios puedan percibirla mediante los sentidos que tengan disponibles
 
-**🎮 Operable**: Todos los componentes de la interfaz deben ser operables mediante los métodos de entrada disponibles
+- Ofrece alternativas textuales para el contenido no textual (imágenes, videos y audio)
+- Garantiza un contraste de color suficiente para todo el texto y los componentes de la interfaz
+- Ofrece subtítulos y transcripciones para el contenido multimedia
+- Diseña contenido que siga siendo funcional al ampliarlo hasta un 200 %
+- Usa varias características sensoriales (no solo el color) para transmitir información
 
-- Haz que toda la funcionalidad sea accesible mediante navegación con teclado
-- Proporciona a los usuarios tiempo suficiente para leer e interactuar con el contenido
-- Evita contenido que cause convulsiones o trastornos vestibulares
-- Ayuda a los usuarios a navegar eficientemente con estructura clara y puntos de referencia
-- Asegura que los elementos interactivos tengan tamaños adecuados para ser seleccionados (mínimo 44px)
+**🎮 Operable**: Todos los componentes de la interfaz deben poder utilizarse con los métodos de entrada disponibles
 
-**📖 Comprensible**: La información y la operación de la interfaz deben ser claras y comprensibles
+- Haz que todas las funciones sean accesibles mediante la navegación con teclado
+- Da a los usuarios tiempo suficiente para leer e interactuar con el contenido
+- Evita el contenido que pueda provocar convulsiones o trastornos vestibulares
+- Ayuda a los usuarios a navegar con eficiencia mediante una estructura clara y puntos de referencia
+- Asegúrate de que los elementos interactivos tengan un tamaño de destino adecuado (44px como mínimo)
 
-- Usa lenguaje claro y simple adecuado para tu audiencia
-- Asegura que el contenido aparezca y funcione de manera predecible y consistente
-- Proporciona instrucciones claras y mensajes de error para entradas del usuario
-- Ayuda a los usuarios a entender y corregir errores en formularios
-- Organiza el contenido con un orden de lectura lógico y jerarquía informativa
+**📖 Comprensible**: La información y el funcionamiento de la interfaz deben ser claros y comprensibles
 
-**💪 Robusto**: El contenido debe funcionar confiablemente con distintas tecnologías y dispositivos asistivos
+- Usa un lenguaje claro y sencillo, adecuado para tu audiencia
+- Asegúrate de que el contenido se presente y funcione de manera predecible y coherente
+- Ofrece instrucciones y mensajes de error claros para los datos que introduzcan los usuarios
+- Ayuda a los usuarios a comprender y corregir los errores en los formularios
+- Organiza el contenido con un orden de lectura lógico y una jerarquía de información
 
-- **Usa HTML válido y semántico como base**
-- **Asegura compatibilidad con tecnologías asistivas actuales y futuras**
-- **Sigue estándares web y buenas prácticas para el marcado**
-- **Prueba en diferentes navegadores, dispositivos y herramientas asistivas**
-- **Estructura el contenido para que degrade de manera adecuada cuando las funciones avanzadas no estén soportadas**
+**💪 Robusto**: El contenido debe funcionar de forma fiable con distintas tecnologías y dispositivos de asistencia
 
-### 🎯 **Revisión de los principios POUR: Haciendo que perdure**
+- **Usa HTML semántico y válido como base**
+- **Garantiza la compatibilidad con las tecnologías de asistencia actuales y futuras**
+- **Sigue los estándares web y las prácticas recomendadas para el marcado**
+- **Haz pruebas en distintos navegadores, dispositivos y herramientas de asistencia**
+- **Estructura el contenido para que siga funcionando adecuadamente si no se admiten las funciones avanzadas**
 
-**Reflexión rápida sobre los fundamentos:**
-- ¿Puedes pensar en una característica de un sitio web que falle en cada principio POUR?
-- ¿Cuál principio te resulta más natural como desarrollador?
-- ¿Cómo podrían estos principios mejorar el diseño para todos, no solo para usuarios con discapacidad?
+### 🎯 **Comprueba los principios POUR: afianza lo aprendido**
+
+**Una breve reflexión sobre los fundamentos:**
+- ¿Se te ocurre una función de un sitio web que incumpla cada principio POUR?
+- ¿Qué principio te resulta más natural como desarrollador?
+- ¿Cómo podrían estos principios mejorar el diseño para todo el mundo, no solo para los usuarios con discapacidades?
 
 ```mermaid
 quadrantChart
-    title Matriz de Impacto de los Principios POUR
-    x-axis Bajo Esfuerzo --> Alto Esfuerzo
-    y-axis Bajo Impacto --> Alto Impacto
-    quadrant-1 Ganancias Rápidas
-    quadrant-2 Proyectos Mayores
-    quadrant-3 Considerar Más Tarde
-    quadrant-4 Enfoque Estratégico
+    title POUR Principles Impact Matrix
+    x-axis Low Effort --> High Effort
+    y-axis Low Impact --> High Impact
+    quadrant-1 Quick Wins
+    quadrant-2 Major Projects
+    quadrant-3 Consider Later
+    quadrant-4 Strategic Focus
     
     Alt Text: [0.2, 0.9]
     Color Contrast: [0.3, 0.8]
@@ -292,24 +297,25 @@ quadrantChart
     ARIA Complex: [0.8, 0.7]
     Screen Reader Testing: [0.7, 0.6]
 ```
-> **Recuerda**: Empieza con mejoras de alto impacto y bajo esfuerzo. ¡HTML semántico y texto alternativo te brindan el mayor impulso en accesibilidad con el menor esfuerzo!
 
-## Creando Diseño Visual Accesible
+> **Recuerda**: Empieza por las mejoras de mayor impacto y menor esfuerzo. ¡El HTML semántico y el texto alternativo son las mejoras de accesibilidad que más aportan con menos esfuerzo!
 
-El buen diseño visual y la accesibilidad van de la mano. Cuando diseñas pensando en la accesibilidad, a menudo descubres que estas restricciones conducen a soluciones más limpias y elegantes que benefician a todos los usuarios.
+## Crear un diseño visual accesible
 
-Exploremos cómo crear diseños visualmente atractivos que funcionen para todos, independientemente de sus habilidades visuales o las condiciones en las que estén viendo tu contenido.
+El buen diseño visual y la accesibilidad van de la mano. Cuando diseñas teniendo en cuenta la accesibilidad, a menudo descubres que estas limitaciones conducen a soluciones más limpias y elegantes que benefician a todos los usuarios.
 
-### Estrategias de color y accesibilidad visual
+Exploremos cómo crear diseños visualmente atractivos que funcionen para todos, independientemente de sus capacidades visuales o de las condiciones en las que vean tu contenido.
 
-El color es poderoso para la comunicación, pero nunca debería ser la única forma en que transmites información importante. Diseñar más allá del color crea experiencias más sólidas e inclusivas que funcionan en más situaciones.
+### Estrategias de accesibilidad visual y del color
 
-**Diseña para diferencias en la visión del color:**
+El color es un medio de comunicación poderoso, pero nunca debería ser la única forma de transmitir información importante. Diseñar sin depender solo del color crea experiencias más sólidas e inclusivas que funcionan en más situaciones.
 
-Aproximadamente el 8% de los hombres y el 0.5% de las mujeres tienen alguna forma de diferencia en la visión del color (a menudo llamada "daltonismo"). Los tipos más comunes son:
-- **Deuteranopía**: Dificultad para distinguir rojo y verde
-- **Protanopía**: El rojo parece más tenue
-- **Tritanopía**: Dificultad con azul y amarillo (raro)
+**Diseñar teniendo en cuenta las diferencias en la percepción del color:**
+
+Aproximadamente el 8 % de los hombres y el 0,5 % de las mujeres tienen algún tipo de diferencia en la percepción del color (a menudo llamada «daltonismo»). Los tipos más comunes son:
+- **Deuteranopía**: Dificultad para distinguir el rojo y el verde
+- **Protanopía**: El rojo se percibe más apagado
+- **Tritanopía**: Dificultad para distinguir el azul y el amarillo (poco frecuente)
 
 **Estrategias de color inclusivas:**
 
@@ -339,18 +345,18 @@ Aproximadamente el 8% de los hombres y el 0.5% de las mujeres tienen alguna form
 ```
 
 **Más allá de los requisitos básicos de contraste:**
-- Prueba tus combinaciones de color con simuladores para daltónicos
-- Usa patrones, texturas o formas junto con el código de colores
-- Asegúrate de que los estados interactivos sean distinguibles sin color
-- Considera cómo se ve tu diseño en modo alto contraste
+- Prueba tus elecciones de color con simuladores de daltonismo
+- Usa patrones, texturas o formas junto con la codificación por colores
+- Asegúrate de que los estados interactivos sigan siendo distinguibles sin color
+- Considera cómo se ve tu diseño en el modo de alto contraste
 
-✅ **Prueba la accesibilidad del color**: Usa herramientas como [Coblis](https://www.color-blindness.com/coblis-color-blindness-simulator/) para ver cómo aparece tu sitio a usuarios con diferentes tipos de visión del color.
+✅ **Prueba la accesibilidad de tus colores**: Usa herramientas como [Coblis](https://www.color-blindness.com/coblis-color-blindness-simulator/) para ver cómo se muestra tu sitio a usuarios con distintos tipos de percepción del color.
 
-### Indicadores de enfoque y diseño de interacción
+### Indicadores de foco y diseño de interacciones
 
-Los indicadores de enfoque son el equivalente digital del cursor: muestran a los usuarios que usan teclado dónde están en la página. Los indicadores de enfoque bien diseñados mejoran la experiencia para todos al hacer las interacciones claras y predecibles.
+Los indicadores de foco son el equivalente digital de un cursor: muestran a los usuarios de teclado dónde se encuentran en la página. Los indicadores de foco bien diseñados mejoran la experiencia de todos al hacer que las interacciones sean claras y predecibles.
 
-**Mejores prácticas modernas para indicadores de enfoque:**
+**Prácticas recomendadas modernas para los indicadores de foco:**
 
 ```css
 /* Enhanced focus styles that work across browsers */
@@ -379,36 +385,36 @@ button:focus:not(:focus-visible) {
 }
 ```
 
-**Requisitos de indicadores de enfoque:**
-- **Visibilidad**: Deben tener al menos una relación de contraste 3:1 con los elementos circundantes
-- **Ancho**: Grosor mínimo de 2px alrededor de todo el elemento
-- **Persistencia**: Deben permanecer visibles hasta que el enfoque se mueva a otro lugar
-- **Distinción**: Deben ser visualmente diferentes de otros estados de UI
+**Requisitos de los indicadores de foco:**
+- **Visibilidad**: Deben tener una relación de contraste de al menos 3:1 con los elementos circundantes
+- **Grosor**: Un grosor mínimo de 2px alrededor de todo el elemento
+- **Persistencia**: Deben permanecer visibles hasta que el foco se desplace a otro lugar
+- **Distinción**: Deben ser visualmente diferentes de otros estados de la interfaz de usuario
 
-> 💡 **Consejo de diseño**: Los buenos indicadores de enfoque suelen usar una combinación de contorno, sombra y cambios de color para garantizar visibilidad sobre diferentes fondos y contextos.
+> 💡 **Consejo de diseño**: Los indicadores de foco excelentes suelen combinar contorno, box-shadow y cambios de color para garantizar la visibilidad en distintos fondos y contextos.
 
-✅ **Audita tus indicadores de enfoque**: Navega usando Tab por tu sitio y anota qué elementos tienen indicadores de enfoque claros. ¿Alguno es difícil de ver o falta por completo?
+✅ **Audita los indicadores de foco**: Recorre tu sitio web con la tecla Tab y anota qué elementos tienen indicadores de foco claros. ¿Hay alguno difícil de ver o que falte por completo?
 
-### HTML semántico: La base de la accesibilidad
+### HTML semántico: la base de la accesibilidad
 
-El HTML semántico es como darle a las tecnologías asistivas un sistema GPS para tu sitio web. Cuando usas los elementos HTML correctos para su propósito, básicamente proporcionas a los lectores de pantalla, teclados y otras herramientas un mapa detallado para ayudar a los usuarios a navegar eficazmente.
+El HTML semántico es como darle a las tecnologías de asistencia un sistema GPS para tu sitio web. Cuando usas los elementos HTML adecuados para el propósito para el que fueron concebidos, básicamente proporcionas a los lectores de pantalla, los teclados y otras herramientas un mapa detallado que ayuda a los usuarios a navegar de forma eficaz.
 
-Aquí tienes una analogía que realmente me ayudó: el HTML semántico es la diferencia entre una biblioteca bien organizada con categorías claras y señales útiles versus un almacén donde los libros están esparcidos al azar. Ambos lugares tienen los mismos libros, pero ¿en cuál preferirías intentar buscar algo? ¡Exacto!
+Aquí tienes una analogía que a mí me hizo entenderlo todo: el HTML semántico es la diferencia entre una biblioteca bien organizada, con categorías claras y letreros útiles, y un almacén donde los libros están esparcidos al azar. Ambos lugares tienen los mismos libros, pero ¿en cuál preferirías intentar encontrar algo? ¡Exactamente!
 
 ```mermaid
 flowchart TD
-    A[🏠 Documento HTML] --> B[📰 encabezado]
-    A --> C[🧭 navegación]
-    A --> D[📄 principal]
-    A --> E[📋 pie de página]
+    A[🏠 HTML Document] --> B[📰 header]
+    A --> C[🧭 nav]
+    A --> D[📄 main]
+    A --> E[📋 footer]
     
-    B --> B1[h1: Nombre del sitio<br/>Logo y marca]
-    C --> C1[ul: Navegación<br/>Enlaces principales]
-    D --> D1[artículo: Contenido<br/>sección: Subsecciones]
-    D --> D2[aside: Barra lateral<br/>Contenido relacionado]
-    E --> E1[navegación: Enlaces de pie de página<br/>Información de derechos de autor]
+    B --> B1[h1: Site Name<br/>Logo & branding]
+    C --> C1[ul: Navigation<br/>Primary links]
+    D --> D1[article: Content<br/>section: Subsections]
+    D --> D2[aside: Sidebar<br/>Related content]
+    E --> E1[nav: Footer links<br/>Copyright info]
     
-    D1 --> D1a[h1: Título de la página<br/>h2: Secciones principales<br/>h3: Subsecciones]
+    D1 --> D1a[h1: Page title<br/>h2: Major sections<br/>h3: Subsections]
     
     style A fill:#e3f2fd
     style B fill:#e8f5e8
@@ -416,7 +422,8 @@ flowchart TD
     style D fill:#f3e5f5
     style E fill:#e0f2f1
 ```
-**Bloques de construcción de la estructura accesible de la página:**
+
+**Bloques básicos de una estructura de página accesible:**
 
 ```html
 <!-- Landmark elements provide page navigation structure -->
@@ -473,60 +480,61 @@ flowchart TD
 
 **Por qué el HTML semántico transforma la accesibilidad:**
 
-| Elemento Semántico | Propósito | Beneficio para lectores de pantalla |
-|--------------------|-----------|------------------------------------|
-| `<header>` | Encabezado de página o sección | "Marcador de banner" - navegación rápida al inicio |
-| `<nav>` | Enlaces de navegación | "Marcador de navegación" - lista de secciones de nav |
-| `<main>` | Contenido principal de la página | "Marcador principal" - salto directo al contenido |
-| `<article>` | Contenido autónomo | Anuncia los límites del artículo |
+| Elemento semántico | Propósito | Beneficio para lectores de pantalla |
+|------------------|---------|----------------------|
+| `<header>` | Encabezado de página o sección | «Punto de referencia de banner»: navegación rápida a la parte superior |
+| `<nav>` | Enlaces de navegación | «Punto de referencia de navegación»: lista de secciones de navegación |
+| `<main>` | Contenido principal de la página | «Punto de referencia principal»: ir directamente al contenido |
+| `<article>` | Contenido independiente | Anuncia los límites del artículo |
 | `<section>` | Grupos de contenido temático | Proporciona estructura al contenido |
-| `<aside>` | Contenido relacionado en barra lateral | "Marcador complementario" |
-| `<footer>` | Pie de página o sección | "Marcador de información de contenido" |
+| `<aside>` | Contenido relacionado en la barra lateral | «Punto de referencia complementario» |
+| `<footer>` | Pie de página o sección | «Punto de referencia de información del contenido» |
 
 **Superpoderes de los lectores de pantalla con HTML semántico:**
-- **Navegación por marcadores**: Salta entre secciones principales de la página al instante
-- **Esquemas de encabezados**: Genera un índice a partir de la estructura de encabezados
+- **Navegación por puntos de referencia**: Salta al instante entre las secciones principales de la página
+- **Esquemas de encabezados**: Genera una tabla de contenidos a partir de la estructura de encabezados
 - **Listas de elementos**: Crea listas de todos los enlaces, botones o controles de formulario
-- **Conciencia de contexto**: Entiende las relaciones entre las secciones de contenido
+- **Comprensión del contexto**: Entiende las relaciones entre las secciones del contenido
 
-> 🎯 **Prueba rápida**: Trata de navegar tu sitio con un lector de pantalla usando atajos de marcador (D para marcador, H para encabezado, K para enlace en NVDA/JAWS). ¿Tiene sentido la navegación?
+> 🎯 **Prueba rápida**: Intenta navegar por tu sitio con un lector de pantalla usando los atajos para puntos de referencia (D para punto de referencia, H para encabezado, K para enlace en NVDA/JAWS). ¿La navegación tiene sentido?
 
-### 🏗️ **Revisión de maestría en HTML semántico: Construyendo bases sólidas**
+### 🏗️ **Comprobación del dominio del HTML semántico: construir bases sólidas**
 
-**Evaluemos tu comprensión semántica:**
-- ¿Puedes identificar los marcadores en una página web solo mirando el HTML?
-- ¿Cómo explicarías la diferencia entre `<section>` y `<div>` a un amigo?
-- ¿Qué sería lo primero que revisarías si un usuario de lector de pantalla reportara problemas de navegación?
+**Evaluemos tu comprensión de la semántica:**
+- ¿Puedes identificar los puntos de referencia de una página web con solo mirar el HTML?
+- ¿Cómo le explicarías a un amigo la diferencia entre `<section>` y `<div>`?
+- ¿Qué es lo primero que comprobarías si un usuario de lector de pantalla informara de problemas de navegación?
 
 ```mermaid
 stateDiagram-v2
-    [*] --> UnsementicHTML: sopa de div
-    UnsementicHTML --> SemanticHTML: Añadir puntos de referencia
-    SemanticHTML --> AccessibleHTML: Probar con AT
-    AccessibleHTML --> [*]: ¡Éxito del usuario!
+    [*] --> UnsementicHTML: div soup
+    UnsementicHTML --> SemanticHTML: Add landmarks
+    SemanticHTML --> AccessibleHTML: Test with AT
+    AccessibleHTML --> [*]: User success!
     
     note right of UnsementicHTML
-        Lectores de pantalla perdidos
-        Navegación por teclado rota
+        Screen readers lost
+        Keyboard nav broken
     end note
     
     note right of AccessibleHTML
-        Navegación clara
-        Navegación eficiente
+        Clear navigation
+        Efficient browsing
     end note
 ```
-> **Consejo profesional**: Un buen HTML semántico resuelve aproximadamente el 70% de los problemas de accesibilidad automáticamente. ¡Domina esta base y vas por buen camino!
 
-✅ **Audita tu estructura semántica**: Usa el panel de Accesibilidad en las DevTools de tu navegador para ver el árbol de accesibilidad y asegurarte de que tu marcado crea una estructura lógica.
+> **Consejo profesional**: Un buen HTML semántico resuelve automáticamente alrededor del 70 % de los problemas de accesibilidad. ¡Domina esta base y estarás muy bien encaminado!
 
-### Jerarquía de encabezados: Creando un esquema lógico de contenido
+✅ **Audita tu estructura semántica**: Usa el panel de Accesibilidad de las herramientas de desarrollo de tu navegador para ver el árbol de accesibilidad y asegurarte de que tu marcado crea una estructura lógica.
 
-Los encabezados son absolutamente cruciales para contenido accesible; son como la columna vertebral que sostiene todo. Los usuarios de lectores de pantalla dependen mucho de los encabezados para entender y navegar tu contenido. Piensa en ello como proporcionar un índice para tu página.
+### Jerarquía de encabezados: crear un esquema lógico del contenido
 
-**Aquí está la regla de oro para los encabezados:**
-Nunca saltes niveles. Siempre avanza lógicamente de `<h1>` a `<h2>` a `<h3>`, y así sucesivamente. ¿Recuerdas hacer esquemas en la escuela? Es exactamente el mismo principio: no saltarías de "I. Punto principal" directamente a "C. Sub-subpunto" sin un "A. Subpunto" en medio, ¿verdad?
+Los encabezados son absolutamente esenciales para el contenido accesible: son como la columna vertebral que lo mantiene todo unido. Los usuarios de lectores de pantalla dependen mucho de los encabezados para entender y recorrer tu contenido. Piensa en ello como si proporcionaras una tabla de contenidos para tu página.
 
-**Ejemplo de estructura perfecta de encabezados:**
+**Esta es la regla de oro de los encabezados:**
+Nunca te saltes niveles. Avanza siempre de forma lógica de `<h1>` a `<h2>` a `<h3>`, y así sucesivamente. ¿Recuerdas cuando hacías esquemas en la escuela? Es exactamente el mismo principio: no saltarías de «I. Idea principal» directamente a «C. Subpunto secundario» sin incluir antes «A. Subpunto», ¿verdad?
+
+**Ejemplo de una estructura de encabezados perfecta:**
 
 ```html
 <!-- ✅ Excellent: Logical, hierarchical progression -->
@@ -565,32 +573,32 @@ Nunca saltes niveles. Siempre avanza lógicamente de `<h1>` a `<h2>` a `<h3>`, y
 <h1>Another main heading?</h1> <!-- Multiple h1s -->
 ```
 
-**Buenas prácticas para encabezados:**
-- **Un `<h1>` por página**: Usualmente el título principal o encabezado del contenido principal
-- **Progresión lógica**: Nunca saltes niveles (h1 → h2 → h3, no h1 → h3)
-- **Contenido descriptivo**: Haz que los encabezados sean significativos incluso cuando se lean fuera de contexto
-- **Estilo visual con CSS**: Usa CSS para la apariencia, niveles HTML para la estructura
+**Prácticas recomendadas para encabezados:**
+- **Un `<h1>` por página**: Normalmente, el título principal de la página o el encabezado del contenido principal
+- **Progresión lógica**: Nunca te saltes niveles (h1 → h2 → h3, no h1 → h3)
+- **Contenido descriptivo**: Haz que los encabezados tengan sentido cuando se lean fuera de contexto
+- **Estilo visual con CSS**: Usa CSS para la apariencia y los niveles HTML para la estructura
 
 **Estadísticas de navegación con lectores de pantalla:**
-- El 68% de usuarios de lectores de pantalla navegan por encabezados ([Encuesta WebAIM](https://webaim.org/projects/screenreadersurvey9/#finding))
+- El 68 % de los usuarios de lectores de pantalla navega por encabezados ([encuesta de WebAIM](https://webaim.org/projects/screenreadersurvey9/#finding))
 - Los usuarios esperan encontrar un esquema lógico de encabezados
 - Los encabezados ofrecen la forma más rápida de entender la estructura de la página
 
-> 💡 **Consejo profesional**: Usa extensiones de navegador como "HeadingsMap" para visualizar la estructura de tus encabezados. Debería leerse como un índice bien organizado.
+> 💡 **Consejo profesional**: Usa extensiones del navegador como «HeadingsMap» para visualizar la estructura de encabezados. Debería leerse como una tabla de contenidos bien organizada.
 
-✅ **Prueba la estructura de encabezados**: Usa la navegación por encabezados de un lector de pantalla (tecla H en NVDA) para recorrer tus encabezados. ¿La progresión cuenta la historia de tu contenido lógicamente?
+✅ **Prueba la estructura de encabezados**: Usa la navegación por encabezados de un lector de pantalla (la tecla H en NVDA) para recorrerlos. ¿La progresión cuenta la historia de tu contenido de forma lógica?
 
 ### Técnicas avanzadas de accesibilidad visual
 
-Más allá de lo básico de contraste y color, existen técnicas sofisticadas que ayudan a crear experiencias visuales realmente inclusivas. Estos métodos aseguran que tu contenido funcione en diferentes condiciones de visualización y tecnologías asistivas.
+Más allá de los aspectos básicos del contraste y el color, hay técnicas sofisticadas que ayudan a crear experiencias visuales verdaderamente inclusivas. Estos métodos garantizan que tu contenido funcione en distintas condiciones de visualización y con tecnologías de asistencia.
 
 **Estrategias esenciales de comunicación visual:**
 
-- **Retroalimentación multimodal**: Combina señales visuales, textuales y a veces auditivas
-- **Divulgación progresiva**: Presenta la información en porciones digeribles
-- **Patrones consistentes de interacción**: Usa convenciones de UI familiares
-- **Tipografía responsiva**: Ajusta el tamaño del texto apropiadamente en distintos dispositivos
-- **Estados de carga y error**: Proporciona retroalimentación clara para todas las acciones del usuario
+- **Retroalimentación multimodal**: Combina señales visuales, textuales y, a veces, auditivas
+- **Divulgación progresiva**: Presenta la información en fragmentos fáciles de asimilar
+- **Patrones de interacción coherentes**: Usa convenciones familiares de la interfaz de usuario
+- **Tipografía adaptable**: Ajusta el tamaño del texto adecuadamente en los distintos dispositivos
+- **Estados de carga y error**: Proporciona comentarios claros para todas las acciones del usuario
 
 **Utilidades CSS para mejorar la accesibilidad:**
 
@@ -648,43 +656,43 @@ Más allá de lo básico de contraste y color, existen técnicas sofisticadas qu
 }
 ```
 
-> 🎯 **Patrón de accesibilidad**: El "enlace de salto" es esencial para usuarios de teclado. Debe ser el primer elemento enfocable en tu página y saltar directamente al área principal de contenido.
+> 🎯 **Patrón de accesibilidad**: El «enlace para saltar al contenido» es esencial para los usuarios de teclado. Debe ser el primer elemento enfocable de la página y llevar directamente al área del contenido principal.
 
-✅ **Implementa navegación de salto**: Añade enlaces de salto a tus páginas y pruébalos presionando Tab apenas carga la página. Deben aparecer y permitirte saltar al contenido principal.
+✅ **Implementa la navegación para saltar al contenido**: Añade enlaces para saltar al contenido en tus páginas y pruébalos pulsando Tab en cuanto se cargue la página. Deberían aparecer y permitirte ir directamente al contenido principal.
 
-## Crear Texto de Enlace Significativo
+## Crear textos de enlace significativos
 
-Los enlaces son básicamente las autopistas de la web, pero un texto de enlace mal escrito es como tener señales que solo dicen "Lugar" en lugar de "Centro de Chicago". No muy útil, ¿verdad?
+Los enlaces son básicamente las autopistas de la web, pero un texto de enlace mal redactado es como tener señales de tráfico que solo dicen «Lugar» en vez de «Centro de Chicago». No es muy útil, ¿verdad?
 
-Aquí hay algo que me sorprendió cuando lo aprendí: los lectores de pantalla pueden extraer todos los enlaces de una página y mostrarlos como una gran lista. Imagina que alguien te diera un directorio de cada enlace en tu página. ¿Tendría sentido cada uno por sí solo? ¡Esa es la prueba que tu texto de enlace debe pasar!
+Esto me dejó asombrado cuando lo aprendí por primera vez: los lectores de pantalla pueden extraer todos los enlaces de una página y mostrarlos en una gran lista. Imagina que alguien te entregara un directorio con todos los enlaces de tu página. ¿Tendría sentido cada uno por sí solo? ¡Esa es la prueba que debe superar el texto de tus enlaces!
 
-### Entender patrones de navegación de enlaces
+### Comprender los patrones de navegación por enlaces
 
-Los lectores de pantalla ofrecen potentes funciones de navegación por enlaces que dependen de un texto de enlace bien escrito:
+Los lectores de pantalla ofrecen potentes funciones de navegación por enlaces que dependen de textos de enlace bien redactados:
 
-**Métodos para la navegación de enlaces:**
-- **Lectura secuencial**: Los enlaces se leen en contexto como parte del flujo del contenido
-- **Generación de lista de enlaces**: Todos los enlaces de la página compilados en un directorio buscable
+**Métodos de navegación por enlaces:**
+- **Lectura secuencial**: Los enlaces se leen en contexto, como parte del flujo del contenido
+- **Generación de listas de enlaces**: Todos los enlaces de la página se recopilan en un directorio que permite hacer búsquedas
 - **Navegación rápida**: Salta entre enlaces usando atajos de teclado (K en NVDA)
-- **Funcionalidad de búsqueda**: Encuentra enlaces específicos escribiendo texto parcial
+- **Función de búsqueda**: Encuentra enlaces específicos escribiendo parte del texto
 
-**Por qué el contexto importa:**
-Cuando los usuarios de lectores de pantalla generan una lista de enlaces, ven algo así:
-- "Descargar informe"
-- "Saber más"
-- "Haz clic aquí"
-- "Política de privacidad"
-- "Haz clic aquí"
+**Por qué importa el contexto:**
+Cuando los usuarios de lectores de pantalla generan una lista de enlaces, ven algo como esto:
+- «Descargar informe»
+- «Más información»
+- «Haz clic aquí»
+- «Política de privacidad»
+- «Haz clic aquí»
 
 ¡Solo dos de estos enlaces proporcionan información útil cuando se leen fuera de contexto!
 
-> 📊 **Impacto en el usuario**: Los usuarios de lectores de pantalla escanean listas de enlaces para entender el contenido rápido. El texto de enlace genérico los obliga a volver a navegar el contexto de cada enlace, ralentizando significativamente su experiencia de navegación.
+> 📊 **Impacto en los usuarios**: Los usuarios de lectores de pantalla recorren las listas de enlaces para entender rápidamente el contenido de la página. Los textos de enlace genéricos les obligan a volver al contexto de cada enlace, lo que ralentiza considerablemente su navegación.
 
-### Errores comunes en texto de enlace que debes evitar
+### Errores comunes en los textos de enlace que debes evitar
 
-Entender lo que no funciona te ayuda a reconocer y corregir problemas de accesibilidad en contenido existente.
+Entender qué no funciona te ayuda a reconocer y corregir problemas de accesibilidad en el contenido existente.
 
-**❌ Texto genérico en enlaces que no da contexto:**
+**❌ Textos de enlace genéricos que no aportan contexto:**
 
 ```html
 <!-- Meaningless when read from a link list -->
@@ -711,16 +719,16 @@ Entender lo que no funciona te ayuda a reconocer y corregir problemas de accesib
 ```
 
 **Por qué fallan estos patrones:**
-- **"Haz clic aquí"** no dice nada sobre el destino
-- **"Leer más"** repetido muchas veces genera confusión
-- **URLs puro** son difíciles para que los lectores de pantalla las pronuncien claramente
-- **Palabras únicas** como "Ir" o "Ver" carecen de contexto descriptivo
+- **«Haz clic aquí»** no informa a los usuarios sobre el destino
+- **«Leer más»** repetido varias veces genera confusión
+- **Las URL sin formato** son difíciles de pronunciar con claridad para los lectores de pantalla
+- **Las palabras sueltas** como «Ir» o «Ver» carecen de contexto descriptivo
 
-### Escribir texto de enlace excelente
+### Redactar excelentes textos de enlace
 
-El texto de enlace descriptivo beneficia a todos: los usuarios con visión pueden escanear rápidamente enlaces, y los usuarios de lectores de pantalla entienden los destinos de inmediato.
+Los textos de enlace descriptivos benefician a todos: los usuarios que ven la pantalla pueden recorrer rápidamente los enlaces y los usuarios de lectores de pantalla entienden los destinos de inmediato.
 
-**✅ Ejemplos claros y descriptivos de texto de enlace:**
+**✅ Ejemplos de textos de enlace claros y descriptivos:**
 
 ```html
 <!-- Descriptive text that explains the destination -->
@@ -747,18 +755,18 @@ El texto de enlace descriptivo beneficia a todos: los usuarios con visión puede
 <a href="/help">Get help with your account</a>
 ```
 
-**Buenas prácticas para texto de enlace:**
-- **Sé específico**: "Descargar el informe financiero trimestral" vs. "Descargar"
-- **Incluye tipo y tamaño de archivo**: "(PDF, 1.2MB)" para archivos descargables
-- **Menciona si los enlaces abren externo**: "(se abre en una nueva ventana)" cuando corresponda
-- **Usa lenguaje activo**: "Contáctanos" vs. "Página de contacto"
-- **Sé conciso**: Apunta a 2-8 palabras cuando sea posible
+**Prácticas recomendadas para los textos de enlace:**
+- **Sé específico**: «Descargar el informe financiero trimestral» en lugar de «Descargar»
+- **Incluye el tipo y el tamaño del archivo**: «(PDF, 1,2 MB)» para los archivos descargables
+- **Indica si los enlaces se abren en otra ventana**: «(se abre en una ventana nueva)» cuando corresponda
+- **Usa un lenguaje activo**: «Contáctanos» en lugar de «Página de contacto»
+- **Sé conciso**: Cuando sea posible, intenta usar entre 2 y 8 palabras
 
 ### Patrones avanzados de accesibilidad para enlaces
 
-A veces las restricciones de diseño visual o requisitos técnicos necesitan soluciones especiales. Aquí técnicas sofisticadas para escenarios comunes desafiantes:
+A veces, las limitaciones del diseño visual o los requisitos técnicos necesitan soluciones especiales. Aquí tienes técnicas sofisticadas para situaciones complejas habituales:
 
-**Uso de ARIA para contexto mejorado:**
+**Usar ARIA para proporcionar más contexto:**
 
 ```html
 <!-- When button text must be short but needs more context -->
@@ -778,7 +786,7 @@ A veces las restricciones de diseño visual o requisitos técnicos necesitan sol
 <p id="sustainability-summary">Detailed breakdown of our 2024 environmental goals and achievements</p>
 ```
 
-**Indicando tipos de archivo y destinos externos:**
+**Indicar tipos de archivo y destinos externos:**
 
 ```html
 <!-- Method 1: Include information in visible link text -->
@@ -827,49 +835,50 @@ A veces las restricciones de diseño visual o requisitos técnicos necesitan sol
 }
 ```
 
-> ⚠️ **Importante**: Cuando uses `target="_blank"`, siempre informa a los usuarios que el enlace abre en una ventana o pestaña nueva. Cambios inesperados en la navegación pueden ser desorientadores.
+> ⚠️ **Importante**: Cuando uses `target="_blank"`, informa siempre a los usuarios de que el enlace se abre en una ventana o pestaña nueva. Los cambios de navegación inesperados pueden desorientar.
 
-✅ **Prueba el contexto de tus enlaces**: Usa las herramientas de desarrollo de tu navegador para generar una lista de todos los enlaces en tu página. ¿Puedes entender el propósito de cada enlace sin ningún contexto alrededor?
+✅ **Prueba el contexto de tus enlaces**: Usa las herramientas de desarrollo de tu navegador para generar una lista de todos los enlaces de tu página. ¿Puedes entender el propósito de cada enlace sin ningún contexto alrededor?
 
-## ARIA: Potenciando la accesibilidad HTML
+## ARIA: potenciar la accesibilidad del HTML
 
-[Aplicaciones enriquecidas accesibles (ARIA)](https://developer.mozilla.org/docs/Web/Accessibility/ARIA) son como tener un traductor universal entre tus complejas aplicaciones web y las tecnologías asistivas. Cuando el HTML solo no puede expresar todo lo que hacen tus componentes interactivos, ARIA interviene para llenar esos vacíos.
+[Aplicaciones de Internet enriquecidas y accesibles (ARIA)](https://developer.mozilla.org/docs/Web/Accessibility/ARIA) es como disponer de un traductor universal entre tus complejas aplicaciones web y las tecnologías de asistencia. Cuando el HTML por sí solo no puede expresar todo lo que hacen tus componentes interactivos, ARIA interviene para llenar esos vacíos.
 
-Me gusta pensar en ARIA como agregar anotaciones útiles a tu HTML, algo así como indicaciones escénicas en un guion teatral que ayudan a los actores a entender sus roles y relaciones.
+Me gusta pensar en ARIA como un conjunto de anotaciones útiles que se añaden al HTML, algo parecido a las acotaciones de un guion teatral que ayudan a los actores a entender sus papeles y relaciones.
 
-**La regla más importante sobre ARIA es**: Usa siempre primero HTML semántico y luego añade ARIA para mejorarlo. Piensa en ARIA como un condimento, no como el plato principal. Debe clarificar y mejorar tu estructura HTML, nunca reemplazarla. ¡Domina primero esa base!
+**Esta es la regla más importante sobre ARIA**: Usa siempre primero HTML semántico y luego añade ARIA para mejorarlo. Piensa en ARIA como un condimento, no como el plato principal. Debe aclarar y mejorar la estructura de tu HTML, nunca sustituirla. ¡Asegúrate primero de establecer bien esa base!
 
 ### Implementación estratégica de ARIA
 
-ARIA es poderoso, pero con poder viene responsabilidad. Un ARIA incorrecto puede empeorar la accesibilidad más que no usar ARIA. Aquí cuándo y cómo usarlo eficazmente:
+ARIA es potente, pero un gran poder conlleva una gran responsabilidad. Un uso incorrecto de ARIA puede empeorar la accesibilidad más que no usar ARIA en absoluto. Aquí te explicamos cuándo y cómo usarlo de forma eficaz:
 
 **✅ Usa ARIA cuando:**
 - Crees widgets interactivos personalizados (acordeones, pestañas, carruseles)
-- Construyes contenido dinámico que cambia sin recargar la página
-- Proporcionas contexto adicional para relaciones complejas de UI
-- Indicas estados de carga o actualizaciones en vivo de contenido
-- Creas interfaces tipo app con controles personalizados
+- Crees contenido dinámico que cambie sin recargar la página
+- Proporciones contexto adicional para relaciones complejas de la interfaz de usuario
+- Indiques estados de carga o actualizaciones de contenido en vivo
+- Crees interfaces similares a aplicaciones con controles personalizados
 
 **❌ Evita ARIA cuando:**
-- Los elementos HTML estándar ya proporcionan la semántica necesaria
-- No estás seguro de cómo implementarlo correctamente
-- Duplica información ya proporcionada por HTML semántico
-- No lo has probado con tecnología asistiva real
+- Los elementos HTML estándar ya proporcionen la semántica necesaria
+- No estés seguro de cómo implementarlo correctamente
+- Duplique información que ya proporciona el HTML semántico
+- No hayas probado con tecnologías de asistencia reales
 
-> 🎯 **Regla de oro de ARIA**: "No cambies la semántica a menos que sea absolutamente necesario, garantiza siempre accesibilidad por teclado y prueba con tecnología asistiva real."
+> 🎯 **Regla de oro de ARIA**: «No cambies la semántica a menos que sea absolutamente necesario, garantiza siempre la accesibilidad mediante teclado y prueba con tecnologías de asistencia reales».
+
 **Las cinco categorías de ARIA:**
 
 1. **Roles**: ¿Qué es este elemento? (`button`, `tab`, `dialog`)
-2. **Propiedades**: ¿Cuáles son sus características? (`aria-required`, `aria-haspopup`)
-3. **Estados**: ¿Cuál es su condición actual? (`aria-expanded`, `aria-checked`)
-4. **Puntos de referencia**: ¿Dónde está en la estructura de la página? (`banner`, `navigation`, `main`)
-5. **Regiones en vivo**: ¿Cómo deben anunciarse los cambios? (`aria-live`, `aria-atomic`)
+2. **Propiedades**: ¿Qué características tiene? (`aria-required`, `aria-haspopup`)
+3. **Estados**: ¿Cuál es su estado actual? (`aria-expanded`, `aria-checked`)
+4. **Puntos de referencia**: ¿Dónde se encuentra dentro de la estructura de la página? (`banner`, `navigation`, `main`)
+5. **Regiones dinámicas**: ¿Cómo se deben anunciar los cambios? (`aria-live`, `aria-atomic`)
 
-### Patrones esenciales de ARIA para aplicaciones web modernas
+### Patrones ARIA esenciales para aplicaciones web modernas
 
-Estos patrones resuelven los desafíos de accesibilidad más comunes en aplicaciones web interactivas:
+Estos patrones resuelven los desafíos de accesibilidad más comunes en las aplicaciones web interactivas:
 
-**Nombrar y describir elementos:**
+**Cómo nombrar y describir elementos:**
 
 ```html
 <!-- aria-label: Provides accessible name when visible text isn't sufficient -->
@@ -893,7 +902,7 @@ Estos patrones resuelven los desafíos de accesibilidad más comunes en aplicaci
 </div>
 ```
 
-**Regiones en vivo para contenido dinámico:**
+**Regiones dinámicas para contenido dinámico:**
 
 ```html
 <!-- Polite announcements (don't interrupt current speech) -->
@@ -937,39 +946,39 @@ Estos patrones resuelven los desafíos de accesibilidad más comunes en aplicaci
 ```
 
 ```javascript
-// JavaScript para gestionar el estado del acordeón
+// JavaScript to manage accordion state
 function toggleAccordion(trigger) {
   const panel = document.getElementById(trigger.getAttribute('aria-controls'));
   const isExpanded = trigger.getAttribute('aria-expanded') === 'true';
   
-  // Alternar estados
+  // Toggle states
   trigger.setAttribute('aria-expanded', !isExpanded);
   panel.hidden = isExpanded;
   
-  // Anunciar cambio a lectores de pantalla
+  // Announce change to screen readers
   const status = document.getElementById('status-updates');
   status.textContent = isExpanded ? 'Section collapsed' : 'Section expanded';
 }
 ```
 
-### Mejores prácticas para la implementación de ARIA
+### Prácticas recomendadas para implementar ARIA
 
-ARIA es poderoso pero requiere una implementación cuidadosa. Seguir estas pautas ayuda a garantizar que tu ARIA mejore y no entorpezca la accesibilidad:
+ARIA es potente, pero requiere una implementación cuidadosa. Seguir estas pautas ayuda a garantizar que ARIA mejore la accesibilidad en lugar de obstaculizarla:
 
 **🛡️ Principios básicos:**
 
 ```mermaid
 flowchart TD
-    A[🚀 Comenzar con HTML semántico] --> B{¿Proporciona HTML la semántica necesaria?}
-    B -->|Sí| C[✅ Usar solo HTML]
-    B -->|No| D[Considerar mejora con ARIA]
-    D --> E{¿Se puede lograr con medios más simples?}
-    E -->|Sí| F[🔄 Simplificar enfoque]
-    E -->|No| G[📝 Implementar ARIA cuidadosamente]
-    G --> H[🧪 Probar con AT reales]
-    H --> I{¿Funciona como se espera?}
-    I -->|No| J[🔧 Depurar y corregir]
-    I -->|Sí| K[✅ ¡Éxito!]
+    A[🚀 Start with semantic HTML] --> B{Does HTML provide needed semantics?}
+    B -->|Yes| C[✅ Use HTML only]
+    B -->|No| D[Consider ARIA enhancement]
+    D --> E{Can you achieve it with simpler means?}
+    E -->|Yes| F[🔄 Simplify approach]
+    E -->|No| G[📝 Implement ARIA carefully]
+    G --> H[🧪 Test with real AT]
+    H --> I{Works as expected?}
+    I -->|No| J[🔧 Debug and fix]
+    I -->|Yes| K[✅ Success!]
     J --> H
     F --> C
     
@@ -979,96 +988,99 @@ flowchart TD
     style G fill:#fff3e0
     style H fill:#f3e5f5
 ```
-1. **HTML semántico primero**: Siempre prefiere `<button>` sobre `<div role="button">`
-2. **No romper la semántica**: Nunca sobrescribas el significado existente de HTML (evita `<h1 role="button">`)
-3. **Mantén la accesibilidad por teclado**: Todos los elementos interactivos ARIA deben ser completamente accesibles con teclado
-4. **Prueba con usuarios reales**: El soporte ARIA varía significativamente entre tecnologías de asistencia
-5. **Empieza simple**: Las implementaciones complejas de ARIA tienen más probabilidades de errores
 
-**🔍 Flujo de trabajo de pruebas:**
+1. **Primero, HTML semántico**: Prefiere siempre `<button>` en lugar de `<div role="button">`
+2. **No rompas la semántica**: Nunca sobrescribas el significado existente de HTML (evita `<h1 role="button">`)
+3. **Mantén la accesibilidad con teclado**: Todos los elementos ARIA interactivos deben ser completamente accesibles con el teclado
+4. **Prueba con usuarios reales**: La compatibilidad con ARIA varía significativamente entre las tecnologías de asistencia
+5. **Empieza de forma sencilla**: Es más probable que las implementaciones complejas de ARIA tengan errores
+
+**🔍 Flujo de pruebas:**
 
 ```mermaid
 graph TD
-    A[Escribir código ARIA] --> B[Validar HTML]
-    B --> C[Probar solo con teclado]
-    C --> D[Probar con lector de pantalla]
-    D --> E[Probar en distintos navegadores]
-    E --> F{¿Se encontraron problemas?}
-    F -->|Sí| G[Corregir y volver a probar]
-    F -->|No| H[Implementación completa]
+    A[Write ARIA code] --> B[Validate HTML]
+    B --> C[Test with keyboard only]
+    C --> D[Test with screen reader]
+    D --> E[Test across browsers]
+    E --> F{Issues found?}
+    F -->|Yes| G[Fix and re-test]
+    F -->|No| H[Implementation complete]
     G --> B
 ```
-**🚫 Errores comunes de ARIA a evitar:**
+
+**🚫 Errores comunes de ARIA que debes evitar:**
 
 - **Información contradictoria**: No contradigas la semántica de HTML
-- **Etiquetado excesivo**: Demasiada información ARIA abruma a los usuarios
-- **ARIA estática**: Olvidar actualizar los estados ARIA cuando cambia el contenido
-- **Implementaciones no probadas**: ARIA que funciona en teoría pero falla en la práctica
-- **Falta de soporte de teclado**: Roles ARIA sin interacciones correspondientes por teclado
+- **Exceso de etiquetas**: Demasiada información ARIA abruma a los usuarios
+- **ARIA estática**: No olvides actualizar los estados ARIA cuando cambie el contenido
+- **Implementaciones sin probar**: ARIA que funciona en teoría, pero falla en la práctica
+- **Falta de compatibilidad con el teclado**: Roles ARIA sin interacciones de teclado correspondientes
 
-> 💡 **Recursos para pruebas**: Usa herramientas como [accessibility-checker](https://www.npmjs.com/package/accessibility-checker) para validación automática de ARIA, pero siempre prueba con lectores de pantalla reales para una experiencia completa.
+> 💡 **Recursos de prueba**: Usa herramientas como el [comprobador de accesibilidad](https://github.com/IBMa/equal-access) de IBM para validar ARIA automáticamente, pero prueba siempre con lectores de pantalla reales para obtener una experiencia completa.
 
-### 🎭 **Chequeo de habilidades ARIA: ¿Listo para interacciones complejas?**
+### 🎭 **Evaluación de conocimientos de ARIA: ¿Listo para interacciones complejas?**
 
 **Evalúa tu confianza en ARIA:**
-- ¿Cuándo elegirías ARIA sobre HTML semántico? (Pista: ¡casi nunca!)
+- ¿Cuándo elegirías ARIA en lugar de HTML semántico? (Pista: ¡casi nunca!)
 - ¿Puedes explicar por qué `<div role="button">` suele ser peor que `<button>`?
-- ¿Cuál es la cosa más importante para recordar al probar ARIA?
+- ¿Qué es lo más importante que debes recordar sobre las pruebas de ARIA?
 
 ```mermaid
-pie title "Patrones Comunes de Uso de ARIA"
-    "Etiquetas y Descripciones" : 40
-    "Regiones en Vivo" : 25
-    "Estados de Widgets" : 20
-    "Controles Complejos" : 15
+pie title "Common ARIA Usage Patterns"
+    "Labels & Descriptions" : 40
+    "Live Regions" : 25
+    "Widget States" : 20
+    "Complex Controls" : 15
 ```
-> **Insight clave**: La mayoría del uso de ARIA es para etiquetar y describir elementos. Los patrones complejos de widgets son mucho menos comunes de lo que podrías pensar.
 
-✅ **Aprende de expertos**: Estudia la [Guía de prácticas de autoría ARIA](https://w3c.github.io/aria-practices/) para patrones probados y implementaciones de widgets interactivos complejos.
+> **Idea clave**: La mayor parte del uso de ARIA consiste en etiquetar y describir elementos. ¡Los patrones de widgets complejos son mucho menos comunes de lo que podrías pensar!
 
-## Haciendo accesibles las imágenes y medios
+✅ **Aprende de los expertos**: Consulta la [Guía de prácticas de autoría de ARIA](https://w3c.github.io/aria-practices/) para ver patrones probados en la práctica e implementaciones de widgets interactivos complejos.
 
-El contenido visual y auditivo es parte esencial de las experiencias web modernas, pero puede crear barreras si no se implementa con cuidado. La meta es asegurar que la información y el impacto emocional de tus medios lleguen a todos los usuarios. Una vez aprendes cómo, se vuelve algo natural.
+## Cómo hacer accesibles las imágenes y los medios
 
-Diferentes tipos de medios necesitan distintos enfoques de accesibilidad. Es como cocinar: no tratarías un pescado delicado igual que un suculento filete. Entender estas diferencias te ayuda a elegir la solución adecuada para cada situación.
+El contenido visual y de audio son partes esenciales de las experiencias web modernas, pero pueden crear barreras si no se implementan con cuidado. El objetivo es garantizar que la información y el impacto emocional de tus medios lleguen a todos los usuarios. Una vez que le tomes el ritmo, se volverá algo natural.
 
-### Accesibilidad estratégica de imágenes
+Los distintos tipos de medios requieren diferentes enfoques de accesibilidad. Es como cocinar: no tratarías un pescado delicado igual que un buen bistec. Comprender estas diferencias te ayuda a elegir la solución adecuada para cada situación.
 
-Cada imagen en tu sitio web cumple un propósito. Entender ese propósito te ayuda a escribir mejor texto alternativo y crear experiencias más inclusivas.
+### Accesibilidad estratégica de las imágenes
+
+Cada imagen de tu sitio web cumple una función. Comprender esa función te ayuda a escribir mejores textos alternativos y a crear experiencias más inclusivas.
 
 **Los cuatro tipos de imágenes y sus estrategias de texto alternativo:**
 
-**Imágenes informativas** - transmiten información importante:
+**Imágenes informativas**: transmiten información importante:
 ```html
-<img src="../../../../translated_images/es/chart.31c7eb0eb5c4450d.png" alt="Sales increased 25% from Q1 to Q2 2024">
+<img src="chart.png" alt="Sales increased 25% from Q1 to Q2 2024">
 ```
 
-**Imágenes decorativas** - puramente visuales sin valor informativo:
+**Imágenes decorativas**: son puramente visuales y carecen de valor informativo:
 ```html
-<img src="../../../../translated_images/es/decorative-border.b2f3c4d6634fb79d.png" alt="" role="presentation">
+<img src="decorative-border.png" alt="" role="presentation">
 ```
 
-**Imágenes funcionales** - sirven como botones o controles:
+**Imágenes funcionales**: sirven como botones o controles:
 ```html
 <button>
   <img src="search-icon.svg" alt="Search">
 </button>
 ```
 
-**Imágenes complejas** - gráficas, diagramas, infografías:
+**Imágenes complejas**: gráficos, diagramas e infografías:
 ```html
-<img src="../../../../translated_images/es/complex-chart.c831f461a363b446.png" alt="Quarterly sales data" aria-describedby="chart-description">
+<img src="complex-chart.png" alt="Quarterly sales data" aria-describedby="chart-description">
 <div id="chart-description">
   <p>Detailed description: Sales data shows a steady increase across all quarters...</p>
 </div>
 ```
 
-### Accesibilidad en video y audio
+### Accesibilidad de video y audio
 
-**Requisitos para video:**
-- **Subtítulos**: Versión en texto del contenido hablado y efectos de sonido
-- **Descripciones de audio**: Narración de elementos visuales para usuarios ciegos
-- **Transcripciones**: Versión completa en texto de todo el contenido audiovisual
+**Requisitos para el video:**
+- **Subtítulos**: Versión en texto del contenido hablado y los efectos de sonido
+- **Audiodescripciones**: Narración de los elementos visuales para usuarios ciegos
+- **Transcripciones**: Versión en texto completo de todo el contenido de audio y visual
 
 ```html
 <video controls>
@@ -1078,13 +1090,13 @@ Cada imagen en tu sitio web cumple un propósito. Entender ese propósito te ayu
 </video>
 ```
 
-**Requisitos para audio:**
+**Requisitos para el audio:**
 - **Transcripciones**: Versión en texto de todo el contenido hablado
-- **Indicadores visuales**: Para contenido solo de audio, proporcionar señales visuales
+- **Indicadores visuales**: Para contenido solo de audio, proporciona señales visuales
 
 ### Técnicas modernas para imágenes
 
-**Usando CSS para imágenes decorativas:**
+**Uso de CSS para imágenes decorativas:**
 ```css
 .hero-section {
   background-image: url('decorative-hero.jpg');
@@ -1092,32 +1104,32 @@ Cada imagen en tu sitio web cumple un propósito. Entender ese propósito te ayu
 }
 ```
 
-**Imágenes responsivas con accesibilidad:**
+**Imágenes adaptables con accesibilidad:**
 ```html
 <picture>
   <source media="(min-width: 800px)" srcset="large-chart.png">
   <source media="(min-width: 400px)" srcset="medium-chart.png">
-  <img src="../../../../translated_images/es/small-chart.c50c7b1bbcce43d8.png" alt="Website traffic increased 40% after accessibility improvements">
+  <img src="small-chart.png" alt="Website traffic increased 40% after accessibility improvements">
 </picture>
 ```
 
-✅ **Prueba la accesibilidad de las imágenes**: Usa un lector de pantalla para navegar una página con imágenes. ¿Recibes suficiente información para entender el contenido?
+✅ **Prueba la accesibilidad de las imágenes**: Usa un lector de pantalla para recorrer una página con imágenes. ¿Recibes suficiente información para comprender el contenido?
 
-## Navegación por teclado y gestión del enfoque
+## Navegación con teclado y gestión del foco
 
-Muchos usuarios navegan por la web completamente con el teclado. Esto incluye personas con discapacidad motriz, usuarios avanzados que encuentran el teclado más rápido que el ratón y quien no tiene ratón funcional. Asegurarse de que tu sitio funcione bien con entrada por teclado es esencial y a menudo hace tu sitio más eficiente para todos.
+Muchos usuarios navegan por la web exclusivamente con el teclado. Entre ellos se encuentran personas con discapacidades motrices, usuarios avanzados que encuentran el teclado más rápido que el ratón y cualquiera cuyo ratón haya dejado de funcionar. Asegurarse de que tu sitio funcione bien con el teclado es esencial y, a menudo, lo hace más eficiente para todos.
 
 ```mermaid
 flowchart LR
-    A[⌨️ Navegación con teclado] --> B[Orden de tabulación]
-    A --> C[Indicadores de foco]
-    A --> D[Enlaces de salto]
-    A --> E[Atajos de teclado]
+    A[⌨️ Keyboard Navigation] --> B[Tab Order]
+    A --> C[Focus Indicators]
+    A --> D[Skip Links]
+    A --> E[Keyboard Shortcuts]
     
-    B --> B1[Secuencia lógica<br/>Todos los elementos interactivos<br/>Sin trampas de tabulación]
-    C --> C1[Contornos visibles<br/>Alto contraste<br/>Límites claros]
-    D --> D1[Saltar a principal<br/>Saltar a navegación<br/>Evitar repetitivos]
-    E --> E1[Esc para cerrar<br/>Enter para activar<br/>Flechas en grupos]
+    B --> B1[Logical sequence<br/>All interactive elements<br/>No tab traps]
+    C --> C1[Visible outlines<br/>High contrast<br/>Clear boundaries]
+    D --> D1[Skip to main<br/>Skip to nav<br/>Bypass repetitive]
+    E --> E1[Escape to close<br/>Enter to activate<br/>Arrows in groups]
     
     style A fill:#e3f2fd
     style B fill:#e8f5e8
@@ -1125,19 +1137,20 @@ flowchart LR
     style D fill:#f3e5f5
     style E fill:#e0f2f1
 ```
-### Patrones esenciales para navegación por teclado
 
-**Interacciones estándar por teclado:**
-- **Tab**: Mover el foco hacia adelante entre elementos interactivos
+### Patrones esenciales de navegación con teclado
+
+**Interacciones de teclado estándar:**
+- **Tab**: Mover el foco hacia delante entre los elementos interactivos
 - **Shift + Tab**: Mover el foco hacia atrás
 - **Enter**: Activar botones y enlaces
-- **Espacio**: Activar botones, marcar casillas
+- **Space**: Activar botones y marcar casillas
 - **Teclas de flecha**: Navegar dentro de grupos de componentes (botones de opción, menús)
-- **Escape**: Cerrar modales, menús desplegables o cancelar operaciones
+- **Escape**: Cerrar ventanas modales, menús desplegables o cancelar operaciones
 
-### Mejores prácticas para gestión del enfoque
+### Prácticas recomendadas para gestionar el foco
 
-**Indicadores visibles de enfoque:**
+**Indicadores de foco visibles:**
 ```css
 /* Ensure focus is always visible */
 button:focus-visible {
@@ -1151,7 +1164,7 @@ button:focus-visible {
 }
 ```
 
-**Enlaces para saltar contenido y navegar eficientemente:**
+**Enlaces para saltar al contenido y navegar de forma eficiente:**
 ```html
 <a href="#main-content" class="skip-link">Skip to main content</a>
 <a href="#navigation" class="skip-link">Skip to navigation</a>
@@ -1164,7 +1177,7 @@ button:focus-visible {
 </main>
 ```
 
-**Orden correcto de tabulación:**
+**Orden de tabulación adecuado:**
 ```html
 <!-- Use semantic HTML for natural tab order -->
 <form>
@@ -1178,12 +1191,12 @@ button:focus-visible {
 </form>
 ```
 
-### Atrapar el enfoque en modales
+### Mantener el foco dentro de ventanas modales
 
-Al abrir diálogos modales, el foco debe quedarse atrapado dentro del modal:
+Al abrir diálogos modales, el foco debe permanecer dentro del modal:
 
 ```javascript
-// Implementación moderna de trampa de enfoque
+// Modern focus trap implementation
 function trapFocus(element) {
   const focusableElements = element.querySelectorAll(
     'button, [href], input, select, textarea, [tabindex]:not([tabindex="-1"])'
@@ -1208,20 +1221,20 @@ function trapFocus(element) {
     }
   });
   
-  // Enfocar el primer elemento cuando se abre el modal
+  // Focus first element when modal opens
   firstElement.focus();
 }
 ```
 
-✅ **Prueba la navegación por teclado**: Intenta navegar tu sitio usando solo la tecla Tab. ¿Puedes llegar a todos los elementos interactivos? ¿El orden del foco es lógico? ¿Los indicadores de foco son claramente visibles?
+✅ **Prueba la navegación con teclado**: Intenta recorrer tu sitio web usando solo la tecla Tab. ¿Puedes llegar a todos los elementos interactivos? ¿El orden del foco es lógico? ¿Los indicadores de foco son claramente visibles?
 
-## Accesibilidad en formularios
+## Accesibilidad de formularios
 
-Los formularios son fundamentales para la interacción del usuario y requieren atención especial en accesibilidad.
+Los formularios son fundamentales para la interacción del usuario y requieren especial atención en cuanto a la accesibilidad.
 
-### Asociación de etiquetas y controles de formulario
+### Asociación entre etiquetas y controles de formulario
 
-**Cada control de formulario necesita una etiqueta:**
+**Todos los controles de formulario necesitan una etiqueta:**
 ```html
 <!-- Explicit labeling (preferred) -->
 <label for="username">Username:</label>
@@ -1237,7 +1250,7 @@ Los formularios son fundamentales para la interacción del usuario y requieren a
 <input type="search" aria-label="Search products" placeholder="Search...">
 ```
 
-### Manejo de errores y validación
+### Gestión de errores y validación
 
 **Mensajes de error accesibles:**
 ```html
@@ -1250,15 +1263,15 @@ Los formularios son fundamentales para la interacción del usuario y requieren a
 </div>
 ```
 
-**Buenas prácticas para validación de formularios:**
-- Usa `aria-invalid` para indicar campos inválidos
+**Prácticas recomendadas para validar formularios:**
+- Usa `aria-invalid` para indicar los campos no válidos
 - Proporciona mensajes de error claros y específicos
-- Usa `role="alert"` para anuncios importantes de errores
-- Muestra errores tanto inmediatamente como al enviar el formulario
+- Usa `role="alert"` para anunciar errores importantes
+- Muestra los errores tanto inmediatamente como al enviar el formulario
 
 ### Conjuntos de campos y agrupación
 
-**Agrupa controles de formulario relacionados:**
+**Agrupa los controles de formulario relacionados:**
 ```html
 <fieldset>
   <legend>Shipping Address</legend>
@@ -1279,72 +1292,73 @@ Los formularios son fundamentales para la interacción del usuario y requieren a
 </fieldset>
 ```
 
-## Tu viaje por la accesibilidad: conclusiones clave
+## Tu recorrido hacia la accesibilidad: puntos clave
 
-¡Felicidades! Acabas de adquirir el conocimiento fundamental para crear experiencias web verdaderamente inclusivas. ¡Esto es algo muy emocionante! La accesibilidad web no se trata solo de cumplir con requisitos, sino de reconocer las diversas formas en que las personas interactúan con el contenido digital y diseñar para esa increíble complejidad.
+¡Felicitaciones! Acabas de adquirir los conocimientos básicos para crear experiencias web verdaderamente inclusivas. ¡Es algo muy emocionante! La accesibilidad web no consiste solo en marcar casillas de cumplimiento: se trata de reconocer las diversas formas en que las personas interactúan con el contenido digital y diseñar para esa maravillosa complejidad.
 
-Ahora formas parte de una comunidad creciente de desarrolladores que entienden que un buen diseño funciona para todos. ¡Bienvenido al club!
+Ahora formas parte de una comunidad cada vez mayor de desarrolladores que entienden que un buen diseño funciona para todos. ¡Te damos la bienvenida!
 
 **🎯 Tu kit de herramientas de accesibilidad ahora incluye:**
 
-| Principio central | Implementación | Impacto |
+| Principio básico | Implementación | Impacto |
 |----------------|----------------|---------|
-| **Fundamento en HTML semántico** | Usa elementos HTML apropiados para su propósito | Los lectores de pantalla navegan eficientemente; los teclados funcionan automáticamente |
-| **Diseño visual inclusivo** | Contraste suficiente, uso significativo del color, indicadores visibles de foco | Claro para todos en cualquier condición de iluminación |
-| **Contenido descriptivo** | Texto significativo en enlaces, texto alternativo, encabezados | Los usuarios entienden el contenido sin contexto visual |
-| **Accesibilidad por teclado** | Orden de tabulación, atajos de teclado, gestión del enfoque | Accesibilidad motriz y eficiencia para usuarios avanzados |
-| **Mejora con ARIA** | Uso estratégico para cubrir huecos semánticos | Aplicaciones complejas que funcionan con tecnologías de asistencia |
-| **Pruebas integrales** | Herramientas automatizadas + verificación manual + pruebas con usuarios reales | Detectar problemas antes de que afecten a los usuarios |
+| **Fundamentos de HTML semántico** | Usa los elementos HTML adecuados para el propósito para el que fueron diseñados | Los lectores de pantalla pueden navegar de forma eficiente y los teclados funcionan automáticamente |
+| **Diseño visual inclusivo** | Contraste suficiente, uso significativo del color e indicadores de foco visibles | Claridad para todos y en cualquier condición de iluminación |
+| **Contenido descriptivo** | Texto significativo en los enlaces, texto alternativo y encabezados | Los usuarios comprenden el contenido sin contexto visual |
+| **Accesibilidad mediante teclado** | Orden de tabulación, atajos de teclado y gestión del foco | Accesibilidad motriz y eficiencia para usuarios avanzados |
+| **Mejoras con ARIA** | Uso estratégico para cubrir brechas semánticas | Las aplicaciones complejas funcionan con tecnologías de asistencia |
+| **Pruebas exhaustivas** | Herramientas automatizadas + verificación manual + pruebas con usuarios reales | Detectar problemas antes de que afecten a los usuarios |
 
-**🚀 Tus próximos pasos:**
+**🚀 Próximos pasos:**
 
-1. **Integra la accesibilidad en tu flujo de trabajo**: Haz que la prueba sea parte natural de tu proceso de desarrollo
-2. **Aprende de usuarios reales**: Busca retroalimentación de personas que usan tecnologías de asistencia
-3. **Mantente actualizado**: Las técnicas de accesibilidad evolucionan con nuevas tecnologías y estándares
-4. **Promueve la inclusión**: Comparte tu conocimiento y haz de la accesibilidad una prioridad del equipo
+1. **Incorpora la accesibilidad a tu flujo de trabajo**: Haz que las pruebas sean una parte natural de tu proceso de desarrollo
+2. **Aprende de usuarios reales**: Busca comentarios de personas que usan tecnologías de asistencia
+3. **Mantente al día**: Las técnicas de accesibilidad evolucionan junto con las nuevas tecnologías y los estándares
+4. **Promueve la inclusión**: Comparte tus conocimientos y haz de la accesibilidad una prioridad del equipo
 
-> 💡 **Recuerda**: Las limitaciones de accesibilidad a menudo conducen a soluciones innovadoras y elegantes que benefician a todos. Las rampas, los subtítulos y los controles por voz empezaron como características accesibles y se convirtieron en mejoras generalizadas.
+> 💡 **Recuerda**: Las limitaciones de accesibilidad suelen dar lugar a soluciones innovadoras y elegantes que benefician a todos. Los rebajes en las aceras, los subtítulos y los controles de voz empezaron como funciones de accesibilidad y acabaron convirtiéndose en mejoras de uso general.
 
-**El caso de negocio es claro**: Los sitios accesibles llegan a más usuarios, tienen mejor posicionamiento en buscadores, costos de mantenimiento menores y evitan riesgos legales. Pero honestamente, ¿la razón real para preocuparse por la accesibilidad? Es mucho más profunda. Los sitios accesibles encarnan los mejores valores de la web: apertura, inclusión y la idea de que todos merecen acceso igualitario a la información.
+**El argumento comercial es clarísimo**: Los sitios web accesibles llegan a más usuarios, se posicionan mejor en los motores de búsqueda, tienen menores costos de mantenimiento y evitan riesgos legales. Pero, sinceramente, el verdadero motivo para preocuparse por la accesibilidad va mucho más allá. Los sitios web accesibles representan los mejores valores de la web: apertura, inclusión y la idea de que todos merecen tener el mismo acceso a la información.
 
-Ahora estás equipado para construir la web inclusiva del futuro. Cada sitio accesible que creas hace que Internet sea un lugar más amigable para todos. ¡Eso es realmente asombroso cuando lo piensas!
+Ahora tienes las herramientas para construir la web inclusiva del futuro. Cada sitio accesible que creas hace de internet un lugar más acogedor para todos. ¡Es algo increíble cuando lo piensas!
 
 ## Recursos adicionales
 
-Continúa tu aprendizaje de accesibilidad con estos recursos esenciales:
+Continúa tu aprendizaje sobre accesibilidad con estos recursos esenciales:
 
-**📚 Estándares y guías oficiales:**
-- [Pautas WCAG 2.1](https://www.w3.org/WAI/WCAG21/quickref/) - El estándar oficial de accesibilidad con referencia rápida
-- [Guía de prácticas de autoría ARIA](https://w3c.github.io/aria-practices/) - Patrones completos para widgets interactivos
-- [Guías WebAIM](https://webaim.org/) - Orientación práctica y amigable para principiantes
+**📚 Estándares y directrices oficiales:**
+- [Directrices WCAG 2.1](https://www.w3.org/WAI/WCAG21/quickref/) - El estándar oficial de accesibilidad con una guía de referencia rápida
+- [Guía de prácticas de autoría de ARIA](https://w3c.github.io/aria-practices/) - Patrones completos para widgets interactivos
+- [Directrices de WebAIM](https://webaim.org/) - Orientación práctica sobre accesibilidad, apta para principiantes
 
-**🛠️ Herramientas y recursos para pruebas:**
-- [axe DevTools](https://www.deque.com/axe/devtools/) - Pruebas de accesibilidad estándar en la industria
-- [Checklist del Proyecto A11y](https://www.a11yproject.com/checklist/) - Verificación paso a paso de accesibilidad
+**🛠️ Herramientas y recursos de pruebas:**
+- [axe DevTools](https://www.deque.com/axe/devtools/) - Pruebas de accesibilidad estándar de la industria
+- [Lista de verificación del Proyecto A11y](https://www.a11yproject.com/checklist/) - Verificación de accesibilidad paso a paso
 - [Accessibility Insights](https://accessibilityinsights.io/) - Suite completa de pruebas de Microsoft
-- [Color Oracle](https://colororacle.org/) - Simulador de daltonismo para pruebas de diseño
+- [Color Oracle](https://colororacle.org/) - Simulador de daltonismo para probar diseños
 
 **🎓 Aprendizaje y comunidad:**
-- [Encuesta WebAIM sobre lectores de pantalla](https://webaim.org/projects/screenreadersurvey9/) - Preferencias y comportamientos de usuarios reales
-- [Componentes Inclusivos](https://inclusive-components.design/) - Patrones modernos para componentes accesibles
-- [A11y Coffee](https://a11y.coffee/) - Consejos rápidos y perspectivas sobre accesibilidad
-- [Iniciativa de Accesibilidad Web (WAI)](https://www.w3.org/WAI/) - Recursos completos de accesibilidad del W3C
+- [Encuesta de lectores de pantalla de WebAIM](https://webaim.org/projects/screenreadersurvey9/) - Preferencias y comportamientos de usuarios reales
+- [Componentes inclusivos](https://inclusive-components.design/) - Patrones modernos de componentes accesibles
+- [A11y Coffee](https://a11y.coffee/) - Consejos e ideas rápidas sobre accesibilidad
+- [Iniciativa de Accesibilidad Web (WAI)](https://www.w3.org/WAI/) - Recursos completos sobre accesibilidad del W3C
 
 **🎥 Aprendizaje práctico:**
-- [Guía para desarrolladores en accesibilidad](https://www.accessibility-developer-guide.com/) - Orientación práctica para implementación
-- [Universidad Deque](https://dequeuniversity.com/) - Cursos profesionales de formación en accesibilidad
+- [Guía para desarrolladores sobre accesibilidad](https://www.accessibility-developer-guide.com/) - Orientación práctica para la implementación
+- [Deque University](https://dequeuniversity.com/) - Cursos profesionales de capacitación en accesibilidad
 
-## Desafío GitHub Copilot Agent 🚀
+## Desafío de GitHub Copilot Agent 🚀
 
-Usa el modo Agente para completar el siguiente desafío:
+Usa el modo Agent para completar el siguiente desafío:
 
-**Descripción:** Crea un componente de diálogo modal accesible que demuestre la correcta gestión del enfoque, atributos ARIA y patrones de navegación por teclado.
+**Descripción:** Crea un componente de diálogo modal accesible que demuestre una gestión adecuada del foco, atributos ARIA y patrones de navegación con teclado.
 
-**Indicación:** Construye un componente de diálogo modal completo con HTML, CSS y JavaScript que incluya: atrapamiento correcto del enfoque, tecla ESC para cerrar, clic fuera para cerrar, atributos ARIA para lectores de pantalla y indicadores visibles de foco. El modal debe contener un formulario con etiquetas apropiadas y manejo de errores. Asegúrate que el componente cumpla con los estándares WCAG 2.1 AA.
+**Instrucción:** Crea un componente completo de diálogo modal con HTML, CSS y JavaScript que incluya: una gestión adecuada del foco para mantenerlo dentro del modal, cierre con la tecla ESC, cierre al hacer clic fuera, atributos ARIA para lectores de pantalla e indicadores de foco visibles. El modal debe contener un formulario con etiquetas y gestión de errores adecuadas. Asegúrate de que el componente cumpla con los estándares WCAG 2.1 AA.
+
 
 ## 🚀 Desafío
 
-Toma este HTML y reescríbelo para que sea lo más accesible posible, dado lo que aprendiste.
+Toma este HTML y reescríbelo para que sea lo más accesible posible, aplicando las estrategias que has aprendido.
 
 ```html
 <!DOCTYPE html>
@@ -1403,89 +1417,90 @@ Toma este HTML y reescríbelo para que sea lo más accesible posible, dado lo qu
 ```
 
 **Mejoras clave realizadas:**
-- Se añadió estructura HTML semántica correcta
-- Se corrigió la jerarquía de encabezados (único h1, progresión lógica)
-- Se añadió texto significativo en enlaces en lugar de "clic aquí"
-- Se incluyeron etiquetas ARIA adecuadas para navegación
-- Se agregó atributo lang y metaetiquetas adecuadas
-- Se usó el elemento button para elementos interactivos
+- Se añadió una estructura HTML semántica adecuada
+- Se corrigió la jerarquía de encabezados (un solo h1, progresión lógica)
+- Se añadió texto significativo en los enlaces en lugar de «haz clic aquí»
+- Se incluyeron etiquetas ARIA adecuadas para la navegación
+- Se añadió el atributo lang y las etiquetas meta adecuadas
+- Se usó el elemento button para los elementos interactivos
 - Se estructuró el contenido del pie de página con puntos de referencia adecuados
 
-## Cuestionario posterior a la clase
-[Cuestionario posterior a la clase](https://ff-quizzes.netlify.app/web/en/)
+## Cuestionario posterior a la lección
+[Cuestionario posterior a la lección](https://ff-quizzes.netlify.app/web/quiz/6)
 
-## Repaso y estudio independiente
+## Repaso y estudio autodidacta
 
-Muchos gobiernos tienen leyes respecto a requisitos de accesibilidad. Investiga las leyes de accesibilidad de tu país. ¿Qué cubren y qué no? Un ejemplo es [este sitio del gobierno](https://accessibility.blog.gov.uk/).
+Muchos gobiernos tienen leyes sobre los requisitos de accesibilidad. Infórmate sobre las leyes de accesibilidad de tu país. ¿Qué abarcan y qué no? Un ejemplo es [este sitio web gubernamental](https://accessibility.blog.gov.uk/).
 
 ## Tarea
+ 
+[Analiza un sitio web inaccesible](assignment.md)
 
-[Analiza un sitio web no accesible](assignment.md)
-
-Créditos: [Turtle Ipsum](https://github.com/Instrument/semantic-html-sample) por Instrument
+Créditos: [Turtle Ipsum](https://github.com/Instrument/semantic-html-sample) de Instrument
 
 ---
 
-## 🚀 Tu línea de tiempo para dominar la accesibilidad
+## 🚀 Tu cronograma para dominar la accesibilidad
 
 ### ⚡ **Lo que puedes hacer en los próximos 5 minutos**
-- [ ] Instalar la extensión axe DevTools en tu navegador
-- [ ] Ejecutar una auditoría de accesibilidad con Lighthouse en tu sitio favorito
-- [ ] Intentar navegar cualquier sitio usando solo la tecla Tab
-- [ ] Probar el lector de pantalla integrado de tu navegador (Narrador/VoiceOver)
+- [ ] Instala la extensión axe DevTools en tu navegador
+- [ ] Ejecuta una auditoría de accesibilidad de Lighthouse en tu sitio web favorito
+- [ ] Intenta navegar por cualquier sitio web usando solo la tecla Tab
+- [ ] Prueba el lector de pantalla integrado de tu navegador (Narrator/VoiceOver)
 
 ### 🎯 **Lo que puedes lograr en esta hora**
-- [ ] Completar el cuestionario posterior a la lección y reflexionar sobre las ideas de accesibilidad
-- [ ] Practicar escribir texto alternativo significativo para 10 imágenes diferentes
-- [ ] Auditar la estructura de encabezados de un sitio usando la extensión HeadingsMap
-- [ ] Corregir problemas de accesibilidad encontrados en el HTML del desafío
-- [ ] Probar el contraste de color en tu proyecto actual con la herramienta de WebAIM
+- [ ] Completa el cuestionario posterior a la lección y reflexiona sobre lo aprendido en accesibilidad
+- [ ] Practica escribir textos alternativos significativos para 10 imágenes diferentes
+- [ ] Audita la estructura de encabezados de un sitio web con la extensión HeadingsMap
+- [ ] Corrige los problemas de accesibilidad encontrados en el HTML del desafío
+- [ ] Prueba el contraste de colores de tu proyecto actual con la herramienta de WebAIM
 
-### 📅 **Tu viaje semanal de accesibilidad**
-- [ ] Completar la tarea de analizar un sitio web no accesible
-- [ ] Configurar tu entorno de desarrollo con herramientas de prueba de accesibilidad
-- [ ] Practicar la navegación con teclado en 5 sitios web complejos diferentes  
-- [ ] Construir un formulario simple con etiquetas adecuadas, manejo de errores y ARIA  
-- [ ] Unirse a una comunidad de accesibilidad (A11y Slack, foro WebAIM)  
-- [ ] Observar a usuarios reales con discapacidades navegar sitios web (YouTube tiene excelentes ejemplos)  
+### 📅 **Tu recorrido de una semana hacia la accesibilidad**
+- [ ] Completa la tarea de análisis de un sitio web inaccesible
+- [ ] Configura tu entorno de desarrollo con herramientas de pruebas de accesibilidad
+- [ ] Practica la navegación con teclado en 5 sitios web complejos diferentes
+- [ ] Crea un formulario sencillo con etiquetas adecuadas, gestión de errores y ARIA
+- [ ] Únete a una comunidad de accesibilidad (A11y Slack, foro de WebAIM)
+- [ ] Mira cómo navegan por sitios web usuarios con discapacidades (YouTube tiene excelentes ejemplos)
 
-### 🌟 **Tu transformación de un mes**  
-- [ ] Integrar pruebas de accesibilidad en tu flujo de desarrollo  
-- [ ] Contribuir a un proyecto de código abierto corrigiendo problemas de accesibilidad  
-- [ ] Realizar pruebas de usabilidad con alguien que use tecnología asistiva  
-- [ ] Construir una biblioteca de componentes accesibles para tu equipo  
-- [ ] Abogar por la accesibilidad en tu lugar de trabajo o comunidad  
-- [ ] Ser mentor de alguien nuevo en conceptos de accesibilidad  
+### 🌟 **Tu transformación a lo largo de un mes**
+- [ ] Integra las pruebas de accesibilidad en tu flujo de trabajo de desarrollo
+- [ ] Colabora en un proyecto de código abierto corrigiendo problemas de accesibilidad
+- [ ] Realiza pruebas de usabilidad con alguien que use tecnología de asistencia
+- [ ] Crear una biblioteca de componentes accesible para tu equipo
+- [ ] Promover la accesibilidad en tu lugar de trabajo o comunidad
+- [ ] Guiar a alguien que esté empezando a aprender conceptos de accesibilidad
 
-### 🏆 **Revisión final del campeón de accesibilidad**  
+### 🏆 **Última revisión como defensor/a de la accesibilidad**
 
-**Celebra tu recorrido en accesibilidad:**  
-- ¿Qué fue lo más sorprendente que aprendiste sobre cómo las personas usan la web?  
-- ¿Qué principio de accesibilidad resuena más con tu estilo de desarrollo?  
-- ¿Cómo ha cambiado tu perspectiva sobre el diseño al aprender sobre accesibilidad?  
-- ¿Cuál es la primera mejora de accesibilidad que quieres hacer en un proyecto real?  
+**Celebra tu recorrido en materia de accesibilidad:**
+- ¿Qué es lo más sorprendente que aprendiste sobre cómo las personas usan la web?
+- ¿Qué principio de accesibilidad se identifica más con tu estilo de desarrollo?
+- ¿Cómo ha cambiado tu perspectiva sobre el diseño al aprender sobre accesibilidad?
+- ¿Cuál es la primera mejora de accesibilidad que quieres implementar en un proyecto real?
 
 ```mermaid
 journey
-    title La Evolución de tu Confianza en Accesibilidad
-    section Hoy
+    title Your Accessibility Confidence Evolution
+    section Today
       Overwhelmed: 3: You
       Curious: 4: You
       Motivated: 5: You
-    section Esta Semana
+    section This Week
       Practicing: 4: You
       Testing: 5: You
       Understanding: 5: You
-    section Próximo Mes
+    section Next Month
       Advocating: 5: You
       Leading: 5: You
       Inclusive by Default: 5: You
-```  
-> 🌍 **¡Ahora eres un campeón de accesibilidad!** Entiendes que las grandes experiencias web funcionan para todos, sin importar cómo acceden a la web. Cada característica accesible que creas hace que internet sea más inclusivo. La web necesita desarrolladores como tú que ven la accesibilidad no como una limitación, sino como una oportunidad para crear mejores experiencias para todos los usuarios. ¡Bienvenido al movimiento! 🎉
+```
+
+> 🌍 **¡Ahora eres un/a defensor/a de la accesibilidad!** Entiendes que las excelentes experiencias web funcionan para todas las personas, independientemente de cómo accedan a la web. Cada función accesible que creas hace que internet sea más inclusivo. La web necesita desarrolladores como tú, que ven la accesibilidad no como una limitación, sino como una oportunidad para crear mejores experiencias para todas las personas. ¡Te damos la bienvenida al movimiento! 🎉
 
 ---
 
 <!-- CO-OP TRANSLATOR DISCLAIMER START -->
-**Aviso Legal**:  
-Este documento ha sido traducido utilizando el servicio de traducción automática [Co-op Translator](https://github.com/Azure/co-op-translator). Aunque nos esforzamos por la precisión, tenga en cuenta que las traducciones automáticas pueden contener errores o inexactitudes. El documento original en su idioma nativo debe considerarse la fuente autorizada. Para información crítica, se recomienda una traducción humana profesional. No nos hacemos responsables de malentendidos o interpretaciones erróneas que resulten del uso de esta traducción.
+**Descargo de responsabilidad**:
+Este documento ha sido traducido utilizando el servicio de traducción automática [Co-op Translator](https://github.com/Azure/co-op-translator). Aunque nos esforzamos por la precisión, tenga en cuenta que las traducciones automatizadas pueden contener errores o inexactitudes. El documento original en su idioma nativo debe considerarse la fuente autorizada. Para información crítica, se recomienda una traducción profesional humana. No somos responsables de cualquier malentendido o interpretación errónea que surja del uso de esta traducción.
 <!-- CO-OP TRANSLATOR DISCLAIMER END -->

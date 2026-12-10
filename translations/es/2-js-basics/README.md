@@ -2,16 +2,20 @@
 
 JavaScript es el lenguaje de la web. En estas cuatro lecciones, aprenderás sus conceptos básicos.
 
-### Temas
+## Temas
 
-1. [Variables y Tipos de Datos](1-data-types/README.md)
-2. [Funciones y Métodos](2-functions-methods/README.md)
-3. [Tomando Decisiones con JavaScript](3-making-decisions/README.md)
-4. [Arrays y Bucles](4-arrays-loops/README.md)
+1. [Variables y tipos de datos](1-data-types/README.md)
+2. [Funciones y métodos](2-functions-methods/README.md)
+3. [Tomar decisiones con JavaScript](3-making-decisions/README.md)
+4. [Matrices y bucles](4-arrays-loops/README.md)
 
-### Créditos
+## Créditos
 
 Estas lecciones fueron escritas con ♥️ por [Jasmine Greenaway](https://twitter.com/paladique), [Christopher Harrison](https://twitter.com/geektrainer) y [Chris Noring](https://twitter.com/chris_noring)
 
-**Descargo de responsabilidad**:  
-Este documento ha sido traducido utilizando el servicio de traducción automática [Co-op Translator](https://github.com/Azure/co-op-translator). Si bien nos esforzamos por lograr precisión, tenga en cuenta que las traducciones automáticas pueden contener errores o imprecisiones. El documento original en su idioma nativo debe considerarse como la fuente autorizada. Para información crítica, se recomienda una traducción profesional realizada por humanos. No nos hacemos responsables de malentendidos o interpretaciones erróneas que puedan surgir del uso de esta traducción.
+---
+
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Descargo de responsabilidad**:
+Este documento ha sido traducido utilizando el servicio de traducción automática [Co-op Translator](https://github.com/Azure/co-op-translator). Aunque nos esforzamos por la precisión, tenga en cuenta que las traducciones automatizadas pueden contener errores o inexactitudes. El documento original en su idioma nativo debe considerarse la fuente autorizada. Para información crítica, se recomienda una traducción profesional humana. No somos responsables de cualquier malentendido o interpretación errónea que surja del uso de esta traducción.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->
