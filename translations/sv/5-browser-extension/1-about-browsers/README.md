@@ -1,79 +1,81 @@
-# Webbläsartilläggsprojekt Del 1: Allt om webbläsare
+# Webbläsartillägg, del 1: Allt om webbläsare
 
 ```mermaid
 journey
-    title Din webbläsartilläggsutvecklingsresa
-    section Grundläggande
-      Förstå webbläsare: 3: Student
-      Lär dig tilläggstyper: 4: Student
-      Sätt upp utveckling: 4: Student
-    section Utveckling
-      Bygg gränssnitt: 4: Student
-      Lägg till funktionalitet: 5: Student
-      Hantera data: 5: Student
+    title Your Browser Extension Development Journey
+    section Foundation
+      Understand browsers: 3: Student
+      Learn extension types: 4: Student
+      Setup development: 4: Student
+    section Development
+      Build interface: 4: Student
+      Add functionality: 5: Student
+      Handle data: 5: Student
     section Integration
-      Testa i webbläsare: 5: Student
-      Felsök problem: 4: Student
-      Förbättra upplevelsen: 5: Student
+      Test in browser: 5: Student
+      Debug issues: 4: Student
+      Polish experience: 5: Student
 ```
-![Browser sketchnote](../../../../translated_images/sv/browser.60317c9be8b7f84a.webp)
+
+![Sketchnote om webbläsare](../../../../translated_images/sv/browser.60317c9be8b7f84a.webp)
 > Sketchnote av [Wassim Chegham](https://dev.to/wassimchegham/ever-wondered-what-happens-when-you-type-in-a-url-in-an-address-bar-in-a-browser-3dob)
 
-## Förföreläsningsquiz
+## Quiz före lektionen
 
-[Förföreläsningsquiz](https://ff-quizzes.netlify.app/web/quiz/23)
+[Quiz före lektionen](https://ff-quizzes.netlify.app/web/quiz/23)
 
 ### Introduktion
 
-Webbläsartillägg är miniapplikationer som förbättrar din webbupplevelse. Precis som Tim Berners-Lees ursprungliga vision om en interaktiv web, utökar tillägg webbläsarens funktioner bortom enkel dokumentvisning. Från lösenordshanterare som håller dina konton säkra till färgväljare som hjälper designers att hitta perfekta nyanser, löser tillägg vardagliga utmaningar vid webbsurfning.
+Webbläsartillägg är små program som förbättrar din webbupplevelse. I likhet med Tim Berners-Lees ursprungliga vision om en interaktiv webb utökar tillägg webbläsarens funktioner bortom enkel visning av dokument. Tillägg löser vardagliga utmaningar när du surfar – från lösenordshanterare som skyddar dina konton till färgväljare som hjälper designers att hitta perfekta nyanser.
 
-Innan vi bygger ditt första tillägg, låt oss förstå hur webbläsare fungerar. Precis som Alexander Graham Bell behövde förstå ljudöverföring innan han uppfann telefonen, kommer kunskap om webbläsarens grunder hjälpa dig att skapa tillägg som integreras sömlöst med befintliga webbläsarsystem.
+Innan vi bygger ditt första tillägg ska vi förstå hur webbläsare fungerar. Precis som Alexander Graham Bell behövde förstå ljudöverföring innan han uppfann telefonen, hjälper kunskaper om grunderna i webbläsare dig att skapa tillägg som integreras sömlöst med befintliga webbläsarsystem.
 
-I slutet av denna lektion kommer du att förstå webbläsararkitektur och ha påbörjat byggandet av ditt första tillägg.
+När lektionen är slut förstår du webbläsararkitekturen och har påbörjat bygget av ditt första tillägg.
 
 ```mermaid
 mindmap
-  root((Webbläsararkitektur))
+  root((Browser Architecture))
     Core Components
       Rendering Engine
       JavaScript Engine
       Network Stack
       Storage APIs
     User Interface
-      Adressfält
-      Flikhantering
-      Bokmärken
-      Tilläggsikoner
+      Address Bar
+      Tab Management
+      Bookmarks
+      Extension Icons
     Extension System
-      Manifestfiler
-      Innehållsskript
-      Bakgrundssidor
-      Popup-fönster
+      Manifest Files
+      Content Scripts
+      Background Pages
+      Popup Windows
     Security Model
-      Samma ursprungsprincip
-      Behörighets-API
-      Innehållssäkerhet
-      Isolerade världar
+      Same-Origin Policy
+      Permissions API
+      Content Security
+      Isolated Worlds
     Development Tools
-      DevTools-integration
-      Felsökningskonsol
-      Prestandaövervakare
-      Tilläggsinspektör
+      DevTools Integration
+      Debug Console
+      Performance Monitor
+      Extension Inspector
 ```
-## Förståelse av webbläsare
 
-En webbläsare är i grund och botten en sofistikerad dokumenttolkare. När du skriver "google.com" i adressfältet utför webbläsaren en komplex serie av operationer - begär innehåll från servrar över hela världen, sedan analyserar och renderar den den koden till de interaktiva webbsidor du ser.
+## Förstå webbläsare
 
-Denna process speglar hur den första webbläsaren, WorldWideWeb, designades av Tim Berners-Lee 1990 för att göra hyperlänkade dokument tillgängliga för alla.
+En webbläsare är i grunden en avancerad dokumenttolk. När du skriver ”google.com” i adressfältet utför webbläsaren en komplex serie åtgärder – den hämtar innehåll från servrar runt om i världen och tolkar och återger sedan koden som de interaktiva webbsidor du ser.
 
-✅ **Lite historia**: Den första webbläsaren kallades "WorldWideWeb" och skapades av Sir Timothy Berners-Lee 1990.
+Den här processen liknar hur den första webbläsaren, WorldWideWeb, utformades av Tim Berners-Lee 1990 för att göra hyperlänkade dokument tillgängliga för alla.
 
-![early browsers](../../../../translated_images/sv/earlybrowsers.d984b711cdf3a42d.webp)
+✅ **Lite historia**: Den första webbläsaren hette ”WorldWideWeb” och skapades av Sir Timothy Berners-Lee 1990.
+
+![tidiga webbläsare](../../../../translated_images/sv/earlybrowsers.d984b711cdf3a42d.webp)
 > Några tidiga webbläsare, via [Karen McGrane](https://www.slideshare.net/KMcGrane/week-4-ixd-history-personal-computing)
 
-### Hur webbläsare bearbetar webbinnehåll
+### Så bearbetar webbläsare webbinnehåll
 
-Processen mellan att skriva in en URL och att se en webbsida involverar flera samordnade steg som sker inom sekunder:
+Mellan att du anger en URL och att en webbsida visas sker flera samordnade steg på bara några sekunder:
 
 ```mermaid
 sequenceDiagram
@@ -83,72 +85,73 @@ sequenceDiagram
     participant DNS
     participant Server
     
-    User->>Browser: Skriver URL och trycker på Enter
-    Browser->>Extension: Utlös beforeRequest-händelse
-    Extension->>Extension: Kontrollera om URL behöver ändras
-    Browser->>DNS: Slår upp serverns IP-adress
-    DNS->>Browser: Returnerar IP-adress
-    Browser->>Server: Begär webbsidans innehåll
-    Server->>Browser: Skickar HTML, CSS och JavaScript
-    Browser->>Extension: Utlös beforeResponse-händelse
-    Extension->>Extension: Ändra innehåll om det behövs
-    Browser->>User: Visar komplett webbsida
-    Extension->>User: Visa uppdateringar i extensionens gränssnitt
+    User->>Browser: Types URL and presses Enter
+    Browser->>Extension: Trigger beforeRequest event
+    Extension->>Extension: Check if URL needs modification
+    Browser->>DNS: Looks up server IP address
+    DNS->>Browser: Returns IP address
+    Browser->>Server: Requests web page content
+    Server->>Browser: Sends HTML, CSS, and JavaScript
+    Browser->>Extension: Trigger beforeResponse event
+    Extension->>Extension: Modify content if needed
+    Browser->>User: Renders complete web page
+    Extension->>User: Show extension UI updates
 ```
-**Det här uppnår processen:**
-- **Översätter** den lättlästa URL:en till en server-IP-adress genom DNS-uppslagning
-- **Etablerar** en säker anslutning till webbservern via HTTP eller HTTPS-protokoll
-- **Begär** det specifika webbsidans innehåll från servern
-- **Tar emot** HTML-markup, CSS-styling och JavaScript-kod från servern
-- **Renderar** allt innehåll till den interaktiva webbsida du ser
+
+**Det här åstadkommer processen:**
+- **Översätter** den människoläsbara URL:en till en server-IP-adress genom en DNS-sökning
+- **Upprättar** en säker anslutning till webbservern med HTTP- eller HTTPS-protokoll
+- **Begär** det specifika webbsidesinnehållet från servern
+- **Tar emot** HTML-markup, CSS-formatering och JavaScript-kod från servern
+- **Återger** allt innehåll som den interaktiva webbsida du ser
 
 ### Webbläsarens kärnfunktioner
 
-Moderna webbläsare erbjuder många funktioner som tilläggsutvecklare kan utnyttja:
+Moderna webbläsare har många funktioner som utvecklare av tillägg kan dra nytta av:
 
 | Funktion | Syfte | Möjligheter för tillägg |
 |---------|---------|------------------------|
-| **Renderingsmotor** | Visar HTML, CSS och JavaScript | Innehållsmodifiering, stilinjektion |
-| **JavaScript-motor** | Kör JavaScript-kod | Egna skript, API-interaktioner |
-| **Lokal lagring** | Sparar data lokalt | Användarinställningar, cachelagrad data |
+| **Renderingsmotor** | Visar HTML, CSS och JavaScript | Ändring av innehåll, infogning av formatering |
+| **JavaScript-motor** | Kör JavaScript-kod | Anpassade skript, API-interaktioner |
+| **Lokal lagring** | Sparar data lokalt | Användarinställningar, cachade data |
 | **Nätverksstack** | Hanterar webbförfrågningar | Övervakning av förfrågningar, dataanalys |
 | **Säkerhetsmodell** | Skyddar användare från skadligt innehåll | Innehållsfiltrering, säkerhetsförbättringar |
 
-**Att förstå dessa funktioner hjälper dig att:**
-- **Identifiera** var ditt tillägg kan tillföra mest värde
-- **Välja** rätt webbläsar-API:er för ditt tilläggs funktionalitet
-- **Designa** tillägg som fungerar effektivt med webbläsarsystemen
-- **Säkerställa** att ditt tillägg följer webbläsarens säkerhetsriktlinjer
+**Genom att förstå dessa funktioner kan du:**
+- **Identifiera** var ditt tillägg kan skapa störst värde
+- **Välja** rätt webbläsar-API:er för tilläggets funktioner
+- **Utforma** tillägg som fungerar effektivt med webbläsarsystem
+- **Säkerställa** att tillägget följer webbläsarens bästa säkerhetspraxis
 
-### Överväganden för utveckling av tillägg för flera webbläsare
+### Att tänka på vid utveckling för flera webbläsare
 
-Olika webbläsare implementerar standarder med små variationer, likt hur olika programmeringsspråk kan hantera samma algoritm olika. Chrome, Firefox och Safari har unika egenskaper som utvecklare måste ta hänsyn till vid tilläggsutveckling.
+Olika webbläsare implementerar standarder på lite olika sätt, ungefär som olika programmeringsspråk kan hantera samma algoritm på olika sätt. Chrome, Firefox och Safari har alla unika egenskaper som utvecklare behöver ta hänsyn till när de skapar tillägg.
 
-> 💡 **Proffstips**: Använd [caniuse.com](https://www.caniuse.com) för att kolla vilka webteknologier som stöds över olika webbläsare. Detta är ovärderligt när du planerar vilka funktioner ditt tillägg ska ha!
+> 💡 **Proffstips**: Använd [caniuse.com](https://www.caniuse.com) för att kontrollera vilka webbtekniker som stöds i olika webbläsare. Det är ovärderligt när du planerar funktionerna i tillägget!
 
-**Viktiga aspekter för tilläggsutveckling:**
-- **Testa** ditt tillägg i Chrome, Firefox och Edge
+**Viktiga saker att tänka på när du utvecklar tillägg:**
+- **Testa** tillägget i webbläsarna Chrome, Firefox och Edge
 - **Anpassa** dig till olika API:er och manifestformat för webbläsartillägg
-- **Hantera** variationer i prestanda och begränsningar
-- **Ge** backuplösningar för funktioner som kan saknas i vissa webbläsare
+- **Hantera** varierande prestandaegenskaper och begränsningar
+- **Tillhandahåll** reservlösningar för webbläsarspecifika funktioner som kanske inte finns tillgängliga
 
-✅ **Analysinsikt**: Du kan ta reda på vilka webbläsare dina användare föredrar genom att installera analysverktyg i dina webbprojekt. Denna data hjälper dig att prioritera vilka webbläsare du ska stödja först.
+✅ **Analysinsikt**: Du kan ta reda på vilka webbläsare användarna föredrar genom att installera analyspaket i dina webbutvecklingsprojekt. Med den här informationen kan du prioritera vilka webbläsare du ska stödja först.
 
-## Förståelse för webbläsartillägg
+## Förstå webbläsartillägg
 
-Webbläsartillägg löser vanliga problem vid webbupptäckande genom att lägga till funktionalitet direkt i webbläsargränssnittet. Istället för att kräva separata program eller komplexa arbetsflöden, ger tillägg snabb åtkomst till verktyg och funktioner.
+Webbläsartillägg löser vanliga utmaningar när du surfar genom att lägga till funktioner direkt i webbläsarens gränssnitt. I stället för att kräva separata program eller komplicerade arbetsflöden ger tillägg omedelbar tillgång till verktyg och funktioner.
 
-Detta koncept speglar hur tidiga datorpionjärer som Douglas Engelbart föreställde sig att teknologi kan förstärka mänskliga förmågor – tillägg förstärker webbläsarens grundläggande funktionalitet.
+Det här konceptet påminner om hur tidiga datorpionjärer som Douglas Engelbart föreställde sig att teknik skulle förstärka människans förmågor – tillägg förstärker webbläsarens grundläggande funktioner.
 
 ```mermaid
 quadrantChart
-    title Kategorier av webbläsartillägg
-    x-axis Enkel --> Komplex
-    y-axis Personlig användning --> Professionella verktyg
-    quadrant-1 Utvecklarverktyg
-    quadrant-2 Företagslösningar
-    quadrant-3 Personliga verktyg
-    quadrant-4 Produktivitetsappar
+    title Browser Extension Categories
+    x-axis Simple --> Complex
+    y-axis Personal Use --> Professional Tools
+    quadrant-1 Developer Tools
+    quadrant-2 Enterprise Solutions
+    quadrant-3 Personal Utilities
+    quadrant-4 Productivity Apps
     
     Ad Blockers: [0.3, 0.2]
     Password Managers: [0.7, 0.3]
@@ -159,112 +162,114 @@ quadrantChart
     Time Trackers: [0.7, 0.6]
     Screenshot Tools: [0.4, 0.4]
 ```
-**Populära typer av tillägg och deras fördelar:**
-- **Produktivitetsverktyg**: Uppgiftshanterare, anteckningsappar och tidsmätare som hjälper dig behålla ordning
-- **Säkerhetsförbättringar**: Lösenordshanterare, annonsblockerare och integritetsverktyg som skyddar din data
-- **Utvecklarverktyg**: Kodformaterare, färgväljare och felsökningsverktyg som effektiviserar utveckling
-- **Innehållsförbättringar**: Läs-lägen, videonedladdare och skärmdumpar som förbättrar din webbupplevelse
 
-✅ **Reflektionsfråga**: Vilka är dina favoritwebbläsartillägg? Vilka specifika uppgifter utför de, och hur förbättrar de din surfupplevelse?
+**Populära tilläggskategorier och deras fördelar:**
+- **Produktivitetsverktyg**: Uppgiftshanterare, anteckningsappar och tidtagare som hjälper dig att hålla ordning
+- **Säkerhetsförbättringar**: Lösenordshanterare, annonsblockerare och integritetsverktyg som skyddar dina data
+- **Utvecklarverktyg**: Kodformaterare, färgväljare och felsökningsverktyg som effektiviserar utvecklingen
+- **Innehållsförbättring**: Läslägen, videonedladdare och skärmbildsverktyg som förbättrar din webbupplevelse
 
-### 🔄 **Pedagogisk kontrollpunkt**
-**Förståelse för webbläsararkitektur**: Innan du går vidare till tilläggsutveckling, se till att du kan:
-- ✅ Förklara hur webbläsare bearbetar webbförfrågningar och renderar innehåll
-- ✅ Identifiera huvudkomponenterna i webbläsararkitektur
-- ✅ Förstå hur tillägg integreras med webbläsarfunktioner
-- ✅ Känna igen säkerhetsmodellen som skyddar användarna
+✅ **Reflektionsfråga**: Vilka webbläsartillägg tycker du bäst om? Vilka specifika uppgifter utför de, och hur förbättrar de din webbupplevelse?
 
-**Snabb självtest**: Kan du följa steget från att skriva en URL till att se en webbsida?
-1. **DNS-uppslagning** omvandlar URL till IP-adress
+### 🔄 **Pedagogisk avstämning**
+**Förståelse av webbläsararkitektur**: Innan du går vidare till utveckling av tillägg bör du kunna:
+- ✅ Förklara hur webbläsare bearbetar webbförfrågningar och återger innehåll
+- ✅ Identifiera huvudkomponenterna i webbläsararkitekturen
+- ✅ Förstå hur tillägg integreras med webbläsarens funktioner
+- ✅ Känna igen säkerhetsmodellen som skyddar användare
+
+**Snabbt självtest**: Kan du följa vägen från att du skriver en URL till att en webbsida visas?
+1. **DNS-sökning** översätter URL:en till en IP-adress
 2. **HTTP-förfrågan** hämtar innehåll från servern
-3. **Parsing** bearbetar HTML, CSS och JavaScript
-4. **Rendering** visar slutgiltig webbsida
-5. **Tillägg** kan modifiera innehåll i flera steg
+3. **Tolkning** bearbetar HTML, CSS och JavaScript
+4. **Renderering** visar den färdiga webbsidan
+5. **Tillägg** kan ändra innehåll i flera steg
 
 ## Installera och hantera tillägg
 
-Att förstå installationsprocessen för tillägg hjälper dig att förutse användarupplevelsen när personer installerar ditt tillägg. Installationsprocessen är standardiserad över moderna webbläsare med små skillnader i gränssnittsdesign.
+Om du förstår hur tillägg installeras kan du förutse användarupplevelsen när någon installerar ditt tillägg. Installationsprocessen är standardiserad i moderna webbläsare, med mindre variationer i gränssnittens utformning.
 
-![screenshot of the Edge browser showing the open edge://extensions page and open settings menu](../../../../translated_images/sv/install-on-edge.d68781acaf0b3d3d.webp)
+![skärmbild av Edge-webbläsaren med den här sidan öppen://tillägg och den öppna inställningsmenyn](../../../../translated_images/sv/install-on-edge.d68781acaf0b3d3d.webp)
 
-> **Viktigt**: Se till att aktivera utvecklarläge och tillåt tillägg från andra butiker när du testar dina egna tillägg.
+> **Viktigt**: Se till att aktivera utvecklarläget och tillåta tillägg från andra butiker när du testar dina egna tillägg.
 
-### Utvecklingsinstallationsprocess för tillägg
+### Installera ett tillägg för utveckling
 
-När du utvecklar och testar egna tillägg, följ detta arbetsflöde:
+Följ de här stegen när du utvecklar och testar egna tillägg:
 
 ```mermaid
 flowchart TD
-    A[Skriv kod] --> B[Bygg tillägg]
-    B --> C{Första installationen?}
-    C -->|Ja| D[Ladda uppackad]
-    C -->|Nej| E[Ladda om tillägg]
-    D --> F[Testa funktionalitet]
+    A[Write Code] --> B[Build Extension]
+    B --> C{First Install?}
+    C -->|Yes| D[Load Unpacked]
+    C -->|No| E[Reload Extension]
+    D --> F[Test Functionality]
     E --> F
-    F --> G{Fungerar korrekt?}
-    G -->|Nej| H[Felsök problem]
-    G -->|Ja| I[Redo för användare]
+    F --> G{Working Correctly?}
+    G -->|No| H[Debug Issues]
+    G -->|Yes| I[Ready for Users]
     H --> A
-    I --> J[Publicera i butik]
+    I --> J[Publish to Store]
     
     style A fill:#e1f5fe
     style F fill:#e8f5e8
     style I fill:#f3e5f5
     style J fill:#fff3e0
 ```
+
 ```bash
-# Steg 1: Bygg din tillägg
+# Step 1: Build your extension
 npm run build
 ```
 
-**Detta kommando gör:**
-- **Kompilerar** din källkod till filer som är klara för webbläsaren
-- **Paketerar** JavaScript-moduler till optimerade paket
-- **Genererar** slutliga tilläggsfiler i `/dist`-mappen
-- **Förbereder** ditt tillägg för installation och testning
+**Det här åstadkommer kommandot:**
+- **Kompilerar** källkoden till filer som kan användas i webbläsaren
+- **Paketerar** JavaScript-moduler i optimerade paket
+- **Skapar** de slutliga tilläggsfilerna i `/dist` mappen
+- **Förbereder** tillägget för installation och testning
 
-**Steg 2: Navigera till webbläsartillägg**
-1. **Öppna** webbläsarens sida för hantering av tillägg
-2. **Klicka** på knappen "Inställningar och mer" (ikonen `...`) uppe till höger
-3. **Välj** "Tillägg" i rullgardinsmenyn
+**Steg 2: Gå till webbläsartilläggen**
+1. **Öppna** webbläsarens sida för tilläggshantering
+2. **Klicka på** knappen ”Inställningar med mera” (ikonen `...` uppe) till höger
+3. **Välj** ”Tillägg” i rullgardinsmenyn
 
-**Steg 3: Ladda ditt tillägg**
-- **För nya installationer**: Välj `load unpacked` och peka på din `/dist`-mapp
-- **För uppdateringar**: Klicka `reload` bredvid ditt redan installerade tillägg
-- **För testning**: Aktivera "Utvecklarläge" för att få fler felsökningsfunktioner
+**Steg 3: Läs in tillägget**
+- **För nya installationer**: Välj `load unpacked` och markera din `/dist` mapp
+- **För uppdateringar**: Klicka på `reload` bredvid tillägget som redan är installerat
+- **För testning**: Aktivera ”Utvecklarläge” för att få tillgång till fler felsökningsfunktioner
 
-### Produktioninstallationsprocess för tillägg
+### Installera ett tillägg för produktion
 
-> ✅ **Observera**: Dessa utvecklingsinstruktioner gäller tillägg som du själv bygger. För att installera publicerade tillägg, besök officiella webbläsarbutiker som [Microsoft Edge Add-ons store](https://microsoftedge.microsoft.com/addons/Microsoft-Edge-Extensions-Home).
+> ✅ **Obs!**: De här utvecklingsanvisningarna gäller specifikt tillägg som du själv bygger. Om du vill installera publicerade tillägg kan du besöka de officiella butikerna för webbläsartillägg, till exempel [butiken Microsoft Edge-tillägg](https://microsoftedge.microsoft.com/addons/Microsoft-Edge-Extensions-Home).
 
-**Skillnaden i korthet:**
-- **Utvecklingsinstallationer** låter dig testa opublicerade tillägg under utveckling
-- **Butiksinstallationer** ger granskade och publicerade tillägg med automatiska uppdateringar
-- **Sidoinstallation** möjliggör installation av tillägg utanför de officiella butikerna (kräver utvecklarläge)
+**Förstå skillnaden:**
+- **Utvecklingsinstallationer** låter dig testa opublicerade tillägg under utvecklingen
+- **Butiksinstallationer** ger dig granskade och publicerade tillägg med automatiska uppdateringar
+- **Manuell installation** gör det möjligt att installera tillägg utanför de officiella butikerna (kräver utvecklarläge)
 
-## Bygga ditt koldioxidavtryckstillägg
+## Bygg ditt tillägg för koldioxidavtryck
 
-Vi ska skapa ett webbläsartillägg som visar koldioxidavtrycket för energianvändningen i din region. Detta projekt demonstrerar viktiga koncept inom tilläggsutveckling samtidigt som du skapar ett praktiskt verktyg för miljömedvetenhet.
+Vi ska skapa ett webbläsartillägg som visar koldioxidavtrycket från energianvändningen i din region. Projektet demonstrerar viktiga koncept inom utveckling av tillägg och skapar samtidigt ett praktiskt verktyg för miljömedvetenhet.
 
-Detta tillvägagångssätt följer principen "learning by doing" som varit framgångsrikt sedan John Deweys pedagogiska teorier – att kombinera tekniska färdigheter med meningsfulla tillämpningar i verkligheten.
+Metoden följer principen ”lära genom att göra”, som har visat sig effektiv ända sedan John Deweys pedagogiska teorier – att kombinera tekniska färdigheter med meningsfulla tillämpningar i verkligheten.
 
 ### Projektkrav
 
-Innan utvecklingen börjar, låt oss samla de nödvändiga resurserna och beroenden:
+Innan vi börjar utveckla ska vi samla de resurser och beroenden som behövs:
 
-**Nödvändig API-åtkomst:**
-- **[CO2 Signal API-nyckel](https://www.co2signal.com/)**: Ange din e-postadress för att få din gratis API-nyckel
-- **[Regionkod](http://api.electricitymap.org/v3/zones)**: Hitta din regionkod med [Electricity Map](https://www.electricitymap.org/map) (t.ex. använder Boston 'US-NEISO')
+**Datakälla (gratis, ingen API-nyckel behövs):**
+- **[Carbon Intensity API](https://carbon-intensity.github.io/api-definitions/)**: Drivs av Storbritanniens nationella systemoperatör för energi (NESO). Den rapporterar hur mycket CO₂ elen i varje region ger upphov till och uppdateras varje halvtimme. Du behöver inte registrera dig.
+- **Ett brittiskt postnummerområde**: Den första delen av ett postnummer, till exempel `SW1A`, `RG41` eller `TF8`. API:et täcker endast Storbritannien (England, Skottland och Wales, men inte Nordirland), så om du bor någon annanstans kan du använda något av de här exemplen.
 
 **Utvecklingsverktyg:**
-- **[Node.js och NPM](https://www.npmjs.com)**: Paketverktyg för att installera projektberoenden
-- **[Startkod](../../../../5-browser-extension/start)**: Ladda ner mappen `start` för att börja utveckla
+- **[Node.js och npm](https://nodejs.org/en/download)**: Installera Node.js för att få npm, verktyget som installerar beroendena för det här projektet.
+- **[Startkod](../../../../5-browser-extension/start)**: Hämta `start` mappen för att börja utveckla
 
-✅ **Lär dig mer**: Förbättra dina kunskaper i paketshantering med denna [omfattande Learn-modul](https://docs.microsoft.com/learn/modules/create-nodejs-project-dependencies/?WT.mc_id=academic-77807-sagibbon)
+✅ **Läs mer**: Förbättra dina kunskaper om pakethantering med den här [omfattande Learn-modulen](https://learn.microsoft.com/training/modules/create-nodejs-project-dependencies/?WT.mc_id=academic-77807-sagibbon)
 
-### Förståelse av projektstrukturen
+### Förstå projektstrukturen
 
-Att förstå projektets struktur hjälper till att organisera utvecklingsarbetet effektivt. Precis som Biblioteket i Alexandria organiserades för lätt kunskapsåtkomst, gör en välstrukturerad kodbas utvecklingen mer effektiv:
+Om du förstår projektstrukturen kan du organisera utvecklingsarbetet effektivt. Precis som biblioteket i Alexandria organiserades för att kunskap lätt skulle kunna hittas gör en välstrukturerad kodbas utvecklingen effektivare:
 
 ```
 project-root/
@@ -280,35 +285,35 @@ project-root/
 ```
 
 **Vad varje fil gör:**
-- **`manifest.json`**: **Definierar** tilläggets metadata, behörigheter och ingångspunkter
-- **`index.html`**: **Skapar** användargränssnittet som visas när användare klickar på ditt tillägg
-- **`background.js`**: **Hantera** bakgrundsuppgifter och webbläsarhändelselyssnare
-- **`main.js`**: **Innehåller** den slutgiltiga sammansatta JavaScript-koden efter byggprocessen
-- **`src/index.js`**: **Huserar** din huvudsakliga utvecklingskod som kompileras till `main.js`
+- **`manifest.json`**: **Definierar** tilläggets metadata, behörigheter och startpunkter
+- **`index.html`**: **Skapar** användargränssnittet som visas när användare klickar på tillägget
+- **`background.js`**: **Hanterar** bakgrundsuppgifter och webbläsarens händelselyssnare
+- **`main.js`**: **Innehåller** den slutliga paketerade JavaScript-koden efter byggprocessen
+- **`src/index.js`**: **Innehåller** den huvudsakliga utvecklingskoden som kompileras till `main.js`
 
-> 💡 **Organiseringstips**: Spara din API-nyckel och regionkod i en säker anteckning för enkel åtkomst under utvecklingen. Du kommer behöva dessa värden för att testa ditt tilläggs funktionalitet.
+> 💡 **Organiseringstips**: Välj det postnummerområde du vill testa med, till exempel `SW1A`, och ha det till hands. Du skriver in det i tillägget för att kontrollera att det fungerar.
 
-✅ **Säkerhetsnotis**: Aldrig checka in API-nycklar eller känsliga uppgifter i ditt kodförråd. Vi visar dig hur du hanterar detta säkert i nästa steg.
+✅ **Säkerhetsinformation**: Det här API:et är öppet, så du behöver ingen nyckel. Många API:er kräver en. När de gör det ska du aldrig checka in API-nycklar eller andra inloggningsuppgifter i kodförrådet.
 
-## Skapa tilläggsgränssnittet
+## Skapa tilläggets gränssnitt
 
-Nu bygger vi gränssnittskomponenterna. Tillägget använder en tvåskärmsstrategi: en konfigurationsskärm för första setup och en resultatskärm för datavisning.
+Nu ska vi bygga användargränssnittets komponenter. Tillägget använder två vyer: en konfigurationsvy för den första inställningen och en resultatvy för att visa data.
 
-Detta följer principen om progressiv avslöjande som använts i gränssnittsdesign sedan datorernas begynnelse – visa information och val i en logisk ordning för att undvika att användaren överbelastas.
+Det här följer principen om gradvis informationsvisning som har använts inom gränssnittsdesign sedan datorernas tidiga dagar – information och alternativ visas i en logisk ordning så att användaren inte överväldigas.
 
-### Översikt av tilläggsvyer
+### Översikt över tilläggets vyer
 
-**Inställningsvy** – Konfiguration för första gången:
-![screenshot of the completed extension open in a browser, displaying a form with inputs for region name and API key.](../../../../translated_images/sv/1.b6da8c1394b07491.webp)
+**Inställningsvy** – Konfiguration för förstagångsanvändare:
+![skärmbild av det färdiga tillägget med ett formulär där ett brittiskt postnummerområde kan anges.](../../../../translated_images/sv/1.b6da8c1394b07491.webp)
 
 **Resultatvy** – Visning av koldioxidavtrycksdata:
-![screenshot of the completed extension displaying values for carbon usage and fossil fuel percentage for the US-NEISO region.](../../../../translated_images/sv/2.1dae52ff08042246.webp)
+![skärmbild av det färdiga tillägget som visar värden för koldioxidutsläpp och andelen fossila bränslen för Londonområdet (SW1A) .](../../../../translated_images/sv/2.1dae52ff08042246.webp)
 
-### Bygga konfigurationsformuläret
+### Bygg konfigurationsformuläret
 
-Inställningsformuläret samlar in användarens konfigurationsdata vid första användning. När det är konfigurerat sparas informationen i webbläsarens lagring för framtida sessioner.
+Konfigurationsformuläret samlar in användarens inställningar vid den första användningen. När de har ställts in sparas de i webbläsarens lagring för framtida sessioner.
 
-I filen `/dist/index.html`, lägg till denna formstrukturen:
+I filen `/dist/index.html` lägger du till den här formulärstrukturen:
 
 ```html
 <form class="form-data" autocomplete="on">
@@ -316,27 +321,24 @@ I filen `/dist/index.html`, lägg till denna formstrukturen:
         <h2>New? Add your Information</h2>
     </div>
     <div>
-        <label for="region">Region Name</label>
-        <input type="text" id="region" required class="region-name" />
-    </div>
-    <div>
-        <label for="api">Your API Key from tmrow</label>
-        <input type="text" id="api" required class="api-key" />
+        <label for="region">UK postcode area</label>
+        <input type="text" id="region" required class="region-name" placeholder="SW1A" />
     </div>
     <button class="search-btn">Submit</button>
 </form>
 ```
 
-**Det här formuläret gör:**
-- **Skapar** en semantisk formulärstruktur med korrekta etiketter och inputkopplingar
-- **Aktiverar** webbläsarens autokomplettering för förbättrad användarupplevelse
-- **Kräver** att båda fälten fylls i före inskickning med `required`-attribut
-- **Organiserar** inputfält med beskrivande klassnamn för enkel styling och JavaScript-målning
-- **Ger** tydliga instruktioner för användare som ställer in tillägget första gången
+**Det här åstadkommer formuläret:**
+- **Skapar** en semantisk formulärstruktur med lämpliga etiketter och kopplingar mellan etiketter och inmatningsfält
+- **Aktiverar** webbläsarens funktion för automatisk komplettering och förbättrar användarupplevelsen
+- **Kräver** att fältet fylls i innan formuläret skickas med hjälp av attributet `required` attributet
+- **Visar** ett exempelvärde med attributet `placeholder` attributet
+- **Organiserar** inmatningsfält med beskrivande klassnamn som gör det enkelt att formatera dem och hitta dem med JavaScript
+- **Ger** tydliga anvisningar till användare som konfigurerar tillägget för första gången
 
-### Bygga resultatsvisningen
+### Bygg resultatvisningen
 
-Skapa sedan området som visar koldioxidavtrycksdata. Lägg till detta HTML nedanför formuläret:
+Skapa sedan resultatytan där koldioxidavtrycksdata ska visas. Lägg till den här HTML-koden under formuläret:
 
 ```html
 <div class="result">
@@ -352,14 +354,14 @@ Skapa sedan området som visar koldioxidavtrycksdata. Lägg till detta HTML neda
 </div>
 ```
 
-**Vad denna struktur ger:**
-- **`loading`**: **Visar** ett laddningsmeddelande medan API-data hämtas
-- **`errors`**: **Visar** felmeddelanden om API-anrop misslyckas eller data är ogiltig
-- **`data`**: **Huserar** rådata för felsökning under utvecklingen
-- **`result-container`**: **Visar** formaterad koldioxidavtrycksinformation för användarna
-- **`clear-btn`**: **Tillåter** användare att ändra region och konfigurera tillägget på nytt
+**Vad den här strukturen gör:**
+- **`loading`**: **Visar** ett inläsningsmeddelande medan API-data hämtas
+- **`errors`**: **Visar** felmeddelanden om API-anrop misslyckas eller data är ogiltiga
+- **`data`**: **Innehåller** rådata för felsökning under utvecklingen
+- **`result-container`**: **Visar** formaterad information om koldioxidavtryck för användarna
+- **`clear-btn`**: **Gör det möjligt för** användare att ändra region och konfigurera tillägget på nytt
 
-### Ställa in byggprocessen
+### Konfigurera byggprocessen
 
 Nu installerar vi projektets beroenden och testar byggprocessen:
 
@@ -367,180 +369,182 @@ Nu installerar vi projektets beroenden och testar byggprocessen:
 npm install
 ```
 
-**Denna installationsprocess gör:**
-- **Laddar ner** Webpack och andra utvecklingsberoenden specificerade i `package.json`
-- **Konfigurerar** byggverktygskedjan för att kompilera modern JavaScript
-- **Förbereder** utvecklingsmiljön för att bygga och testa tillägget
-- **Möjliggör** kodpaketering, optimering och flersäker webbläsarkompatibilitet
+**Det här åstadkommer installationen:**
+- **Hämtar** Webpack och andra utvecklingsberoenden som anges i `package.json`
+- **Konfigurerar** byggverktygen för att kompilera modern JavaScript
+- **Förbereder** utvecklingsmiljön för att bygga och testa tillägg
+- **Aktiverar** paketering av kod, optimering och funktioner för kompatibilitet mellan webbläsare
 
-> 💡 **Insikt i byggprocessen**: Webpack paketerar din källkod från `/src/index.js` till `/dist/main.js`. Denna process optimerar koden för produktion och säkerställer kompatibilitet med olika webbläsare.
+> 💡 **Insikt i byggprocessen**: Webpack paketerar din källkod från `/src/index.js` till `/dist/main.js`. Den här processen optimerar koden för produktion och säkerställer kompatibilitet med webbläsare.
 
 ### Testa dina framsteg
 
-Vid denna punkt kan du testa ditt tillägg:
-1. **Kör** build-kommandot för att kompilera din kod  
-2. **Ladda** tillägget i din webbläsare med utvecklarläge  
-3. **Verifiera** att formuläret visas korrekt och ser professionellt ut  
-4. **Kontrollera** att alla formelement är korrekt justerade och funktionella  
+Nu kan du testa ditt tillägg:
 
-**Det du har åstadkommit:**  
-- **Byggt** den grundläggande HTML-strukturen för ditt tillägg  
-- **Skapat** både konfigurations- och resultatgränssnitt med korrekt semantisk markup  
-- **Kommit igång** med en modern utvecklingsarbetsflöde med branschstandardverktyg  
-- **Förberett** grund för att lägga till interaktiv JavaScript-funktionalitet  
+1. **Kör** byggkommandot för att kompilera koden
+2. **Läs in** tillägget i webbläsaren med hjälp av utvecklarläget
+3. **Kontrollera** att formuläret visas korrekt och ser professionellt ut
+4. **Kontrollera** att alla formulärelement är korrekt justerade och fungerar
 
-### 🔄 **Pedagogisk återkoppling**  
-**Utvecklingsprogress för tillägg:** Bekräfta din förståelse innan du fortsätter:  
-- ✅ Kan du förklara syftet med varje fil i projektstrukturen?  
-- ✅ Förstår du hur byggprocessen omvandlar din källkod?  
-- ✅ Varför separerar vi konfiguration och resultat i olika UI-sektioner?  
-- ✅ Hur stöder formulärstrukturen både användbarhet och tillgänglighet?  
+**Det här har du åstadkommit:**
+- **Byggt** den grundläggande HTML-strukturen för ditt tillägg
+- **Skapat** både konfigurations- och resultatgränssnitt med korrekt semantisk uppmärkning
+- **Konfigurerat** ett modernt utvecklingsarbetsflöde med branschstandardverktyg
+- **Förberett** grunden för att lägga till interaktiv JavaScript-funktionalitet
 
-**Förståelse för utvecklingsarbetsflöde:** Du bör nu kunna:  
-1. **Ändra** HTML och CSS för ditt tilläggsgränssnitt  
-2. **Köra** build-kommandot för att kompilera dina ändringar  
-3. **Ladda om** tillägget i din webbläsare för att testa uppdateringar  
-4. **Felsöka** problem med webbläsarens utvecklarverktyg  
+### 🔄 **Pedagogisk avstämning**
+**Framsteg i utvecklingen av tillägget**: Kontrollera att du har förstått innan du fortsätter:
+- ✅ Kan du förklara syftet med varje fil i projektstrukturen?
+- ✅ Förstår du hur byggprocessen omvandlar källkoden?
+- ✅ Varför delar vi upp konfiguration och resultat i olika gränssnittssektioner?
+- ✅ Hur bidrar formulärets struktur till både användbarhet och tillgänglighet?
 
-Du har genomfört den första fasen av webbläsartilläggsutveckling. Precis som bröderna Wright först behövde förstå aerodynamik innan de kunde flyga, förbereder förståelsen av dessa grundläggande begrepp dig för att skapa mer komplexa interaktiva funktioner i nästa lektion.  
+**Förståelse för utvecklingsarbetsflödet**: Nu bör du kunna:
+1. **Ändra** HTML och CSS för gränssnittet till ditt tillägg
+2. **Köra** byggkommandot för att kompilera dina ändringar
+3. **Ladda om** tillägget i webbläsaren för att testa uppdateringarna
+4. **Felsöka** problem med hjälp av webbläsarens utvecklarverktyg
 
-## GitHub Copilot Agent-utmaning 🚀  
+Du har slutfört den första fasen av utvecklingen av webbläsartillägg. Precis som bröderna Wright först behövde förstå aerodynamik innan de kunde flyga, förbereder förståelsen av dessa grundläggande begrepp dig för att bygga mer komplexa interaktiva funktioner i nästa lektion.
 
-Använd Agent-läget för att slutföra följande utmaning:  
+## GitHub Copilot Agent-utmaning 🚀
 
-**Beskrivning:** Förbättra webbläsartillägget genom att lägga till formulärvalidering och användarfeedback för att förbättra användarupplevelsen när API-nycklar och regionskoder anges.  
+Använd Agent-läget för att slutföra följande utmaning:
 
-**Uppmaning:** Skapa JavaScript-valideringsfunktioner som kontrollerar att API-nyckelfältet innehåller minst 20 tecken och att regionskoden följer korrekt format (som 'US-NEISO'). Lägg till visuell feedback genom att ändra inmatningsfältets kantfärg till grönt för giltiga inmatningar och rött för ogiltiga. Lägg även till en växlingsfunktion för att visa/dölja API-nyckeln för säkerhetsskäl.  
+**Beskrivning:** Förbättra webbläsartillägget genom att lägga till formulärvalidering och återkoppling till användaren, så att det blir enklare att ange ett postnummerområde.
 
-Läs mer om [agent mode](https://code.visualstudio.com/blogs/2025/02/24/introducing-copilot-agent-mode) här.  
+**Prompt:** Skapa en JavaScript-valideringsfunktion som kontrollerar om fältet för postnummerområde ser ut som den första delen av ett brittiskt postnummer: en eller två bokstäver, följt av en siffra och sedan eventuellt en bokstav eller siffra (som ”SW1A”, ”RG41” eller ”TF8”). Lägg till visuell återkoppling genom att ändra fältets kantlinje till grönt vid giltig inmatning och rött vid ogiltig inmatning. Visa också en kort ledtråd under fältet med exempel på postnummerområden.
 
-## 🚀 Utmaning  
+Läs mer om [Agent-läget](https://code.visualstudio.com/blogs/2025/02/24/introducing-copilot-agent-mode) här.
 
-Ta en titt i en webbläsartilläggsbutik och installera ett till din webbläsare. Du kan undersöka dess filer på intressanta sätt. Vad upptäcker du?  
+## 🚀 Utmaning
 
-## Quiz efter lektionen  
+Ta en titt i en butik för webbläsartillägg och installera ett tillägg i din webbläsare. Du kan undersöka dess filer på intressanta sätt. Vad upptäcker du?
 
-[Quiz efter lektionen](https://ff-quizzes.netlify.app/web/quiz/24)  
+## Quiz efter lektionen
 
-## Översikt & Självstudier  
+[Quiz efter lektionen](https://ff-quizzes.netlify.app/web/quiz/24)
 
-I den här lektionen lärde du dig lite om webbläsarens historia; ta tillfället i akt att lära dig mer om hur uppfinnarna av World Wide Web föreställde sig dess användning genom att läsa mer om dess historia. Några användbara sidor inkluderar:  
+## Repetition och självstudier
 
-[Webbläsarens historia](https://www.mozilla.org/firefox/browsers/browser-history/)  
+I den här lektionen har du lärt dig lite om webbläsarens historia. Ta tillfället i akt att lära dig mer om hur uppfinnarna av World Wide Web tänkte sig att det skulle användas genom att läsa om dess historia. Här är några användbara webbplatser:
 
-[Webbens historia](https://webfoundation.org/about/vision/history-of-the-web/)  
+[Webbläsarnas historia](https://www.mozilla.org/firefox/browsers/browser-history/)
 
-[En intervju med Tim Berners-Lee](https://www.theguardian.com/technology/2019/mar/12/tim-berners-lee-on-30-years-of-the-web-if-we-dream-a-little-we-can-get-the-web-we-want)  
+[Hur World Wide Web började och hur det fungerar](https://developer.mozilla.org/en-US/docs/Glossary/World_Wide_Web)
 
-### ⚡ **Vad Du Kan Göra På Nästa 5 Minauter**  
-- [ ] Öppna Chrome/Edge tilläggssidan (chrome://extensions) och utforska vad du har installerat  
-- [ ] Titta på webbläsarens DevTools Network-flik medan du laddar en webbsida  
-- [ ] Försök visa sidans källa (Ctrl+U) för att se HTML-strukturen  
-- [ ] Inspektera vilket som helst webbsideselement och modifiera dess CSS i DevTools  
+[En intervju med Tim Berners-Lee](https://www.theguardian.com/technology/2019/mar/12/tim-berners-lee-on-30-years-of-the-web-if-we-dream-a-little-we-can-get-the-web-we-want)
 
-### 🎯 **Vad Du Kan Uppnå Under Den Här Timmen**  
-- [ ] Slutför quizzen efter lektionen och förstå webbläsarens grunder  
-- [ ] Skapa en enkel manifest.json-fil för ett webbläsartillägg  
-- [ ] Bygg ett enkelt "Hello World"-tillägg som visar ett popup-fönster  
-- [ ] Testa att ladda ditt tillägg i utvecklarläge  
-- [ ] Utforska dokumentationen för webbläsartillägg för din målwebbläsare  
+### ⚡ **Det här kan du göra under de kommande 5 minuterna**
+- [ ] Öppna Chrome/sidan med Edge-tillägg (chrome://extensions) och utforska vad du har installerat
+- [ ] Titta på fliken Network i webbläsarens DevTools medan en webbsida läses in
+- [ ] Prova att visa sidkällan (Ctrl+U) för att se HTML-strukturen
+- [ ] Inspektera ett element på valfri webbsida och ändra dess CSS i DevTools
 
-### 📅 **Din Veckolånga Tilläggsresa**  
-- [ ] Slutför ett funktionellt webbläsartillägg med verklig nytta  
-- [ ] Lär dig om content scripts, background scripts och popup-interaktioner  
-- [ ] Bemästra webbläsar-API:er som lagring, flikar och meddelanden  
-- [ ] Designa användarvänliga gränssnitt för ditt tillägg  
-- [ ] Testa ditt tillägg på olika webbplatser och scenarier  
-- [ ] Publicera ditt tillägg i webbläsarens tilläggsbutik  
+### 🎯 **Det här kan du åstadkomma under den närmaste timmen**
+- [ ] Gör quizet efter lektionen och lär dig grunderna i webbläsare
+- [ ] Skapa en grundläggande manifest.json-fil för ett webbläsartillägg
+- [ ] Bygg ett enkelt tillägg som visar ett popup-fönster med texten ”Hello World”
+- [ ] Testa att läsa in tillägget i utvecklarläget
+- [ ] Utforska dokumentationen för webbläsartillägg till den webbläsare du valt
 
-### 🌟 **Din Månadslånga Webbläsarutveckling**  
-- [ ] Skapa flera tillägg som löser olika användarproblem  
-- [ ] Lär dig avancerade webbläsar-API:er och säkerhetsbästa praxis  
-- [ ] Bidra till öppna källkodsprojekt för webbläsartillägg  
-- [ ] Bemästra tvärwebbläsarkompatibilitet och progressiv förbättring  
-- [ ] Skapa utvecklingsverktyg och mallar för tillägg till andra  
-- [ ] Bli expert på webbläsartillägg som hjälper andra utvecklare  
+### 📅 **Din resa mot ett webbläsartillägg på en vecka**
+- [ ] Skapa ett fungerande webbläsartillägg med praktisk nytta
+- [ ] Lär dig om innehållsskript, bakgrundsskript och samspel med popup-fönster
+- [ ] Bemästra webbläsar-API:er som lagring, flikar och meddelanden
+- [ ] Utforma användarvänliga gränssnitt för ditt tillägg
+- [ ] Testa tillägget på olika webbplatser och i olika situationer
+- [ ] Publicera tillägget i webbläsarens tilläggsbutik
 
-## 🎯 Din Tidslinje för Mästerskap i Webbläsartillägg  
+### 🌟 **Din månad inom webbläsarutveckling**
+- [ ] Bygg flera tillägg som löser olika användarbehov
+- [ ] Lär dig avancerade webbläsar-API:er och bästa praxis för säkerhet
+- [ ] Bidra till projekt med öppen källkod för webbläsartillägg
+- [ ] Bemästra kompatibilitet mellan webbläsare och progressiv förbättring
+- [ ] Skapa verktyg och mallar för utveckling av tillägg som andra kan använda
+- [ ] Bli expert på webbläsartillägg och hjälp andra utvecklare
+
+## 🎯 Din tidslinje mot att bemästra webbläsartillägg
 
 ```mermaid
 timeline
-    title Webbläsartillägg Utvecklingsprogression
+    title Browser Extension Development Progression
     
-    section Grundläggande (15 minuter)
-        Förståelse för webbläsare: Kärnarkitektur
-                              : Renderingsprocess
-                              : Integration av tillägg
+    section Foundation (15 minutes)
+        Browser Understanding: Core architecture
+                              : Rendering process
+                              : Extension integration points
         
-    section Installation (20 minuter)
-        Utvecklingsmiljö: Projektstruktur
-                         : Konfiguration av byggverktyg
-                         : Webbläsarens utvecklarläge
-                         : Tilläggets laddningsprocess
+    section Setup (20 minutes)
+        Development Environment: Project structure
+                               : Build tools configuration
+                               : Browser developer mode
+                               : Extension loading process
         
-    section Gränssnittsdesign (25 minuter)
-        Användarupplevelse: HTML-struktur
-                         : CSS-styling
-                         : Formulärvalidering
-                         : Responsiv design
+    section Interface Design (25 minutes)
+        User Experience: HTML structure
+                       : CSS styling
+                       : Form validation
+                       : Responsive design
         
-    section Kärnfunktionalitet (35 minuter)
-        JavaScript-integration: Händelsehantering
-                              : API-interaktioner
-                              : Datainlagring
-                              : Felhantering
+    section Core Functionality (35 minutes)
+        JavaScript Integration: Event handling
+                              : API interactions
+                              : Data storage
+                              : Error handling
         
-    section Webbläsar-API:er (45 minuter)
-        Plattformintegration: Behörighetssystem
-                            : Lagrings-API:er
-                            : Flikhantering
-                            : Kontextmenyer
+    section Browser APIs (45 minutes)
+        Platform Integration: Permissions system
+                            : Storage APIs
+                            : Tab management
+                            : Context menus
         
-    section Avancerade funktioner (1 vecka)
-        Professionella tillägg: Bakgrundsskript
-                             : Innehållsskript
-                             : Kompatibilitet över webbläsare
-                             : Prestandaoptimering
+    section Advanced Features (1 week)
+        Professional Extensions: Background scripts
+                               : Content scripts
+                               : Cross-browser compatibility
+                               : Performance optimization
         
-    section Publicering (2 veckor)
-        Distribution: Butikspublicering
-                   : Granskningsprocess
-                   : Användarfeedback
-                   : Uppdateringshantering
+    section Publishing (2 weeks)
+        Distribution: Store submission
+                   : Review process
+                   : User feedback
+                   : Update management
         
-    section Expertnivå (1 månad)
-        Tilläggsekosystem: Avancerade API:er
-                         : Säkerhetsbästa praxis
-                         : Företagsfunktioner
-                         : Ramverksintegration
-```  
-### 🛠️ Din Sammanfattning av Utvecklingsverktyg för Tillägg  
+    section Expert Level (1 month)
+        Extension Ecosystem: Advanced APIs
+                           : Security best practices
+                           : Enterprise features
+                           : Framework integration
+```
 
-Efter att ha genomfört denna lektion har du nu:  
-- **Kunskap om webbläsararkitektur:** Förståelse för renderingsmotorer, säkerhetsmodeller och tilläggsintegration  
-- **Utvecklingsmiljö:** Modern verktygskedja med Webpack, NPM och felsökningsmöjligheter  
-- **UI/UX-grund:** Semantisk HTML-struktur med progressiva avslöjandemönster  
-- **Säkerhetsmedvetenhet:** Förståelse för webbläsarbehörigheter och säker kodutveckling  
-- **Koncept för tvärwebbläsarkompatibilitet:** Kännedom om kompatibilitetsaspekter och testmetoder  
-- **API-integration:** Grund för att arbeta med externa datakällor  
-- **Professionellt arbetsflöde:** Branschstandard för utveckling och testning  
+### 🛠️ Sammanfattning av verktygslådan för utveckling av tillägg
 
-**Verkliga tillämpningar:** Dessa färdigheter används direkt för:  
-- **Webbutveckling:** Enkel- och progressiva webbapplikationer  
-- **Stationära applikationer:** Electron och webbaserad stationär programvara  
-- **Mobilutveckling:** Hybridappar och webbaserade mobillösningar  
-- **Företagsverktyg:** Interna produktivitetsapplikationer och arbetsflödesautomatisering  
-- **Öppen källkod:** Bidra till projekt för webbläsartillägg och webbstandarder  
+När du har slutfört den här lektionen har du nu:
+- **Kunskap om webbläsarens arkitektur**: Förståelse för renderingsmotorer, säkerhetsmodeller och integrering av tillägg
+- **Utvecklingsmiljö**: Modern verktygskedja med Webpack, NPM och felsökningsfunktioner
+- **Gränssnitts-/och användarupplevelsegrunder**: Semantisk HTML-struktur med mönster för progressiv visning
+- **Säkerhetsmedvetenhet**: Förståelse för webbläsarbehörigheter och säkra utvecklingsmetoder
+- **Begrepp för flera webbläsare**: Kunskap om kompatibilitetshänsyn och testmetoder
+- **API-integration**: Grund för arbete med externa datakällor
+- **Professionellt arbetsflöde**: Branschstandardiserade rutiner för utveckling och testning
 
-**Nästa nivå:** Du är redo att lägga till interaktiv funktionalitet, arbeta med webbläsar-API:er och skapa tillägg som löser verkliga användarproblem!  
+**Tillämpningar i verkligheten**: Dessa färdigheter är direkt användbara för:
+- **Webbutveckling**: Ensidiga applikationer och progressiva webbappar
+- **Skrivbordsapplikationer**: Electron och webbaserad skrivbordsprogramvara
+- **Mobilutveckling**: Hybridappar och webbaserade mobillösningar
+- **Företagsverktyg**: Interna produktivitetsapplikationer och automatisering av arbetsflöden
+- **Öppen källkod**: Bidrag till projekt för webbläsartillägg och webbstandarder
 
-## Uppgift  
+**Nästa nivå**: Du är redo att lägga till interaktiv funktionalitet, arbeta med webbläsar-API:er och skapa tillägg som löser verkliga användarbehov!
 
-[Ge stil på ditt tillägg](assignment.md)
+## Uppgift 
+
+[Ge tillägget en ny stil](assignment.md)
 
 ---
 
 <!-- CO-OP TRANSLATOR DISCLAIMER START -->
 **Ansvarsfriskrivning**:
-Detta dokument har översatts med hjälp av AI-översättningstjänsten [Co-op Translator](https://github.com/Azure/co-op-translator). Även om vi strävar efter noggrannhet, bör du vara medveten om att automatiska översättningar kan innehålla fel eller brister. Det ursprungliga dokumentet på dess modersmål ska betraktas som den auktoritativa källan. För kritisk information rekommenderas professionell, mänsklig översättning. Vi ansvarar inte för några missförstånd eller feltolkningar som uppstår till följd av användningen av denna översättning.
+Detta dokument har översatts med hjälp av AI-översättningstjänsten [Co-op Translator](https://github.com/Azure/co-op-translator). Även om vi strävar efter noggrannhet, var vänlig notera att automatiska översättningar kan innehålla fel eller brister. Det ursprungliga dokumentet på dess modersmål bör betraktas som den auktoritativa källan. För kritisk information rekommenderas professionell mänsklig översättning. Vi ansvarar inte för några missförstånd eller feltolkningar som uppstår till följd av användningen av denna översättning.
 <!-- CO-OP TRANSLATOR DISCLAIMER END -->

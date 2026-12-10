@@ -5,109 +5,111 @@
 
 ```mermaid
 journey
-    title Din Tillgänglighetsläranderesa
-    section Grundläggande
-      Förstå Användare: 5: You
-      Testverktyg: 4: You
-      POUR Principer: 5: You
-    section Bygg Färdigheter
-      Semantisk HTML: 4: You
-      Visuell Design: 5: You
-      ARIA Tekniker: 4: You
-    section Mästare Praktik
-      Tangentbordsnavigering: 5: You
-      Formulärtillgänglighet: 4: You
-      Verklighetstestad: 5: You
+    title Your Accessibility Learning Adventure
+    section Foundation
+      Understanding Users: 5: You
+      Testing Tools: 4: You
+      POUR Principles: 5: You
+    section Build Skills
+      Semantic HTML: 4: You
+      Visual Design: 5: You
+      ARIA Techniques: 4: You
+    section Master Practice
+      Keyboard Navigation: 5: You
+      Form Accessibility: 4: You
+      Real-world Testing: 5: You
 ```
-## Förföreläsningsquiz
-[Förföreläsningsquiz](https://ff-quizzes.netlify.app/web/)
 
-> Webben kraft ligger i dess universalitet. Tillgång för alla oavsett funktionsnedsättning är en grundläggande aspekt.
+## Förkunskapstest
+[Förkunskapstest](https://ff-quizzes.netlify.app/web/quiz/5)
+
+> Webbens styrka ligger i dess universalitet. Tillgång för alla, oavsett funktionsnedsättning, är en grundläggande aspekt.
 >
-> \- Sir Timothy Berners-Lee, W3Cs chef och uppfinnare av World Wide Web
+> \- Sir Timothy Berners-Lee, W3C:s chef och uppfinnare av World Wide Web
 
-Här är något som kanske överraskar dig: när du bygger tillgängliga webbplatser hjälper du inte bara personer med funktionsnedsättningar – du gör faktiskt webben bättre för alla!
+Här är något som kanske överraskar dig: när du bygger tillgängliga webbplatser hjälper du inte bara personer med funktionsnedsättning – du gör faktiskt webben bättre för alla!
 
-Har du någonsin lagt märke till de där trottoarkantsnedsättningarna vid gatuhörn? De designades ursprungligen för rullstolar, men nu hjälper de personer med barnvagnar, leveransarbetare med kärror, resenärer med rullande bagage och även cyklister. Det är precis så tillgänglig webbdesign fungerar – lösningar som hjälper en grupp gynnar ofta alla. Ganska häftigt, eller hur?
+Har du lagt märke till de nedsänkta kantstenarna vid gatuhörn? De utformades ursprungligen för rullstolar, men nu hjälper de även personer med barnvagnar, leveransarbetare med pirror, resenärer med rullväskor och cyklister. Det är precis så tillgänglig webbdesign fungerar – lösningar som hjälper en grupp kommer ofta alla till nytta. Ganska häftigt, eller hur?
 
-I denna lektion kommer vi att utforska hur man skapar webbplatser som verkligen fungerar för alla, oavsett hur de surfar på webben. Du kommer att upptäcka praktiska tekniker som redan finns inbyggda i webbstandarder, göra praktiska tester med hjälp av testverktyg och se hur tillgänglighet gör dina sidor mer användarvänliga för alla användare.
+I den här lektionen ska vi utforska hur man skapar webbplatser som verkligen fungerar för alla, oavsett hur de surfar på webben. Du får upptäcka praktiska tekniker som redan ingår i webbstandarder, prova testverktyg själv och se hur tillgänglighet gör dina webbplatser enklare att använda för alla.
 
-I slutet av denna lektion kommer du att ha förtroendet att göra tillgänglighet till en naturlig del av din utvecklingsprocess. Redo att utforska hur genomtänkta designval kan öppna webben för miljarder användare? Låt oss sätta igång!
+När lektionen är slut kommer du att känna dig säker på att göra tillgänglighet till en naturlig del av ditt utvecklingsflöde. Är du redo att utforska hur genomtänkta designval kan öppna webben för miljarder användare? Då sätter vi igång!
 
 ```mermaid
 mindmap
-  root((Webbtillgänglighet))
+  root((Web Accessibility))
     Users
-      Skärmläsare
-      Tangentbordsnavigering
-      Röststyrning
-      Förstoring
+      Screen readers
+      Keyboard navigation
+      Voice control
+      Magnification
     Technologies
-      HTML-semantik
-      ARIA-attribut
-      CSS fokusindikatorer
-      Tangentbordsinteraktioner
+      HTML semantics
+      ARIA attributes
+      CSS focus indicators
+      Keyboard events
     Benefits
-      Bredare publik
-      Bättre SEO
-      Juridisk efterlevnad
-      Universell design
+      Wider audience
+      Better SEO
+      Legal compliance
+      Universal design
     Testing
-      Automatiserade verktyg
-      Manuella tester
-      Användarfeedback
-      Verklig hjälptech
+      Automated tools
+      Manual testing
+      User feedback
+      Real assistive tech
 ```
-> Du kan ta denna lektion på [Microsoft Learn](https://docs.microsoft.com/learn/modules/web-development-101/accessibility/?WT.mc_id=academic-77807-sagibbon)!
 
-## Förståelse för hjälpmedelsteknologier
+> Du kan gå den här lektionen på [Microsoft Learn](https://learn.microsoft.com/training/modules/web-development-101/accessibility/?WT.mc_id=academic-77807-sagibbon)!
 
-Innan vi hoppar in i kodningen, låt oss ta en stund för att förstå hur personer med olika förmågor faktiskt upplever webben. Detta är inte bara teori – att förstå dessa verkliga navigationsmönster gör dig till en mycket bättre utvecklare!
+## Förstå hjälpmedelstekniker
 
-Hjälpmedelsteknologier är ganska fantastiska verktyg som hjälper personer med funktionsnedsättningar att interagera med webbplatser på sätt som kan överraska dig. När du väl behärskar hur dessa teknologier fungerar blir det mycket mer intuitivt att skapa tillgängliga webbupplevelser. Det är som att lära sig se sin kod genom någon annans ögon.
+Innan vi börjar koda tar vi en stund till att förstå hur personer med olika förmågor faktiskt upplever webben. Det här är inte bara teori – när du förstår de här verkliga navigeringsmönstren blir du en mycket bättre utvecklare!
+
+Hjälpmedelstekniker är fantastiska verktyg som hjälper personer med funktionsnedsättning att interagera med webbplatser på sätt som kanske överraskar dig. När du väl förstår hur teknikerna fungerar blir det mycket mer intuitivt att skapa tillgängliga webbupplevelser. Det är som att lära sig se sin kod genom någon annans ögon.
 
 ### Skärmläsare
 
-[Skärmläsare](https://en.wikipedia.org/wiki/Screen_reader) är ganska sofistikerade tekniklösningar som omvandlar digital text till tal eller punktskrift. Även om de främst används av personer med synnedsättning är de också väldigt hjälpsamma för användare med inlärningssvårigheter som dyslexi.
+[Skärmläsare](https://en.wikipedia.org/wiki/Screen_reader) är avancerad teknik som omvandlar digital text till tal eller punktskrift. De används främst av personer med synnedsättning, men är också mycket användbara för personer med inlärningssvårigheter som dyslexi.
 
-Jag gillar att tänka på en skärmläsare som en riktigt smart berättare som läser en bok för dig. Den läser innehåll högt i en logisk ordning, meddelar interaktiva element som "knapp" eller "länk" och erbjuder kortkommandon för att hoppa runt på en sida. Men här är grejen – skärmläsare kan bara göra sitt magiska jobb om vi bygger webbplatser med korrekt struktur och meningsfullt innehåll. Där kommer du in som utvecklare!
+Jag brukar föreställa mig en skärmläsare som en riktigt smart berättarröst som läser en bok för dig. Den läser upp innehåll i en logisk ordning, annonserar interaktiva element som ”knapp” eller ”länk” och erbjuder kortkommandon för att hoppa runt på en sida. Men det här är viktigt – skärmläsare kan bara göra sitt jobb om vi bygger webbplatser med korrekt struktur och meningsfullt innehåll. Där kommer du in som utvecklare!
 
-**Populära skärmläsare över plattformar:**
-- **Windows**: [NVDA](https://www.nvaccess.org/about-nvda/) (gratis och mest populär), [JAWS](https://webaim.org/articles/jaws/), [Narrator](https://support.microsoft.com/windows/complete-guide-to-narrator-e4397a0d-ef4f-b386-d8ae-c172f109bdb1/?WT.mc_id=academic-77807-sagibbon) (inbyggd)
+**Populära skärmläsare för olika plattformar:**
+- **Windows**: [NVDA](https://www.nvaccess.org/about-nvda/) (gratis och mest populär), [JAWS](https://webaim.org/articles/jaws/), [Skärmläsaren](https://support.microsoft.com/en-us/accessibility/windows/narrator/complete-guide-to-narrator) (inbyggd)
 - **macOS/iOS**: [VoiceOver](https://support.apple.com/guide/voiceover/welcome/10) (inbyggd och mycket kapabel)
 - **Android**: [TalkBack](https://support.google.com/accessibility/android/answer/6283677) (inbyggd)
 - **Linux**: [Orca](https://wiki.gnome.org/Projects/Orca) (gratis och öppen källkod)
 
-**Hur skärmläsare navigerar webbinnehåll:**
+**Så navigerar skärmläsare i webbinnehåll:**
 
-Skärmläsare erbjuder flera navigeringsmetoder som gör surfandet effektivt för erfarna användare:
-- **Sekventiell läsning**: Läser innehållet uppifrån och ner, som att följa en bok
-- **Landmark-navigering**: Hoppar mellan sidans sektioner (huvud, nav, main, sidfot)
-- **Rubriknavigering**: Hoppar mellan rubriker för att förstå sidans struktur
-- **Länklistor**: Genererar en lista över alla länkar för snabb åtkomst
-- **Formulärkontroller**: Navigerar direkt mellan inmatningsfält och knappar
+Skärmläsare erbjuder flera navigeringsmetoder som gör surfandet effektivt för vana användare:
+- **Läsning i följd**: Läser innehållet uppifrån och ned, som när man följer en bok
+- **Navigering mellan landmärken**: Hoppa mellan sidans avsnitt (sidhuvud, navigering, huvudinnehåll, sidfot)
+- **Navigering mellan rubriker**: Hoppa mellan rubriker för att förstå sidans struktur
+- **Länklistor**: Skapa en lista med alla länkar för snabb åtkomst
+- **Formulärkontroller**: Navigera direkt mellan inmatningsfält och knappar
 
-> 💡 **Det här öppnade mina ögon**: 68% av skärmläsaranvändare navigerar främst via rubriker ([WebAIM Survey](https://webaim.org/projects/screenreadersurvey9/#finding)). Det betyder att din rubrikstruktur är som en karta för användarna – när du får den rätt hjälper du bokstavligen folk att hitta runt i ditt innehåll snabbare!
+> 💡 **Det här gjorde mig verkligen häpen**: 68 % av skärmläsaranvändarna navigerar främst med hjälp av rubriker ([WebAIM-undersökningen](https://webaim.org/projects/screenreadersurvey9/#finding)). Det betyder att rubrikstrukturen fungerar som en vägkarta för användarna – när den är rätt utformad hjälper du bokstavligen människor att hitta snabbare i innehållet!
 
-### Bygg din testarbetsflöde
+### Skapa ett arbetsflöde för testning
 
-Här är goda nyheter – effektiv tillgänglighetstestning behöver inte vara överväldigande! Du vill kombinera automatiska verktyg (de är fantastiska på att hitta uppenbara problem) med praktisk testning. Här är en systematisk metod som jag har funnit fångar flest problem utan att ta upp hela din dag:
+Här är goda nyheter – effektiv tillgänglighetstestning behöver inte kännas överväldigande! Du bör kombinera automatiserade verktyg (de är fantastiska på att upptäcka uppenbara problem) med praktiska tester. Här är ett systematiskt tillvägagångssätt som jag har märkt hittar flest problem utan att ta hela dagen:
 
-**Väsentligt manuellt testarbetsflöde:**
+**Grundläggande manuellt testflöde:**
 
 ```mermaid
 flowchart TD
-    A[🚀 Starta Testning] --> B{⌨️ Tangentbordsnavigering}
-    B --> C[Tabba genom alla interaktiva element]
-    C --> D{🎧 Skärmläsartestning}
-    D --> E[Testa med NVDA/VoiceOver]
-    E --> F{🔍 Zoomtestning}
-    F --> G[Zooma till 200% och testa funktionaliteten]
-    G --> H{🎨 Färg/Kontroll av kontrast}
-    H --> I[Verifiera att all text uppfyller kontrastförhållanden]
-    I --> J{👁️ Fokusförvaltning}
-    J --> K[Säkerställ att fokuseringsindikatorer är synliga]
-    K --> L[✅ Testning klar]
+    A[🚀 Start Testing] --> B{⌨️ Keyboard Navigation}
+    B --> C[Tab through all interactive elements]
+    C --> D{🎧 Screen Reader Testing}
+    D --> E[Test with NVDA/VoiceOver]
+    E --> F{🔍 Zoom Testing}
+    F --> G[Zoom to 200% and test functionality]
+    G --> H{🎨 Color/Contrast Check}
+    H --> I[Verify all text meets contrast ratios]
+    I --> J{👁️ Focus Management}
+    J --> K[Ensure focus indicators are visible]
+    K --> L[✅ Testing Complete]
     
     style A fill:#e3f2fd
     style L fill:#e8f5e8
@@ -117,173 +119,176 @@ flowchart TD
     style H fill:#fce4ec
     style J fill:#e8eaf6
 ```
-**Checklista för steg-för-steg-testning:**
-1. **Tangentbordsnavigering**: Använd endast Tab, Shift+Tab, Enter, Space och piltangenter
-2. **Testa med skärmläsare**: Aktivera NVDA, VoiceOver eller Narrator och navigera med stängda ögon
-3. **Zoomtest**: Testa vid 200 % och 400 % zoomnivåer
-4. **Kontroll av färgkontrast**: Kontrollera all text och UI-komponenter
-5. **Test av fokusindikator**: Säkerställ att alla interaktiva element har synliga fokusmarkeringar
 
-✅ **Börja med Lighthouse**: Öppna din webbläsares DevTools, kör en Lighthouse accessibility audit och använd sedan resultaten för att styra din manuella testning.
+**Checklista för testning steg för steg:**
+1. **Tangentbordsnavigering**: Använd endast Tab, Skift+Tab, Retur, Blanksteg och piltangenterna
+2. **Testning med skärmläsare**: Aktivera NVDA, VoiceOver eller Skärmläsaren och navigera med slutna ögon
+3. **Zoomtestning**: Testa med 200 % och 400 % zoom
+4. **Kontroll av färgkontrast**: Kontrollera all text och alla gränssnittskomponenter
+5. **Test av fokusindikatorer**: Se till att alla interaktiva element har synliga fokustillstånd
 
-### Zoom och förstoringverktyg
+✅ **Börja med Lighthouse**: Öppna webbläsarens DevTools, kör en tillgänglighetsgranskning med Lighthouse och använd sedan resultaten för att avgöra vad du ska fokusera på i dina manuella tester.
 
-Du vet hur du ibland nypzoomar på din telefon när texten är för liten, eller kisar på din laptop i starkt solljus? Många användare förlitar sig dagligen på förstoringsverktyg för att göra innehållet läsbart. Det inkluderar personer med nedsatt syn, äldre och alla som någonsin försökt läsa en webbplats utomhus.
+### Zoomnings- och förstoringsverktyg
 
-Moderna zoomtekniker har utvecklats bortom att bara göra saker större. Att förstå hur dessa verktyg fungerar hjälper dig att skapa responsiva designer som förblir funktionella och attraktiva vid alla förstoringsnivåer.
+Du kanske ibland nyper isär fingrarna på mobilen för att zooma in när texten är för liten, eller kisar mot datorskärmen i starkt solljus. Många användare förlitar sig varje dag på förstoringsverktyg för att kunna läsa innehåll. Det gäller personer med nedsatt syn, äldre vuxna och alla som någon gång försökt läsa en webbplats utomhus.
 
-**Moderna webbläsares zoomfunktioner:**
-- **Sidzoom**: Skalar allt innehåll proportionellt (text, bilder, layout) – detta är den föredragna metoden
-- **Endast textzoom**: Ökar teckenstorleken samtidigt som originallayouten behålls
-- **Nyp-zoom**: Mobilgest för tillfällig förstorning
-- **Webbläsarstöd**: Alla moderna webbläsare stöder zoom upp till 500 % utan att bryta funktionalitet
+Modern zoomteknik har utvecklats till mer än att bara göra saker större. Om du förstår hur verktygen fungerar kan du skapa responsiva designer som förblir funktionella och snygga vid alla förstoringsnivåer.
 
-**Specialiserad förstoringsprogramvara:**
-- **Windows**: [Förstoringsglas](https://support.microsoft.com/windows/use-magnifier-to-make-things-on-the-screen-easier-to-see-414948ba-8b1c-d3bd-8615-0e5e32204198) (inbyggd), [ZoomText](https://www.freedomscientific.com/training/zoomtext/getting-started/)
-- **macOS/iOS**: [Zoom](https://www.apple.com/accessibility/mac/vision/) (inbyggd med avancerade funktioner)
+**Moderna zoomfunktioner i webbläsare:**
+- **Sidzoom**: Skalar allt innehåll proportionellt (text, bilder, layout) – det här är den rekommenderade metoden
+- **Endast textzoom**: Ökar teckenstorleken samtidigt som den ursprungliga layouten bibehålls
+- **Nyp för att zooma**: Stöd för tillfällig förstoring med mobilgester
+- **Webbläsarstöd**: Alla moderna webbläsare stöder zoomning upp till 500 % utan att funktionaliteten försämras
 
-> ⚠️ **Designövervägande**: WCAG kräver att innehåll förblir funktionellt vid 200 % zoom. Vid denna nivå bör horisontell scrollning vara minimal, och alla interaktiva element ska vara tillgängliga.
+**Specialiserade förstoringsprogram:**
+- **Windows**: [Förstoringsglas](https://support.microsoft.com/windows/use-magnifier-to-make-things-on-the-screen-easier-to-see-414948ba-8b1c-d3bd-8615-0e5e32204198) (inbyggt), [ZoomText](https://www.freedomscientific.com/training/zoomtext/getting-started/)
+- **macOS/iOS**: [Zoom](https://www.apple.com/accessibility/mac/vision/) (inbyggt med avancerade funktioner)
 
-✅ **Testa din responsiva design**: Zooma din webbläsare till 200 % och 400 %. Anpassar sig din layout smidigt? Kan du fortfarande nå all funktionalitet utan alltför mycket scrollning?
+> ⚠️ **Designaspekt**: WCAG kräver att innehållet förblir funktionellt när det zoomas till 200 %. På den nivån bör horisontell rullning vara minimal och alla interaktiva element fortfarande vara tillgängliga.
 
-## Moderna tillgänglighetstestverktyg
+✅ **Testa din responsiva design**: Zooma webbläsaren till 200 % och 400 %. Anpassar layouten sig smidigt? Kan du fortfarande använda alla funktioner utan överdriven rullning?
 
-Nu när du förstår hur människor navigerar webben med hjälpmedelsteknologier, låt oss utforska de verktyg som hjälper dig att bygga och testa tillgängliga webbplatser.
+## Moderna verktyg för tillgänglighetstestning
 
-Tänk så här: automatiska verktyg är bra på att hitta uppenbara problem (som saknad alt-text), medan praktiska tester hjälper dig att säkerställa att din sida känns bra att använda i verkligheten. Tillsammans ger de dig förtroende för att dina sidor fungerar för alla.
+Nu när du förstår hur människor navigerar på webben med hjälpmedelstekniker ska vi utforska verktygen som hjälper dig att bygga och testa tillgängliga webbplatser.
 
-### Test av färgkontrast
+Tänk så här: automatiserade verktyg är bra på att hitta uppenbara problem (som saknad alternativtext), medan praktisk testning hjälper dig att försäkra dig om att webbplatsen är trevlig att använda i verkligheten. Tillsammans ger de dig förtroende för att webbplatserna fungerar för alla.
 
-Här är goda nyheter: färgkontrast är ett av de vanligaste tillgänglighetsproblemen, men också ett av de enklaste att fixa. Bra kontrast gynnar alla – från användare med synnedsättning till personer som försöker läsa telefonen på stranden.
+### Testa färgkontrast
 
-**WCAG kontrastkrav:**
+Här är goda nyheter: färgkontrast är ett av de vanligaste tillgänglighetsproblemen, men också ett av de enklaste att åtgärda. Bra kontrast är till nytta för alla – från personer med synnedsättning till dem som försöker läsa på mobilen på stranden.
 
-| Texttyp | WCAG AA (Minimalt) | WCAG AAA (Förbättrat) |
-|---------|--------------------|----------------------|
-| **Normal text** (under 18pt) | 4.5:1 kontrastförhållande | 7:1 kontrastförhållande |
-| **Stor text** (18pt+ eller 14pt+ fetstil) | 3:1 kontrastförhållande | 4.5:1 kontrastförhållande |
-| **UI-komponenter** (knappar, formulärgränser) | 3:1 kontrastförhållande | 3:1 kontrastförhållande |
+**WCAG-krav på kontrast:**
 
-**Nödvändiga testverktyg:**
-- [Colour Contrast Analyser](https://www.tpgi.com/color-contrast-checker/) – Skrivbordsapp med färgplockare
-- [WebAIM Contrast Checker](https://webaim.org/resources/contrastchecker/) – Webb-baserad med omedelbar återkoppling
-- [Stark](https://www.getstark.co/) – Designplugin för Figma, Sketch, Adobe XD
-- [Accessible Colors](https://accessible-colors.com/) – Hitta tillgängliga färgpaletter
+| Texttyp | WCAG AA (Minsta) | WCAG AAA (Förhöjd) |
+|-----------|-------------------|---------------------|
+| **Normal text** (under 18 pt) | kontrastförhållande 4,5:1 | kontrastförhållande 7:1 |
+| **Stor text** (18 pt eller större, eller 14 pt eller större i fetstil) | kontrastförhållande 3:1 | kontrastförhållande 4,5:1 |
+| **Gränssnittskomponenter** (knappar, formulärkanter) | kontrastförhållande 3:1 | kontrastförhållande 3:1 |
 
-✅ **Skapa bättre färgpaletter**: Börja med dina varumärkesfärger och använd kontrastkontroller för att skapa tillgängliga variationer. Dokumentera dessa som dina tillgängliga färgtokens i designsystemet.
+**Viktiga testverktyg:**
+- [Colour Contrast Analyser](https://www.tpgi.com/color-contrast-checker/) – datorprogram med färgväljare
+- [WebAIM Contrast Checker](https://webaim.org/resources/contrastchecker/) – webbaserat med omedelbar återkoppling
+- [Stark](https://www.getstark.co/) – designverktygsplugin för Figma, Sketch och Adobe XD
+- [Accessible Colors](https://accessible-colors.com/) – hitta tillgängliga färgpaletter
 
-### Omfattande tillgänglighetsrevision
+✅ **Skapa bättre färgpaletter**: Börja med dina varumärkesfärger och använd kontrastkontroller för att skapa tillgängliga varianter. Dokumentera dem som tillgängliga färgtoken i designsystemet.
 
-Den mest effektiva tillgänglighetstestningen kombinerar flera metoder. Inget enskilt verktyg fångar allt, så skapa en testvana med olika metoder för att säkerställa heltäckande analys.
+### Omfattande tillgänglighetsgranskning
 
-**Webbläsarbaserad testning (inbyggd i DevTools):**
-- **Chrome/Edge**: Lighthouse accessibility audit + Accessibility-panel
-- **Firefox**: Accessibility Inspector med detaljerad trädvy
-- **Safari**: Audit-flik i Web Inspector med VoiceOver-simulering
+Den effektivaste tillgänglighetstestningen kombinerar flera metoder. Inget enskilt verktyg hittar allt, så genom att skapa en testningsrutin med olika metoder får du en grundlig täckning.
+
+**Webbläsarbaserad testning (inbyggt i DevTools):**
+- **Chrome/Edge**: Tillgänglighetsgranskning med Lighthouse + tillgänglighetspanel
+- **Firefox**: Tillgänglighetsinspektör med detaljerad trädvy
+- **Safari**: Granskningsfliken i Web Inspector med VoiceOver-simulering
 
 **Professionella testtillägg:**
-- [axe DevTools](https://www.deque.com/axe/devtools/) – Industriell standard för automatisk testning
-- [WAVE](https://wave.webaim.org/extension/) – Visuell återkoppling med felmarkeringar
-- [Accessibility Insights](https://accessibilityinsights.io/) – Microsofts omfattande testsuite
+- [axe DevTools](https://www.deque.com/axe/devtools/) – branschstandard för automatiserad testning
+- [WAVE](https://wave.webaim.org/extension/) – visuell återkoppling med markerade fel
+- [Accessibility Insights](https://accessibilityinsights.io/) – Microsofts omfattande testsvit
 
-**Kommando-rads- och CI/CD-integration:**
+**Kommandorad och CI/CD-integration:**
 - [axe-core](https://github.com/dequelabs/axe-core) – JavaScript-bibliotek för automatiserad testning
-- [Pa11y](https://pa11y.org/) – Kommandoradsverktyg för tillgänglighetstestning
-- [Lighthouse CI](https://github.com/GoogleChrome/lighthouse-ci) – Automatiserad tillgänglighetspoäng
+- [Pa11y](https://pa11y.org/) – verktyg för tillgänglighetstestning från kommandoraden
+- [Lighthouse CI](https://github.com/GoogleChrome/lighthouse-ci) – automatiserad tillgänglighetspoängsättning
 
-> 🎯 **Testmål**: Sikta på en Lighthouse-tillgänglighetspoäng på 95+ som din baslinje. Kom ihåg att automatiska verktyg bara hittar cirka 30–40 % av tillgänglighetsproblemen – manuell testning är fortfarande väsentlig!
+> 🎯 **Testningsmål**: Sikta på minst 95 poäng i tillgänglighet i Lighthouse som grundnivå. Kom ihåg att automatiserade verktyg bara hittar omkring 30–40 % av tillgänglighetsproblemen – manuella tester är fortfarande avgörande!
 
-### 🧠 **Testfärdigheter: Redo att hitta problem?**
+### 🧠 **Testa dina kunskaper: redo att hitta problem?**
 
 **Låt oss se hur du känner inför tillgänglighetstestning:**
-- Vilken testmetod verkar mest tillgänglig för dig just nu?
-- Kan du tänka dig att använda bara tangentbord för navigering en hel dag?
-- Vad är ett tillgänglighetshinder du personligen upplevt online?
+- Vilken testmetod känns mest lättillgänglig för dig just nu?
+- Kan du föreställa dig att använda enbart tangentbordet under en hel dag?
+- Vilket tillgänglighetshinder har du själv upplevt på nätet?
 
 ```mermaid
-pie title "Tillgänglighetsproblem fångade av olika metoder"
-    "Automatiserade verktyg" : 35
-    "Manuell testning" : 40
-    "Användarfeedback" : 25
+pie title "Accessibility Issues Caught by Different Methods"
+    "Automated Tools" : 35
+    "Manual Testing" : 40
+    "User Feedback" : 25
 ```
-> **Självförtroendeboost**: Professionella tillgänglighetstestare använder denna exakta kombination av metoder. Du lär dig industristandardpraxis!
 
-## Bygg tillgänglighet från grunden
+> **Uppmuntran**: Professionella tillgänglighetstestare använder exakt den här kombinationen av metoder. Du lär dig branschstandardiserade arbetssätt!
 
-Nyckeln till framgång med tillgänglighet är att bygga in det i grunden från dag ett. Jag vet att det är frestande att tänka ”jag lägger till tillgänglighet senare,” men det är som att försöka lägga till en ramp till ett hus efter att det redan är byggt. Möjligt? Ja. Enkelt? Inte riktigt.
+## Bygg in tillgänglighet från grunden
 
-Tänk på tillgänglighet som att planera ett hus – det är mycket lättare att inkludera rullstolstillgång i dina initiala arkitektplaner än att anpassa allt i efterhand.
+Nyckeln till framgång med tillgänglighet är att bygga in den i grunden redan från första dagen. Jag vet att det är frestande att tänka ”jag lägger till tillgänglighet senare”, men det är som att försöka bygga en ramp till ett hus efter att det redan är färdigbyggt. Går det? Ja. Är det enkelt? Inte direkt.
 
-### P-O-U-R-principerna: Din tillgänglighetsgrund
+Tänk på tillgänglighet som när man planerar ett hus – det är mycket enklare att ta med rullstolsanpassning i de ursprungliga arkitektritningarna än att bygga om allt senare.
 
-Web Content Accessibility Guidelines (WCAG) bygger på fyra grundläggande principer som bildar förkortningen POUR. Oroa dig inte – detta är inte tråkiga akademiska begrepp! De är praktiska riktlinjer för att skapa innehåll som fungerar för alla.
+### POUR-principerna: grunden för tillgänglighet
 
-När du väl bekantar dig med POUR blir tillgänglighetsbeslut mycket mer intuitiva. Det är som en mental checklista som vägleder dina designval. Låt oss bryta ner det:
+Riktlinjerna för tillgängligt webbinnehåll (WCAG) bygger på fyra grundläggande principer som tillsammans bildar POUR. Oroa dig inte – det här är inga torra akademiska begrepp! De är praktiska riktlinjer för att skapa innehåll som fungerar för alla.
+
+När du väl förstår POUR blir beslut om tillgänglighet mycket mer intuitiva. Det är som att ha en mental checklista som vägleder dina designval. Låt oss gå igenom dem:
 
 ```mermaid
 flowchart LR
-    A[🔍 UPPFATTBAR<br/>Kan användare uppfatta det?] --> B[🎮 ANVÄNDBAR<br/>Kan användare använda det?]
-    B --> C[📖 FÖRSTÅELIG<br/>Kan användare förstå det?]
-    C --> D[💪 ROBUST<br/>Fungerar det överallt?]
+    A[🔍 PERCEIVABLE<br/>Can users sense it?] --> B[🎮 OPERABLE<br/>Can users use it?]
+    B --> C[📖 UNDERSTANDABLE<br/>Can users get it?]
+    C --> D[💪 ROBUST<br/>Does it work everywhere?]
     
-    A1[Alternativ text<br/>Bildtexter<br/>Kontrast] --> A
-    B1[Tangentbordsåtkomst<br/>Inga anfall<br/>Tidsgränser] --> B
-    C1[Klar språkbruk<br/>Förutsägbar<br/>Felhjälp] --> C
-    D1[Giltig kod<br/>Kompatibel<br/>Framtidssäker] --> D
+    A1[Alt text<br/>Captions<br/>Contrast] --> A
+    B1[Keyboard access<br/>No seizures<br/>Time limits] --> B
+    C1[Clear language<br/>Predictable<br/>Error help] --> C
+    D1[Valid code<br/>Compatible<br/>Future-proof] --> D
     
     style A fill:#e1f5fe
     style B fill:#e8f5e8
     style C fill:#fff3e0
     style D fill:#f3e5f5
 ```
-**🔍 Perceivable (Uppfattbart)**: Information måste kunna presenteras på sätt som användare kan uppfatta via sina tillgängliga sinnen
 
-- Ge textalternativ för icke-textinnehåll (bilder, videor, ljud)
-- Säkerställ tillräcklig färgkontrast för all text och UI-komponenter
-- Erbjud undertexter och transkript för multimediainnehåll
-- Designa innehåll som fungerar när det förstoras upp till 200 %
-- Använd flera sensoriska egenskaper (inte bara färg) för att förmedla information
+**🔍 Möjlig att uppfatta**: Information måste presenteras på sätt som användarna kan uppfatta med de sinnen de har tillgång till
 
-**🎮 Operable (Han­terbart)**: Alla gränssnittskomponenter måste kunna hanteras via tillgängliga inmatningsmetoder
+- Tillhandahåll textalternativ för innehåll som inte är text (bilder, videor, ljud)
+- Säkerställ tillräcklig färgkontrast för all text och alla gränssnittskomponenter
+- Erbjud undertexter och transkriptioner för multimediainnehåll
+- Utforma innehåll som fortsätter att fungera när det förstoras upp till 200 %
+- Använd flera olika sinnesintryck (inte bara färg) för att förmedla information
 
-- Gör all funktionalitet tillgänglig via tangentbordsnavigering
-- Ge användare tillräckligt med tid att läsa och interagera med innehåll
-- Undvik innehåll som orsakar anfall eller vestibulära störningar
-- Hjälp användare navigera effektivt med klar struktur och landmärken
-- Säkerställ att interaktiva element har tillräckligt stora målytor (minst 44px)
+**🎮 Hanterbar**: Alla gränssnittskomponenter måste kunna hanteras med tillgängliga inmatningsmetoder
 
-**📖 Understandable (Förståeligt)**: Information och gränssnittets funktion måste vara tydligt och begripligt
+- Gör alla funktioner tillgängliga via tangentbordsnavigering
+- Ge användarna tillräckligt med tid för att läsa och interagera med innehållet
+- Undvik innehåll som orsakar epileptiska anfall eller balansrubbningar
+- Hjälp användarna att navigera effektivt med tydlig struktur och landmärken
+- Se till att interaktiva element har tillräckligt stora träffytor (minst 44 px)
 
-- Använd klart, enkelt språk som är anpassat för din målgrupp
-- Säkerställ att innehållet visas och fungerar på förutsägbara, konsekventa sätt
-- Ge tydliga instruktioner och felmeddelanden vid användarinmatning
-- Hjälp användare att förstå och rätta till fel i formulär
-- Organisera innehållet med logisk läsordning och informationshierarki
+**📖 Begriplig**: Information och användning av gränssnittet måste vara tydliga och begripliga
 
-**💪 Robust (Robust)**: Innehåll måste fungera pålitligt över olika teknologier och hjälpmedel
+- Använd ett tydligt och enkelt språk som passar målgruppen
+- Se till att innehållet visas och fungerar på förutsägbara och konsekventa sätt
+- Ge tydliga instruktioner och felmeddelanden för användarinmatning
+- Hjälp användarna att förstå och rätta till misstag i formulär
+- Ordna innehållet med en logisk läsordning och informationshierarki
+
+**💪 Robust**: Innehållet måste fungera tillförlitligt med olika tekniker och hjälpmedel
 
 - **Använd giltig, semantisk HTML som grund**
-- **Säkra kompatibilitet med nuvarande och framtida hjälpmedelsteknologier**
-- **Följ webbstandarder och bästa praxis för markering**
-- **Testa i olika webbläsare, enheter och hjälpmedel**
-- **Strukturera innehållet så att det försämras gradvis när avancerade funktioner inte stöds**
+- **Säkerställ kompatibilitet med nuvarande och framtida hjälpmedelstekniker**
+- **Följ webbstandarder och vedertagna metoder för uppmärkning**
+- **Testa med olika webbläsare, enheter och hjälpmedel**
+- **Strukturera innehållet så att det fungerar även när avancerade funktioner inte stöds**
 
-### 🎯 **POUR-principernas Kontroll: Att Göra Det Hållbart**
+### 🎯 **Testa POUR-principerna: befäst kunskapen**
 
-**Snabb reflektion över grunderna:**
-- Kan du tänka dig en webbplatsfunktion som bryter mot varje POUR-princip?
+**Kort reflektion över grunderna:**
+- Kan du komma på en webbplatsfunktion som brister mot var och en av POUR-principerna?
 - Vilken princip känns mest naturlig för dig som utvecklare?
-- Hur kan dessa principer förbättra designen för alla, inte bara för personer med funktionsnedsättningar?
+- Hur skulle de här principerna kunna förbättra designen för alla, inte bara användare med funktionsnedsättning?
 
 ```mermaid
 quadrantChart
-    title POUR Principer Påverkan Matris
-    x-axis Låg Ansträngning --> Hög Ansträngning
-    y-axis Låg Påverkan --> Hög Påverkan
-    quadrant-1 Snabba Vinster
-    quadrant-2 Stora Projekt
-    quadrant-3 Överväg Senare
-    quadrant-4 Strategiskt Fokus
+    title POUR Principles Impact Matrix
+    x-axis Low Effort --> High Effort
+    y-axis Low Impact --> High Impact
+    quadrant-1 Quick Wins
+    quadrant-2 Major Projects
+    quadrant-3 Consider Later
+    quadrant-4 Strategic Focus
     
     Alt Text: [0.2, 0.9]
     Color Contrast: [0.3, 0.8]
@@ -292,24 +297,25 @@ quadrantChart
     ARIA Complex: [0.8, 0.7]
     Screen Reader Testing: [0.7, 0.6]
 ```
-> **Kom ihåg**: Börja med förbättringar som har stor effekt men kräver lite arbete. Semantisk HTML och alt-text ger dig den största tillgänglighetsboostern med minst ansträngning!
 
-## Skapa Tillgänglig Visuell Design
+> **Kom ihåg**: Börja med förbättringar som ger stor effekt och kräver liten insats. Semantisk HTML och alternativtext ger dig störst tillgänglighetslyft för minst arbete!
 
-Bra visuell design och tillgänglighet går hand i hand. När du designar med tillgänglighet i åtanke upptäcker du ofta att dessa begränsningar leder till renare, mer eleganta lösningar som gagnar alla användare.
+## Skapa tillgänglig visuell design
 
-Låt oss utforska hur man skapar visuellt tilltalande designer som fungerar för alla, oavsett deras visuella förmågor eller under vilka förhållanden de ser ditt innehåll.
+God visuell design och tillgänglighet går hand i hand. När du utformar med tillgänglighet i åtanke upptäcker du ofta att dessa begränsningar leder till renare och elegantare lösningar som är till nytta för alla användare.
 
-### Färg och strategier för visuell tillgänglighet
+Låt oss utforska hur du skapar visuellt tilltalande design som fungerar för alla, oavsett synförmåga eller under vilka förhållanden innehållet visas.
 
-Färg är ett kraftfullt kommunikationsmedel, men det bör aldrig vara det enda sättet du förmedlar viktig information. Att designa bortom färg skapar mer robusta, inkluderande upplevelser som fungerar i fler situationer.
+### Strategier för färg och visuell tillgänglighet
 
-**Designa för skillnader i färgseende:**
+Färg är ett kraftfullt kommunikationsmedel, men den bör aldrig vara det enda sättet du förmedlar viktig information på. När du utformar utöver färg skapar du mer robusta och inkluderande upplevelser som fungerar i fler situationer.
 
-Ungefär 8 % av män och 0,5 % av kvinnor har någon form av färgseendedifferentiering (ofta kallat "färgblindhet"). De vanligaste typerna är:
-- **Deuteranopi**: Svårighet att skilja rött från grönt
-- **Protanopi**: Rött framstår som mer dämpat
-- **Tritanopi**: Svårighet med blått och gult (ovanligt)
+**Utforma för skillnader i färgseende:**
+
+Cirka 8 % av män och 0,5 % av kvinnor har någon form av skillnad i färgseendet (ofta kallat ”färgblindhet”). De vanligaste typerna är:
+- **Deuteranopi**: Svårt att skilja mellan rött och grönt
+- **Protanopi**: Rött uppfattas som mörkare
+- **Tritanopi**: Svårt att skilja mellan blått och gult (ovanligt)
 
 **Inkluderande färgstrategier:**
 
@@ -338,19 +344,19 @@ Ungefär 8 % av män och 0,5 % av kvinnor har någon form av färgseendedifferen
 }
 ```
 
-**Bortom grundläggande kontrastkrav:**
-- Testa dina färgval med simulatorer för färgblindhet
+**Utöver grundläggande kontrastkrav:**
+- Testa dina färgval med färgblindhetssimulatorer
 - Använd mönster, texturer eller former tillsammans med färgkodning
-- Säkerställ att interaktiva tillstånd förblir urskiljbara utan färg
-- Tänk på hur din design ser ut i högkontrastläge
+- Se till att interaktiva lägen går att skilja åt även utan färg
+- Fundera på hur designen ser ut i läget för hög kontrast
 
-✅ **Testa din färgtillgänglighet**: Använd verktyg som [Coblis](https://www.color-blindness.com/coblis-color-blindness-simulator/) för att se hur din webbplats ser ut för användare med olika typer av färgseende.
+✅ **Testa färgtillgängligheten**: Använd verktyg som [Coblis](https://www.color-blindness.com/coblis-color-blindness-simulator/) för att se hur webbplatsen ser ut för användare med olika typer av färgseende.
 
 ### Fokusindikatorer och interaktionsdesign
 
-Fokusindikatorer är den digitala motsvarigheten till en markör—de visar för tangentbordsanvändare var de befinner sig på sidan. Väl designade fokusindikatorer förbättrar upplevelsen för alla genom att göra interaktioner tydliga och förutsägbara.
+Fokusindikatorer är den digitala motsvarigheten till en markör – de visar tangentbordsanvändare var på sidan de befinner sig. Väl utformade fokusindikatorer förbättrar upplevelsen för alla genom att göra interaktioner tydliga och förutsägbara.
 
-**Moderna bästa praxis för fokusindikatorer:**
+**Bästa praxis för moderna fokusindikatorer:**
 
 ```css
 /* Enhanced focus styles that work across browsers */
@@ -380,35 +386,35 @@ button:focus:not(:focus-visible) {
 ```
 
 **Krav på fokusindikatorer:**
-- **Synlighet**: Ska ha minst 3:1 kontrastförhållande mot omgivande element
-- **Bredd**: Minst 2px tjock runt hela elementet
-- **Beständighet**: Bör förbli synlig tills fokus flyttas någon annanstans
-- **Särskiljning**: Måste vara visuellt annorlunda än andra UI-tillstånd
+- **Synlighet**: Måste ha ett kontrastförhållande på minst 3:1 mot omgivande element
+- **Bredd**: Minst 2 px tjock runt hela elementet
+- **Varaktighet**: Bör förbli synlig tills fokus flyttas någon annanstans
+- **Särskiljning**: Måste visuellt skilja sig från andra användargränssnittslägen
 
-> 💡 **Designtips**: Bra fokusindikatorer använder ofta en kombination av kontur, box-skugga och färgändringar för att säkerställa synlighet över olika bakgrunder och kontexter.
+> 💡 **Designtips**: Bra fokusindikatorer använder ofta en kombination av kontur, box-shadow och färgändringar för att vara synliga mot olika bakgrunder och i olika sammanhang.
 
-✅ **Granska fokusindikatorer**: Tabba igenom din webbplats och notera vilka element som har tydliga fokusindikatorer. Är några svåra att se eller saknas helt?
+✅ **Granska fokusindikatorer**: Tabba dig igenom webbplatsen och notera vilka element som har tydliga fokusindikatorer. Är några svåra att se eller saknas de helt?
 
-### Semantisk HTML: Grunden för tillgänglighet
+### Semantisk HTML: tillgänglighetens grund
 
-Semantisk HTML är som att ge hjälpmedel ett GPS-system för din webbplats. När du använder rätt HTML-element för deras avsedda syfte ger du i princip skärmläsare, tangentbord och andra verktyg en detaljerad karta som hjälper användare att navigera effektivt.
+Semantisk HTML är som att ge hjälpmedel ett GPS-system för webbplatsen. När du använder rätt HTML-element för deras avsedda syfte ger du i praktiken skärmläsare, tangentbord och andra verktyg en detaljerad vägledning som hjälper användarna att navigera effektivt.
 
-Här är en liknelse som verkligen fastnade för mig: semantisk HTML är skillnaden mellan ett välorganiserat bibliotek med tydliga kategorier och hjälpsamma skyltar versus ett lager där böcker är slumpmässigt utspridda. Båda ställena har samma böcker, men i vilket skulle du helst leta efter något? Precis!
+Här är en liknelse som verkligen fick poletten att trilla ner för mig: semantisk HTML är skillnaden mellan ett välorganiserat bibliotek med tydliga kategorier och hjälpsamma skyltar och ett lager där böcker ligger huller om buller. Båda platserna har samma böcker, men var skulle du helst försöka hitta något? Precis!
 
 ```mermaid
 flowchart TD
-    A[🏠 HTML-dokument] --> B[📰 sidhuvud]
-    A --> C[🧭 navigering]
-    A --> D[📄 huvud]
-    A --> E[📋 sidfot]
+    A[🏠 HTML Document] --> B[📰 header]
+    A --> C[🧭 nav]
+    A --> D[📄 main]
+    A --> E[📋 footer]
     
-    B --> B1[h1: Webbplatsnamn<br/>Logotyp & varumärke]
-    C --> C1[ul: Navigering<br/>Primära länkar]
-    D --> D1[artikel: Innehåll<br/>sektion: Underavsnitt]
-    D --> D2[aside: Sidospalt<br/>Relaterat innehåll]
-    E --> E1[nav: Sidfotslänkar<br/>Copyright-information]
+    B --> B1[h1: Site Name<br/>Logo & branding]
+    C --> C1[ul: Navigation<br/>Primary links]
+    D --> D1[article: Content<br/>section: Subsections]
+    D --> D2[aside: Sidebar<br/>Related content]
+    E --> E1[nav: Footer links<br/>Copyright info]
     
-    D1 --> D1a[h1: Sidtitel<br/>h2: Huvudsektioner<br/>h3: Underavsnitt]
+    D1 --> D1a[h1: Page title<br/>h2: Major sections<br/>h3: Subsections]
     
     style A fill:#e3f2fd
     style B fill:#e8f5e8
@@ -416,7 +422,8 @@ flowchart TD
     style D fill:#f3e5f5
     style E fill:#e0f2f1
 ```
-**Byggstenar för tillgänglig sidstruktur:**
+
+**Byggstenar för en tillgänglig sidstruktur:**
 
 ```html
 <!-- Landmark elements provide page navigation structure -->
@@ -471,62 +478,63 @@ flowchart TD
 </footer>
 ```
 
-**Varför semantisk HTML förändrar tillgängligheten:**
+**Därför förändrar semantisk HTML tillgängligheten:**
 
-| Semantiskt Element | Syfte | Fördel för Skärmläsare |
-|--------------------|--------|------------------------|
-| `<header>`         | Sid- eller sektionshuvud | "Banner landmark" - snabb navigering till toppen |
-| `<nav>`            | Navigeringslänkar | "Navigation landmark" - lista över navigeringssektioner |
-| `<main>`           | Huvudinnehåll på sidan | "Main landmark" - hoppa direkt till innehållet |
-| `<article>`        | Självständigt innehåll | Markerar artikelgränser |
-| `<section>`        | Tematiska innehållsgrupper | Ger innehållsstruktur |
-| `<aside>`          | Relaterat sidinnehåll | "Complementary landmark" |
-| `<footer>`         | Sid- eller sektionsfot | "Contentinfo landmark" |
+| Semantiskt element | Syfte | Fördel för skärmläsare |
+|------------------|---------|----------------------|
+| `<header>` | Sid- eller sektionsrubrik | ”Banner-landmärke” – snabb navigering till sidans början |
+| `<nav>` | Navigeringslänkar | ”Navigeringslandmärke” – lista över navigeringsavsnitt |
+| `<main>` | Sidans huvudinnehåll | ”Huvudlandmärke” – hoppa direkt till innehållet |
+| `<article>` | Fristående innehåll | Meddelar artikelns gränser |
+| `<section>` | Tematiska innehållsgrupper | Ger innehållet struktur |
+| `<aside>` | Relaterat innehåll i sidofält | ”Kompletterande landmärke” |
+| `<footer>` | Sid- eller sektionssidfot | ”Innehållsinformationslandmärke” |
 
-**Superkrafter för skärmläsare med semantisk HTML:**
-- **Landmark-navigering**: Hoppa snabbt mellan stora sidsektioner
-- **Rubriköversikter**: Skapa en innehållsförteckning baserat på din rubrikstruktur
-- **Elementlistor**: Skapa listor med alla länkar, knappar eller formulärkontroller
-- **Kontextmedvetenhet**: Förstå relationer mellan innehållssektioner
+**Skärmläsarens superkrafter med semantisk HTML:**
+- **Navigering mellan landmärken**: Hoppa direkt mellan större sidavsnitt
+- **Rubriköversikter**: Skapa en innehållsförteckning utifrån rubrikstrukturen
+- **Elementlistor**: Skapa listor över alla länkar, knappar eller formulärkontroller
+- **Kontextmedvetenhet**: Förstå sambanden mellan innehållsavsnitt
 
-> 🎯 **Snabb test**: Prova att navigera din webbplats med en skärmläsare med hjälp av landmark-genvägar (D för landmark, H för rubrik, K för länk i NVDA/JAWS). Är navigeringen logisk?
+> 🎯 **Snabbtest**: Prova att navigera på webbplatsen med en skärmläsare och genvägar för landmärken (D för landmärke, H för rubrik, K för länk i NVDA/JAWS). Är navigeringen begriplig?
 
-### 🏗️ **Kontroll av Semantisk HTML-mästerskap: Bygga Starka Grunder**
+### 🏗️ **Testa dina kunskaper om semantisk HTML: bygg en stabil grund**
 
-**Låt oss utvärdera din semantiska förståelse:**
-- Kan du identifiera landmarks på en webbsida bara genom att titta på HTML?
+**Låt oss utvärdera dina kunskaper om semantik:**
+- Kan du identifiera landmärkena på en webbsida bara genom att titta på HTML-koden?
 - Hur skulle du förklara skillnaden mellan `<section>` och `<div>` för en vän?
-- Vad är det första du skulle kolla om en skärmläsaranvändare rapporterade navigationsproblem?
+- Vad är det första du skulle kontrollera om en skärmläsaranvändare rapporterade navigeringsproblem?
 
 ```mermaid
 stateDiagram-v2
-    [*] --> UnsementicHTML: div-soppa
-    UnsementicHTML --> SemanticHTML: Lägg till landmärken
-    SemanticHTML --> AccessibleHTML: Testa med AT
-    AccessibleHTML --> [*]: Användarsuccé!
+    [*] --> UnsementicHTML: div soup
+    UnsementicHTML --> SemanticHTML: Add landmarks
+    SemanticHTML --> AccessibleHTML: Test with AT
+    AccessibleHTML --> [*]: User success!
     
     note right of UnsementicHTML
-        Skärmläsare förlorade
-        Tangentbordsnavigering trasig
+        Screen readers lost
+        Keyboard nav broken
     end note
     
     note right of AccessibleHTML
-        Tydlig navigering
-        Effektiv bläddring
+        Clear navigation
+        Efficient browsing
     end note
 ```
-> **Proffstips**: Bra semantisk HTML löser ungefär 70 % av tillgänglighetsproblem automatiskt. Bemästra denna grund så är du väl på väg!
 
-✅ **Granska din semantiska struktur**: Använd Tillgänglighetspanelen i webbläsarens DevTools för att visa tillgänglighetsträdet och säkerställ att ditt markup skapar en logisk struktur.
+> **Experttips**: Bra semantisk HTML löser omkring 70 % av tillgänglighetsproblemen automatiskt. Bemästra den här grunden, så har du kommit långt!
 
-### Rubrikhierarki: Skapa en logisk innehållsöversikt
+✅ **Granska din semantiska struktur**: Använd tillgänglighetspanelen i webbläsarens DevTools för att visa tillgänglighetsträdet och se till att uppmärkningen skapar en logisk struktur.
 
-Rubriker är absolut avgörande för tillgängligt innehåll—de är som ryggraden som håller allt samman. Skärmläsaranvändare förlitar sig mycket på rubriker för att förstå och navigera i ditt innehåll. Tänk på det som att tillhandahålla en innehållsförteckning för din sida.
+### Rubrikhierarki: skapa en logisk innehållsöversikt
+
+Rubriker är helt avgörande för tillgängligt innehåll – de är som ryggraden som håller allt samman. Skärmläsaranvändare förlitar sig i hög grad på rubriker för att förstå och navigera i innehållet. Se det som att du tillhandahåller en innehållsförteckning för sidan.
 
 **Här är den gyllene regeln för rubriker:**
-Hoppa aldrig över nivåer. Gå alltid logiskt från `<h1>` till `<h2>` till `<h3>`, och så vidare. Kommer du ihåg att göra dispositioner i skolan? Det är samma princip—du skulle ju inte hoppa från "I. Huvudpunkt" direkt till "C. Underunderpunkt" utan "A. Underpunkt" emellan, eller hur?
+Hoppa aldrig över nivåer. Gå alltid logiskt vidare från `<h1>` till `<h2>` till `<h3>`, och så vidare. Kommer du ihåg när ni gjorde dispositioner i skolan? Det är precis samma princip – du skulle väl inte hoppa från ”I. Huvudpoäng” direkt till ”C. Underpunkt till underpunkt” utan att ha med ”A. Underpunkt” emellan?
 
-**Exempel på perfekt rubrikstruktur:**
+**Exempel på en perfekt rubrikstruktur:**
 
 ```html
 <!-- ✅ Excellent: Logical, hierarchical progression -->
@@ -566,31 +574,31 @@ Hoppa aldrig över nivåer. Gå alltid logiskt från `<h1>` till `<h2>` till `<h
 ```
 
 **Bästa praxis för rubriker:**
-- **Endast en `<h1>` per sida**: Vanligtvis sidans huvudtitel eller primära innehållsrubrik
-- **Logisk progression**: Hoppa aldrig över nivåer (h1 → h2 → h3, inte h1 → h3)
-- **Beskrivande innehåll**: Gör rubriker meningsfulla även om de läses ur kontext
-- **Visuell formatering med CSS**: Använd CSS för utseende, HTML-nivåer för struktur
+- **En `<h1>` per sida**: Vanligtvis sidans huvudtitel eller den primära innehållsrubriken
+- **Logisk ordningsföljd**: Hoppa aldrig över nivåer (h1 → h2 → h3, inte h1 → h3)
+- **Beskrivande innehåll**: Se till att rubrikerna är meningsfulla även när de läses utan sammanhang
+- **Visuell utformning med CSS**: Använd CSS för utseendet och HTML-nivåer för strukturen
 
-**Statistik om skärmläsarnas navigering:**
-- 68 % av skärmläsaranvändare navigerar med rubriker ([WebAIM Survey](https://webaim.org/projects/screenreadersurvey9/#finding))
-- Användare förväntar sig att hitta en logisk rubriköversikt
-- Rubriker är det snabbaste sättet att förstå sidstrukturen
+**Statistik om skärmläsarnavigering:**
+- 68 % av skärmläsaranvändarna navigerar med rubriker ([WebAIM-undersökning](https://webaim.org/projects/screenreadersurvey9/#finding))
+- Användare förväntar sig en logisk rubriköversikt
+- Rubriker är det snabbaste sättet att förstå sidans struktur
 
-> 💡 **Profftips**: Använd webbläsartillägg som "HeadingsMap" för att visualisera din rubrikstruktur. Den ska läsas som en välorganiserad innehållsförteckning.
+> 💡 **Proffstips**: Använd webbläsartillägg som ”HeadingsMap” för att visualisera rubrikstrukturen. Den bör fungera som en välorganiserad innehållsförteckning.
 
-✅ **Testa din rubrikstruktur**: Använd en skärmläsares rubriknavigering (H-tangenten i NVDA) för att hoppa mellan rubrikerna. Berättar progressionen historien om ditt innehåll logiskt?
+✅ **Testa rubrikstrukturen**: Använd skärmläsarens rubriknavigering (H-tangenten i NVDA) för att hoppa mellan rubrikerna. Förmedlar ordningsföljden innehållet på ett logiskt sätt?
 
 ### Avancerade tekniker för visuell tillgänglighet
 
-Utöver grunder som kontrast och färg finns det sofistikerade metoder som hjälper till att skapa verkligen inkluderande visuella upplevelser. Dessa metoder säkerställer att ditt innehåll fungerar under olika visningsförhållanden och med hjälpmedel.
+Utöver grunderna om kontrast och färg finns det avancerade tekniker som hjälper dig att skapa verkligt inkluderande visuella upplevelser. Metoderna ser till att innehållet fungerar under olika visningsförhållanden och med olika hjälpmedel.
 
-**Väsentliga strategier för visuell kommunikation:**
+**Viktiga strategier för visuell kommunikation:**
 
-- **Multimodal återkoppling**: Kombinera visuella, textbaserade och ibland ljudsignaler
-- **Progressiv avslöjning**: Presentera information i hanterbara delar
-- **Konsekventa interaktionsmönster**: Använd välbekanta UI-konventioner
-- **Responsiv typografi**: Skala text lämpligt över olika enheter
-- **Laddnings- och felmeddelanden**: Ge tydlig återkoppling för alla användarhandlingar
+- **Återkoppling i flera former**: Kombinera visuella, textuella och ibland ljudbaserade signaler
+- **Stegvis informationsvisning**: Presentera information i lättsmälta delar
+- **Konsekventa interaktionsmönster**: Använd välbekanta konventioner för användargränssnitt
+- **Responsiv typografi**: Anpassa textstorleken efter olika enheter
+- **Laddnings- och feltillstånd**: Ge tydlig återkoppling på alla användaråtgärder
 
 **CSS-verktyg för förbättrad tillgänglighet:**
 
@@ -648,43 +656,43 @@ Utöver grunder som kontrast och färg finns det sofistikerade metoder som hjäl
 }
 ```
 
-> 🎯 **Tillgänglighetsmönster**: "skip link" är viktig för tangentbordsanvändare. Den bör vara det första fokuserbara elementet på din sida och hoppa direkt till huvudinnehållet.
+> 🎯 **Tillgänglighetsmönster**: En ”hoppa över”-länk är viktig för tangentbordsanvändare. Den bör vara det första fokuserbara elementet på sidan och hoppa direkt till huvudinnehållet.
 
-✅ **Implementera hoppnavigering**: Lägg till skip links på dina sidor och testa dem genom att trycka på Tab så snart sidan laddats. De ska synas och låta dig hoppa till huvudinnehållet.
+✅ **Inför navigering för att hoppa över innehåll**: Lägg till hoppa över-länkar på sidorna och testa dem genom att trycka på Tab så snart sidan har lästs in. Länkarna ska visas och göra det möjligt att hoppa till huvudinnehållet.
 
-## Skapa Meningsfull Länktext
+## Skriv meningsfull länktext
 
-Länkar är i princip webben motorvägar, men dåligt skriven länktext är som vägskyltar som bara säger "Plats" istället för "Stadskärnan Chicago." Inte särskilt hjälpsamt, eller hur?
+Länkar är i princip webbens motorvägar, men dåligt formulerad länktext är som vägskyltar där det bara står ”Plats” i stället för ”Centrala Chicago”. Inte särskilt hjälpsamt, eller hur?
 
-Här är något som verkligen förvånade mig när jag först lärde mig det: skärmläsare kan extrahera alla länkar från en sida och visa dem som en stor lista. Föreställ dig att någon ger dig en katalog över varje länk på din sida. Skulle varje länk vara begriplig på egen hand? Det är testet din länktext måste klara!
+Här är något som verkligen överraskade mig när jag först fick veta det: skärmläsare kan hämta alla länkar från en sida och visa dem som en enda lång lista. Föreställ dig att någon gav dig en katalog med varje länk på sidan. Skulle var och en vara begriplig på egen hand? Det är det test som länktexten måste klara!
 
-### Förstå navigationsmönster för länkar
+### Förstå mönster för länknavigering
 
-Skärmläsare erbjuder kraftfulla navigeringsfunktioner för länkar som bygger på välskriven länktext:
+Skärmläsare erbjuder kraftfulla funktioner för länknavigering som bygger på välformulerad länktext:
 
-**Metoder för länk-navigering:**
-- **Sekventiell läsning**: Länkar läses i kontext som en del av innehållets flöde
-- **Generering av länklister**: Alla sidans länkar sammanställs i en sökbar katalog
-- **Snabbnavigering**: Hoppa mellan länkar med tangentbordsgenvägar (K i NVDA)
-- **Sökmöjlighet**: Hitta specifika länkar genom att skriva deltext
+**Metoder för länknavigering:**
+- **Sekventiell läsning**: Länkar läses i sitt sammanhang som en del av innehållets flöde
+- **Skapa länklistor**: Alla länkar på sidan samlas i en sökbar katalog
+- **Snabbnavigering**: Hoppa mellan länkar med hjälp av kortkommandon (K i NVDA)
+- **Sökfunktion**: Hitta specifika länkar genom att skriva en del av texten
 
-**Varför kontext är viktigt:**
-När skärmläsaranvändare genererar en länkliste, ser de något som detta:
-- "Ladda ner rapport"
-- "Läs mer"
-- "Klicka här"
-- "Integritetspolicy"
-- "Klicka här"
+**Därför är sammanhang viktigt:**
+När skärmläsaranvändare skapar en länklista ser de något i stil med det här:
+- ”Hämta rapporten”
+- ”Läs mer”
+- ”Klicka här”
+- ”Integritetspolicy”
+- ”Klicka här”
 
-Endast två av dessa länkar ger användbar information när de läses ur kontext!
+Endast två av de här länkarna ger användbar information när de läses utan sammanhang!
 
-> 📊 **Användarpåverkan**: Skärmläsaranvändare skannar länklistor för att snabbt förstå sidans innehåll. Generisk länktext tvingar dem att navigera tillbaka till varje länks kontext, vilket avsevärt saktar ner deras surfupplevelse.
+> 📊 **Påverkan på användarna**: Skärmläsaranvändare skannar länklistor för att snabbt förstå sidans innehåll. Generisk länktext tvingar dem att gå tillbaka till sammanhanget för varje länk, vilket gör surfupplevelsen betydligt långsammare.
 
 ### Vanliga misstag med länktext att undvika
 
-Att förstå vad som inte fungerar hjälper dig att känna igen och åtgärda tillgänglighetsproblem i befintligt innehåll.
+När du förstår vad som inte fungerar blir det lättare att känna igen och åtgärda tillgänglighetsproblem i befintligt innehåll.
 
-**❌ Generisk länktext som inte ger kontext:**
+**❌ Generisk länktext utan sammanhang:**
 
 ```html
 <!-- Meaningless when read from a link list -->
@@ -710,17 +718,17 @@ Att förstå vad som inte fungerar hjälper dig att känna igen och åtgärda ti
 <a href="/contact">Go</a> | <a href="/about">See</a> | <a href="/help">View</a>
 ```
 
-**Varför dessa mönster misslyckas:**
-- **"Klicka här"** säger ingenting om länkmålet
-- **"Läs mer"** som upprepas flera gånger skapar förvirring
+**Därför fungerar de här mönstren inte:**
+- **"Klicka här"** säger inte användarna något om målet
+- **"Läs mer"** upprepat flera gånger skapar förvirring
 - **Råa URL:er** är svåra för skärmläsare att uttala tydligt
-- **Enstaka ord** som "Gå" eller "Se" saknar beskrivande kontext
+- **Enstaka ord** som ”Gå” eller ”Se” saknar beskrivande sammanhang
 
-### Skriva utmärkt länktext
+### Skriv utmärkt länktext
 
-Beskrivande länktext gynnar alla—seende användare kan snabbt skanna länkar och skärmläsaranvändare förstår direkt vart länken leder.
+Beskrivande länktext är till nytta för alla – seende användare kan snabbt skanna länkarna och skärmläsaranvändare förstår målen direkt.
 
-**✅ Klara, beskrivande exempel på länktext:**
+**✅ Exempel på tydlig och beskrivande länktext:**
 
 ```html
 <!-- Descriptive text that explains the destination -->
@@ -748,17 +756,17 @@ Beskrivande länktext gynnar alla—seende användare kan snabbt skanna länkar 
 ```
 
 **Bästa praxis för länktext:**
-- **Var specifik**: "Ladda ner kvartalsrapporten" istället för bara "Ladda ner"
-- **Inkludera filtyp och storlek**: "(PDF, 1,2 MB)" för nedladdningsbara filer
-- **Ange om länkar öppnas externt**: "(öppnas i nytt fönster)" när det är lämpligt
-- **Använd aktivt språk**: "Kontakta oss" istället för "Kontaktsida"
+- **Var specifik**: "”Hämta kvartalsrapporten” jämfört med ”Hämta”
+- **Ange filtyp och storlek**: "(PDF, 1,2 MB)” för filer som kan hämtas
+- **Ange om länkar öppnas externt**: "(öppnas i ett nytt fönster)” när det är lämpligt
+- **Använd ett aktivt språk**: "”Kontakta oss” jämfört med ”Kontaktsida”
 - **Håll det kortfattat**: Sikta på 2–8 ord när det är möjligt
 
-### Avancerade mönster för länkarnas tillgänglighet
+### Avancerade mönster för länktillgänglighet
 
-Ibland kräver visuella designbegränsningar eller tekniska krav speciella lösningar. Här är sofistikerade tekniker för vanliga utmanande scenarier:
+Ibland kräver visuell design eller tekniska krav särskilda lösningar. Här är avancerade tekniker för vanliga utmanande situationer:
 
-**Använda ARIA för förbättrad kontext:**
+**Använd ARIA för att ge mer sammanhang:**
 
 ```html
 <!-- When button text must be short but needs more context -->
@@ -778,7 +786,7 @@ Ibland kräver visuella designbegränsningar eller tekniska krav speciella lösn
 <p id="sustainability-summary">Detailed breakdown of our 2024 environmental goals and achievements</p>
 ```
 
-**Angivelse av filtyper och externa mål:**
+**Ange filtyper och externa mål:**
 
 ```html
 <!-- Method 1: Include information in visible link text -->
@@ -827,50 +835,50 @@ Ibland kräver visuella designbegränsningar eller tekniska krav speciella lösn
 }
 ```
 
-> ⚠️ **Viktigt**: När du använder `target="_blank"` måste du alltid informera användare om att länken öppnas i ett nytt fönster eller flik. Oförutsedda navigationsändringar kan vara desorienterande.
+> ⚠️ **Viktigt**: När du använder `target="_blank"`, informera alltid användarna om att länken öppnas i ett nytt fönster eller en ny flik. Oväntade navigeringsändringar kan vara förvirrande.
 
-✅ **Testa din länk-kontekst**: Använd din webbläsares utvecklarverktyg för att generera en lista med alla länkar på din sida. Kan du förstå syftet med varje länk utan någon omgivande kontext?
+✅ **Testa länksammanhanget**: Använd webbläsarens utvecklarverktyg för att skapa en lista över alla länkar på sidan. Kan du förstå syftet med varje länk utan något omgivande sammanhang?
 
-## ARIA: Superladda HTML Tillgänglighet
+## ARIA: ta HTML-tillgängligheten till nästa nivå
 
-[Accessible Rich Internet Applications (ARIA)](https://developer.mozilla.org/docs/Web/Accessibility/ARIA) är som en universell översättare mellan dina komplexa webbapplikationer och hjälpmedel. När HTML ensam inte kan uttrycka allt dina interaktiva komponenter gör fyller ARIA i dessa luckor.
+[Tillgängliga, avancerade internetapplikationer (ARIA)](https://developer.mozilla.org/docs/Web/Accessibility/ARIA) är som en universell översättare mellan komplexa webbapplikationer och hjälpmedel. När enbart HTML inte kan uttrycka allt som dina interaktiva komponenter gör kliver ARIA in och fyller luckorna.
 
-Jag tycker om att tänka på ARIA som hjälpsamma anteckningar i din HTML—ungefär som scenanvisningar i ett manus som hjälper skådespelare att förstå sina roller och relationer.
+Jag brukar tänka på ARIA som hjälpsamma anteckningar som läggs till i HTML – ungefär som scenanvisningar i ett manus som hjälper skådespelarna att förstå sina roller och relationer.
 
-**Här är den viktigaste regeln om ARIA**: Använd alltid semantisk HTML först, lägg sedan till ARIA för att förbättra den. Tänk på ARIA som krydda, inte huvudrätten. Det ska förtydliga och förbättra din HTML-struktur, aldrig ersätta den. Få grunden rätt först!
+**Här är den viktigaste regeln för ARIA**: Använd alltid semantisk HTML först och lägg sedan till ARIA för att förbättra den. Se ARIA som krydda, inte som huvudrätt. Den ska förtydliga och förbättra HTML-strukturen, aldrig ersätta den. Börja med att få grunden rätt!
 
-### Strategisk ARIA-implementering
+### Strategisk användning av ARIA
 
-ARIA är kraftfullt, men med kraft kommer ansvar. Felaktig ARIA kan göra tillgängligheten sämre än ingen ARIA alls. Här är när och hur du använder det effektivt:
+ARIA är kraftfullt, men med stor kraft följer stort ansvar. Felaktig ARIA kan försämra tillgängligheten jämfört med att inte använda ARIA alls. Här är när och hur du använder det effektivt:
 
-**✅ Använd ARIA när:**
-- Du skapar egna interaktiva widgetar (t.ex. accordions, flikar, karuseller)
-- Du bygger dynamiskt innehåll som förändras utan att sidan laddas om
-- Du ger extra kontext för komplexa UI-relationer
-- Du indikerar laddningstillstånd eller levande uppdateringar av innehåll
-- Du skapar app-liknande gränssnitt med anpassade kontroller
+**✅ Använd ARIA när du:**
+- skapar anpassade interaktiva komponenter (dragspel, flikar, karuseller)
+- bygger dynamiskt innehåll som ändras utan att sidan läses in på nytt
+- ger ytterligare sammanhang för komplexa relationer i användargränssnittet
+- anger laddningstillstånd eller uppdateringar av dynamiskt innehåll
+- skapar applika gränssnitt med anpassade kontroller
 
 **❌ Undvik ARIA när:**
-- Standard HTML-element redan ger nödvändig semantik
-- Du är osäker på hur du implementerar det korrekt
-- Det dubblar information som redan ges av semantisk HTML
-- Du inte har testat med faktiska hjälpmedel
+- vanliga HTML-element redan har den semantik som behövs
+- du är osäker på hur det ska implementeras korrekt
+- det upprepar information som redan finns i semantisk HTML
+- du inte har testat med verkliga hjälpmedel
 
-> 🎯 **ARIA:s gyllene regel**: "Ändra inte semantik om du inte absolut måste, säkerställ alltid tangentbordstillgänglighet och testa med riktiga hjälpmedel."
+> 🎯 **ARIAs gyllene regel**: "Ändra inte semantiken om du inte absolut måste, se alltid till att tangentbordsnavigering fungerar och testa med riktiga hjälpmedel.”
 
-**De fem kategorierna av ARIA:**
+**ARIAs fem kategorier:**
 
 1. **Roller**: Vad är det här elementet? (`button`, `tab`, `dialog`)
-2. **Egenskaper**: Vilka är dess funktioner? (`aria-required`, `aria-haspopup`)
-3. **Tillstånd**: Vad är dess aktuella tillstånd? (`aria-expanded`, `aria-checked`)
-4. **Landmärken**: Var är det i sidans struktur? (`banner`, `navigation`, `main`)
-5. **Live regioner**: Hur ska ändringar meddelas? (`aria-live`, `aria-atomic`)
+2. **Egenskaper**: Vilka funktioner har det? (`aria-required`, `aria-haspopup`)
+3. **Tillstånd**: Vilket tillstånd befinner det sig i? (`aria-expanded`, `aria-checked`)
+4. **Landmärken**: Var finns det i sidans struktur? (`banner`, `navigation`, `main`)
+5. **Live-regioner**: Hur ska ändringar meddelas? (`aria-live`, `aria-atomic`)
 
 ### Viktiga ARIA-mönster för moderna webbappar
 
-Dessa mönster löser de vanligaste tillgänglighetsutmaningarna i interaktiva webbapplikationer:
+De här mönstren löser de vanligaste tillgänglighetsutmaningarna i interaktiva webbapplikationer:
 
-**Namnge och beskriv element:**
+**Namnge och beskriva element:**
 
 ```html
 <!-- aria-label: Provides accessible name when visible text isn't sufficient -->
@@ -894,7 +902,7 @@ Dessa mönster löser de vanligaste tillgänglighetsutmaningarna i interaktiva w
 </div>
 ```
 
-**Live regioner för dynamiskt innehåll:**
+**Live-regioner för dynamiskt innehåll:**
 
 ```html
 <!-- Polite announcements (don't interrupt current speech) -->
@@ -916,7 +924,7 @@ Dessa mönster löser de vanligaste tillgänglighetsutmaningarna i interaktiva w
 </div>
 ```
 
-**Exempel på interaktiv widget (ackordion):**
+**Exempel på interaktiv widget (dragspel):**
 
 ```html
 <div class="accordion">
@@ -938,39 +946,39 @@ Dessa mönster löser de vanligaste tillgänglighetsutmaningarna i interaktiva w
 ```
 
 ```javascript
-// JavaScript för att hantera accordion-tillstånd
+// JavaScript to manage accordion state
 function toggleAccordion(trigger) {
   const panel = document.getElementById(trigger.getAttribute('aria-controls'));
   const isExpanded = trigger.getAttribute('aria-expanded') === 'true';
   
-  // Växla tillstånd
+  // Toggle states
   trigger.setAttribute('aria-expanded', !isExpanded);
   panel.hidden = isExpanded;
   
-  // Meddela ändring till skärmläsare
+  // Announce change to screen readers
   const status = document.getElementById('status-updates');
   status.textContent = isExpanded ? 'Section collapsed' : 'Section expanded';
 }
 ```
 
-### Bästa praxis för ARIA-implementering
+### Bästa praxis för ARIA-implementation
 
-ARIA är kraftfullt men kräver noggrann implementering. Att följa dessa riktlinjer hjälper till att säkerställa att din ARIA förbättrar snarare än försvårar tillgängligheten:
+ARIA är kraftfullt men kräver noggrann implementering. Följ de här riktlinjerna för att säkerställa att ARIA förbättrar tillgängligheten i stället för att försämra den:
 
-**🛡️ Kärnprinciper:**
+**🛡️ Grundprinciper:**
 
 ```mermaid
 flowchart TD
-    A[🚀 Börja med semantisk HTML] --> B{Ger HTML den nödvändiga semantiken?}
-    B -->|Ja| C[✅ Använd endast HTML]
-    B -->|Nej| D[Överväg ARIA-förbättring]
-    D --> E{Kan du uppnå det med enklare medel?}
-    E -->|Ja| F[🔄 Förenkla tillvägagångssätt]
-    E -->|Nej| G[📝 Implementera ARIA noggrant]
-    G --> H[🧪 Testa med verkliga AT]
-    H --> I{Fungerar som förväntat?}
-    I -->|Nej| J[🔧 Felsök och fixa]
-    I -->|Ja| K[✅ Framgång!]
+    A[🚀 Start with semantic HTML] --> B{Does HTML provide needed semantics?}
+    B -->|Yes| C[✅ Use HTML only]
+    B -->|No| D[Consider ARIA enhancement]
+    D --> E{Can you achieve it with simpler means?}
+    E -->|Yes| F[🔄 Simplify approach]
+    E -->|No| G[📝 Implement ARIA carefully]
+    G --> H[🧪 Test with real AT]
+    H --> I{Works as expected?}
+    I -->|No| J[🔧 Debug and fix]
+    I -->|Yes| K[✅ Success!]
     J --> H
     F --> C
     
@@ -980,96 +988,99 @@ flowchart TD
     style G fill:#fff3e0
     style H fill:#f3e5f5
 ```
-1. **Semantisk HTML först**: Föredra alltid `<button>` framför `<div role="button">`
-2. **Bryt inte semantik**: Överskriv aldrig befintlig HTML-betydelse (undvik `<h1 role="button">`)
-3. **Behåll tangentbordsåtkomst**: Alla interaktiva ARIA-element måste vara fullt tangentbordsåtkomliga
-4. **Testa med riktiga användare**: ARIA-stöd varierar mycket mellan hjälpmedelsteknologier
-5. **Börja enkelt**: Komplexa ARIA-implementationer har större sannolikhet att innehålla fel
+
+1. **Semantisk HTML i första hand**: Föredra alltid `<button>` framför `<div role="button">`
+2. **Förstör inte semantiken**: Åsidosätt aldrig den befintliga betydelsen i HTML (undvik `<h1 role="button">`)
+3. **Säkerställ tangentbordstillgänglighet**: Alla interaktiva ARIA-element måste vara fullt tillgängliga via tangentbord
+4. **Testa med verkliga användare**: Stödet för ARIA varierar avsevärt mellan hjälpmedel
+5. **Börja enkelt**: Komplexa ARIA-implementationer löper större risk att innehålla fel
 
 **🔍 Testflöde:**
 
 ```mermaid
 graph TD
-    A[Skriv ARIA-kod] --> B[Validera HTML]
-    B --> C[Testa med bara tangentbord]
-    C --> D[Testa med skärmläsare]
-    D --> E[Testa i olika webbläsare]
-    E --> F{Problem hittade?}
-    F -->|Ja| G[Åtgärda och testa igen]
-    F -->|Nej| H[Implementering klar]
+    A[Write ARIA code] --> B[Validate HTML]
+    B --> C[Test with keyboard only]
+    C --> D[Test with screen reader]
+    D --> E[Test across browsers]
+    E --> F{Issues found?}
+    F -->|Yes| G[Fix and re-test]
+    F -->|No| H[Implementation complete]
     G --> B
 ```
+
 **🚫 Vanliga ARIA-misstag att undvika:**
 
-- **Motstridig information**: Motsäg inte HTML-semantik
-- **Överkommentering**: För mycket ARIA-information överväldigar användare
-- **Statisk ARIA**: Glöm inte uppdatera ARIA-tillstånd när innehållet ändras
-- **Otestade implementationer**: ARIA som fungerar i teorin men inte i praktiken
-- **Saknad tangentbordsstöd**: ARIA-roller utan motsvarande tangentbordsinteraktioner
+- **Motstridig information**: Motsäg inte HTML-semantiken
+- **Överdriven etikettering**: För mycket ARIA-information överväldigar användarna
+- **Statisk ARIA**: Glöm inte att uppdatera ARIA-tillstånd när innehållet ändras
+- **Otestade implementationer**: ARIA som fungerar i teorin men misslyckas i praktiken
+- **Bristande tangentbordsstöd**: ARIA-roller utan motsvarande tangentbordsinteraktioner
 
-> 💡 **Testresurser**: Använd verktyg som [accessibility-checker](https://www.npmjs.com/package/accessibility-checker) för automatiserad ARIA-validering, men testa alltid med riktiga skärmläsare för att få hela upplevelsen.
+> 💡 **Testresurser**: Använd verktyg som IBMs [tillgänglighetskontroll](https://github.com/IBMa/equal-access) för automatisk validering av ARIA, men testa alltid med riktiga skärmläsare för att få en fullständig bild av upplevelsen.
 
-### 🎭 **ARIA-färdighetstest: Redo för komplexa interaktioner?**
+### 🎭 **Test av ARIA-kunskaper: redo för komplexa interaktioner??**
 
-**Bedöm din ARIA-självförtroende:**
-- När skulle du välja ARIA istället för semantisk HTML? (Tips: nästan aldrig!)
+**Utvärdera hur säker du är på ARIA:**
+- När skulle du välja ARIA framför semantisk HTML? (Tips: nästan aldrig!)
 - Kan du förklara varför `<div role="button">` vanligtvis är sämre än `<button>`?
-- Vad är det viktigaste att komma ihåg om ARIA-testning?
+- Vad är viktigast att komma ihåg när du testar ARIA?
 
 ```mermaid
-pie title "Vanliga ARIA-användningsmönster"
-    "Etiketter & Beskrivningar" : 40
-    "Levande regioner" : 25
-    "Widgettillstånd" : 20
-    "Komplexa kontroller" : 15
+pie title "Common ARIA Usage Patterns"
+    "Labels & Descriptions" : 40
+    "Live Regions" : 25
+    "Widget States" : 20
+    "Complex Controls" : 15
 ```
-> **Viktig insikt**: Det mesta av ARIA-användningen är för namngivning och beskrivning av element. Komplexa widgetmönster är mycket ovanligare än du kanske tror!
 
-✅ **Lär av experter**: Studera [ARIA Authoring Practices Guide](https://w3c.github.io/aria-practices/) för beprövade mönster och implementationer av komplexa interaktiva widgets.
+> **Viktig insikt**: Det mesta av ARIA-användningen handlar om att namnge och beskriva element. Komplexa widgetmönster är mycket ovanligare än du kanske tror!
 
-## Göra bilder och media tillgängliga
+✅ **Lär av experterna**: Studera [ARIA Authoring Practices Guide](https://w3c.github.io/aria-practices/) för beprövade mönster och implementationer av komplexa interaktiva widgetar.
 
-Visuellt och ljudinnehåll är viktiga delar av moderna webbupplevelser, men de kan skapa barriärer om de inte implementeras på ett genomtänkt sätt. Målet är att säkerställa att informationen och den känslomässiga påverkan av ditt media når alla användare. När du behärskar det blir det andra natur.
+## Gör bilder och media tillgängliga
 
-Olika typer av media kräver olika tillgänglighetsmetoder. Det är som att laga mat – du skulle inte behandla en känslig fisk på samma sätt som en stadig biff. Att förstå dessa skillnader hjälper dig att välja rätt lösning för varje situation.
+Visuellt och auditivt innehåll är viktiga delar av moderna webbupplevelser, men kan skapa hinder om det inte implementeras genomtänkt. Målet är att se till att informationen och den känslomässiga effekten i ditt medieinnehåll når alla användare. När du väl har fått kläm på det blir det naturligt.
 
-### Strategisk bildtillgänglighet
+Olika typer av media kräver olika tillvägagångssätt för tillgänglighet. Det är som matlagning – du skulle inte behandla en fin fisk på samma sätt som en rejäl biff. Om du förstår skillnaderna kan du välja rätt lösning för varje situation.
 
-Varje bild på din webbplats har ett syfte. Att förstå detta syfte hjälper dig att skriva bättre alternativtext och skapa mer inkluderande upplevelser.
+### Strategisk tillgänglighet för bilder
 
-**De fyra typerna av bilder och deras strategier för alt-text:**
+Varje bild på din webbplats fyller en funktion. Om du förstår funktionen kan du skriva bättre alternativtexter och skapa mer inkluderande upplevelser.
 
-**Informativa bilder** - förmedlar viktig information:  
+**De fyra bildtyperna och strategier för alternativtext:**
+
+**Informativa bilder** – förmedlar viktig information:
 ```html
-<img src="../../../../translated_images/sv/chart.31c7eb0eb5c4450d.png" alt="Sales increased 25% from Q1 to Q2 2024">
+<img src="chart.png" alt="Sales increased 25% from Q1 to Q2 2024">
 ```
-  
-**Dekorativa bilder** - rent visuella utan informationsvärde:  
+
+**Dekorativa bilder** – rent visuella, utan informationsvärde:
 ```html
-<img src="../../../../translated_images/sv/decorative-border.b2f3c4d6634fb79d.png" alt="" role="presentation">
+<img src="decorative-border.png" alt="" role="presentation">
 ```
-  
-**Funktionella bilder** - fungerar som knappar eller kontroller:  
+
+**Funktionella bilder** – fungerar som knappar eller kontroller:
 ```html
 <button>
   <img src="search-icon.svg" alt="Search">
 </button>
 ```
-  
-**Komplexa bilder** - diagram, scheman, informationsgrafik:  
+
+**Komplexa bilder** – diagram, illustrationer, infografik:
 ```html
-<img src="../../../../translated_images/sv/complex-chart.c831f461a363b446.png" alt="Quarterly sales data" aria-describedby="chart-description">
+<img src="complex-chart.png" alt="Quarterly sales data" aria-describedby="chart-description">
 <div id="chart-description">
   <p>Detailed description: Sales data shows a steady increase across all quarters...</p>
 </div>
 ```
-  
-### Video- och ljudtillgänglighet
 
-**Video krav:**  
-- **Bildtexter**: Textversion av talat innehåll och ljudeffekter  
-- **Ljudbeskrivningar**: Beskrivning av visuella element för blinda användare  
-- **Transkript**: Fullständig textversion av allt ljud- och bildinnehåll  
+### Tillgänglighet för video och ljud
+
+**Krav för video:**
+- **Undertexter**: Textversion av talat innehåll och ljudeffekter
+- **Ljudbeskrivningar**: Berättarröst som beskriver visuella element för blinda användare
+- **Transkriptioner**: Fullständig textversion av allt ljud- och bildinnehåll
 
 ```html
 <video controls>
@@ -1078,47 +1089,47 @@ Varje bild på din webbplats har ett syfte. Att förstå detta syfte hjälper di
   <track kind="descriptions" src="descriptions.vtt" srclang="en" label="Audio descriptions">
 </video>
 ```
-  
-**Ljudkrav:**  
-- **Transkript**: Textversion av allt talat innehåll  
-- **Visuella indikatorer**: För endast ljudinnehåll, ge visuella signaler  
+
+**Krav för ljud:**
+- **Transkriptioner**: Textversion av allt talat innehåll
+- **Visuella indikatorer**: Ge visuella signaler för innehåll som bara består av ljud
 
 ### Moderna bildtekniker
 
-**Använda CSS för dekorativa bilder:**  
+**Använda CSS för dekorativa bilder:**
 ```css
 .hero-section {
   background-image: url('decorative-hero.jpg');
   /* Decorative images in CSS don't need alt text */
 }
 ```
-  
-**Responsiva bilder med tillgänglighet:**  
+
+**Responsiva bilder med tillgänglighetsstöd:**
 ```html
 <picture>
   <source media="(min-width: 800px)" srcset="large-chart.png">
   <source media="(min-width: 400px)" srcset="medium-chart.png">
-  <img src="../../../../translated_images/sv/small-chart.c50c7b1bbcce43d8.png" alt="Website traffic increased 40% after accessibility improvements">
+  <img src="small-chart.png" alt="Website traffic increased 40% after accessibility improvements">
 </picture>
 ```
-  
-✅ **Testa bildtillgänglighet**: Använd en skärmläsare för att navigera en sida med bilder. Får du tillräckligt med information för att förstå innehållet?
 
-## Tangentbordsnavigering och fokus-hantering
+✅ **Testa bilders tillgänglighet**: Använd en skärmläsare för att navigera på en sida med bilder. Får du tillräckligt med information för att förstå innehållet?
 
-Många användare navigerar på webben enbart med tangentbordet. Detta inkluderar personer med rörelsehinder, kraftanvändare som tycker att tangentbord är snabbare än mus, och alla vars mus slutat fungera. Att se till att din webbplats fungerar bra med tangentbordsinmatning är avgörande och gör ofta din webbplats effektivare för alla.
+## Tangentbordsnavigering och fokushantering
+
+Många användare navigerar på webben helt och hållet med tangentbordet. Det gäller bland annat personer med motoriska funktionsnedsättningar, vana användare som tycker att tangentbord är snabbare än mus och alla vars mus har slutat fungera. Det är viktigt att se till att webbplatsen fungerar bra med tangentbordet, och det gör den ofta effektivare för alla.
 
 ```mermaid
 flowchart LR
-    A[⌨️ Tangentbordsnavigering] --> B[Tabbordning]
-    A --> C[Fokusindikatorer]
-    A --> D[Hopplänkar]
-    A --> E[Tangentbordsgenvägar]
+    A[⌨️ Keyboard Navigation] --> B[Tab Order]
+    A --> C[Focus Indicators]
+    A --> D[Skip Links]
+    A --> E[Keyboard Shortcuts]
     
-    B --> B1[Logisk sekvens<br/>Alla interaktiva element<br/>Inga tabb-fällor]
-    C --> C1[Synliga konturer<br/>Hög kontrast<br/>Tydliga gränser]
-    D --> D1[Hoppa till huvud<br/>Hoppa till navigering<br/>Förbi upprepningar]
-    E --> E1[Escape för att stänga<br/>Enter för att aktivera<br/>Pilar i grupper]
+    B --> B1[Logical sequence<br/>All interactive elements<br/>No tab traps]
+    C --> C1[Visible outlines<br/>High contrast<br/>Clear boundaries]
+    D --> D1[Skip to main<br/>Skip to nav<br/>Bypass repetitive]
+    E --> E1[Escape to close<br/>Enter to activate<br/>Arrows in groups]
     
     style A fill:#e3f2fd
     style B fill:#e8f5e8
@@ -1126,19 +1137,20 @@ flowchart LR
     style D fill:#f3e5f5
     style E fill:#e0f2f1
 ```
-### Viktiga tangentbordsnavigeringsmönster
 
-**Standard tangentbordsinteraktioner:**  
-- **Tab**: Flytta fokus framåt mellan interaktiva element  
-- **Shift + Tab**: Flytta fokus bakåt  
-- **Enter**: Aktivera knappar och länkar  
-- **Mellanslag**: Aktivera knappar, markera kryssrutor  
-- **Piltangenter**: Navigera inom komponentgrupper (radioknappar, menyer)  
-- **Escape**: Stäng modala fönster, dropdowns, eller avbryt operationer  
+### Viktiga mönster för tangentbordsnavigering
 
-### Bästa praxis för fokus-hantering
+**Vanliga tangentbordsinteraktioner:**
+- **Tabb**: Flytta fokus framåt mellan interaktiva element
+- **Skift + Tabb**: Flytta fokus bakåt
+- **Retur**: Aktivera knappar och länkar
+- **Mellanslag**: Aktivera knappar och markera kryssrutor
+- **Piltangenter**: Navigera inom komponentgrupper (alternativknappar, menyer)
+- **Escape**: Stäng modaler och rullgardinsmenyer eller avbryt åtgärder
 
-**Synliga fokusindikatorer:**  
+### Bästa praxis för fokushantering
+
+**Synliga fokusindikatorer:**
 ```css
 /* Ensure focus is always visible */
 button:focus-visible {
@@ -1151,8 +1163,8 @@ button:focus-visible {
   box-shadow: 0 0 0 3px rgba(74, 144, 164, 0.5);
 }
 ```
-  
-**Hopplänkar för effektiv navigation:**  
+
+**Hopplänkar för effektiv navigering:**
 ```html
 <a href="#main-content" class="skip-link">Skip to main content</a>
 <a href="#navigation" class="skip-link">Skip to navigation</a>
@@ -1164,8 +1176,8 @@ button:focus-visible {
   <!-- main content -->
 </main>
 ```
-  
-**Korrekt tabbordning:**  
+
+**Korrekt tabbordning:**
 ```html
 <!-- Use semantic HTML for natural tab order -->
 <form>
@@ -1178,13 +1190,13 @@ button:focus-visible {
   <button type="submit" tabindex="0">Submit</button>
 </form>
 ```
-  
-### Fokusfångst i modalfönster
 
-När man öppnar modala dialoger bör fokus hållas inom den modalen:
+### Fokuslåsning i modaler
+
+När modala dialogrutor öppnas ska fokus hållas kvar i modalen:
 
 ```javascript
-// Modern implementation av fokusfälla
+// Modern focus trap implementation
 function trapFocus(element) {
   const focusableElements = element.querySelectorAll(
     'button, [href], input, select, textarea, [tabindex]:not([tabindex="-1"])'
@@ -1209,20 +1221,20 @@ function trapFocus(element) {
     }
   });
   
-  // Fokusera första elementet när modalen öppnas
+  // Focus first element when modal opens
   firstElement.focus();
 }
 ```
-  
-✅ **Testa tangentbordsnavigering**: Försök navigera din webbplats endast med Tab-tangenten. Kan du nå alla interaktiva element? Är fokusordningen logisk? Är fokusindikatorerna tydligt synliga?
 
-## Formulärtillgänglighet
+✅ **Testa tangentbordsnavigering**: Försök navigera på webbplatsen med bara Tabb-tangenten. Kan du nå alla interaktiva element? Är fokusordningen logisk? Är fokusindikatorerna tydligt synliga?
 
-Formulär är kritiska för användarinteraktion och behöver särskild uppmärksamhet gällande tillgänglighet.
+## Tillgängliga formulär
 
-### Etikett- och formulärkontrollkoppling
+Formulär är avgörande för användarinteraktion och kräver särskild uppmärksamhet när det gäller tillgänglighet.
 
-**Varje formulärkontroll behöver en etikett:**  
+### Koppla etiketter till formulärkontroller
+
+**Varje formulärkontroll behöver en etikett:**
 ```html
 <!-- Explicit labeling (preferred) -->
 <label for="username">Username:</label>
@@ -1237,10 +1249,10 @@ Formulär är kritiska för användarinteraktion och behöver särskild uppmärk
 <!-- Using aria-label when visual label isn't desired -->
 <input type="search" aria-label="Search products" placeholder="Search...">
 ```
-  
+
 ### Felhantering och validering
 
-**Tillgängliga felmeddelanden:**  
+**Tillgängliga felmeddelanden:**
 ```html
 <label for="email">Email Address:</label>
 <input type="email" id="email" name="email" 
@@ -1250,16 +1262,16 @@ Formulär är kritiska för användarinteraktion och behöver särskild uppmärk
   Please enter a valid email address
 </div>
 ```
-  
-**Bästa praxis för formulärvalidering:**  
-- Använd `aria-invalid` för att indikera ogiltiga fält  
-- Tillhandahåll tydliga, specifika felmeddelanden  
-- Använd `role="alert"` för viktiga felmeddelanden  
-- Visa fel både direkt och vid forminskickning  
 
-### Fältset och gruppering
+**Bästa praxis för formulärvalidering:**
+- Använd `aria-invalid` för att markera ogiltiga fält
+- Ge tydliga och specifika felmeddelanden
+- Använd `role="alert"` för viktiga felmeddelanden
+- Visa fel både direkt och när formuläret skickas in
 
-**Gruppera relaterade formulärkontroller:**  
+### Fieldset och gruppering
+
+**Gruppera relaterade formulärkontroller:**
 ```html
 <fieldset>
   <legend>Shipping Address</legend>
@@ -1279,74 +1291,74 @@ Formulär är kritiska för användarinteraktion och behöver särskild uppmärk
   <label for="contact-phone">Phone</label>
 </fieldset>
 ```
-  
-## Din tillgänglighetsresa: Viktiga insikter
 
-Grattis! Du har just fått grundläggande kunskap för att skapa verkligt inkluderande webbupplevelser. Det är ganska spännande! Webbåtkomlighet handlar inte bara om att bocka av i ruta – det handlar om att förstå de mångfaldiga sätt som människor interagerar med digitalt innehåll och designa för den fantastiska komplexiteten.
+## Din tillgänglighetsresa: viktiga slutsatser
 
-Du är nu en del av en växande gemenskap av utvecklare som förstår att bra design fungerar för alla. Välkommen i klubben!
+Grattis! Du har just fått grundkunskaperna för att skapa verkligt inkluderande webbupplevelser. Det här är riktigt spännande! Webbtillgänglighet handlar inte bara om att bocka av krav – det handlar om att förstå att människor interagerar med digitalt innehåll på olika sätt och utforma för den fantastiska mångfalden.
 
-**🎯 Din tillgänglighetsverktygslåda innehåller nu:**
+Du är nu en del av en växande grupp utvecklare som förstår att bra design fungerar för alla. Välkommen in i gemenskapen!
 
-| Kärnprincip | Implementation | Påverkan |
-|-------------|----------------|----------|
-| **Semantisk HTML-grund** | Använd rätt HTML-element för deras avsedda syfte | Skärmläsare kan navigera effektivt, tangentbord fungerar automatiskt |
-| **Inkluderande visuell design** | Tillräcklig kontrast, meningsfull färganvändning, synliga fokusindikatorer | Tydligt för alla i alla ljusförhållanden |
-| **Beskrivande innehåll** | Meningsfull länktext, alt-text, rubriker | Användare förstår innehåll utan visuellt sammanhang |
-| **Tangentbordsåtkomst** | Tabbordning, kortkommandon, fokus-hantering | Motorisk tillgänglighet och effektivitet för kraftanvändare |
-| **ARIA-förbättring** | Strategisk användning för att fylla semantiska luckor | Komplexa applikationer fungerar med hjälpmedelsteknologier |
-| **Omfattande testning** | Automatiska verktyg + manuell verifiering + riktiga användartester | Fångar problem innan de påverkar användarna |
+**🎯 Din verktygslåda för tillgänglighet innehåller nu:**
+
+| Grundprincip | Implementering | Effekt |
+|----------------|----------------|---------|
+| **Semantisk HTML som grund** | Använd rätt HTML-element för deras avsedda syfte | Skärmläsare kan navigera effektivt och tangentbord fungerar direkt |
+| **Inkluderande visuell design** | Tillräcklig kontrast, meningsfull färganvändning, synliga fokusindikatorer | Tydligt för alla oavsett ljusförhållanden |
+| **Beskrivande innehåll** | Meningsfull länktext, alternativtext, rubriker | Användarna förstår innehållet utan visuellt sammanhang |
+| **Tangentbordstillgänglighet** | Tabbordning, tangentbordsgenvägar, fokushantering | Tillgänglighet för personer med motoriska funktionsnedsättningar och effektivitet för vana användare |
+| **Förbättringar med ARIA** | Strategisk användning för att fylla semantiska luckor | Komplexa applikationer fungerar med hjälpmedel |
+| **Omfattande testning** | Automatiserade verktyg + manuell kontroll + tester med verkliga användare | Upptäck problem innan de påverkar användarna |
 
 **🚀 Dina nästa steg:**
 
-1. **Bygg in tillgänglighet i ditt arbetsflöde**: Gör testning till en naturlig del av din utvecklingsprocess  
-2. **Lär av riktiga användare**: Sök feedback från personer som använder hjälpmedelsteknologier  
-3. **Håll dig uppdaterad**: Tillgänglighetstekniker utvecklas med ny teknik och standarder  
-4. **Förespråka inkludering**: Dela dina kunskaper och prioritera tillgänglighet i teamet  
+1. **Bygg in tillgänglighet i arbetsflödet**: Gör testning till en naturlig del av utvecklingsprocessen
+2. **Lär av verkliga användare**: Be om synpunkter från personer som använder hjälpmedel
+3. **Håll dig uppdaterad**: Tillgänglighetstekniker utvecklas i takt med ny teknik och nya standarder
+4. **Förespråka inkludering**: Dela med dig av dina kunskaper och gör tillgänglighet till en prioritet för teamet
 
-> 💡 **Kom ihåg**: Begränsningar för tillgänglighet leder ofta till innovativa, eleganta lösningar som gynnar alla. Rampkantningar, textning och röststyrning började alla som tillgänglighetsfunktioner och blev mainstream-förbättringar.
+> 💡 **Kom ihåg**: Tillgänglighetskrav leder ofta till innovativa och eleganta lösningar som gagnar alla. Sänkta trottoarkanter, undertexter och röststyrning började alla som tillgänglighetsfunktioner och blev sedan förbättringar för alla.
 
-**Affärsargumentet är kristallklart**: Tillgängliga webbplatser når fler användare, rankas bättre i sökmotorer, har lägre underhållskostnader och undviker juridiska risker. Men ärligt talat? Den verkliga anledningen att bry sig om tillgänglighet går mycket djupare. Tillgängliga webbplatser förkroppsligar webbens bästa värderingar – öppenhet, inkludering och idén att alla förtjänar lika tillgång till information.
+**Affärsnyttan är glasklar**: Tillgängliga webbplatser når fler användare, rankas högre i sökmotorer, har lägre underhållskostnader och minskar juridiska risker. Men ärligt talat? Det verkliga skälet att bry sig om tillgänglighet går mycket djupare. Tillgängliga webbplatser förkroppsligar webbens bästa värderingar – öppenhet, inkludering och tanken att alla förtjänar lika tillgång till information.
 
-Du är nu redo att bygga det inkluderande webb framtiden. Varje tillgänglig webbplats du skapar gör internet till en mer välkomnande plats för alla. Det är ganska fantastiskt när man tänker på det!
+Nu har du verktygen för att bygga framtidens inkluderande webb. Varje tillgänglig webbplats du skapar gör internet mer välkomnande för alla. Det är faktiskt ganska fantastiskt när man tänker på det!
 
 ## Ytterligare resurser
 
-Fortsätt din tillgänglighetslärande med dessa viktiga resurser:
+Fortsätt din inlärningsresa inom tillgänglighet med dessa viktiga resurser:
 
-**📚 Officiella standarder och riktlinjer:**  
-- [WCAG 2.1-riktlinjer](https://www.w3.org/WAI/WCAG21/quickref/) – Den officiella tillgänglighetsstandarden med snabbreferens  
-- [ARIA Authoring Practices Guide](https://w3c.github.io/aria-practices/) – Omfattande mönster för interaktiva widgets  
-- [WebAIM-riktlinjer](https://webaim.org/) – Praktisk, nybörjarvänlig tillgänglighetsvägledning  
+**📚 Officiella standarder och riktlinjer:**
+- [WCAG 2.1-riktlinjerna](https://www.w3.org/WAI/WCAG21/quickref/) – Den officiella tillgänglighetsstandarden med en snabbguide
+- [ARIA Authoring Practices Guide](https://w3c.github.io/aria-practices/) – Omfattande mönster för interaktiva widgetar
+- [WebAIMs riktlinjer](https://webaim.org/) – Praktisk och nybörjarvänlig vägledning om tillgänglighet
 
-**🛠️ Verktyg och testresurser:**  
-- [axe DevTools](https://www.deque.com/axe/devtools/) – Industri-standard för tillgänglighetstestning  
-- [A11y Project Checklist](https://www.a11yproject.com/checklist/) – Steg-för-steg verifiering av tillgänglighet  
-- [Accessibility Insights](https://accessibilityinsights.io/) – Microsofts omfattande testpaket  
-- [Color Oracle](https://colororacle.org/) – Simulering av färgblindhet för design-testning  
+**🛠️ Verktyg och testresurser:**
+- [axe DevTools](https://www.deque.com/axe/devtools/) – Branschstandard för tillgänglighetstestning
+- [A11y Project Checklist](https://www.a11yproject.com/checklist/) – Stegvis kontroll av tillgänglighet
+- [Accessibility Insights](https://accessibilityinsights.io/) – Microsofts omfattande testpaket
+- [Color Oracle](https://colororacle.org/) – Simulator för färgblindhet vid designtestning
 
-**🎓 Lärande och gemenskap:**  
-- [WebAIM Screen Reader Survey](https://webaim.org/projects/screenreadersurvey9/) – Riktiga användares preferenser och beteenden  
-- [Inclusive Components](https://inclusive-components.design/) – Moderna tillgängliga komponentmönster  
-- [A11y Coffee](https://a11y.coffee/) – Snabba tillgänglighetstips och insikter  
-- [Web Accessibility Initiative (WAI)](https://www.w3.org/WAI/) – W3C:s omfattande tillgänglighetsresurser  
+**🎓 Lärande och gemenskap:**
+- [WebAIMs skärmläsarundersökning](https://webaim.org/projects/screenreadersurvey9/) – Verkliga användares preferenser och beteenden
+- [Inclusive Components](https://inclusive-components.design/) – Moderna mönster för tillgängliga komponenter
+- [A11y Coffee](https://a11y.coffee/) – Snabba tips och insikter om tillgänglighet
+- [Web Accessibility Initiative (WAI)](https://www.w3.org/WAI/) – W3C:s omfattande resurser om tillgänglighet
 
-**🎥 Praktiskt lärande:**  
-- [Accessibility Developer Guide](https://www.accessibility-developer-guide.com/) – Praktisk implementeringsvägledning  
-- [Deque University](https://dequeuniversity.com/) – Professionella tillgänglighetsträningskurser  
+**🎥 Praktiskt lärande:**
+- [Accessibility Developer Guide](https://www.accessibility-developer-guide.com/) – Praktisk vägledning för implementering
+- [Deque University](https://dequeuniversity.com/) – Professionella utbildningskurser i tillgänglighet
 
 ## GitHub Copilot Agent-utmaning 🚀
 
-Använd Agent-läget för att slutföra följande utmaning:
+Använd Agent-läget för att genomföra följande utmaning:
 
-**Beskrivning:** Skapa en tillgänglig modal dialogkomponent som demonstrerar korrekt fokus-hantering, ARIA-attribut och tangentbordsnavigeringsmönster.
+**Beskrivning:** Skapa en tillgänglig modal dialogkomponent som visar korrekt fokushantering, ARIA-attribut och mönster för tangentbordsnavigering.
 
-**Prompt:** Bygg en komplett modal dialogkomponent med HTML, CSS och JavaScript som inkluderar: korrekt fokusfångst, ESC-tangent för att stänga, klick utanför för att stänga, ARIA-attribut för skärmläsare och synliga fokusindikatorer. Modalen ska innehålla ett formulär med korrekta etiketter och felhantering. Säkerställ att komponenten uppfyller WCAG 2.1 AA-standarder.
+**Prompt:** Bygg en komplett modal dialogkomponent med HTML, CSS och JavaScript som innehåller: korrekt fokuslåsning, stängning med ESC-tangenten, stängning genom klick utanför, ARIA-attribut för skärmläsare och synliga fokusindikatorer. Modalen ska innehålla ett formulär med korrekta etiketter och felhantering. Se till att komponenten uppfyller WCAG 2.1 AA.
 
 
 ## 🚀 Utmaning
 
-Ta denna HTML och skriv om den för att vara så tillgänglig som möjligt, med de strategier du lärt dig.
+Ta den här HTML-koden och skriv om den så att den blir så tillgänglig som möjligt med hjälp av strategierna du har lärt dig.
 
 ```html
 <!DOCTYPE html>
@@ -1404,91 +1416,91 @@ Ta denna HTML och skriv om den för att vara så tillgänglig som möjligt, med 
 </html>
 ```
 
-**Viktiga förbättringar som gjorts:**  
-- Lagt till korrekt semantisk HTML-struktur  
-- Fixat rubrikhierarki (enda h1, logisk progression)  
-- Lagt till meningsfull länktext istället för "klicka här"  
-- Inkluderat korrekta ARIA-etiketter för navigering  
-- Lagt till lang-attribut och korrekta metataggar  
-- Använt knapp-element för interaktiva element  
-- Strukturerat sidfotens innehåll med korrekta landmärken  
+**Viktiga förbättringar:**
+- Lade till korrekt semantisk HTML-struktur
+- Rättade till rubrikhierarkin (en enda h1, logisk ordningsföljd)
+- Lade till meningsfull länktext i stället för ”klicka här”
+- Lade till korrekta ARIA-etiketter för navigeringen
+- Lade till lang-attribut och korrekta metataggar
+- Använde button-element för interaktiva element
+- Strukturerade sidfotsinnehållet med korrekta landmärken
 
-## Quiz efter föreläsning  
-[Post-lecture quiz](https://ff-quizzes.netlify.app/web/en/)
+## Kunskapstest efter föreläsningen
+[Kunskapstest efter föreläsningen](https://ff-quizzes.netlify.app/web/quiz/6)
 
-## Genomgång & Självstudier
+## Repetition och självstudier
 
-Många regeringar har lagar gällande tillgänglighetskrav. Läs på om ditt hemlands tillgänglighetslagar. Vad omfattas, och vad gör det inte? Ett exempel är [denna myndighetswebbplats](https://accessibility.blog.gov.uk/).
+Många länder har lagar om tillgänglighetskrav. Läs om tillgänglighetslagstiftningen i ditt hemland. Vad omfattas och vad gör det inte? Ett exempel är [den här myndighetswebbplatsen](https://accessibility.blog.gov.uk/).
 
 ## Uppgift
+ 
+[Analysera en otillgänglig webbplats](assignment.md)
 
-[Analysera en icke-tillgänglig webbplats](assignment.md)
-
-Credits: [Turtle Ipsum](https://github.com/Instrument/semantic-html-sample) av Instrument
+Tack till: [Turtle Ipsum](https://github.com/Instrument/semantic-html-sample) av Instrument
 
 ---
 
-## 🚀 Din tidslinje för tillgänglighetsmästerskap
+## 🚀 Din tidslinje mot mästarnivå i tillgänglighet
 
-### ⚡ **Vad du kan göra på 5 minuter**  
-- [ ] Installera axe DevTools-tillägg i din webbläsare  
-- [ ] Kör en Lighthouse-tillgänglighetsrevision på din favoritwebbplats  
-- [ ] Försök navigera en webbplats endast med Tab-tangenten  
-- [ ] Testa webbläsarens inbyggda skärmläsare (Narrator/VoiceOver)  
+### ⚡ **Det här kan du göra under de närmaste 5 minuterna**
+- [ ] Installera axe DevTools-tillägget i webbläsaren
+- [ ] Kör en tillgänglighetsgranskning med Lighthouse på din favoritwebbplats
+- [ ] Prova att navigera på valfri webbplats med bara Tabb-tangenten
+- [ ] Testa skärmläsaren som är inbyggd i webbläsaren (Narrator/VoiceOver)
 
-### 🎯 **Vad du kan åstadkomma denna timme**  
-- [ ] Genomför quiz efter lektion och reflektera över tillgänglighetsinsikter  
-- [ ] Öva på att skriva meningsfull alt-text för 10 olika bilder  
-- [ ] Granska en webbplats rubrikstruktur med HeadingsMap-tillägget  
-- [ ] Fixa tillgänglighetsproblem som hittats i utmanings-HTML:en  
-- [ ] Testa färgkontrast på ditt nuvarande projekt med WebAIM:s verktyg  
+### 🎯 **Det här kan du hinna med på en timme**
+- [ ] Gör kunskapstestet efter lektionen och fundera över insikterna om tillgänglighet
+- [ ] Öva på att skriva meningsfull alternativtext till 10 olika bilder
+- [ ] Granska en webbplats rubrikstruktur med tillägget HeadingsMap
+- [ ] Åtgärda tillgänglighetsproblem i utmaningens HTML-kod
+- [ ] Testa färgkontrasten i ditt pågående projekt med WebAIMs verktyg
 
-### 📅 **Din veckolånga tillgänglighetsresa**  
-- [ ] Slutför uppgiften att analysera en icke-tillgänglig webbplats  
-- [ ] Sätt upp din utvecklingsmiljö med verktyg för tillgänglighetstestning  
+### 📅 **Din vecka med tillgänglighet**
+- [ ] Gör uppgiften där du analyserar en otillgänglig webbplats
+- [ ] Konfigurera utvecklingsmiljön med verktyg för tillgänglighetstestning
+- [ ] Öva på tangentbordsnavigering på 5 olika komplexa webbplatser
+- [ ] Skapa ett enkelt formulär med korrekta etiketter, felhantering och ARIA
+- [ ] Gå med i en gemenskap för tillgänglighet (A11y Slack, WebAIM-forumet)
+- [ ] Se hur verkliga användare med funktionsnedsättningar navigerar på webbplatser (Det finns bra exempel på YouTube)
 
-- [ ] Öva tangentbordsnavigering på 5 olika komplexa webbplatser
-- [ ] Bygg ett enkelt formulär med korrekta etiketter, felhantering och ARIA
-- [ ] Gå med i en tillgänglighetsgemenskap (A11y Slack, WebAIM forum)
-- [ ] Titta på riktiga användare med funktionsnedsättningar som navigerar på webbplatser (YouTube har fantastiska exempel)
-
-### 🌟 **Din månadslånga förvandling**
-- [ ] Integrera tillgänglighetstestning i din utvecklingsarbetsflöde
-- [ ] Bidra till ett open source-projekt genom att fixa tillgänglighetsproblem
-- [ ] Genomför användbarhetstestning med någon som använder hjälpmedelsteknik
+### 🌟 **Din månadslånga förändring**
+- [ ] Integrera tillgänglighetstestning i utvecklingsflödet
+- [ ] Bidra till ett projekt med öppen källkod genom att åtgärda tillgänglighetsproblem
+- [ ] Genomför användbarhetstester med någon som använder hjälpmedel
 - [ ] Bygg ett tillgängligt komponentbibliotek för ditt team
-- [ ] Förespråka för tillgänglighet på din arbetsplats eller i ditt samhälle
-- [ ] Mentorskap för någon som är ny inom tillgänglighetskoncept
+- [ ] Verka för tillgänglighet på din arbetsplats eller i ditt lokalsamhälle
+- [ ] Var mentor åt någon som är ny inom tillgänglighet
 
-### 🏆 **Slutgiltig tillgänglighetsmästare-incheckning**
+### 🏆 **Avslutande avstämning för tillgänglighetsambassadörer**
 
-**Fira din tillgänglighetsresa:**
+**Fira din resa mot ökad tillgänglighet:**
 - Vad är det mest överraskande du har lärt dig om hur människor använder webben?
-- Vilken tillgänglighetsprincip passar bäst med din utvecklingsstil?
-- Hur har lärandet om tillgänglighet förändrat ditt perspektiv på design?
-- Vilken är den första tillgänglighetsförbättringen du vill göra på ett verkligt projekt?
+- Vilken tillgänglighetsprincip stämmer bäst överens med din utvecklingsstil?
+- Hur har dina kunskaper om tillgänglighet förändrat ditt perspektiv på design?
+- Vilken är den första förbättringen av tillgängligheten du vill göra i ett verkligt projekt?
 
 ```mermaid
 journey
-    title Din Tillgänglighetsförtroendes Utveckling
-    section Idag
-      Överväldigad: 3: Du
-      Nyfiken: 4: Du
-      Motiverad: 5: Du
-    section Denna Vecka
-      Övar: 4: Du
-      Testar: 5: Du
-      Förstår: 5: Du
-    section Nästa Månad
-      Förespråkar: 5: Du
-      Leder: 5: Du
-      Inkluderande som Standard: 5: Du
+    title Your Accessibility Confidence Evolution
+    section Today
+      Overwhelmed: 3: You
+      Curious: 4: You
+      Motivated: 5: You
+    section This Week
+      Practicing: 4: You
+      Testing: 5: You
+      Understanding: 5: You
+    section Next Month
+      Advocating: 5: You
+      Leading: 5: You
+      Inclusive by Default: 5: You
 ```
-> 🌍 **Du är nu en tillgänglighetsmästare!** Du förstår att fantastiska webbupplevelser fungerar för alla, oavsett hur de får tillgång till webben. Varje tillgänglig funktion du bygger gör internet mer inkluderande. Webben behöver utvecklare som du som ser tillgänglighet inte som en begränsning, utan som en möjlighet att skapa bättre upplevelser för alla användare. Välkommen till rörelsen! 🎉
+
+> 🌍 **Du är nu en tillgänglighetsambassadör!** Du förstår att fantastiska webbupplevelser fungerar för alla, oavsett hur de använder webben. Varje tillgänglighetsfunktion du bygger gör internet mer inkluderande. Webben behöver utvecklare som du, som ser tillgänglighet inte som en begränsning utan som en möjlighet att skapa bättre upplevelser för alla användare. Välkommen till rörelsen! 🎉
 
 ---
 
 <!-- CO-OP TRANSLATOR DISCLAIMER START -->
 **Ansvarsfriskrivning**:
-Detta dokument har översatts med hjälp av AI-översättningstjänsten [Co-op Translator](https://github.com/Azure/co-op-translator). Även om vi strävar efter noggrannhet, vänligen notera att automatiska översättningar kan innehålla fel eller brister. Originaldokumentet på dess ursprungliga språk bör betraktas som den auktoritativa källan. För kritisk information rekommenderas professionell mänsklig översättning. Vi ansvarar inte för några missförstånd eller feltolkningar som uppstår till följd av användning av denna översättning.
+Detta dokument har översatts med hjälp av AI-översättningstjänsten [Co-op Translator](https://github.com/Azure/co-op-translator). Även om vi strävar efter noggrannhet, var vänlig notera att automatiska översättningar kan innehålla fel eller brister. Det ursprungliga dokumentet på dess modersmål bör betraktas som den auktoritativa källan. För kritisk information rekommenderas professionell mänsklig översättning. Vi ansvarar inte för några missförstånd eller feltolkningar som uppstår till följd av användningen av denna översättning.
 <!-- CO-OP TRANSLATOR DISCLAIMER END -->

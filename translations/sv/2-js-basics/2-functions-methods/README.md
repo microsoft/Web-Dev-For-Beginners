@@ -1,96 +1,98 @@
-# JavaScript-grunder: Metoder och Funktioner
+# Grunderna i JavaScript: metoder och funktioner
 
-![JavaScript Basics - Functions](../../../../translated_images/sv/webdev101-js-functions.be049c4726e94f8b.webp)
+![Grunderna i JavaScript – funktioner](../../../../translated_images/sv/webdev101-js-functions.be049c4726e94f8b.webp)
 > Sketchnote av [Tomomi Imura](https://twitter.com/girlie_mac)
 
 ```mermaid
 journey
-    title Din JavaScript-funktionsäventyr
-    section Grundläggande
-      Funktion Syntax: 5: Du
-      Anropa Funktioner: 4: Du
-      Parametrar & Argument: 5: Du
-    section Avancerade Koncept
-      Returvärden: 4: Du
-      Standardparametrar: 5: Du
-      Funktionskomposition: 4: Du
+    title Your JavaScript Functions Adventure
+    section Foundation
+      Function Syntax: 5: You
+      Calling Functions: 4: You
+      Parameters & Arguments: 5: You
+    section Advanced Concepts
+      Return Values: 4: You
+      Default Parameters: 5: You
+      Function Composition: 4: You
     section Modern JavaScript
-      Pilar Funktioner: 5: Du
-      Anonyma Funktioner: 4: Du
-      Högre Ordningens Funktioner: 5: Du
+      Arrow Functions: 5: You
+      Anonymous Functions: 4: You
+      Higher-Order Functions: 5: You
 ```
-## Förföreläsningsquiz
-[Förföreläsningsquiz](https://ff-quizzes.netlify.app)
 
-Att skriva samma kod om och om igen är en av programmeringens vanligaste frustrationer. Funktioner löser detta problem genom att låta dig paketera kod i återanvändbara block. Tänk på funktioner som de standardiserade delarna som gjorde Henry Fords löpande band revolutionerande – när du skapar en pålitlig komponent kan du använda den var som helst utan att bygga om från grunden.
+## Quiz före lektionen
+[Quiz före lektionen](https://ff-quizzes.netlify.app/web/quiz/9)
 
-Funktioner gör det möjligt att samla kodbitar så att du kan återanvända dem i hela ditt program. Istället för att kopiera och klistra in samma logik överallt kan du skapa en funktion en gång och anropa den när det behövs. Detta håller din kod organiserad och gör uppdateringar mycket enklare.
+Att skriva samma kod om och om igen är en av de vanligaste frustrationskällorna inom programmering. Funktioner löser problemet genom att låta dig samla kod i återanvändbara block. Tänk på funktioner som standardiserade delar som gjorde Henry Fords löpande band revolutionerande – när du väl har skapat en tillförlitlig komponent kan du använda den där den behövs utan att bygga om den från grunden.
 
-I denna lektion lär du dig hur du skapar egna funktioner, skickar information till dem och får användbara resultat tillbaka. Du kommer att upptäcka skillnaden mellan funktioner och metoder, lära dig moderna syntaxmetoder och se hur funktioner kan fungera tillsammans med andra funktioner. Vi bygger upp dessa koncept steg för steg.
+Med funktioner kan du samla kodavsnitt så att du kan återanvända dem i programmet. I stället för att kopiera och klistra in samma logik överallt kan du skapa en funktion en gång och anropa den när du behöver den. Det här arbetssättet håller koden välorganiserad och gör uppdateringar mycket enklare.
 
-[![Metoder och Funktioner](https://img.youtube.com/vi/XgKsD6Zwvlc/0.jpg)](https://youtube.com/watch?v=XgKsD6Zwvlc "Methods and Functions")
+I den här lektionen får du lära dig att skapa egna funktioner, skicka information till dem och få användbara resultat tillbaka. Du får upptäcka skillnaden mellan funktioner och metoder, lära dig moderna syntaxvarianter och se hur funktioner kan samverka med andra funktioner. Vi går igenom de här begreppen steg för steg.
 
-> 🎥 Klicka på bilden ovan för en video om metoder och funktioner.
+[![Metoder och funktioner](https://img.youtube.com/vi/XgKsD6Zwvlc/0.jpg)](https://youtube.com/watch?v=XgKsD6Zwvlc "Methods and Functions")
 
-> Du kan ta denna lektion på [Microsoft Learn](https://docs.microsoft.com/learn/modules/web-development-101-functions/?WT.mc_id=academic-77807-sagibbon)!
+> 🎥 Klicka på bilden ovan för att se en video om metoder och funktioner.
+
+> Du kan gå den här lektionen på [Microsoft Learn](https://learn.microsoft.com/training/modules/web-development-101-functions/?WT.mc_id=academic-77807-sagibbon)!
 
 ```mermaid
 mindmap
   root((JavaScript Functions))
-    Grundläggande Begrepp
-      Deklaration
-        Traditionell syntax
-        Pilfunktion syntax
-      Anrop
-        Använda parenteser
-        Parenteser krävs
-    Parametrar
-      Indatavärden
-        Flera parametrar
-        Standardvärden
-      Argument
-        Värden som skickas in
-        Kan vara vilken typ som helst
-    Returvärden
-      Utdata
-        return-sats
-        Avsluta funktion
-      Använd resultat
-        Spara i variabler
-        Kedja funktioner
-    Avancerade Mönster
-      Högre Ordning
-        Funktioner som parametrar
-        Callback-funktioner
-      Anonyma
-        Inget namn behövs
-        Inline-definiering
+    Basic Concepts
+      Declaration
+        Traditional syntax
+        Arrow function syntax
+      Calling
+        Using parentheses
+        Parentheses required
+    Parameters
+      Input Values
+        Multiple parameters
+        Default values
+      Arguments
+        Values passed in
+        Can be any type
+    Return Values
+      Output Data
+        return statement
+        Exit function
+      Use Results
+        Store in variables
+        Chain functions
+    Advanced Patterns
+      Higher-Order
+        Functions as parameters
+        Callbacks
+      Anonymous
+        No name needed
+        Inline definition
 ```
+
 ## Funktioner
 
-En funktion är ett självständigt kodblock som utför en specifik uppgift. Den kapslar in logik som du kan exekvera när som helst.
+En funktion är ett fristående kodblock som utför en viss uppgift. Den kapslar in logik som du kan köra när du behöver den.
 
-Istället för att skriva samma kod flera gånger i ditt program kan du paketera den i en funktion och anropa den när du behöver den. Detta håller din kod ren och gör uppdateringar mycket enklare. Tänk på underhållsutmaningen om du var tvungen att ändra logik som var utspridd över 20 olika ställen i din kodbas.
+I stället för att skriva samma kod flera gånger i programmet kan du samla den i en funktion och anropa funktionen när du behöver den. Det här arbetssättet håller koden ren och gör uppdateringar mycket enklare. Tänk på vilken underhållsutmaning det skulle innebära om du behövde ändra logik som fanns utspridd på 20 olika ställen i kodbasen.
 
-Att namnge dina funktioner beskrivande är avgörande. En väl namngiven funktion kommunicerar sitt syfte tydligt – när du ser `cancelTimer()` förstår du genast vad den gör, precis som en tydligt märkt knapp talar om exakt vad som händer när du klickar på den.
+Det är viktigt att ge funktionerna beskrivande namn. En funktion med ett bra namn beskriver tydligt sitt syfte – när du ser `cancelTimer()`förstår du genast vad den gör, precis som en tydligt märkt knapp talar om exakt vad som händer när du klickar på den. 
 
 ## Skapa och anropa en funktion
 
-Låt oss undersöka hur man skapar en funktion. Syntaxen följer ett konsekvent mönster:
+Vi ska titta på hur man skapar en funktion. Syntaxen följer ett enhetligt mönster:
 
 ```javascript
-function nameOfFunction() { // funktionsdefinition
- // funktionsdefinition/kropp
+function nameOfFunction() { // function definition
+ // function definition/body
 }
 ```
 
-Låt oss bryta ned detta:
-- Nyckelordet `function` säger till JavaScript "Hej, jag skapar en funktion!"
-- `nameOfFunction` är platsen där du ger din funktion ett beskrivande namn
-- Parentestena `()` är där du kan lägga till parametrar (det tar vi snart)
-- De klammerparenteser `{}` innehåller den faktiska koden som körs när du anropar funktionen
+Vi går igenom detta steg för steg:
+- Nyckelordet `function` säger till JavaScript: ”Hej, jag skapar en funktion!"
+- `nameOfFunction` är där du ger funktionen ett beskrivande namn
+- Parenteserna `()` är där du kan lägga till parametrar (vi kommer snart till det)
+- Klammerparenteserna `{}` innehåller själva koden som körs när du anropar funktionen
 
-Låt oss skapa en enkel hälsningsfunktion för att se detta i praktiken:
+Vi skapar en enkel hälsningsfunktion för att se hur det fungerar:
 
 ```javascript
 function displayGreeting() {
@@ -98,57 +100,58 @@ function displayGreeting() {
 }
 ```
 
-Denna funktion skriver ut "Hello, world!" till konsolen. När du har definierat den kan du använda den så många gånger du vill.
+Den här funktionen skriver ut ”Hello, world!” i konsolen. När du har definierat den kan du använda den så många gånger du behöver.
 
-För att exekvera (eller "anropa") din funktion, skriv dess namn följt av parenteser. JavaScript tillåter att du definierar din funktion före eller efter anropet – JavaScript-motorn hanterar exekveringsordningen.
+För att köra (eller ”anropa”) funktionen skriver du dess namn följt av parenteser. I JavaScript kan du definiera funktionen före eller efter att du anropar den – JavaScript-motorn hanterar körordningen.
 
 ```javascript
-// anropar vår funktion
+// calling our function
 displayGreeting();
 ```
 
-När du kör denna rad exekveras all kod inuti din `displayGreeting`-funktion, och "Hello, world!" visas i webbläsarens konsol. Du kan anropa denna funktion flera gånger.
+När du kör den här raden körs all kod inuti din `displayGreeting` funktion och ”Hello, world!” visas i webbläsarens konsol. Du kan anropa funktionen flera gånger.
 
-### 🧠 **Grundläggande Funktioner Kontroll: Bygga Dina Första Funktioner**
+### 🧠 **Kontroll av funktionernas grunder: skapa dina första funktioner**
 
-**Låt oss se hur du känner inför grundläggande funktioner:**
+**Vi ska se hur det går för dig med grundläggande funktioner:**
 - Kan du förklara varför vi använder klammerparenteser `{}` i funktionsdefinitioner?
 - Vad händer om du skriver `displayGreeting` utan parenteserna?
-- Varför kan du vilja anropa samma funktion flera gånger?
+- Varför kan det vara bra att anropa samma funktion flera gånger?
 
 ```mermaid
 flowchart TD
-    A["✏️ Definiera Funktion"] --> B["📦 Paketera Kod"]
-    B --> C["🏷️ Ge det ett Namn"]
-    C --> D["📞 Anropa När Det Behövs"]
-    D --> E["🔄 Återanvänd Var Som Helst"]
+    A["✏️ Define Function"] --> B["📦 Package Code"]
+    B --> C["🏷️ Give it a Name"]
+    C --> D["📞 Call When Needed"]
+    D --> E["🔄 Reuse Anywhere"]
     
-    F["💡 Fördelar"] --> F1["Ingen kodupprepning"]
-    F --> F2["Lätt att underhålla"]
-    F --> F3["Tydlig organisering"]
-    F --> F4["Enklare testning"]
+    F["💡 Benefits"] --> F1["No code repetition"]
+    F --> F2["Easy to maintain"]
+    F --> F3["Clear organization"]
+    F --> F4["Easier testing"]
     
     style A fill:#e3f2fd
     style E fill:#e8f5e8
     style F fill:#fff3e0
 ```
-> **Notering:** Du har använt **metoder** genom dessa lektioner. `console.log()` är en metod – i princip en funktion som tillhör `console`-objektet. Den avgörande skillnaden är att metoder är kopplade till objekt, medan funktioner står självständiga. Många utvecklare använder dessa termer omväxlande i vardagligt tal.
+
+> **Obs:** Du har använt **metoder** i de här lektionerna. `console.log()` är en metod – i princip en funktion som hör till objektet `console` . Den viktigaste skillnaden är att metoder är kopplade till objekt, medan funktioner står för sig själva. Många utvecklare använder termerna omväxlande i vardagliga samtal.
 
 ### Bästa praxis för funktioner
 
-Här är några tips för att hjälpa dig skriva bra funktioner:
+Här är några tips som hjälper dig att skriva bra funktioner:
 
-- Ge dina funktioner tydliga, beskrivande namn – ditt framtida jag kommer att tacka dig!
-- Använd **camelCase** för flersordsnamn (som `calculateTotal` istället för `calculate_total`)
-- Håll varje funktion fokuserad på att göra en sak väl
+- Ge funktionerna tydliga, beskrivande namn – ditt framtida jag kommer att tacka dig!
+- Använd **camelCase** för namn med flera ord (som `calculateTotal` i stället för `calculate_total`)
+- Se till att varje funktion fokuserar på att göra en sak bra
 
-## Att skicka information till en funktion
+## Skicka information till en funktion
 
-Vår `displayGreeting`-funktion är begränsad – den kan bara visa "Hello, world!" för alla. Parametrar låter oss göra funktioner mer flexibla och användbara.
+Vår `displayGreeting` funktion är begränsad – den kan bara visa ”Hello, world!” för alla. Med parametrar kan vi göra funktionerna mer flexibla och användbara.
 
-**Parametrar** fungerar som platshållare där du kan sätta in olika värden varje gång du använder funktionen. På så sätt kan samma funktion arbeta med olika information vid varje anrop.
+**Parametrar** fungerar som platshållare där du kan infoga olika värden varje gång du använder funktionen. På så sätt kan samma funktion hantera olika information vid varje anrop.
 
-Du listar parametrar inom parenteserna när du definierar din funktion, och separerar flera parametrar med kommatecken:
+Du anger parametrarna inom parenteserna när du definierar funktionen och skiljer flera parametrar åt med kommatecken:
 
 ```javascript
 function name(param, param2, param3) {
@@ -156,9 +159,9 @@ function name(param, param2, param3) {
 }
 ```
 
-Varje parameter fungerar som en platshållare – när någon anropar din funktion tillhandahåller de faktiska värden som sätts in på dessa platser.
+Varje parameter fungerar som en platshållare – när någon anropar funktionen anger personen de faktiska värdena som fylls i på dessa platser.
 
-Låt oss uppdatera vår hälsningsfunktion så att den accepterar någons namn:
+Vi uppdaterar hälsningsfunktionen så att den tar emot någons namn:
 
 ```javascript
 function displayGreeting(name) {
@@ -167,44 +170,45 @@ function displayGreeting(name) {
 }
 ```
 
-Notera hur vi använder backticks (`` ` ``) och `${}` för att infoga namnet direkt i vår text – detta kallas en template literal, och det är ett mycket användbart sätt att bygga strängar med variabler inblandade.
+Lägg märke till att vi använder bakåtcitattecken (`` ` ``) och `${}` för att infoga namnet direkt i meddelandet – det kallas en mallsträng och är ett mycket praktiskt sätt att skapa strängar med variabler inblandade.
 
-Nu när vi anropar vår funktion kan vi skicka in vilket namn som helst:
+Nu kan vi skicka in valfritt namn när vi anropar funktionen:
 
 ```javascript
 displayGreeting('Christopher');
-// visar "Hej, Christopher!" när den körs
+// displays "Hello, Christopher!" when run
 ```
 
-JavaScript tar strängen `'Christopher'`, tilldelar den parametern `name` och skapar det personliga meddelandet "Hello, Christopher!"
+JavaScript tar strängen `'Christopher'`, tilldelar den till parametern `name` och skapar det personliga meddelandet ”Hello, Christopher!"
 
 ```mermaid
 flowchart LR
-    A["🎯 Funktionsanrop"] --> B["📥 Parametrar"]
-    B --> C["⚙️ Funktionskropp"]
-    C --> D["📤 Resultat"]
+    A["🎯 Function Call"] --> B["📥 Parameters"]
+    B --> C["⚙️ Function Body"]
+    C --> D["📤 Result"]
     
     A1["displayGreeting('Alice')"] --> A
-    B1["namn = 'Alice'"] --> B
-    C1["Mallsträng\n\`Hej, \${name}!\`"] --> C
-    D1["'Hej, Alice!'"] --> D
+    B1["name = 'Alice'"] --> B
+    C1["Template literal\n\`Hello, \${name}!\`"] --> C
+    D1["'Hello, Alice!'"] --> D
     
-    E["🔄 Parametertyper"] --> E1["Strängar"]
-    E --> E2["Tal"]
-    E --> E3["Booleska"]
-    E --> E4["Objekt"]
-    E --> E5["Funktioner"]
+    E["🔄 Parameter Types"] --> E1["Strings"]
+    E --> E2["Numbers"]
+    E --> E3["Booleans"]
+    E --> E4["Objects"]
+    E --> E5["Functions"]
     
     style A fill:#e3f2fd
     style C fill:#e8f5e8
     style D fill:#fff3e0
     style E fill:#f3e5f5
 ```
+
 ## Standardvärden
 
-Vad händer om vi vill göra vissa parametrar valfria? Det är där standardvärden kommer in!
+Vad gör vi om vi vill att vissa parametrar ska vara valfria? Då kommer standardvärden väl till pass!
 
-Säg att vi vill att folk ska kunna anpassa hälsningsord, men om de inte specificerar något använder vi bara "Hello" som standard. Du kan ställa in standardvärden med likhetstecknet, precis som när du sätter en variabel:
+Säg att vi vill att användarna ska kunna anpassa hälsningsfrasen, men att vi använder ”Hello” som reservvärde om de inte anger någon. Du kan ange standardvärden med likhetstecknet, precis som när du tilldelar en variabel ett värde:
 
 ```javascript
 function displayGreeting(name, salutation='Hello') {
@@ -212,26 +216,26 @@ function displayGreeting(name, salutation='Hello') {
 }
 ```
 
-Här är `name` fortfarande obligatoriskt, men `salutation` har ett reservvärde `'Hello'` om ingen anger en annan hälsning.
+Här är `name` fortfarande obligatorisk, men `salutation` har reservvärdet `'Hello'` om ingen anger en annan hälsningsfras.
 
-Nu kan vi anropa denna funktion på två olika sätt:
+Nu kan vi anropa funktionen på två olika sätt:
 
 ```javascript
 displayGreeting('Christopher');
-// visar "Hej, Christopher"
+// displays "Hello, Christopher"
 
 displayGreeting('Christopher', 'Hi');
-// visar "Hej, Christopher"
+// displays "Hi, Christopher"
 ```
 
-I det första anropet använder JavaScript standard "Hello" eftersom vi inte specificerade någon hälsning. I det andra anropet används vår anpassade "Hi" istället. Denna flexibilitet gör funktioner anpassningsbara till olika situationer.
+I det första anropet använder JavaScript standardvärdet ”Hello” eftersom vi inte angav någon hälsningsfras. I det andra anropet används i stället vårt anpassade ”Hi”. Den här flexibiliteten gör funktioner användbara i olika situationer.
 
-### 🎛️ **Parameterkontroll: Göra Funktioner Flexibla**
+### 🎛️ **Bemästra parametrar: gör funktioner flexibla**
 
-**Testa din förståelse för parametrar:**
+**Testa dina kunskaper om parametrar:**
 - Vad är skillnaden mellan en parameter och ett argument?
-- Varför är standardvärden användbara i verklig programmering?
-- Kan du förutsäga vad som händer om du skickar fler argument än parametrar?
+- Varför är standardvärden användbara i praktisk programmering?
+- Kan du förutsäga vad som händer om du skickar fler argument än det finns parametrar?
 
 ```mermaid
 stateDiagram-v2
@@ -239,36 +243,37 @@ stateDiagram-v2
     [*] --> WithParams: function greet(name) {}
     [*] --> WithDefaults: function greet(name, greeting='Hi') {}
     
-    NoParams --> Static: Samma output alltid
-    WithParams --> Dynamic: Ändras med input
-    WithDefaults --> Flexible: Valfri anpassning
+    NoParams --> Static: Same output always
+    WithParams --> Dynamic: Changes with input
+    WithDefaults --> Flexible: Optional customization
     
     Static --> [*]
     Dynamic --> [*]
     Flexible --> [*]
     
     note right of WithDefaults
-        Mest flexibla tillvägagångssättet
-        Bakåtkompatibel
+        Most flexible approach
+        Backwards compatible
     end note
 ```
-> **Proffstips**: Standardparametrar gör dina funktioner mer användarvänliga. Användare kan komma igång snabbt med vettiga standardvärden, men ändå anpassa vid behov!
+
+> **Proffstips**: Standardparametrar gör funktionerna mer användarvänliga. Användarna kan komma igång snabbt med rimliga standardvärden och ändå anpassa dem vid behov!
 
 ## Returvärden
 
-Våra funktioner har hittills bara skrivit ut meddelanden i konsolen, men vad händer om du vill att en funktion ska räkna ut något och ge dig tillbaka resultatet?
+Hittills har våra funktioner bara skrivit ut meddelanden i konsolen, men tänk om du vill att en funktion ska beräkna något och ge dig resultatet?
 
-Det är där **returvärden** kommer in. Istället för att bara visa något kan en funktion ge tillbaka ett värde som du kan lagra i en variabel eller använda i andra delar av din kod.
+Då kommer **returvärden** in i bilden. I stället för att bara visa något kan en funktion lämna tillbaka ett värde som du kan lagra i en variabel eller använda på andra ställen i koden.
 
-För att skicka tillbaka ett värde använder du nyckelordet `return` följt av vad du vill returnera:
+Om du vill skicka tillbaka ett värde använder du nyckelordet `return` följt av det du vill returnera:
 
 ```javascript
 return myVariable;
 ```
 
-Här är något viktigt: när en funktion träffar på ett `return`-uttryck stoppar den omedelbart körningen och skickar det värdet tillbaka till den som anropade den.
+Här är något viktigt: när en funktion når en `return` sats slutar den genast att köras och skickar tillbaka värdet till den som anropade den.
 
-Låt oss ändra vår hälsningsfunktion så att den returnerar meddelandet istället för att skriva ut det:
+Vi ändrar hälsningsfunktionen så att den returnerar meddelandet i stället för att skriva ut det:
 
 ```javascript
 function createGreetingMessage(name) {
@@ -277,81 +282,83 @@ function createGreetingMessage(name) {
 }
 ```
 
-Nu skapar denna funktion meddelandet och lämnar det till oss istället för att skriva ut hälsningen.
+Nu skapar funktionen meddelandet och lämnar tillbaka det till oss i stället för att skriva ut hälsningen.
 
-För att använda det returnerade värdet kan vi lagra det i en variabel precis som vilket annat värde som helst:
+Om vi vill använda returvärdet kan vi lagra det i en variabel, precis som vilket annat värde som helst:
 
 ```javascript
 const greetingMessage = createGreetingMessage('Christopher');
 ```
 
-Nu innehåller `greetingMessage` "Hello, Christopher" och vi kan använda det varsomhelst i vår kod – för att visa på en webbsida, inkludera i ett e-postmeddelande eller skicka till en annan funktion.
+Nu `greetingMessage` innehåller ”Hello, Christopher”, och vi kan använda det var som helst i koden – visa det på en webbsida, ta med det i ett e-postmeddelande eller skicka det till en annan funktion.
 
 ```mermaid
 flowchart TD
-    A["🔧 Funktionsbehandling"] --> B{"returuttalande?"}
-    B -->|Ja| C["📤 Returneringsvärde"]
-    B -->|Nej| D["📭 Returnera undefined"]
+    A["🔧 Function Processing"] --> B{"return statement?"}
+    B -->|Yes| C["📤 Return Value"]
+    B -->|No| D["📭 Return undefined"]
     
-    C --> E["💾 Spara i variabel"]
-    C --> F["🔗 Använd i uttryck"]
-    C --> G["📞 Skicka till funktion"]
+    C --> E["💾 Store in Variable"]
+    C --> F["🔗 Use in Expression"]
+    C --> G["📞 Pass to Function"]
     
-    D --> H["⚠️ Vanligtvis inte användbart"]
+    D --> H["⚠️ Usually not useful"]
     
-    I["📋 Användningar av returvärde"] --> I1["Beräkna resultat"]
-    I --> I2["Validera indata"]
-    I --> I3["Transformera data"]
-    I --> I4["Skapa objekt"]
+    I["📋 Return Value Uses"] --> I1["Calculate results"]
+    I --> I2["Validate input"]
+    I --> I3["Transform data"]
+    I --> I4["Create objects"]
     
     style C fill:#e8f5e8
     style D fill:#ffebee
     style I fill:#e3f2fd
 ```
-### 🔄 **Returvärden Kontroll: Få Resultat Tillbaka**
 
-**Utvärdera din förståelse för returvärden:**
-- Vad händer med koden efter ett `return`-uttryck i en funktion?
-- Varför är det ofta bättre att returnera värden än att bara skriva ut till konsol?
-- Kan en funktion returnera olika typer av värden (sträng, nummer, boolean)?
+### 🔄 **Kontroll av returvärden: få tillbaka resultat**
+
+**Utvärdera dina kunskaper om returvärden:**
+- Vad händer med koden efter en `return` sats i en funktion?
+- Varför är det ofta bättre att returnera värden än att bara skriva ut dem i konsolen?
+- Kan en funktion returnera olika typer av värden (sträng, tal, booleskt värde)?
 
 ```mermaid
-pie title "Vanliga Returvärdestyper"
-    "Strängar" : 30
-    "Nummer" : 25
-    "Objekt" : 20
-    "Booleska" : 15
-    "Arrayer" : 10
+pie title "Common Return Value Types"
+    "Strings" : 30
+    "Numbers" : 25
+    "Objects" : 20
+    "Booleans" : 15
+    "Arrays" : 10
 ```
-> **Viktig insikt**: Funktioner som returnerar värden är mer mångsidiga eftersom anropssidan avgör vad som ska göras med resultatet. Detta gör din kod mer modulär och återanvändbar!
+
+> **Viktig insikt**: Funktioner som returnerar värden är mer mångsidiga eftersom den som anropar dem bestämmer vad resultatet ska användas till. Det gör koden mer modulär och återanvändbar!
 
 ## Funktioner som parametrar till funktioner
 
-Funktioner kan skickas som parametrar till andra funktioner. Även om detta koncept kan verka komplext till en början är det en kraftfull funktion som möjliggör flexibla programmeringsmönster.
+Funktioner kan skickas som parametrar till andra funktioner. Det kan verka komplicerat i början, men det är en kraftfull funktion som möjliggör flexibla programmeringsmönster.
 
-Detta mönster är supervanligt när du vill säga "när något händer, gör det här andra". Till exempel "när timern är klar, kör denna kod" eller "när användaren klickar på knappen, anropa denna funktion."
+Det här mönstret är mycket vanligt när du vill säga ”gör det här när något händer”. Till exempel: ”kör den här koden när timern är klar” eller ”anropa den här funktionen när användaren klickar på knappen”.
 
-Låt oss titta på `setTimeout`, som är en inbyggd funktion som väntar en viss tid och sedan kör lite kod. Vi måste säga vad den ska köra – perfekt användning för att skicka en funktion!
+Vi ska titta på `setTimeout`som är en inbyggd funktion som väntar en viss tid och sedan kör kod. Vi måste ange vilken kod som ska köras – ett perfekt tillfälle att skicka in en funktion!
 
-Testa denna kod – efter 3 sekunder ser du ett meddelande:
+Prova den här koden – efter 3 sekunder visas ett meddelande:
 
 ```javascript
 function displayDone() {
   console.log('3 seconds has elapsed');
 }
-// tidsvärdet är i millisekunder
+// timer value is in milliseconds
 setTimeout(displayDone, 3000);
 ```
 
-Notera hur vi skickar `displayDone` (utan parenteser) till `setTimeout`. Vi anropar inte funktionen själva – vi lämnar över den till `setTimeout` och säger "anropa denna om 3 sekunder."
+Lägg märke till hur vi skickar `displayDone` (utan parenteser) till `setTimeout`. Vi anropar inte funktionen själva – vi lämnar över den till `setTimeout` och säger ”anropa den här om 3 sekunder”.
 
 ### Anonyma funktioner
 
-Ibland behöver du en funktion för bara en sak och vill inte ge den ett namn. Tänk efter – om du bara använder en funktion en gång, varför belasta koden med ett extra namn?
+Ibland behöver du en funktion för bara en sak och vill inte ge den något namn. Tänk efter – om du bara använder en funktion en gång, varför belasta koden med ett extra namn?
 
-JavaScript låter dig skapa **anonyma funktioner** – funktioner utan namn som du kan definiera direkt där du behöver dem.
+Med JavaScript kan du skapa **anonyma funktioner** – funktioner utan namn som du kan definiera precis där du behöver dem.
 
-Så här kan vi skriva om vårt timer-exempel med en anonym funktion:
+Så här kan vi skriva om timerexemplet med en anonym funktion:
 
 ```javascript
 setTimeout(function() {
@@ -359,15 +366,15 @@ setTimeout(function() {
 }, 3000);
 ```
 
-Detta ger samma resultat, men funktionen definieras direkt i `setTimeout`-anropet, vilket eliminerar behovet av en separat funktionsdeklaration.
+Det här ger samma resultat, men funktionen definieras direkt i anropet till `setTimeout` så att du inte behöver en separat funktionsdeklaration.
 
-### Fat arrow-funktioner
+### Pilfunktioner
 
-Modern JavaScript har ett ännu kortare sätt att skriva funktioner som kallas **arrow functions**. De använder `=>` (som ser ut som en pil – fattar du?) och är mycket populära bland utvecklare.
+I modern JavaScript finns ett ännu kortare sätt att skriva funktioner som kallas **pilfunktioner**. De använder `=>` (som liknar en pil – fattar du?) och är mycket populära bland utvecklare.
 
-Arrow functions låter dig hoppa över nyckelordet `function` och skriva mer kompakt kod.
+Med pilfunktioner kan du hoppa över nyckelordet `function` och skriva mer kompakt kod.
 
-Så här ser vårt timer-exempel ut med en arrow function:
+Här är timerexemplet med en pilfunktion:
 
 ```javascript
 setTimeout(() => {
@@ -375,29 +382,29 @@ setTimeout(() => {
 }, 3000);
 ```
 
-`()` är där parametrarna skulle ligga (tomt i detta fall), sedan kommer pilen `=>`, och slutligen funktionskroppen i klammerparenteser. Detta ger samma funktionalitet med mer kompakt syntax.
+Här `()` skulle parametrarna stå (i det här fallet tomma), följt av pilen `=>`och till sist funktionskroppen inom klammerparenteser. Det ger samma funktionalitet med en mer kompakt syntax.
 
 ```mermaid
 flowchart LR
-    A["📝 Funktionsstilar"] --> B["Traditionell"]
-    A --> C["Pil"]
-    A --> D["Anonym"]
+    A["📝 Function Styles"] --> B["Traditional"]
+    A --> C["Arrow"]
+    A --> D["Anonymous"]
     
     B --> B1["function name() {}"]
-    B --> B2["Hoistad"]
-    B --> B3["Namngiven"]
+    B --> B2["Hoisted"]
+    B --> B3["Named"]
     
     C --> C1["const name = () => {}"]
-    C --> C2["Koncis syntax"]
-    C --> C3["Modern stil"]
+    C --> C2["Concise syntax"]
+    C --> C3["Modern style"]
     
     D --> D1["function() {}"]
-    D --> D2["Inget namn"]
-    D --> D3["Engångsanvändning"]
+    D --> D2["No name"]
+    D --> D3["One-time use"]
     
-    E["⏰ När man ska använda"] --> E1["Traditionell: Återanvändbara funktioner"]
-    E --> E2["Pil: Kortare callback-funktioner"]
-    E --> E3["Anonym: Händelsehanterare"]
+    E["⏰ When to Use"] --> E1["Traditional: Reusable functions"]
+    E --> E2["Arrow: Short callbacks"]
+    E --> E3["Anonymous: Event handlers"]
     
     style A fill:#e3f2fd
     style B fill:#e8f5e8
@@ -405,26 +412,27 @@ flowchart LR
     style D fill:#f3e5f5
     style E fill:#e0f2f1
 ```
-### När ska man använda varje strategi
 
-När bör du använda vilken metod? Vägledande är: om du ska använda funktionen flera gånger, ge den ett namn och definiera den separat. Om det är för en specifik engångssak, överväg en anonym funktion. Både arrow functions och traditionell syntax är giltiga val, men arrow functions är vanliga i moderna JavaScript-kodbaser.
+### När du ska använda de olika varianterna
 
-### 🎨 **Funktionstilar Kontroll: Välja Rätt Syntax**
+När ska du använda de olika varianterna? En praktisk riktlinje: Om du ska använda funktionen flera gånger bör du ge den ett namn och definiera den separat. Om den bara ska användas en gång kan du överväga en anonym funktion. Både pilfunktioner och traditionell syntax är giltiga alternativ, men pilfunktioner är vanliga i moderna JavaScript-kodbaser.
 
-**Testa din syntaxförståelse:**
-- När kan du föredra arrow functions framför traditionell funktionssyntax?
-- Vad är huvudfördelen med anonyma funktioner?
-- Kan du tänka dig en situation där en namngiven funktion är bättre än en anonym?
+### 🎨 **Bemästra funktionsstilar: välj rätt syntax**
+
+**Testa dina kunskaper om syntax:**
+- När kan det vara bättre att använda pilfunktioner än traditionell funktionssyntax?
+- Vilken är den största fördelen med anonyma funktioner?
+- Kan du komma på en situation där en namngiven funktion är bättre än en anonym?
 
 ```mermaid
 quadrantChart
-    title Funktionsval Beslutsmatris
-    x-axis Enkel --> Komplex
-    y-axis Engångsanvändning --> Återanvändbar
-    quadrant-1 Pilfunktioner
-    quadrant-2 Namngivna funktioner
-    quadrant-3 Anonyma funktioner
-    quadrant-4 Traditionella funktioner
+    title Function Choice Decision Matrix
+    x-axis Simple --> Complex
+    y-axis One-time use --> Reusable
+    quadrant-1 Arrow Functions
+    quadrant-2 Named Functions
+    quadrant-3 Anonymous Functions
+    quadrant-4 Traditional Functions
     
     Event Handlers: [0.3, 0.2]
     Utility Functions: [0.7, 0.8]
@@ -432,7 +440,8 @@ quadrantChart
     Class Methods: [0.8, 0.7]
     Mathematical Operations: [0.4, 0.6]
 ```
-> **Modern trend**: Arrow functions blir standardvalet för många utvecklare tack vare sin kompakt syntax, men traditionella funktioner har fortfarande sin plats!
+
+> **Modern trend**: Pilfunktioner håller på att bli förstahandsvalet för många utvecklare tack vare den kompakta syntaxen, men traditionella funktioner har fortfarande sin plats!
 
 ---
 
@@ -440,65 +449,65 @@ quadrantChart
 
 ## 🚀 Utmaning
 
-Kan du formulera skillnaden mellan funktioner och metoder i en mening? Prova!
+Kan du med en mening förklara skillnaden mellan funktioner och metoder? Försök!!
 
 ## GitHub Copilot Agent-utmaning 🚀
 
-Använd Agent-läge för att lösa följande utmaning:
+Använd Agent-läget för att slutföra följande utmaning:
 
-**Beskrivning:** Skapa ett verktygsbibliotek med matematiska funktioner som demonstrerar olika funktioner från denna lektion, inklusive parametrar, standardvärden, returvärden och arrow functions.
+**Beskrivning:** Skapa ett verktygsbibliotek med matematiska funktioner som demonstrerar olika funktionsbegrepp från den här lektionen, däribland parametrar, standardvärden, returvärden och pilfunktioner.
 
-**Uppgift:** Skapa en JavaScript-fil som heter `mathUtils.js` som innehåller följande funktioner:
-1. En funktion `add` som tar två parametrar och returnerar deras summa
-2. En funktion `multiply` med standardparametervärden (andra parametern är standard 1)
-3. En arrow-funktion `square` som tar ett nummer och returnerar dess kvadrat
-4. En funktion `calculate` som tar emot en annan funktion som parameter och två nummer, och sedan tillämpar funktionen på dessa nummer
+**Prompt:** Skapa en JavaScript-fil med namnet `mathUtils.js` som innehåller följande funktioner:
+1. En funktion `add` som tar två parametrar och returnerar summan av dem
+2. En funktion `multiply` med standardvärden för parametrarna (den andra parametern har standardvärdet 1)
+3. En pilfunktion `square` som tar ett tal och returnerar dess kvadrat
+4. En funktion `calculate` som tar emot en annan funktion som parameter och två tal och sedan tillämpar funktionen på talen
 5. Demonstrera anrop av varje funktion med lämpliga testfall
 
-Läs mer om [agent mode](https://code.visualstudio.com/blogs/2025/02/24/introducing-copilot-agent-mode) här.
+Läs mer om [agentläget](https://code.visualstudio.com/blogs/2025/02/24/introducing-copilot-agent-mode) här.
 
-## Efterföreläsningsquiz
-[Efterföreläsningsquiz](https://ff-quizzes.netlify.app)
+## Quiz efter lektionen
+[Quiz efter lektionen](https://ff-quizzes.netlify.app/web/quiz/10)
 
-## Granskning & Självstudier
+## Repetition och självstudier
 
-Det är värt att [läsa lite mer om arrow functions](https://developer.mozilla.org/docs/Web/JavaScript/Reference/Functions/Arrow_functions), eftersom de används alltmer i kodbaser. Öva på att skriva en funktion, och sedan skriva om den med denna syntax.
+Det är värt att [läsa på lite mer om pilfunktioner](https://developer.mozilla.org/docs/Web/JavaScript/Reference/Functions/Arrow_functions), eftersom de används allt oftare i kodbaser. Öva på att skriva en funktion och sedan skriva om den med den här syntaxen.
 
 ## Uppgift
 
-[Kul med Funktioner](assignment.md)
+[Lek med funktioner](assignment.md)
 
 ---
 
-## 🧰 **Din JavaScript-Funktionsverktygslådas Sammanfattning**
+## 🧰 **Sammanfattning av din verktygslåda för JavaScript-funktioner**
 
 ```mermaid
 graph TD
-    A["🎯 JavaScript-funktioner"] --> B["📋 Funktionsdeklaration"]
-    A --> C["📥 Parametrar"]
-    A --> D["📤 Returvärden"]
-    A --> E["🎨 Modern syntax"]
+    A["🎯 JavaScript Functions"] --> B["📋 Function Declaration"]
+    A --> C["📥 Parameters"]
+    A --> D["📤 Return Values"]
+    A --> E["🎨 Modern Syntax"]
     
     B --> B1["function name() {}"]
-    B --> B2["Beskrivande namngivning"]
-    B --> B3["Återanvändbara kodblock"]
+    B --> B2["Descriptive naming"]
+    B --> B3["Reusable code blocks"]
     
-    C --> C1["Inmatningsdata"]
-    C --> C2["Standardvärden"]
-    C --> C3["Flera parametrar"]
+    C --> C1["Input data"]
+    C --> C2["Default values"]
+    C --> C3["Multiple parameters"]
     
-    D --> D1["return-sats"]
-    D --> D2["Avsluta funktion"]
-    D --> D3["Skicka data tillbaka"]
+    D --> D1["return statement"]
+    D --> D2["Exit function"]
+    D --> D3["Pass data back"]
     
-    E --> E1["Arrow-funktioner: () =>"]
-    E --> E2["Anonyma funktioner"]
-    E --> E3["Högre ordningens funktioner"]
+    E --> E1["Arrow functions: () =>"]
+    E --> E2["Anonymous functions"]
+    E --> E3["Higher-order functions"]
     
-    F["⚡ Viktiga fördelar"] --> F1["Kodåteranvändning"]
-    F --> F2["Bättre organisation"]
-    F --> F3["Enklare testning"]
-    F --> F4["Modulär design"]
+    F["⚡ Key Benefits"] --> F1["Code reusability"]
+    F --> F2["Better organization"]
+    F --> F3["Easier testing"]
+    F --> F4["Modular design"]
     
     style A fill:#e3f2fd
     style B fill:#e8f5e8
@@ -507,68 +516,70 @@ graph TD
     style E fill:#e0f2f1
     style F fill:#fce4ec
 ```
+
 ---
 
-## 🚀 Din Tidslinje för Mästerskap i JavaScript-Funktioner
+## 🚀 Tidslinje över dina kunskaper om JavaScript-funktioner
 
-### ⚡ **Vad du kan göra under de nästa 5 minuterna**
+### ⚡ **Vad du kan göra under de kommande 5 minuterna**
 - [ ] Skriv en enkel funktion som returnerar ditt favoritnummer
-- [ ] Skapa en funktion med två parametrar som lägger ihop dem
-- [ ] Försök att konvertera en traditionell funktion till pilfunktionssyntax
+- [ ] Skapa en funktion med två parametrar som adderar dem
+- [ ] Prova att omvandla en traditionell funktion till pilfunktionssyntax
 - [ ] Öva på utmaningen: förklara skillnaden mellan funktioner och metoder
 
-### 🎯 **Vad du kan uppnå denna timme**
-- [ ] Slutför quizzen efter lektionen och gå igenom eventuella förvirrande begrepp
-- [ ] Bygg matematikverktygsbiblioteket från GitHub Copilot-utmaningen
+### 🎯 **Vad du kan åstadkomma under den här timmen**
+- [ ] Gör klart quizet efter lektionen och gå igenom alla begrepp som känns förvirrande
+- [ ] Bygg biblioteket med matematikverktyg från GitHub Copilot-utmaningen
 - [ ] Skapa en funktion som använder en annan funktion som parameter
 - [ ] Öva på att skriva funktioner med standardparametrar
-- [ ] Experimentera med template literals i funktionsreturvärden
+- [ ] Experimentera med mallsträngar i funktioners returvärden
 
-### 📅 **Din veckolånga funktionsmästerskap**
-- [ ] Slutför uppgiften "Kul med funktioner" med kreativitet
-- [ ] Refaktorera något repetitivt kod du har skrivit till återanvändbara funktioner
-- [ ] Bygg en liten räknare med endast funktioner (inga globala variabler)
+### 📅 **Din veckolånga resa mot att bemästra funktioner**
+- [ ] Gör klart uppgiften ”Kul med funktioner” på ett kreativt sätt
+- [ ] Refaktorisera repetitiv kod som du har skrivit till återanvändbara funktioner
+- [ ] Bygg en liten miniräknare med enbart funktioner (inga globala variabler)
 - [ ] Öva på pilfunktioner med arraymetoder som `map()` och `filter()`
 - [ ] Skapa en samling verktygsfunktioner för vanliga uppgifter
-- [ ] Studera högre ordningens funktioner och koncept inom funktionell programmering
+- [ ] Läs på om högre ordningens funktioner och koncept inom funktionell programmering
 
-### 🌟 **Din månads-långa förvandling**
-- [ ] Bemästra avancerade funktionskoncept som closures och scope
-- [ ] Bygg ett projekt som kraftigt använder funktionell komposition
-- [ ] Bidra till open source genom att förbättra funktionsdokumentation
-- [ ] Lära någon annan om funktioner och olika syntaxstilar
+### 🌟 **Din månadslånga förvandling**
+- [ ] Bemästra avancerade funktionskoncept som closures och räckvidd
+- [ ] Bygg ett projekt som i stor utsträckning använder funktionskomposition
+- [ ] Bidra till öppen källkod genom att förbättra dokumentationen av funktioner
+- [ ] Lär någon annan om funktioner och olika syntaxstilar
 - [ ] Utforska paradigmer inom funktionell programmering i JavaScript
-- [ ] Skapa ett personligt bibliotek med återanvändbara funktioner för framtida projekt
+- [ ] Skapa ett eget bibliotek med återanvändbara funktioner för framtida projekt
 
-### 🏆 **Slutgiltig funktionsexpert check-in**
+### 🏆 **Avslutande avstämning för funktionsmästare**
 
-**Fira din funktionsmästerskap:**
+**Fira att du har bemästrat funktioner:**
 - Vilken är den mest användbara funktionen du har skapat hittills?
-- Hur har lärandet om funktioner förändrat sättet du tänker på kodorganisation?
-- Vilken funktionssyntax föredrar du och varför?
+- Hur har kunskapen om funktioner förändrat ditt sätt att tänka kring kodorganisation?
+- Vilken syntax för funktioner föredrar du, och varför?
 - Vilket verkligt problem skulle du lösa genom att skriva en funktion?
 
 ```mermaid
 journey
-    title Din Funktions Självförtroendeutveckling
-    section Idag
-      Förvirrad över Syntax: 3: You
-      Förstår Grunderna: 4: You
-      Skriver Enkla Funktioner: 5: You
-    section Denna Vecka
-      Använder Parametrar: 4: You
-      Returnerar Värden: 5: You
+    title Your Function Confidence Evolution
+    section Today
+      Confused by Syntax: 3: You
+      Understanding Basics: 4: You
+      Writing Simple Functions: 5: You
+    section This Week
+      Using Parameters: 4: You
+      Returning Values: 5: You
       Modern Syntax: 5: You
-    section Nästa Månad
-      Funktionskomposition: 5: You
-      Avancerade Mönster: 5: You
-      Undervisar Andra: 5: You
+    section Next Month
+      Function Composition: 5: You
+      Advanced Patterns: 5: You
+      Teaching Others: 5: You
 ```
-> 🎉 **Du har bemästrat ett av programmeringens mest kraftfulla koncept!** Funktioner är byggstenarna i större program. Varje applikation du någonsin bygger kommer att använda funktioner för att organisera, återanvända och strukturera kod. Du förstår nu hur man paketerar logik i återanvändbara komponenter, vilket gör dig till en effektivare och mer kapabel programmerare. Välkommen till världen av modulär programmering! 🚀
+
+> 🎉 **Du har bemästrat ett av programmeringens mest kraftfulla koncept!** Funktioner är byggstenarna i större program. Alla program du någonsin kommer att bygga använder funktioner för att organisera, återanvända och strukturera kod. Nu förstår du hur du kan paketera logik i återanvändbara komponenter, vilket gör dig till en effektivare och skickligare programmerare. Välkommen till den modulära programmeringens värld! 🚀
 
 ---
 
 <!-- CO-OP TRANSLATOR DISCLAIMER START -->
 **Ansvarsfriskrivning**:
-Detta dokument har översatts med hjälp av AI-översättningstjänsten [Co-op Translator](https://github.com/Azure/co-op-translator). Även om vi strävar efter noggrannhet, var vänlig observera att automatiska översättningar kan innehålla fel eller brister. Det ursprungliga dokumentet på dess ursprungsspråk ska betraktas som den auktoritativa källan. För kritisk information rekommenderas professionell mänsklig översättning. Vi ansvarar inte för några missförstånd eller feltolkningar som uppstår vid användning av denna översättning.
+Detta dokument har översatts med hjälp av AI-översättningstjänsten [Co-op Translator](https://github.com/Azure/co-op-translator). Även om vi strävar efter noggrannhet, var vänlig notera att automatiska översättningar kan innehålla fel eller brister. Det ursprungliga dokumentet på dess modersmål bör betraktas som den auktoritativa källan. För kritisk information rekommenderas professionell mänsklig översättning. Vi ansvarar inte för några missförstånd eller feltolkningar som uppstår till följd av användningen av denna översättning.
 <!-- CO-OP TRANSLATOR DISCLAIMER END -->

@@ -1,33 +1,34 @@
-# Skapa en chattassistent med AI
+# Bygg en chattassistent med AI
 
-Kommer du ihåg i Star Trek när besättningen lugnt kunde prata med skeppets dator, ställa komplexa frågor och få genomtänkta svar? Vad som verkade som ren science fiction på 1960-talet är nu något du kan bygga med webbteknologier du redan kan.
+Kommer du ihåg i Star Trek när besättningen helt obekymrat pratade med skeppets dator, ställde komplexa frågor och fick genomtänkta svar? Det som verkade vara ren science fiction på 1960-talet är nu något du kan bygga med webbteknik som du redan kan.
 
-I den här lektionen ska vi skapa en AI-chattassistent med HTML, CSS, JavaScript och viss backend-integration. Du kommer att upptäcka hur samma kunskaper du lärt dig kan kopplas till kraftfulla AI-tjänster som kan förstå kontext och generera meningsfulla svar.
+I den här lektionen skapar vi en AI-chattassistent med HTML, CSS, JavaScript och lite backendintegration. Du får upptäcka hur färdigheterna du har lärt dig kan kopplas till kraftfulla AI-tjänster som kan förstå sammanhang och generera meningsfulla svar.
 
-Tänk på AI som att ha tillgång till ett enormt bibliotek som inte bara kan hitta information utan också syntetisera den till sammanhängande svar anpassade efter dina specifika frågor. Istället för att söka igenom tusentals sidor får du direkt, kontextuella svar.
+Tänk på AI som tillgång till ett enormt bibliotek som inte bara kan hitta information, utan också sammanställa den till sammanhängande svar anpassade efter dina specifika frågor. I stället för att söka igenom tusentals sidor får du direkta svar som tar hänsyn till sammanhanget.
 
-Integrationen sker genom bekanta webbteknologier som samarbetar. HTML skapar chattgränssnittet, CSS hanterar det visuella, JavaScript styr användarinteraktioner och en backend-API kopplar ihop allt med AI-tjänster. Det är likt hur olika sektioner i en orkester samarbetar för att skapa en symfoni.
+Integrationen sker med välbekant webbteknik som samverkar. HTML skapar chattgränssnittet, CSS hanterar den visuella utformningen, JavaScript sköter användarinteraktionerna och ett backend-API kopplar ihop allt med AI-tjänster. Det liknar hur olika delar av en orkester samverkar för att skapa en symfoni.
 
-Vi bygger i princip en bro mellan naturlig mänsklig kommunikation och maskinbearbetning. Du lär dig både den tekniska implementeringen av AI-integration och designmönster som gör interaktionerna intuitiva.
+Vi bygger i praktiken en bro mellan naturlig mänsklig kommunikation och maskinell bearbetning. Du lär dig både den tekniska implementeringen av AI-tjänsteintegration och designmönstren som gör interaktionerna intuitiva.
 
-I slutet av lektionen kommer AI-integrationen kännas mindre som en mystisk process och mer som en annan API du kan arbeta med. Du förstår grundläggande mönster som driver applikationer som ChatGPT och Claude, med samma webbprinciper du redan lärt dig.
+När lektionen är slut kommer AI-integration att kännas mindre som en mystisk process och mer som ännu ett API du kan arbeta med. Du kommer att förstå de grundläggande mönstren bakom program som ChatGPT och Claude, med samma principer för webbutveckling som du har lärt dig.
 
-## ⚡ Vad du kan göra på nästa 5 minuter
+## ⚡ Vad du kan göra under de kommande 5 minuterna
 
-**Snabbstart för hektiska utvecklare**
+**Snabbstart för utvecklare med ont om tid**
 
 ```mermaid
 flowchart LR
-    A[⚡ 5 minuter] --> B[Få GitHub-token]
-    B --> C[Testa AI-lekplats]
-    C --> D[Kopiera Python-kod]
-    D --> E[Se AI-svar]
+    A[⚡ 5 minutes] --> B[Pick a model provider]
+    B --> C[Set LLM settings]
+    C --> D[Save Python code]
+    D --> E[See AI responses]
 ```
-- **Minut 1**: Besök [GitHub Models Playground](https://github.com/marketplace/models/azure-openai/gpt-4o-mini/playground) och skapa en personlig åtkomsttoken
-- **Minut 2**: Testa AI-interaktioner direkt i playground-gränssnittet
-- **Minut 3**: Klicka på fliken "Code" och kopiera Python-snippet
-- **Minut 4**: Kör koden lokalt med din token: `GITHUB_TOKEN=your_token python test.py`
-- **Minut 5**: Se ditt första AI-svar genereras från din egen kod
+
+- **Minut 1**: Välj en modellleverantör: distribuera en modell i [Microsoft Foundry](https://ai.azure.com/) eller installera [Ollama](https://ollama.com/) (se [Välja AI-modellleverantör](#choosing-an-ai-model-provider))
+- **Minut 2**: Ange `LLM_BASE_URL`, `LLM_API_KEY` och `LLM_MODEL` miljövariablerna för leverantören (`export LLM_MODEL="gpt-5-mini"` på macOS/Linux, `$env:LLM_MODEL="gpt-5-mini"` i PowerShell)
+- **Minut 3**: Spara koden nedan som `test.py`
+- **Minut 4**: Kör den: `python test.py`
+- **Minut 5**: Se ditt första AI-svar genereras med din egen kod
 
 **Snabbtestkod**:
 ```python
@@ -35,170 +36,202 @@ import os
 from openai import OpenAI
 
 client = OpenAI(
-    base_url="https://models.github.ai/inference",
-    api_key="your_token_here"
+    base_url=os.environ["LLM_BASE_URL"],
+    api_key=os.environ["LLM_API_KEY"]
 )
 
 response = client.chat.completions.create(
     messages=[{"role": "user", "content": "Hello AI!"}],
-    model="openai/gpt-4o-mini"
+    model=os.environ["LLM_MODEL"]
 )
 
 print(response.choices[0].message.content)
 ```
 
-**Varför detta är viktigt**: På 5 minuter får du uppleva magin i programmerbar AI-interaktion. Detta representerar den grundläggande byggstenen som driver varje AI-applikation du använder.
+**Därför är det här viktigt**: På 5 minuter får du uppleva magin med programmatisk AI-interaktion. Det här är den grundläggande byggstenen bakom alla AI-program du använder.
 
 Så här kommer ditt färdiga projekt att se ut:
 
-![Chat app interface showing conversation between user and AI assistant](../../../translated_images/sv/screenshot.0a1ee0d123df681b.webp)
+![Chattappens gränssnitt med en konversation mellan en användare och en AI-assistent](../../../translated_images/sv/screenshot.0a1ee0d123df681b.webp)
 
-## 🗺️ Din läranderesa genom AI-applikationsutveckling
+## 🗺️ Din läranderesa inom utveckling av AI-program
 
 ```mermaid
 journey
-    title Från Webbutveckling till AI-Integration
-    section Förstå AI-grunder
-      Upptäck generativa AI-koncept: 4: You
-      Utforska GitHub Models-plattformen: 6: You
-      Bemästra AI-parametrar och prompts: 8: You
-    section Backendintegration
-      Bygg Python-API-server: 5: You
-      Implementera AI-funktionsanrop: 7: You
-      Hantera asynkrona operationer: 8: You
-    section Frontendutveckling
-      Skapa modern chattgränssnitt: 6: You
-      Bemästra realtidsinteraktioner: 8: You
-      Bygg responsiv användarupplevelse: 9: You
-    section Professionell användning
-      Distribuera komplett AI-system: 7: You
-      Optimera prestandamönster: 8: You
-      Skapa produktionsklar app: 9: You
+    title From Web Development to AI Integration
+    section Understanding AI Foundations
+      Discover generative AI concepts: 4: You
+      Connect to an AI model provider: 6: You
+      Master AI parameters and prompts: 8: You
+    section Backend Integration
+      Build Python API server: 5: You
+      Implement AI function calls: 7: You
+      Handle async operations: 8: You
+    section Frontend Development
+      Create modern chat interface: 6: You
+      Master real-time interactions: 8: You
+      Build responsive user experience: 9: You
+    section Professional Application
+      Deploy complete AI system: 7: You
+      Optimize performance patterns: 8: You
+      Create production-ready app: 9: You
 ```
-**Din resmålsdestination**: I slutet av den här lektionen kommer du ha byggt en komplett AI-driven applikation med samma teknologier och mönster som driver moderna AI-assistenter som ChatGPT, Claude och Google Bard.
 
-## Förstå AI: Från mysterium till mästerskap
+**Målet med din resa**: När lektionen är slut har du byggt ett komplett AI-drivet program med samma tekniker och mönster som används i moderna AI-assistenter som ChatGPT, Claude och Google Bard.
 
-Innan vi dyker in i koden, låt oss förstå vad vi arbetar med. Om du använt API:er tidigare känner du till det grundläggande mönstret: skicka en förfrågan, ta emot ett svar.
+## Att förstå AI: från mysterium till mästerskap
 
-AI-API:er följer en liknande struktur, men istället för att hämta förlagrad data från en databas genererar de nya svar baserade på mönster lärda från enorma mängder text. Tänk på det som skillnaden mellan ett bibliotekskatalogsystem och en kunnig bibliotekarie som kan syntetisera information från flera källor.
+Innan vi går in på koden ska vi förstå vad vi arbetar med. Om du har använt API:er tidigare känner du till grundmönstret: skicka en begäran, ta emot ett svar. 
 
-### Vad är egentligen "Generativ AI"?
+AI-API:er följer en liknande struktur, men i stället för att hämta förlagrade data från en databas genererar de nya svar baserade på mönster som lärts från enorma mängder text. Tänk på skillnaden mellan en bibliotekskatalog och en kunnig bibliotekarie som kan sammanställa information från flera källor.
 
-Tänk på hur Rosetta-stenen gjorde det möjligt för forskare att förstå egyptiska hieroglyfer genom att hitta mönster mellan kända och okända språk. AI-modeller fungerar likadant – de hittar mönster i enorma mängder text för att förstå hur språk fungerar, och använder sedan dessa mönster för att generera lämpliga svar på nya frågor.
+### Vad är egentligen ”generativ AI”?
 
-**Låt mig bryta ner det med en enkel jämförelse:**
-- **Traditionell databas**: Som att begära ditt födelsebevis – du får exakt samma dokument varje gång
-- **Sökmotor**: Som att be en bibliotekarie hitta böcker om katter – de visar vad som finns tillgängligt
-- **Generativ AI**: Som att fråga en kunnig vän om katter – de berättar intressanta saker med egna ord, anpassat efter vad du vill veta
+Tänk på hur Rosettastenen gjorde det möjligt för forskare att förstå egyptiska hieroglyfer genom att hitta mönster mellan kända och okända språk. AI-modeller fungerar på liknande sätt – de hittar mönster i enorma mängder text för att förstå hur språk fungerar och använder sedan dessa mönster för att generera lämpliga svar på nya frågor.
+
+**Här är en enkel jämförelse:**
+- **Traditionell databas**: Som att be om ditt födelsebevis – du får exakt samma dokument varje gång
+- **Sökmotor**: Som att be en bibliotekarie hitta böcker om katter – hen visar vad som finns tillgängligt
+- **Generativ AI**: Som att fråga en kunnig vän om katter – hen berättar intressanta saker med egna ord, anpassade efter vad du vill veta
 
 ```mermaid
 graph LR
-    A[Din Fråga] --> B[AI Modell]
-    B --> C[Mönsterigenkänning]
-    C --> D[Innehållsgenerering]
-    D --> E[Kontextuellt Svar]
+    A[Your Question] --> B[AI Model]
+    B --> C[Pattern Recognition]
+    C --> D[Content Generation]
+    D --> E[Contextual Response]
     
-    F[Träningsdata<br/>Böcker, Artiklar, Webb] --> B
+    F[Training Data<br/>Books, Articles, Web] --> B
 ```
-### Hur AI-modeller lär sig (den enkla versionen)
 
-AI-modeller lär sig genom exponering för enorma datamängder med text från böcker, artiklar och konversationer. Genom denna process identifierar de mönster i:
+### Så lär sig AI-modeller (Den enkla versionen)
+
+AI-modeller lär sig genom att ta del av enorma datamängder med texter från böcker, artiklar och samtal. Under processen identifierar de mönster i:
 - Hur tankar struktureras i skriftlig kommunikation
-- Vilka ord som vanligtvis förekommer tillsammans
-- Hur konversationer oftast flyter
+- Vilka ord som ofta förekommer tillsammans
+- Hur samtal vanligtvis utvecklas
 - Kontextuella skillnader mellan formell och informell kommunikation
 
-**Det är likt hur arkeologer avkodas forntida språk**: de analyserar tusentals exempel för att förstå grammatik, ordförråd och kulturell kontext för att sedan kunna tolka nya texter med hjälp av de lärda mönstren.
+**Det liknar hur arkeologer dechiffrerar forntida språk**: de analyserar tusentals exempel för att förstå grammatik, ordförråd och kulturell kontext och blir så småningom kapabla att tolka nya texter med hjälp av de inlärda mönstren.
 
-### Varför GitHub Models?
+### Välja AI-modellleverantör
 
-Vi använder GitHub Models av en ganska praktisk anledning – det ger oss tillgång till AI på företagsnivå utan att behöva installera egen AI-infrastruktur (vilket, tro mig, du inte vill göra just nu!). Tänk på det som att använda en väder-API istället för att sätta upp egna väderstationer överallt för att förutsäga vädret.
+Vi använder en färdig AI-modell av ett väldigt praktiskt skäl – den ger oss tillgång till kraftfull AI utan att vi behöver konfigurera vår egen AI-infrastruktur (vilket du, tro mig, inte vill göra just nu!). Tänk på det som att använda ett väder-API i stället för att försöka förutsäga vädret själv genom att sätta upp väderstationer överallt.
 
-Det är i princip "AI-som-en-tjänst", och det bästa? Det är gratis att komma igång, så du kan experimentera utan att oroa dig för stora fakturor.
+Det är i princip ”AI som tjänst”. Vår kod använder OpenAI Python-biblioteket, som fungerar med alla leverantörer som erbjuder ett OpenAI-kompatibelt API, så du kan byta leverantör genom att ändra tre inställningar i stället för koden.
+
+> ℹ️ Den här lektionen använde tidigare GitHub Models. [GitHub lade ned GitHub Models den 30 juli 2026](https://blog.github.com/changelog/2026-07-01-github-models-is-being-fully-retired-on-july-30-2026/) och rekommenderar i stället Microsoft Foundry.
 
 ```mermaid
 graph LR
-    A[Frontend Chattgränssnitt] --> B[Din Backend-API]
-    B --> C[GitHub Modeller API]
-    C --> D[AI Modellbearbetning]
+    A[Frontend Chat UI] --> B[Your Backend API]
+    B --> C[AI Provider API]
+    C --> D[AI Model Processing]
     D --> C
     C --> B
     B --> A
 ```
-Vi kommer att använda GitHub Models för vår backend-integration, som ger tillgång till professionella AI-funktioner genom ett utvecklarvänligt gränssnitt. [GitHub Models Playground](https://github.com/marketplace/models/azure-openai/gpt-4o-mini/playground) är en testmiljö där du kan experimentera med olika AI-modeller och förstå deras kapabiliteter innan du implementerar dem i kod.
 
-## 🧠 Ekosystem för AI-applikationsutveckling
+Om du vill öva på att skicka meddelanden utan ett konto eller en modellnedladdning kan du använda [den lokala ekoövningen](../10-ai-framework-project/solution/README.md#practice-without-a-model). Den upprepar ditt meddelande i stället för att generera ett svar. Välj en av dessa leverantörer för att få genererade svar:
+
+| | Microsoft Foundry | Ollama |
+|---|---|---|
+| **Var modellen körs** | I molnet | På din egen dator |
+| **Vad du behöver** | En Azure-prenumeration (modellkörning kan debiteras, så kontrollera priser och kvoter) | En dator med tillräckligt med diskutrymme och minne för att köra en modell |
+| **Passar bäst för** | Snabba svar och de senaste modellerna | Kostnadsfria experiment offline |
+
+#### Alternativ 1: Microsoft Foundry
+
+1. Gå till [Microsoft Foundry](https://ai.azure.com/) och skapa (eller öppna) ett projekt.
+2. Öppna [modellkatalogen](https://ai.azure.com/catalog/models) och distribuera en chattmodell, till exempel `gpt-5-mini`.
+3. På projektets sida **Översikt** kopierar du **slutpunkten** och **API-nyckeln**.
+4. Använd de här inställningarna (du lägger in dem i en `.env` fil [senare i lektionen](#setting-up-your-environment-file)). Använd resursnamnet i URL:en och distributionsnamnet som modell:
+
+   ```bash
+   LLM_BASE_URL=https://<your-resource-name>.services.ai.azure.com/openai/v1/
+   LLM_API_KEY=<your-foundry-api-key>
+   LLM_MODEL=gpt-5-mini
+   ```
+
+#### Alternativ 2: Ollama (kostnadsfritt, körs lokalt)
+
+1. Installera [Ollama](https://ollama.com/).
+2. Ladda ned en modell: `ollama pull gemma4:e4b`
+3. Använd de här inställningarna. Ollama ignorerar nyckeln, men OpenAI-biblioteket behöver ändå en:
+
+   ```bash
+   LLM_BASE_URL=http://localhost:11434/v1/
+   LLM_API_KEY=ollama
+   LLM_MODEL=gemma4:e4b
+   ```
+
+## 🧠 Ekosystemet för utveckling av AI-program
 
 ```mermaid
 mindmap
-  root((AI-utveckling))
+  root((AI Development))
     Understanding AI
-      Generativa Modeller
-        Mönsterigenkänning
-        Innehållsgenerering
-        Kontextförståelse
-        Svarssyntes
-      AI-Parametrar
-        Temperaturkontroll
-        Token-gränser
-        Top-p-filtrering
-        Systemuppmaningar
+      Generative Models
+        Pattern Recognition
+        Content Generation
+        Context Understanding
+        Response Synthesis
+      AI Parameters
+        Temperature Control
+        Token Limits
+        Top-p Filtering
+        System Prompts
     Backend Architecture
-      API-Integration
-        GitHub-modeller
-        Autentisering
-        Förfrågningshantering
-        Felhantering
-      Python-Infrastruktur
-        FastAPI-ramverk
-        Asynkrona operationer
-        Miljösäkerhet
-        CORS-konfiguration
+      API Integration
+        Model Providers
+        Authentication
+        Request Handling
+        Error Management
+      Python Infrastructure
+        FastAPI Framework
+        Async Operations
+        Environment Security
+        CORS Configuration
     Frontend Experience
-      Chattgränssnitt
-        Realtidsuppdateringar
-        Meddelandehistorik
-        Användarfeedback
-        Laddningstillstånd
-      Modern webbteknik
-        ES6-klasser
+      Chat Interface
+        Real-time Updates
+        Message History
+        User Feedback
+        Loading States
+      Modern Web Tech
+        ES6 Classes
         Async/Await
-        DOM-manipulation
-        Händelsehantering
+        DOM Manipulation
+        Event Handling
     Professional Patterns
-      Säkerhetsbästa praxis
-        Tokenhantering
-        Inmatningsvalidering
-        XSS-förebyggande
-        Felfångstgränser
-      Produktionsberedskap
-        Prestandaoptimering
-        Responsiv design
-        Tillgänglighet
-        Teststrategier
+      Security Best Practices
+        Token Management
+        Input Validation
+        XSS Prevention
+        Error Boundaries
+      Production Readiness
+        Performance Optimization
+        Responsive Design
+        Accessibility
+        Testing Strategies
 ```
-**Kärnprincip**: AI-applikationsutveckling kombinerar traditionella webbutvecklingsfärdigheter med AI-tjänsteintegration för att skapa intelligenta applikationer som känns naturliga och lyhörda för användare.
 
-![GitHub Models AI Playground interface with model selection and testing area](../../../translated_images/sv/playground.d2b927122224ff8f.webp)
+**Grundprincip**: Utveckling av AI-program kombinerar traditionella färdigheter inom webbutveckling med AI-tjänsteintegration, vilket skapar intelligenta program som känns naturliga och responsiva för användarna.
 
-**Det som gör playgrounden så användbar:**
-- **Testa** olika AI-modeller som GPT-4o-mini, Claude och fler (alla gratis!)
-- **Prova** dina idéer och prompts innan du skriver någon kod
-- **Få** färdiga kodsnuttar i ditt favoritprogrammeringsspråk
-- **Justera** inställningar som kreativitetsnivå och svarslängd för att se hur de påverkar resultatet
+**Testa din modell innan du skriver kod.** Oavsett vilken leverantör du valde lönar det sig att experimentera först:
+- **Testa** dina idéer och prompter innan du skriver någon kod
+- **Jämför** hur olika modeller svarar på samma fråga
+- **Justera** inställningar som kreativitet och svarslängd för att se hur de påverkar resultatet
 
-När du experimenterat klart klickar du bara på fliken "Code" och väljer programmeringsspråk för att få implementeringskoden du behöver.
+I Microsoft Foundry öppnar du distributionen i portalens lekplats. Med Ollama kör du `ollama run gemma4:e4b` för att chatta med modellen i terminalen.
 
-![Playground choice showing code generation options for different programming languages](../../../translated_images/sv/playground-choice.1d23ba7d407f4758.webp)
+## Konfigurera Python-backendintegrationen
 
-## Sätta upp Python-backend-integration
-
-Nu implementerar vi AI-integrationen med Python. Python är utmärkt för AI-applikationer tack vare sin enkla syntax och kraftfulla bibliotek. Vi börjar med koden från GitHub Models playground och refaktoriserar den sedan till en återanvändbar, produktionsklar funktion.
+Nu implementerar vi AI-integrationen med Python. Python lämpar sig utmärkt för AI-program tack vare sin enkla syntax och sina kraftfulla bibliotek. Vi börjar med ett kort skript som anropar din modell och omarbetar det sedan till en återanvändbar funktion som är redo för produktion.
 
 ### Förstå grundimplementeringen
 
-När du hämtar Python-koden från playground får du något som ser ut så här. Oroa dig inte om det verkar mycket i början – vi går igenom det steg för steg:
+Här är startskriptet. Oroa dig inte om det verkar omfattande till en början – vi går igenom det steg för steg:
 
 ```python
 """Run this model in Python
@@ -208,11 +241,10 @@ När du hämtar Python-koden från playground får du något som ser ut så här
 import os
 from openai import OpenAI
 
-# För att autentisera med modellen behöver du skapa en personlig åtkomsttoken (PAT) i dina GitHub-inställningar.
-# Skapa din PAT-token genom att följa instruktionerna här: https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/managing-your-personal-access-tokens
+# Read the provider settings you chose in "Choosing an AI model provider"
 client = OpenAI(
-    base_url="https://models.github.ai/inference",
-    api_key=os.environ["GITHUB_TOKEN"],
+    base_url=os.environ["LLM_BASE_URL"],
+    api_key=os.environ["LLM_API_KEY"],
 )
 
 response = client.chat.completions.create(
@@ -226,26 +258,23 @@ response = client.chat.completions.create(
             "content": "What is the capital of France?",
         }
     ],
-    model="openai/gpt-4o-mini",
-    temperature=1,
-    max_tokens=4096,
-    top_p=1
+    model=os.environ["LLM_MODEL"],
 )
 
 print(response.choices[0].message.content)
 ```
 
 **Det här händer i koden:**
-- **Vi importerar** de verktyg vi behöver: `os` för att läsa miljövariabler och `OpenAI` för att kommunicera med AI
-- **Vi sätter upp** OpenAI-klienten att peka på GitHubs AI-servrar istället för OpenAI direkt
-- **Vi autentiserar** med en speciell GitHub-token (mer om det snart!)
-- **Vi strukturerar** samtalet med olika "roller" – tänk som att sätta scenen för ett skådespel
-- **Vi skickar** vår förfrågan till AI med några finjusterade parametrar
-- **Vi extraherar** det faktiska svarstextinnehållet från all data som kommer tillbaka
+- **Vi importerar** verktygen vi behöver: `os` för att läsa miljövariabler och `OpenAI` för att kommunicera med AI:n
+- **Vi konfigurerar** OpenAI-klienten så att den använder den leverantör du valt (`LLM_BASE_URL`) i stället för OpenAI direkt
+- **Vi autentiserar** med leverantörens API-nyckel (mer om hur du håller den säker om en liten stund!)
+- **Vi strukturerar** konversationen med olika ”roller” – tänk på det som att skapa scenen för en pjäs
+- **Vi skickar** begäran till modellen som anges i `LLM_MODEL`
+- **Vi hämtar** själva svarstexten ur alla data som kommer tillbaka
 
-### Förstå meddelanderoller: AI-samtalsramverket
+### Förstå meddelanderoller: ramverket för AI-konversationer
 
-AI-samtal använder en specifik struktur med olika "roller" som tjänar olika syften:
+AI-konversationer använder en särskild struktur med olika ”roller” som har skilda syften:
 
 ```python
 messages=[
@@ -260,97 +289,99 @@ messages=[
 ]
 ```
 
-**Tänk på det som att regissera ett skådespel:**
-- **Systemroll**: Som regianvisningar för en skådespelare – talar om för AI hur den ska bete sig, vilken personlighet den ska ha och hur den ska svara
-- **Användarroll**: Den faktiska frågan eller meddelandet från personen som använder din applikation
-- **Assistentroll**: AI:s svar (du skickar inte detta, men det finns i samtalshistoriken)
+**Tänk på det som att regissera en pjäs:**
+- **Systemroll**: Som scenanvisningar för en skådespelare – den talar om för AI:n hur den ska bete sig, vilken personlighet den ska ha och hur den ska svara
+- **Användarroll**: Den faktiska frågan eller det faktiska meddelandet från personen som använder programmet
+- **Assistentroll**: AI:ns svar (du skickar inte detta, men det förekommer i konversationshistoriken)
 
-**Verklighetsanalog**: Föreställ dig att du introducerar en vän för någon på en fest:
-- **Systemmeddelande**: "Det här är min vän Sarah, hon är läkare och är bra på att förklara medicinska koncept på ett enkelt sätt"
-- **Användarmeddelande**: "Kan du förklara hur vaccin fungerar?"
-- **Assistentens svar**: Sarah svarar som en vänlig läkare, inte som advokat eller kock
+**Verklighetsnära liknelse**: Tänk dig att du presenterar en vän för någon på en fest:
+- **Systemmeddelande**: "Det här är min vän Sarah. Hon är läkare och är bra på att förklara medicinska begrepp på ett enkelt sätt”
+- **Användarmeddelande**: "Kan du förklara hur vaccin fungerar?”
+- **Assistentens svar**: Sarah svarar som en vänlig läkare, inte som en jurist eller kock
 
-### Förstå AI-parametrar: finjustera svarsbeteende
+### Förstå AI-parametrar: finjustera svarsbeteendet
 
-De numeriska parametrarna i AI-API-anrop styr hur modellen genererar svar. Dessa inställningar låter dig justera AI:s beteende för olika användningsområden:
+De numeriska parametrarna i AI-API-anrop styr hur modellen genererar svar. Med de här inställningarna kan du anpassa AI:ns beteende för olika användningsområden:
+
+> ⚠️ **Alla modeller stöder inte de här inställningarna.** Resonerande modeller som `gpt-5-mini` avvisar `temperature`, `top_p` och `max_tokens`. Om du vill experimentera med dem använder du en modell som stöder dem, till exempel en Ollama-modell eller `Llama-3.3-70B-Instruct` från Foundrys modellkatalog. Därför skickar den färdiga `call_llm` funktionen bara de inställningar du anger.
 
 #### Temperatur (0,0 till 2,0): Kreativitetsreglaget
 
-**Vad den gör**: Kontrollerar hur kreativ eller förutsägbar AI:s svar är.
+**Vad den gör**: Styr hur kreativa eller förutsägbara AI:ns svar blir.
 
-**Tänk på det som en jazzmusikers improvisationsnivå:**
-- **Temperatur = 0,1**: Spelar exakt samma melodi varje gång (mycket förutsägbar)
-- **Temperatur = 0,7**: Lägger till smakfulla variationer utan att tappa igenkänning (balanserad kreativitet)
-- **Temperatur = 1,5**: Full experimentell jazz med oväntade svängar (mycket oförutsägbar)
+**Tänk på den som en jazzmusikers improvisationsnivå:**
+- **Temperatur = 0,1**: Spelar exakt samma melodi varje gång (mycket förutsägbart)
+- **Temperatur = 0,7**: Lägger till några smakfulla variationer utan att melodin blir oigenkännlig (balanserad kreativitet)
+- **Temperatur = 1,5**: Fullt experimentell jazz med oväntade vändningar (mycket oförutsägbart)
 
 ```python
-# Väldigt förutsägbara svar (bra för faktabaserade frågor)
+# Very predictable responses (good for factual questions)
 response = client.chat.completions.create(
     messages=[{"role": "user", "content": "What is 2+2?"}],
-    temperature=0.1  # Kommer nästan alltid att säga "4"
+    temperature=0.1  # Will almost always say "4"
 )
 
-# Kreativa svar (bra för brainstorming)
+# Creative responses (good for brainstorming)
 response = client.chat.completions.create(
     messages=[{"role": "user", "content": "Write a creative story opening"}],
-    temperature=1.2  # Kommer att generera unika, oväntade berättelser
+    temperature=1.2  # Will generate unique, unexpected stories
 )
 ```
 
-#### Max Tokens (1 till 4096+): Svarslängdskontroll
+#### Maximalt antal token (1 till 4096+): Reglaget för svarslängd
 
-**Vad den gör**: Sätter en begränsning på hur långt AI:s svar kan vara.
+**Vad den gör**: Anger en gräns för hur långt AI:ns svar kan vara.
 
-**Tänk på tokens som ungefär ord** (cirka 1 token = 0,75 ord i engelska):
-- **max_tokens=50**: Kort och koncist (som ett SMS)
-- **max_tokens=500**: En trevlig stycke eller två
-- **max_tokens=2000**: En utförlig förklaring med exempel
+**Tänk på token som ungefär likvärdiga med ord** (cirka 1 token = 0,75 ord på engelska):
+- **max_tokens=50**: Kort och koncist (som ett sms)
+- **max_tokens=500**: Ett eller två lagom långa stycken
+- **max_tokens=2000**: En detaljerad förklaring med exempel
 
 ```python
-# Kortfattade, koncisa svar
+# Short, concise answers
 response = client.chat.completions.create(
     messages=[{"role": "user", "content": "Explain JavaScript"}],
-    max_tokens=100  # Tvingar fram en kort förklaring
+    max_tokens=100  # Forces a brief explanation
 )
 
-# Detaljerade, omfattande svar
+# Detailed, comprehensive answers  
 response = client.chat.completions.create(
     messages=[{"role": "user", "content": "Explain JavaScript"}],
-    max_tokens=1500  # Tillåter detaljerade förklaringar med exempel
+    max_tokens=1500  # Allows for detailed explanations with examples
 )
 ```
 
-#### Top_p (0,0 till 1,0): Fokuseringsparametern
+#### Top_p (0,0 till 1,0): Fokusparametern
 
-**Vad den gör**: Kontrollerar hur fokuserad AI är på de mest sannolika orden.
+**Vad den gör**: Styr hur väl AI:n håller sig till de mest sannolika svaren.
 
-**Föreställ dig att AI har ett enormt ordförråd, rangordnat efter sannolikheten för varje ord:**
-- **top_p=0,1**: Betraktar bara de 10 % mest sannolika orden (mycket fokuserad)
-- **top_p=0,9**: Betraktar 90 % av möjliga ord (mer kreativ)
-- **top_p=1,0**: Betraktar allt (maximal variation)
+**Tänk dig att AI:n har ett enormt ordförråd där orden rangordnas efter hur sannolika de är:**
+- **top_p=0.1**: Tar bara hänsyn till de 10 % mest sannolika orden (mycket fokuserat)
+- **top_p=0.9**: Tar hänsyn till 90 % av de möjliga orden (mer kreativt)
+- **top_p=1.0**: Tar hänsyn till allt (maximal variation)
 
-**Till exempel**: Om du frågar "Himlen är vanligtvis..."
-- **Lågt top_p**: Säger nästan alltid "blå"
-- **Högt top_p**: Kan säga "blå", "molnig", "vidsträckt", "föränderlig", "vacker", etc.
+**Till exempel**: Om du frågar ”Himlen är vanligtvis...”
+- **Lågt top_p**: Säger nästan säkert ”blå”
+- **Högt top_p**: Kan säga ”blå”, ”molnig”, ”vidsträckt”, ”föränderlig”, ”vacker” osv.
 
-### Sätta ihop allt: parametrarkombinationer för olika användningsområden
+### Så får du ihop allt: parameterkombinationer för olika användningsområden
 
 ```python
-# För faktabaserade, konsekventa svar (som en dokumentationsbot)
+# For factual, consistent answers (like a documentation bot)
 factual_params = {
     "temperature": 0.2,
     "max_tokens": 300,
     "top_p": 0.3
 }
 
-# För kreativt skrivstöd
+# For creative writing assistance
 creative_params = {
     "temperature": 1.1,
     "max_tokens": 1000,
     "top_p": 0.9
 }
 
-# För konverserande, hjälpsamma svar (balanserade)
+# For conversational, helpful responses (balanced)
 conversational_params = {
     "temperature": 0.7,
     "max_tokens": 500,
@@ -360,14 +391,14 @@ conversational_params = {
 
 ```mermaid
 quadrantChart
-    title AI Parameteroptimeringsmatris
-    x-axis Låg Kreativitet --> Hög Kreativitet
-    y-axis Kort Svarstid --> Lång Svarstid
+    title AI Parameter Optimization Matrix
+    x-axis Low Creativity --> High Creativity
+    y-axis Short Response --> Long Response
     
-    quadrant-1 Kreativt Innehåll
-    quadrant-2 Detaljerad Analys
-    quadrant-3 Snabba Fakta
-    quadrant-4 Konverserande AI
+    quadrant-1 Creative Content
+    quadrant-2 Detailed Analysis
+    quadrant-3 Quick Facts
+    quadrant-4 Conversational AI
     
     Documentation Bot: [0.2, 0.3]
     Customer Service: [0.4, 0.4]
@@ -375,32 +406,24 @@ quadrantChart
     Creative Writer: [0.9, 0.9]
     Brainstorming Tool: [0.8, 0.8]
 ```
-**Varför dessa parametrar är viktiga**: Olika applikationer behöver olika typer av svar. En kundtjänstbot bör vara konsekvent och faktabaserad (lågt temperaturvärde), medan en kreativ skrivassistent bör vara fantasifull och varierande (högt temperaturvärde). Att förstå dessa parametrar ger dig kontroll över AI:s personlighet och svarsstil.
-```
 
-**Here's what's happening in this code:**
-- **We import** the tools we need: `os` for reading environment variables and `OpenAI` for talking to the AI
-- **We set up** the OpenAI client to point to GitHub's AI servers instead of OpenAI directly
-- **We authenticate** using a special GitHub token (more on that in a minute!)
-- **We structure** our conversation with different "roles" – think of it like setting the scene for a play
-- **We send** our request to the AI with some fine-tuning parameters
-- **We extract** the actual response text from all the data that comes back
+**Förstå varför parametrarna spelar roll**: Olika program behöver olika typer av svar. En kundtjänstbot bör vara konsekvent och saklig (låg temperatur), medan en kreativ skrivassistent bör vara fantasifull och varierad (hög temperatur). Genom att förstå dessa parametrar får du kontroll över AI:ns personlighet och svarsstil.
 
-> 🔐 **Security Note**: Never hardcode API keys in your source code! Always use environment variables to store sensitive credentials like your `GITHUB_TOKEN`.
+> 🔐 **Säkerhetsinformation**: Lägg aldrig in API-nycklar direkt i källkoden! Använd alltid miljövariabler för att lagra känsliga autentiseringsuppgifter som din `LLM_API_KEY`.
 
-### Creating a Reusable AI Function
+### Skapa en återanvändbar AI-funktion
 
-Let's refactor this code into a clean, reusable function that we can easily integrate into our web application:
+Spara följande exempel som `llm.py`, i samma mapp som `api.py` filen du skapar härnäst. Webbegenskapunkten importerar `call_llm` från den här modulen.
 
 ```python
 import asyncio
+import logging
+import os
+from dotenv import load_dotenv
 from openai import AsyncOpenAI
 
-# Use AsyncOpenAI for better performance
-client = AsyncOpenAI(
-    base_url="https://models.github.ai/inference",
-    api_key=os.environ["GITHUB_TOKEN"],
-)
+load_dotenv()
+logger = logging.getLogger(__name__)
 
 async def call_llm_async(prompt: str, system_message: str = "You are a helpful assistant."):
     """
@@ -414,23 +437,17 @@ async def call_llm_async(prompt: str, system_message: str = "You are a helpful a
         str: The AI's response to the prompt
     """
     try:
-        response = await client.chat.completions.create(
-            messages=[
-                {
-                    "role": "system",
-                    "content": system_message,
-                },
-                {
-                    "role": "user",
-                    "content": prompt,
-                }
-            ],
-            model="openai/gpt-4o-mini",
-            temperature=1,
-            max_tokens=4096,
-            top_p=1
-        )
-        return response.choices[0].message.content
+        async with AsyncOpenAI(
+            base_url=os.environ["LLM_BASE_URL"], api_key=os.environ["LLM_API_KEY"]
+        ) as client:
+            response = await client.chat.completions.create(
+                messages=[
+                    {"role": "system", "content": system_message},
+                    {"role": "user", "content": prompt},
+                ],
+                model=os.environ["LLM_MODEL"],
+            )
+            return response.choices[0].message.content
     except Exception as e:
         logger.error(f"AI API error: {str(e)}")
         return "I'm sorry, I'm having trouble processing your request right now."
@@ -441,48 +458,48 @@ def call_llm(prompt: str, system_message: str = "You are a helpful assistant."):
     return asyncio.run(call_llm_async(prompt, system_message))
 ```
 
-**Förstå denna förbättrade funktion:**
+**Förstå den förbättrade funktionen:**
 - **Tar emot** två parametrar: användarens prompt och ett valfritt systemmeddelande
-- **Erbjuder** ett standard systemmeddelande för allmänt assistentbeteende
-- **Använder** korrekta Python-typanteckningar för bättre koddokumentation
+- **Tillhandahåller** ett standardmeddelande för systemet som styr assistentens allmänna beteende
+- **Använder** korrekta Python-typannoteringar för bättre kod­dokumentation
 - **Innehåller** en detaljerad docstring som förklarar funktionens syfte och parametrar
-- **Returnerar** endast svarsinnehållet för enkel användning i vår web-API
-- **Behåller** samma modellparametrar för konsekvent AI-beteende
+- **Returnerar** endast svarsinnehållet, vilket gör det enkelt att använda i vårt webb-API
+- **Använder** samma leverantörsinställningar (`LLM_BASE_URL`, `LLM_API_KEY` och `LLM_MODEL`) som startskriptet
 
-### Systempromptens magi: programmera AI-personlighet
+### Systempromptarnas magi: programmering av AI-personlighet
 
-Om parametrarna styr hur AI tänker, styr systempromptar vem AI tror att den är. Detta är ärligt talat en av de coolaste delarna av att jobba med AI – du ger i princip AI en komplett personlighet, expertisnivå och kommunikationsstil.
+Om parametrar styr hur AI:n tänker, styr systempromptar vem AI:n tror att den är. Det här är faktiskt en av de häftigaste delarna av att arbeta med AI – du ger i princip AI:n en komplett personlighet, kunskapsnivå och kommunikationsstil.
 
-**Tänk på systempromptar som att casta olika skådespelare för olika roller**: Istället för att ha en generisk assistent kan du skapa specialiserade experter för olika situationer. Behöver du en tålmodig lärare? En kreativ brainstormingpartner? En rak affärsrådgivare? Byt bara systemprompt!
+**Se systempromptar som att rollbesätta olika skådespelare för olika roller**: I stället för att ha en enda generisk assistent kan du skapa specialiserade experter för olika situationer. Behöver du en tålmodig lärare? En kreativ partner för idékläckning? En rättfram affärsrådgivare? Ändra bara systemprompten!
 
-#### Varför systempromptar är så kraftfulla
+#### Därför är systempromptar så kraftfulla
 
-Det fascinerande är att AI-modeller har tränats på otaliga konversationer där människor antar olika roller och nivåer av expertis. När du ger AI en specifik roll är det som att slå på en strömbrytare som aktiverar alla dessa inlärda mönster.
+Här är det fascinerande: AI-modeller har tränats på otaliga samtal där människor antar olika roller och kunskapsnivåer. När du ger AI:n en specifik roll är det som att slå på en strömbrytare som aktiverar alla dessa inlärda mönster.
 
-**Det är som metodskådespeleri för AI**: Säg till en skådespelare "du är en vis gammal professor" och se hur hen automatiskt anpassar hållning, vokabulär och beteenden. AI gör något anmärkningsvärt liknande med språk.
+**Det är som metodeskådespeleri för AI**: Säg till en skådespelare ”du är en vis gammal professor” och se hur hen automatiskt anpassar sin hållning, sitt ordförråd och sina manér. AI gör något anmärkningsvärt liknande med språkliga mönster.
 
-#### Skapa effektiva systempromptar: Konst och vetenskap
+#### Att utforma effektiva systempromptar: konst och vetenskap
 
-**Anatomien för en bra systemprompt:**
-1. **Roll/identitet**: Vem är AI:n?
-2. **Expertis**: Vad kan hen?
-3. **Kommunikationsstil**: Hur talar hen?
-4. **Specifika instruktioner**: Vad ska hen fokusera på?
+**Beståndsdelarna i en bra systemprompt:**
+1. **Roll/Identitet**: Vem är AI:n?
+2. **Expertis**: Vad kan den?
+3. **Kommunikationsstil**: Hur uttrycker den sig?
+4. **Specifika instruktioner**: Vad ska den fokusera på?
 
 ```python
-# ❌ Vagt systemmeddelande
+# ❌ Vague system prompt
 "You are helpful."
 
-# ✅ Detaljerat, effektivt systemmeddelande
+# ✅ Detailed, effective system prompt
 "You are Dr. Sarah Chen, a senior software engineer with 15 years of experience at major tech companies. You explain programming concepts using real-world analogies and always provide practical examples. You're patient with beginners and enthusiastic about helping them understand complex topics."
 ```
 
-#### Exempel på systempromptar med kontext
+#### Exempel på systempromptar i sitt sammanhang
 
-Låt oss se hur olika systempromptar skapar helt olika AI-personligheter:
+Vi ska se hur olika systempromptar skapar helt olika AI-personligheter:
 
 ```python
-# Exempel 1: Den tålmodiga läraren
+# Example 1: The Patient Teacher
 teacher_prompt = """
 You are an experienced programming instructor who has taught thousands of students. 
 You break down complex concepts into simple steps, use analogies from everyday life, 
@@ -490,7 +507,7 @@ and always check if the student understands before moving on. You're encouraging
 and never make students feel bad for not knowing something.
 """
 
-# Exempel 2: Den kreativa samarbetspartnern
+# Example 2: The Creative Collaborator  
 creative_prompt = """
 You are a creative writing partner who loves brainstorming wild ideas. You're 
 enthusiastic, imaginative, and always build on the user's ideas rather than 
@@ -498,7 +515,7 @@ replacing them. You ask thought-provoking questions to spark creativity and
 offer unexpected perspectives that make stories more interesting.
 """
 
-# Exempel 3: Den strategiska affärsrådgivaren
+# Example 3: The Strategic Business Advisor
 business_prompt = """
 You are a strategic business consultant with an MBA and 20 years of experience 
 helping startups scale. You think in frameworks, provide structured advice, 
@@ -507,34 +524,34 @@ probing questions to understand the full business context before giving advice.
 """
 ```
 
-#### Se systempromptar i praktiken
+#### Systempromptar i praktiken
 
-Låt oss testa samma fråga med olika systempromptar för att se dramatiska skillnader:
+Vi testar samma fråga med olika systempromptar för att se de dramatiska skillnaderna:
 
 **Fråga**: "Hur hanterar jag användarautentisering i min webbapp?"
 
 ```python
-# Med läraruppmaning:
+# With teacher prompt:
 teacher_response = call_llm(
     "How do I handle user authentication in my web app?",
     teacher_prompt
 )
-# Typiskt svar: "Bra fråga! Låt oss bryta ner autentisering i enkla steg.
-# Tänk på det som en klubbvakts kontroll av ID..."
+# Typical response: "Great question! Let's break authentication down into simple steps. 
+# Think of it like a nightclub bouncer checking IDs..."
 
-# Med affärsuppmaning:
+# With business prompt:
 business_response = call_llm(
     "How do I handle user authentication in my web app?", 
     business_prompt
 )
-# Typiskt svar: "Ur ett strategiskt perspektiv är autentisering avgörande för användarnas
-# förtroende och regleringsöverensstämmelse. Låt mig skissera en ram som tar hänsyn till säkerhet,
-# användarupplevelse och skalbarhet..."
+# Typical response: "From a strategic perspective, authentication is crucial for user 
+# trust and regulatory compliance. Let me outline a framework considering security, 
+# user experience, and scalability..."
 ```
 
-#### Avancerade systemprompttekniker
+#### Avancerade tekniker för systempromptar
 
-**1. Kontextsetup**: Ge AI bakgrundsinformation
+**1. Kontextinställning**: Ge AI:n bakgrundsinformation
 ```python
 system_prompt = """
 You are helping a junior developer who just started their first job at a startup. 
@@ -543,7 +560,7 @@ Be encouraging and explain things step-by-step without being condescending.
 """
 ```
 
-**2. Utdatas formatering**: Berätta för AI:n hur svar ska struktureras
+**2. Utdataformatering**: Tala om för AI:n hur svaren ska struktureras
 ```python
 system_prompt = """
 You are a technical mentor. Always structure your responses as:
@@ -555,7 +572,7 @@ You are a technical mentor. Always structure your responses as:
 """
 ```
 
-**3. Begränsningar**: Definiera vad AI:n inte ska göra
+**3. Begränsningar**: Definiera vad AI:n INTE ska göra
 ```python
 system_prompt = """
 You are a coding tutor focused on teaching best practices. Never write complete 
@@ -564,129 +581,132 @@ learn by doing. Always explain the 'why' behind coding decisions.
 """
 ```
 
-#### Varför detta är viktigt för din chattassistent
+#### Varför det här är viktigt för din chattassistent
 
-Att förstå system-promptar ger dig otrolig makt att skapa specialiserade AI-assistenter:
-- **Kundservicerobot**: Hjälpsam, tålmodig, medveten om policyer
-- **Lärare/tutor**: Uppmuntrande, steg-för-steg, kontrollerar förståelsen
-- **Kreativ partner**: Fantasifull, bygger vidare på idéer, frågar "tänk om?"
-- **Teknisk expert**: Precise, detaljerad, säkerhetsmedveten
+När du förstår systempromptar får du stor makt att skapa specialiserade AI-assistenter:
+- **Kundtjänstbot**: Hjälpsam, tålmodig och insatt i policyer
+- **Studiehandledare**: Uppmuntrande, stegvis och kontrollerar förståelsen
+- **Kreativ partner**: Fantasifull, bygger vidare på idéer och frågar ”tänk om?”
+- **Teknisk expert**: Noggrann, detaljerad och säkerhetsmedveten
 
-**Den viktigaste insikten**: Du anropar inte bara ett AI API – du skapar en skräddarsydd AI-personlighet som tjänar ditt specifika användningsområde. Det är detta som gör moderna AI-applikationer anpassade och användbara istället för generiska.
+**Den viktiga insikten**: Du anropar inte bara ett AI-API – du skapar en anpassad AI-personlighet som passar ditt specifika användningsområde. Det är det som gör att moderna AI-appar känns skräddarsydda och användbara i stället för generiska.
 
-### 🎯 Pedagogisk paus: Programmera AI-personligheter
+### 🎯 Pedagogisk avstämning: programmering av AI-personlighet
 
-**Pausa och reflektera**: Du har precis lärt dig att programmera AI-personligheter genom system-promptar. Detta är en grundläggande färdighet i modern AI-applikationsutveckling.
+**Pausa och reflektera**: Du har just lärt dig att programmera AI-personligheter med systempromptar. Det här är en grundläggande färdighet inom modern utveckling av AI-appar.
 
-**Snabb självutvärdering**:
-- Kan du förklara hur system-promptar skiljer sig från vanliga användarmeddelanden?
-- Vad är skillnaden mellan temperatur och top_p parametrarna?
-- Hur skulle du skapa en system-prompt för ett specifikt användningsfall (t.ex. en programmeringslärare)?
+**Snabb självbedömning**:
+- Kan du förklara hur systempromptar skiljer sig från vanliga användarmeddelanden?
+- Vad är skillnaden mellan temperatur- och top_p parametrar?
+- Hur skulle du skapa en systemprompt för ett specifikt användningsområde (som en programmeringshandledare)?
 
-**Verklighetskoppling**: System-prompt teknikerna du har lärt dig används i alla större AI-applikationer - från GitHub Copilots kodassistans till ChatGPT:s konversationsgränssnitt. Du bemästrar samma mönster som AI-produktteam på stora teknikföretag använder.
+**Koppling till verkligheten**: Teknikerna för systempromptar som du har lärt dig används i alla stora AI-appar – från GitHub Copilots programmeringshjälp till ChatGPT:s konversationsgränssnitt. Du lär dig samma mönster som används av AI-produktteam på stora teknikföretag.
 
-**Utmanande fråga**: Hur kan du designa olika AI-personligheter för olika användartyper (nybörjare vs expert)? Fundera på hur samma underliggande AI-modell kan betjäna olika målgrupper genom prompt-engineering.
+**Utmaningsfråga**: Hur skulle du utforma olika AI-personligheter för olika typer av användare (nybörjare jämfört med experter)? Fundera på hur samma underliggande AI-modell kan användas för olika målgrupper med hjälp av promptteknik.
 
-## Bygga Web API med FastAPI: Din högpresterande AI-kommunikationsnav
+## Bygg webb-API:t med FastAPI: din högpresterande kommunikationscentral för AI
 
-Nu bygger vi backend som kopplar din frontend till AI-tjänster. Vi använder FastAPI, ett modernt Python-ramverk som utmärker sig på att bygga API:er för AI-applikationer.
+Nu ska vi bygga backend-systemet som kopplar ihop ditt frontend-gränssnitt med AI-tjänster. Vi använder FastAPI, ett modernt Python-ramverk som är utmärkt för att bygga API:er för AI-appar.
 
-FastAPI erbjuder flera fördelar för denna typ av projekt: inbyggt stöd för async för att hantera samtidiga förfrågningar, automatisk generering av API-dokumentation och utmärkt prestanda. Din FastAPI-server fungerar som en mellanhand som tar emot förfrågningar från frontend, kommunicerar med AI-tjänster och returnerar formaterade svar.
+FastAPI har flera fördelar för den här typen av projekt: inbyggt stöd för asynkron körning som hanterar samtidiga förfrågningar, automatisk generering av API-dokumentation och utmärkt prestanda. Din FastAPI-server fungerar som mellanhand: den tar emot förfrågningar från frontend, kommunicerar med AI-tjänster och returnerar formaterade svar.
 
-### Varför FastAPI för AI-applikationer?
+### Varför FastAPI för AI-appar?
 
-Du kanske undrar: "Kan jag inte bara anropa AI direkt från min frontend-JavaScript?" eller "Varför FastAPI istället för Flask eller Django?" Bra frågor!
+Du kanske undrar: ”Kan jag inte bara anropa AI:n direkt från JavaScript i frontend?” eller ”Varför FastAPI i stället för Flask eller Django?” Bra frågor! 
 
-**Här är varför FastAPI är perfekt för vad vi bygger:**
-- **Async som standard**: Kan hantera flera AI-förfrågningar samtidigt utan att blockera
+**Därför passar FastAPI perfekt för det vi bygger:**
+- **Asynkron som standard**: Kan hantera flera AI-förfrågningar samtidigt utan att fastna
 - **Automatisk dokumentation**: Besök `/docs` och få en snygg, interaktiv API-dokumentationssida helt gratis
-- **Inbyggd validering**: Fångar fel innan de orsakar problem
-- **Supersnabb**: Ett av de snabbaste Python-ramverken som finns
-- **Modern Python**: Använder alla senaste funktioner och förbättringar i Python
+- **Inbyggd validering**: Upptäcker fel innan de orsakar problem
+- **Blixtsnabbt**: Ett av de snabbaste Python-ramverken som finns
+- **Modern Python**: Utnyttjar alla de senaste och bästa Python-funktionerna
 
-**Och här är varför vi alls behöver en backend:**
+**Och här är varför vi över huvud taget behöver en backend:**
 
-**Säkerhet**: Din AI API-nyckel är som ett lösenord – om du lägger den i frontend-JavaScript kan vem som helst som ser din webbplats källkod stjäla den och använda dina AI-krediter. Backend håller känsliga autentiseringsuppgifter säkra.
+**Säkerhet**: Din AI-API-nyckel är som ett lösenord – om du lägger den i JavaScript-koden i frontend kan vem som helst som tittar på webbplatsens källkod stjäla den och använda dina AI-krediter. Backend håller känsliga autentiseringsuppgifter säkra.
 
-**Hastighetsbegränsning & Kontroll**: Backend låter dig styra hur ofta användare får göra förfrågningar, implementera användarautentisering och lägga till loggning för att spåra användning.
+**Begränsning och kontroll av anropsfrekvens**: Med backend kan du styra hur ofta användare kan skicka förfrågningar, implementera användarautentisering och lägga till loggning för att spåra användningen.
 
-**Databehandling**: Du kanske vill spara konversationer, filtrera olämpligt innehåll eller kombinera flera AI-tjänster. Backenden är där denna logik bor.
+**Databehandling**: Du kanske vill spara konversationer, filtrera olämpligt innehåll eller kombinera flera AI-tjänster. Det är i backend den här logiken finns.
 
-**Arkitekturen liknar en klient-server modell:**
-- **Frontend**: Användargränssnittet för interaktion
-- **Backend API**: Förfrågningshantering och routing
-- **AI-tjänst**: Extern beräkning och svarsgenerering
-- **Miljövariabler**: Säker konfigurations- och autentiseringslagring
+**Arkitekturen liknar en klient-servermodell:**
+- **Frontend**: Användargränssnitt för interaktion
+- **Backend-API**: Lager för behandling och dirigering av förfrågningar
+- **AI-tjänst**: Extern beräkning och generering av svar
+- **Miljövariabler**: Säker lagring av konfiguration och autentiseringsuppgifter
 
-### Förstå förfrågnings- och svarflödet
+### Förstå flödet för förfrågningar och svar
 
-Låt oss följa vad som händer när en användare skickar ett meddelande:
+Vi följer vad som händer när en användare skickar ett meddelande:
 
 ```mermaid
 sequenceDiagram
-    participant User as 👤 Användare
+    participant User as 👤 User
     participant Frontend as 🌐 Frontend
     participant API as 🔧 FastAPI Server
-    participant AI as 🤖 AI-tjänst
+    participant AI as 🤖 AI Service
     
-    User->>Frontend: Skriver "Hej AI!"
-    Frontend->>API: POST /hello {"message": "Hej AI!"}
-    Note over API: Validerar förfrågan<br/>Lägger till systemprompt
-    API->>AI: Skickar formaterad förfrågan
-    AI->>API: Returnerar AI-svar
-    Note over API: Bearbetar svar<br/>Loggar konversation
-    API->>Frontend: {"response": "Hej! Hur kan jag hjälpa till?"}
-    Frontend->>User: Visar AI-meddelande
+    User->>Frontend: Types "Hello AI!"
+    Frontend->>API: POST /hello {"message": "Hello AI!"}
+    Note over API: Validates request<br/>Adds system prompt
+    API->>AI: Sends formatted request
+    AI->>API: Returns AI response
+    Note over API: Processes response<br/>Logs conversation
+    API->>Frontend: {"response": "Hello! How can I help?"}
+    Frontend->>User: Displays AI message
 ```
+
 **Förstå varje steg:**
 1. **Användarinteraktion**: Personen skriver i chattgränssnittet
-2. **Frontend processing**: JavaScript fångar inmatningen och formaterar den som JSON
+2. **Bearbetning i frontend**: JavaScript fångar indata och formaterar den som JSON
 3. **API-validering**: FastAPI validerar automatiskt förfrågan med Pydantic-modeller
-4. **AI-integration**: Backend lägger till kontext (system-prompt) och anropar AI-tjänsten
-5. **Svarshantering**: API tar emot AI-svar och kan modifiera det vid behov
-6. **Frontendvisning**: JavaScript visar svaret i chattgränssnittet
+4. **AI-integrering**: Backend lägger till kontext (systemprompt) och anropar AI-tjänsten
+5. **Svarshantering**: API:t tar emot AI-svaret och kan ändra det vid behov
+6. **Visning i frontend**: JavaScript visar svaret i chattgränssnittet
 
-### Förstå API-arkitektur
+### Förstå API-arkitekturen
 
 ```mermaid
 sequenceDiagram
     participant Frontend
     participant FastAPI
     participant AI Function
-    participant GitHub Models
+    participant AI Provider
     
-    Frontend->>FastAPI: POST /hello {"message": "Hej AI!"}
-    FastAPI->>AI Function: call_llm(meddelande, system_prompt)
-    AI Function->>GitHub Models: API-förfrågan
-    GitHub Models->>AI Function: AI-svar
-    AI Function->>FastAPI: svarstext
-    FastAPI->>Frontend: {"svar": "Hej! Hur kan jag hjälpa?"}
+    Frontend->>FastAPI: POST /hello {"message": "Hello AI!"}
+    FastAPI->>AI Function: call_llm(message, system_prompt)
+    AI Function->>AI Provider: API request
+    AI Provider->>AI Function: AI response
+    AI Function->>FastAPI: response text
+    FastAPI->>Frontend: {"response": "Hello! How can I help?"}
 ```
+
 ```mermaid
 flowchart TD
-    A[Användarinmatning] --> B[Frontendvalidering]
-    B --> C[HTTP POST-förfrågan]
+    A[User Input] --> B[Frontend Validation]
+    B --> C[HTTP POST Request]
     C --> D[FastAPI Router]
-    D --> E[Pydantic validering]
-    E --> F[AI Funktionsanrop]
-    F --> G[GitHub Models API]
-    G --> H[Svarsbehandling]
-    H --> I[JSON-svar]
-    I --> J[Frontenduppdatering]
+    D --> E[Pydantic Validation]
+    E --> F[AI Function Call]
+    F --> G[AI Provider API]
+    G --> H[Response Processing]
+    H --> I[JSON Response]
+    I --> J[Frontend Update]
     
-    subgraph "Säkerhetslager"
+    subgraph "Security Layer"
         K[CORS Middleware]
-        L[Miljövariabler]
-        M[Felkorrigering]
+        L[Environment Variables]
+        M[Error Handling]
     end
     
     D --> K
     F --> L
     H --> M
 ```
-### Skapa FastAPI-applikationen
 
-Låt oss bygga vår API steg för steg. Skapa en fil som heter `api.py` med följande FastAPI-kod:
+### Skapa FastAPI-appen
+
+Vi bygger API:t steg för steg. Skapa en fil med namnet `api.py` med följande FastAPI-kod:
 
 ```python
 # api.py
@@ -696,27 +716,27 @@ from pydantic import BaseModel
 from llm import call_llm
 import logging
 
-# Konfigurera loggning
+# Configure logging
 logging.basicConfig(level=logging.INFO)
 logger = logging.getLogger(__name__)
 
-# Skapa FastAPI-applikation
+# Create FastAPI application
 app = FastAPI(
     title="AI Chat API",
     description="A high-performance API for AI-powered chat applications",
     version="1.0.0"
 )
 
-# Konfigurera CORS
+# Configure CORS
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["*"],  # Konfigurera lämpligt för produktion
+    allow_origins=["*"],  # Configure appropriately for production
     allow_credentials=True,
     allow_methods=["*"],
     allow_headers=["*"],
 )
 
-# Pydantic-modeller för begäran/svar validering
+# Pydantic models for request/response validation
 class ChatMessage(BaseModel):
     message: str
 
@@ -738,18 +758,16 @@ async def health_check():
     return {"status": "healthy", "service": "ai-chat-api"}
 
 @app.post("/hello", response_model=ChatResponse)
-async def chat_endpoint(chat_message: ChatMessage):
+def chat_endpoint(chat_message: ChatMessage):
     """Main chat endpoint that processes messages and returns AI responses."""
     try:
-        # Extrahera och validera meddelande
+        # Extract and validate message
         message = chat_message.message.strip()
         if not message:
             raise HTTPException(status_code=400, detail="Message cannot be empty")
         
-        logger.info(f"Processing message: {message[:50]}...")
-        
-        # Anropa AI-tjänst (notera: call_llm bör göras asynkron för bättre prestanda)
-        ai_response = await call_llm_async(message, "You are a helpful and friendly assistant.")
+        logger.info("Processing chat message")
+        ai_response = call_llm(message, "You are a helpful and friendly assistant.")
         
         logger.info("AI response generated successfully")
         return ChatResponse(response=ai_response)
@@ -762,239 +780,231 @@ async def chat_endpoint(chat_message: ChatMessage):
 
 if __name__ == "__main__":
     import uvicorn
-    uvicorn.run(app, host="0.0.0.0", port=5000, reload=True)
+    # reload=True needs the app as an import string: "file_name:variable_name"
+    uvicorn.run("api:app", host="0.0.0.0", port=5000, reload=True)
 ```
 
 **Förstå FastAPI-implementeringen:**
-- **Importer** FastAPI för moderna webbramverksfunktioner och Pydantic för datavalidering
+- **Importerar** FastAPI för modern webbfunktionshantering och Pydantic för datavalidering
 - **Skapar** automatisk API-dokumentation (tillgänglig på `/docs` när servern körs)
-- **Aktiverar** CORS-middleware för att tillåta frontend-förfrågningar från olika ursprung
-- **Definierar** Pydantic-modeller för automatisk validering och dokumentation av förfrågningar/svar
-- **Använder** asynkrona endpoints för bättre prestanda med samtidiga förfrågningar
+- **Aktiverar** CORS-mellanprogramvara så att förfrågningar från frontend på andra ursprung tillåts
+- **Definierar** Pydantic-modeller för automatisk validering och dokumentation av förfrågningar/och svar
+- **Använder** en vanlig `def` chattslutpunkt så att FastAPI kör den synkrona `call_llm` hjälpfunktionen i en arbetstråd
 - **Implementerar** korrekta HTTP-statuskoder och felhantering med HTTPException
 - **Inkluderar** strukturerad loggning för övervakning och felsökning
-- **Erbjuder** hälso-check endpoint för statusövervakning
+- **Tillhandahåller** en hälsokontrollslutpunkt för att övervaka tjänstens status
 
-**Viktiga FastAPI-fördelar jämfört med traditionella ramverk:**
+**Viktiga fördelar med FastAPI jämfört med traditionella ramverk:**
 - **Automatisk validering**: Pydantic-modeller säkerställer dataintegritet före bearbetning
 - **Interaktiv dokumentation**: Besök `/docs` för automatiskt genererad och testbar API-dokumentation
-- **Typsäkerhet**: Python-typanmärkningar förhindrar runtime-fel och förbättrar kodkvaliteten
-- **Async-stöd**: Hantera flera AI-förfrågningar samtidigt utan blockering
-- **Prestanda**: Avsevärt snabbare förfrågningshantering för realtidsapplikationer
+- **Typsäkerhet**: Python-typannoteringar förebygger körningsfel och förbättrar kodkvaliteten
+- **Stöd för asynkron körning**: Hantera flera AI-förfrågningar samtidigt utan att blockera
+- **Prestanda**: Betydligt snabbare behandling av förfrågningar för realtidsappar
 
-### Förstå CORS: Webbsäkerhetens vakt
+### Förstå CORS: webbens säkerhetsvakt
 
-CORS (Cross-Origin Resource Sharing) är som en säkerhetsvakt vid en byggnad som kontrollerar om besökare får komma in. Låt oss förstå varför detta är viktigt och hur det påverkar din applikation.
+CORS (resursdelning mellan olika ursprung) är som en säkerhetsvakt vid en byggnad som kontrollerar om besökare får komma in. Vi ska förstå varför det här är viktigt och hur det påverkar din app.
 
 #### Vad är CORS och varför finns det?
 
-**Problemet**: Tänk om vilken webbplats som helst kunde skicka förfrågningar till din banks webbplats i ditt namn utan din tillåtelse. Det skulle vara en säkerhetskatastrof! Webbläsare förhindrar detta som standard via "Same-Origin Policy".
+**Problemet**: Tänk om vilken webbplats som helst kunde skicka förfrågningar till din banks webbplats i ditt namn utan din tillåtelse. Det vore en säkerhetsmardröm! Webbläsare förhindrar detta som standard genom ”principen om samma ursprung”.
 
-**Same-Origin Policy**: Webbläsare tillåter endast webbsidor att göra förfrågningar till samma domän, port och protokoll som de laddades från.
+**Principen om samma ursprung**: En webbläsare hindrar normalt JavaScript från att läsa ett svar från ett annat ursprung. Ett ursprung består av protokoll, värdnamn och port. Med CORS kan en server tala om för webbläsaren vilka andra ursprung som får läsa dess svar.
 
-**Verklig analogi**: Det är som säkerheten i ett flerfamiljshus – endast boende (samma ursprung) kan komma in som standard. Vill du släppa in en vän (annat ursprung) måste du meddela säkerheten att det är okej.
+**Liknelse från verkligheten**: Det är som säkerheten i ett hyreshus – bara de boende (med samma ursprung) får som standard komma in i byggnaden. Om du vill släppa in en vän (med ett annat ursprung) måste du uttryckligen säga till säkerhetsvakten att det är okej.
 
 #### CORS i din utvecklingsmiljö
 
-Under utveckling körs frontend och backend på olika portar:
-- Frontend: `http://localhost:3000` (eller file:// om du öppnar HTML direkt)
+Under utvecklingen körs frontend och backend på olika portar:
+- Frontend: `http://localhost:3000` (eller file:// om du öppnar HTML-filen direkt)
 - Backend: `http://localhost:5000`
 
-Dessa anses vara "olika ursprung" fast de finns på samma dator!
+De betraktas som ”olika ursprung” även om de finns på samma dator!
 
 ```python
 from fastapi.middleware.cors import CORSMiddleware
 
-app = FastAPI(__name__)
-CORS(app)   # Detta säger till webbläsare: "Det är okej för andra ursprung att göra förfrågningar till detta API"
+# Replace the middleware block in api.py; do not create a second app.
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=["http://localhost:3000"],
+    allow_methods=["POST"],
+    allow_headers=["Content-Type"],
+)
 ```
 
-**Vad CORS-konfiguration gör i praktiken:**
-- **Lägger till** speciella HTTP-headers i API-svaren som säger till webbläsare "den här cross-origin-förfrågan är tillåten"
-- **Hantera** "preflight"-förfrågningar (webbläsare kontrollerar ibland behörigheter innan den faktiska förfrågan skickas)
-- **Förebygger** det fruktade "blocked by CORS policy"-felet i webbläsarkonsolen
+**Vad CORS-konfigurationen gör i praktiken:**
+- **Lägger till** särskilda HTTP-huvuden i API-svar som talar om för webbläsare att ”den här förfrågan från ett annat ursprung tillåts”
+- **Hanterar** ”preflight”-förfrågningar (webbläsare kontrollerar ibland behörigheten innan de skickar den faktiska förfrågan)
+- **Förhindrar** det fruktade felet ”blockerad av CORS-policy” i webbläsarens konsol
 
-#### CORS-säkerhet: Utveckling vs produktion
+#### CORS-säkerhet: utveckling jämfört med produktion
 
-```python
-# 🚨 Utveckling: Tillåter ALLA ursprung (bekvämt men osäkert)
-CORS(app)
-
-# ✅ Produktion: Tillåt endast din specifika frontenddomän
-CORS(app, origins=["https://yourdomain.com", "https://www.yourdomain.com"])
-
-# 🔒 Avancerat: Olika ursprung för olika miljöer
-if app.debug:  # Utvecklingsläge
-    CORS(app, origins=["http://localhost:3000", "http://127.0.0.1:3000"])
-else:  # Produktionsläge
-    CORS(app, origins=["https://yourdomain.com"])
-```
-
-**Varför detta spelar roll**: I utveckling är `CORS(app)` som att lämna ytterdörren olåst – bekvämt men inte säkert. I produktion vill du specificera exakt vilka webbplatser som får anropa ditt API.
+Använd adressen där du faktiskt visar frontend i `allow_origins`. För en driftsatt frontend innebär det dess HTTPS-ursprung i stället för `localhost`. CORS är inte autentisering: det hindrar inte en klient som inte är en webbläsare från att anropa API:t. Håll det här övningsprojektet privat.
 
 #### Vanliga CORS-scenarier och lösningar
 
 | Scenario | Problem | Lösning |
 |----------|---------|----------|
-| **Lokal utveckling** | Frontend når inte backend | Lägg till CORSMiddleware i FastAPI |
-| **GitHub Pages + Heroku** | Utplacerad frontend når ej API | Lägg till GitHub Pages URL i CORS-origin |
-| **Egen domän** | CORS-fel i produktion | Uppdatera CORS origins att matcha din domän |
-| **Mobilapp** | App når ej webb-API | Lägg till appens domän eller använd `*` med försiktighet |
+| **Lokal utveckling** | Frontend kan inte nå backend | Lägg till CORSMiddleware i FastAPI |
+| **GitHub Pages + Heroku** | Driftsatt frontend kan inte nå API:t | Lägg till GitHub Pages-URL:en i CORS-ursprungen |
+| **Anpassad domän** | CORS-fel i produktion | Uppdatera CORS-ursprungen så att de matchar din domän |
+| **Mobilapp** | Appen kan inte nå webb-API:t | Lägg till appens domän eller använd `*` med försiktighet |
 
-**Tips**: Du kan kontrollera CORS-headers i webbläsarens utvecklarverktyg under fliken Nätverk. Leta efter headers som `Access-Control-Allow-Origin` i svaret.
+**Proffstips**: Du kan kontrollera CORS-huvuden i webbläsarens utvecklarverktyg under fliken Network. Leta efter huvuden som `Access-Control-Allow-Origin` i svaret.
 
 ### Felhantering och validering
 
-Lägg märke till hur vår API inkluderar korrekt felhantering:
+Lägg märke till hur vårt API innehåller korrekt felhantering:
 
 ```python
-# Validera att vi mottagit ett meddelande
+# Validate that we received a message
 if not message:
-    return jsonify({"error": "Message field is required"}), 400
+    raise HTTPException(status_code=400, detail="Message cannot be empty")
 ```
 
 **Viktiga valideringsprinciper:**
-- **Kontrollerar** att nödvändiga fält finns innan förfrågningar bearbetas
+- **Kontrollerar** obligatoriska fält innan förfrågningar behandlas
 - **Returnerar** meningsfulla felmeddelanden i JSON-format
-- **Använder** lämpliga HTTP-statuskoder (400 för ogiltiga förfrågningar)
-- **Ger** tydlig feedback för att hjälpa frontend-utvecklare att felsöka
+- **Använder** lämpliga HTTP-statuskoder (400 för felaktiga förfrågningar)
+- **Ger** tydlig återkoppling som hjälper frontendutvecklare att felsöka problem
 
-## Sätta upp och köra din backend
+## Konfigurera och köra backend-systemet
 
-Nu när vi har vår AI-integration och FastAPI-server redo, låt oss få allt att fungera. Installationsprocessen inkluderar att installera Python-beroenden, konfigurera miljövariabler och starta utvecklingsservern.
+Nu när vi har AI-integreringen och FastAPI-servern redo ska vi få allt att fungera. Konfigurationen omfattar installation av Python-beroenden, inställning av miljövariabler och start av utvecklingsservern.
 
-### Python-miljöuppsättning
+### Konfigurera Python-miljön
 
-Låt oss sätta upp din Python-utvecklingsmiljö. Virtuella miljöer är som Manhattanprojektets kompartmentsmetod – varje projekt får sin egen isolerade bubbla med specifika verktyg och beroenden, vilket förhindrar konflikter mellan projekt.
+Använd Python 3.12 eller senare. En virtuell miljö håller projektets paket åtskilda från dina andra Python-projekt. På macOS eller Linux:
 
 ```bash
-# Navigera till din backend-katalog
-cd backend
+# From the repository root, to run the supplied solution:
+cd 9-chat-project/solution/backend/python
 
-# Skapa en virtuell miljö (som att skapa ett rent rum för ditt projekt)
-python -m venv venv
+# Create a virtual environment (like creating a clean room for your project)
+python3 -m venv venv
 
-# Aktivera den (Linux/Mac)
+# Activate it (Linux/Mac)
 source ./venv/bin/activate
 
-# På Windows, använd:
-# venv\Scripts\activate
-
-# Installera de bra grejerna
-pip install openai fastapi uvicorn python-dotenv
+python -m pip install openai fastapi uvicorn python-dotenv
 ```
 
-**Vad vi precis gjorde:**
-- **Skapade** vår egen lilla Python-bubbla där vi kan installera paket utan att påverka annat
-- **Aktiverade** den så terminalen vet att använda just denna miljö
-- **Installerade** grunderna: OpenAI för AI-magi, FastAPI för vårt web-API, Uvicorn för att köra det och python-dotenv för säker hantering av hemligheter
+På Windows öppnar du PowerShell och använder:
 
-**Viktiga beroenden förklarade:**
-- **FastAPI**: Modernt, snabbt webbramverk med automatisk API-dokumentation
-- **Uvicorn**: Supersnabb ASGI-server som kör FastAPI-applikationer
-- **OpenAI**: Officiellt bibliotek för GitHub-modeller och OpenAI API-integration
-- **python-dotenv**: Säker laddning av miljövariabler från .env-filer
+```powershell
+cd 9-chat-project/solution/backend/python
+py -3 -m venv venv
+.\venv\Scripts\Activate.ps1
+python -m pip install openai fastapi uvicorn python-dotenv
+```
 
-### Miljökonfiguration: Hålla hemligheter säkra
+Aktivera i Kommandotolken med `venv\Scripts\activate.bat` i stället.
 
-Innan vi startar vår API måste vi prata om en av de viktigaste lärdomarna i webb-utveckling: hur du håller dina hemligheter verkligen hemliga. Miljövariabler är som ett säkert valv som bara din applikation kan komma åt.
+**Det vi just gjorde:**
+- **Skapade** en egen liten Python-bubbla där vi kan installera paket utan att påverka något annat
+- **Aktiverade** den så att terminalen vet att den ska använda just den här miljön
+- **Installerade** det viktigaste: OpenAI för AI-magin, FastAPI för webb-API:t, Uvicorn för att faktiskt köra det och python-dotenv för säker hantering av hemligheter
+
+**Förklaring av viktiga beroenden:**
+- **FastAPI**: Modernt, snabbt webbframework med automatisk API-dokumentation
+- **Uvicorn**: Blixtsnabb ASGI-server som kör FastAPI-appar
+- **OpenAI**: Officiellt OpenAI-bibliotek som även fungerar med OpenAI-kompatibla leverantörer som Microsoft Foundry och Ollama
+- **python-dotenv**: Säker inläsning av miljövariabler från .env-filer
+
+### Miljökonfiguration: skydda hemligheter
+
+Innan vi startar API:t måste vi prata om en av de viktigaste lärdomarna inom webbutveckling: hur man ser till att hemligheter faktiskt förblir hemliga. Miljövariabler är som ett säkert valv som bara din app kan komma åt.
 
 #### Vad är miljövariabler?
 
-**Tänk på miljövariabler som ett säkerhetsskåp** – du lägger dina värdefulla saker där och bara du (och din app) har nyckeln att ta ut dem. Istället för att skriva känslig information direkt i koden (där bokstavligen vem som helst kan se den), sparar du dem säkert i miljön.
+**Tänk på miljövariabler som ett bankfack** – du lägger dina värdesaker där, och bara du (och din app) har nyckeln till det. I stället för att skriva känslig information direkt i koden (där precis vem som helst kan se den)förvarar du den säkert i miljön.
 
-**Skillnaden är:**
-- **Fel sätt**: Skriva lösenordet på en klisterlapp och sätta på din skärm
-- **Rätt sätt**: Hålla lösenordet i en säker lösenordshanterare som bara du kan komma åt
+**Här är skillnaden:**
+- **Fel sätt**: Skriva lösenordet på en självhäftande lapp och sätta den på skärmen
+- **Rätt sätt**: Förvara lösenordet i en säker lösenordshanterare som bara du kan komma åt
 
 #### Varför miljövariabler är viktiga
 
 ```python
-# 🚨 GÖR ALDRIG SÅ HÄR - API-nyckel synlig för alla
+# 🚨 NEVER DO THIS - API key visible to everyone
 client = OpenAI(
-    api_key="ghp_1234567890abcdef...",  # Vem som helst kan stjäla denna!
-    base_url="https://models.github.ai/inference"
+    api_key="my-secret-key-1234567890",  # Anyone can steal this!
+    base_url="https://my-resource.services.ai.azure.com/openai/v1/"
 )
 
-# ✅ GÖR SÅ HÄR - API-nyckel lagrad säkert
+# ✅ DO THIS - API key stored securely
 client = OpenAI(
-    api_key=os.environ["GITHUB_TOKEN"],  # Endast din app kan komma åt detta
-    base_url="https://models.github.ai/inference"
+    api_key=os.environ["LLM_API_KEY"],  # Only your app can access this
+    base_url=os.environ["LLM_BASE_URL"]
 )
 ```
 
-**Vad som händer om du hårdkodar hemligheter:**
-1. **Versionkontroll-exponering**: Alla med tillgång till ditt Git-repo ser din API-nyckel
-2. **Publika repos**: Om du pushar till GitHub är din nyckel synlig för hela internet
-3. **Delning i team**: Andra utvecklare får tillgång till din personliga API-nyckel
-4. **Säkerhetsbrott**: Om någon stjäl din API-nyckel kan de använda dina AI-krediter
+**Vad händer när du hårdkodar hemligheter:**
+1. **Exponering i versionshanteringen**: Alla som har åtkomst till ditt Git-arkiv kan se din API-nyckel
+2. **Offentliga arkiv**: Om du pushar till GitHub blir din nyckel synlig för hela internet
+3. **Delning med teamet**: Andra utvecklare som arbetar med projektet får åtkomst till din personliga API-nyckel
+4. **Säkerhetsintrång**: Om någon stjäl din API-nyckel kan de använda dina AI-krediter
 
-#### Skapa din miljöfil
+#### Konfigurera din miljöfil
 
-Skapa en `.env`-fil i ditt backend-katalog. Denna fil lagrar hemligheter lokalt:
+Skapa en `.env` fil i backend-katalogen. Den här filen lagrar dina hemligheter lokalt:
 
 ```bash
-# .env-fil - Denna ska ALDRIG begås till Git
-GITHUB_TOKEN=your_github_personal_access_token_here
-FASTAPI_DEBUG=True
-ENVIRONMENT=development
+# .env file - This should NEVER be committed to Git
+LLM_BASE_URL=https://<your-resource-name>.services.ai.azure.com/openai/v1/
+LLM_API_KEY=your_api_key_here
+LLM_MODEL=gpt-5-mini
 ```
+
+Använder du Ollama? Använd Ollama-värdena från [Välja en AI-modellleverantör](#choosing-an-ai-model-provider) för de tre `LLM_` raderna i stället.
 
 **Förstå .env-filen:**
-- **En hemlighet per rad** i `KEY=value`-format
-- **Inga mellanslag** runt lika med-tecknet
-- **Inga citattecken** runt värden (oftast)
+- **En hemlighet per rad** i `KEY=value` format
+- **Inga mellanslag** runt likhetstecknet
+- **Inga citationstecken** behövs runt värdena (vanligtvis)
 - **Kommentarer** börjar med `#`
 
-#### Skapa din personliga GitHub Access-token
+#### Hitta din API-nyckel
 
-Din GitHub-token är som ett speciellt lösenord som ger din applikation behörighet att använda GitHubs AI-tjänster:
+Din API-nyckel är som ett särskilt lösenord som ger ditt program behörighet att använda din leverantörs AI-modeller:
 
-**Steg för steg-token skapande:**
-1. **Gå till GitHub Settings** → Developer settings → Personal access tokens → Tokens (classic)
-2. **Klicka på "Generate new token (classic)"**
-3. **Ställ in utgångsdatum** (30 dagar för test, längre för produktion)
-4. **Välj scopes**: Markera "repo" och andra behörigheter du behöver
-5. **Generera token** och kopiera direkt (du kan inte se den igen!)
-6. **Klistra in i din .env-fil**
+- **Microsoft Foundry**: kopiera nyckeln från projektets **Översikt** sida (se [Alternativ 1: Microsoft Foundry](#option-1-microsoft-foundry)) och klistra in den i din `.env` fil. Behandla den som ett lösenord och dela den aldrig.
+- **Ollama**: körs på din egen dator och kontrollerar inte nycklar, så vilket värde som helst, till exempel `ollama` fungerar.
 
-```bash
-# Exempel på hur din token ser ut (detta är fejk!)
-GITHUB_TOKEN=ghp_1A2B3C4D5E6F7G8H9I0J1K2L3M4N5O6P7Q8R
-```
-
-#### Ladda miljövariabler i Python
+#### Läs in miljövariabler i Python
 
 ```python
 import os
 from dotenv import load_dotenv
+from openai import OpenAI
 
-# Ladda miljövariabler från .env-filen
+# Load environment variables from .env file
 load_dotenv()
 
-# Nu kan du komma åt dem säkert
-api_key = os.environ.get("GITHUB_TOKEN")
+# Now you can access them securely
+api_key = os.environ.get("LLM_API_KEY")
 if not api_key:
-    raise ValueError("GITHUB_TOKEN not found in environment variables!")
+    raise ValueError("LLM_API_KEY not found in environment variables!")
 
 client = OpenAI(
     api_key=api_key,
-    base_url="https://models.github.ai/inference"
+    base_url=os.environ["LLM_BASE_URL"]
 )
 ```
 
-**Vad denna kod gör:**
-- **Laddar** din .env-fil och gör variabler tillgängliga för Python
-- **Kontrollerar** om den krävs token finns (bra felhantering!)
-- **Häver** ett tydligt fel om token saknas
-- **Använder** token säkert utan att exponera den i koden
+**Vad den här koden gör:**
+- **Läser in** din .env-fil och gör variablerna tillgängliga för Python
+- **Kontrollerar** om den obligatoriska nyckeln finns (bra felhantering!)
+- **Utlöser** ett tydligt fel om nyckeln saknas
+- **Använder** nyckeln säkert utan att exponera den i koden
 
 #### Git-säkerhet: .gitignore-filen
 
-Din `.gitignore`-fil talar om för Git vilka filer som aldrig ska spåras eller laddas upp:
+Din `.gitignore` fil talar om för Git vilka filer som aldrig ska spåras eller laddas upp:
 
 ```bash
-# .gitignore - Lägg till dessa rader
+# .gitignore - Add these lines
 .env
 *.env
 .env.local
@@ -1004,58 +1014,57 @@ venv/
 .vscode/
 ```
 
-**Varför detta är avgörande**: När du lägger till `.env` i `.gitignore` kommer Git ignorera din miljöfil, vilket förhindrar att du av misstag laddar upp dina hemligheter till GitHub.
+**Varför detta är avgörande**: När du har lagt till `.env` i `.gitignore`kommer Git att ignorera miljöfilen, så att du inte råkar ladda upp dina hemligheter till GitHub.
 
 #### Olika miljöer, olika hemligheter
 
-Professionella applikationer använder olika API-nycklar för olika miljöer:
+Professionella program använder olika API-nycklar i olika miljöer:
 
 ```bash
-# .env.utveckling
-GITHUB_TOKEN=your_development_token
+# .env.development
+LLM_API_KEY=your_development_key
 DEBUG=True
 
-# .env.produktion
-GITHUB_TOKEN=your_production_token
+# .env.production  
+LLM_API_KEY=your_production_key
 DEBUG=False
 ```
 
-**Varför detta är viktigt**: Du vill inte att dina utvecklingsexperiment påverkar din produktions AI-kvot, och du vill ha olika säkerhetsnivåer för olika miljöer.
+**Varför det här är viktigt**: Du vill inte att utvecklingsexperimenten ska påverka användningskvoten för AI i produktion, och du vill ha olika säkerhetsnivåer för olika miljöer.
 
-### Starta din utvecklingsserver: Ge liv åt FastAPI
+### Starta utvecklingsservern: Ge din FastAPI liv
 
+Nu kommer det spännande ögonblicket – att starta FastAPI-utvecklingsservern och se AI-integrationen vakna till liv! FastAPI använder Uvicorn, en blixtsnabb ASGI-server som är särskilt utformad för asynkrona Python-program.
 
-Nu kommer det spännande ögonblicket – att starta din FastAPI-utvecklingsserver och se din AI-integration komma till liv! FastAPI använder Uvicorn, en blixtsnabb ASGI-server som är speciellt utformad för asynkrona Python-applikationer.
-
-#### Förstå FastAPI-serverns startprocess
+#### Förstå hur FastAPI-servern startar
 
 ```bash
-# Metod 1: Direkt Python-körning (inkluderar automatisk omladdning)
+# Method 1: Direct Python execution (includes auto-reload)
 python api.py
 
-# Metod 2: Använder Uvicorn direkt (mer kontroll)
+# Method 2: Using Uvicorn directly (more control)
 uvicorn api:app --host 0.0.0.0 --port 5000 --reload
 ```
 
-När du kör detta kommando händer följande bakom kulisserna:
+När du kör det här kommandot händer följande bakom kulisserna:
 
-**1. Python laddar din FastAPI-applikation**:
-- Importerar alla nödvändiga bibliotek (FastAPI, Pydantic, OpenAI, etc.)
-- Laddar miljövariabler från din `.env`-fil
-- Skapar FastAPI-applikationsinstansen med automatisk dokumentation
+**1. Python läser in FastAPI-programmet**:
+- Importerar alla bibliotek som behövs (FastAPI, Pydantic, OpenAI osv.)
+- Läser in miljövariabler från din `.env` fil
+- Skapar FastAPI-programinstansen med automatisk dokumentation
 
 **2. Uvicorn konfigurerar ASGI-servern**:
-- Binder till port 5000 med asynkrona förfrågningshanteringsmöjligheter
-- Sätter upp routing av förfrågningar med automatisk validering
-- Aktiverar hot reload för utveckling (startar om vid filändringar)
-- Genererar interaktiv API-dokumentation
+- Lyssnar på port 5000 med asynkron hantering av förfrågningar
+- Konfigurerar dirigering av förfrågningar med automatisk validering
+- Aktiverar automatisk omladdning under utveckling (startar om när filer ändras)
+- Skapar interaktiv API-dokumentation
 
 **3. Servern börjar lyssna**:
 - Din terminal visar: `INFO: Uvicorn running on http://0.0.0.0:5000`
 - Servern kan hantera flera samtidiga AI-förfrågningar
-- Din API är redo med automatisk dokumentation på `http://localhost:5000/docs`
+- Ditt API är redo och har automatisk dokumentation på `http://localhost:5000/docs`
 
-#### Vad du ska se när allt fungerar
+#### Det här ska du se när allt fungerar
 
 ```bash
 $ python api.py
@@ -1068,45 +1077,44 @@ INFO:     Application startup complete.
 ```
 
 **Förstå FastAPI-utdata:**
-- **Will watch for changes**: Automatisk omladdning aktiverad för utveckling
-- **Uvicorn running**: Högpresterande ASGI-server är aktiv
-- **Started reloader process**: Filövervakare för automatisk omstart
-- **Application startup complete**: FastAPI-app initierad framgångsrikt
-- **Interactive docs available**: Besök `/docs` för automatisk API-dokumentation
+- **Kommer att bevaka ändringar**: Automatisk omladdning är aktiverad för utveckling
+- **Uvicorn körs**: En högpresterande ASGI-server är aktiv
+- **Omladdningsprocessen har startats**: Filbevakare för automatiska omstarter
+- **Programstarten är klar**: FastAPI-appen har initierats utan problem
+- **Interaktiv dokumentation finns tillgänglig**: Besök `/docs` för automatisk API-dokumentation
 
-#### Testa din FastAPI: Flera kraftfulla metoder
+#### Testa FastAPI: flera kraftfulla metoder
 
-FastAPI erbjuder flera bekväma sätt att testa din API, inklusive automatisk interaktiv dokumentation:
+FastAPI erbjuder flera smidiga sätt att testa API:t, bland annat automatisk interaktiv dokumentation:
 
-**Metod 1: Interaktiv API-dokumentation (Rekommenderad)**
-1. Öppna din webbläsare och gå till `http://localhost:5000/docs`
-2. Du kommer att se Swagger UI med alla dina endpoints dokumenterade
-3. Klicka på `/hello` → "Try it out" → Mata in ett testmeddelande → "Execute"
+**Metod 1: Interaktiv API-dokumentation (Rekommenderas)**
+1. Öppna webbläsaren och gå till `http://localhost:5000/docs`
+2. Där visas Swagger UI med dokumentation för alla dina slutpunkter
+3. Klicka på `/hello` → ”Prova” → Ange ett testmeddelande → ”Kör”
 4. Se svaret direkt i webbläsaren med korrekt formatering
 
-**Metod 2: Grundläggande webbläsartest**
-1. Gå till `http://localhost:5000` för rot-endpointen
-2. Gå till `http://localhost:5000/health` för att kontrollera serverhälsan
-3. Detta bekräftar att din FastAPI-server körs korrekt
+**Metod 2: Enkelt webbläsartest**
+1. Gå till `http://localhost:5000` för rot-slutpunkten
+2. Gå till `http://localhost:5000/health` för att kontrollera serverns status
+3. Detta bekräftar att FastAPI-servern körs som den ska
 
-**Metod 2: Kommandoradstest (Avancerat)**
+**Metod 3: Test från kommandoraden (Avancerat)**
 ```bash
-# Testa med curl (om tillgängligt)
+# Test with curl (if available)
 curl -X POST http://localhost:5000/hello \
   -H "Content-Type: application/json" \
   -d '{"message": "Hello AI!"}'
 
-# Förväntat svar:
-# {"response": "Hej! Jag är din AI-assistent. Hur kan jag hjälpa dig idag?"}
+# Expected response:
+# {"response": "Hello! I'm your AI assistant. How can I help you today?"}
 ```
 
-**Metod 3: Python-testskript**
+**Metod 4: Testskript i Python** (installera `requests` i din virtuella miljö först)
 ```python
-# test_api.py - Skapa denna fil för att testa ditt API
+# test_api.py - Create this file to test your API
 import requests
-import json
 
-# Testa API-endpointen
+# Test the API endpoint
 url = "http://localhost:5000/hello"
 data = {"message": "Tell me a joke about programming"}
 
@@ -1120,123 +1128,74 @@ else:
 
 #### Felsökning av vanliga startproblem
 
-| Felmeddelande | Vad det betyder | Hur man åtgärdar |
-|---------------|-----------------|------------------|
+| Felmeddelande | Vad det betyder | Så här åtgärdar du det |
+|---------------|---------------|------------|
 | `ModuleNotFoundError: No module named 'fastapi'` | FastAPI är inte installerat | Kör `pip install fastapi uvicorn` i din virtuella miljö |
 | `ModuleNotFoundError: No module named 'uvicorn'` | ASGI-servern är inte installerad | Kör `pip install uvicorn` i din virtuella miljö |
-| `KeyError: 'GITHUB_TOKEN'` | Miljövariabel saknas | Kontrollera din `.env`-fil och `load_dotenv()`-anropet |
-| `Address already in use` | Port 5000 är upptagen | Avsluta andra processer som använder port 5000 eller byt port |
-| `ValidationError` | Förfrågningsdata matchar inte Pydantic-modellen | Kontrollera att din förfrågan följer korrekt schema |
-| `HTTPException 422` | Kan inte bearbeta enheten | Validering av förfrågan misslyckades, kontrollera `/docs` för korrekt format |
-| `OpenAI API error` | AI-tjänstens autentisering misslyckades | Verifiera att din GitHub-token är korrekt och har rätt behörigheter |
+| `OSError: Missing environment variable(s): LLM_API_KEY` | Miljövariabeln hittades inte | Kontrollera att din `.env` fil innehåller `LLM_BASE_URL`, `LLM_API_KEY` och `LLM_MODEL`, och att den ligger i samma mapp som `api.py` |
+| `Address already in use` | Port 5000 används redan | Avsluta andra processer som använder port 5000 eller byt port |
+| `ValidationError` | Förfrågans data stämmer inte med Pydantic-modellen | Kontrollera att förfrågeformatet motsvarar det förväntade schemat |
+| `HTTPException 422` | Entiteten kan inte behandlas | Valideringen av förfrågan misslyckades. Kontrollera `/docs` att formatet är korrekt |
+| `OpenAI API error` | Autentiseringen mot AI-tjänsten misslyckades | Kontrollera att `LLM_BASE_URL`, `LLM_API_KEY` och `LLM_MODEL` stämmer med din leverantör (för Microsoft Foundry är `LLM_MODEL` namnet på din distribution) |
 
-#### Utvecklingsbästa praxis
+#### Bästa praxis för utveckling
 
-**Hot Reloading**: FastAPI med Uvicorn ger automatisk omladdning när du sparar ändringar i dina Python-filer. Det betyder att du kan ändra din kod och testa direkt utan att behöva starta om manuellt.
+**Automatisk omladdning**: FastAPI med Uvicorn laddar automatiskt om när du sparar ändringar i Python-filerna. Det betyder att du kan ändra koden och testa direkt utan att starta om manuellt.
 
 ```python
-# Aktivera het omladdning uttryckligen
+# Enable hot reloading explicitly
 if __name__ == "__main__":
-    app.run(host="0.0.0.0", port=5000, debug=True)  # debug=True aktiverar het omladdning
+    import uvicorn
+    uvicorn.run("api:app", host="127.0.0.1", port=5000, reload=True)
 ```
 
-**Loggning för utveckling**: Lägg till loggning för att förstå vad som händer:
+**Loggning under utveckling**: Om du vill kontrollera vilket steg som körs kan du lägga till en loggpost i den befintliga `/hello` hanteraren. Logga händelsen i stället för någons meddelande, modellens svar eller API-nyckeln.
 
 ```python
-import logging
-
-# Ställ in loggning
-logging.basicConfig(level=logging.INFO)
-logger = logging.getLogger(__name__)
-
-@app.route("/hello", methods=["POST"])
-def hello():
-    data = request.get_json()
-    message = data.get("message", "")
-    
-    logger.info(f"Received message: {message}")
-    
-    if not message:
-        logger.warning("Empty message received")
-        return jsonify({"error": "Message field is required"}), 400
-    
-    try:
-        response = call_llm(message, "You are a helpful and friendly assistant.")
-        logger.info(f"AI response generated successfully")
-        return jsonify({"response": response})
-    except Exception as e:
-        logger.error(f"AI API error: {str(e)}")
-        return jsonify({"error": "AI service temporarily unavailable"}), 500
+logger.info("Chat request validated")
 ```
 
-**Varför loggning hjälper**: Under utveckling kan du se exakt vilka förfrågningar som kommer in, vad AI:n svarar med och var fel uppstår. Detta gör felsökning mycket snabbare.
+### Konfigurera GitHub Codespaces: enkel utveckling i molnet
 
-### Konfiguration för GitHub Codespaces: Molnutveckling gjort enkelt
+GitHub Codespaces är som att ha en kraftfull utvecklingsdator i molnet som du kan komma åt från vilken webbläsare som helst. Om du arbetar i Codespaces finns det några extra steg för att göra backend tillgänglig för frontend.
 
-GitHub Codespaces är som att ha en kraftfull utvecklingsdator i molnet som du kan komma åt från vilken webbläsare som helst. Om du arbetar i Codespaces finns det några extra steg för att göra din backend tillgänglig för din frontend.
-
-#### Förstå Codespaces nätverk
+#### Förstå nätverk i Codespaces
 
 I en lokal utvecklingsmiljö körs allt på samma dator:
 - Backend: `http://localhost:5000`
-- Frontend: `http://localhost:3000` (eller file://)
+- Frontend: `http://localhost:3000` (eller fil://)
 
-I Codespaces körs din utvecklingsmiljö på GitHubs servrar, så "localhost" har en annan betydelse. GitHub skapar automatiskt offentliga URL:er för dina tjänster, men du måste konfigurera dem korrekt.
+I Codespaces körs servrarna på en fjärrdator medan webbläsaren körs på din dator. En privat portvidarebefordran kopplar ihop dem. Låt portens synlighet vara **Privat**: i det här exemplet har backend varken inloggning eller utgiftsgräns.
 
-#### Steg-för-steg Codespaces-konfiguration
+#### Stegvis konfiguration av Codespaces
 
-**1. Starta din backend-server**:
+**1. Starta de två servrarna i codespace-miljön.** Följ först instruktionerna för [konfiguration av backend](./solution/backend/python/README.md) . Kör följande från dess mapp med den virtuella miljön aktiverad:
 ```bash
-cd backend
 python api.py
 ```
 
-Du kommer att se det välbekanta FastAPI/Uvicorn-startmeddelandet, men notera att det körs i Codespace-miljön.
+Starta frontend i en andra terminal i codespace-miljön och exponera den [frontend](./solution/frontend/README.md) på port 3000.
 
-**2. Konfigurera portsynlighet**:
-- Leta efter fliken "Ports" i undre panelen i VS Code
-- Hitta port 5000 i listan
-- Högerklicka på port 5000
-- Välj "Port Visibility" → "Public"
+**2. Anslut från din dator.** Öppna en terminal **på din egen dator**, och logga in i GitHub CLI (`gh auth login`), kör sedan följande kommando. Välj samma codespace om du blir tillfrågad och låt kommandot fortsätta köras:
 
-**Varför göra den offentlig?** Som standard är Codespace-portar privata (endast åtkomliga för dig). Att göra den offentlig tillåter din frontend (som körs i webbläsaren) att kommunicera med din backend.
-
-**3. Hämta din offentliga URL**:
-Efter att du gjort porten offentlig ser du en URL som:
-```
-https://your-codespace-name-5000.app.github.dev
+```bash
+gh codespace ports forward 5000:5000 3000:3000
 ```
 
-**4. Uppdatera din frontend-konfiguration**:
-```javascript
-// I din frontend app.js, uppdatera BASE_URL:
-this.BASE_URL = "https://your-codespace-name-5000.app.github.dev";
-```
+Kommandot [för portvidarebefordran](https://cli.github.com/manual/gh_codespace_ports_forward) binder till loopback som standard. Öppna `http://localhost:3000` på din dator. Frontend kan använda sin befintliga `http://localhost:5000` backend-adress utan att någon av portarna publiceras.
 
-#### Förstå Codespace-URL:er
-
-Codespace-URL:er följer ett förutsägbart mönster:
-```
-https://[codespace-name]-[port].app.github.dev
-```
-
-**Delarna i detta:**
-- `codespace-name`: En unik identifierare för din Codespace (inkluderar vanligtvis ditt användarnamn)
-- `port`: Portnumret där din tjänst körs (5000 för vår FastAPI-app)
-- `app.github.dev`: GitHubs domän för Codespace-applikationer
-
-#### Testa din Codespace-installation
+#### Testa konfigurationen av Codespaces
 
 **1. Testa backend direkt**:
-Öppna din offentliga URL i en ny webbläsarflik. Du bör se:
-```
-Welcome to the AI Chat API. Send POST requests to /hello with JSON payload containing 'message' field.
+Öppna `http://localhost:5000/health` i en ny webbläsarflik. Du bör se:
+```json
+{"status":"healthy","service":"ai-chat-api"}
 ```
 
 **2. Testa med webbläsarens utvecklarverktyg**:
 ```javascript
-// Öppna webbläsarkonsolen och testa ditt API
-fetch('https://your-codespace-name-5000.app.github.dev/hello', {
+// Open browser console and test your API
+fetch('http://localhost:5000/hello', {
   method: 'POST',
   headers: {'Content-Type': 'application/json'},
   body: JSON.stringify({message: 'Hello from Codespaces!'})
@@ -1248,61 +1207,60 @@ fetch('https://your-codespace-name-5000.app.github.dev/hello', {
 #### Codespaces jämfört med lokal utveckling
 
 | Aspekt | Lokal utveckling | GitHub Codespaces |
-|--------|------------------|-------------------|
-| **Installationstid** | Längre (installera Python, beroenden) | Omedelbar (förkonfigurerad miljö) |
-| **URL-åtkomst** | `http://localhost:5000` | `https://xyz-5000.app.github.dev` |
-| **Portkonfiguration** | Automatisk | Manuell (gör portar offentliga) |
-| **Filsparande** | Lokal dator | GitHub-repository |
-| **Samarbete** | Svårt att dela miljö | Lätt att dela Codespace-länk |
-| **Internetberoende** | Endast för AI API-anrop | Krävs för allt |
+|--------|-------------------|-------------------|
+| **Beroenden** | Installera i en virtuell miljö | Installera i en virtuell miljö i codespace-miljön |
+| **Backend-adress i webbläsaren** | `http://localhost:5000` | `http://localhost:5000` medan den privata portvidarebefordran är igång |
+| **Var ändringarna finns** | Din lokala arbetskatalog | I codespace-miljön tills du gör en commit och pushar dem |
+| **Internetberoende** | Endast för AI-API-anrop | Krävs för allt |
 
-#### Tips för Codespace-utveckling
+#### Tips för utveckling i Codespaces
 
 **Miljövariabler i Codespaces**:
-Din `.env`-fil fungerar på samma sätt i Codespaces, men du kan också sätta miljövariabler direkt i Codespace:
+Din `.env` fil fungerar likadant i Codespaces, men du kan också ställa in miljövariabler direkt i codespace-miljön:
 
 ```bash
-# Sätt miljövariabel för den aktuella sessionen
-export GITHUB_TOKEN="your_token_here"
+# Set environment variables for the current session
+export LLM_BASE_URL="https://<your-resource-name>.services.ai.azure.com/openai/v1/"
+export LLM_API_KEY="your_api_key_here"
+export LLM_MODEL="gpt-5-mini"
 
-# Eller lägg till i din .bashrc för beständighet
-echo 'export GITHUB_TOKEN="your_token_here"' >> ~/.bashrc
 ```
 
 **Porthantering**:
-- Codespaces upptäcker automatiskt när din applikation börjar lyssna på en port
-- Du kan vidarebefordra flera portar samtidigt (användbart om du lägger till en databas senare)
-- Portar förblir åtkomliga så länge din Codespace körs
+- Codespaces identifierar automatiskt när programmet börjar lyssna på en port
+- Du kan vidarebefordra flera portar samtidigt (praktiskt om du lägger till en databas senare)
+- Portarna är åtkomliga så länge ditt Codespace körs
 
-**Utvecklingsarbetsflöde**:
+**Utvecklingsflöde**:
 1. Gör kodändringar i VS Code
-2. FastAPI omladdar automatiskt (tack vare Uvicorns reload-läge)
-3. Testa ändringarna direkt via den offentliga URL:en
-4. Commita och pusha när du är klar
+2. FastAPI laddas om automatiskt (tack vare Uvicorns omladdningsläge)
+3. Testa ändringarna via den privata lokala porten
+4. Gör en commit och push när du är klar
 
-> 💡 **Proffstips**: Bokmärk din Codespace backend-URL under utvecklingen. Eftersom Codespace-namn är stabila kommer URL:en inte att ändras så länge du använder samma Codespace.
+Avsluta portvidarebefordringen med Ctrl+C i den lokala terminalen när du är klar.
 
-## Skapa frontend-chatgränssnittet: Där människor möter AI
+## Skapa chattgränssnittet: där människor möter AI
 
-Nu bygger vi användargränssnittet – den del som bestämmer hur människor interagerar med din AI-assistent. Precis som designen av den ursprungliga iPhone-gränssnittet fokuserar vi på att göra komplex teknik intuitiv och naturlig att använda.
+Nu ska vi bygga användargränssnittet – den del som avgör hur människor interagerar med din AI-assistent. Precis som med utformningen av den ursprungliga iPhoneens gränssnitt fokuserar vi på att göra komplex teknik intuitiv och enkel att använda.
 
 ### Förstå modern frontend-arkitektur
 
-Vårt chattgränssnitt kommer att vara vad vi kallar en "Single Page Application" eller SPA. Istället för den gamla skolan där varje klick laddar en ny sida uppdaterar vår app smidigt och omedelbart:
+Vårt chattgränssnitt blir det som kallas en ”Single Page Application” eller SPA. I stället för det gammaldags upplägget där varje klick laddar en ny sida uppdateras appen smidigt och omedelbart:
 
-**Gamla webbplatser**: Som att läsa en fysisk bok – du bläddrar till helt nya sidor  
-**Vår chattapp**: Som att använda din telefon – allt flyter och uppdateras sömlöst
+**Gamla webbplatser**: Som att läsa en fysisk bok – du bläddrar till helt nya sidor
+**Vår chattapp**: Som att använda telefonen – allt flyter på och uppdateras sömlöst
 
 ```mermaid
 graph TD
-    A[Användaren skriver meddelande] --> B[JavaScript fångar inmatning]
-    B --> C[Validera & formatera data]
-    C --> D[Skicka till backend-API]
-    D --> E[Visa laddningstillstånd]
-    E --> F[Mottag AI-svar]
-    F --> G[Uppdatera chattgränssnitt]
-    G --> H[Redo för nästa meddelande]
+    A[User Types Message] --> B[JavaScript Captures Input]
+    B --> C[Validate & Format Data]
+    C --> D[Send to Backend API]
+    D --> E[Display Loading State]
+    E --> F[Receive AI Response]
+    F --> G[Update Chat Interface]
+    G --> H[Ready for Next Message]
 ```
+
 ```mermaid
 classDiagram
     class ChatApp {
@@ -1315,53 +1273,54 @@ classDiagram
         
         +constructor()
         +initializeEventListeners()
-        +handleSubmit(händelse)
-        +callAPI(meddelande)
-        +appendMessage(text, roll)
+        +handleSubmit(event)
+        +callAPI(message)
+        +appendMessage(text, role)
         +escapeHtml(text)
         +scrollToBottom()
-        +setLoading(ärLaddning)
+        +setLoading(isLoading)
     }
     
-    ChatApp --> DOM : manipulerar
-    ChatApp --> FastAPI : skickar förfrågningar
+    ChatApp --> DOM : manipulates
+    ChatApp --> FastAPI : sends requests
 ```
-### De tre pelarna i frontend-utveckling
 
-Varje frontend-applikation – från enkla webbplatser till komplexa appar som Discord eller Slack – är byggd på tre kärnteknologier. Tänk på dem som grunden för allt du ser och interagerar med på webben:
+### Frontendutvecklingens tre grundpelare
 
-**HTML (Struktur)**: Detta är din grund  
-- Bestämmer vilka element som finns (knappar, textrutor, behållare)  
-- Ger mening åt innehållet (detta är en rubrik, detta är ett formulär, osv.)  
-- Skapar den grundläggande strukturen som allt annat bygger på
+Alla frontendprogram – från enkla webbplatser till komplexa appar som Discord eller Slack – bygger på tre grundläggande tekniker. Se dem som grunden för allt du ser och interagerar med på webben:
 
-**CSS (Presentation)**: Detta är din inredningsdesigner  
-- Får allt att se vackert ut (färger, typsnitt, layout)  
-- Hanterar olika skärmstorlekar (telefon vs laptop vs surfplatta)  
-- Skapar smidiga animationer och visuella återkopplingar
+**HTML (Struktur)**: Det här är grunden
+- Bestämmer vilka element som finns (knappar, textfält, behållare)
+- Ger innehållet betydelse (det här är en rubrik, det här är ett formulär osv.)
+- Skapar den grundläggande struktur som allt annat bygger på
 
-**JavaScript (Beteende)**: Detta är din hjärna  
-- Svarar på användarens handlingar (klick, tangenttryck, scroll)  
-- Kommunicerar med din backend och uppdaterar sidan  
+**CSS (Utformning)**: Det här är din inredningsdesigner
+- Får allt att se snyggt ut (färger, teckensnitt, layouter)
+- Hanterar olika skärmstorlekar (mobil jämfört med laptop jämfört med surfplatta)
+- Skapar mjuka animeringar och visuell återkoppling
+
+**JavaScript (Beteende)**: Det här är din hjärna
+- Reagerar på vad användarna gör (klick, skrivande, rullning)
+- Kommunicerar med backend och uppdaterar sidan
 - Gör allt interaktivt och dynamiskt
 
-**Tänk på det som arkitektonisk design:**  
-- **HTML**: Den strukturella ritningen (definierar utrymmen och relationer)  
-- **CSS**: Den estetiska och miljömässiga designen (visuell stil och användarupplevelse)  
+**Tänk på det som arkitektonisk utformning:**
+- **HTML**: Den strukturella ritningen (som definierar utrymmen och relationer)
+- **CSS**: Den estetiska utformningen och miljödesignen (visuell stil och användarupplevelse)
 - **JavaScript**: De mekaniska systemen (funktionalitet och interaktivitet)
 
 ### Varför modern JavaScript-arkitektur är viktig
 
-Vår chattapplikation kommer att använda moderna JavaScript-mönster som du ser i professionella applikationer. Att förstå dessa koncept hjälper dig när du växer som utvecklare:
+Vår chattapp använder moderna JavaScript-mönster som du kommer att stöta på i professionella appar. Om du förstår de här begreppen får du hjälp när du utvecklas som programmerare:
 
-**Klassbaserad arkitektur**: Vi organiserar vår kod i klasser, vilket är som att skapa ritningar för objekt  
-**Async/Await**: Modernt sätt att hantera operationer som tar tid (som API-anrop)  
-**Händelsedriven programmering**: Vår app reagerar på användarens handlingar (klick, tangenttryck) istället för att köra i en loop  
-**DOM-manipulation**: Dynamisk uppdatering av webbsidans innehåll baserat på användarinteraktioner och API-svar
+**Klassbaserad arkitektur**: Vi organiserar koden i klasser, ungefär som ritningar för objekt
+**Async/Await**: Ett modernt sätt att hantera tidskrävande åtgärder (som API-anrop)
+**Händelsestyrd programmering**: Appen reagerar på användarens handlingar (klick, tangenttryckningar) i stället för att köras i en loop
+**DOM-manipulering**: Uppdaterar webbsidans innehåll dynamiskt utifrån användarinteraktioner och API-svar
 
-### Projektstrukturens upplägg
+### Konfigurera projektstrukturen
 
-Skapa en frontend-mapp med denna organiserade struktur:
+Skapa en frontend-katalog med den här välordnade strukturen:
 
 ```text
 frontend/
@@ -1370,18 +1329,18 @@ frontend/
 └── styles.css      # Visual styling
 ```
 
-**Förstå arkitekturen:**  
-- **Separera** ansvar mellan struktur (HTML), beteende (JavaScript) och presentation (CSS)  
-- **Bibehålla** en enkel filstruktur som är lätt att navigera och modifiera  
-- **Följa** webb-standarder för organisation och underhållbarhet
+**Förstå arkitekturen:**
+- **Skiljer** ansvarsområden mellan struktur (HTML), beteende (JavaScript)och presentation (CSS)
+- **Bibehåller** en enkel filstruktur som är lätt att navigera i och ändra
+- **Följer** bästa praxis för organisering och underhållbarhet inom webbutveckling
 
-### Bygga HTML-grunden: Semantisk struktur för tillgänglighet
+### Bygg HTML-grunden: semantisk struktur för tillgänglighet
 
-Låt oss börja med HTML-strukturen. Modern webbutveckling betonar "semantisk HTML" – att använda HTML-element som tydligt beskriver deras syfte, inte bara deras utseende. Detta gör din applikation tillgänglig för skärmläsare, sökmotorer och andra verktyg.
+Vi börjar med HTML-strukturen. Modern webbutveckling betonar ”semantisk HTML” – att använda HTML-element som tydligt beskriver deras syfte, inte bara deras utseende. Det gör din applikation tillgänglig för skärmläsare, sökmotorer och andra verktyg.
 
-**Varför semantisk HTML är viktigt**: Föreställ dig att du beskriver din chattapp för någon över telefon. Du skulle säga "det finns en header med titeln, ett huvudområde där konversationer visas och ett formulär längst ner för att skriva meddelanden." Semantisk HTML använder element som matchar denna naturliga beskrivning.
+**Varför semantisk HTML är viktig**: Föreställ dig att du beskriver din chattapp för någon via telefon. Du skulle säga ”det finns en sidhuvuddel med titeln, ett huvudområde där konversationer visas och ett formulär längst ned för att skriva meddelanden”. Semantisk HTML använder element som motsvarar den här naturliga beskrivningen.
 
-Skapa `index.html` med denna genomtänkta struktur:
+Skapa `index.html` med den här genomtänkt strukturerade uppmärkningen:
 
 ```html
 <!DOCTYPE html>
@@ -1426,74 +1385,74 @@ Skapa `index.html` med denna genomtänkta struktur:
 **Förstå varje HTML-element och dess syfte:**
 
 #### Dokumentstruktur
-- **`<!DOCTYPE html>`**: Säger till webbläsaren att detta är modern HTML5  
-- **`<html lang="en">`**: Anger sidans språk för skärmläsare och översättningsverktyg  
-- **`<meta charset="UTF-8">`**: Säkerställer korrekt teckenkodning för internationell text  
-- **`<meta name="viewport"...>`**: Gör sidan mobilanpassad genom att kontrollera zoom och skala
+- **`<!DOCTYPE html>`**: Talar om för webbläsaren att detta är modern HTML5
+- **`<html lang="en">`**: Anger sidans språk för skärmläsare och översättningsverktyg
+- **`<meta charset="UTF-8">`**: Säkerställer korrekt teckenkodning för internationell text
+- **`<meta name="viewport"...>`**: Gör sidan mobilanpassad genom att styra zoom och skala
 
 #### Semantiska element
-- **`<header>`**: Identifierar tydligt toppsektionen med titel och beskrivning  
-- **`<main>`**: Anger huvudområdet (där konversationer sker)  
-- **`<form>`**: Semantiskt korrekt för användarinmatning, möjliggör korrekt tangentbordsnavigering
+- **`<header>`**: Identifierar tydligt det översta avsnittet med titel och beskrivning
+- **`<main>`**: Anger det primära innehållsområdet (där konversationer äger rum)
+- **`<form>`**: Semantiskt korrekt för användarinmatning och möjliggör korrekt tangentbordsnavigering
 
 #### Tillgänglighetsfunktioner
-- **`role="log"`**: Berättar för skärmläsare att detta område innehåller en kronologisk logg av meddelanden  
-- **`aria-live="polite"`**: Annonserar nya meddelanden för skärmläsare utan att avbryta  
-- **`aria-label`**: Ger beskrivande etiketter för formulärkontroller  
-- **`required`**: Webbläsaren validerar att användare anger ett meddelande innan skickande
+- **`role="log"`**: Talar om för skärmläsare att det här området innehåller en kronologisk meddelandelogg
+- **`aria-live="polite"`**: Meddelar skärmläsare om nya meddelanden utan att avbryta
+- **`aria-label`**: Ger beskrivande etiketter för formulärkontroller
+- **`required`**: Webbläsaren validerar att användarna skriver ett meddelande innan det skickas
 
-#### CSS och JavaScript-integration
-- **`class`-attribut**: Ger stilmöjligheter för CSS (exempelvis `chat-container`, `input-group`)  
-- **`id`-attribut**: Gör att JavaScript kan hitta och manipulera specifika element  
-- **Skriptplacering**: JavaScript-filen laddas sist så att HTML laddas först
+#### CSS- och JavaScript-integration
+- **`class` attribut**: Ger CSS-krokar för formatering (t.ex. `chat-container`, `input-group`)
+- **`id` attribut**: Gör det möjligt för JavaScript att hitta och manipulera specifika element
+- **Placering av skript**: JavaScript-filen läses in sist så att HTML läses in först
 
-**Varför denna struktur fungerar:**  
-- **Logiskt flöde**: Header → Huvudinnehåll → Inmatningsformulär följer naturlig läsriktning  
-- **Tangentbordsvänlig**: Användare kan tabba igenom alla interaktiva element  
-- **Skärmläsarvänlig**: Tydliga landmärken och beskrivningar för synskadade användare  
-- **Mobilanpassad**: Viewport-metadata möjliggör responsiv design  
-- **Progressiv förbättring**: Fungerar även om CSS eller JavaScript inte laddas
+**Varför den här strukturen fungerar:**
+- **Logiskt flöde**: Sidhuvud → huvudinnehåll → inmatningsformulär följer den naturliga läsordningen
+- **Tangentbordstillgängligt**: Användare kan tabba genom alla interaktiva element
+- **Vänligt för skärmläsare**: Tydliga landmärken och beskrivningar för användare med synnedsättning
+- **Mobilanpassat**: Viewport-metataggen möjliggör responsiv design
+- **Progressiv förbättring**: Fungerar även om CSS eller JavaScript inte kan läsas in
 
-### Lägga till interaktiv JavaScript: Modern webbapplikationslogik
+### Lägg till interaktiv JavaScript: modern logik för webbapplikationer
 
-Nu ska vi bygga JavaScript som ger vår chattgränssnitt liv. Vi kommer använda moderna JavaScript-mönster som du möter i professionell webbutveckling, inklusive ES6-klasser, async/await och händelsestyrd programmering.
+Nu bygger vi JavaScript-koden som ger vårt chattgränssnitt liv. Vi använder moderna JavaScript-mönster som du kommer att stöta på inom professionell webbutveckling, däribland ES6-klasser, async/await och händelsestyrd programmering.
 
 #### Förstå modern JavaScript-arkitektur
 
-Istället för att skriva proceduriell kod (en serie funktioner som körs i ordning), skapar vi en **klassbaserad arkitektur**. Tänk på en klass som en ritning för att skapa objekt – ungefär som en arkitekts ritning som kan användas för att bygga flera hus.
+I stället för att skriva procedurkod (en serie funktioner som körs i ordning)skapar vi en **klassbaserad arkitektur**. Se en klass som en mall för att skapa objekt – ungefär som en arkitekts ritning kan användas för att bygga flera hus.
 
 **Varför använda klasser för webbapplikationer?**
-- **Organisation**: All relaterad funktionalitet samlas på ett ställe
+- **Organisering**: All relaterad funktionalitet grupperas tillsammans
 - **Återanvändbarhet**: Du kan skapa flera chattinstanser på samma sida
-- **Underhållbarhet**: Lättare att felsöka och modifiera specifika funktioner
-- **Professionell standard**: Detta mönster används i ramverk som React, Vue och Angular
+- **Underhållbarhet**: Enklare att felsöka och ändra specifika funktioner
+- **Professionell standard**: Det här mönstret används i ramverk som React, Vue och Angular
 
-Skapa `app.js` med denna moderna, välstrukturerade JavaScript:
+Skapa `app.js` med den här moderna och välstrukturerade JavaScript-koden:
 
 ```javascript
-// app.js - Modern chattapplikationslogik
+// app.js - Modern chat application logic
 
 class ChatApp {
     constructor() {
-        // Hämta referenser till DOM-element vi behöver manipulera
+        // Get references to DOM elements we'll need to manipulate
         this.messages = document.getElementById("messages");
         this.form = document.getElementById("chatForm");
         this.input = document.getElementById("messageInput");
         this.sendButton = document.getElementById("sendBtn");
         
-        // Konfigurera din backend-URL här
-        this.BASE_URL = "http://localhost:5000"; // Uppdatera detta för din miljö
+        // Configure your backend URL here
+        this.BASE_URL = "http://localhost:5000"; // Update this for your environment
         this.API_ENDPOINT = `${this.BASE_URL}/hello`;
         
-        // Sätt upp event-lyssnare när chattappen skapas
+        // Set up event listeners when the chat app is created
         this.initializeEventListeners();
     }
     
     initializeEventListeners() {
-        // Lyssna efter formulärskick (när användaren klickar på Skicka eller trycker Enter)
+        // Listen for form submission (when user clicks Send or presses Enter)
         this.form.addEventListener("submit", (e) => this.handleSubmit(e));
         
-        // Lyssna också efter Enter-knappen i inmatningsfältet (bättre användarupplevelse)
+        // Also listen for Enter key in the input field (better UX)
         this.input.addEventListener("keypress", (e) => {
             if (e.key === "Enter" && !e.shiftKey) {
                 e.preventDefault();
@@ -1503,31 +1462,31 @@ class ChatApp {
     }
     
     async handleSubmit(event) {
-        event.preventDefault(); // Förhindra att formuläret uppdaterar sidan
+        event.preventDefault(); // Prevent form from refreshing the page
         
         const messageText = this.input.value.trim();
-        if (!messageText) return; // Skicka inte tomma meddelanden
+        if (!messageText) return; // Don't send empty messages
         
-        // Ge användaren återkoppling att något händer
+        // Provide user feedback that something is happening
         this.setLoading(true);
         
-        // Lägg till användarmeddelandet i chatten omedelbart (optimistiskt UI)
+        // Add user message to chat immediately (optimistic UI)
         this.appendMessage(messageText, "user");
         
-        // Rensa inmatningsfältet så att användaren kan skriva nästa meddelande
+        // Clear input field so user can type next message
         this.input.value = '';
         
         try {
-            // Anropa AI-API:et och vänta på svar
+            // Call the AI API and wait for response
             const reply = await this.callAPI(messageText);
             
-            // Lägg till AI-svar i chatten
+            // Add AI response to chat
             this.appendMessage(reply, "assistant");
         } catch (error) {
             console.error('API Error:', error);
             this.appendMessage("Sorry, I'm having trouble connecting right now. Please try again.", "error");
         } finally {
-            // Återaktivera gränssnittet oavsett framgång eller misslyckande
+            // Re-enable the interface regardless of success or failure
             this.setLoading(false);
         }
     }
@@ -1580,7 +1539,7 @@ class ChatApp {
     }
 }
 
-// Initiera chattapplikationen när sidan laddas
+// Initialize the chat application when the page loads
 document.addEventListener("DOMContentLoaded", () => {
     new ChatApp();
 });
@@ -1588,30 +1547,30 @@ document.addEventListener("DOMContentLoaded", () => {
 
 #### Förstå varje JavaScript-koncept
 
-**ES6-klassstruktur**:
+**ES6-klassens struktur**:
 ```javascript
 class ChatApp {
     constructor() {
-        // Detta körs när du skapar en ny instans av ChatApp
-        // Det är som "setup"-funktionen för din chatt
+        // This runs when you create a new ChatApp instance
+        // It's like the "setup" function for your chat
     }
     
     methodName() {
-        // Metoder är funktioner som tillhör klassen
-        // De kan komma åt klassens egenskaper med hjälp av "this"
+        // Methods are functions that belong to the class
+        // They can access class properties using "this"
     }
 }
 ```
 
-**Async/Await-mönster**:
+**Async/await-mönster**:
 ```javascript
-// Gammalt sätt (callback-helvete):
+// Old way (callback hell):
 fetch(url)
   .then(response => response.json())
   .then(data => console.log(data))
   .catch(error => console.error(error));
 
-// Modernt sätt (async/await):
+// Modern way (async/await):
 try {
     const response = await fetch(url);
     const data = await response.json();
@@ -1622,40 +1581,40 @@ try {
 ```
 
 **Händelsestyrd programmering**:
-Istället för att hela tiden kontrollera om något hänt, "lyssnar" vi på händelser:
+I stället för att hela tiden kontrollera om något har hänt ”lyssnar” vi efter händelser:
 ```javascript
-// När formuläret skickas, kör handleSubmit
+// When form is submitted, run handleSubmit
 this.form.addEventListener("submit", (e) => this.handleSubmit(e));
 
-// När Enter-tangenten trycks, kör även handleSubmit
+// When Enter key is pressed, also run handleSubmit
 this.input.addEventListener("keypress", (e) => { /* ... */ });
 ```
 
-**DOM-manipulation**:
+**DOM-manipulering**:
 ```javascript
-// Skapa nya element
+// Create new elements
 const messageElement = document.createElement("div");
 
-// Ändra deras egenskaper
+// Modify their properties
 messageElement.className = "message user";
 messageElement.innerHTML = "Hello world!";
 
-// Lägg till på sidan
+// Add to the page
 this.messages.appendChild(messageElement);
 ```
 
 #### Säkerhet och bästa praxis
 
-**XSS-skydd**:
+**Förebyggande av XSS**:
 ```javascript
 escapeHtml(text) {
     const div = document.createElement('div');
-    div.textContent = text;  // Detta undviker automatiskt HTML
+    div.textContent = text;  // This automatically escapes HTML
     return div.innerHTML;
 }
 ```
 
-**Varför detta är viktigt**: Om en användare skriver `<script>alert('hack')</script>`, ser denna funktion till att den visas som text snarare än att den körs som kod.
+**Varför detta är viktigt**: Om en användare skriver `<script>alert('hack')</script>`ser den här funktionen till att det visas som text i stället för att köras som kod.
 
 **Felhantering**:
 ```javascript
@@ -1663,48 +1622,48 @@ try {
     const reply = await this.callAPI(messageText);
     this.appendMessage(reply, "assistant");
 } catch (error) {
-    // Visa användarvänligt fel istället för att krascha appen
+    // Show user-friendly error instead of breaking the app
     this.appendMessage("Sorry, I'm having trouble...", "error");
 }
 ```
 
-**Användarupplevelse**:
-- **Optimistisk UI**: Lägg till användarens meddelande direkt, vänta inte på serversvar
-- **Laddningsstatus**: Inaktivera knappar och visa "Skickar..." under väntan
-- **Automatisk scroll**: Håll nyaste meddelandena synliga
-- **Inputvalidering**: Skicka inte tomma meddelanden
+**Att tänka på kring användarupplevelsen**:
+- **Optimistiskt gränssnitt**: Lägg till användarens meddelande direkt, vänta inte på serverns svar
+- **Laddningstillstånd**: Inaktivera knappar och visa ”Skickar...” medan du väntar
+- **Automatisk rullning**: Håll de nyaste meddelandena synliga
+- **Indatavalidering**: Skicka inte tomma meddelanden
 - **Kortkommandon**: Enter-tangenten skickar meddelanden (som i riktiga chattappar)
 
 #### Förstå applikationens flöde
 
-1. **Sidan laddas** → `DOMContentLoaded`-händelsen triggas → `new ChatApp()` skapas
-2. **Konstruktorn körs** → Hämtar DOM-element referenser → Ställer in event-lyssnare
-3. **Användaren skriver meddelande** → Trycker på Enter eller klickar Skicka → `handleSubmit` körs
-4. **handleSubmit** → Validerar input → Visar laddningsstatus → Anropar API
-5. **API svarar** → Lägger till AI-meddelande i chatten → Återaktiverar gränssnittet
+1. **Sidan läses in** → `DOMContentLoaded` händelsen utlöses → `new ChatApp()` skapas
+2. **Konstruktorn körs** → Hämtar referenser till DOM-element → Konfigurerar händelseavlyssnare
+3. **Användaren skriver ett meddelande** → Trycker på Enter eller klickar på Skicka → `handleSubmit` körs
+4. **handleSubmit** → Validerar inmatningen → Visar laddningstillstånd → Anropar API:et
+5. **API:et svarar** → Lägg till AI-meddelandet i chatten → Återaktivera gränssnittet
 6. **Redo för nästa meddelande** → Användaren kan fortsätta chatta
 
-Denna arkitektur är skalbar – du kan enkelt lägga till funktioner som redigering av meddelanden, filuppladdningar eller flera konversationsflöden utan att skriva om kärnstrukturen.
+Den här arkitekturen är skalbar – du kan enkelt lägga till funktioner som redigering av meddelanden, filuppladdningar eller flera konversationstrådar utan att skriva om grundstrukturen.
 
-### 🎯 Pedagogisk avstämning: Modern frontend-arkitektur
+### 🎯 Pedagogisk avstämning: modern frontendarkitektur
 
-**Arkitekturförståelse**: Du har implementerat en komplett enkel-sidapplikation med moderna JavaScript-mönster. Detta representerar professionellt frontend-utvecklingsarbete.
+**Förståelse för arkitekturen**: Du har implementerat en komplett ensidesapplikation med moderna JavaScript-mönster. Det här motsvarar frontendutveckling på professionell nivå.
 
-**Nyckelkoncept som behärskas**:
-- **ES6-klassarkitektur**: Organiserad, underhållbar kodstruktur
-- **Async/Await-mönster**: Modern asynkron programmering
-- **Händelsestyrd programmering**: Responsiv användargränssnittsdesign
-- **Säkerhetspraxis**: Skydd mot XSS och inputvalidering
+**Viktiga begrepp du behärskar**:
+- **ES6-klassarkitektur**: Organiserad och underhållbar kodstruktur
+- **Async/await-mönster**: Modern asynkron programmering
+- **Händelsestyrd programmering**: Responsiv design av användargränssnitt
+- **Bästa praxis för säkerhet**: Förebyggande av XSS och indatavalidering
 
-**Branschkoppling**: De mönster du lärt dig (klassbaserad arkitektur, asynkrona operationer, DOM-manipulation) är grunden för moderna ramverk som React, Vue och Angular. Du bygger med samma arkitektur som används i produktionsapplikationer.
+**Koppling till branschen**: Mönstren du har lärt dig (klassbaserad arkitektur, asynkrona operationer, DOM-manipulering) är grunden för moderna ramverk som React, Vue och Angular. Du bygger med samma arkitekturtänkande som används i produktionsapplikationer.
 
-**Reflektionsfråga**: Hur skulle du utöka denna chattapplikation för att hantera flera konversationer eller användarautentisering? Fundera på arkitekturförändringar och hur klassstrukturen skulle utvecklas.
+**Reflektionsfråga**: Hur skulle du utöka den här chattapplikationen så att den hanterar flera konversationer eller användarautentisering? Fundera på vilka arkitekturändringar som behövs och hur klassstrukturen skulle utvecklas.
 
-### Styla ditt chattgränssnitt
+### Styla chattgränssnittet
 
-Nu skapar vi ett modernt, visuellt tilltalande chattgränssnitt med CSS. Bra styling gör att din applikation känns professionell och förbättrar den övergripande användarupplevelsen. Vi använder moderna CSS-funktioner som Flexbox, CSS Grid och egna variabler för en responsiv och tillgänglig design.
+Nu skapar vi ett modernt och visuellt tilltalande chattgränssnitt med CSS. Bra formgivning ger applikationen ett professionellt intryck och förbättrar den övergripande användarupplevelsen. Vi använder moderna CSS-funktioner som Flexbox, CSS Grid och anpassade egenskaper för en responsiv och tillgänglig design.
 
-Skapa `styles.css` med dessa omfattande stilar:
+Skapa `styles.css` med de här omfattande stilmallarna:
 
 ```css
 /* styles.css - Modern chat interface styling */
@@ -1964,163 +1923,163 @@ body {
 ```
 
 **Förstå CSS-arkitekturen:**
-- **Använder** CSS-egna variabler för konsekvent tematisering och enkel underhållning
+- **Använder** anpassade CSS-egenskaper (variabler) för ett konsekvent tema och enkelt underhåll
 - **Implementerar** Flexbox-layout för responsiv design och korrekt justering
-- **Inkluderar** mjuka animationer för meddelandevisning utan att vara störande
-- **Erbjuder** visuell skillnad mellan användarmeddelanden, AI-svar och felstatusar
-- **Stöder** responsiv design som fungerar på både skrivbord och mobila enheter
-- **Tar hänsyn till** tillgänglighet med preferenser för reducerad rörelse och rätt kontraster
-- **Erbjuder** mörkt läge baserat på användarens systeminställningar
+- **Inkluderar** mjuka animeringar när meddelanden visas, utan att de blir distraherande
+- **Ger** visuell åtskillnad mellan användarmeddelanden, AI-svar och feltillstånd
+- **Stöder** responsiv design som fungerar på både datorer och mobila enheter
+- **Tar hänsyn till** tillgänglighet med inställningar för minskad rörelse och lämpliga kontrastförhållanden
+- **Erbjuder** stöd för mörkt läge baserat på användarens systeminställningar
 
-### Konfigurera din backend-URL
+### Konfigurera backend-URL:en
 
-Det sista steget är att uppdatera `BASE_URL` i din JavaScript till att matcha din backend-server:
+Om du följer den klassbaserade genomgången anger du backend-adressen i konstruktorn:
 
 ```javascript
-// För lokal utveckling
 this.BASE_URL = "http://localhost:5000";
-
-// För GitHub Codespaces (ersätt med din faktiska URL)
-this.BASE_URL = "https://your-codespace-name-5000.app.github.dev";
 ```
 
-**Hur du bestämmer backend-URL:**
+**Ta reda på backend-URL:en:**
 - **Lokal utveckling**: Använd `http://localhost:5000` om både frontend och backend körs lokalt
-- **Codespaces**: Hitta din backend-URL i fliken Ports efter att ha offentliggjort port 5000
-- **Produktion**: Byt ut med din faktiska domän vid distribution till hostingtjänst
+- **Codespaces**: Den privata portvidarebefordringen ovan använder samma adress. Den [medföljande frontendkoden](../../../9-chat-project/solution/frontend/app.js) använder en `const BASE_URL` i stället för en klassegenskap; standardvärdet stämmer redan.
+- **Produktion**: Ersätt med din faktiska domän när du distribuerar till en värdtjänst
 
-> 💡 **Testtips**: Du kan testa din backend direkt genom att besöka root-URL i din webbläsare. Du bör se välkomstmeddelandet från din FastAPI-server.
+> 💡 **Testtips**: Du kan testa backend direkt genom att besöka rot-URL:en i webbläsaren. Du bör se välkomstmeddelandet från din FastAPI-server.
 
-## Testning och distributionsflöde
 
-Nu när du har byggt både frontend och backend, låt oss testa så allt fungerar tillsammans och utforska distributionsalternativ för att dela din chattassistent med andra.
 
-### Lokalt testflöde
+## Testning och distribution
 
-Följ dessa steg för att testa din kompletta applikation:
+Nu när du har byggt både frontend- och backendkomponenterna ska vi testa att allt fungerar tillsammans och utforska distributionsalternativ för att dela din chattassistent med andra.
+
+### Arbetsflöde för lokal testning
+
+Följ de här stegen för att testa hela applikationen:
 
 ```mermaid
 graph TD
-    A[Starta Backend-server] --> B[Konfigurera miljövariabler]
-    B --> C[Testa API-endpunkter]
-    C --> D[Öppna frontend i webbläsaren]
-    D --> E[Testa chattfunktionalitet]
-    E --> F[Felsök eventuella problem]
+    A[Start Backend Server] --> B[Configure Environment Variables]
+    B --> C[Test API Endpoints]
+    C --> D[Open Frontend in Browser]
+    D --> E[Test Chat Functionality]
+    E --> F[Debug Any Issues]
 ```
-**Steg-för-steg-testprocess:**
 
-1. **Starta din backend-server**:
+**Testprocess steg för steg:**
+
+1. **Starta backend-servern**:
    ```bash
-   cd backend
-   source venv/bin/activate  # eller venv\Scripts\activate på Windows
+   cd 9-chat-project/solution/backend/python
+   source venv/bin/activate  # or venv\Scripts\activate on Windows
    python api.py
    ```
 
-2. **Verifiera att API fungerar**:
+2. **Kontrollera att API:et fungerar**:
    - Öppna `http://localhost:5000` i webbläsaren
-   - Du ska se välkomstmeddelandet från din FastAPI-server
+   - Du bör se välkomstmeddelandet från din FastAPI-server
 
-3. **Öppna frontend**:
-   - Navigera till din frontend-mapp
+3. **Öppna din frontend**:
+   - Gå till din frontend-katalog
    - Öppna `index.html` i webbläsaren
-   - Eller använd VS Code:s Live Server-extension för bättre utvecklingsupplevelse
+   - Eller använd VS Codes Live Server-tillägg för en bättre utvecklingsupplevelse
 
 4. **Testa chattfunktionen**:
-   - Skriv ett meddelande i inputfältet
-   - Klicka på "Skicka" eller tryck Enter
-   - Kontrollera att AI svarar korrekt
-   - Granska webbläsarens konsol för eventuella JavaScript-fel
+   - Skriv ett meddelande i inmatningsfältet
+   - Klicka på ”Skicka” eller tryck på Enter
+   - Kontrollera att AI:n svarar på lämpligt sätt
+   - Kontrollera webbläsarkonsolen efter eventuella JavaScript-fel
 
-### Vanliga problem och felsökning
+### Felsökning av vanliga problem
 
 | Problem | Symtom | Lösning |
 |---------|----------|----------|
-| **CORS-fel** | Frontend når inte backend | Kontrollera att FastAPI CORSMiddleware är korrekt konfigurerad |
-| **API-nyckelfel** | 401 Unauthorized-respons | Kontrollera att din `GITHUB_TOKEN`-miljövariabel är satt |
-| **Anslutning nekad** | Nätverksfel i frontend | Kontrollera backend-URL och att Flask-servern körs |
-| **Inget AI-svar** | Tomma eller felaktiga svar | Granska backend-loggar för API-kvoter eller autentiseringsproblem |
+| **CORS-fel** | Frontend kan inte nå backend | Se till att FastAPI CORSMiddleware är korrekt konfigurerad |
+| **API-nyckelfel** | 401 Unauthorized-svar | Kontrollera din `LLM_API_KEY` miljövariabel |
+| **Anslutningen nekas** | Nätverksfel i frontend | Kontrollera backend-URL:en och att FastAPI-servern körs |
+| **Inget AI-svar** | Tomma svar eller felsvar | Kontrollera backend-loggarna efter problem med API-kvot eller autentisering |
 
 **Vanliga felsökningssteg:**
-- **Kontrollera** webbläsarens Developer Tools-konsol för JavaScript-fel
-- **Verifiera** att Nätverksfliken visar lyckade API-anrop och svar
-- **Granska** backend-terminaloutput för Python-fel eller API-problem
-- **Bekräfta** att miljövariabler är korrekt laddade och tillgängliga
+- **Kontrollerar** webbläsarens utvecklarverktygskonsol efter JavaScript-fel
+- **Verifierar** att fliken Nätverk visar lyckade API-begäranden och svar
+- **Granskar** terminalutdata från backend efter Python-fel eller API-problem
+- **Bekräftar** att miljövariablerna har lästs in korrekt och är tillgängliga
 
-## 📈 Din tidslinje för utvecklingsmästerskap inom AI-applikationer
+## 📈 Tidslinje över dina färdigheter inom utveckling av AI-applikationer
 
 ```mermaid
 timeline
-    title Komplett AI-applikationsutvecklingsresa
+    title Complete AI Application Development Journey
     
-    section AI-grunder
-        Förstå Generativ AI
-            : Förstå koncept för mönsterigenkänning
-            : Bemästra AI-parameterkontroll
-            : Lära sig prompt-engineering-tekniker
+    section AI Foundations
+        Understanding Generative AI
+            : Grasp pattern recognition concepts
+            : Master AI parameter control
+            : Learn prompt engineering techniques
         
-        Integration av GitHub-modeller
-            : Navigera AI-tjänsteplattformar
-            : Hantera autentisering säkert
-            : Optimera modellparametrar
+        AI Provider Integration
+            : Navigate AI service platforms
+            : Handle authentication securely
+            : Optimize model parameters
     
-    section Backend-utveckling
-        Python API-arkitektur
-            : Bygga FastAPI-applikationer
-            : Implementera asynkrona operationer
-            : Skapa säkra endpoints
+    section Backend Development
+        Python API Architecture
+            : Build FastAPI applications
+            : Implement async operations
+            : Create secure endpoints
         
-        AI-tjänsteintegration
-            : Anslut till externa AI-API:er
-            : Hantera rate limiting
-            : Implementera felhantering
+        AI Service Integration
+            : Connect to external AI APIs
+            : Handle rate limiting
+            : Implement error boundaries
     
-    section Frontend-mästerskap
-        Moderna JavaScript-mönster
-            : Bemästra ES6-klassarkitektur
-            : Implementera async/await-flöden
-            : Bygga responsiva gränssnitt
+    section Frontend Mastery
+        Modern JavaScript Patterns
+            : Master ES6 class architecture
+            : Implement async/await flows
+            : Build responsive interfaces
         
-        Realtidsanvändarupplevelse
-            : Skapa dynamiska chattgränssnitt
-            : Hantera laddningslägen
-            : Optimera användarinteraktioner
+        Real-time User Experience
+            : Create dynamic chat interfaces
+            : Handle loading states
+            : Optimize user interactions
     
-    section Produktionsberedskap
-        Säkerhet & Prestanda
-            : Implementera säker tokenhantering
-            : Förhindra XSS-sårbarheter
-            : Optimera API-prestanda
+    section Production Readiness
+        Security & Performance
+            : Implement secure token management
+            : Prevent XSS vulnerabilities
+            : Optimize API performance
         
-        Professionell distribution
-            : Bygga skalbara arkitekturer
-            : Skapa underhållbar kod
-            : Dokumentera utvecklingsprocesser
+        Professional Deployment
+            : Build scalable architectures
+            : Create maintainable code
+            : Document development processes
 ```
-**🎓 Examensmilsten**: Du har framgångsrikt byggt en komplett AI-driven applikation med samma teknologier och arkitekturprinciper som driver moderna AI-assistenter. Dessa färdigheter representerar skärningen mellan traditionell webbutveckling och toppmodern AI-integration.
 
-**🔄 Nästa nivå-färdigheter**:
+**🎓 Examensmilstolpe**: Du har byggt en komplett AI-driven applikation med samma tekniker och arkitekturmönster som driver moderna AI-assistenter. Dessa färdigheter förenar traditionell webbutveckling med banbrytande AI-integration.
+
+**🔄 Nästa nivå**:
 - Redo att utforska avancerade AI-ramverk (LangChain, LangGraph)
-- Förberedd att skapa multimodala AI-applikationer (text, bild, röst)
-- Utrustad för att implementera vektordatabaser och återvinningstekniker
-- Grund att bygga maskininlärning och finjustering av AI-modeller på
+- Förberedd på att bygga multimodala AI-applikationer (text, bild, röst)
+- Rustad för att implementera vektordatabaser och hämtningssystem
+- Du har lagt grunden för maskininlärning och finjustering av AI-modeller
 
 ## GitHub Copilot Agent-utmaning 🚀
 
-Använd Agent-läget för att klara följande utmaning:
+Använd agentläget för att genomföra följande utmaning:
 
-**Beskrivning:** Förbättra chattassistenten genom att lägga till konversationshistorik och persistens av meddelanden. Denna utmaning hjälper dig att förstå hur man hanterar tillstånd i chattappar och implementerar datalagring för bättre användarupplevelse.
+**Beskrivning:** Förbättra chattassistenten genom att lägga till konversationshistorik och beständig lagring av meddelanden. Utmaningen hjälper dig att förstå hur tillstånd hanteras i chattapplikationer och hur datalagring kan införas för en bättre användarupplevelse.
 
-**Uppgift:** Modifiera chattapplikationen så att konversationshistoriken sparas mellan sessioner. Lägg till funktionalitet för att spara chattmeddelanden i localStorage, visa konversationshistoriken när sidan laddas och inkludera en knapp "Rensa historik". Implementera även skrivindikatorer och tidstämplar för meddelanden för att göra chattupplevelsen mer realistisk.
+**Prompt:** Ändra chattapplikationen så att den inkluderar konversationshistorik som finns kvar mellan sessioner. Lägg till funktionalitet för att spara chattmeddelanden i lokal lagring, visa konversationshistoriken när sidan läses in och inkludera en knapp för att ”Rensa historik”. Implementera även skrivindikatorer och tidsstämplar för meddelanden så att chatten känns mer realistisk.
 
-Läs mer om [agent mode](https://code.visualstudio.com/blogs/2025/02/24/introducing-copilot-agent-mode) här.
+Läs mer om [agentläget](https://code.visualstudio.com/blogs/2025/02/24/introducing-copilot-agent-mode) här.
 
-## Uppgift: Bygg din personliga AI-assistent
+## Uppgift: bygg din personliga AI-assistent
 
-Nu ska du skapa din egen AI-assistent-implementation. Istället för att bara kopiera tutorial-koden är detta en möjlighet att applicera koncepten medan du bygger något som speglar dina egna intressen och användningsområden.
+Nu ska du skapa din egen AI-assistent. I stället för att bara kopiera handledningens kod får du här möjlighet att tillämpa begreppen och samtidigt bygga något som speglar dina egna intressen och användningsområden.
 
 ### Projektkrav
 
-Låt oss sätta upp ditt projekt med en ren, organiserad struktur:
+Vi börjar med att skapa en ren och organiserad projektstruktur:
 
 ```text
 my-ai-assistant/
@@ -2136,69 +2095,69 @@ my-ai-assistant/
 └── README.md           # Tell the world about your creation
 ```
 
-### Kärnimplementation
+### Centrala implementeringsuppgifter
 
-**Backend-utveckling:**
+**Backendutveckling:**
 - **Ta** vår FastAPI-kod och gör den till din egen
-- **Skapa** en unik AI-personlighet – kanske en hjälpsam matlagningsassistent, en kreativ skrivpartner, eller en studiekamrat?
-- **Lägg till** robust felhantering så att din app inte kraschar vid fel
-- **Skriv** tydlig dokumentation för den som vill förstå hur ditt API fungerar
+- **Skapa** en unik AI-personlighet – kanske en hjälpsam matlagningsassistent, en kreativ skrivpartner eller en studiekompis?
+- **Lägg till** robust felhantering så att appen inte går sönder när något går fel
+- **Skriv** tydlig dokumentation för alla som vill förstå hur ditt API fungerar
 
-**Frontend-utveckling:**
+**Frontendutveckling:**
 - **Bygg** ett chattgränssnitt som känns intuitivt och välkomnande
-- **Skriv** ren, modern JavaScript som du är stolt över att visa andra utvecklare
-- **Designa** egen styling som speglar din AIs personlighet – roligt och färgstarkt? Rent och minimalistiskt? Helt upp till dig!
-- **Se till att** det fungerar bra på både mobiler och datorer
+- **Skriv** ren och modern JavaScript-kod som du gärna visar för andra utvecklare
+- **Utforma** anpassad formgivning som speglar din AI:s personlighet – lekfull och färgstark? Ren och avskalad? Helt upp till dig!
+- **Se till att** det fungerar utmärkt på både telefoner och datorer
 
-**Personalisering:**
-- **Välj** ett unikt namn och personlighet för din AI-assistent – kanske något som speglar dina intressen eller problem du vill lösa
-- **Anpassa** det visuella utseendet för att matcha din assistents stil
-- **Skriv** ett välkomnande meddelande som gör folk sugna på att börja chatta
-- **Testa** din assistent med olika typer av frågor för att se hur den svarar
+**Krav på anpassning:**
+- **Välj** ett unikt namn och en personlighet för din AI-assistent – kanske något som speglar dina intressen eller problemen du vill lösa
+- **Anpassa** den visuella utformningen så att den passar assistentens stil
+- **Skriv** ett engagerande välkomstmeddelande som får människor att vilja börja chatta
+- **Testa** assistenten med olika slags frågor för att se hur den svarar
 
-### Förbättringsidéer (valfritt)
+### Idéer för förbättringar (Valfritt)
 
-Vill du ta ditt projekt till nästa nivå? Här är några roliga idéer att utforska:
+Vill du ta projektet till nästa nivå? Här är några roliga idéer att utforska:
 
-| Funktion | Beskrivning | Färdigheter du övar |
-|---------|-------------|---------------------|
-| **Meddelandehistorik** | Kom ihåg konversationer även efter siduppdatering | Arbeta med localStorage, JSON-hantering |
-| **Skrivindikatorer** | Visa "AI skriver..." under väntan | CSS-animationer, async-programmering |
-| **Meddelandetidstämplar** | Visa när varje meddelande skickades | Datum-/tidsformattering, UX-design |
-| **Exportera chatt** | Låt användare ladda ner sin konversation | Filhantering, dataexport |
-| **Temaväxling** | Växla mellan ljus/mörkt läge | CSS-variabler, användarinställningar |
-| **Röstinmatning** | Lägg till tal-till-text-funktionalitet | Web API:er, tillgänglighet |
+| Funktion | Beskrivning | Färdigheter du övar på |
+|---------|-------------|------------------------|
+| **Meddelandehistorik** | Kom ihåg konversationer även efter att sidan har uppdaterats | Arbeta med localStorage och JSON-hantering |
+| **Skrivindikatorer** | Visa ”AI:n skriver...” medan du väntar på svar | CSS-animeringar, asynkron programmering |
+| **Tidsstämplar för meddelanden** | Visa när varje meddelande skickades | Datum-/och tidsformatering, UX-design |
+| **Exportera chatten** | Låt användare ladda ned sin konversation | Filhantering, dataexport |
+| **Byta tema** | Växla mellan ljust och/mörkt läge | CSS-variabler, användarinställningar |
+| **Röstinmatning** | Lägg till tal-till-text-funktionalitet | Webb-API:er, tillgänglighet |
 
 ### Testning och dokumentation
 
 **Kvalitetssäkring:**
-- **Testa** din applikation med olika inmatningar och gränsfall
+- **Testa** din applikation med olika typer av indata och specialfall
 - **Verifiera** att den responsiva designen fungerar på olika skärmstorlekar
-- **Kontrollera** tillgänglighet med tangentbordsnavigering och skärmläsare
-- **Validera** HTML och CSS för standardöverensstämmelse
+- **Kontrollera** tillgängligheten med tangentbordsnavigering och skärmläsare
+- **Validera** HTML och CSS för att säkerställa att standarderna följs
 
 **Dokumentationskrav:**
-- **Skriv** en README.md som förklarar ditt projekt och hur man kör det
-- **Bifoga** skärmdumpar av ditt chattgränssnitt i funktion
-- **Dokumentera** unika funktioner eller anpassningar du gjort
-- **Ge** tydliga installationsinstruktioner för andra utvecklare
+- **Skriv** en README.md som beskriver projektet och hur det körs
+- **Inkludera** skärmbilder som visar chattgränssnittet i användning
+- **Dokumentera** eventuella unika funktioner eller anpassningar du har lagt till
+- **Ge** tydliga installationsanvisningar för andra utvecklare
 
-### Inlämningsanvisningar
+### Inlämningsriktlinjer
 
 **Projektleveranser:**
 1. Komplett projektmapp med all källkod
-2. README.md med projektbeskrivning och installationsinstruktioner
-3. Skärmdumpar som visar din chattassistent i aktion
-4. Kort reflektion över vad du lärt dig och vilka utmaningar du mött
+2. README.md med projektbeskrivning och installationsanvisningar
+3. Skärmbilder som visar din chattassistent i användning
+4. Kort reflektion över vad du har lärt dig och vilka utmaningar du stött på
 
 **Bedömningskriterier:**
 - **Funktionalitet**: Fungerar chattassistenten som förväntat?
-- **Kodkvalitet**: Är koden välorganiserad, kommenterad och underhållbar?
-- **Design**: Är gränssnittet visuellt tilltalande och användarvänligt?
-- **Kreativitet**: Hur unik och personligt anpassad är din implementation?
-- **Dokumentation**: Är installationsinstruktionerna klara och fullständiga?
+- **Kodkvalitet**: Är koden välorganiserad, kommenterad och lätt att underhålla?
+- **Design**: Är gränssnittet tilltalande och användarvänligt?
+- **Kreativitet**: Hur unik och personlig är din implementation?
+- **Dokumentation**: Är installationsanvisningarna tydliga och fullständiga?
 
-> 💡 **Framgångstips**: Börja med baskraven, sedan kan du lägga till förbättringar när allt fungerar. Fokusera på en polerad kärnupplevelse innan avancerade funktioner läggs till.
+> 💡 **Framgångstips**: Börja med grundkraven och lägg sedan till förbättringar när allt fungerar. Fokusera på att skapa en välpolerad grundupplevelse innan du lägger till avancerade funktioner.
 
 ## Lösning
 
@@ -2206,170 +2165,174 @@ Vill du ta ditt projekt till nästa nivå? Här är några roliga idéer att utf
 
 ## Bonusutmaningar
 
-Redo att ta din AI-assistent till nästa nivå? Testa dessa avancerade utmaningar som fördjupar din förståelse av AI-integration och webbutveckling.
+Redo att ta din AI-assistent till nästa nivå? Prova de här avancerade utmaningarna, som fördjupar din förståelse för AI-integration och webbutveckling.
 
-### Personlighetsanpassning
+### Anpassa personlighet
 
-Den verkliga magin händer när du ger din AI-assistent en unik personlighet. Experimentera med olika systemprompter för att skapa specialiserade assistenter:
+Den verkliga magin uppstår när du ger din AI-assistent en unik personlighet. Experimentera med olika systempromptar för att skapa specialiserade assistenter:
 
-**Professionell assistent-exempel:**
+**Exempel på professionell assistent:**
 ```python
 call_llm(message, "You are a professional business consultant with 20 years of experience. Provide structured, actionable advice with specific steps and considerations.")
 ```
 
-**Kreativ skrivhjälp-exempel:**
+**Exempel på kreativ skrivhjälp:**
 ```python
 call_llm(message, "You are an enthusiastic creative writing coach. Help users develop their storytelling skills with imaginative prompts and constructive feedback.")
 ```
 
-**Teknisk mentor-exempel:**
+**Exempel på teknisk mentor:**
 ```python
 call_llm(message, "You are a patient senior developer who explains complex programming concepts using simple analogies and practical examples.")
 ```
 
-### Frontend-förbättringar
+### Förbättringar av frontend
 
-Förvandla ditt chattgränssnitt med dessa visuella och funktionella förbättringar:
+Förvandla chattgränssnittet med de här visuella och funktionella förbättringarna:
 
 **Avancerade CSS-funktioner:**
-- **Implementera** mjuka animationsövergångar för meddelanden
-- **Lägg till** anpassade chattbubblor med CSS-former och gradienter
-- **Skapa** en skrivindikatoranimation för när AI "tänker"
-- **Designa** emoji-reaktioner eller betygssystem för meddelanden
+- **Implementera** mjuka meddelandeanimationer och övergångar
+- **Lägg till** anpassad design för chattbubblor med CSS-former och färgövertoningar
+- **Skapa** en animation som visar att AI:n skriver när den ”tänker”
+- **Utforma** emoji-reaktioner eller ett system för att betygsätta meddelanden
 
 **JavaScript-förbättringar:**
-- **Lägg till** kortkommandon (Ctrl+Enter för skicka, Escape för rensa input)
-- **Implementera** sök- och filtreringsfunktion för meddelanden
-- **Skapa** exportfunktion för konversation (ladda ner som text eller JSON)
-- **Lägg till** autosparning till localStorage för att förhindra meddelandeförlust
+- **Lägg till** kortkommandon (Ctrl+Enter för att skicka, Escape för att rensa inmatningen)
+- **Implementera** sökning och filtrering av meddelanden
+- **Skapa** en funktion för att exportera konversationer (ladda ned som text eller JSON)
+- **Lägg till** automatisk sparning i localStorage för att förhindra att meddelanden går förlorade
 
 ### Avancerad AI-integration
 
 **Flera AI-personligheter:**
-- **Skapa** en dropdown för att växla mellan olika AI-personligheter
-- **Spara** användarens valda personlighet i localStorage
-- **Implementera** kontextswitching som behåller konversationsflödet
+- **Skapa** en rullgardinsmeny för att växla mellan olika AI-personligheter
+- **Spara** användarens föredragna personlighet i localStorage
+- **Implementera** kontextväxling som bevarar konversationens flöde
 
-**Smart responsfunktioner:**
-- **Lägg till** kontextmedvetenhet (AI kommer ihåg tidigare meddelanden)
-- **Implementera** smarta förslag baserat på samtalsämnet
-- **Skapa** snabbsvars-knappar för vanliga frågor
+**Smarta svarsfunktioner:**
+- **Lägg till** kontextmedvetenhet i konversationen (AI:n kommer ihåg tidigare meddelanden)
+- **Implementera** smarta förslag utifrån konversationens ämne
+- **Skapa** snabbsvarsknappar för vanliga frågor
 
-> 🎯 **Lärandemål**: Dessa bonusutmaningar hjälper dig att förstå avancerade mönster för webbutveckling och AI-integreringstekniker som används i produktionsapplikationer.
+> 🎯 **Lärandemål**: De här bonusutmaningarna hjälper dig att förstå avancerade mönster inom webbutveckling och AI-integrationstekniker som används i produktionsapplikationer.
 
 ## Sammanfattning och nästa steg
 
-Grattis! Du har framgångsrikt byggt en komplett AI-driven chattassistent från grunden. Detta projekt har gett dig praktisk erfarenhet av moderna webbutvecklingstekniker och AI-integrering – färdigheter som blir allt viktigare i dagens tekniklandskap.
+Grattis! Du har byggt en komplett AI-driven chattassistent från grunden. Projektet har gett dig praktisk erfarenhet av modern webbutvecklingsteknik och AI-integration – färdigheter som blir allt mer värdefulla i dagens teknikbransch.
 
-### Vad du har åstadkommit
+### Det här har du åstadkommit
 
-Under denna lektion har du behärskat flera viktiga teknologier och koncept:
+Under den här lektionen har du lärt dig flera viktiga tekniker och begrepp:
 
 **Backendutveckling:**
-- **Integrerat** med GitHub Models API för AI-funktionalitet
-- **Byggt** ett RESTful API med Flask med korrekt felhantering
-- **Implementerat** säker autentisering med hjälp av miljövariabler
-- **Konfigurerat** CORS för cross-origin-förfrågningar mellan frontend och backend
+- **Integrerat** med en leverantör av AI-modeller (Microsoft Foundry eller Ollama) för AI-funktionalitet
+- **Byggt** ett RESTful API med FastAPI och korrekt felhantering
+- **Implementerat** säker autentisering med miljövariabler
+- **Konfigurerat** CORS för begäranden mellan frontend och backend med olika ursprung
 
 **Frontendutveckling:**
 - **Skapat** ett responsivt chattgränssnitt med semantisk HTML
-- **Implementerat** modern JavaScript med async/await och klassbaserad arkitektur
-- **Designat** en engagerande användargränssnitt med CSS Grid, Flexbox och animationer
+- **Implementerat** modern JavaScript med async/await och en klassbaserad arkitektur
+- **Utformat** ett engagerande användargränssnitt med CSS Grid, Flexbox och animationer
 - **Lagt till** tillgänglighetsfunktioner och principer för responsiv design
 
-**Full-stack-integrering:**
+**Fullstackintegration:**
 - **Kopplat ihop** frontend och backend via HTTP API-anrop
-- **Hantera** realtidsanvändarinteraktioner och asynkron dataflöde
-- **Implementerat** felhantering och användarfeedback genom hela applikationen
-- **Testat** hela applikationsflödet från användarinmatning till AI-svar
+- **Hanterat** användarinteraktioner i realtid och asynkront dataflöde
+- **Implementerat** felhantering och återkoppling till användaren i hela applikationen
+- **Testat** applikationens hela arbetsflöde, från användarens inmatning till AI-svaret
 
-### Viktiga läranderesultat
+### Viktiga lärdomar
 
 ```mermaid
 mindmap
   root((AI Chat App Skills))
     API Integration
-      Autentisering
-      Felhantering
-      Asynkron Programmering
+      Authentication
+      Error Handling
+      Async Programming
     Web Development
-      HTML5 Semantik
+      HTML5 Semantics
       Modern CSS
       ES6+ JavaScript
     User Experience
-      Responsiv Design
-      Tillgänglighet
-      Realtidsinteraktion
+      Responsive Design
+      Accessibility
+      Real-time Interaction
     AI Understanding
-      Promptteknik
-      Modellparametrar
-      Samtalsflöde
+      Prompt Engineering
+      Model Parameters
+      Conversation Flow
 ```
-Det här projektet har introducerat dig till grunderna för att bygga AI-drivna applikationer, vilket representerar framtiden för webbutveckling. Du förstår nu hur man integrerar AI-funktioner i traditionella webbapplikationer och skapar engagerande användarupplevelser som känns intelligenta och responsiva.
 
-### Professionella tillämpningar
+Det här projektet har introducerat dig till grunderna i att bygga AI-drivna applikationer, något som representerar framtiden för webbutveckling. Du förstår nu hur man integrerar AI-funktioner i traditionella webbapplikationer och skapar engagerande användarupplevelser som känns intelligenta och responsiva.
 
-De färdigheter du utvecklat i denna lektion är direkt tillämpliga inom moderna mjukvaruutvecklingskarriärer:
+### Tillämpning i yrkeslivet
 
-- **Full-stack webbutveckling** med moderna ramverk och API:er
-- **AI-integrering** i webbapplikationer och mobilappar
-- **API-design och utveckling** för mikrotjänstarkitektur
-- **Användargränssnittsutveckling** med fokus på tillgänglighet och responsiv design
-- **DevOps-praktiker** inklusive miljökonfiguration och distribution
+De färdigheter du har utvecklat under den här lektionen är direkt användbara i moderna utvecklaryrken:
 
-### Fortsätt din AI-utvecklingsresa
+- **Fullstackutveckling för webben** med moderna ramverk och API:er
+- **AI-integration** i webbapplikationer och mobilappar
+- **API-design och utveckling** för mikrotjänstarkitekturer
+- **Utveckling av användargränssnitt** med fokus på tillgänglighet och responsiv design
+- **DevOps-metoder** inklusive miljökonfiguration och driftsättning
 
-**Nästa lärandesteg:**
+### Fortsätt din resa inom AI-utveckling
+
+**Nästa steg i lärandet:**
 - **Utforska** mer avancerade AI-modeller och API:er (GPT-4, Claude, Gemini)
-- **Lär dig** om prompt engineering-tekniker för bättre AI-svar
-- **Studera** samtalsdesign och principer för chatbot-användarupplevelse
+- **Lär dig** om prompttekniker för bättre AI-svar
+- **Studera** principer för konversationsdesign och användarupplevelse i chattbotar
 - **Undersök** AI-säkerhet, etik och ansvarsfull AI-utveckling
-- **Bygg** mer komplexa applikationer med samtalsminne och kontextmedvetenhet
+- **Bygg** mer avancerade applikationer med konversationsminne och kontextmedvetenhet
 
 **Avancerade projektidéer:**
 - Chattrum för flera användare med AI-moderering
-- AI-drivna kundservice-chatbots
-- Utbildande handledarassistenter med personaliserad inlärning
-- Kreativa skrivsamarbeten med olika AI-personligheter
-- Tekniska dokumentationsassistenter för utvecklare
+- AI-drivna kundtjänstchattbotar
+- Pedagogiska handledningsassistenter med individanpassat lärande
+- Skrivassistenter för kreativt skrivande med olika AI-personligheter
+- Assistenter för teknisk dokumentation åt utvecklare
 
 ## Kom igång med GitHub Codespaces
 
-Vill du prova detta projekt i en molnbaserad utvecklingsmiljö? GitHub Codespaces erbjuder en komplett utvecklingsmiljö i webbläsaren, perfekt för att experimentera med AI-applikationer utan krav på lokal installation.
+Vill du prova projektet i en molnbaserad utvecklingsmiljö? GitHub Codespaces erbjuder en komplett utvecklingsmiljö i webbläsaren, perfekt för att experimentera med AI-applikationer utan att behöva konfigurera något lokalt.
 
-### Ställa in din utvecklingsmiljö
+### Konfigurera utvecklingsmiljön
 
-**Steg 1: Skapa från mall**
-- **Navigera** till [Web Dev For Beginners repository](https://github.com/microsoft/Web-Dev-For-Beginners)
-- **Klicka** på "Use this template" uppe till höger (se till att du är inloggad på GitHub)
+**Steg 1: Skapa från en mall**
+- **Gå till** det [Web Dev For Beginners-repositoriet](https://github.com/microsoft/Web-Dev-For-Beginners)
+- **Klicka på** ”Use this template” längst upp till höger (kontrollera att du är inloggad på GitHub)
 
-![Create from template interface showing the green "Use this template" button](../../../translated_images/sv/template.67ad477109d29a2b.webp)
+![Gränssnittet för att skapa från en mall, med den gröna knappen ”Use this template”](../../../translated_images/sv/template.67ad477109d29a2b.webp)
 
 **Steg 2: Starta Codespaces**
-- **Öppna** ditt nyss skapade repository
-- **Klicka** på gröna "Code"-knappen och välj "Codespaces"
-- **Välj** "Create codespace on main" för att starta din utvecklingsmiljö
+- **Öppna** det nyligen skapade repositoriet
+- **Klicka på** den gröna knappen ”Code” och välj ”Codespaces”
+- **Välj** ”Create codespace on main” för att starta utvecklingsmiljön
 
-![Create codespace interface with options for launching cloud development environment](../../../translated_images/sv/codespace.bcecbdf5d2747d3d.webp)
+![Gränssnittet för att skapa ett Codespace med alternativ för att starta en molnbaserad utvecklingsmiljö](../../../translated_images/sv/codespace.bcecbdf5d2747d3d.webp)
 
-**Steg 3: Miljökonfiguration**
-När din Codespace är laddad får du tillgång till:
+**Steg 3: Konfigurera miljön**
+När ditt Codespace har startat får du tillgång till:
 - **Förinstallerade** Python, Node.js och alla nödvändiga utvecklingsverktyg
 - **VS Code-gränssnitt** med tillägg för webbutveckling
-- **Terminalåtkomst** för att köra backend och frontend-servrar
-- **Port forwarding** för att testa dina applikationer
+- **Terminalåtkomst** för att köra backend- och frontendservrar
+- **Portvidarebefordran** för att testa dina applikationer
 
-**Vad Codespaces erbjuder:**
-- **Eliminerar** problem med lokal miljöinstallation och konfiguration
-- **Ger** en konsekvent utvecklingsmiljö på olika enheter
-- **Inkluderar** förkonfigurerade verktyg och tillägg för webbutveckling
-- **Erbjuder** sömlös integration med GitHub för versionshantering och samarbete
+**Steg 4: Lägg till inställningarna för AI-leverantören**
+Codespaces tillhandahåller ingen AI-nyckel åt dig. Lägg till `LLM_BASE_URL`, `LLM_API_KEY` och `LLM_MODEL` som [Codespaces-hemligheter](https://docs.github.com/en/codespaces/managing-your-codespaces/managing-secrets-for-your-codespaces) eller lägg dem i backendens `.env` fil. Om du använder Ollama måste det köras på samma plats som din backend, så Microsoft Foundry är oftast enklare i ett Codespace.
 
-> 🚀 **Proffstips**: Codespaces är perfekt för att lära sig och prototypa AI-applikationer eftersom det hanterar all komplex miljöuppsättning automatiskt, så att du kan fokusera på att bygga och lära snarare än konfigurering och felsökning.
+**Det här erbjuder Codespaces:**
+- **Eliminerar** problem med lokal miljökonfiguration och inställningar
+- **Tillhandahåller** en enhetlig utvecklingsmiljö på olika enheter
+- **Innehåller** förkonfigurerade verktyg och tillägg för webbutveckling
+- **Erbjuder** sömlös integrering med GitHub för versionshantering och samarbete
+
+> 🚀 **Proffstips**: Codespaces passar perfekt för att lära sig om och skapa prototyper av AI-applikationer, eftersom det automatiskt hanterar all komplicerad miljökonfiguration. Då kan du fokusera på att bygga och lära dig i stället för att felsöka konfigurationen.
 
 ---
 
 <!-- CO-OP TRANSLATOR DISCLAIMER START -->
 **Ansvarsfriskrivning**:
-Detta dokument har översatts med hjälp av AI-översättningstjänsten [Co-op Translator](https://github.com/Azure/co-op-translator). Även om vi eftersträvar noggrannhet, vänligen observera att automatiska översättningar kan innehålla fel eller brister. Det ursprungliga dokumentet på dess modersmål bör betraktas som den auktoritativa källan. För viktig information rekommenderas professionell mänsklig översättning. Vi ansvarar inte för några missförstånd eller feltolkningar som uppstår till följd av användningen av denna översättning.
+Detta dokument har översatts med hjälp av AI-översättningstjänsten [Co-op Translator](https://github.com/Azure/co-op-translator). Även om vi strävar efter noggrannhet, var vänlig notera att automatiska översättningar kan innehålla fel eller brister. Det ursprungliga dokumentet på dess modersmål bör betraktas som den auktoritativa källan. För kritisk information rekommenderas professionell mänsklig översättning. Vi ansvarar inte för några missförstånd eller feltolkningar som uppstår till följd av användningen av denna översättning.
 <!-- CO-OP TRANSLATOR DISCLAIMER END -->

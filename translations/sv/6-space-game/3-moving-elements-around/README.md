@@ -1,153 +1,156 @@
-# Skapa ett rymdspel del 3: Lägga till rörelse
+# Bygg ett rymdspel, del 3: Lägg till rörelse
 
 ```mermaid
 journey
-    title Din SpelsAnimationsresa
-    section Rörelsegrunder
-      Förstå rörelseprinciper: 3: Student
-      Lära sig koordinatuppdateringar: 4: Student
-      Implementera grundläggande rörelse: 4: Student
-    section Spelarkontroller
-      Hantera tangentbordevenemang: 4: Student
-      Förhindra standardbeteenden: 5: Student
-      Skapa responsiva kontroller: 5: Student
-    section Spelsystem
-      Bygg spelloop: 5: Student
-      Hantera objekts livscykel: 5: Student
-      Implementera pub/sub-mönster: 5: Student
+    title Your Game Animation Journey
+    section Movement Basics
+      Understand motion principles: 3: Student
+      Learn coordinate updates: 4: Student
+      Implement basic movement: 4: Student
+    section Player Controls
+      Handle keyboard events: 4: Student
+      Prevent default behaviors: 5: Student
+      Create responsive controls: 5: Student
+    section Game Systems
+      Build game loop: 5: Student
+      Manage object lifecycle: 5: Student
+      Implement pub/sub pattern: 5: Student
 ```
-Tänk på dina favoritspel – det som gör dem fängslande är inte bara snygg grafik, det är sättet allt rör sig och svarar på dina handlingar. Just nu är ditt rymdspel som en vacker målning, men vi är på väg att lägga till rörelse som ger det liv.
 
-När NASAs ingenjörer programmerade styrdatorn för Apollo-uppdragen stod de inför en liknande utmaning: hur får man ett rymdskepp att svara på pilotens input samtidigt som det automatiskt gör kurskorrigeringar? Principerna vi ska lära oss idag ekar samma koncept – att hantera spelarstyrd rörelse tillsammans med automatiska systembeteenden.
+Tänk på dina favoritspel – det som gör dem fängslande är inte bara snygg grafik, utan hur allting rör sig och reagerar på dina handlingar. Just nu är ditt rymdspel som en vacker målning, men snart ska vi lägga till rörelser som ger det liv.
 
-I denna lektion ska du lära dig hur du får rymdskepp att glida över skärmen, svara på spelarkommandon och skapa mjuka rörelsemönster. Vi delar upp allt i hanterbara koncept som bygger på varandra på ett naturligt sätt.
+När NASA:s ingenjörer programmerade navigationsdatorn för Apollouppdragen ställdes de inför en liknande utmaning: hur får man ett rymdskepp att reagera på pilotens inmatning och samtidigt automatiskt korrigera kursen? Principerna vi lär oss i dag påminner om samma idéer – att hantera spelarkontrollerade rörelser tillsammans med automatiska systembeteenden.
 
-I slutet kommer spelarna flyga sitt hjälteskepp runt på skärmen medan fientliga skepp patrullerar ovanför. Än viktigare är att du kommer förstå de grundläggande principerna som driver spelsystemen för rörelse.
+I den här lektionen lär du dig att få rymdskepp att glida över skärmen, reagera på spelarens kommandon och röra sig mjukt. Vi delar upp allt i hanterbara koncept som naturligt bygger vidare på varandra.
+
+När du är klar kommer spelarna att kunna flyga sitt hjälteskepp runt på skärmen medan fiendeskepp patrullerar ovanför. Ännu viktigare är att du kommer att förstå grundprinciperna bakom spelsystem för rörelse.
 
 ```mermaid
 mindmap
-  root((Spelanimation))
+  root((Game Animation))
     Movement Types
-      Spelarkontrollerad
-      Automatisk Rörelse
-      Fysikbaserad
-      Skriptade Vägar
+      Player Controlled
+      Automatic Motion
+      Physics Based
+      Scripted Paths
     Event Handling
-      Tangentbordsinmatning
-      Musehändelser
-      Pekskärmskontroller
-      Standardförebyggande
+      Keyboard Input
+      Mouse Events
+      Touch Controls
+      Default Prevention
     Game Loop
-      Uppdatera Logik
-      Rendera Bildruta
-      Rensa Canvas
-      Bildrutehastighetskontroll
+      Update Logic
+      Render Frame
+      Clear Canvas
+      Frame Rate Control
     Object Management
-      Positionsuppdateringar
-      Kollisionsdetektion
-      Livscykelhantering
-      Statusspårning
+      Position Updates
+      Collision Detection
+      Lifecycle Management
+      State Tracking
     Communication
-      Pub/Sub Mönster
-      Händelseavsändare
-      Meddelandeöverföring
-      Lös Koppling
+      Pub/Sub Pattern
+      Event Emitters
+      Message Passing
+      Loose Coupling
 ```
-## Förförelsetest
 
-[Förförelsetest](https://ff-quizzes.netlify.app/web/quiz/33)
+## Kunskapskontroll före lektionen
 
-## Förståelse för spelrörelse
+[Kunskapskontroll före lektionen](https://ff-quizzes.netlify.app/web/quiz/33)
 
-Spel blir levande när saker börjar röra sig, och det finns i grunden två sätt detta händer på:
+## Förstå rörelser i spel
 
-- **Spelarstyrd rörelse**: När du trycker på en tangent eller klickar med musen, rör sig något. Det är den direkta kopplingen mellan dig och din spelvärld.
-- **Automatisk rörelse**: När spelet självt bestämmer att något ska röra sig – som de där fientliga skeppen som måste patrullera skärmen oavsett om du gör någonting eller inte.
+Spel får liv när saker börjar röra sig, och det finns i grunden två sätt som det kan ske på:
 
-Att få objekt att röra sig på en datorskärm är enklare än du kanske tror. Kommer du ihåg x- och y-koordinaterna från mattetimmarna? Det är precis det vi jobbar med här. När Galileo 1610 kartlade Jupiters månar gjorde han i princip samma sak – plottade positioner över tid för att förstå rörelsemönster.
+- **Spelarstyrd rörelse**: När du trycker på en tangent eller klickar med musen börjar något röra sig. Det här är den direkta kopplingen mellan dig och spelvärlden.
+- **Automatisk rörelse**: När spelet självt bestämmer sig för att flytta saker – som fiendeskeppen som behöver patrullera skärmen oavsett om du gör något eller inte.
 
-Att flytta saker på skärmen är som att skapa en bläddra-bok-animation – du behöver följa dessa tre enkla steg:
+Att få objekt att röra sig på en datorskärm är enklare än du kanske tror. Minns du x- och y-koordinaterna från mattelektionerna? Det är precis det vi arbetar med här. När Galileo följde Jupiters månar år 1610 gjorde han i princip samma sak – han ritade upp positioner över tid för att förstå rörelsemönster.
+
+Att flytta saker på skärmen är som att skapa en blädderboksanimation – du behöver följa de här tre enkla stegen:
 
 ```mermaid
 flowchart LR
-    A["Bildruta N"] --> B["Uppdatera positioner"]
-    B --> C["Rensa duk"]
-    C --> D["Rita objekt"]
-    D --> E["Bildruta N+1"]
-    E --> F{Fortsätta?}
-    F -->|Ja| B
-    F -->|Nej| G["Spelet är slut"]
+    A["Frame N"] --> B["Update Positions"]
+    B --> C["Clear Canvas"]
+    C --> D["Draw Objects"]
+    D --> E["Frame N+1"]
+    E --> F{Continue?}
+    F -->|Yes| B
+    F -->|No| G["Game Over"]
     
-    subgraph "Animationscykel"
-        H["1. Beräkna nya positioner"]
-        I["2. Radera föregående bildruta"]
-        J["3. Rendera ny bildruta"]
+    subgraph "Animation Cycle"
+        H["1. Calculate new positions"]
+        I["2. Erase previous frame"]
+        J["3. Render new frame"]
     end
     
     style B fill:#e1f5fe
     style C fill:#ffebee
     style D fill:#e8f5e8
 ```
-1. **Uppdatera positionen** – Ändra var ditt objekt ska vara (kanske flytta det 5 pixlar åt höger)
-2. **Radera den gamla ramen** – Rensa skärmen så att du inte ser spöklika spår överallt
-3. **Rita den nya ramen** – Placera ditt objekt på sin nya plats
 
-Gör du detta tillräckligt snabbt, och pang! Har du mjuk rörelse som känns naturlig för spelarna.
+1. **Uppdatera positionen** – Ändra var objektet ska vara (kanske flytta det 5 pixlar åt höger)
+2. **Sudda ut den gamla bildrutan** – Rensa skärmen så att du slipper se spöklika spår överallt
+3. **Rita den nya bildrutan** – Placera objektet på sin nya plats
+
+Gör detta tillräckligt snabbt, och vips! har du en mjuk rörelse som känns naturlig för spelarna.
 
 Så här kan det se ut i kod:
 
 ```javascript
-// Ställ in hjälterens plats
+// Set the hero's location
 hero.x += 5;
-// Rensa rektangeln som rymmer hjälten
+// Clear the rectangle that hosts the hero
 ctx.clearRect(0, 0, canvas.width, canvas.height);
-// Rita om spelbakgrunden och hjälten
+// Redraw the game background and hero
 ctx.fillRect(0, 0, canvas.width, canvas.height);
 ctx.fillStyle = "black";
 ctx.drawImage(heroImg, hero.x, hero.y);
 ```
 
 **Det här gör koden:**
-- **Uppdaterar** hjälterymdskeppets x-koordinat med 5 pixlar för att flytta det horisontellt
-- **Rensar** hela canvasområdet för att ta bort den tidigare ramen
-- **Fyller** canvas med en svart bakgrundsfärg
-- **Ritar om** hjälten i sin nya position
+- **Uppdaterar** hjältens x-koordinat med 5 pixlar för att flytta den horisontellt
+- **Rensar** hela canvasområdet för att ta bort den föregående bildrutan
+- **Fyller** canvasen med en svart bakgrundsfärg
+- **Ritar om** hjältebilden på dess nya position
 
-✅ Kan du tänka dig en anledning till varför att rita om hjälten många gånger per sekund kan leda till prestandakostnader? Läs om [alternativ till detta mönster](https://developer.mozilla.org/en-US/docs/Web/API/Canvas_API/Tutorial/Optimizing_canvas).
+✅ Kan du komma på varför det kan kosta prestanda att rita om hjälten många gånger per sekund? Läs om [alternativ till det här mönstret](https://developer.mozilla.org/en-US/docs/Web/API/Canvas_API/Tutorial/Optimizing_canvas).
 
-## Hantera tangentbords-händelser
+## Hantera tangentbordshändelser
 
-Här kopplar vi spelarinmatning till spelfunktioner. När någon trycker på mellanslag för att skjuta en laser eller trycker på en piltangent för att ducka för en asteroid, måste spelet känna av och svara på den inmatningen.
+Här kopplar vi spelarens inmatning till handlingar i spelet. När någon trycker på mellanslagstangenten för att avfyra en laser eller på en piltangent för att väja för en asteroid måste spelet upptäcka inmatningen och reagera på den.
 
-Tangentbordshändelser inträffar på fönsternivå, vilket betyder att hela din webbläsarfönster lyssnar efter dessa tangenttryckningar. Musklick kan däremot kopplas till specifika element (som att klicka på en knapp). För vårt rymdspel fokuserar vi på tangentbordsstyrning eftersom det ger spelarna den klassiska arkadkänslan.
+Tangentbordshändelser sker på fönsternivå, vilket betyder att hela webbläsarfönstret lyssnar efter tangenttryckningar. Musklick kan däremot kopplas till specifika element (som att klicka på en knapp). I vårt rymdspel fokuserar vi på tangentbordskontroller eftersom de ger spelarna den där klassiska arkadkänslan.
 
-Det påminner om hur telegrafoperatörer på 1800-talet behövde översätta morsekod till meningsfulla meddelanden – vi gör något liknande här, vi översätter tangenttryckningar till spelkommandon.
+Det här påminner mig om hur telegrafister på 1800-talet behövde översätta morsekodsinmatning till meningsfulla meddelanden – vi gör något liknande och översätter tangenttryckningar till spelkommandon.
 
-För att hantera en händelse måste du använda fönstrets `addEventListener()`-metod och ge den två inparametrar. Den första parametern är namnet på händelsen, t.ex. `keyup`. Den andra är funktionen som ska anropas när händelsen inträffar.
+För att hantera en händelse behöver du använda fönstrets `addEventListener()` metod och ange två indataparametrar. Den första parametern är händelsens namn, till exempel `keyup`. Den andra parametern är funktionen som ska anropas när händelsen inträffar.
 
-Så här ser ett exempel ut:
+Här är ett exempel:
 
 ```javascript
 window.addEventListener('keyup', (evt) => {
-  // evt.key = strängrepresentation av tangenten
+  // evt.key = string representation of the key
   if (evt.key === 'ArrowUp') {
-    // gör något
+    // do something
   }
 });
 ```
 
-**Det här händer i koden:**
-- **Lyssnar** efter tangentbordshändelser på hela fönstret
-- **Fångar** event-objektet som innehåller information om vilken tangent som trycktes
-- **Kontrollerar** om den tryckta tangenten matchar en viss tangent (i detta fall pil upp)
-- **Utför** kod när villkoret är sant
+**Så här fungerar det:**
+- **Lyssnar** efter tangentbordshändelser i hela fönstret
+- **Fångar** händelseobjektet, som innehåller information om vilken tangent som trycktes ned
+- **Kontrollerar** om den nedtryckta tangenten motsvarar en viss tangent (i det här fallet uppåtpilen)
+- **Kör** kod när villkoret är uppfyllt
 
-För tangentbords-händelser finns två egenskaper på event-objektet som du kan använda för att se vilken tangent som trycktes:
+För tangentbordshändelser finns det två egenskaper i händelsen som du kan använda för att se vilken tangent som trycktes ned:
 
-- `key` - detta är en strängrepresentation av tryckta tangenten, t.ex. `'ArrowUp'`
-- `keyCode` - detta är ett nummer, t.ex. `37`, som motsvarar `ArrowLeft`
+- `key` – detta är en strängrepresentation av den nedtryckta tangenten, till exempel `'ArrowUp'`
+- `keyCode` – detta är en numerisk representation, till exempel `37`, motsvarar `ArrowLeft`
 
-✅ Tangentbordsmanipulation är användbart även utanför spelutveckling. Vilka andra användningar kan du tänka dig för denna teknik?
+✅ Hantering av tangentbordshändelser är användbar även utanför spelutveckling. Vilka andra användningsområden för den här tekniken kan du komma på?
 
 ```mermaid
 sequenceDiagram
@@ -157,21 +160,22 @@ sequenceDiagram
     participant GameLogic
     participant Hero
     
-    User->>Browser: Trycker på pil upp-tangenten
-    Browser->>EventSystem: keydown-händelse
+    User->>Browser: Presses ArrowUp key
+    Browser->>EventSystem: keydown event
     EventSystem->>EventSystem: preventDefault()
     EventSystem->>GameLogic: emit('KEY_EVENT_UP')
     GameLogic->>Hero: hero.y -= 5
-    Hero->>Hero: Uppdaterar position
+    Hero->>Hero: Update position
     
-    Note over Browser,GameLogic: Händelseflöde förhindrar webbläsarens standardåtgärder
-    Note over GameLogic,Hero: Pub/sub-mönster möjliggör ren kommunikation
+    Note over Browser,GameLogic: Event flow prevents browser defaults
+    Note over GameLogic,Hero: Pub/sub pattern enables clean communication
 ```
-### Speciella tangenter: en varning!
 
-Vissa tangenter har inbyggda beteenden i webbläsaren som kan störa ditt spel. Piltangenter scrollar sidan och mellanslag hoppar ner – beteenden du inte vill ha när någon försöker styra sitt rymdskepp.
+### Särskilda tangenter: viktigt att veta!
 
-Vi kan förhindra dessa standardbeteenden och låta vårt spel hantera inmatningen istället. Det är likt hur tidiga programmerare var tvungna att överstyra systemavbrott för att skapa egna beteenden – här gör vi det på webbläsarnivå. Så här gör du:
+Vissa tangenter har inbyggda funktioner i webbläsaren som kan störa spelet. Piltangenterna rullar sidan och mellanslagstangenten hoppar nedåt – beteenden du inte vill ha när någon försöker styra sitt rymdskepp.
+
+Vi kan förhindra dessa standardbeteenden och låta spelet hantera inmatningen i stället. Det liknar hur tidiga datorprogrammerare behövde åsidosätta systemavbrott för att skapa egna beteenden – vi gör det bara på webbläsarnivå. Så här gör du:
 
 ```javascript
 const onKeyDown = function (e) {
@@ -180,49 +184,49 @@ const onKeyDown = function (e) {
     case 37:
     case 39:
     case 38:
-    case 40: // Piltangenter
+    case 40: // Arrow keys
     case 32:
       e.preventDefault();
-      break; // Mellanslag
+      break; // Space
     default:
-      break; // blockera inte andra tangenter
+      break; // do not block other keys
   }
 };
 
 window.addEventListener('keydown', onKeyDown);
 ```
 
-**Det här förhindrande-koden gör:**
-- **Kollar** specifika tangentkoder som kan orsaka oönskat beteende i webbläsaren
-- **Stoppar** standardåtgärden i webbläsaren för piltangenter och mellanslag
-- **Tillåter** andra tangenter att fungera normalt
+**Förstå den här koden för att förhindra standardbeteenden:**
+- **Kontrollerar** om tangentkoderna är några av dem som kan orsaka oönskat beteende i webbläsaren
+- **Förhindrar** webbläsarens standardåtgärd för piltangenterna och mellanslagstangenten
+- **Tillåter** att andra tangenter fungerar som vanligt
 - **Använder** `e.preventDefault()` för att stoppa webbläsarens inbyggda beteende
 
-### 🔄 **Pedagogisk kontroll**
-**Förståelse för Händelsehantering**: Innan du går vidare till automatisk rörelse, se till att du kan:
-- ✅ Förklara skillnaden mellan `keydown` och `keyup`-händelser
-- ✅ Förstå varför vi förhindrar standardbeteenden i webbläsaren
-- ✅ Beskriva hur eventlyssnare kopplar användarinmatning till spel-logik
-- ✅ Identifiera vilka tangenter som kan störa spelkontroller
+### 🔄 **Pedagogisk avstämning**
+**Förstå händelsehantering**: Innan du går vidare till automatisk rörelse bör du kunna:
+- ✅ Förklara skillnaden mellan `keydown` och `keyup` händelser
+- ✅ Förstå varför vi förhindrar webbläsarens standardbeteenden
+- ✅ Beskriva hur händelseavlyssnare kopplar användarinmatning till spellogik
+- ✅ Identifiera vilka tangenter som kan störa spelkontrollerna
 
-**Snabbt självtest**: Vad skulle hända om du inte förhindrade standardbeteende för piltangenterna?
-*Svar: Webbläsaren skulle scrolla sidan och störa spelets rörelse*
+**Snabb självtest**: Vad händer om du inte förhindrar piltangenternas standardbeteende?
+*Svar: Webbläsaren rullar sidan, vilket stör spelets rörelser*
 
-**Event-systemets arkitektur**: Du förstår nu:
-- **Lyssnande på fönsternivå**: Fånga händelser på webbläsarnivå
-- **Egenskaper på event-objektet**: `key` strängar vs `keyCode` nummer
-- **Standardförhindrande**: Stoppa oönskade webbläsarbeteenden
-- **Villkorslogik**: Svara på specifika tangentkombinationer
+**Händelsesystemets arkitektur**: Nu förstår du:
+- **Avlyssning på fönsternivå**: Att fånga händelser på webbläsarnivå
+- **Egenskaper hos händelseobjekt**: `key` strängar kontra `keyCode` tal
+- **Förhindra standardbeteenden**: Stoppa oönskade beteenden i webbläsaren
+- **Villkorslogik**: Reagera på specifika tangentkombinationer
 
-## Spelinducerad rörelse
+## Rörelse som styrs av spelet
 
-Nu pratar vi om objekt som rör sig utan spelarinput. Tänk på fiendeskepp som seglar över skärmen, kulor som flyger i raka linjer eller moln som driver i bakgrunden. Denna autonoma rörelse gör att din spelvärld känns levande även när ingen rör kontrollerna.
+Nu ska vi prata om objekt som rör sig utan spelarens inmatning. Tänk på fiendeskepp som glider över skärmen, kulor som flyger i raka linjer eller moln som driver förbi i bakgrunden. Den här autonoma rörelsen får spelvärlden att kännas levande även när ingen rör kontrollerna.
 
-Vi använder JavaScripts inbyggda timers för att uppdatera positioner med jämna intervaller. Detta koncept påminner om hur pendelur fungerar – en regelbunden mekanism som triggar konsekventa, tidsstyrda åtgärder. Så här enkelt kan det vara:
+Vi använder JavaScripts inbyggda timers för att uppdatera positioner med regelbundna intervall. Det påminner om hur pendelklockor fungerar – en regelbunden mekanism som utlöser återkommande, tidsbestämda handlingar. Så här enkelt kan det vara:
 
 ```javascript
 const id = setInterval(() => {
-  // Flytta fienden på y-axeln
+  // Move the enemy on the y axis
   enemy.y += 10;
 }, 100);
 ```
@@ -230,33 +234,33 @@ const id = setInterval(() => {
 **Det här gör rörelsekoden:**
 - **Skapar** en timer som körs var 100:e millisekund
 - **Uppdaterar** fiendens y-koordinat med 10 pixlar varje gång
-- **Sparar** intervallets ID så vi kan stoppa det senare om det behövs
+- **Sparar** intervall-ID:t så att vi vid behov kan stoppa timern senare
 - **Flyttar** fienden automatiskt nedåt på skärmen
 
-## Spelloopen
+## Spellopen
 
-Här är konceptet som binder samman allt – spelloopen. Om ditt spel vore en film, skulle spelloopen vara filmprojektorn som visar bildruta efter bildruta så snabbt att allt ser ut att röra sig mjukt.
+Här är konceptet som knyter ihop allt – spellopen. Om spelet vore en film skulle spellopen vara filmprojektorn, som visar bildruta efter bildruta så snabbt att allt verkar röra sig mjukt.
 
-Alla spel har en sådan loop som körs i bakgrunden. Det är en funktion som uppdaterar alla spelobjekt, ritar om skärmen och upprepar detta kontinuerligt. Den håller koll på hjälten, alla fiender, laserskott – hela spelstatusen.
+Varje spel har en sådan loop som körs i bakgrunden. Det är en funktion som uppdaterar alla spelobjekt, ritar om skärmen och upprepar processen kontinuerligt. Den håller reda på hjälten, alla fiender, alla lasrar som flyger omkring – hela spelets tillstånd.
 
-Det påminner mig om hur tidiga filmanimatörer som Walt Disney var tvungna att rita om karaktärer bildruta för bildruta för att skapa illusionen av rörelse. Vi gör samma sak, fast med kod istället för pennor.
+Det här konceptet påminner mig om hur tidiga animatörer som Walt Disney behövde rita om figurer bildruta för bildruta för att skapa en illusion av rörelse. Vi gör samma sak, fast med kod i stället för pennor.
 
-Så här kan en spelloop typiskt se ut i kod:
+Så här kan en spellop vanligtvis se ut i kod:
 
 ```mermaid
 flowchart TD
-    A["Starta Spel Loopen"] --> B["Rensa Duk"]
-    B --> C["Fyll Bakgrund"]
-    C --> D["Uppdatera Spelobjekt"]
-    D --> E["Rita Hjälte"]
-    E --> F["Rita Fiender"]
-    F --> G["Rita UI Element"]
-    G --> H["Vänta på Nästa Bildruta"]
-    H --> I{Spel Körs?}
-    I -->|Ja| B
-    I -->|Nej| J["Avsluta Spel"]
+    A["Start Game Loop"] --> B["Clear Canvas"]
+    B --> C["Fill Background"]
+    C --> D["Update Game Objects"]
+    D --> E["Draw Hero"]
+    E --> F["Draw Enemies"]
+    F --> G["Draw UI Elements"]
+    G --> H["Wait for Next Frame"]
+    H --> I{Game Running?}
+    I -->|Yes| B
+    I -->|No| J["End Game"]
     
-    subgraph "Bildrutehastighetskontroll"
+    subgraph "Frame Rate Control"
         K["60 FPS = 16.67ms"]
         L["30 FPS = 33.33ms"]
         M["10 FPS = 100ms"]
@@ -267,6 +271,7 @@ flowchart TD
     style E fill:#e8f5e8
     style F fill:#e8f5e8
 ```
+
 ```javascript
 const gameLoopId = setInterval(() => {
   function gameLoop() {
@@ -281,28 +286,28 @@ const gameLoopId = setInterval(() => {
 }, 200);
 ```
 
-**Förståelse för spelloopsstruktur:**
-- **Rensar** hela canvas för att ta bort föregående bildruta
-- **Fyller** bakgrunden med en enfärgad bakgrund
-- **Ritar** alla spelobjekt i sina aktuella positioner
-- **Upprepar** denna process var 200:e millisekund för att skapa mjuk animation
-- **Hanterar** bildrutefrekvensen genom att kontrollera intervallets timing
+**Förstå spellopens struktur:**
+- **Rensar** hela canvasen för att ta bort den föregående bildrutan
+- **Fyller** bakgrunden med en enfärgad färg
+- **Ritar** alla spelobjekt på deras aktuella positioner
+- **Upprepar** processen var 200:e millisekund för att skapa en mjuk animation
+- **Hanterar** bildfrekvensen genom att styra intervalltimingen
 
-## Fortsättning på Rymdspelet
+## Fortsätt med rymdspelet
 
-Nu ska vi lägga till rörelse till den statiska scenen du byggt tidigare. Vi ska förvandla den från en stillbild till en interaktiv upplevelse. Vi arbetar steg för steg för att varje del ska bygga på den föregående.
+Nu ska vi lägga till rörelse i den statiska scen som du skapade tidigare. Vi ska göra om den från en skärmbild till en interaktiv upplevelse. Vi går igenom stegen ett i taget så att varje del bygger vidare på den föregående.
 
-Hämta koden från där vi slutade i föregående lektion (eller börja med koden i mappen [Part II- starter](../../../../6-space-game/3-moving-elements-around/your-work) om du behöver börja från början).
+Hämta koden där vi slutade i föregående lektion (eller börja med koden i [mappen Part II- starter](../../../../6-space-game/3-moving-elements-around/your-work) om du vill börja om från början).
 
-**Det här bygger vi idag:**
-- **Hjälte-kontroller**: Piltangenter styr ditt rymdskepp runt skärmen
-- **Fienderörelse**: De där utomjordiska skeppen påbörjar sin framryckning
+**Det här ska vi bygga i dag:**
+- **Hjältekontroller**: Piltangenterna styr rymdskeppet runt på skärmen
+- **Fienderörelser**: De främmande skeppen börjar rycka fram
 
-Låt oss börja implementera dessa funktioner.
+Nu börjar vi implementera de här funktionerna.
 
 ## Rekommenderade steg
 
-Leta upp filerna som har skapats åt dig i undermappen `your-work`. Den bör innehålla följande:
+Leta reda på filerna som har skapats åt dig i `your-work` undermappen. Den bör innehålla följande:
 
 ```bash
 -| assets
@@ -313,27 +318,27 @@ Leta upp filerna som har skapats åt dig i undermappen `your-work`. Den bör inn
 -| package.json
 ```
 
-Du börjar ditt projekt i mappen `your-work` genom att skriva:
+Starta projektet i mappen `your-work` genom att skriva:
 
 ```bash
 cd your-work
 npm start
 ```
 
-**Det här kommandot gör:**
-- **Navigerar** till din projektkatalog
+**Det här gör kommandot:**
+- **Går** till projektkatalogen
 - **Startar** en HTTP-server på adressen `http://localhost:5000`
-- **Serverar** dina spel-filer så att du kan testa dem i en webbläsare
+- **Tillhandahåller** spelfilerna så att du kan testa dem i en webbläsare
 
-Ovanstående startar en HTTP-server på adressen `http://localhost:5000`. Öppna en webbläsare och skriv in den adressen, för tillfället ska det visa hjälten och alla fiender; inget rör sig – än!
+Detta startar en HTTP-server på adressen `http://localhost:5000`. Öppna en webbläsare och ange adressen. Just nu bör hjälten och alla fiender visas, men ingenting rör sig – än!
 
 ### Lägg till kod
 
-1. **Lägg till dedikerade objekt** för `hero`, `enemy` och `game object`, de ska ha `x` och `y` egenskaper. (Kom ihåg delen om [Inheritance eller composition](../README.md)).
+1. **Lägg till dedikerade objekt** för `hero`, `enemy` och `game object`. De bör ha egenskaperna `x` och `y` . Gå tillbaka till [introduktionen till arv och komposition](../1-introduction/README.md) om du behöver fräscha upp minnet.
 
-   *TIPS* `game object` ska vara den som har `x` och `y` och förmågan att rita sig själv på en canvas.
+   *TIPS* `game object` bör vara den som har `x` och `y` samt förmågan att rita sig själv på en canvas.
 
-   > **Tips**: Börja med att lägga till en ny `GameObject`-klass med konstruktorn definierad enligt nedan, och sedan rita den på canvas:
+   > **Tips**: Börja med att lägga till en ny `GameObject` klass med en konstruktor utformad som nedan, och rita sedan ut den på canvasen:
 
     ```javascript
     class GameObject {
@@ -353,49 +358,50 @@ Ovanstående startar en HTTP-server på adressen `http://localhost:5000`. Öppna
     }
     ```
 
-    **Förståelse för basklassen:**
+    **Förstå basklassen:**
     - **Definierar** gemensamma egenskaper som alla spelobjekt delar (position, storlek, bild)
-    - **Inkluderar** en flagga `dead` för att hålla koll på om objektet ska tas bort
-    - **Tillhandahåller** en `draw()`-metod som ritar objektet på canvas
-    - **Sätter** standardvärden för alla egenskaper som underklasser kan åsidosätta
+    - **Innehåller** en `dead` flagga som håller reda på om objektet ska tas bort
+    - **Tillhandahåller** en `draw()` metod som ritar objektet på canvasen
+    - **Anger** standardvärden för alla egenskaper som underklasser kan åsidosätta
 
-```mermaid
-classDiagram
-    class GameObject {
-        +x: number
-        +y: number
-        +död: boolean
-        +typ: string
-        +bredd: number
-        +höjd: number
-        +bild: Image
-        +rita(ctx)
-    }
-    
-    class Hero {
-        +hastighet: number
-        +typ: "Hero"
-        +bredd: 98
-        +höjd: 75
-    }
-    
-    class Enemy {
-        +typ: "Enemy"
-        +bredd: 98
-        +höjd: 50
-        +sättIntervall()
-    }
-    
-    GameObject <|-- Hero
-    GameObject <|-- Enemy
-    
-    class EventEmitter {
-        +lyssnare: object
-        +på(meddelande, lyssnare)
-        +skicka(meddelande, data)
-    }
-```
-    Nu, utöka denna `GameObject` för att skapa `Hero` och `Enemy`:
+    ```mermaid
+    classDiagram
+        class GameObject {
+            +x: number
+            +y: number
+            +dead: boolean
+            +type: string
+            +width: number
+            +height: number
+            +img: Image
+            +draw(ctx)
+        }
+        
+        class Hero {
+            +speed: number
+            +type: "Hero"
+            +width: 98
+            +height: 75
+        }
+        
+        class Enemy {
+            +type: "Enemy"
+            +width: 98
+            +height: 50
+            +setInterval()
+        }
+        
+        GameObject <|-- Hero
+        GameObject <|-- Enemy
+        
+        class EventEmitter {
+            +listeners: object
+            +on(message, listener)
+            +emit(message, payload)
+        }
+    ```
+
+    Utöka nu den här `GameObject` för att skapa `Hero` och `Enemy`:
     
     ```javascript
     class Hero extends GameObject {
@@ -428,53 +434,53 @@ classDiagram
     }
     ```
 
-    **Nyckelkoncept i dessa klasser:**
-    - **Ärver** från `GameObject` via `extends`-nyckelordet
-    - **Kallar** föräldrakonstruktorn med `super(x, y)`
-    - **Sätter** specifika dimensioner och egenskaper för varje objekttyp
+    **Viktiga begrepp i dessa klasser:**
+    - **Ärver** från `GameObject` med hjälp av nyckelordet `extends` keyword
+    - **Anropar** föräldrakonstruktorn med `super(x, y)`
+    - **Anger** specifika mått och egenskaper för varje objekttyp
     - **Implementerar** automatisk rörelse för fiender med hjälp av `setInterval()`
 
-2. **Lägg till tangentbords-händelsehanterare** för att hantera tangentsurfning (flytta hjälten upp/ner vänster/höger)
+2. **Lägg till händelsehanterare för tangenter** för att hantera tangentbordsnavigering (flytta hjälten uppåt/nedåt och åt vänster/åt höger)
 
-   *KOM IHÅG* det är ett kartesiskt system, övre vänstra hörnet är `0,0`. Kom också ihåg att lägga till kod för att stoppa *standardbeteende*
+   *KOM IHÅG* att det är ett kartesiskt koordinatsystem, där det övre vänstra hörnet är `0,0`. Kom också ihåg att lägga till kod för att stoppa *standardbeteendet*
 
-   > **Tips**: Skapa din `onKeyDown`-funktion och koppla den till fönstret:
+   > **Tips**: Skapa din `onKeyDown` funktion och koppla den till fönstret:
 
    ```javascript
    const onKeyDown = function (e) {
      console.log(e.keyCode);
-     // Lägg till koden från lektionen ovan för att stoppa standardbeteendet
+     // Add the code from the lesson above to stop default behavior
      switch (e.keyCode) {
        case 37:
        case 39:
        case 38:
-       case 40: // Piltangenter
+       case 40: // Arrow keys
        case 32:
          e.preventDefault();
-         break; // Mellanslag
+         break; // Space
        default:
-         break; // blockera inte andra tangenter
+         break; // do not block other keys
      }
    };
 
    window.addEventListener("keydown", onKeyDown);
    ```
     
-   **Det här gör eventhanteraren:**
-   - **Lyssnar** efter keydown-händelser på hela fönstret
-   - **Loggar** tangentkoden för att hjälpa dig debugga vilka tangenter som trycks
-   - **Förhindrar** standard webbläsarbeteende för piltangenter och mellanslag
-   - **Tillåter** andra tangenter att fungera normalt
+   **Det här gör händelsehanteraren:**
+   - **Lyssnar** efter keydown-händelser i hela fönstret
+   - **Loggar** tangentkoden så att du kan felsöka vilka tangenter som trycks ned
+   - **Förhindrar** webbläsarens standardbeteende för piltangenterna och mellanslagstangenten
+   - **Tillåter** att andra tangenter fungerar som vanligt
    
-   Kolla din webbläsarkonsol vid detta steg och se tangenttryckningarna loggas. 
+   Titta i webbläsarens konsol nu och se hur tangenttryckningarna loggas. 
 
-3. **Implementera** [Pub sub-mönstret](../README.md), detta håller din kod ren när du följer resterande delar.
+3. **Implementera** det [publicerings- och prenumerationsmönstret](../README.md), så håller du koden ren medan du går igenom de återstående delarna.
 
-   Publish-Subscribe-mönstret hjälper till att organisera koden genom att separera detektering av händelser från händelsehantering. Det gör koden mer modulär och enklare att underhålla.
+   Publicerings- och prenumerationsmönstret hjälper till att organisera koden genom att skilja händelseupptäckt från händelsehantering. Det gör koden mer modulär och enklare att underhålla.
 
-   För att göra denna sista del kan du:
+   För att göra den här sista delen kan du:
 
-   1. **Lägga till en event listener** på fönstret:
+   1. **Lägga till en händelseavlyssnare** på fönstret:
 
        ```javascript
        window.addEventListener("keyup", (evt) => {
@@ -490,33 +496,34 @@ classDiagram
        });
        ```
 
-   **Det här gör event-systemet:**
-   - **Känner av** tangentbordsinput och konverterar det till egna spelsevenemang
-   - **Separera** inmatningsdetektion från spelloop-logik
-   - **Gör det lätt** att ändra kontroller senare utan att påverka spelkoden
-   - **Tillåter** flera system att svara på samma inmatning
+   **Det här gör händelsesystemet:**
+   - **Upptäcker** tangentbordsinmatning och omvandlar den till anpassade spelhändelser
+   - **Skiljer** inmatningsupptäckt från spellogik
+   - **Gör** det enkelt att ändra kontrollerna senare utan att påverka spelkoden
+   - **Gör det möjligt för** flera system att reagera på samma inmatning
 
-```mermaid
-flowchart TD
-    A["Tangentbordsinmatning"] --> B["Fönsterhändelselyssnare"]
-    B --> C["Händelseutlösare"]
-    C --> D["TANGENTEVENT_UP"]
-    C --> E["TANGENTEVENT_NER"]
-    C --> F["TANGENTEVENT_VÄNSTER"]
-    C --> G["TANGENTEVENT_HÖGER"]
-    
-    D --> H["Hjältens rörelse"]
-    D --> I["Ljudsystem"]
-    D --> J["Visuella effekter"]
-    
-    E --> H
-    F --> H
-    G --> H
-    
-    style A fill:#e1f5fe
-    style C fill:#e8f5e8
-    style H fill:#fff3e0
-```
+   ```mermaid
+   flowchart TD
+       A["Keyboard Input"] --> B["Window Event Listener"]
+       B --> C["Event Emitter"]
+       C --> D["KEY_EVENT_UP"]
+       C --> E["KEY_EVENT_DOWN"]
+       C --> F["KEY_EVENT_LEFT"]
+       C --> G["KEY_EVENT_RIGHT"]
+       
+       D --> H["Hero Movement"]
+       D --> I["Sound System"]
+       D --> J["Visual Effects"]
+       
+       E --> H
+       F --> H
+       G --> H
+       
+       style A fill:#e1f5fe
+       style C fill:#e8f5e8
+       style H fill:#fff3e0
+   ```
+
    2. **Skapa en EventEmitter-klass** för att publicera och prenumerera på meddelanden:
 
        ```javascript
@@ -531,8 +538,16 @@ flowchart TD
            }
            this.listeners[message].push(listener);
          }
-       
-   3. **Lägg till konstanter** och sätt upp EventEmitter:
+
+         emit(message, payload = null) {
+           if (this.listeners[message]) {
+             this.listeners[message].forEach(listener => listener(message, payload));
+           }
+         }
+       }
+       ```
+
+   3. **Lägg till konstanter** och konfigurera EventEmitter:
 
        ```javascript
        const Messages = {
@@ -551,11 +566,11 @@ flowchart TD
            eventEmitter = new EventEmitter();
        ```
 
-   **Förståelse för uppsättningen:**
-   - **Definierar** meddelandekonstanter för att undvika felskrivningar och underlätta refaktorering
+   **Förstå konfigurationen:**
+   - **Definierar** meddelandekonstanter för att undvika stavfel och göra omstrukturering enklare
    - **Deklarerar** variabler för bilder, canvas-kontext och spelstatus
-   - **Skapar** en global event emitter för pub-sub-systemet
-   - **Initierar** en array för att hålla alla spelobjekt
+   - **Skapar** en global händelseutskickare för pub/sub-systemet
+   - **Initierar** en array för att lagra alla spelobjekt
 
    4. **Initiera spelet**
 
@@ -576,10 +591,16 @@ flowchart TD
          eventEmitter.on(Messages.KEY_EVENT_LEFT, () => {
            hero.x -= 5;
          });
-       
-4. **Sätt upp spel-loopen**
 
-   Refaktorera funktionen `window.onload` för att initiera spelet och sätta upp en spel-loop med ett bra intervall. Du kommer även att lägga till en laserstråle:
+         eventEmitter.on(Messages.KEY_EVENT_RIGHT, () => {
+           hero.x += 5;
+         });
+       }
+       ```
+
+4. **Konfigurera spelloopen**
+
+   Refaktorera `window.onload` funktionen så att den initierar spelet och ställer in en spellopp med ett lämpligt intervall. Du lägger också till en laserstråle:
 
     ```javascript
     window.onload = async () => {
@@ -599,16 +620,16 @@ flowchart TD
     };
     ```
 
-   **Förståelse för speluppsättningen:**
-   - **Väntar** på att sidan ska laddas klart innan start
+   **Förstå spelkonfigurationen:**
+   - **Väntar** på att sidan ska laddas helt innan starten
    - **Hämtar** canvas-elementet och dess 2D-renderingskontext
    - **Laddar** alla bildresurser asynkront med `await`
-   - **Startar** spel-loopen som körs med 100ms intervall (10 FPS)
-   - **Rensar** och ritar om hela skärmen varje bildruta
+   - **Startar** spelloopen med 100 ms intervall (10 FPS)
+   - **Rensar** och ritar om hela skärmen för varje bildruta
 
-5. **Lägg till kod** för att röra fiender med ett visst intervall
+5. **Lägg till kod** som flyttar fiender med ett visst intervall
 
-    Refaktorera funktionen `createEnemies()` för att skapa fienderna och lägga till dem i den nya gameObjects-klassen:
+    Refaktorera `createEnemies()` funktionen så att den skapar fienderna och lägger till dem i den nya gameObjects-klassen:
 
     ```javascript
     function createEnemies() {
@@ -628,66 +649,10 @@ flowchart TD
     ```
 
     **Vad fiendeskapandet gör:**
-    - **Beräknar** positioner för att centrera fiender på skärmen
-    - **Skapar** ett rutnät av fiender med nästlade loopar
+    - **Beräknar** positioner för att centrera fienderna på skärmen
+    - **Skapar** ett rutnät av fiender med hjälp av nästlade loopar
     - **Tilldelar** fiendebilden till varje fiendeobjekt
-    - **Lägger till** varje fiende i den globala game objects-arrayen
-    
-    och lägg till en `createHero()`-funktion för att göra en liknande process för hjälten.
-    
-    ```javascript
-    function createHero() {
-      hero = new Hero(
-        canvas.width / 2 - 45,
-        canvas.height - canvas.height / 4
-      );
-      hero.img = heroImg;
-      gameObjects.push(hero);
-    }
-    ```
-
-    **Vad hjälteskapandet gör:**
-    - **Positionerar** hjälten längst ner i mitten av skärmen
-    - **Tilldelar** hjältebilden till hjälteobjektet
-    - **Lägger till** hjälten i game objects-arrayen för rendering
-
-    och slutligen, lägg till en `drawGameObjects()`-funktion för att börja rita:
-
-    ```javascript
-    function drawGameObjects(ctx) {
-      gameObjects.forEach(go => go.draw(ctx));
-    }
-    ```
-
-    **Förståelse för ritfunktionen:**
-    - **Itererar** genom alla spelobjekt i arrayen
-    - **Anropar** `draw()`-metoden på varje objekt
-    - **Skickar** canvas-kontexten så att objekten kan rita sig själva
-
-    ### 🔄 **Pedagogisk kontroll**
-    **Fullständig förståelse av spelsystemet**: Verifiera din behärskning av hela arkitekturen:
-    - ✅ Hur låter arv hjälte och fiende dela gemensamma GameObject-egenskaper?
-    - ✅ Varför gör pub/sub-mönstret din kod mer underhållbar?
-    - ✅ Vilken roll spelar spel-loopen för att skapa smidig animation?
-    - ✅ Hur kopplar event-lyssnare användarinput till spelobjektsbeteende?
-
-    **Systemintegration**: Ditt spel demonstrerar nu:
-    - **Objektorienterad design**: Bas-klasser med specialiserat arv
-    - **Händelsestyrd arkitektur**: Pub/sub-mönster för lös koppling
-    - **Animationsramverk**: Spel-loop med konsekventa uppdateringar
-    - **Inputhantering**: Tangentbords-händelser med standardförhindran
-    - **Resurshantering**: Bildinladdning och spritrendering
-
-    **Professionella mönster**: Du har implementerat:
-    - **Separation av ansvar**: Input, logik och rendering separerade
-    - **Polymorfism**: Alla spelobjekt delar en gemensam ritningsgränssnitt
-    - **Meddelandepassning**: Ren kommunikation mellan komponenter
-    - **Resurshantering**: Effektiv sprite- och animationshantering
-
-    Dina fiender bör nu börja avancera mot ditt hjälteskepp!
-      }
-    }
-    ```
+    - **Lägger till** varje fiende i den globala arrayen med spelobjekt
     
     and add a `createHero()` function to do a similar process for the hero.
     
@@ -702,7 +667,12 @@ flowchart TD
     }
     ```
 
-    och slutligen, lägg till en `drawGameObjects()`-funktion för att börja rita:
+    **Vad hjältens skapande gör:**
+    - **Placerar** hjälten längst ned i mitten av skärmen
+    - **Tilldelar** hjältebilden till hjälteobjektet
+    - **Lägger till** hjälten i arrayen med spelobjekt för rendering
+
+    and finally, add a `drawGameObjects()` function to start the drawing:
 
     ```javascript
     function drawGameObjects(ctx) {
@@ -710,181 +680,207 @@ flowchart TD
     }
     ```
 
-    Dina fiender bör nu börja avancera mot ditt hjälteskepp!
+    **Förstå ritfunktionen:**
+    - **Går igenom** alla spelobjekt i arrayen
+    - **Anropar** den `draw()` -metoden för varje objekt
+    - **Skickar med** canvas-kontexten så att objekten kan rendera sig själva
+
+    **🔄 Pedagogical Check-in**
+    **Complete Game System Understanding**: Verify your mastery of the entire architecture:
+    - ✅ How does inheritance allow Hero and Enemy to share common GameObject properties?
+    - ✅ Why does the pub/sub pattern make your code more maintainable?
+    - ✅ What role does the game loop play in creating smooth animation?
+    - ✅ How do event listeners connect user input to game object behavior?
+
+    **System Integration**: Your game now demonstrates:
+    - **Object-Oriented Design**: Base classes with specialized inheritance
+    - **Event-Driven Architecture**: Pub/sub pattern for loose coupling
+    - **Animation Framework**: Game loop with consistent frame updates
+    - **Input Handling**: Keyboard events with default prevention
+    - **Asset Management**: Image loading and sprite rendering
+
+    **Professional Patterns**: You've implemented:
+    - **Separation of Concerns**: Input, logic, and rendering separated
+    - **Polymorphism**: All game objects share common drawing interface
+    - **Message Passing**: Clean communication between components
+    - **Resource Management**: Efficient sprite and animation handling
+
+    Your enemies should start advancing on your hero spaceship!
 
 ---
 
-## GitHub Copilot Agent-utmaning 🚀
+## GitHub Copilot-agentutmaning 🚀
 
-Här är en utmaning som kommer att förbättra ditt spels höjdpunkt: att lägga till gränser och smidiga kontroller. Just nu kan din hjälte flyga utanför skärmen, och rörelsen kan kännas hackig.
+Här är en utmaning som gör ditt spel mer polerat: att lägga till gränser och smidiga kontroller. Just nu kan hjälten flyga utanför skärmen, och rörelsen kan kännas ryckig.
 
-**Din uppgift:** Få ditt rymdskepp att kännas mer realistiskt genom att implementera skärmkanter och flytande rörelse. Detta liknar hur NASAs flygkontrollsystem förhindrar att rymdfarkoster överskrider säkra operativa gränser.
+**Ditt uppdrag:** Få ditt rymdskepp att kännas mer realistiskt genom att implementera skärmgränser och följsamma rörelser. Det här liknar hur NASA:s flygkontrollsystem hindrar rymdfarkoster från att överskrida säkra driftsgränser.
 
-**Det här ska du bygga:** Skapa ett system som håller ditt hjälteskepp på skärmen, och gör kontrollerna smidiga. När spelare håller ned en piltangent ska skeppet glida kontinuerligt istället för att röra sig i steg. Tänk också på att lägga till visuell feedback när skeppet når skärmens gränser – kanske en subtil effekt för att indikera spelområdet.
+**Det här ska du bygga:** Skapa ett system som håller hjälterymdskeppet på skärmen och gör kontrollerna smidiga. När spelare håller ned en piltangent ska skeppet glida kontinuerligt i stället för att flyttas i separata steg. Fundera på att lägga till visuell återkoppling när skeppet når skärmens gränser – kanske en diskret effekt som visar spelområdets kant.
 
-Läs mer om [agentläge](https://code.visualstudio.com/blogs/2025/02/24/introducing-copilot-agent-mode) här.
+Läs mer om [agentläget](https://code.visualstudio.com/blogs/2025/02/24/introducing-copilot-agent-mode) här.
 
 ## 🚀 Utmaning
 
-Kodorganisation blir allt viktigare i takt med att projekt växer. Du kanske har märkt att din fil börjar bli överfull med funktioner, variabler och klasser blandat tillsammans. Detta påminner mig om hur ingenjörerna som organiserade Apollo-uppdragets kod var tvungna att skapa tydliga, underhållbara system som flera team kunde arbeta på samtidigt.
+Kodorganisation blir allt viktigare när projekten växer. Du kanske har märkt att filen börjar bli full av funktioner, variabler och klasser som blandas ihop. Det påminner mig om hur ingenjörerna som organiserade Apollo-uppdragets kod behövde skapa tydliga och underhållbara system som flera team kunde arbeta med samtidigt.
 
-**Din uppgift:**
-Tänk som en mjukvaruarkitekt. Hur skulle du organisera din kod så att sex månader från nu, du (eller en kollega) kan förstå vad som händer? Även om allt är i en fil just nu kan du skapa bättre organisation:
+**Ditt uppdrag:**
+Tänk som en programvaruarkitekt. Hur skulle du organisera koden så att du om sex månader (eller en lagkamrat) kan förstå vad som händer? Även om allt tills vidare ligger i en enda fil kan du skapa en bättre struktur:
 
-- **Gruppera relaterade funktioner** tillsammans med tydliga kommentar-rubriker
-- **Separera ansvarsområden** - håll spel-logik åtskild från rendering
-- **Använda konsekventa namngivningsprinciper** för variabler och funktioner
+- **Gruppera relaterade funktioner** tillsammans med tydliga kommentarrubriker
+- **Separera ansvarsområden** – håll spellogiken åtskild från renderingen
+- **Använd konsekventa namngivnings** konventioner för variabler och funktioner
 - **Skapa moduler** eller namnrymder för att organisera olika delar av spelet
-- **Lägga till dokumentation** som förklarar syftet med varje större sektion
+- **Lägg till dokumentation** som förklarar syftet med varje större avsnitt
 
 **Reflektionsfrågor:**
-- Vilka delar av din kod är svårast att förstå när du återvänder till dem?
-- Hur skulle du organisera din kod för att göra det lättare för någon annan att bidra?
-- Vad skulle hända om du ville lägga till nya funktioner som power-ups eller olika fiendetyper?
+- Vilka delar av koden är svårast att förstå när du återvänder till den?
+- Hur kan du organisera koden så att det blir enklare för någon annan att bidra?
+- Vad skulle hända om du ville lägga till nya funktioner som bonusföremål eller olika fiendetyper?
 
-## Quiz efter föreläsning
+## Kunskapsquiz efter lektionen
 
-[Quiz efter föreläsning](https://ff-quizzes.netlify.app/web/quiz/34)
+[Kunskapsquiz efter lektionen](https://ff-quizzes.netlify.app/web/quiz/34)
 
-## Granskning & Självstudier
+## Repetition och självstudier
 
-Vi har byggt allt från grunden, vilket är fantastiskt för lärande, men här är en liten hemlighet – det finns några fantastiska JavaScript-ramverk som kan hantera mycket av det tunga arbetet åt dig. När du känner dig bekväm med grunderna vi gått igenom är det värt att [utforska vad som finns](https://github.com/collections/javascript-game-engines).
+Vi har byggt allt från grunden, vilket är fantastiskt för lärandet, men här är en liten hemlighet – det finns några fantastiska JavaScript-ramverk som kan göra mycket av grovjobbet åt dig. När du känner dig bekväm med grunderna vi har gått igenom är det värt att [utforska vad som finns tillgängligt](https://github.com/collections/javascript-game-engines).
 
-Tänk på ramverk som en välfylld verktygslåda istället för att göra varje verktyg för hand. De kan lösa många av de kodorganisationsutmaningar vi talade om, plus erbjuda funktioner som skulle ta veckor att utveckla själv.
+Tänk på ramverk som en välutrustad verktygslåda i stället för att tillverka varje verktyg själv. De kan lösa många av kodorganiseringsproblemen vi pratade om och dessutom erbjuda funktioner som skulle ta veckor att bygga på egen hand.
 
 **Saker värda att utforska:**
-- Hur spelmotorer organiserar kod – du kommer att bli förvånad över de smarta mönster de använder
-- Prestandatricks för att få canvas-spel att flyta på fint  
-- Moderna JavaScript-funktioner som kan göra din kod renare och mer underhållbar
+- Hur spelmotorer organiserar kod – du kommer att häpna över de smarta mönster de använder
+- Prestandaknep för att få canvas-spel att flyta på riktigt smidigt  
+- Moderna JavaScript-funktioner som kan göra koden renare och enklare att underhålla
 - Olika metoder för att hantera spelobjekt och deras relationer
 
-## 🎯 Din tidslinje för spelanimationsexpertis
+## 🎯 Tidslinje för att bemästra spelanimation
 
 ```mermaid
 timeline
-    title Spelanimering & Interaktionsinlärningsprogression
+    title Game Animation & Interaction Learning Progression
     
-    section Rörelsegrunder (20 minuter)
-        Animationsprinciper: Ram-baserad animation
-                           : Positionsuppdateringar
-                           : Koordinatsystem
-                           : Mjuk rörelse
+    section Movement Fundamentals (20 minutes)
+        Animation Principles: Frame-based animation
+                            : Position updates
+                            : Coordinate systems
+                            : Smooth movement
         
-    section Händelsesystem (25 minuter)
-        Användarinmatning: Tangentbords-händelsehantering
-                         : Förhindrande av standardbeteende
-                         : Egenskaper hos händelseobjekt
-                         : Lyssning på fönsternivå
+    section Event Systems (25 minutes)
+        User Input: Keyboard event handling
+                  : Default behavior prevention
+                  : Event object properties
+                  : Window-level listening
         
-    section Spelarkitektur (30 minuter)
-        Objektutformning: Arvsmönster
-                        : Skapande av basklass
-                        : Specialiserade beteenden
-                        : Polymorfa gränssnitt
+    section Game Architecture (30 minutes)
+        Object Design: Inheritance patterns
+                     : Base class creation
+                     : Specialized behaviors
+                     : Polymorphic interfaces
         
-    section Kommunikationsmönster (35 minuter)
-        Pub/Sub-implementering: Händelseutfärdare
-                              : Meddelandekonstanter
-                              : Lös koppling
-                              : Systemintegration
+    section Communication Patterns (35 minutes)
+        Pub/Sub Implementation: Event emitters
+                              : Message constants
+                              : Loose coupling
+                              : System integration
         
-    section Spelloopskunskap (40 minuter)
-        Realtidssystem: Bildrutehastighetskontroll
-                       : Uppdaterings/rendercykel
-                       : Statushantering
-                       : Prestandaoptimering
+    section Game Loop Mastery (40 minutes)
+        Real-time Systems: Frame rate control
+                         : Update/render cycle
+                         : State management
+                         : Performance optimization
         
-    section Avancerade tekniker (45 minuter)
-        Professionella funktioner: Kollisiondetektion
-                                : Fysiksimulering
-                                : Tillståndsmaskiner
-                                : Komponentsystem
+    section Advanced Techniques (45 minutes)
+        Professional Features: Collision detection
+                             : Physics simulation
+                             : State machines
+                             : Component systems
         
-    section Spelmotorbegrepp (1 vecka)
-        Ramverksförståelse: Entitets-komponentsystem
-                           : Scengrafer
-                           : Resurspipelines
-                           : Prestandaprofilering
+    section Game Engine Concepts (1 week)
+        Framework Understanding: Entity-component systems
+                               : Scene graphs
+                               : Asset pipelines
+                               : Performance profiling
         
-    section Produktionskunskaper (1 månad)
-        Professionell utveckling: Kodorganisation
-                                : Teamsamarbete
-                                : Teststrategier
-                                : Driftsättningsoptimering
+    section Production Skills (1 month)
+        Professional Development: Code organization
+                                : Team collaboration
+                                : Testing strategies
+                                : Deployment optimization
 ```
-### 🛠️ Din sammanfattning av spelutvecklingsverktyg
 
-Efter att ha slutfört denna lektion har du nu behärskat:
-- **Animationsprinciper**: Bildrörelse och mjuka övergångar
-- **Händelsestyrd programmering**: Tangentbordsinmatning med korrekt eventhantering
+### 🛠️ Sammanfattning av din verktygslåda för spelutveckling
+
+När du har slutfört den här lektionen har du nu bemästrat:
+- **Animationsprinciper**: Bildruterörelser och mjuka övergångar
+- **Händelsestyrd programmering**: Hantering av tangentbordsinmatning med korrekt händelsehantering
 - **Objektorienterad design**: Arvshierarkier och polymorfa gränssnitt
 - **Kommunikationsmönster**: Pub/sub-arkitektur för underhållbar kod
-- **Spel-loop-arkitektur**: Realtidsuppdatering och renderingscykler
-- **Inmatningssystem**: Användarkontroll med standardbeteendeförhindran
-- **Resurshantering**: Spriteinladdning och effektiv rendering
+- **Spelloopens arkitektur**: Uppdaterings- och renderingscykler i realtid
+- **Inmatningssystem**: Mappning av användarkontroller med förhindrande av standardbeteenden
+- **Resurshantering**: Inläsning av sprites och effektiv rendering
 
-### ⚡ **Vad du kan göra de närmaste 5 minuterna**
-- [ ] Öppna webbläsarens konsol och prova `addEventListener('keydown', console.log)` för att se tangentbords-händelser
-- [ ] Skapa ett enkelt div-element och flytta det med piltangenter
-- [ ] Experimentera med `setInterval` för kontinuerlig rörelse
-- [ ] Testa att förhindra standardbeteende med `event.preventDefault()`
+### ⚡ **Det här kan du göra under de närmaste 5 minuterna**
+- [ ] Öppna webbläsarkonsolen och prova `addEventListener('keydown', console.log)` för att se tangentbordshändelser
+- [ ] Skapa ett enkelt div-element och flytta runt det med piltangenterna
+- [ ] Experimentera med `setInterval` för att skapa kontinuerliga rörelser
+- [ ] Prova att förhindra standardbeteendet med `event.preventDefault()`
 
-### 🎯 **Vad du kan åstadkomma denna timme**
-- [ ] Klara quizet efter lektionen och förstå händelsestyrd programmering
-- [ ] Bygga det rörliga hjälteskeppet med full tangentbordskontroll
-- [ ] Implementera smidiga fienderörelsemönster
-- [ ] Lägga till gränser för att förhindra att spelobjekt lämnar skärmen
-- [ ] Skapa grundläggande krockdetektering mellan spelobjekt
+### 🎯 **Det här kan du åstadkomma under den här timmen**
+- [ ] Gör kunskapsquizet efter lektionen och förstå händelsestyrd programmering
+- [ ] Bygg ett rörligt hjälterymdskepp med fullständiga tangentbordskontroller
+- [ ] Implementera mjuka rörelsemönster för fiender
+- [ ] Lägg till gränser som hindrar spelobjekt från att lämna skärmen
+- [ ] Skapa grundläggande kollisionsdetektering mellan spelobjekt
 
-### 📅 **Din vecka med animation**
-- [ ] Slutföra hela rymdspelet med polerad rörelse och interaktioner
-- [ ] Lägga till avancerade rörelsemönster som kurvor, acceleration och fysik
+### 📅 **Din veckolånga animationsresa**
+- [ ] Färdigställ hela rymdspelet med välpolerade rörelser och interaktioner
+- [ ] Lägg till avancerade rörelsemönster som kurvor, acceleration och fysik
 - [ ] Implementera mjuka övergångar och easing-funktioner
-- [ ] Skapa partikeleffekter och visuella feedback-system
-- [ ] Optimera spelets prestanda för mjuk 60fps
-- [ ] Lägga till mobil touch-kontroller och responsiv design
+- [ ] Skapa partikeleffekter och system för visuell återkoppling
+- [ ] Optimera spelets prestanda för jämnt spelande i 60 fps
+- [ ] Lägg till pekskärmskontroller för mobiler och responsiv design
 
-### 🌟 **Din månad med interaktiv utveckling**
-- [ ] Bygga komplexa interaktiva applikationer med avancerade animationssystem
-- [ ] Lära dig animationsbibliotek som GSAP eller skapa din egen animationsmotor
-- [ ] Bidra till open source projekt för spelutveckling och animation
-- [ ] Bemästra prestandaoptimering för grafikintensiva applikationer
+### 🌟 **Din månadslånga resa inom interaktiv utveckling**
+- [ ] Bygg komplexa interaktiva program med avancerade animationssystem
+- [ ] Lär dig animationsbibliotek som GSAP eller skapa din egen animationsmotor
+- [ ] Bidra till projekt med öppen källkod inom spelutveckling och animation
+- [ ] Bemästra prestandaoptimering för grafikintensiva program
 - [ ] Skapa utbildningsmaterial om spelutveckling och animation
-- [ ] Bygga en portfolio som visar avancerad interaktiv programmering
+- [ ] Bygg en portfolio som visar upp avancerade färdigheter inom interaktiv programmering
 
-**Tillämpningar i verkliga världen**: Dina animationskunskaper används direkt för:
-- **Interaktiva webbapplikationer**: Dynamiska instrumentpaneler och realtidsgränssnitt
-- **Datavisualisering**: Animerade diagram och interaktiva grafik
-- **Utbildningsprogramvara**: Interaktiva simuleringar och lärverktyg
-- **Mobilutveckling**: Touchbaserade spel och geststyrning
-- **Skrivbordsapplikationer**: Electron-appar med smidig animation
-- **Webbanimationer**: CSS- och JavaScript animationsbibliotek
+**Tillämpningar i verkligheten**: Dina kunskaper i spelanimation kan användas direkt inom:
+- **Interaktiva webbapplikationer**: Dynamiska instrumentpaneler och gränssnitt i realtid
+- **Datavisualisering**: Animerade diagram och interaktiv grafik
+- **Utbildningsprogramvara**: Interaktiva simuleringar och läromedel
+- **Mobilutveckling**: Pekskärmsbaserade spel och gesthantering
+- **Skrivbordsprogram**: Electron-appar med mjuka animationer
+- **Webbanimationer**: CSS- och JavaScript-bibliotek för animation
 
-**Professionella färdigheter som uppnåtts**: Du kan nu:
-- **Designa** händelsestyrda system som skalar med komplexitet
-- **Implementera** mjuka animationer med matematiska principer
-- **Felsöka** komplexa interaktionssystem med webbläsarens utvecklarverktyg
-- **Optimera** spels prestanda för olika enheter och webbläsare
-- **Designa** underhållbara kodstrukturer med beprövade mönster
+**Yrkesfärdigheter du har utvecklat**: Nu kan du:
+- **Utforma** händelsestyrda system som kan skalas upp när komplexiteten ökar
+- **Implementera** mjuka animationer med hjälp av matematiska principer
+- **Felsöka** komplexa interaktionssystem med hjälp av webbläsarens utvecklarverktyg
+- **Optimera** spelprestanda för olika enheter och webbläsare
+- **Utforma** underhållbara kodstrukturer med hjälp av beprövade mönster
 
-**Behärskade koncept för spelutveckling**:
-- **Bildfrekvenshantering**: Förstå FPS och tidsstyrning
-- **Inputhantering**: Plattformoberoende tangentbord och event-system
-- **Objektlivscykel**: Skapande, uppdatering och destruktion
-- **Tillståndssynkronisering**: Hålla spelstatus konsekvent över bildrutor
-- **Händelsearkitektur**: Lös kopplad kommunikation mellan spelsystem
+**Spelutvecklingskoncept du har bemästrat**:
+- **Hantering av bildfrekvens**: Förståelse för FPS och tidsstyrning
+- **Inmatningshantering**: Plattformsoberoende tangentbords- och händelsesystem
+- **Objektlivscykel**: Mönster för skapande, uppdatering och destruktion
+- **Tillståndssynkronisering**: Hålla spelets tillstånd konsekvent mellan bildrutorna
+- **Händelsearkitektur**: Frånkopplad kommunikation mellan spelsystem
 
-**Nästa nivå**: Du är redo att lägga till krockdetektering, poängsystem, ljudeffekter eller utforska moderna spelramverk som Phaser eller Three.js!
+**Nästa nivå**: Du är redo att lägga till kollisionsdetektering, poängsystem och ljudeffekter eller utforska moderna spelramverk som Phaser eller Three.js!
 
-🌟 **Uppdrag slutfört**: Du har byggt ett komplett interaktivt spelsystem med professionella arkitekturmönster!
+🌟 **Prestation upplåst**: Du har byggt ett komplett interaktivt spelsystem med professionella arkitekturmönster!
 
 ## Uppgift
 
-[Kommentera din kod](assignment.md)
+[Kommentera koden din](assignment.md)
 
 ---
 
 <!-- CO-OP TRANSLATOR DISCLAIMER START -->
 **Ansvarsfriskrivning**:
-Detta dokument har översatts med hjälp av AI-översättningstjänsten [Co-op Translator](https://github.com/Azure/co-op-translator). Även om vi strävar efter noggrannhet, vänligen observera att automatiska översättningar kan innehålla fel eller brister. Originaldokumentet på dess ursprungliga språk bör betraktas som den auktoritativa källan. För kritisk information rekommenderas professionell mänsklig översättning. Vi ansvarar inte för några missförstånd eller feltolkningar som uppstår från användningen av denna översättning.
+Detta dokument har översatts med hjälp av AI-översättningstjänsten [Co-op Translator](https://github.com/Azure/co-op-translator). Även om vi strävar efter noggrannhet, var vänlig notera att automatiska översättningar kan innehålla fel eller brister. Det ursprungliga dokumentet på dess modersmål bör betraktas som den auktoritativa källan. För kritisk information rekommenderas professionell mänsklig översättning. Vi ansvarar inte för några missförstånd eller feltolkningar som uppstår till följd av användningen av denna översättning.
 <!-- CO-OP TRANSLATOR DISCLAIMER END -->

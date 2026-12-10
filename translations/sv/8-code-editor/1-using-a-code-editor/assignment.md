@@ -1,55 +1,55 @@
 # Skapa en CV-webbplats med VSCode.dev
 
-Förbättra dina karriärmöjligheter genom att bygga en professionell CV-webbplats som visar dina färdigheter och erfarenheter i ett interaktivt och modernt format. Istället för att skicka traditionella PDF-filer, tänk dig att ge rekryterare en snygg, responsiv webbplats som både demonstrerar dina kvalifikationer och dina webbutvecklingskunskaper.
+Förbättra dina karriärmöjligheter genom att skapa en professionell CV-webbplats som presenterar dina färdigheter och erfarenheter i ett interaktivt och modernt format. I stället för att skicka traditionella PDF-filer kan du föreställa dig att erbjuda rekryterare en stilren och responsiv webbplats som visar både dina kvalifikationer och din förmåga inom webbutveckling.
 
-Denna praktiska uppgift låter dig använda alla dina VSCode.dev-färdigheter samtidigt som du skapar något som verkligen kan vara användbart för din karriär. Du kommer att uppleva hela arbetsflödet för webbutveckling – från att skapa ett repository till att publicera – allt direkt i din webbläsare.
+Den här praktiska uppgiften låter dig omsätta alla dina kunskaper i VSCode.dev i praktiken samtidigt som du skapar något som verkligen är användbart för din karriär. Du får prova hela arbetsflödet för webbutveckling – från att skapa ett kodförråd till att driftsätta webbplatsen – allt i webbläsaren.
 
-När du har slutfört projektet kommer du att ha en professionell onlineprofil som enkelt kan delas med potentiella arbetsgivare, uppdateras när dina färdigheter utvecklas och anpassas för att matcha ditt personliga varumärke. Detta är precis den typen av praktiskt projekt som visar verkliga färdigheter inom webbutveckling.
+När du har slutfört projektet har du en professionell närvaro på nätet som du enkelt kan dela med potentiella arbetsgivare, uppdatera i takt med att dina färdigheter utvecklas och anpassa så att den passar ditt personliga varumärke. Det här är precis den typ av praktiskt projekt som visar att du har verkliga färdigheter inom webbutveckling.
 
 ## Lärandemål
 
-Efter att ha slutfört denna uppgift kommer du att kunna:
+När du har slutfört uppgiften kommer du att kunna:
 
 - **Skapa** och hantera ett komplett webbutvecklingsprojekt med VSCode.dev
 - **Strukturera** en professionell webbplats med semantiska HTML-element
-- **Styla** responsiva layouter med moderna CSS-tekniker
-- **Implementera** interaktiva funktioner med grundläggande webteknologier
-- **Publicera** en live-webbplats som är tillgänglig via en delbar URL
-- **Demonstrera** bästa praxis för versionskontroll under hela utvecklingsprocessen
+- **Utforma** responsiva layouter med moderna CSS-tekniker
+- **Implementera** interaktiva funktioner med grundläggande webbteknik
+- **Driftsätta** en publicerad webbplats som kan nås via en delbar URL
+- **Visa** bästa praxis för versionshantering under hela utvecklingsprocessen
 
-## Förkunskapskrav
+## Förkunskaper
 
-Innan du börjar med denna uppgift, se till att du har:
+Se till att du har följande innan du påbörjar uppgiften:
 
-- Ett GitHub-konto (skapa ett på [github.com](https://github.com/) om du inte redan har ett)
-- Slutfört VSCode.dev-lektionen som täcker gränssnittsnavigering och grundläggande operationer
-- Grundläggande förståelse för HTML-struktur och CSS-stylingkoncept
+- Ett GitHub-konto (skapa ett på [github.com](https://github.com/) om det behövs)
+- Genomgång av lektionen om VSCode.dev, som behandlar gränssnittsnavigering och grundläggande funktioner
+- Grundläggande förståelse för HTML-struktur och CSS-stilformatering
 
-## Projektinställning och skapande av repository
+## Projektinställningar och skapande av kodförråd
 
-Låt oss börja med att sätta upp grunden för ditt projekt. Denna process speglar arbetsflödena i verklig utveckling där projekt börjar med korrekt initialisering av repository och planering av struktur.
+Vi börjar med att lägga grunden för projektet. Processen speglar arbetsflöden i verklig utveckling, där projekt startar med korrekt initiering av ett kodförråd och planering av strukturen.
 
-### Steg 1: Skapa ditt GitHub-repository
+### Steg 1: Skapa ditt GitHub-kodförråd
 
-Att sätta upp ett dedikerat repository säkerställer att ditt projekt är korrekt organiserat och versionskontrollerat från början.
+Om du skapar ett särskilt kodförråd blir projektet välorganiserat och versionshanterat från början.
 
-1. **Navigera** till [GitHub.com](https://github.com) och logga in på ditt konto
-2. **Klicka** på den gröna "New"-knappen eller "+"-ikonen i det övre högra hörnet
-3. **Namnge** ditt repository `my-resume` (eller välj ett personligt namn som `john-smith-resume`)
-4. **Lägg till** en kort beskrivning: "Professionell CV-webbplats byggd med HTML och CSS"
-5. **Välj** "Public" för att göra din CV tillgänglig för potentiella arbetsgivare
-6. **Markera** "Add a README file" för att skapa en initial projektbeskrivning
-7. **Klicka** på "Create repository" för att slutföra inställningen
+1. **Gå** till [GitHub.com](https://github.com) och logga in på ditt konto
+2. **Klicka** på den gröna knappen ”New” eller ikonen ”+” i det övre högra hörnet
+3. **Ge** ditt kodförråd ett namn `my-resume` (eller välj ett personligt namn, till exempel `john-smith-resume`)
+4. **Lägg till** en kort beskrivning: ”Professionell CV-webbplats byggd med HTML och CSS”
+5. **Välj** ”Public” så att potentiella arbetsgivare kan se ditt CV
+6. **Markera** ”Add a README file” för att skapa en inledande projektbeskrivning
+7. **Klicka** på ”Create repository” för att slutföra konfigurationen
 
-> 💡 **Tips för att namnge repository**: Använd beskrivande, professionella namn som tydligt anger projektets syfte. Detta hjälper när du delar med arbetsgivare eller under portföljgranskningar.
+> 💡 **Tips om namngivning av kodförråd**: Använd beskrivande och professionella namn som tydligt visar projektets syfte. Det underlättar när du delar projektet med arbetsgivare eller visar det i en portföljgenomgång.
 
-### Steg 2: Initiera projektstruktur
+### Steg 2: Initiera projektstrukturen
 
-Eftersom VSCode.dev kräver minst en fil för att öppna ett repository, kommer vi att skapa vår huvudsakliga HTML-fil direkt på GitHub innan vi byter till webbeditorn.
+Eftersom VSCode.dev kräver minst en fil för att öppna ett kodförråd skapar vi huvudfilen i HTML direkt på GitHub innan vi byter till webbredigeraren.
 
-1. **Klicka** på länken "creating a new file" i ditt nya repository
+1. **Klicka** på länken ”creating a new file” i ditt nya kodförråd
 2. **Skriv** `index.html` som filnamn
-3. **Lägg till** denna initiala HTML-struktur:
+3. **Lägg till** den här inledande HTML-strukturen:
 
 ```html
 <!DOCTYPE html>
@@ -66,49 +66,50 @@ Eftersom VSCode.dev kräver minst en fil för att öppna ett repository, kommer 
 </html>
 ```
 
-4. **Skriv** ett commit-meddelande: "Lägg till initial HTML-struktur"
-5. **Klicka** på "Commit new file" för att spara dina ändringar
+4. **Skriv** ett incheckningsmeddelande: ”Add initial HTML structure”
+5. **Klicka** på ”Commit new file” för att spara ändringarna
 
-![Skapa initial fil på GitHub](../../../../translated_images/sv/new-file-github.com.c886796d800e8056.webp)
+![Skapar en inledande fil på GitHub](../../../../translated_images/sv/new-file-github.com.c886796d800e8056.webp)
 
-**Det här uppnår den initiala inställningen:**
-- **Etablerar** korrekt HTML5-dokumentstruktur med semantiska element
-- **Inkluderar** viewport meta-tag för kompatibilitet med responsiv design
-- **Sätter** en beskrivande sidtitel som visas i webbläsarflikar
-- **Skapar** grunden för professionell innehållsorganisation
+**Här är vad den här inledande konfigurationen gör:**
+- **Skapar** en korrekt HTML5-dokumentstruktur med semantiska element
+- **Inkluderar** en viewport-metatagg för kompatibilitet med responsiv design
+- **Anger** en beskrivande sidtitel som visas på webbläsarflikar
+- **Skapar** grunden för en professionell innehållsstruktur
+
 
 ## Arbeta i VSCode.dev
 
-Nu när grunden för ditt repository är etablerad, låt oss gå över till VSCode.dev för det huvudsakliga utvecklingsarbetet. Denna webbaserade editor tillhandahåller alla verktyg som behövs för professionell webbutveckling.
+Nu när grunden för kodförrådet är på plats går vi vidare till VSCode.dev för huvuddelen av utvecklingsarbetet. Den här webbaserade redigeraren innehåller alla verktyg som behövs för professionell webbutveckling.
 
-### Steg 3: Öppna ditt projekt i VSCode.dev
+### Steg 3: Öppna projektet i VSCode.dev
 
-1. **Navigera** till [vscode.dev](https://vscode.dev) i en ny webbläsarflik
-2. **Klicka** på "Open Remote Repository" på välkomstskärmen
-3. **Kopiera** din repository-URL från GitHub och klistra in den i inmatningsfältet
+1. **Gå** till [vscode.dev](https://vscode.dev) i en ny webbläsarflik
+2. **Klicka** på ”Open Remote Repository” på välkomstskärmen
+3. **Kopiera** URL:en till ditt kodförråd från GitHub och klistra in den i inmatningsfältet
 
    Format: `https://github.com/your-username/my-resume`
    
    *Ersätt `your-username` med ditt faktiska GitHub-användarnamn*
 
-4. **Tryck** på Enter för att ladda ditt projekt
+4. **Tryck** på Enter för att läsa in projektet
 
-✅ **Indikator för framgång**: Du bör se dina projektfiler i Explorer-sidofältet och `index.html` tillgänglig för redigering i huvudredigeringsområdet.
+✅ **Tecken på att det lyckades**: Du bör se projektfilerna i sidofältet Explorer och `index.html` tillgängliga för redigering i redigeringsområdet.
 
-![Projekt laddat i VSCode.dev](../../../../translated_images/sv/project-on-vscode.dev.e79815a9a95ee7fe.webp)
+![Projektet har lästs in i VSCode.dev](../../../../translated_images/sv/project-on-vscode.dev.e79815a9a95ee7fe.webp)
 
-**Vad du kommer att se i gränssnittet:**
-- **Explorer-sidofält**: **Visar** dina repository-filer och mappstruktur
-- **Redigeringsområde**: **Visar** innehållet i valda filer för redigering
-- **Aktivitetsfält**: **Ger** åtkomst till funktioner som Source Control och Extensions
-- **Statusfält**: **Indikerar** anslutningsstatus och information om aktuell gren
+**Det här visas i gränssnittet:**
+- **Sidofältet Explorer**: **Visar** filerna och mappstrukturen i ditt kodförråd
+- **Redigeringsområde**: **Visar** innehållet i de markerade filerna så att du kan redigera dem
+- **Aktivitetsfältet**: **Ger** åtkomst till funktioner som Source Control och Extensions
+- **Statusfältet**: **Visar** anslutningsstatus och information om den aktuella grenen
 
-### Steg 4: Bygg ditt CV-innehåll
+### Steg 4: Skapa innehållet i ditt CV
 
-Ersätt platshållarinnehållet i `index.html` med en omfattande CV-struktur. Denna HTML ger grunden för en professionell presentation av dina kvalifikationer.
+Ersätt platshållarinnehållet i `index.html` med en omfattande CV-struktur. Den här HTML-koden utgör grunden för en professionell presentation av dina kvalifikationer.
 
 <details>
-<summary><b>Komplett HTML-struktur för CV</b></summary>
+<summary><b>Komplett HTML-struktur för ett CV</b></summary>
 
 ```html
 <!DOCTYPE html>
@@ -117,7 +118,7 @@ Ersätt platshållarinnehållet i `index.html` med en omfattande CV-struktur. De
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link href="style.css" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@7.3.1/css/all.min.css" integrity="sha512-QeR2VH+lsBE5LSAe1Q5EnTBbe7XTBubt8dG93Y7gidSgdMCr8nVqKcfKAMyN96SV8KDbZVTDXChatu5G2KQGzg==" crossorigin="anonymous" referrerpolicy="no-referrer">
     <title>Your Name - Professional Resume</title>
 </head>
 <body>
@@ -209,26 +210,26 @@ Ersätt platshållarinnehållet i `index.html` med en omfattande CV-struktur. De
 ```
 </details>
 
-**Anpassningsriktlinjer:**
-- **Ersätt** all platshållartext med din faktiska information
-- **Justera** sektioner baserat på din erfarenhetsnivå och karriärfokus
-- **Lägg till** eller ta bort sektioner vid behov (t.ex. Certifieringar, Volontärarbete, Språk)
+**Riktlinjer för anpassning:**
+- **Ersätt** all platshållartext med dina faktiska uppgifter
+- **Anpassa** avsnitten efter din erfarenhetsnivå och ditt karriärfokus
+- **Lägg till** eller ta bort avsnitt efter behov (t.ex. certifieringar, volontärarbete, språk)
 - **Inkludera** länkar till dina faktiska profiler och projekt
 
-### Steg 5: Skapa stödjande filer
+### Steg 5: Skapa stödfiler
 
-Professionella webbplatser kräver organiserade filstrukturer. Skapa CSS-stilmallen och konfigurationsfilerna som behövs för ett komplett projekt.
+Professionella webbplatser kräver en välorganiserad filstruktur. Skapa CSS-formatmallen och konfigurationsfilerna som behövs för ett komplett projekt.
 
-1. **Håll muspekaren** över namnet på din projektmapp i Explorer-sidofältet
-2. **Klicka** på ikonen "New File" (📄+) som visas
-3. **Skapa** dessa filer en i taget:
-   - `style.css` (för styling och layout)
-   - `codeswing.json` (för konfigurationsfilen till förhandsgranskningsverktyget)
+1. **Håll muspekaren** över projektnamnet i sidofältet Explorer
+2. **Klicka** på ikonen ”New File” (📄+) som visas
+3. **Skapa** följande filer, en i taget:
+   - `style.css` (för formatering och layout)
+   - `codeswing.json` (för konfiguration av förhandsgranskningstillägget)
 
 **Skapa CSS-filen (`style.css`):**
 
 <details>
-<summary><b>Professionell CSS-styling</b></summary>
+<summary><b>Professionell CSS-formatering</b></summary>
 
 ```css
 /* Modern Resume Styling */
@@ -411,169 +412,172 @@ li:before {
 ```
 
 **Förstå CSS-funktionerna:**
-- **Använder** CSS Grid för responsiv, professionell layoutstruktur
-- **Implementerar** moderna färgscheman med gradienthuvuden
-- **Inkluderar** hover-effekter och mjuka övergångar för interaktivitet
-- **Tillhandahåller** responsiv design som fungerar på alla enhetsstorlekar
-- **Lägger till** utskriftsvänliga stilar för PDF-generering
+- **Använder** CSS Grid för en responsiv och professionell layoutstruktur
+- **Implementerar** moderna färgscheman med toningsfärgade sidhuvuden
+- **Inkluderar** svävningseffekter och mjuka övergångar för interaktivitet
+- **Ger** responsiv design som fungerar på alla enhetsstorlekar
+- **Lägger till** utskriftsvänliga formatmallar för att skapa PDF-filer
+
 
 ### Steg 6: Installera och konfigurera tillägg
 
-Tillägg förbättrar din utvecklingsupplevelse genom att tillhandahålla live-förhandsgranskningsmöjligheter och förbättrade arbetsflödesverktyg. CodeSwing-tillägget är särskilt användbart för webbutvecklingsprojekt.
+Tillägg förbättrar utvecklingsupplevelsen genom att erbjuda förhandsgranskning i realtid och bättre verktyg för arbetsflödet. Tillägget CodeSwing är särskilt användbart för webbutvecklingsprojekt.
 
-**Installera CodeSwing-tillägget:**
+**Installera tillägget CodeSwing:**
 
-1. **Klicka** på Extensions-ikonen (🧩) i aktivitetsfältet
-2. **Sök** efter "CodeSwing" i sökrutan för marknadsplatsen
-3. **Välj** CodeSwing-tillägget från sökresultaten
-4. **Klicka** på den blå "Install"-knappen
+1. **Klicka** på ikonen Extensions (🧩) i aktivitetsfältet
+2. **Sök** efter ”CodeSwing” i marknadsplatsens sökruta
+3. **Välj** tillägget CodeSwing i sökresultaten
+4. **Klicka** på den blå knappen ”Install”
 
-![Installera CodeSwing-tillägget](../../../../8-code-editor/images/install-extension.gif)
+![Installera tillägget CodeSwing](../../../../8-code-editor/images/install-extension.gif)
 
-**Vad CodeSwing erbjuder:**
-- **Möjliggör** live-förhandsgranskning av din webbplats medan du redigerar
-- **Visar** ändringar i realtid utan manuell uppdatering
-- **Stöder** flera filtyper inklusive HTML, CSS och JavaScript
-- **Tillhandahåller** en integrerad utvecklingsmiljöupplevelse
+**Det här får du med CodeSwing:**
+- **Aktiverar** förhandsgranskning av webbplatsen i realtid medan du redigerar
+- **Visar** ändringar direkt utan att du behöver uppdatera manuellt
+- **Stöder** flera filtyper, bland annat HTML, CSS och JavaScript
+- **Ger** en integrerad utvecklingsmiljö
 
-**Omedelbara resultat efter installation:**
-När CodeSwing är installerat kommer du att se en live-förhandsgranskning av din CV-webbplats visas i editorn. Detta låter dig se exakt hur din webbplats ser ut medan du gör ändringar.
+**Omedelbara resultat efter installationen:**
+När CodeSwing har installerats visas en förhandsgranskning av din CV-webbplats i redigeraren. På så sätt ser du exakt hur webbplatsen ser ut medan du gör ändringar.
 
-![CodeSwing-tillägg visar live-förhandsgranskning](../../../../translated_images/sv/after-codeswing-extension-pb.0ebddddcf73b5509.webp)
+![CodeSwing-tillägget visar en förhandsgranskning i realtid](../../../../translated_images/sv/after-codeswing-extension-pb.0ebddddcf73b5509.webp)
 
-**Förstå det förbättrade gränssnittet:**
-- **Delad vy**: **Visar** din kod på ena sidan och live-förhandsgranskning på den andra
+**Förstå det utökade gränssnittet:**
+- **Delad vy**: **Visar** koden på ena sidan och förhandsgranskningen i realtid på den andra
 - **Uppdateringar i realtid**: **Återspeglar** ändringar omedelbart medan du skriver
-- **Interaktiv förhandsgranskning**: **Tillåter** dig att testa länkar och interaktioner
-- **Mobil simulering**: **Tillhandahåller** testmöjligheter för responsiv design
+- **Interaktiv förhandsgranskning**: **Låter** dig testa länkar och interaktioner
+- **Mobilsimulering**: **Ger** möjlighet att testa responsiv design
 
-### Steg 7: Versionskontroll och publicering
+### Steg 7: Versionshantering och publicering
 
-Nu när din CV-webbplats är klar, använd Git för att spara ditt arbete och göra det tillgängligt online.
+Nu när CV-webbplatsen är klar använder du Git för att spara arbetet och göra webbplatsen tillgänglig på nätet.
 
-**Spara dina ändringar:**
+**Checka in ändringarna:**
 
-1. **Klicka** på Source Control-ikonen (🌿) i aktivitetsfältet
-2. **Granska** alla filer du har skapat och ändrat i sektionen "Changes"
-3. **Stage** dina ändringar genom att klicka på "+"-ikonen bredvid varje fil
-4. **Skriv** ett beskrivande commit-meddelande, som:
-   - "Lägg till komplett CV-webbplats med responsiv design"
-   - "Implementera professionell styling och innehållsstruktur"
-5. **Klicka** på bockmarkeringen (✓) för att spara och ladda upp dina ändringar
+1. **Klicka** på ikonen Source Control (🌿) i aktivitetsfältet
+2. **Granska** alla filer du har skapat och ändrat under avsnittet ”Changes”
+3. **Lägg till i staging** dina ändringar genom att klicka på ikonen ”+” bredvid varje fil
+4. **Skriv** ett beskrivande incheckningsmeddelande, till exempel:
+   - ”Add complete resume website with responsive design”
+   - ”Implement professional styling and content structure”
+5. **Klicka** på bockmarkeringen (✓) för att checka in och skicka dina ändringar
 
-**Exempel på effektiva commit-meddelanden:**
-- "Lägg till professionellt CV-innehåll och styling"
-- "Implementera responsiv design för mobilkompatibilitet"
-- "Uppdatera kontaktinformation och projektlänkar"
+**Exempel på effektiva incheckningsmeddelanden:**
+- ”Add professional resume content and styling”
+- ”Implement responsive design for mobile compatibility”
+- ”Update contact information and project links”
 
-> 💡 **Professionellt tips**: Bra commit-meddelanden hjälper till att spåra projektets utveckling och visar på noggrannhet – egenskaper som arbetsgivare värdesätter.
+> 💡 **Proffstips**: Bra incheckningsmeddelanden hjälper dig att följa projektets utveckling och visar att du är noggrann – egenskaper som arbetsgivare uppskattar.
 
-**Åtkomst till din publicerade webbplats:**
-När du har sparat kan du återgå till ditt GitHub-repository via hamburgermenyn (☰) i det övre vänstra hörnet. Din CV-webbplats är nu versionskontrollerad och redo att publiceras eller delas.
+**Öppna den publicerade webbplatsen:**
+När ändringarna har checkats in kan du gå tillbaka till ditt GitHub-kodförråd via hamburgermenyn (☰) i det övre vänstra hörnet. CV-webbplatsen är nu versionshanterad och redo att driftsättas eller delas.
 
 ## Resultat och nästa steg
 
-**Grattis! 🎉** Du har framgångsrikt skapat en professionell CV-webbplats med VSCode.dev. Ditt projekt visar:
+**Grattis! 🎉** Du har skapat en professionell CV-webbplats med VSCode.dev. Projektet visar att du kan:
 **Tekniska färdigheter som demonstreras:**
-- **Hantera repository**: Skapade och organiserade en komplett projektstruktur
-- **Webbutveckling**: Byggde en responsiv webbplats med modern HTML5 och CSS3
-- **Versionskontroll**: Implementerade korrekt Git-arbetsflöde med meningsfulla commits
-- **Verktygsfärdighet**: Använde effektivt VSCode.dev:s gränssnitt och tilläggssystem
+- **Hantera kodförråd**: Skapa och organisera en komplett projektstruktur
+- **Webbutveckling**: Bygga en responsiv webbplats med modern HTML5 och CSS3
+- **Versionshantering**: Använda ett korrekt Git-arbetsflöde med meningsfulla incheckningar
+- **Verktygskunskap**: Använda VSCode.dev-gränssnittet och tilläggssystemet effektivt
 
-**Professionella resultat uppnådda:**
-- **Onlineprofil**: En delbar URL som visar dina kvalifikationer
-- **Modernt format**: Ett interaktivt alternativ till traditionella PDF-CV
-- **Demonstrerbara färdigheter**: Konkreta bevis på dina webbutvecklingskunskaper
-- **Enkla uppdateringar**: En grund du kan fortsätta förbättra och anpassa
+**Professionella resultat:**
+- **Närvaro på nätet**: En delbar URL som presenterar dina kvalifikationer
+- **Modernt format**: Ett interaktivt alternativ till traditionella CV:n i PDF-format
+- **Färdigheter som kan demonstreras**: Konkreta belägg för din förmåga inom webbutveckling
+- **Enkel uppdatering**: En grund som du kontinuerligt kan förbättra och anpassa
 
-### Publiceringsalternativ
+### Alternativ för driftsättning
 
-För att göra din CV tillgänglig för arbetsgivare, överväg dessa hosting-alternativ:
+Om du vill göra ditt CV tillgängligt för arbetsgivare kan du överväga följande värdtjänster:
 
 **GitHub Pages (Rekommenderas):**
-1. Gå till inställningarna för ditt repository på GitHub
-2. Scrolla till sektionen "Pages"
-3. Välj "Deploy from a branch" och välj "main"
-4. Din webbplats kommer att vara tillgänglig på `https://your-username.github.io/my-resume`
+1. Gå till kodförrådets inställningar på GitHub
+2. Rulla ned till avsnittet ”Pages”
+3. Välj ”Deploy from a branch” och välj ”main”
+4. Webbplatsen blir tillgänglig på `https://your-username.github.io/my-resume`
 
 **Alternativa plattformar:**
-- **Netlify**: Automatisk publicering med anpassade domäner
-- **Vercel**: Snabb publicering med moderna hosting-funktioner
+- **Netlify**: Automatisk driftsättning med anpassade domäner
+- **Vercel**: Snabb driftsättning med moderna värdfunktioner
 - **GitHub Codespaces**: Utvecklingsmiljö med inbyggd förhandsgranskning
 
 ### Förslag på förbättringar
 
-Fortsätt utveckla dina färdigheter genom att lägga till dessa funktioner:
+Fortsätt utveckla dina färdigheter genom att lägga till följande funktioner:
 
 **Tekniska förbättringar:**
-- **JavaScript-interaktivitet**: Lägg till mjuk scrollning eller interaktiva element
-- **Mörkt läge**: Implementera temaväxling för användarens preferens
-- **Kontaktformulär**: Möjliggör direkt kommunikation med potentiella arbetsgivare
-- **SEO-optimering**: Lägg till meta-taggar och strukturerad data för bättre sökbarhet
+- **Interaktivitet med JavaScript**: Lägg till mjuk rullning eller interaktiva element
+- **Växla mellan mörkt och ljust läge**: Implementera temaväxling efter användarens önskemål
+- **Kontaktformulär**: Gör det möjligt för potentiella arbetsgivare att kontakta dig direkt
+- **SEO-optimering**: Lägg till metataggar och strukturerad data för bättre synlighet i sökresultat
 
-**Innehållsförbättringar:**
-- **Projektportfölj**: Länka till GitHub-repositories och live-demonstrationer
-- **Visualisering av färdigheter**: Skapa progressionsstaplar eller färdighetsbedömningssystem
-- **Rekommendationssektion**: Inkludera rekommendationer från kollegor eller instruktörer
-- **Bloggintegration**: Lägg till en bloggsektion för att visa din läranderesa
+**Förbättringar av innehållet:**
+- **Projektportfölj**: Länka till GitHub-kodförråd och fungerande demonstrationer
+- **Visualisering av färdigheter**: Skapa förloppsindikatorer eller system för färdighetsbetyg
+- **Avsnitt med omdömen**: Ta med rekommendationer från kollegor eller handledare
+- **Bloggintegration**: Lägg till ett bloggavsnitt där du visar din utvecklingsresa
 
-## GitHub Copilot Agent-utmaning 🚀
+## Utmaning med GitHub Copilot Agent 🚀
 
-Använd Agent-läget för att slutföra följande utmaning:
+Använd Agent-läget för att genomföra följande utmaning:
 
-**Beskrivning:** Förbättra din CV-webbplats med avancerade funktioner som demonstrerar professionella webbutvecklingsfärdigheter och moderna designprinciper.
+**Beskrivning:** Förbättra din CV-webbplats med avancerade funktioner som visar din förmåga inom professionell webbutveckling och moderna designprinciper.
 
-**Uppdrag:** Bygg vidare på din befintliga CV-webbplats och implementera dessa avancerade funktioner:
-1. Lägg till en mörkt/ljust tema-växling med mjuka övergångar
-2. Skapa en interaktiv färdighetssektion med animerade progressionsstaplar
+**Prompt:** Bygg vidare på den befintliga CV-webbplatsen och implementera följande avancerade funktioner:
+1. Lägg till en växlingsknapp för mörkt/och ljust tema med mjuka övergångar
+2. Skapa ett interaktivt färdighetsavsnitt med animerade förloppsindikatorer
 3. Implementera ett kontaktformulär med formulärvalidering
-4. Lägg till en projektportföljsektion med hover-effekter och modala popups
-5. Inkludera en bloggsektion med minst 3 exempelinlägg om din läranderesa
-6. Optimera för SEO med korrekta meta-taggar, strukturerad data och prestanda
-7. Publicera den förbättrade webbplatsen med GitHub Pages eller Netlify
-8. Dokumentera alla nya funktioner i din README.md med skärmdumpar
+4. Lägg till en projektportfölj med svävningseffekter och modala popup-fönster
+5. Inkludera ett bloggavsnitt med minst tre exempel på inlägg om din utvecklingsresa
+6. Optimera för SEO med lämpliga metataggar, strukturerad data och prestanda
+7. Driftsätt den förbättrade webbplatsen med GitHub Pages eller Netlify
+8. Dokumentera alla nya funktioner i README.md med skärmbilder
 
-Din förbättrade webbplats bör demonstrera mästerskap i moderna webbutvecklingsmetoder inklusive responsiv design, JavaScript-interaktivitet och professionella publiceringsarbetsflöden.
+Den förbättrade webbplatsen ska visa att du behärskar moderna metoder för webbutveckling, däribland responsiv design, interaktivitet med JavaScript och professionella arbetsflöden för driftsättning.
 
-## Utmaningsförlängning
+## Utökad utmaning
 
-Redo att ta dina färdigheter ännu längre? Testa dessa avancerade utmaningar:
+Redo att utveckla dina färdigheter ytterligare? Prova de här avancerade utmaningarna:
 
-**📱 Mobil-först omdesign:** Bygg om din webbplats helt med en mobil-först-strategi med CSS Grid och Flexbox
+**📱 Gör om designen med mobilen i första hand:** Bygg om hela webbplatsen med ett mobilorienterat arbetssätt och CSS Grid och Flexbox
 
-**🔍 SEO-optimering:** Implementera omfattande SEO inklusive meta-taggar, strukturerad data och prestandaoptimering
+**🔍 SEO-optimering:** Implementera heltäckande SEO med metataggar, strukturerad data och prestandaoptimering
 
-**🌐 Flerspråkigt stöd:** Lägg till funktioner för internationalisering för att stödja flera språk
+**🌐 Stöd för flera språk:** Lägg till internationaliseringsfunktioner för stöd för flera språk
 
-**📊 Analysintegration:** Lägg till Google Analytics för att spåra besökarengagemang och optimera ditt innehåll
+**📊 Analysintegration:** Lägg till Google Analytics för att följa besökarnas engagemang och optimera innehållet
 
-**🚀 Prestandaoptimering:** Uppnå perfekta Lighthouse-poäng i alla kategorier
+**🚀 Prestandaoptimering:** Uppnå perfekta Lighthouse-resultat i alla kategorier
 
-## Granskning och självstudier
+## Genomgång och självstudier
 
-Utöka din kunskap med dessa resurser:
+Fördjupa dina kunskaper med följande resurser:
 
 **Avancerade funktioner i VSCode.dev:**
-- [VSCode.dev Dokumentation](https://code.visualstudio.com/docs/editor/vscode-web?WT.mc_id=academic-0000-alfredodeza) - Komplett guide till webbaserad redigering
+- [Dokumentation för VSCode.dev](https://code.visualstudio.com/docs/editor/vscode-web?WT.mc_id=academic-0000-alfredodeza) - Komplett guide till webbaserad redigering
 - [GitHub Codespaces](https://docs.github.com/en/codespaces) - Molnbaserade utvecklingsmiljöer
 
 **Bästa praxis för webbutveckling:**
-- **Responsiv design**: Studera CSS Grid och Flexbox för moderna layouter
-- **Tillgänglighet**: Lär dig WCAG-riktlinjer för inkluderande webbdesign  
-- **Prestanda**: Utforska verktyg som Lighthouse för optimering  
-- **SEO**: Förstå grunderna i sökmotoroptimering  
+- **Responsiv design**: Läs om CSS Grid och Flexbox för moderna layouter
+- **Tillgänglighet**: Lär dig WCAG-riktlinjerna för inkluderande webbdesign
+- **Prestanda**: Utforska verktyg som Lighthouse för optimering
+- **SEO**: Lär dig grunderna i sökmotoroptimering
 
-**Professionell utveckling:**  
-- **Bygga portfölj**: Skapa fler projekt för att visa upp olika färdigheter  
-- **Öppen källkod**: Bidra till befintliga projekt för att få erfarenhet av samarbete  
-- **Nätverkande**: Dela din CV-webbplats i utvecklarkretsar för feedback  
-- **Kontinuerligt lärande**: Håll dig uppdaterad med trender och teknologier inom webbutveckling  
-
----
-
-**Dina nästa steg:** Dela din CV-webbplats med vänner, familj eller mentorer för feedback. Använd deras förslag för att iterera och förbättra din design. Kom ihåg, detta projekt är inte bara en CV – det är en demonstration av din utveckling som webbutvecklare!
+**Professionell utveckling:**
+- **Bygga en portfolio**: Skapa fler projekt för att visa upp en bredd av färdigheter
+- **Öppen källkod**: Bidra till befintliga projekt för att få erfarenhet av samarbete
+- **Nätverkande**: Dela din CV-webbplats i utvecklargrupper för att få feedback
+- **Kontinuerligt lärande**: Håll dig uppdaterad om trender och tekniker inom webbutveckling
 
 ---
 
-**Ansvarsfriskrivning**:  
-Detta dokument har översatts med hjälp av AI-översättningstjänsten [Co-op Translator](https://github.com/Azure/co-op-translator). Även om vi strävar efter noggrannhet, bör det noteras att automatiserade översättningar kan innehålla fel eller felaktigheter. Det ursprungliga dokumentet på dess ursprungliga språk bör betraktas som den auktoritativa källan. För kritisk information rekommenderas professionell mänsklig översättning. Vi ansvarar inte för eventuella missförstånd eller feltolkningar som uppstår vid användning av denna översättning.
+**Nästa steg:** Dela din CV-webbplats med vänner, familj eller mentorer för att få feedback. Använd deras förslag för att iterera och förbättra din design. Kom ihåg att det här projektet inte bara är ett CV – det är ett exempel på hur du har utvecklats som webbutvecklare!
+
+---
+
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Ansvarsfriskrivning**:
+Detta dokument har översatts med hjälp av AI-översättningstjänsten [Co-op Translator](https://github.com/Azure/co-op-translator). Även om vi strävar efter noggrannhet, var vänlig notera att automatiska översättningar kan innehålla fel eller brister. Det ursprungliga dokumentet på dess modersmål bör betraktas som den auktoritativa källan. För kritisk information rekommenderas professionell mänsklig översättning. Vi ansvarar inte för några missförstånd eller feltolkningar som uppstår till följd av användningen av denna översättning.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

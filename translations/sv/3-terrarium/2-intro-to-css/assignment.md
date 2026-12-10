@@ -1,40 +1,40 @@
-# CSS-omstruktureringsuppgift
+# Uppgift: refaktorering av CSS
 
-## Syfte
+## Mål
 
-Omvandla ditt terrariumprojekt för att använda moderna CSS-layouttekniker! Omstrukturera den nuvarande metoden med absolut positionering och implementera **Flexbox** eller **CSS Grid** för en mer lättunderhållen och responsiv design. Denna uppgift utmanar dig att tillämpa moderna CSS-standarder samtidigt som du behåller terrariets visuella attraktionskraft.
+Omvandla ditt terrarieprojekt så att det använder moderna CSS-layouttekniker! Refaktorera den nuvarande metoden med absolut positionering för att använda **Flexbox** eller **CSS Grid** för en mer underhållbar och responsiv design. I den här uppgiften får du tillämpa moderna CSS-standarder och samtidigt bevara terrariets visuella utseende.
 
-Att förstå när och hur man använder olika layoutmetoder är en viktig färdighet inom modern webbutveckling. Denna övning bygger en bro mellan traditionella positioneringsmetoder och moderna CSS-layoutsystem.
+Att förstå när och hur olika layoutmetoder ska användas är en viktig färdighet inom modern webbutveckling. Den här övningen knyter samman traditionella positioneringstekniker med moderna CSS-layoutsystem.
 
-## Uppgiftsinstruktioner
+## Instruktioner
 
 ### Fas 1: Analys och planering
-1. **Granska din nuvarande terrariumkod** - Identifiera vilka element som för närvarande använder absolut positionering
-2. **Välj din layoutmetod** - Bestäm om Flexbox eller CSS Grid passar bäst för dina designmål
-3. **Skissa din nya layoutstruktur** - Planera hur behållare och plantelement ska organiseras
+1. **Granska den nuvarande koden för ditt terrarium** - Identifiera vilka element som använder absolut positionering
+2. **Välj layoutmetod** - Bestäm om Flexbox eller CSS Grid passar dina designmål bäst
+3. **Skissa upp den nya layoutstrukturen** - Planera hur behållare och växtelement ska organiseras
 
 ### Fas 2: Implementering
-1. **Skapa en ny version** av ditt terrariumprojekt i en separat mapp
-2. **Uppdatera HTML-strukturen** vid behov för att stödja din valda layoutmetod
-3. **Omstrukturera CSS** för att använda Flexbox eller CSS Grid istället för absolut positionering
-4. **Behåll visuell konsekvens** - Se till att dina växter och terrariumglasburk visas på samma positioner
-5. **Implementera responsivt beteende** - Din layout ska anpassa sig smidigt till olika skärmstorlekar
+1. **Skapa en ny version** av terrarieprojektet i en separat mapp
+2. **Uppdatera HTML-strukturen** efter behov för att stödja den valda layoutmetoden
+3. **Refaktorera CSS-koden** så att den använder Flexbox eller CSS Grid i stället för absolut positionering
+4. **Behåll det visuella uttrycket** - Se till att växterna och terrarieburken visas på samma positioner
+5. **Implementera responsiv anpassning** - Layouten ska anpassas smidigt till olika skärmstorlekar
 
 ### Fas 3: Testning och dokumentation
-1. **Testa i olika webbläsare** - Kontrollera att din design fungerar i Chrome, Firefox, Edge och Safari
-2. **Responsiv testning** - Kontrollera din layout på mobil, surfplatta och skrivbordsskärmar
-3. **Dokumentation** - Lägg till kommentarer i din CSS som förklarar dina layoutval
-4. **Skärmdumpar** - Ta bilder av ditt terrarium i olika webbläsare och skärmstorlekar
+1. **Testa i flera webbläsare** - Kontrollera att designen fungerar i Chrome, Firefox, Edge och Safari
+2. **Responsiv testning** - Kontrollera layouten på mobil-, surfplatte- och datorskärmar
+3. **Dokumentation** - Lägg till kommentarer i CSS-koden som förklarar dina layoutval
+4. **Skärmbilder** - Ta skärmbilder av terrariet i olika webbläsare och på olika skärmstorlekar
 
 ## Tekniska krav
 
 ### Layoutimplementering
 - **Välj EN**: Implementera antingen Flexbox ELLER CSS Grid (inte båda för samma element)
-- **Responsiv design**: Använd relativa enheter (`rem`, `em`, `%`, `vw`, `vh`) istället för fasta pixlar
-- **Tillgänglighet**: Behåll korrekt semantisk HTML-struktur och alt-text
-- **Kodkvalitet**: Använd konsekventa namngivningskonventioner och organisera CSS logiskt
+- **Responsiv design**: Använd relativa enheter (`rem`, `em`, `%`, `vw`, `vh`) i stället för fasta pixlar
+- **Tillgänglighet**: Behåll en korrekt semantisk HTML-struktur och alternativtext
+- **Kodkvalitet**: Använd konsekventa namnkonventioner och organisera CSS-koden på ett logiskt sätt
 
-### Moderna CSS-funktioner att inkludera
+### Moderna CSS-funktioner som ska ingå
 ```css
 /* Example Flexbox approach */
 .terrarium-container {
@@ -62,64 +62,66 @@ Att förstå när och hur man använder olika layoutmetoder är en viktig färdi
 }
 ```
 
-### Webbläsarstödskrav
-- **Chrome/Edge**: De senaste 2 versionerna
-- **Firefox**: De senaste 2 versionerna  
-- **Safari**: De senaste 2 versionerna
-- **Mobilwebbläsare**: iOS Safari, Chrome Mobile
+### Krav på webbläsarstöd
+- **Chrome/Edge**: De 2 senaste versionerna
+- **Firefox**: De 2 senaste versionerna  
+- **Safari**: De 2 senaste versionerna
+- **Mobila webbläsare**: iOS Safari, Chrome Mobile
 
-## Leveranser
+## Inlämningsmaterial
 
 1. **Uppdaterad HTML-fil** med förbättrad semantisk struktur
-2. **Omstrukturerad CSS-fil** som använder moderna layouttekniker
-3. **Samling av skärmdumpar** som visar kompatibilitet mellan webbläsare:
-   - Skrivbordsvy (1920x1080)
+2. **Refaktorerad CSS-fil** som använder moderna layouttekniker
+3. **Samling med skärmbilder** som visar kompatibilitet mellan webbläsare:
+   - Datorvy (1920x1080)
    - Surfplattevy (768x1024) 
    - Mobilvy (375x667)
    - Minst 2 olika webbläsare
-4. **README.md-fil** som dokumenterar:
-   - Ditt layoutval (Flexbox vs Grid) och motivering
-   - Utmaningar som uppstod under omstruktureringen
+4. **Filen README.md** med dokumentation av:
+   - Ditt layoutval (Flexbox jämfört med Grid) och motiveringen
+   - Utmaningar under refaktoreringen
    - Anteckningar om webbläsarkompatibilitet
-   - Instruktioner för att köra din kod
+   - Instruktioner för att köra koden
 
-## Bedömningskriterier
+## Bedömningsmatris
 
-| Kriterier | Exemplariskt (4) | Kompetent (3) | Under utveckling (2) | Början (1) |
-|-----------|------------------|----------------|-----------------------|------------|
-| **Layoutimplementering** | Mästerlig användning av Flexbox/Grid med avancerade funktioner; fullt responsiv | Korrekt implementering med bra responsivt beteende | Grundläggande implementering med mindre responsiva problem | Ofullständig eller felaktig layoutimplementering |
-| **Kodkvalitet** | Ren, välorganiserad CSS med meningsfulla kommentarer och konsekvent namngivning | Bra organisation med några kommentarer | Tillräcklig organisation med minimala kommentarer | Dålig organisation; svår att förstå |
-| **Kompatibilitet mellan webbläsare** | Perfekt konsekvens i alla krävs webbläsare med skärmdumpar | Bra kompatibilitet med mindre skillnader dokumenterade | Vissa kompatibilitetsproblem som inte bryter funktionaliteten | Stora kompatibilitetsproblem eller saknad testning |
-| **Responsiv design** | Exceptionellt mobilförst-tänk med smidiga brytpunkter | Bra responsivt beteende med lämpliga brytpunkter | Grundläggande responsiva funktioner med vissa layoutproblem | Begränsat eller trasigt responsivt beteende |
-| **Dokumentation** | Omfattande README med detaljerade förklaringar och insikter | Bra dokumentation som täcker alla nödvändiga element | Grundläggande dokumentation med minimala förklaringar | Ofullständig eller saknad dokumentation |
+| Kriterier | Utmärkt (4) | Bra (3) | Under utveckling (2) | Påbörjad (1) |
+|----------|---------------|----------------|---------------|---------------|
+| **Layoutimplementering** | Skicklig användning av Flexbox/Grid med avancerade funktioner; fullt responsiv | Korrekt implementering med god responsiv anpassning | Grundläggande implementering med mindre responsiva problem | Ofullständig eller felaktig layoutimplementering |
+| **Kodkvalitet** | Ren och välorganiserad CSS-kod med meningsfulla kommentarer och konsekvent namngivning | God struktur med några kommentarer | Tillräckligt god struktur med få kommentarer | Dålig struktur; svår att förstå |
+| **Kompatibilitet mellan webbläsare** | Perfekt konsekvens i alla webbläsare som krävs, med skärmbilder | God kompatibilitet med mindre skillnader som dokumenterats | Vissa kompatibilitetsproblem som inte påverkar funktionaliteten | Stora kompatibilitetsproblem eller tester som saknas |
+| **Responsiv design** | Enastående mobile-first-metod med smidiga brytpunkter | God responsiv anpassning med lämpliga brytpunkter | Grundläggande responsiva funktioner med vissa layoutproblem | Begränsad eller bristfällig responsiv anpassning |
+| **Dokumentation** | Utförlig README med detaljerade förklaringar och insikter | God dokumentation som täcker alla obligatoriska delar | Grundläggande dokumentation med få förklaringar | Ofullständig eller saknad dokumentation |
 
-## Hjälpsamma resurser
+## Användbara resurser
 
-### Guider för layoutmetoder
+### Guider till layoutmetoder
 - 📖 [En komplett guide till Flexbox](https://css-tricks.com/snippets/css/a-guide-to-flexbox/)
 - 📖 [En komplett guide till CSS Grid](https://css-tricks.com/snippets/css/complete-guide-grid/)
-- 📖 [Flexbox vs Grid - Välj rätt verktyg](https://blog.webdevsimplified.com/2022-11/flexbox-vs-grid/)
+- 📖 [Sambandet mellan gridlayout och andra layoutmetoder](https://developer.mozilla.org/en-US/docs/Web/CSS/CSS_grid_layout/Relationship_of_grid_layout_with_other_layout_methods)
 
 ### Verktyg för webbläsartestning
-- 🛠️ [Webbläsarens utvecklingsverktyg för responsivt läge](https://developer.chrome.com/docs/devtools/device-mode/)
-- 🛠️ [Can I Use - Funktionstöd](https://caniuse.com/)
-- 🛠️ [BrowserStack - Testning mellan webbläsare](https://www.browserstack.com/)
+- 🛠️ [Webbläsarens utvecklarverktyg: responsivt läge](https://developer.chrome.com/docs/devtools/device-mode/)
+- 🛠️ [Can I Use – stöd för funktioner](https://caniuse.com/)
+- 🛠️ [BrowserStack – testning i flera webbläsare](https://www.browserstack.com/)
 
 ### Verktyg för kodkvalitet
-- ✅ [CSS Validator](https://jigsaw.w3.org/css-validator/)
-- ✅ [HTML Validator](https://validator.w3.org/)
-- ✅ [WebAIM Contrast Checker](https://webaim.org/resources/contrastchecker/)
+- ✅ [CSS-validator](https://jigsaw.w3.org/css-validator/)
+- ✅ [HTML-validator](https://validator.w3.org/)
+- ✅ [WebAIM:s kontrastkontroll](https://webaim.org/resources/contrastchecker/)
 
 ## Bonusutmaningar
 
-🌟 **Avancerade layouter**: Implementera både Flexbox OCH Grid i olika delar av din design  
-🌟 **Integrering av animationer**: Lägg till CSS-övergångar eller animationer som fungerar med din nya layout  
-🌟 **Mörkt läge**: Implementera en CSS-egenskapsbaserad temaväxlare  
-🌟 **Container Queries**: Använd moderna containerfrågetekniker för komponentnivåns responsivitet  
+🌟 **Avancerade layouter**: Använd både Flexbox OCH Grid i olika delar av designen
+🌟 **Integrering av animationer**: Lägg till CSS-övergångar eller animationer som fungerar med den nya layouten
+🌟 **Mörkt läge**: Implementera en temaväxlare baserad på anpassade CSS-egenskaper
+🌟 **Container queries**: Använd moderna container queries för responsivitet på komponentnivå
 
-> 💡 **Kom ihåg**: Målet är inte bara att få det att fungera, utan att förstå VARFÖR din valda layoutmetod är den bästa lösningen för just denna designutmaning!
+> 💡 **Kom ihåg**: Målet är inte bara att få det att fungera, utan att förstå VARFÖR den valda layoutmetoden är den bästa lösningen för just den här designutmaningen!
 
 ---
 
-**Ansvarsfriskrivning**:  
-Detta dokument har översatts med hjälp av AI-översättningstjänsten [Co-op Translator](https://github.com/Azure/co-op-translator). Även om vi strävar efter noggrannhet, bör det noteras att automatiserade översättningar kan innehålla fel eller felaktigheter. Det ursprungliga dokumentet på dess ursprungliga språk bör betraktas som den auktoritativa källan. För kritisk information rekommenderas professionell mänsklig översättning. Vi ansvarar inte för eventuella missförstånd eller feltolkningar som uppstår vid användning av denna översättning.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Ansvarsfriskrivning**:
+Detta dokument har översatts med hjälp av AI-översättningstjänsten [Co-op Translator](https://github.com/Azure/co-op-translator). Även om vi strävar efter noggrannhet, var vänlig notera att automatiska översättningar kan innehålla fel eller brister. Det ursprungliga dokumentet på dess modersmål bör betraktas som den auktoritativa källan. För kritisk information rekommenderas professionell mänsklig översättning. Vi ansvarar inte för några missförstånd eller feltolkningar som uppstår till följd av användningen av denna översättning.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

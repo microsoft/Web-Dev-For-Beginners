@@ -1,32 +1,33 @@
-# Skapa ett rymdspel Del 1: Introduktion
+# Bygg ett rymdspel, del 1: Introduktion
 
 ```mermaid
 journey
-    title Din Spelutvecklingsresa
-    section Grund
-      Lär dig spelarkitektur: 3: Student
-      Förstå arv: 4: Student
-      Utforska sammansättning: 4: Student
-    section Kommunikation
-      Bygg pub/sub-system: 4: Student
-      Designa händelseflöde: 5: Student
-      Koppla samman komponenter: 5: Student
-    section Tillämpning
-      Skapa spelobjekt: 5: Student
-      Implementera mönster: 5: Student
-      Planera spelstruktur: 5: Student
+    title Your Game Development Journey
+    section Foundation
+      Learn game architecture: 3: Student
+      Understand inheritance: 4: Student
+      Explore composition: 4: Student
+    section Communication
+      Build pub/sub system: 4: Student
+      Design event flow: 5: Student
+      Connect components: 5: Student
+    section Application
+      Create game objects: 5: Student
+      Implement patterns: 5: Student
+      Plan game structure: 5: Student
 ```
-![Rymdspelanimation som visar spelupplägg](../../../../6-space-game/images/pewpew.gif)
 
-Precis som NASAs kontrollcenter samordnar flera system under en rymduppskjutning, ska vi bygga ett rymdspel som visar hur olika delar av ett program kan samarbeta sömlöst. Medan vi skapar något du faktiskt kan spela kommer du att lära dig viktiga programmeringskoncept som gäller för alla mjukvaruprojekt.
+![Animation av ett rymdspel som visar spelet](../../../../6-space-game/images/pewpew.gif)
 
-Vi kommer att utforska två grundläggande tillvägagångssätt för att organisera kod: arv och komposition. Det är inte bara akademiska begrepp – det är samma mönster som driver allt från videospel till banksystem. Vi kommer också att implementera ett kommunikationssystem som kallas pub/sub som fungerar som kommunikationsnätverk som används i rymdfarkoster, vilket tillåter olika komponenter att dela information utan att skapa beroenden.
+Precis som NASA:s kontrollcentral samordnar flera system under en rymduppskjutning ska vi bygga ett rymdspel som visar hur olika delar av ett program kan samarbeta sömlöst. Medan du skapar något som faktiskt går att spela lär du dig grundläggande programmeringskoncept som är användbara i alla programvaruprojekt.
 
-I slutet av denna serie kommer du att förstå hur man bygger applikationer som kan skalas och utvecklas – oavsett om du utvecklar spel, webbapplikationer eller andra mjukvarusystem.
+Vi utforskar två grundläggande sätt att organisera kod: arv och komposition. Det här är inte bara teoretiska begrepp – samma mönster ligger bakom allt från tv-spel till banksystem. Vi implementerar också ett kommunikationssystem som kallas pub/sub, som fungerar ungefär som kommunikationsnätverken i rymdfarkoster och låter olika komponenter dela information utan att skapa beroenden.
+
+När den här serien är slut förstår du hur man bygger program som kan skalas upp och utvecklas – oavsett om du skapar spel, webbapplikationer eller någon annan typ av programvara.
 
 ```mermaid
 mindmap
-  root((Spelarkitektur))
+  root((Game Architecture))
     Object Organization
       Inheritance
       Composition
@@ -38,43 +39,44 @@ mindmap
       Message Passing
       Loose Coupling
     Game Objects
-      Egenskaper (x, y)
-      Beteenden (rörelse, kollision)
-      Livscykelhantering
-      Statushantering
+      Properties (x, y)
+      Behaviors (move, collide)
+      Lifecycle Management
+      State Management
     Design Patterns
-      Fabriksfunktioner
-      Observatörsmönster
-      Komponentsystem
-      Händelsestyrd Arkitektur
+      Factory Functions
+      Observer Pattern
+      Component System
+      Event-Driven Architecture
     Scalability
-      Modulär Design
-      Underhållbar Kod
-      Teststrategier
-      Prestandaoptimering
+      Modular Design
+      Maintainable Code
+      Testing Strategies
+      Performance Optimization
 ```
-## Quiz före föreläsning
 
-[Quiz före föreläsning](https://ff-quizzes.netlify.app/web/quiz/29)
+## Förkunskapstest
+
+[Förkunskapstest](https://ff-quizzes.netlify.app/web/quiz/29)
 
 ## Arv och komposition i spelutveckling
 
-När projekt växer i komplexitet blir kodorganisation kritisk. Det som börjar som ett enkelt skript kan bli svårt att underhålla utan rätt struktur – precis som Apollo-uppdragen krävde noggrann koordinering mellan tusentals komponenter.
+När projekt blir mer komplexa blir kodorganisationen avgörande. Det som börjar som ett enkelt skript kan bli svårt att underhålla utan en ordentlig struktur – ungefär som Apollo-uppdragen krävde noggrann samordning mellan tusentals komponenter.
 
-Vi kommer att utforska två grundläggande tillvägagångssätt för att organisera kod: arv och komposition. Varje har tydliga fördelar, och att förstå båda hjälper dig att välja rätt tillvägagångssätt för olika situationer. Vi kommer att demonstrera dessa koncept genom vårt rymdspel där hjältar, fiender, power-ups och andra objekt måste interagera effektivt.
+Vi utforskar två grundläggande sätt att organisera kod: arv och komposition. Båda har sina fördelar, och om du förstår dem kan du välja rätt metod för olika situationer. Vi visar de här koncepten med hjälp av vårt rymdspel, där hjältar, fiender, bonusar och andra objekt måste samverka effektivt.
 
 ✅ En av de mest berömda programmeringsböckerna någonsin handlar om [designmönster](https://en.wikipedia.org/wiki/Design_Patterns).
 
-I vilket spel som helst har du `spelsobjekt` – de interaktiva elementen som fyller din spelvärld. Hjältar, fiender, power-ups och visuella effekter är alla spelsobjekt. Varje objekt finns på specifika skärmpositioner med hjälp av `x` och `y` värden, likt att plotta punkter på ett koordinatsystem.
+I alla spel finns det `game objects` – de interaktiva elementen som fyller spelvärlden. Hjältar, fiender, bonusar och visuella effekter är alla spelobjekt. Varje objekt befinner sig vid specifika skärmkoordinater med hjälp av `x` och `y` värden, ungefär som när man ritar ut punkter i ett koordinatsystem.
 
-Trots sina visuella skillnader delar dessa objekt ofta grundläggande beteenden:
+Trots att de ser olika ut delar de här objekten ofta grundläggande beteenden:
 
-- **De finns någonstans** – Varje objekt har x- och y-koordinater så spelet vet var det ska ritas upp
-- **Många kan röra sig** – Hjältar springer, fiender jagar, kulor flyger över skärmen
-- **De har en livslängd** – Vissa finns kvar för alltid, andra (som explosioner) visas kort och försvinner
-- **De reagerar på saker** – När saker kolliderar, samlas power-ups in, hälsobarer uppdateras
+- **De finns någonstans** – Varje objekt har x- och y-koordinater så att spelet vet var det ska ritas upp
+- **Många kan röra sig** – Hjältar springer, fiender jagar och kulor flyger över skärmen
+- **De har en livslängd** – Vissa finns kvar för alltid, medan andra (som explosioner) visas en kort stund och försvinner
+- **De reagerar på saker** – När saker kolliderar samlas bonusar in och hälsomätare uppdateras
 
-✅ Tänk på ett spel som Pac-Man. Kan du identifiera de fyra objekttyperna som listas ovan i detta spel?
+✅ Tänk på ett spel som Pac-Man. Kan du hitta de fyra objekttyperna ovan i spelet?
 
 ```mermaid
 classDiagram
@@ -86,18 +88,18 @@ classDiagram
     }
     
     class MovableObject {
-        +flyttaTill(x, y)
-        +kan_röra_sig_runt()
+        +moveTo(x, y)
+        +can_move_around()
     }
     
     class TemporaryObject {
-        +livslängd: number
-        +har_livslängd()
+        +lifespan: number
+        +has_lifespan()
     }
     
     class InteractiveObject {
-        +vidKollision()
-        +reagerar_på_saker()
+        +onCollision()
+        +reacts_to_stuff()
     }
     
     GameObject <|-- MovableObject
@@ -114,20 +116,21 @@ classDiagram
     InteractiveObject <|-- Collectible
     InteractiveObject <|-- Obstacle
 ```
-### Att uttrycka beteende genom kod
 
-Nu när du förstår de gemensamma beteenden som spelsobjekt delar, låt oss utforska hur vi implementerar dessa beteenden i JavaScript. Du kan uttrycka objektbeteende genom metoder kopplade antingen till klasser eller individuella objekt, och det finns flera tillvägagångssätt att välja mellan.
+### Uttrycka beteenden med kod
 
-**Klassbaserat tillvägagångssätt**
+Nu när du känner till de beteenden som spelobjekt har gemensamt ska vi utforska hur man implementerar dem i JavaScript. Du kan uttrycka objekts beteenden med metoder som hör till klasser eller enskilda objekt, och det finns flera olika sätt att göra det på.
 
-Klasser och arv ger en strukturerad metod för att organisera spelsobjekt. Precis som det taxonomiska klassificeringssystem som utvecklades av Carl Linnaeus börjar du med en basklass som innehåller gemensamma egenskaper, sedan skapar du specialiserade klasser som ärver dessa grundläggande värden samtidigt som de lägger till specifika funktioner.
+**Det klassbaserade tillvägagångssättet**
 
-✅ Arv är ett viktigt koncept att förstå. Läs mer i [MDNs artikel om arv](https://developer.mozilla.org/docs/Web/JavaScript/Inheritance_and_the_prototype_chain).
+Klasser och arv ger ett strukturerat sätt att organisera spelobjekt. Ungefär som Carl von Linnés taxonomiska klassificeringssystem börjar du med en basklass som innehåller gemensamma egenskaper. Sedan skapar du specialiserade klasser som ärver dessa grundläggande egenskaper och lägger till särskilda funktioner.
 
-Så här kan du implementera spelsobjekt med hjälp av klasser och arv:
+✅ Arv är ett viktigt koncept att förstå. Läs mer i [MDN:s artikel om arv](https://developer.mozilla.org/docs/Web/JavaScript/Inheritance_and_the_prototype_chain).
+
+Så här kan du implementera spelobjekt med klasser och arv:
 
 ```javascript
-// Steg 1: Skapa basklassen GameObject
+// Step 1: Create the base GameObject class
 class GameObject {
   constructor(x, y, type) {
     this.x = x;
@@ -137,19 +140,19 @@ class GameObject {
 }
 ```
 
-**Låt oss bryta ner detta steg för steg:**
-- Vi skapar en grundmall som varje spelsobjekt kan använda
-- Konstruktorn sparar var objektet finns (`x`, `y`) och vilken typ det är
-- Detta blir grunden som alla dina spelsobjekt bygger på
+**Vi går igenom det här steg för steg:**
+- Vi skapar en grundläggande mall som alla spelobjekt kan använda
+- Konstruktorn sparar var objektet befinner sig (`x`, `y`) och vilken typ av objekt det är
+- Det här blir grunden som alla dina spelobjekt bygger vidare på
 
 ```javascript
-// Steg 2: Lägg till rörelseförmåga genom arv
+// Step 2: Add movement capability through inheritance
 class Movable extends GameObject {
   constructor(x, y, type) {
-    super(x, y, type); // Anropa föräldrakonstruktorn
+    super(x, y, type); // Call parent constructor
   }
 
-  // Lägg till möjligheten att flytta till en ny position
+  // Add the ability to move to a new position
   moveTo(x, y) {
     this.x = x;
     this.y = y;
@@ -157,47 +160,47 @@ class Movable extends GameObject {
 }
 ```
 
-**I ovanstående har vi:**
-- **Utökat** GameObject-klassen för att lägga till rörelsefunktionalitet
-- **Anropat** föräldrakonstruktorn med `super()` för att initiera ärvda egenskaper
-- **Lagt till** en `moveTo()`-metod som uppdaterar objektets position
+**I exemplet ovan har vi:**
+- **utökat** klassen GameObject med rörelsefunktioner
+- **anropat** den överordnade konstruktorn med hjälp av `super()` för att initiera ärvda egenskaper
+- **lagt till** en `moveTo()` metod som uppdaterar objektets position
 
 ```javascript
-// Steg 3: Skapa specifika spelobjektstyper
+// Step 3: Create specific game object types
 class Hero extends Movable {
   constructor(x, y) {
-    super(x, y, 'Hero'); // Ställ in typ automatiskt
+    super(x, y, 'Hero'); // Set type automatically
   }
 }
 
 class Tree extends GameObject {
   constructor(x, y) {
-    super(x, y, 'Tree'); // Träd behöver inte rörelse
+    super(x, y, 'Tree'); // Trees don't need movement
   }
 }
 
-// Steg 4: Använd dina spelobjekt
+// Step 4: Use your game objects
 const hero = new Hero(0, 0);
-hero.moveTo(5, 5); // Hjälten kan röra sig!
+hero.moveTo(5, 5); // Hero can move!
 
 const tree = new Tree(10, 15);
-// tree.moveTo() skulle orsaka ett fel - träd kan inte röra sig
+// tree.moveTo() would cause an error - trees can't move
 ```
 
-**Att förstå dessa koncept:**
-- **Skapar** specialiserade objekttyper som ärver lämpliga beteenden
-- **Visar** hur arv möjliggör selektiv inkludering av funktioner
-- **Visar** att hjältar kan röra sig medan träd står stilla
-- **Illustrerar** hur klasshierarkin förhindrar olämpliga åtgärder
+**Att förstå de här koncepten:**
+- **skapar** specialiserade objekttyper som ärver lämpliga beteenden
+- **visar** hur arv gör det möjligt att välja vilka funktioner som ska ingå
+- **visar** att hjältar kan röra sig medan träd står stilla
+- **illustrerar** hur klasshierarkin förhindrar olämpliga handlingar
 
-✅ Ta några minuter att tänka om en Pac-Man hjälte (Inky, Pinky eller Blinky, till exempel) och hur den skulle skrivas i JavaScript.
+✅ Ägna några minuter åt att föreställa dig en Pac-Man-hjälte på nytt (till exempel Inky, Pinky eller Blinky,) och hur den skulle kunna skrivas i JavaScript. 
 
-**Kompositionsmetoden**
+**Komposition som tillvägagångssätt**
 
-Komposition följer en modulär designfilosofi, liknande hur ingenjörer designar rymdfarkoster med utbytbara komponenter. Istället för att ärva från en föräldraklass kombinerar du specifika beteenden för att skapa objekt med exakt den funktionalitet de behöver. Detta tillvägagångssätt erbjuder flexibilitet utan rigida hierarkiska begränsningar.
+Komposition följer en modulär designfilosofi, ungefär som när ingenjörer konstruerar rymdfarkoster med utbytbara komponenter. I stället för att ärva från en överordnad klass kombinerar du specifika beteenden för att skapa objekt med precis de funktioner de behöver. Det här tillvägagångssättet ger flexibilitet utan strikta hierarkiska begränsningar.
 
 ```javascript
-// Steg 1: Skapa basbeteendeobjekt
+// Step 1: Create base behavior objects
 const gameObject = {
   x: 0,
   y: 0,
@@ -213,15 +216,15 @@ const movable = {
 ```
 
 **Det här gör koden:**
-- **Definierar** ett bas-`gameObject` med position och typ-egenskaper
-- **Skapar** ett separat `movable` beteendeobjekt med rörelsefunktionalitet
-- **Separera** ansvar genom att hålla positionsdata och rörelselogik oberoende
+- **definierar** en grundläggande `gameObject` med egenskaper för position och typ
+- **skapar** ett separat `movable` beteendeobjekt med rörelsefunktioner
+- **separerar** ansvarsområden genom att hålla positionsdata och rörelselogik åtskilda
 
 ```javascript
-// Steg 2: Sätt ihop objekt genom att kombinera beteenden
+// Step 2: Compose objects by combining behaviors
 const movableObject = { ...gameObject, ...movable };
 
-// Steg 3: Skapa fabrikfunktioner för olika objekttyper
+// Step 3: Create factory functions for different object types
 function createHero(x, y) {
   return {
     ...movableObject,
@@ -241,31 +244,28 @@ function createStatic(x, y, type) {
 }
 ```
 
-**I ovanstående har vi:**
-- **Kombinerat** basobjektets egenskaper med rörelsebeteende med hjälp av spridningssyntax
-- **Skapat** fabriksfunktioner som returnerar anpassade objekt
-- **Möjliggjort** flexibel objektskapning utan rigida klasshierarkier
-- **Tillåtit** objekt att ha exakt de beteenden de behöver
+**I exemplet ovan har vi:**
+- **kombinerat** grundläggande objektegenskaper med rörelsebeteende med hjälp av spread-syntax
+- **skapat** fabriksfunktioner som returnerar anpassade objekt
+- **möjliggjort** flexibelt skapande av objekt utan strikta klasshierarkier
+- **låtit** objekt ha precis de beteenden de behöver
 
 ```javascript
-// Steg 4: Skapa och använd dina sammansatta objekt
+// Step 4: Create and use your composed objects
 const hero = createHero(10, 10);
-hero.moveTo(5, 5); // Fungerar perfekt!
+hero.moveTo(5, 5); // Works perfectly!
 
 const tree = createStatic(0, 0, 'Tree');
-// tree.moveTo() är odefinierad - ingen rörelsebeteende har satts ihop
+// tree.moveTo() is undefined - no movement behavior was composed
 ```
 
-**Viktiga punkter att komma ihåg:**
-- **Komponerar** objekt genom att blanda beteenden istället för att ärva dem
-- **Ger** mer flexibilitet än rigida arvshierarkier
-- **Tillåter** objekt att ha exakt de funktioner de behöver
-- **Använder** modern JavaScript spridningssyntax för ren objektkombination
-```
+**Viktiga saker att komma ihåg:**
+- **sammansätter** objekt genom att blanda beteenden i stället för att ärva dem
+- **ger** större flexibilitet än strikta arvshierarkier
+- **låter** objekt ha precis de funktioner de behöver
+- **använder** modern spread-syntax i JavaScript för att kombinera objekt på ett tydligt sätt
 
-**Which Pattern Should You Choose?**
-
-**Which Pattern Should You Choose?**
+**Vilket mönster ska du välja?**
 
 ```mermaid
 quadrantChart
@@ -285,52 +285,52 @@ quadrantChart
     Prototype Chain: [0.4, 0.3]
 ```
 
-> 💡 **Proffstips**: Båda mönstren har sin plats i modern JavaScript-utveckling. Klasser fungerar bra för tydligt definierade hierarkier, medan komposition lyser när du behöver maximal flexibilitet.
+> 💡 **Proffstips**: Båda mönstren passar i modern JavaScript-utveckling. Klasser fungerar bra för tydligt definierade hierarkier, medan komposition passar utmärkt när du behöver maximal flexibilitet.
 > 
-**När du använder varje tillvägagångssätt:**
-- **Välj** arv när du har tydliga "är-en" relationer (en Hjälte *är-en* Flyttbar objekt)
-- **Välj** komposition när du har "har-en" relationer (en Hjälte *har* rörelseförmågor)
-- **Tänk på** ditt teams preferenser och projektkrav
-- **Kom ihåg** att du kan blanda båda tillvägagångssätten i samma applikation
+**Så här väljer du mellan metoderna:**
+- **Välj** arv när du har tydliga ”är-en”-relationer (en hjälte *är en* rörlig enhet)
+- **välj** komposition när du behöver ”har-en”-relationer (en hjälte *har* rörelseförmåga)
+- **ta hänsyn till** teamets preferenser och projektets krav
+- **kom ihåg** att du kan blanda båda tillvägagångssätten i samma program
 
-### 🔄 **Pedagogisk kontroll**
-**Förståelse för objektorganisation**: Innan vi går vidare till kommunikationsmönster, se till att du kan:
+### 🔄 **Pedagogisk avstämning**
+**Förståelse för objektorganisation**: Innan du går vidare till kommunikationsmönster bör du kunna:
 - ✅ Förklara skillnaden mellan arv och komposition
-- ✅ Identifiera när du ska använda klasser kontra fabriksfunktioner
+- ✅ Avgöra när du ska använda klasser respektive fabriksfunktioner
 - ✅ Förstå hur nyckelordet `super()` fungerar vid arv
-- ✅ Känna igen fördelarna med varje tillvägagångssätt för spelutveckling
+- ✅ Känna igen fördelarna med respektive metod inom spelutveckling
 
-**Snabb Självtest**: Hur skulle du skapa en Flygande Fiende som både kan röra sig och flyga?
-- **Arvsperspektiv**: `class FlyingEnemy extends Movable`
-- **Kompositionsperspektiv**: `{ ...movable, ...flyable, ...gameObject }`
+**Snabbt självtest**: Hur skulle du skapa en flygande fiende som både kan röra sig och flyga?
+- **Arv som tillvägagångssätt**: `class FlyingEnemy extends Movable`
+- **Komposition som tillvägagångssätt**: `{ ...movable, ...flyable, ...gameObject }`
 
-**Verklig koppling**: Dessa mönster finns överallt:
-- **React-komponenter**: Props (komposition) vs klassarv
-- **Spelmotorer**: Entity-component-system använder komposition
+**Koppling till verkligheten**: De här mönstren finns överallt:
+- **React-komponenter**: props (komposition) jämfört med klassarv
+- **Spelmotorer**: Entitetskomponentsystem använder komposition
 - **Mobilappar**: UI-ramverk använder ofta arvshierarkier
 
-## Kommunikationsmönster: Pub/Sub-systemet
+## Kommunikationsmönster: pub/sub-systemet
 
-När applikationer blir komplexa blir hantering av kommunikation mellan komponenter utmanande. Publicera/abonnera-mönstret (pub/sub) löser detta problem med principer liknande radioutsändning – en sändare kan nå flera mottagare utan att veta vem som lyssnar.
+När program blir mer komplexa blir det svårt att hantera kommunikationen mellan komponenter. Publish-subscribe-mönstret (pub/sub) löser problemet med principer som liknar radiosändningar – en sändare kan nå flera mottagare utan att veta vem som lyssnar.
 
-Tänk på vad som händer när en hjälte tar skada: hälsobar uppdateras, ljudeffekter spelas, visuell feedback visas. Istället för att koppla hjälteobjektet direkt till dessa system, tillåter pub/sub att hjälten sänder ett meddelande om "tagit skada". Alla system som behöver reagera kan prenumerera på denna meddelandetyp och reagera därefter.
+Tänk på vad som händer när en hjälte tar skada: hälsomätaren uppdateras, ljudeffekter spelas upp och visuell återkoppling visas. I stället för att koppla hjälteobjektet direkt till de här systemen kan pub/sub låta hjälten sända ut ett meddelande om att den har tagit skada. Alla system som behöver reagera kan prenumerera på den här meddelandetypen och agera därefter.
 
-✅ **Pub/Sub** står för 'publish-subscribe'
+✅ **Pub/Sub** står för ”publish-subscribe”
 
 ```mermaid
 flowchart TD
-    A[Hjälte Tar Skada] --> B[Publicera: HERO_DAMAGED]
-    B --> C[Händelsesystem]
+    A[Hero Takes Damage] --> B[Publish: HERO_DAMAGED]
+    B --> C[Event System]
     
-    C --> D[Hälsobar Prenumerant]
-    C --> E[Ljudsystem Prenumerant]
-    C --> F[Visuella Effekter Prenumerant]
-    C --> G[Prestationssystem Prenumerant]
+    C --> D[Health Bar Subscriber]
+    C --> E[Sound System Subscriber]
+    C --> F[Visual Effects Subscriber]
+    C --> G[Achievement System Subscriber]
     
-    D --> H[Uppdatera Hälsovisning]
-    E --> I[Spela Skadeljud]
-    F --> J[Visa Röd Blixt]
-    G --> K[Kontrollera Överlevnadsprestationer]
+    D --> H[Update Health Display]
+    E --> I[Play Damage Sound]
+    F --> J[Show Red Flash]
+    G --> K[Check Survival Achievements]
     
     style A fill:#ffebee
     style B fill:#e1f5fe
@@ -340,28 +340,29 @@ flowchart TD
     style J fill:#fff3e0
     style K fill:#fff3e0
 ```
+
 ### Förstå pub/sub-arkitekturen
 
-Pub/sub-mönstret håller olika delar av din applikation löst kopplade, vilket betyder att de kan samarbeta utan att vara direkt beroende av varandra. Denna separation gör din kod mer underhållbar, testbar och flexibel för förändringar.
+pub/sub-mönstret håller programmets olika delar löst kopplade, vilket innebär att de kan samarbeta utan att vara direkt beroende av varandra. Den här separationen gör koden enklare att underhålla och testa samt mer flexibel inför förändringar.
 
-**Nyckelaktörerna i pub/sub:**
-- **Meddelanden** – Enkla textetiketter som `'PLAYER_SCORED'` som beskriver vad som hände (plus eventuell extra info)
-- **Publicerare** – De objekt som ropar ut "Något hände!" till alla som lyssnar
-- **Prenumeranter** – De objekt som säger "Jag bryr mig om den händelsen" och reagerar när den händer
-- **Eventsystem** – Mellanhänder som ser till att meddelandena når rätt lyssnare
+**De viktigaste delarna i pub/sub:**
+- **Meddelanden** – Enkla textetiketter som `'PLAYER_SCORED'` beskriver vad som hänt (plus eventuell extra information)
+- **Publicerare** – Objekt som ropar ut ”Något har hänt!” till alla som lyssnar
+- **Prenumeranter** – Objekt som säger ”Jag bryr mig om den händelsen” och reagerar när den inträffar
+- **Händelsesystem** – Mellanhanden som ser till att meddelanden når rätt lyssnare
 
-### Skapa ett eventsystem
+### Bygg ett händelsesystem
 
-Låt oss skapa ett enkelt men kraftfullt eventsystem som demonstrerar dessa koncept:
+Vi skapar ett enkelt men kraftfullt händelsesystem som visar de här koncepten:
 
 ```javascript
-// Steg 1: Skapa EventEmitter-klassen
+// Step 1: Create the EventEmitter class
 class EventEmitter {
   constructor() {
-    this.listeners = {}; // Spara alla händelselyssnare
+    this.listeners = {}; // Store all event listeners
   }
   
-  // Registrera en lyssnare för en specifik meddelandetyp
+  // Register a listener for a specific message type
   on(message, listener) {
     if (!this.listeners[message]) {
       this.listeners[message] = [];
@@ -369,7 +370,7 @@ class EventEmitter {
     this.listeners[message].push(listener);
   }
   
-  // Skicka ett meddelande till alla registrerade lyssnare
+  // Send a message to all registered listeners
   emit(message, payload = null) {
     if (this.listeners[message]) {
       this.listeners[message].forEach(listener => {
@@ -380,37 +381,37 @@ class EventEmitter {
 }
 ```
 
-**Bryter ner vad som händer här:**
-- **Skapar** ett centralt eventhanteringssystem med hjälp av en enkel klass
-- **Sparar** lyssnare i ett objekt organiserat efter meddelandetyp
-- **Registrerar** nya lyssnare med `on()`-metoden
-- **Sänder** meddelanden till alla intresserade lyssnare med `emit()`
-- **Stöder** valfria datapaket för att skicka relevant information
+**Så här går det till:**
+- **skapar** ett centralt system för händelsehantering med en enkel klass
+- **lagrar** lyssnare i ett objekt som är organiserat efter meddelandetyp
+- **registrerar** nya lyssnare med hjälp av metoden `on()` metoden
+- **sänder ut** meddelanden till alla intresserade lyssnare med hjälp av `emit()`
+- **stöder** valfria datanyttolaster för att skicka relevant information
 
-### Sätta ihop allt: Ett praktiskt exempel
+### Sätt ihop allt: ett praktiskt exempel
 
-Okej, låt oss se detta i praktiken! Vi bygger ett enkelt rörelsesystem som visar hur rent och flexibelt pub/sub kan vara:
+Okej, nu ska vi se det här i praktiken! Vi bygger ett enkelt rörelsesystem som visar hur ren och flexibel pub/sub kan vara:
 
 ```javascript
-// Steg 1: Definiera dina meddelandetyper
+// Step 1: Define your message types
 const Messages = {
   HERO_MOVE_LEFT: 'HERO_MOVE_LEFT',
   HERO_MOVE_RIGHT: 'HERO_MOVE_RIGHT',
   ENEMY_SPOTTED: 'ENEMY_SPOTTED'
 };
 
-// Steg 2: Skapa ditt händelsesystem och dina spelobjekt
+// Step 2: Create your event system and game objects
 const eventEmitter = new EventEmitter();
 const hero = createHero(0, 0);
 ```
 
 **Det här gör koden:**
-- **Definierar** ett konstanter-objekt för att undvika stavfel i meddelanden
-- **Skapar** en instans av EventEmitter som hanterar all kommunikation
-- **Initierar** ett hjälteobjekt på startpositionen
+- **definierar** ett konstantobjekt för att undvika stavfel i meddelandenamn
+- **skapar** en händelseemitterare som hanterar all kommunikation
+- **initierar** ett hjälteobjekt vid startpositionen
 
 ```javascript
-// Steg 3: Ställ in händelselyssnare (prenumeranter)
+// Step 3: Set up event listeners (subscribers)
 eventEmitter.on(Messages.HERO_MOVE_LEFT, () => {
   hero.moveTo(hero.x - 5, hero.y);
   console.log(`Hero moved to position: ${hero.x}, ${hero.y}`);
@@ -422,14 +423,14 @@ eventEmitter.on(Messages.HERO_MOVE_RIGHT, () => {
 });
 ```
 
-**I ovanstående har vi:**
-- **Registrerat** eventlyssnare som svarar på rörelse-meddelanden
-- **Uppdaterat** hjältes position baserat på rörelseriktning
-- **Lagt till** konsolloggning för att spåra hjältes positionsändringar
-- **Separera** rörelselogiken från inputhanteringen
+**I exemplet ovan har vi:**
+- **registrerat** händelselyssnare som reagerar på rörelsemeddelanden
+- **uppdaterat** hjältens position utifrån rörelseriktningen
+- **lagt till** konsolloggning för att hålla koll på hur hjältens position ändras
+- **separerat** rörelselogiken från indatahanteringen
 
 ```javascript
-// Steg 4: Koppla tangentbordsinmatning till händelser (publicister)
+// Step 4: Connect keyboard input to events (publishers)
 window.addEventListener('keydown', (event) => {
   switch(event.key) {
     case 'ArrowLeft':
@@ -442,11 +443,11 @@ window.addEventListener('keydown', (event) => {
 });
 ```
 
-**Förstå dessa koncept:**
-- **Kopplar** tangentbordsinput till spelevent utan tajt koppling
-- **Gör det möjligt** för inputs att kommunicera med spelsobjekt indirekt
-- **Tillåter** flera system att reagera på samma knapptryckningar
-- **Gör det enkelt** att ändra knappbindningar eller lägga till nya inputmetoder
+**Att förstå de här koncepten:**
+- **kopplar** tangentbordsinmatning till spelhändelser utan täta beroenden
+- **gör det möjligt** för inmatningssystemet att kommunicera indirekt med spelobjekt
+- **låter** flera system reagera på samma tangentbordshändelser
+- **gör** det enkelt att ändra tangentbindningar eller lägga till nya inmatningsmetoder
 
 ```mermaid
 sequenceDiagram
@@ -457,197 +458,200 @@ sequenceDiagram
     participant SoundSystem
     participant Camera
     
-    User->>Keyboard: Trycker på Vänsterpil
+    User->>Keyboard: Presses ArrowLeft
     Keyboard->>EventEmitter: emit('HERO_MOVE_LEFT')
-    EventEmitter->>Hero: Flytta vänster 5 pixlar
-    EventEmitter->>SoundSystem: Spela fotstegsljud
-    EventEmitter->>Camera: Följ hjälte
+    EventEmitter->>Hero: Move left 5 pixels
+    EventEmitter->>SoundSystem: Play footstep sound
+    EventEmitter->>Camera: Follow hero
     
-    Hero->>Hero: Uppdatera position
-    SoundSystem->>SoundSystem: Spela upp ljud
-    Camera->>Camera: Justera visningsområde
+    Hero->>Hero: Update position
+    SoundSystem->>SoundSystem: Play audio
+    Camera->>Camera: Adjust viewport
 ```
-> 💡 **Proffstips**: Skönheten med detta mönster är flexibiliteten! Du kan enkelt lägga till ljudeffekter, skärm-skakning eller partikeleffekter genom att bara lägga till fler eventlyssnare – ingen ändring i befintlig tangentbords- eller rörelsekod behövs.
+
+> 💡 **Proffstips**: Det fina med det här mönstret är flexibiliteten! Du kan enkelt lägga till ljudeffekter, skärmskakningar eller partikeleffekter genom att bara lägga till fler händelselyssnare – du behöver inte ändra den befintliga tangentbords- eller rörelsekoden.
 > 
-**Det här är varför du kommer att älska detta tillvägagångssätt:**
-- Det blir superlätt att lägga till nya funktioner – bara lyssna på de event du bryr dig om
-- Flera saker kan reagera på samma event utan att störa varandra
-- Testning blir mycket enklare eftersom varje del fungerar självständigt
-- När något går fel vet du exakt var du ska titta
+**Därför kommer du att gilla det här tillvägagångssättet:**
+- Det blir superenkelt att lägga till nya funktioner – lyssna bara efter de händelser du är intresserad av
+- Flera saker kan reagera på samma händelse utan att störa varandra
+- Testningen blir mycket enklare eftersom varje del fungerar oberoende
+- När något går sönder vet du exakt var du ska leta
 
-### Varför pub/sub skalar bra
+### Varför pub/sub kan skalas upp effektivt
 
-Pub/sub-mönstret bibehåller enkelhet när applikationer växer i komplexitet. Oavsett om du hanterar tiotals fiender, dynamiska UI-uppdateringar eller ljussystem, hanterar mönstret ökad skala utan att ändra arkitekturen. Nya funktioner integreras i det befintliga eventsystemet utan att påverka etablerad funktionalitet.
+pub/sub-mönstret förblir enkelt även när program blir mer komplexa. Oavsett om du hanterar dussintals fiender, dynamiska UI-uppdateringar eller ljudsystem klarar mönstret en större omfattning utan arkitekturändringar. Nya funktioner kan integreras i det befintliga händelsesystemet utan att påverka den etablerade funktionaliteten.
 
-> ⚠️ **Vanligt misstag**: Skapa inte för många specifika meddelandetyper tidigt. Börja med breda kategorier och förfina dem när ditt spelbehov blir tydligare.
+> ⚠️ **Vanligt misstag**: Skapa inte för många specifika meddelandetyper för tidigt. Börja med breda kategorier och finslipa dem när spelets behov blir tydligare.
 > 
 **Bästa praxis att följa:**
-- **Gruppera** relaterade meddelanden i logiska kategorier
-- **Använda** beskrivande namn som tydligt visar vad som hände
-- **Hålla** meddelandepayloads enkla och fokuserade
-- **Dokumentera** dina meddelandetyper för samarbete i teamet
+- **gruppera** relaterade meddelanden i logiska kategorier
+- **använd** beskrivande namn som tydligt anger vad som hänt
+- **håll** meddelandenas nyttolaster enkla och fokuserade
+- **dokumentera** dina meddelandetyper för att underlätta samarbetet i teamet
 
-### 🔄 **Pedagogisk kontroll**
-**Förståelse för händelsedriven arkitektur**: Verifiera din förståelse av hela systemet:
-- ✅ Hur förhindrar pub/sub mönstret tajt koppling mellan komponenter?
-- ✅ Varför är det lättare att lägga till nya funktioner med händelsedriven arkitektur?
-- ✅ Vilken roll spelar EventEmitter i kommunikationsflödet?
-- ✅ Hur förhindrar meddelandekonstanter buggar och förbättrar underhållet?
+### 🔄 **Pedagogisk avstämning**
+**Förståelse för händelsestyrd arkitektur**: Kontrollera att du förstår hela systemet:
+- ✅ Hur förhindrar pub/sub-mönstret täta beroenden mellan komponenter?
+- ✅ Varför är det enklare att lägga till nya funktioner med händelsestyrd arkitektur?
+- ✅ Vilken roll har EventEmitter i kommunikationsflödet?
+- ✅ Hur förebygger meddelandekonstanter buggar och gör koden enklare att underhålla?
 
-**Designutmaning**: Hur skulle du hantera dessa spelscenarier med pub/sub?
-1. **Fiende dör**: Uppdatera poäng, spela ljud, skapa power-up, ta bort från skärmen
-2. **Nivå slutförd**: Stoppa musik, visa UI, spara framsteg, ladda nästa nivå
-3. **Power-up insamlad**: Förbättra förmågor, uppdatera UI, spela effekt, starta timer
+**Designutmaning**: Hur skulle du hantera följande spelsituationer med pub/sub?
+1. **En fiende dör**: Uppdatera poängen, spela upp ett ljud, skapa en bonus och ta bort fienden från skärmen
+2. **Nivån är klar**: Stoppa musiken, visa UI, spara framstegen och ladda nästa nivå
+3. **En bonus plockas upp**: Förbättra förmågor, uppdatera UI, spela upp en effekt och starta en timer
 
-**Professionell koppling**: Detta mönster finns i:
-- **Frontend-ramverk**: React/Vue event-system
-- **Backend-tjänster**: Mikroservice-kommunikation
-- **Spelmotorer**: Unitys event-system
-- **Mobilutveckling**: iOS/Android notifikationssystem
+**Koppling till yrkeslivet**: Det här mönstret används i:
+- **Frontend-ramverk**: React/Vues händelsesystem
+- **Backendtjänster**: Kommunikation mellan mikrotjänster
+- **Spelmotorer**: Unitys händelsesystem
+- **Mobilutveckling**: iOS/Androids aviseringssystem
 
 ---
 
-## GitHub Copilot Agent Challenge 🚀
+## GitHub Copilot Agent-utmaning 🚀
 
-Använd Agent-läget för att slutföra följande utmaning:
+Använd Agent-läget för att genomföra följande utmaning:
 
-**Beskrivning:** Skapa ett enkelt spelsystem som använder både arv och pub/sub-mönstret. Du kommer att implementera ett grundläggande spel där olika objekt kan kommunicera genom event utan att känna till varandra direkt.
+**Beskrivning:** Skapa ett enkelt spelobjektsystem med både arv och pub/sub-mönstret. Du implementerar ett enkelt spel där olika objekt kan kommunicera via händelser utan att känna till varandra direkt.
 
-**Uppgift:** Skapa ett JavaScript-spelsystem med följande krav: 1) Skapa en bas-GameObject-klass med x, y-koordinater och en typ-egenskap. 2) Skapa en Hero-klass som ärver från GameObject och kan röra sig. 3) Skapa en Enemy-klass som ärver från GameObject och kan jaga hjälten. 4) Implementera en EventEmitter-klass för pub/sub-mönstret. 5) Sätt upp eventlyssnare så att när hjälten rör sig får närliggande fiender ett 'HERO_MOVED'-event och uppdaterar sin position för att röra sig mot hjälten. Inkludera console.log-utskrifter för att visa kommunikationen mellan objekten.
+**Prompt:** Skapa ett spelsystem i JavaScript med följande krav: 1) Skapa en basklass GameObject med x- och y-koordinater samt en egenskap för typ. 2) Skapa en klass Hero som utökar GameObject och kan röra sig. 3) Skapa en klass Enemy som utökar GameObject och kan jaga hjälten. 4) Implementera en klass EventEmitter för pub/sub-mönstret. 5) Skapa händelselyssnare så att när hjälten rör sig får fiender i närheten en händelse av typen 'HERO_MOVED' och uppdaterar sin position för att röra sig mot hjälten. Lägg till console.log-utskrifter som visar kommunikationen mellan objekten.
 
-Lär dig mer om [agent-läget](https://code.visualstudio.com/blogs/2025/02/24/introducing-copilot-agent-mode) här.
+Läs mer om [Agent-läget](https://code.visualstudio.com/blogs/2025/02/24/introducing-copilot-agent-mode) här.
 
 ## 🚀 Utmaning
-Tänk på hur pub-sub-mönstret kan förbättra spelarkitekturen. Identifiera vilka komponenter som bör sända ut händelser och hur systemet ska reagera. Designa ett spelkoncept och kartlägg kommunikationsmönstren mellan dess komponenter.
 
-## Post-Lecture Quiz
+Fundera på hur pub-sub-mönstret kan förbättra spelarkitekturen. Identifiera vilka komponenter som ska skicka händelser och hur systemet ska reagera. Utforma ett spelkoncept och kartlägg kommunikationsmönstren mellan dess komponenter.
 
-[Post-lecture quiz](https://ff-quizzes.netlify.app/web/quiz/30)
+## Quiz efter lektionen
 
-## Review & Self Study
+[Quiz efter lektionen](https://ff-quizzes.netlify.app/web/quiz/30)
 
-Lär dig mer om Pub/Sub genom att [läsa om det](https://docs.microsoft.com/azure/architecture/patterns/publisher-subscriber/?WT.mc_id=academic-77807-sagibbon).
+## Repetition och självstudier
 
-### ⚡ **Vad du kan göra under de närmaste 5 minuterna**
-- [ ] Öppna ett HTML5-spel online och inspektera dess kod med DevTools
+Lär dig mer om pub-/sub genom att [läsa om det](https://learn.microsoft.com/azure/architecture/patterns/publisher-subscriber/?WT.mc_id=academic-77807-sagibbon).
+
+### ⚡ **Det här kan du göra under de kommande 5 minuterna**
+- [ ] Öppna ett HTML5-spel online och granska koden med DevTools
 - [ ] Skapa ett enkelt HTML5 Canvas-element och rita en grundläggande form
-- [ ] Prova att använda `setInterval` för att skapa en enkel animationsslinga
-- [ ] Utforska Canvas API-dokumentationen och prova en ritmetod
+- [ ] Prova att använda `setInterval` för att skapa en enkel animationsloop
+- [ ] Utforska dokumentationen för Canvas API och prova en ritmetod
 
-### 🎯 **Vad du kan åstadkomma under denna timme**
-- [ ] Avsluta post-lesson quiz och förstå spelutvecklingskoncept
-- [ ] Sätt upp din spelprojektstruktur med HTML, CSS och JavaScript-filer
-- [ ] Skapa en grundläggande spelloop som kontinuerligt uppdaterar och renderar
-- [ ] Rita dina första spelfigurer på canvas
-- [ ] Implementera grundläggande laddning av resurser för bilder och ljud
+### 🎯 **Det här kan du åstadkomma under den här timmen**
+- [ ] Gör quizet efter lektionen och förstå spelutvecklingskoncepten
+- [ ] Skapa en struktur för spelprojektet med HTML-, CSS- och JavaScript-filer
+- [ ] Skapa en grundläggande spelloop som uppdateras och renderas kontinuerligt
+- [ ] Rita dina första spelsprites på canvasen
+- [ ] Implementera grundläggande inläsning av resurser för bilder och ljud
 
-### 📅 **Din veckolånga spelskapande**
-- [ ] Slutför hela rymdspelet med alla planerade funktioner
-- [ ] Lägg till polerade grafik, ljudeffekter och smidiga animationer
-- [ ] Implementera spelstater (startskärm, spelomgång, game over)
-- [ ] Skapa ett poängsystem och spårning av spelarens framsteg
-- [ ] Gör ditt spel responsivt och tillgängligt på olika enheter
-- [ ] Dela ditt spel online och samla feedback från spelare
+### 📅 **Ditt spelprojekt under en vecka**
+- [ ] Färdigställ hela rymdspelet med alla planerade funktioner
+- [ ] Lägg till välpolerad grafik, ljudeffekter och mjuka animationer
+- [ ] Implementera spellägen (startskärm, spel, spelet över)
+- [ ] Skapa ett poängsystem och följ spelarens framsteg
+- [ ] Gör spelet responsivt och tillgängligt på olika enheter
+- [ ] Dela spelet online och samla in feedback från spelare
 
 ### 🌟 **Din månadslånga spelutveckling**
-- [ ] Bygg flera spel som utforskar olika genrer och mekaniker
-- [ ] Lär dig ett spelutvecklingsramverk som Phaser eller Three.js
-- [ ] Bidra till open source-spelutvecklingsprojekt
-- [ ] Bemästra avancerade programmeringsmönster och optimering för spel
-- [ ] Skapa en portfolio som visar dina spelutvecklingsfärdigheter
-- [ ] Mentor andra som är intresserade av spelutveckling och interaktiv media
+- [ ] Bygg flera spel där du utforskar olika genrer och spelmekaniker
+- [ ] Lär dig ett ramverk för spelutveckling, till exempel Phaser eller Three.js
+- [ ] Bidra till projekt med öppen källkod inom spelutveckling
+- [ ] Bemästra avancerade programmeringsmönster för spel och optimering
+- [ ] Skapa en portfolio som visar upp dina färdigheter inom spelutveckling
+- [ ] Vägled andra som är intresserade av spelutveckling och interaktiva medier
 
-## 🎯 Din tidslinje för spelutvecklingsmästerskap
+## 🎯 Tidslinje för att bemästra spelutveckling
 
 ```mermaid
 timeline
-    title Spelarkitekturens inlärningsutveckling
+    title Game Architecture Learning Progression
     
-    section Objektmönster (20 minuter)
-        Kodorganisation: Klassarv
-                         : Kompositionsmönster
-                         : Fabriksfunktioner
-                         : Beteenderblandning
+    section Object Patterns (20 minutes)
+        Code Organization: Class inheritance
+                         : Composition patterns
+                         : Factory functions
+                         : Behavior mixing
         
-    section Kommunikationssystem (25 minuter)
-        Händelsearkitektur: Pub/Sub-implementation
-                          : Meddelandedesign
-                          : Händelseutlösare
-                          : Löst kopplade
+    section Communication Systems (25 minutes)
+        Event Architecture: Pub/Sub implementation
+                          : Message design
+                          : Event emitters
+                          : Loose coupling
         
-    section Spelobjektdesign (30 minuter)
-        Entitiesystem: Egenskapshantering
-                      : Beteendekomposition
-                      : Statushantering
-                      : Livscykelhantering
+    section Game Object Design (30 minutes)
+        Entity Systems: Property management
+                      : Behavior composition
+                      : State handling
+                      : Lifecycle management
         
-    section Arkitekturpattern (35 minuter)
-        Systemdesign: Komponentsystem
-                     : Observatörsmönster
-                     : Kommandomönster
-                     : Tillståndsmaskiner
+    section Architecture Patterns (35 minutes)
+        System Design: Component systems
+                     : Observer pattern
+                     : Command pattern
+                     : State machines
         
-    section Avancerade koncept (45 minuter)
-        Skalbar arkitektur: Prestandaoptimering
-                             : Minneshantering
-                             : Modulär design
-                             : Teststrategier
+    section Advanced Concepts (45 minutes)
+        Scalable Architecture: Performance optimization
+                             : Memory management
+                             : Modular design
+                             : Testing strategies
         
-    section Spelmotor koncept (1 vecka)
-        Professionell utveckling: Scengrafer
-                                 : Resurshantering
-                                 : Renderingspipelines
-                                 : Fysikintegration
+    section Game Engine Concepts (1 week)
+        Professional Development: Scene graphs
+                                 : Asset management
+                                 : Rendering pipelines
+                                 : Physics integration
         
-    section Ramverksmästerskap (2 veckor)
-        Modern spelutveckling: React-spelmönster
-                               : Canvasoptimering
-                               : WebGL-grunder
-                               : PWA-spel
+    section Framework Mastery (2 weeks)
+        Modern Game Development: React game patterns
+                               : Canvas optimization
+                               : WebGL basics
+                               : PWA games
         
-    section Branschpraxis (1 månad)
-        Professionella färdigheter: Teamsamarbete
-                           : Kodgranskningar
-                           : Speldesignmönster
-                           : Prestandaövervakning
+    section Industry Practices (1 month)
+        Professional Skills: Team collaboration
+                           : Code reviews
+                           : Game design patterns
+                           : Performance profiling
 ```
-### 🛠️ Sammanfattning av din spelarkitektur-verktygslåda
 
-Efter att ha genomfört denna lektion har du nu:
-- **Mästerskap i designmönster**: Förståelse för arv kontra kompositionsavvägningar
-- **Händelsedriven arkitektur**: Pub/sub-implementation för skalbar kommunikation
+### 🛠️ Sammanfattning av verktygslådan för spelarkitektur
+
+När du har slutfört den här lektionen har du nu:
+- **Bemästrat designmönster**: Förståelse för avvägningarna mellan arv och komposition
+- **Händelsestyrd arkitektur**: Pub/sub-implementering för skalbar kommunikation
 - **Objektorienterad design**: Klasshierarkier och beteendekomposition
-- **Modern JavaScript**: Factory-funktioner, spridningssyntax och ES6+ mönster
-- **Skalbar Arkitektur**: Lös koppling och modulära designprinciper
-- **Grundläggande spelutveckling**: Entitiesystem och komponentmönster
-- **Professionella mönster**: Industri-standard för kodorganisation
+- **Modern JavaScript**: Fabriksfunktioner, spread-syntax och ES6+-mönster
+- **Skalbar arkitektur**: Principer för lös koppling och modulär design
+- **Grund för spelutveckling**: Entitetssystem och komponentmönster
+- **Professionella mönster**: Branschstandardiserade metoder för kodorganisering
 
-**Verkliga tillämpningar**: Dessa mönster används direkt i:
-- **Frontend-ramverk**: React/Vue komponentarkitektur och tillståndshantering
-- **Backend-tjänster**: Mikrotjänstkommunikation och händelsestyrda system
-- **Mobilutveckling**: iOS/Android apparkitektur och notifieringssystem
+**Tillämpningar i verkligheten**: Dessa mönster är direkt tillämpliga på:
+- **Frontend-ramverk**: React/Vue-komponentarkitektur och tillståndshantering
+- **Backendtjänster**: Mikrotjänstkommunikation och händelsestyrda system
+- **Mobilutveckling**: iOS/Android-apparkitektur och aviseringssystem
 - **Spelmotorer**: Unity, Unreal och webbaserad spelutveckling
-- **Företagsprogramvara**: Event sourcing och distribuerad systemdesign
+- **Företagsprogramvara**: Händelsebaserad lagring och distribuerad systemdesign
 - **API-design**: RESTful-tjänster och realtidskommunikation
 
-**Professionella färdigheter du har fått**: Du kan nu:
-- **Designa** skalbara mjukvaruarkitekturer med beprövade mönster
-- **Implementera** händelsedrivna system som hanterar komplexa interaktioner
-- **Välja** lämpliga kodorganisationsstrategier för olika scenarier
-- **Felsöka** och underhålla lös-kopplade system effektivt
-- **Kommunicera** tekniska beslut med industristandardterminologi
+**Yrkesfärdigheter du har fått**: Nu kan du:
+- **Utforma** skalbara programvaruarkitekturer med beprövade mönster
+- **Implementera** händelsestyrda system som hanterar komplexa interaktioner
+- **Välja** lämpliga strategier för kodorganisering i olika situationer
+- **Felsöka** och effektivt underhålla system med lös koppling
+- **Kommunicera** tekniska beslut med branschstandardiserad terminologi
 
-**Nästa nivå**: Du är redo att implementera dessa mönster i ett riktigt spel, utforska avancerade spelutvecklingsteman eller tillämpa dessa arkitekturkoncept på webbapplikationer!
+**Nästa nivå**: Du är redo att implementera dessa mönster i ett riktigt spel, utforska avancerade ämnen inom spelutveckling eller tillämpa de här arkitekturkoncepten på webbapplikationer!
 
-🌟 **Uppnått mål**: Du har behärskat grundläggande mjukvaruarkitektur-mönster som driver allt från enkla spel till komplexa företagsystem!
+🌟 **Prestation upplåst**: Du har bemästrat grundläggande programvaruarkitekturmönster som ligger till grund för allt från enkla spel till komplexa företagssystem!
 
-## Assignment
+## Uppgift
 
-[Mock up a game](assignment.md)
+[Skapa en skiss av ett spel](assignment.md)
 
 ---
 
 <!-- CO-OP TRANSLATOR DISCLAIMER START -->
 **Ansvarsfriskrivning**:
-Detta dokument har översatts med hjälp av AI-översättningstjänsten [Co-op Translator](https://github.com/Azure/co-op-translator). Även om vi strävar efter noggrannhet, vänligen observera att automatiska översättningar kan innehålla fel eller brister. Det ursprungliga dokumentet på dess ursprungsspråk bör betraktas som den auktoritativa källan. För kritisk information rekommenderas professionell mänsklig översättning. Vi ansvarar inte för några missförstånd eller feltolkningar som uppstår vid användning av denna översättning.
+Detta dokument har översatts med hjälp av AI-översättningstjänsten [Co-op Translator](https://github.com/Azure/co-op-translator). Även om vi strävar efter noggrannhet, var vänlig notera att automatiska översättningar kan innehålla fel eller brister. Det ursprungliga dokumentet på dess modersmål bör betraktas som den auktoritativa källan. För kritisk information rekommenderas professionell mänsklig översättning. Vi ansvarar inte för några missförstånd eller feltolkningar som uppstår till följd av användningen av denna översättning.
 <!-- CO-OP TRANSLATOR DISCLAIMER END -->

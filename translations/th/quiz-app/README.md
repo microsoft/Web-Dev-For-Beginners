@@ -1,13 +1,14 @@
 # แอปแบบทดสอบ
 
-แบบทดสอบเหล่านี้เป็นแบบทดสอบก่อนและหลังการบรรยายสำหรับหลักสูตรวิทยาศาสตร์ข้อมูลที่ https://aka.ms/webdev-beginners
+แบบทดสอบเหล่านี้เป็นแบบทดสอบก่อนและหลังการบรรยายสำหรับหลักสูตรการพัฒนาเว็บที่ https://aka.ms/webdev-beginners
 
 ## การเพิ่มชุดแบบทดสอบที่แปลแล้ว
 
-เพิ่มการแปลแบบทดสอบโดยการสร้างโครงสร้างแบบทดสอบที่ตรงกันในโฟลเดอร์ `assets/translations` แบบทดสอบต้นฉบับอยู่ใน `assets/translations/en` แบบทดสอบถูกแบ่งออกเป็นหลายกลุ่ม อย่าลือตรวจสอบให้แน่ใจว่าการจัดลำดับตัวเลขตรงกับส่วนของแบบทดสอบที่เหมาะสม หลักสูตรนี้มีแบบทดสอบทั้งหมด 40 ชุด โดยเริ่มนับจาก 0
+เพิ่มคำแปลแบบทดสอบโดยสร้างโครงสร้างแบบทดสอบที่ตรงกันในโฟลเดอร์ `src/assets/locales` โฟลเดอร์ แบบทดสอบต้นฉบับอยู่ใน `src/assets/locales/en.json`. แบบทดสอบแบ่งออกเป็นหลายกลุ่ม โปรดตรวจสอบให้แน่ใจว่าหมายเลขตรงกับส่วนแบบทดสอบที่ถูกต้อง หลักสูตรนี้มีแบบทดสอบทั้งหมด 48 ชุด เริ่มหมายเลขจาก 1 และแต่ละชุดมีคำถาม 3 ข้อพอดี โดยมีคำตอบที่ถูกต้องข้อเดียว
 
+  
 <details>
-<summary>นี่คือตัวอย่างโครงสร้างไฟล์การแปล:</summary>
+<summary>รูปแบบของไฟล์คำแปลมีดังนี้:</summary>
 
 ```
 [
@@ -25,11 +26,11 @@
                         "answerOptions": [
                             {
                                 "answerText": "Option 1 title",
-                                "isCorrect": true
+                                "isCorrect": "true"
                             },
                             {
                                 "answerText": "Option 2 title",
-                                "isCorrect": false
+                                "isCorrect": "false"
                             }
                         ]
                     }
@@ -41,141 +42,122 @@
 ```
 </details>
 
-หลังจากแก้ไขการแปลแล้ว ให้แก้ไขไฟล์ index.js ในโฟลเดอร์การแปลเพื่อ import ไฟล์ทั้งหมดตามรูปแบบใน `en`
+> เขียน `isCorrect` เป็นสตริง `"true"` หรือ `"false"`, ดังตัวอย่าง `en.json`. `"true"`.
 
-แก้ไขไฟล์ `index.js` ใน `assets/translations` เพื่อ import ไฟล์แปลใหม่ 
+ตั้งชื่อไฟล์ตามภาษาของเบราว์เซอร์ (เช่น `fr.json` หรือ `pt-BR.json`). [ตัวโหลด locale](../../../quiz-app/src/assets/locales/index.js) จะค้นหาไฟล์ JSON ในเวลาสร้างบิลด์ โดยจะดาวน์โหลดเฉพาะไฟล์ที่ตรงกัน โดยค้นหาจากแท็กภาษาฉบับเต็มก่อน จากนั้นจึงค้นหาภาษา และสุดท้ายจะใช้ภาษาอังกฤษเป็นค่าเริ่มต้น ข้อความแบบทดสอบภาษาเปอร์เซียอ่านจากขวาไปซ้าย ส่วนการนำทางภาษาอังกฤษยังคงใช้ทิศทางของตัวเอง
 
-ตัวอย่างเช่น หาก JSON การแปลของคุณอยู่ใน `ex.json` ให้ตั้งค่า 'ex' เป็นคีย์ localization จากนั้นเพิ่มเข้าไปตามตัวอย่างด้านล่างเพื่อ import
+## เรียกใช้แอปแบบทดสอบในเครื่อง
 
-<details>
-<summary>index.js</summary>
+### ข้อกำหนดเบื้องต้น
 
-```
-import ex from "./ex.json";
-
-// if 'ex' is localization key then enter it like so in `messages` to expose it 
-
-const messages = {
-  ex: ex[0],
-};
-
-export default messages;
-```
-
-</details>
-
-## รันแอปแบบทดสอบในเครื่อง
-
-### สิ่งที่ต้องมี
-
-- บัญชี GitHub
-- [Node.js และ Git](https://nodejs.org/)
+- [Node.js](https://nodejs.org/) 26 (รุ่น Active LTS ปัจจุบัน) หรือใหม่กว่า และ [Git](https://git-scm.com/)
 
 ### การติดตั้งและตั้งค่า
 
-1. สร้าง repository จาก [template](https://github.com/new?template_name=Web-Dev-For-Beginners&template_owner=microsoft) 
-
-1. Clone repository ใหม่ของคุณ และไปที่โฟลเดอร์ quiz-app
+1. จากรูทของสำเนาหลักสูตรที่ checkout ไว้ ให้ไปยังแอปแบบทดสอบ:
 
    ```bash
-   git clone https://github.com/your-github-organization/repo-name
-   cd repo-name/quiz-app
+   cd quiz-app
    ```
 
-1. ติดตั้ง npm packages และ dependencies
+1. ติดตั้งแพ็กเกจ npm และ dependencies
 
    ```bash
-   npm install
+   npm ci
    ```
 
-### สร้างแอป
+### สร้างบิลด์แอป
 
-1. เพื่อสร้างโซลูชัน ให้รันคำสั่ง:
+1. หากต้องการสร้างโซลูชัน ให้เรียกใช้:
 
    ```bash
    npm run build
    ```
 
-### เริ่มต้นแอป
+### เริ่มแอป
 
-1. เพื่อรันโซลูชัน ให้รันคำสั่ง:
+1. หากต้องการเรียกใช้โซลูชัน ให้เรียกใช้:
 
     ```bash
     npm run dev
     ```
 
-### [ตัวเลือก] การตรวจสอบโค้ด (Linting)
+### [Optional] การตรวจสอบ Lint
 
-1. เพื่อให้แน่ใจว่าโค้ดได้รับการตรวจสอบ ให้รันคำสั่ง:
+1. เพื่อให้แน่ใจว่าโค้ดผ่าน lint ให้เรียกใช้:
 
     ```bash
     npm run lint
     ```
 
-## การปรับใช้แอปแบบทดสอบไปยัง Azure 
+## ปรับใช้แอปแบบทดสอบไปยัง Azure 
 
-### สิ่งที่ต้องมี
-- การสมัครสมาชิก Azure สามารถสมัครได้ฟรี [ที่นี่](https://aka.ms/azure-free)
+### ข้อกำหนดเบื้องต้น
+- การสมัครใช้งาน Azure สมัครใช้งานได้ฟรี [ที่นี่](https://aka.ms/azure-free).
 
-    _ประมาณการค่าใช้จ่ายในการปรับใช้แอปแบบทดสอบนี้: ฟรี_
+    _ค่าใช้จ่ายโดยประมาณในการปรับใช้แอปแบบทดสอบนี้: ฟรี_
 
-[![Deploy to Azure](https://aka.ms/deploytoazurebutton)](https://portal.azure.com/#create/Microsoft.StaticApp)
+[![ปรับใช้ไปยัง Azure](https://aka.ms/deploytoazurebutton)](https://portal.azure.com/#create/Microsoft.StaticApp)
 
-เมื่อคุณลงชื่อเข้าใช้ Azure ผ่านลิงก์ด้านบนแล้ว ให้เลือก subscription และ resource group จากนั้น:
+เมื่อลงชื่อเข้าใช้ Azure ผ่านลิงก์ด้านบนแล้ว ให้เลือกการสมัครใช้งานและกลุ่มทรัพยากร จากนั้น:
 
-- รายละเอียด Static Web App: ระบุชื่อและเลือกแผนการโฮสต์
-- การเข้าสู่ระบบ GitHub: ตั้งค่าแหล่งที่มาของการปรับใช้เป็น GitHub จากนั้นเข้าสู่ระบบและกรอกข้อมูลที่จำเป็นในฟอร์ม:
-    - *Organization* – เลือกองค์กรของคุณ
-    - *Repository* – เลือก repository หลักสูตร Web Dev for Beginners 
-    - *Branch* - เลือก branch (main) 
-- Build Presets: Azure Static Web Apps ใช้อัลกอริทึมเพื่อตรวจจับ framework ที่ใช้ในแอปพลิเคชันของคุณ
-    - *App location* - ./quiz-app
-    - *Api location* -
-    - *Output location* - dist
+- รายละเอียด Static Web App: ระบุชื่อและเลือกแผนโฮสติ้ง
+- เข้าสู่ระบบ GitHub: ตั้งค่าแหล่งที่มาสำหรับการปรับใช้เป็น GitHub จากนั้นเข้าสู่ระบบและกรอกข้อมูลที่จำเป็นในแบบฟอร์ม:
+    - *องค์กร* – เลือกองค์กรของคุณ
+    - *ที่เก็บ* – เลือกที่เก็บหลักสูตร Web Dev for Beginners 
+    - *สาขา* - เลือกสาขา (main) 
+- ค่าที่ตั้งไว้ล่วงหน้าสำหรับบิลด์: Azure Static Web Apps ใช้อัลกอริทึมตรวจจับเพื่อระบุเฟรมเวิร์กที่ใช้ในแอปพลิเคชันของคุณ 
+    - *ตำแหน่งแอป* - ./quiz-app
+    - *ตำแหน่ง Api* -
+    - *ตำแหน่งเอาต์พุต* - dist
 - การปรับใช้: คลิก 'Review + Create' จากนั้นคลิก 'Create'
 
-    เมื่อการปรับใช้เสร็จสิ้น ไฟล์ workflow จะถูกสร้างในไดเรกทอรี *.github* ของ repository ของคุณ ไฟล์ workflow นี้มีคำแนะนำเกี่ยวกับเหตุการณ์ที่จะกระตุ้นการปรับใช้แอปใหม่ไปยัง Azure เช่น _การ **push** บน branch **main**_ เป็นต้น
+    เมื่อนำไปใช้แล้ว จะมีการสร้างไฟล์เวิร์กโฟลว์ในไดเรกทอรี *.github* ของที่เก็บของคุณ ไฟล์เวิร์กโฟลว์นี้มีคำแนะนำเกี่ยวกับเหตุการณ์ที่จะทริกเกอร์การปรับใช้แอปไปยัง Azure อีกครั้ง เช่น _การ **push** บนสาขา **main**_ เป็นต้น
 
     <details>
-    <summary>ตัวอย่างไฟล์ Workflow</summary>
-    นี่คือตัวอย่างไฟล์ workflow ของ GitHub Actions:
+    <summary>ตัวอย่างไฟล์เวิร์กโฟลว์</summary>
+
+    นี่คือตัวอย่างลักษณะที่ไฟล์เวิร์กโฟลว์ GitHub Actions อาจมี Azure จะสร้างไฟล์จริง ดังนั้นชื่อและเวอร์ชันอาจแตกต่างกัน
+
+    ```yaml
     name: Azure Static Web Apps CI/CD
 
-    ```
     on:
-    push:
+      push:
         branches:
-        - main
-    pull_request:
+          - main
+      pull_request:
         types: [opened, synchronize, reopened, closed]
         branches:
-        - main
+          - main
 
     jobs:
-    build_and_deploy_job:
+      build_and_deploy_job:
         runs-on: ubuntu-latest
         name: Build and Deploy Job
         steps:
-        - uses: actions/checkout@v2
-        - name: Build And Deploy
+          - uses: actions/checkout@v7
+          - name: Build And Deploy
             id: builddeploy
             uses: Azure/static-web-apps-deploy@v1
             with:
-            azure_static_web_apps_api_token: ${{ secrets.AZURE_STATIC_WEB_APPS_API_TOKEN }}
-            repo_token: ${{ secrets.GITHUB_TOKEN }}
-            action: "upload"
-            app_location: "quiz-app" # App source code path
-            api_location: ""API source code path optional
-            output_location: "dist" #Built app content directory - optional
+              azure_static_web_apps_api_token: ${{ secrets.AZURE_STATIC_WEB_APPS_API_TOKEN }}
+              repo_token: ${{ secrets.GITHUB_TOKEN }}
+              action: "upload"
+              app_location: "quiz-app" # App source code path
+              api_location: "" # API source code path - optional
+              output_location: "dist" # Built app content directory - optional
     ```
 
     </details>
 
-- หลังการปรับใช้: หลังจากการปรับใช้เสร็จสิ้น คลิก 'Go to Deployment' จากนั้นคลิก 'View app in browser'
+- หลังการปรับใช้: เมื่อการปรับใช้เสร็จสมบูรณ์ ให้คลิก 'Go to Deployment' จากนั้นคลิก 'View app in browser'
 
-เมื่อ GitHub Action (workflow) ของคุณทำงานสำเร็จ ให้รีเฟรชหน้าเว็บสดเพื่อดูแอปพลิเคชันของคุณ
+เมื่อ GitHub Action ของคุณ (เวิร์กโฟลว์) ทำงานสำเร็จแล้ว ให้รีเฟรชหน้าเว็บจริงเพื่อดูแอปพลิเคชันของคุณ
 
 ---
 
-**ข้อจำกัดความรับผิดชอบ**:  
-เอกสารนี้ได้รับการแปลโดยใช้บริการแปลภาษา AI [Co-op Translator](https://github.com/Azure/co-op-translator) แม้ว่าเราจะพยายามให้การแปลมีความถูกต้องมากที่สุด แต่โปรดทราบว่าการแปลโดยอัตโนมัติอาจมีข้อผิดพลาดหรือความไม่ถูกต้อง เอกสารต้นฉบับในภาษาดั้งเดิมควรถือเป็นแหล่งข้อมูลที่เชื่อถือได้ สำหรับข้อมูลที่สำคัญ ขอแนะนำให้ใช้บริการแปลภาษาจากผู้เชี่ยวชาญ เราไม่รับผิดชอบต่อความเข้าใจผิดหรือการตีความที่ผิดพลาดซึ่งเกิดจากการใช้การแปลนี้
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**ปฏิเสธความรับผิดชอบ**:
+เอกสารนี้ได้รับการแปลโดยใช้บริการแปลภาษา AI [Co-op Translator](https://github.com/Azure/co-op-translator) ขณะที่เราพยายามให้ความถูกต้อง โปรดทราบว่าการแปลโดยอัตโนมัติอาจมีข้อผิดพลาดหรือความไม่ถูกต้อง เอกสารต้นฉบับในภาษาต้นทางควรถูกพิจารณาเป็นแหล่งข้อมูลที่เชื่อถือได้ สำหรับข้อมูลที่สำคัญ แนะนำให้ใช้การแปลโดยมนุษย์มืออาชีพ เราไม่รับผิดชอบต่อความเข้าใจผิดหรือการตีความที่ผิดพลาดที่เกิดขึ้นจากการใช้การแปลนี้
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

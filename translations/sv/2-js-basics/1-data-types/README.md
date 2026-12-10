@@ -1,36 +1,37 @@
-# JavaScript Basics: Datatyper
+# JavaScript-grunder: Datatyper
 
-![JavaScript Basics - Data types](../../../../translated_images/sv/webdev101-js-datatypes.4cc470179730702c.webp)
-> Sketchnote av [Tomomi Imura](https://twitter.com/girlie_mac)
+![JavaScript-grunder – datatyper](../../../../translated_images/sv/webdev101-js-datatypes.4cc470179730702c.webp)
+> Skissanteckning av [Tomomi Imura](https://twitter.com/girlie_mac)
 
 ```mermaid
 journey
-    title Din JavaScript-datatypäventyr
-    section Grundläggande
-      Variabler & Konstanter: 5: You
-      Deklarationssyntax: 4: You
-      Tilldelningskoncept: 5: You
-    section Kärn-typer
-      Tal & Matematik: 4: You
-      Strängar & Text: 5: You
-      Booleska & Logik: 4: You
-    section Tillämpa kunskap
-      Typomvandling: 4: You
-      Verkliga exempel: 5: You
-      Bästa praxis: 5: You
+    title Your JavaScript Data Types Adventure
+    section Foundation
+      Variables & Constants: 5: You
+      Declaration Syntax: 4: You
+      Assignment Concepts: 5: You
+    section Core Types
+      Numbers & Math: 4: You
+      Strings & Text: 5: You
+      Booleans & Logic: 4: You
+    section Apply Knowledge
+      Type Conversion: 4: You
+      Real-world Examples: 5: You
+      Best Practices: 5: You
 ```
-Datatyper är ett av de grundläggande begreppen i JavaScript som du kommer att stöta på i varje program du skriver. Tänk på datatyper som det arkivsystem som användes av de gamla bibliotekarierna i Alexandria – de hade specifika platser för rullar som innehöll poesi, matematik och historiska anteckningar. JavaScript organiserar information på ett liknande sätt med olika kategorier för olika typer av data.
 
-I denna lektion ska vi utforska kärndatatyperna som får JavaScript att fungera. Du kommer att lära dig hur man hanterar siffror, text, sant/falskt-värden och förstå varför det är viktigt att välja rätt typ för dina program. Dessa koncept kan verka abstrakta till en början, men med övning kommer de att bli andra natur.
+Datatyper är ett av de grundläggande begreppen i JavaScript och förekommer i varje program du skriver. Tänk på datatyper som det arkiveringssystem som forntida bibliotekarier i Alexandria använde – de hade särskilda platser för skriftrullar med poesi, matematik och historiska dokument. JavaScript organiserar information på ett liknande sätt, med olika kategorier för olika slags data.
 
-Att förstå datatyper kommer att göra allt annat i JavaScript mycket tydligare. Precis som arkitekter behöver förstå olika byggmaterial innan de bygger en katedral, kommer dessa grunder att stödja allt du bygger framöver.
+I den här lektionen utforskar vi de grundläggande datatyperna som får JavaScript att fungera. Du lär dig hantera tal, text och sant/falskt-värden samt förstå varför det är viktigt att välja rätt typ för dina program. Begreppen kan verka abstrakta till en början, men med övning blir de naturliga.
 
-## Förföreläsningsquiz
-[Förföreläsningsquiz](https://ff-quizzes.netlify.app/web/)
+Att förstå datatyper gör allt annat i JavaScript mycket tydligare. Precis som arkitekter behöver förstå olika byggmaterial innan de bygger en katedral, kommer dessa grunder att stödja allt du bygger framöver.
 
-Den här lektionen täcker grunderna i JavaScript, språket som möjliggör interaktivitet på webben.
+## Test före lektionen
+[Test före lektionen](https://ff-quizzes.netlify.app/web/quiz/7)
 
-> Du kan ta denna lektion på [Microsoft Learn](https://docs.microsoft.com/learn/modules/web-development-101-variables/?WT.mc_id=academic-77807-sagibbon)!
+Den här lektionen behandlar grunderna i JavaScript, språket som gör webben interaktiv.
+
+> Du kan gå den här lektionen på [Microsoft Learn](https://learn.microsoft.com/training/modules/web-development-101-variables/?WT.mc_id=academic-77807-sagibbon)!
 
 [![Variabler](https://img.youtube.com/vi/JNIXfGiDWM8/0.jpg)](https://youtube.com/watch?v=JNIXfGiDWM8 "Variables in JavaScript")
 
@@ -38,11 +39,11 @@ Den här lektionen täcker grunderna i JavaScript, språket som möjliggör inte
 
 > 🎥 Klicka på bilderna ovan för videor om variabler och datatyper
 
-Låt oss börja med variabler och datatyperna som fyller dem!
+Låt oss börja med variabler och de datatyper som de kan innehålla!
 
 ```mermaid
 mindmap
-  root((JavaScript-data))
+  root((JavaScript Data))
     Variables
       let myVar
       const PI = 3.14
@@ -53,38 +54,39 @@ mindmap
         3.14
         -5
       string
-        "Hej"
-        'Värld'
-        `Mall`
+        "Hello"
+        'World'
+        `Template`
       boolean
-        sant
-        falskt
+        true
+        false
       undefined
       null
     Operations
       Arithmetic
         + - * / %
       String Methods
-        sammanfogning
-        mallsträngar
+        concatenation
+        template literals
       Type Conversion
         implicit
         explicit
 ```
+
 ## Variabler
 
-Variabler är grundläggande byggstenar i programmering. Som de märkta burkar som medeltida alkemister använde för att förvara olika substanser, låter variabler dig lagra information och ge den ett beskrivande namn så att du kan referera till den senare. Behöver du komma ihåg någons ålder? Spara det i en variabel som heter `age`. Vill du hålla koll på en användares namn? Spara det i en variabel som heter `userName`.
+Variabler är grundläggande byggstenar inom programmering. Precis som de märkta burkar som medeltida alkemister använde för att förvara olika ämnen låter variabler dig lagra information och ge den ett beskrivande namn så att du kan hänvisa till den senare. Behöver du komma ihåg någons ålder? Lagra den i en variabel som heter `age`. Vill du hålla reda på en användares namn? Lagra det i en variabel som heter `userName`.
 
-Vi kommer att fokusera på det moderna sättet att skapa variabler i JavaScript. De tekniker du lär dig här representerar år av språkutveckling och bästa praxis utvecklad av programmeringsgemenskapen.
+Vi fokuserar på det moderna sättet att skapa variabler i JavaScript. Teknikerna du lär dig här är resultatet av åratal av språkutveckling och bästa praxis som utvecklats av programmeringsgemenskapen.
 
-Att skapa och **deklarera** en variabel har följande syntax **[keyword] [name]**. Det består av två delar:
+Att skapa och **deklarera** en variabel har följande syntax **[keyword] [name]**. Den består av två delar:
 
-- **Nyckelord**. Använd `let` för variabler som kan förändras, eller `const` för värden som förblir oförändrade.
+- **Nyckelord**. Använd `let` för variabler som kan ändras, eller `const` för värden som förblir desamma.
 - **Variabelnamnet**, detta är ett beskrivande namn som du själv väljer.
 
-✅ Nyckelordet `let` introducerades i ES6 och ger din variabel så kallad _block scope_. Det rekommenderas att du använder `let` eller `const` istället för det äldre nyckelordet `var`. Vi kommer att gå igenom block scope mer ingående i senare delar.
+✅ Nyckelordet `let` infördes i ES6 och ger din variabel ett så kallat _blockscope_. Det rekommenderas att du använder `let` eller `const` i stället för det äldre nyckelordet `var` . Vi kommer att gå djupare in på blockscope i kommande avsnitt.
 
-### Uppgift - arbeta med variabler
+### Uppgift – arbeta med variabler
 
 1. **Deklarera en variabel**. Låt oss börja med att skapa vår första variabel:
 
@@ -92,150 +94,151 @@ Att skapa och **deklarera** en variabel har följande syntax **[keyword] [name]*
     let myVariable;
     ```
 
-   **Det här innebär:**
-   - Det talar om för JavaScript att skapa en lagringsplats kallad `myVariable`
-   - JavaScript allokerar minnesutrymme för denna variabel
+   **Vad detta åstadkommer:**
+   - Detta säger åt JavaScript att skapa en lagringsplats som heter `myVariable`
+   - JavaScript tilldelar utrymme i minnet för den här variabeln
    - Variabeln har för närvarande inget värde (undefined)
 
-2. **Ge den ett värde**. Nu lägger vi in något i vår variabel:
+2. **Ge den ett värde**. Nu lägger vi något i vår variabel:
 
     ```javascript
     myVariable = 123;
     ```
 
-   **Hur tilldelning fungerar:**
-   - Operatören `=` tilldelar värdet 123 till vår variabel
-   - Variabeln innehåller nu detta värde istället för att vara undefined
-   - Du kan referera till detta värde i hela din kod med `myVariable`
+   **Så fungerar tilldelning:**
+   - Operatorn `=` tilldelar värdet 123 till vår variabel
+   - Variabeln innehåller nu detta värde i stället för att vara undefined
+   - Du kan hänvisa till detta värde i hela din kod med hjälp av `myVariable`
 
-   > Notera: användningen av `=` i denna lektion betyder att vi använder en "tilldelningsoperator" för att sätta ett värde till en variabel. Det betyder inte likhet.
+   > Observera: användningen av `=` i den här lektionen innebär att vi använder en tilldelningsoperator för att ge en variabel ett värde. Den anger inte likhet.
 
-3. **Gör det smartare**. Faktiskt, låt oss kombinera dessa två steg:
+3. **Gör det på ett smart sätt**. Låt oss faktiskt kombinera de två stegen:
 
     ```javascript
     let myVariable = 123;
     ```
 
-    **Detta tillvägagångssätt är mer effektivt:**
-    - Du deklarerar variabeln och tilldelar värde i ett uttalande
+    **Detta tillvägagångssätt är effektivare:**
+    - Du deklarerar variabeln och tilldelar ett värde i en och samma sats
     - Detta är standardpraxis bland utvecklare
-    - Det minskar kodlängden samtidigt som tydligheten bibehålls
+    - Det förkortar koden utan att göra den mindre tydlig
 
-4. **Byt dig**. Tänk om vi vill lagra ett annat nummer?
+4. **Ändra dig**. Vad händer om vi vill lagra ett annat tal?
 
    ```javascript
    myVariable = 321;
    ```
 
-   **Förstå tilldelning på nytt:**
-   - Variabeln innehåller nu 321 istället för 123
+   **Förstå omtilldelning:**
+   - Variabeln innehåller nu 321 i stället för 123
    - Det tidigare värdet ersätts – variabler lagrar bara ett värde åt gången
-   - Denna muterbarhet är en nyckelkaraktäristik för variabler deklarerade med `let`
+   - Denna föränderlighet är det viktigaste kännetecknet för variabler som deklareras med `let`
 
-   ✅ Testa! Du kan skriva JavaScript direkt i din webbläsare. Öppna en webbläsare och gå till Utvecklarverktyg. I konsolen finns en prompt; skriv `let myVariable = 123`, tryck enter, skriv sedan `myVariable`. Vad händer? Notera, du lär dig mer om dessa begrepp i kommande lektioner.
+   ✅ Prova själv! Du kan skriva JavaScript direkt i webbläsaren. Öppna ett webbläsarfönster och gå till utvecklarverktygen. I konsolen finns en inmatningsrad; skriv `let myVariable = 123`, tryck på Retur och skriv sedan `myVariable`. Vad händer? Observera att du kommer att lära dig mer om dessa begrepp i kommande lektioner.
 
-### 🧠 **Variabler Kontroll: Bekvämlighet**
+### 🧠 **Kunskapskontroll: Bli bekväm med variabler**
 
-**Låt oss se hur du känner inför variabler:**
-- Kan du förklara skillnaden mellan att deklarera och tilldela en variabel?
+**Låt oss se hur väl du förstår variabler:**
+- Kan du förklara skillnaden mellan att deklarera och att tilldela en variabel?
 - Vad händer om du försöker använda en variabel innan du deklarerar den?
-- När skulle du välja `let` framför `const` för en variabel?
+- När skulle du välja `let` i stället för `const` för en variabel?
 
 ```mermaid
 stateDiagram-v2
-    [*] --> Declared: låt minVar
-    Declared --> Assigned: minVar = 123
-    Assigned --> Reassigned: minVar = 456
-    Assigned --> [*]: Variabel klar!
-    Reassigned --> [*]: Uppdaterat värde
+    [*] --> Declared: let myVar
+    Declared --> Assigned: myVar = 123
+    Assigned --> Reassigned: myVar = 456
+    Assigned --> [*]: Variable ready!
+    Reassigned --> [*]: Updated value
     
     note right of Declared
-        Variabel finns men
-        har inget värde (undefined)
+        Variable exists but
+        has no value (undefined)
     end note
     
     note right of Assigned
-        Variabel innehåller
-        värdet 123
+        Variable contains
+        the value 123
     end note
 ```
-> **Snabbtips**: Tänk på variabler som märkta förvaringslådor. Du skapar lådan (`let`), lägger något i den (`=`), och kan senare byta innehåll om det behövs!
+
+> **Snabbtips**: Tänk på variabler som märkta förvaringslådor. Du skapar lådan (`let`), lägger något i den (`=`)och kan senare byta ut innehållet vid behov!
 
 ## Konstanter
 
-Ibland behöver du lagra information som aldrig ska ändras under programmets körning. Tänk på konstanter som de matematiska principer som Euklides fastställde i det antika Grekland – när de bevisades och dokumenterades förblev de fasta för all framtid.
+Ibland behöver du lagra information som aldrig ska ändras under programmets körning. Tänk på konstanter som de matematiska principer som Euklides fastställde i antikens Grekland – när de väl hade bevisats och dokumenterats förblev de oförändrade för framtida bruk.
 
-Konstanter fungerar liknande variabler, men med en viktig begränsning: när du tilldelar deras värde kan det inte ändras. Denna oföränderlighet hjälper till att förhindra oavsiktliga modifieringar av kritiska värden i ditt program.
+Konstanter fungerar ungefär som variabler, men med en viktig begränsning: när du väl har tilldelat dem ett värde kan det inte ändras. Denna oföränderlighet hjälper till att förhindra oavsiktliga ändringar av viktiga värden i ditt program.
 
-Deklaration och initialisering av en konstant följer samma koncept som en variabel, med undantag av nyckelordet `const`. Konstanter deklareras vanligtvis med stora bokstäver.
+Deklaration och initiering av en konstant följer samma principer som för en variabel, med undantag för nyckelordet `const` . Konstanter deklareras vanligtvis med enbart versaler.
 
 ```javascript
 const MY_VARIABLE = 123;
 ```
 
-**Här är vad denna kod gör:**
-- **Skapar** en konstant som heter `MY_VARIABLE` med värdet 123
-- **Använder** versaler som namngivningskonvention för konstanter
+**Det här gör koden:**
+- **Skapar** en konstant med namnet `MY_VARIABLE` och värdet 123
+- **Använder** namngivningskonventionen med versaler för konstanter
 - **Förhindrar** framtida ändringar av detta värde
 
-Konstanter har två huvudsakliga regler:
+Konstanter har två huvudregler:
 
-- **Du måste ge dem ett värde direkt** – inga tomma konstanter tillåts!
-- **Du kan aldrig ändra detta värde** – JavaScript kastar ett fel om du försöker. Låt oss se vad jag menar:
+- **Du måste ge dem ett värde direkt** – tomma konstanter är inte tillåtna!
+- **Du kan aldrig ändra det värdet** – JavaScript ger ett fel om du försöker. Låt oss se vad jag menar:
 
-   **Enkelt värde** - Följande är INTE tillåtet:
+   **Enkelt värde** – Följande är INTE tillåtet:
    
       ```javascript
       const PI = 3;
-      PI = 4; // inte tillåtet
+      PI = 4; // not allowed
       ```
 
-   **Vad du behöver minnas:**
-   - **Försök** att tilldela om en konstant kommer att orsaka ett fel
+   **Vad du behöver komma ihåg:**
+   - **Försök** att tilldela en konstant ett nytt värde orsakar ett fel
    - **Skyddar** viktiga värden från oavsiktliga ändringar
-   - **Säkerställer** att värdet förblir konsekvent under hela programmet
+   - **Säkerställer** att värdet förblir detsamma i hela programmet
  
-   **Objektreferens är skyddad** - Följande är INTE tillåtet:
+   **Objektreferensen är skyddad** – Följande är INTE tillåtet:
    
       ```javascript
       const obj = { a: 3 };
-      obj = { b: 5 } // inte tillåtet
+      obj = { b: 5 } // not allowed
       ```
 
-   **Förstå dessa koncept:**
+   **Förstå dessa begrepp:**
    - **Förhindrar** att hela objektet ersätts med ett nytt
    - **Skyddar** referensen till det ursprungliga objektet
-   - **Bibehåller** objektets identitet i minnet
+   - **Bevarar** objektets identitet i minnet
 
-    **Objektets värde är inte skyddat** - Följande ÄR tillåtet:
+    **Object value is not protected** - The following IS allowed:
     
       ```javascript
       const obj = { a: 3 };
-      obj.a = 5;  // tillåtet
+      obj.a = 5;  // allowed
       ```
 
-      **Här är vad som händer:**
-      - **Modifierar** egenskapens värde inuti objektet
-      - **Behåller** samma objekteferens
-      - **Visar** att objektets innehåll kan ändras medan referensen förblir konstant
+      **Breaking down what happens here:**
+      - **Modifies** the property value inside the object
+      - **Keeps** the same object reference
+      - **Demonstrates** that object contents can change while the reference stays constant
 
-   > Notera, en `const` betyder att referensen skyddas från omtilldelning. Värdet är dock inte _oföränderligt_ och kan ändras, särskilt om det är en komplex konstruktion som ett objekt.
+   > Observera att `const` innebär att referensen är skyddad mot omtilldelning. Värdet är dock inte _oföränderligt_ och kan ändras, särskilt om det är en komplex konstruktion som ett objekt.
 
 ## Datatyper
 
-JavaScript organiserar information i olika kategorier kallade datatyper. Detta koncept speglar hur gamla lärda kategoriserade kunskap – Aristoteles skiljde mellan olika typer av resonemang, och visste att logiska principer inte kunde tillämpas på samma sätt för poesi, matematik och naturfilosofi.
+JavaScript organiserar information i olika kategorier som kallas datatyper. Detta påminner om hur forntida lärda kategoriserade kunskap – Aristoteles skilde mellan olika typer av resonemang eftersom han visste att logiska principer inte kunde tillämpas på samma sätt på poesi, matematik och naturfilosofi.
 
-Datatyper är viktiga eftersom olika operationer fungerar med olika typer av information. Precis som du inte kan utföra aritmetik på en persons namn eller alfabetisera en matematisk ekvation, kräver JavaScript rätt datatyp för varje operation. Att förstå detta förebygger fel och gör din kod mer pålitlig.
+Datatyper spelar roll eftersom olika operationer fungerar med olika slags information. Precis som du inte kan räkna med en persons namn eller sortera en matematisk ekvation i alfabetisk ordning kräver JavaScript rätt datatyp för varje operation. Att förstå detta förebygger fel och gör din kod mer tillförlitlig.
 
-Variabler kan lagra många olika typer av värden, som nummer och text. Dessa olika typer av värden kallas för **datatyp**. Datatyper är en viktig del av mjukvaruutveckling eftersom det hjälper utvecklare att fatta beslut om hur koden ska skrivas och hur mjukvaran ska fungera. Dessutom har vissa datatyper unika egenskaper som hjälper till att omvandla eller extrahera ytterligare information i ett värde.
+Variabler kan lagra många olika typer av värden, till exempel tal och text. Dessa olika typer av värden kallas **datatyper**. Datatyper är en viktig del av programvaruutveckling eftersom de hjälper utvecklare att avgöra hur koden ska skrivas och hur programvaran ska köras. Dessutom har vissa datatyper unika egenskaper som hjälper till att omvandla eller utvinna ytterligare information ur ett värde.
 
-✅ Datatyper kallas också för JavaScripts dataprimitiver, eftersom de är de lägsta nivåns datatyper som språket tillhandahåller. Det finns 7 primitiva datatyper: string, number, bigint, boolean, undefined, null och symbol. Ta en minut att föreställa dig vad var och en av dessa primitiva kan representera. Vad är en `zebra`? Hur är det med `0`? `true`?
+✅ Datatyper kallas också primitiva datatyper i JavaScript eftersom de är de datatyper på lägst nivå som språket tillhandahåller. Det finns sju primitiva datatyper: string, number, bigint, boolean, undefined, null och symbol. Ta en stund och föreställ dig vad var och en av dessa primitiva typer kan representera. Vad är `zebra`? Och vad sägs om `0`? `true`?
 
-### Nummer
+### Tal
 
-Nummer är den mest enkla datatypen i JavaScript. Oavsett om du arbetar med heltal som 42, decimaltal som 3.14, eller negativa tal som -5, hanterar JavaScript dem på ett enhetligt sätt.
+Tal är den mest rättframma datatypen i JavaScript. Oavsett om du arbetar med heltal som 42, decimaltal som 3.14 eller negativa tal som -5 hanterar JavaScript dem på samma sätt.
 
-Kommer du ihåg vår variabel från tidigare? Det 123 vi sparade var i själva verket en nummer-datatyp:
+Minns du vår variabel från tidigare? De 123 vi lagrade var faktiskt av datatypen number:
 
 ```javascript
 let myVariable = 123;
@@ -244,17 +247,17 @@ let myVariable = 123;
 **Viktiga egenskaper:**
 - JavaScript känner automatiskt igen numeriska värden
 - Du kan utföra matematiska operationer med dessa variabler
-- Ingen explicit typdeklaration krävs
+- Ingen uttrycklig typdeklaration krävs
 
-Variabler kan lagra alla typer av nummer, inklusive decimaltal eller negativa tal. Nummer kan också användas med aritmetiska operatorer som tas upp i [nästa avsnitt](../../../../2-js-basics/1-data-types).
+Variabler kan lagra alla typer av tal, inklusive decimaltal och negativa tal. Tal kan också användas med aritmetiska operatorer, som behandlas i [nästa avsnitt](#arithmetic-operators).
 
 ```mermaid
 flowchart LR
-    A["🔢 Tal"] --> B["➕ Addition"]
-    A --> C["➖ Subtraktion"]
-    A --> D["✖️ Multiplikation"]
+    A["🔢 Numbers"] --> B["➕ Addition"]
+    A --> C["➖ Subtraction"]
+    A --> D["✖️ Multiplication"]
     A --> E["➗ Division"]
-    A --> F["📊 Rest %"]
+    A --> F["📊 Remainder %"]
     
     B --> B1["1 + 2 = 3"]
     C --> C1["5 - 3 = 2"]
@@ -269,48 +272,50 @@ flowchart LR
     style E fill:#e0f2f1
     style F fill:#fce4ec
 ```
+
 ### Aritmetiska operatorer
 
-Aritmetiska operatorer tillåter dig att utföra matematiska beräkningar i JavaScript. Dessa operatorer följer samma principer som matematiker använt i århundraden – samma symboler som fanns i verk av lärda som Al-Khwarizmi, som utvecklade algebraisk notation.
+Aritmetiska operatorer gör att du kan utföra matematiska beräkningar i JavaScript. Dessa operatorer följer samma principer som matematiker har använt i århundraden – samma symboler som förekom i verk av lärda som Al-Khwarizmi, som utvecklade algebraisk notation.
 
 Operatorerna fungerar som du förväntar dig från traditionell matematik: plus för addition, minus för subtraktion och så vidare.
 
-Det finns flera typer av operatorer att använda vid aritmetiska funktioner, och några listas här:
+Det finns flera typer av operatorer att använda för aritmetiska beräkningar. Några av dem listas här:
 
 | Symbol | Beskrivning                                                              | Exempel                          |
 | ------ | ------------------------------------------------------------------------ | -------------------------------- |
-| `+`    | **Addition**: Beräknar summan av två tal                                 | `1 + 2 //förväntat svar är 3`    |
-| `-`    | **Subtraktion**: Beräknar skillnaden mellan två tal                      | `1 - 2 //förväntat svar är -1`   |
-| `*`    | **Multiplikation**: Beräknar produkten av två tal                        | `1 * 2 //förväntat svar är 2`    |
-| `/`    | **Division**: Beräknar kvoten av två tal                                | `1 / 2 //förväntat svar är 0.5`  |
-| `%`    | **Rest**: Beräknar resten från division av två tal                       | `1 % 2 //förväntat svar är 1`    |
+| `+`    | **Addition**: Beräknar summan av två tal                          | `1 + 2 //expected answer is 3`   |
+| `-`    | **Subtraktion**: Beräknar differensen mellan två tal                | `1 - 2 //expected answer is -1`  |
+| `*`    | **Multiplikation**: Beräknar produkten av två tal                | `1 * 2 //expected answer is 2`   |
+| `/`    | **Division**: Beräknar kvoten av två tal                     | `1 / 2 //expected answer is 0.5` |
+| `%`    | **Rest**: Beräknar resten vid division av två tal | `1 % 2 //expected answer is 1`   |
 
-✅ Testa! Prova en aritmetisk operation i din webbläsares konsol. Blir du förvånad över resultaten?
+✅ Prova själv! Prova en aritmetisk operation i webbläsarens konsol. Blir du förvånad över resultaten?
 
-### 🧮 **Mattekunskap Kontroll: Beräkna med självförtroende**
+### 🧮 **Kunskapskontroll: Räkna med säkerhet**
 
-**Testa din förståelse för aritmetik:**
+**Testa dina kunskaper i aritmetik:**
 - Vad är skillnaden mellan `/` (division) och `%` (rest)?
-- Kan du förutsäga vad `10 % 3` blir? (Tips: det är inte 3.33...)
-- Varför kan restoperatorn vara användbar i programmering?
+- Kan du förutsäga vad `10 % 3` blir? (Ledtråd: det är inte 3,33...)
+- Varför kan restoperatorn vara användbar inom programmering?
 
 ```mermaid
-pie title "JavaScript siffersoperationsanvändning"
+pie title "JavaScript Number Operations Usage"
     "Addition (+)" : 35
-    "Subtraktion (-)" : 20
-    "Multiplikation (*)" : 20
+    "Subtraction (-)" : 20
+    "Multiplication (*)" : 20
     "Division (/)" : 15
-    "Rest (%)" : 10
+    "Remainder (%)" : 10
 ```
-> **Insikt från verkligheten**: Restoperatorn (%) är superanvändbar för att kolla om tal är udda/jämna, skapa mönster eller cykla genom arrayer!
+
+> **Praktisk insikt**: Restoperatorn (%) är mycket användbar för att kontrollera om tal är jämna/udda, skapa mönster eller gå igenom arrayer cykliskt!
 
 ### Strängar
 
-I JavaScript representeras textuell data som strängar. Termen "string" kommer från konceptet att karaktärer är upphängda i sekvens, ungefär som hur skrivare i medeltida kloster kopplade samman bokstäver för att bilda ord och meningar i sina manuskript.
+I JavaScript representeras textdata som strängar. Begreppet sträng kommer från tanken på tecken som är sammanfogade i en följd, ungefär som skrivare i medeltida kloster sammanfogade bokstäver till ord och meningar i sina manuskript.
 
-Strängar är grundläggande för webbdesign. Varje textbit som visas på en webbplats – användarnamn, knappetiketter, felmeddelanden, innehåll – hanteras som strängdata. Att förstå strängar är avgörande för att skapa funktionella användargränssnitt.
+Strängar är grundläggande för webbutveckling. All text som visas på en webbplats – användarnamn, knapptexter, felmeddelanden och innehåll – hanteras som strängdata. Att förstå strängar är avgörande för att skapa fungerande användargränssnitt.
 
-Strängar är uppsättningar av tecken som placeras mellan enkla eller dubbla citationstecken.
+Strängar är grupper av tecken som omges av enkla eller dubbla citattecken.
 
 ```javascript
 'This is a string'
@@ -318,7 +323,7 @@ Strängar är uppsättningar av tecken som placeras mellan enkla eller dubbla ci
 let myString = 'This is a string value stored in a variable';
 ```
 
-**Förstå dessa koncept:**
+**Förstå dessa begrepp:**
 - **Använder** antingen enkla citattecken `'` eller dubbla citattecken `"` för att definiera strängar
 - **Lagrar** textdata som kan innehålla bokstäver, siffror och symboler
 - **Tilldelar** strängvärden till variabler för senare användning
@@ -328,20 +333,20 @@ Kom ihåg att använda citattecken när du skriver en sträng, annars antar Java
 
 ```mermaid
 flowchart TD
-    A["📝 Strängar"] --> B["Enkelfnuttar"]
-    A --> C["Dubbel fnuttar"]
-    A --> D["Malliteral"]
+    A["📝 Strings"] --> B["Single Quotes"]
+    A --> C["Double Quotes"]
+    A --> D["Template Literals"]
     
-    B --> B1["'Hej Världen'"]
-    C --> C1["\"Hej Världen\""]
-    D --> D1["`Hej \${name}`"]
+    B --> B1["'Hello World'"]
+    C --> C1["\"Hello World\""]
+    D --> D1["`Hello \${name}`"]
     
-    E["Strängoperationer"] --> F["Sammanfogning"]
-    E --> G["Malinsättning"]
-    E --> H["Längd & Metoder"]
+    E["String Operations"] --> F["Concatenation"]
+    E --> G["Template Insertion"]
+    E --> H["Length & Methods"]
     
-    F --> F1["'Hej' + ' ' + 'Världen'"]
-    G --> G1["`Hej \${firstName} \${lastName}`"]
+    F --> F1["'Hello' + ' ' + 'World'"]
+    G --> G1["`Hello \${firstName} \${lastName}`"]
     H --> H1["myString.length"]
     
     style A fill:#e3f2fd
@@ -349,112 +354,115 @@ flowchart TD
     style D fill:#e8f5e8
     style G fill:#e8f5e8
 ```
-### Formatering av strängar
 
-Strängmanipulation låter dig kombinera textelement, inkludera variabler och skapa dynamiskt innehåll som reagerar på programmets tillstånd. Denna teknik gör att du kan bygga text programmässigt.
+### Formatera strängar
 
-Ofta behöver du sammanfoga flera strängar – denna process kallas konkatenering.
-Att **konkatenera** två eller fler strängar, eller sätta ihop dem, använd `+`-operatorn.
+Med stränghantering kan du kombinera textelement, infoga variabler och skapa dynamiskt innehåll som anpassas efter programmets tillstånd. Tekniken gör det möjligt att konstruera text programmatiskt.
+
+Ofta behöver du sammanfoga flera strängar – processen kallas konkatenering.
+
+För att **konkatenera** två eller fler strängar, eller sammanfoga dem, använder du operatorn `+` .
 
 ```javascript
 let myString1 = "Hello";
 let myString2 = "World";
 
-myString1 + myString2 + "!"; //HejVärlden!
-myString1 + " " + myString2 + "!"; //Hej Världen!
-myString1 + ", " + myString2 + "!"; //Hej, Världen!
+myString1 + myString2 + "!"; //HelloWorld!
+myString1 + " " + myString2 + "!"; //Hello World!
+myString1 + ", " + myString2 + "!"; //Hello, World!
 ```
 
-**Steg för steg, här är vad som händer:**
-- **Kombinerar** flera strängar med `+`-operatorn
-- **Sätter ihop** strängar direkt utan mellanslag i det första exemplet
-- **Lägger till** mellanslag `" "` mellan strängarna för läsbarhet
+**Steg för steg händer följande:**
+- **Kombinerar** flera strängar med operatorn `+` .
+- **Sammanfogar** strängar direkt utan mellanslag i det första exemplet
+- **Lägger till** mellanslag `" "` mellan strängar för läsbarhetens skull
 - **Infogar** skiljetecken som kommatecken för att skapa korrekt formatering
 
-✅ Varför blir `1 + 1 = 2` i JavaScript, men `'1' + '1' = 11`? Tänk på det. Vad händer med `'1' + 1`?
+✅ Varför fungerar `1 + 1 = 2` i JavaScript, men `'1' + '1' = 11?` Fundera på det. Hur är det med `'1' + 1`?
 
-**Mallsträngar** är ett annat sätt att formatera strängar, men istället för citattecken används backtick. Allt som inte är vanlig text måste placeras inom platshållare `${ }`. Detta inkluderar variabler som kan vara strängar.
+**Mallsträngar** är ett annat sätt att formatera strängar. I stället för citattecken används bakåtcitattecknet. Allt som inte är vanlig text måste placeras i platshållare `${ }`Detta inkluderar alla variabler som kan vara strängar.
 
 ```javascript
 let myString1 = "Hello";
 let myString2 = "World";
 
-`${myString1} ${myString2}!` //Hej världen!
-`${myString1}, ${myString2}!` //Hej, världen!
+`${myString1} ${myString2}!` //Hello World!
+`${myString1}, ${myString2}!` //Hello, World!
 ```
 
 **Låt oss förstå varje del:**
-- **Använder** backticks `` ` `` istället för vanliga citattecken för att skapa mallsträngar
-- **Bäddar in** variabler direkt med `${}`-platshållarsyntax
-- **Bevarar** mellanslag och formatering exakt som skrivet
-- **Erbjuder** ett renare sätt att skapa komplexa strängar med variabler
+- **Använder** bakåtcitattecken `` ` `` i stället för vanliga citattecken för att skapa mallsträngar
+- **Bäddar in** variabler direkt med hjälp av `${}` platshållarsyntax
+- **Bevarar** mellanslag och formatering exakt som de är skrivna
+- **Ger** ett renare sätt att skapa komplexa strängar med variabler
 
-Du kan uppnå dina formateringsmål med båda metoder, men mallsträngar respekterar alla mellanslag och radbrytningar.
+Du kan uppnå dina formateringsmål med båda metoderna, men mallsträngar bevarar mellanslag och radbrytningar.
 
-✅ När skulle du använda mallsträngar istället för en vanlig sträng?
+✅ När skulle du använda en mallsträng i stället för en vanlig sträng?
 
-### 🔤 **Strängbehärskning: Självförtroende i textmanipulation**
+### 🔤 **Testa dina strängkunskaper: säkerhet i textmanipulering**
 
-**Utvärdera dina strängkunskaper:**
-- Kan du förklara varför `'1' + '1'` blir `'11'` istället för `2`?
-- Vilken strängmetod tycker du är mest läsbar: konkatenering eller mallsträngar?
+**Utvärdera dina kunskaper om strängar:**
+- Kan du förklara varför `'1' + '1'` är lika med `'11'` i stället för `2`?
+- Vilken strängmetod tycker du är lättare att läsa: konkatenering eller mallsträngar?
 - Vad händer om du glömmer citattecknen runt en sträng?
 
 ```mermaid
 stateDiagram-v2
-    [*] --> PlainText: "Hej"
-    [*] --> Variable: namn = "Alice"
-    PlainText --> Concatenated: + " " + namn
+    [*] --> PlainText: "Hello"
+    [*] --> Variable: name = "Alice"
+    PlainText --> Concatenated: + " " + name
     Variable --> Concatenated
-    PlainText --> Template: `Hej ${namn}`
+    PlainText --> Template: `Hello ${name}`
     Variable --> Template
-    Concatenated --> Result: "Hej Alice"
+    Concatenated --> Result: "Hello Alice"
     Template --> Result
     
     note right of Concatenated
-        Traditionell metod
-        Mer omständlig
+        Traditional method
+        More verbose
     end note
     
     note right of Template
-        Modern ES6-syntax
-        Renare & mer läsbar
+        Modern ES6 syntax
+        Cleaner & more readable
     end note
 ```
-> **Proffstips**: Mallsträngar föredras generellt för komplex strängbyggnad eftersom de är mer läsbara och hanterar flerradiga strängar fantastiskt bra!
+
+> **Proffstips**: Mallsträngar föredras i allmänhet när man bygger komplexa strängar, eftersom de är lättare att läsa och hanterar flerradiga strängar på ett utmärkt sätt!
 
 ### Booleaner
 
-Booleaner representerar den enklaste formen av data: de kan bara innehålla ett av två värden – `true` eller `false`. Detta binära logiska system går tillbaka till George Boole, en matematiker från 1800-talet som utvecklade boolesk algebra.
+Booleaner representerar den enklaste formen av data: de kan bara ha ett av två värden – `true` eller `false`. Detta binära logiksystem har sina rötter i George Booles arbete. Han var en matematiker på 1800-talet som utvecklade boolesk algebra.
 
-Trots sin enkelhet är booleaner viktiga för programlogik. De gör att din kod kan fatta beslut baserat på villkor – om en användare är inloggad, om en knapp klickades eller om vissa kriterier uppfylls.
+Trots sin enkelhet är booleaner viktiga för programlogik. De gör det möjligt för koden att fatta beslut baserat på villkor – till exempel om en användare är inloggad, om en knapp har klickats på eller om vissa kriterier är uppfyllda.
 
-Booleaner kan bara vara två värden: `true` eller `false`. De hjälper till att avgöra vilka kodrader som ska köras när vissa villkor är uppfyllda. I många fall hjälper [operatorer](../../../../2-js-basics/1-data-types) till med att sätta värdet för en boolean och du kommer ofta att se och skriva variabler som initialiseras eller får sina värden uppdaterade med en operator.
+Booleaner kan bara ha två värden: `true` eller `false`. Booleaner kan hjälpa dig att avgöra vilka rader kod som ska köras när vissa villkor är uppfyllda. I många fall [operatorer](#arithmetic-operators) hjälper till att ange värdet för en boolean, och du kommer ofta att se och skriva variabler som initieras eller vars värden uppdateras med en operator.
 
 ```javascript
 let myTrueBool = true;
 let myFalseBool = false;
 ```
 
-**I ovanstående har vi:**
-- **Skapat** en variabel som lagrar booleanvärdet `true`
-- **Visat** hur man lagrar booleanvärdet `false`
+**I exemplet ovan har vi:**
+- **Skapat** en variabel som lagrar det booleska värdet `true`
+- **Visat** hur man lagrar det booleska värdet `false`
 - **Använt** de exakta nyckelorden `true` och `false` (inga citattecken behövs)
 - **Förberett** dessa variabler för användning i villkorssatser
 
-✅ En variabel kan betraktas som 'truthy' om den utvärderas till booleanvärdet `true`. Intressant nog är [alla värden "truthy" i JavaScript om de inte definierats som falsy](https://developer.mozilla.org/docs/Glossary/Truthy).
+✅ En variabel kan anses vara ”truthy” om den utvärderas till ett booleskt värde `true`. Intressant nog är i JavaScript [alla värden truthy, såvida de inte definieras som falsy](https://developer.mozilla.org/docs/Glossary/Truthy).
 
 ```mermaid
 flowchart LR
-    A["🔘 Booleska Värden"] --> B["true"]
+    A["🔘 Boolean Values"] --> B["true"]
     A --> C["false"]
     
-    D["Sanningsenliga Värden"] --> D1["'hej'"]
+    D["Truthy Values"] --> D1["'hello'"]
     D --> D2["42"]
     D --> D3["[]"]
     D --> D4["{}"]
     
-    E["Falska Värden"] --> E1["false"]
+    E["Falsy Values"] --> E1["false"]
     E --> E2["0"]
     E --> E3["''"]
     E --> E4["null"]
@@ -466,49 +474,51 @@ flowchart LR
     style D fill:#e3f2fd
     style E fill:#fff3e0
 ```
-### 🎯 **Booleanlogik: Kontrollera din beslutsförmåga**
 
-**Testa din förståelse för booleaner:**
-- Varför tror du att JavaScript har "truthy" och "falsy" värden utöver bara `true` och `false`?
-- Kan du förutspå vilken av dessa som är falsy: `0`, `"0"`, `[]`, `"false"`?
+### 🎯 **Testa din förståelse av boolesk logik: beslutsfattande**
+
+**Testa dina kunskaper om booleaner:**
+- Varför tror du att JavaScript har värdena ”truthy” och ”falsy” utöver bara `true` och `false`?
+- Kan du förutsäga vilka av dessa värden som är falsy: `0`, `"0"`, `[]`, `"false"`?
 - Hur kan booleaner vara användbara för att styra programmets flöde?
 
 ```mermaid
-pie title "Vanliga Användningsfall för Boolean"
-    "Villkorslogik" : 40
-    "Användartillstånd" : 25
-    "Funktionstoggle" : 20
-    "Validering" : 15
+pie title "Common Boolean Use Cases"
+    "Conditional Logic" : 40
+    "User State" : 25
+    "Feature Toggles" : 20
+    "Validation" : 15
 ```
-> **Kom ihåg**: I JavaScript finns bara 6 falsy värden: `false`, `0`, `""`, `null`, `undefined`, och `NaN`. Allt annat är truthy!
+
+> **Kom ihåg**: I JavaScript är endast 6 värden falsy: `false`, `0`, `""`, `null`, `undefined`, och `NaN`. Alla andra värden är truthy!
 
 ---
 
-## 📊 **Din sammanfattning av datatypsverktyg**
+## 📊 **Sammanfattning av din verktygslåda för datatyper**
 
 ```mermaid
 graph TD
-    A["🎯 JavaScript Datatyper"] --> B["📦 Variabler"]
-    A --> C["🔢 Tal"]
-    A --> D["📝 Strängar"]
-    A --> E["🔘 Booleska värden"]
+    A["🎯 JavaScript Data Types"] --> B["📦 Variables"]
+    A --> C["🔢 Numbers"]
+    A --> D["📝 Strings"]
+    A --> E["🔘 Booleans"]
     
-    B --> B1["let ändringsbar"]
-    B --> B2["const oföränderlig"]
+    B --> B1["let mutable"]
+    B --> B2["const immutable"]
     
     C --> C1["42, 3.14, -5"]
     C --> C2["+ - * / %"]
     
-    D --> D1["'citationstecken' eller \\\"citationstecken\\\""]
-    D --> D2["`mallsträngar`"]
+    D --> D1["'quotes' or \\\"quotes\\\""]
+    D --> D2["`template literals`"]
     
-    E --> E1["true eller false"]
+    E --> E1["true or false"]
     E --> E2["truthy vs falsy"]
     
-    F["⚡ Nyckelbegrepp"] --> F1["Typen spelar roll för operationer"]
-    F --> F2["JavaScript är dynamiskt typat"]
-    F --> F3["Variabler kan ändra typ"]
-    F --> F4["Namngivning är skiftlägeskänslig"]
+    F["⚡ Key Concepts"] --> F1["Type matters for operations"]
+    F --> F2["JavaScript is dynamically typed"]
+    F --> F3["Variables can change types"]
+    F --> F4["Naming is case-sensitive"]
     
     style A fill:#e3f2fd
     style B fill:#e8f5e8
@@ -517,93 +527,95 @@ graph TD
     style E fill:#e0f2f1
     style F fill:#fce4ec
 ```
+
 ## GitHub Copilot Agent-utmaning 🚀
 
-Använd Agent-läget för att slutföra följande utmaning:
+Använd agentläget för att genomföra följande utmaning:
 
-**Beskrivning:** Skapa en personlig informationshanterare som demonstrerar alla JavaScript-datatyper du lärt dig i denna lektion, samtidigt som den hanterar verkliga datascenarier.
+**Beskrivning:** Skapa en personlig informationshanterare som demonstrerar alla JavaScript-datatyper du har lärt dig i den här lektionen, samtidigt som den hanterar verkliga datasituationer.
 
-**Uppgift:** Bygg ett JavaScript-program som skapar ett användarprofilobjekt innehållande: en persons namn (sträng), ålder (nummer), studentstatus (boolean), favoritfärger som en array, och en adressobjekt med gatunamn, stad och postnummer. Inkludera funktioner för att visa profilinformationen och uppdatera individuella fält. Visa stringkonkatenering, mallsträngar, aritmetiska operationer med åldern, och booleanlogik för studentstatusen.
+**Prompt:** Bygg ett JavaScript-program som skapar ett användarprofilobjekt med följande uppgifter: en persons namn (sträng), ålder (tal), om personen är student (boolean), favoritfärger som en array och ett adressobjekt med egenskaperna gata, stad och postnummer. Inkludera funktioner för att visa profilinformationen och uppdatera enskilda fält. Se till att demonstrera strängkonkatenering, mallsträngar, aritmetiska operationer med åldern och boolesk logik för studentstatusen.
 
-Läs mer om [agent mode](https://code.visualstudio.com/blogs/2025/02/24/introducing-copilot-agent-mode) här.
+Läs mer om [agentläget](https://code.visualstudio.com/blogs/2025/02/24/introducing-copilot-agent-mode) här.
 
 ## 🚀 Utmaning
 
-JavaScript har vissa beteenden som kan överraska utvecklare. Här är ett klassiskt exempel att utforska: prova att skriva detta i din webbläsares konsol: `let age = 1; let Age = 2; age == Age` och observera resultatet. Det returnerar `false` – kan du ta reda på varför?
+JavaScript har en del beteenden som kan överraska utvecklare. Här är ett klassiskt exempel att utforska: prova att skriva detta i webbläsarens konsol: `let age = 1; let Age = 2; age == Age` och observera resultatet. Det returnerar `false` – kan du avgöra varför?
 
-Detta är ett av många JavaScript-beteenden som är bra att förstå. Att känna till dessa nycker hjälper dig att skriva mer tillförlitlig kod och debugga mer effektivt.
+Det här är ett av många JavaScript-beteenden som är värda att förstå. Om du känner till de här egenheterna kan du skriva mer tillförlitlig kod och felsöka problem effektivare.
 
-## Quiz efter föreläsningen
-[Post-lecture quiz](https://ff-quizzes.netlify.app)
+## Kunskapsquiz efter lektionen
+[Quiz efter lektionen](https://ff-quizzes.netlify.app/web/quiz/8)
 
-## Repetition & Självstudier
+## Repetition och självstudier
 
-Ta en titt på [denna lista med JavaScript-övningar](https://css-tricks.com/snippets/javascript/) och prova någon. Vad lärde du dig?
+Ta en titt på [den här listan med JavaScript-övningar](https://css-tricks.com/snippets/javascript/) och prova en. Vad lärde du dig?
 
 ## Uppgift
 
-[Data Types Practice](assignment.md)
+[Övning i datatyper](assignment.md)
 
-## 🚀 Din tidslinje för att behärska JavaScripts datatyper
+## 🚀 Din tidslinje för att bemästra JavaScripts datatyper
 
-### ⚡ **Vad du kan göra de närmaste 5 minuterna**
-- [ ] Öppna din webbläsares konsol och skapa 3 variabler med olika datatyper
-- [ ] Prova utmaningen: `let age = 1; let Age = 2; age == Age` och lista ut varför det är falskt
-- [ ] Öva strängkonkatenering med ditt namn och favoritnummer
-- [ ] Testa vad som händer när du lägger till ett nummer till en sträng
+### ⚡ **Det här kan du göra under de kommande 5 minuterna**
+- [ ] Öppna webbläsarens konsol och skapa 3 variabler med olika datatyper
+- [ ] Prova utmaningen: `let age = 1; let Age = 2; age == Age` och ta reda på varför resultatet är false
+- [ ] Öva på strängkonkatenering med ditt namn och ditt favoritnummer
+- [ ] Testa vad som händer när du adderar ett tal till en sträng
 
-### 🎯 **Vad du kan uppnå under denna timme**
-- [ ] Avsluta quiz efter lektionen och gå igenom eventuella förvirrande koncept
-- [ ] Skapa en mini-kalkylator som lägger till, subtraherar, multiplicerar och dividerar två tal
-- [ ] Bygg en enkel namnformatterare med mallsträngar
-- [ ] Utforska skillnaderna mellan jämförelseoperatorerna `==` och `===`
+### 🎯 **Det här kan du åstadkomma under den här timmen**
+- [ ] Gör kunskapsquizet efter lektionen och repetera sådant som känns oklart
+- [ ] Skapa en enkel miniräknare som adderar, subtraherar, multiplicerar och dividerar två tal
+- [ ] Bygg en enkel namnformaterare med hjälp av mallsträngar
+- [ ] Utforska skillnaderna mellan `==` och `===` jämförelseoperatorer
 - [ ] Öva på att konvertera mellan olika datatyper
 
-### 📅 **Din JavaScript-grund under en vecka**
-- [ ] Slutför uppgiften med självförtroende och kreativitet
-- [ ] Skapa ett personligt profilobjekt med alla inlärda datatyper
+### 📅 **Din JavaScript-grund på en vecka**
+- [ ] Gör uppgiften med självförtroende och kreativitet
+- [ ] Skapa ett personligt profilobjekt med alla datatyper du har lärt dig
 - [ ] Öva med [JavaScript-övningar från CSS-Tricks](https://css-tricks.com/snippets/javascript/)
-- [ ] Bygg en enkel formulärvalidator med booleanlogik
-- [ ] Experimentera med array- och objekt-datatyper (en förhandsvisning av kommande lektioner)
-- [ ] Gå med i en JavaScript-community och ställ frågor om datatyper
+- [ ] Bygg en enkel formulärvalidator med boolesk logik
+- [ ] Experimentera med array- och objektdatatyper (förhandsvisning av kommande lektioner)
+- [ ] Gå med i en JavaScript-gemenskap och ställ frågor om datatyper
 
-### 🌟 **Din månadslånga förvandling**
-- [ ] Integrera datatypkunskap i större programmeringsprojekt
-- [ ] Förstå när och varför varje datatyp används i riktiga applikationer
-- [ ] Hjälp andra nybörjare att förstå JavaScripts grunder
-- [ ] Bygg en liten applikation som hanterar olika typer av användardata
-- [ ] Utforska avancerade datatypkoncept som typkonvertering och strikt likhet
-- [ ] Bidra till öppen källkodsprojekt för JavaScript med dokumentationsförbättringar
+### 🌟 **Din utveckling under en månad**
+- [ ] Använd dina kunskaper om datatyper i större programmeringsprojekt
+- [ ] Förstå när och varför du ska använda varje datatyp i verkliga tillämpningar
+- [ ] Hjälp andra nybörjare att förstå grunderna i JavaScript
+- [ ] Bygg ett litet program som hanterar olika typer av användardata
+- [ ] Utforska avancerade begrepp om datatyper, som typomvandling och strikt likhet
+- [ ] Bidra till JavaScript-projekt med öppen källkod genom att förbättra dokumentationen
 
-### 🧠 **Slutgiltig kontroll av datatypsbehärskning**
+### 🧠 **Avslutande avstämning: bemästra datatyper**
 
-**Fira din JavaScript-grund:**
-- Vilken datatyp överraskade dig mest med sitt beteende?
-- Hur bekväm känner du dig att förklara variabler vs konstanter för en vän?
-- Vad är det mest intressanta du upptäckte om JavaScripts typsystem?
-- Vilken verklig applikation kan du föreställa dig att bygga med dessa grunder?
+**Fira dina JavaScript-grundkunskaper:**
+- Vilken datatyp överraskade dig mest genom sitt beteende?
+- Hur bekväm känner du dig med att förklara skillnaden mellan variabler och konstanter för en vän?
+- Vad är det mest intressanta du har upptäckt om JavaScripts typsystem?
+- Vilken verklig tillämpning kan du föreställa dig att bygga med de här grunderna?
 
 ```mermaid
 journey
-    title Din JavaScript-förtroenderesa
-    section Idag
-      Förvirrad: 3: You
-      Nyfiken: 4: You
-      Exalterad: 5: You
-    section Den här veckan
-      Övar: 4: You
-      Förstår: 5: You
-      Bygger: 5: You
-    section Nästa månad
-      Problemlösning: 5: You
-      Lära ut till andra: 5: You
-      Riktiga projekt: 5: You
+    title Your JavaScript Confidence Journey
+    section Today
+      Confused: 3: You
+      Curious: 4: You
+      Excited: 5: You
+    section This Week
+      Practicing: 4: You
+      Understanding: 5: You
+      Building: 5: You
+    section Next Month
+      Problem Solving: 5: You
+      Teaching Others: 5: You
+      Real Projects: 5: You
 ```
-> 💡 **Du har byggt grunden!** Att förstå datatyper är som att lära sig alfabetet innan man skriver berättelser. Varje JavaScript-program du någonsin skriver kommer att använda dessa grundläggande koncept. Du har nu byggstenarna för att skapa interaktiva webbplatser, dynamiska applikationer och lösa verkliga problem med kod. Välkommen till den underbara världen av JavaScript! 🎉
+
+> 💡 **Du har lagt grunden!** Att förstå datatyper är som att lära sig alfabetet innan man skriver berättelser. Varje JavaScript-program du någonsin skriver kommer att använda de här grundläggande begreppen. Nu har du byggstenarna för att skapa interaktiva webbplatser och dynamiska program samt lösa verkliga problem med kod. Välkommen till JavaScripts underbara värld!! 🎉
 
 ---
 
 <!-- CO-OP TRANSLATOR DISCLAIMER START -->
 **Ansvarsfriskrivning**:
-Detta dokument har översatts med hjälp av AI-översättningstjänsten [Co-op Translator](https://github.com/Azure/co-op-translator). Även om vi strävar efter noggrannhet, bör du vara medveten om att automatiska översättningar kan innehålla fel eller brister. Det ursprungliga dokumentet på dess ursprungliga språk ska betraktas som den auktoritativa källan. För viktig information rekommenderas professionell mänsklig översättning. Vi ansvarar inte för några missförstånd eller feltolkningar som uppstår genom användningen av denna översättning.
+Detta dokument har översatts med hjälp av AI-översättningstjänsten [Co-op Translator](https://github.com/Azure/co-op-translator). Även om vi strävar efter noggrannhet, var vänlig notera att automatiska översättningar kan innehålla fel eller brister. Det ursprungliga dokumentet på dess modersmål bör betraktas som den auktoritativa källan. För kritisk information rekommenderas professionell mänsklig översättning. Vi ansvarar inte för några missförstånd eller feltolkningar som uppstår till följd av användningen av denna översättning.
 <!-- CO-OP TRANSLATOR DISCLAIMER END -->

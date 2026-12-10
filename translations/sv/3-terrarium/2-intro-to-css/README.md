@@ -1,132 +1,134 @@
-# Terrariumprojekt Del 2: Introduktion till CSS
+# Terrarieprojektet del 2: Introduktion till CSS
 
 ```mermaid
 journey
-    title Din CSS-stylingresa
-    section Grundläggande
-      Koppla CSS-fil: 3: Student
-      Förstå kaskad: 4: Student
-      Lära sig ärvning: 4: Student
-    section Selektorer
-      Elementmålning: 4: Student
-      Klassmönster: 5: Student
-      ID-specificitet: 5: Student
+    title Your CSS Styling Journey
+    section Foundation
+      Link CSS file: 3: Student
+      Understand cascade: 4: Student
+      Learn inheritance: 4: Student
+    section Selectors
+      Element targeting: 4: Student
+      Class patterns: 5: Student
+      ID specificity: 5: Student
     section Layout
-      Positionera element: 4: Student
-      Skapa containrar: 5: Student
-      Bygg terrarium: 5: Student
-    section Finputsning
-      Lägg till visuella effekter: 5: Student
-      Responsiv design: 5: Student
-      Glasreflektioner: 5: Student
+      Position elements: 4: Student
+      Create containers: 5: Student
+      Build terrarium: 5: Student
+    section Polish
+      Add visual effects: 5: Student
+      Responsive design: 5: Student
+      Glass reflections: 5: Student
 ```
+
 ![Introduktion till CSS](../../../../translated_images/sv/webdev101-css.3f7af5991bf53a20.webp)
 > Sketchnote av [Tomomi Imura](https://twitter.com/girlie_mac)
 
-Kommer du ihåg hur ditt HTML-terrarium såg ganska enkelt ut? CSS är där vi förvandlar den där enkla strukturen till något visuellt tilltalande.
+Minns du hur ganska grundläggande ditt HTML-terrarium såg ut? Med CSS förvandlar vi den enkla strukturen till något visuellt tilltalande.
 
-Om HTML är som att bygga stomme till ett hus, är CSS allt som gör att det känns som ett hem – färgval, möbelplacering, belysning och hur rummen flyter ihop. Tänk på hur Versailles-palatset började som en enkel jaktstuga, men noggrann uppmärksamhet på dekoration och layout förvandlade det till en av världens mest magnifika byggnader.
+Om HTML är som att bygga stommen till ett hus, är CSS allt som får det att kännas som ett hem – färgerna på väggarna, möbleringen, belysningen och hur rummen hänger ihop. Tänk på hur slottet Versailles började som en enkel jaktstuga, men hur omsorgsfull utsmyckning och planering förvandlade det till en av världens mest magnifika byggnader.
 
-Idag ska vi förvandla ditt terrarium från funktionellt till polerat. Du kommer lära dig hur man positionerar element exakt, gör layouter som anpassar sig till olika skärmstorlekar och skapar det visuella tilltal som gör webbplatser engagerande.
+I dag förvandlar vi ditt terrarium från funktionellt till välgjort. Du får lära dig att placera element exakt, anpassa layouter efter olika skärmstorlekar och skapa den visuella attraktionskraft som gör webbplatser engagerande.
 
-I slutet av lektionen kommer du att se hur strategisk CSS-styling dramatiskt kan förbättra ditt projekt. Låt oss lägga till lite stil till ditt terrarium.
+I slutet av lektionen får du se hur genomtänkt CSS-formgivning kan förbättra projektet avsevärt. Nu ger vi terrariet lite stil.
 
 ```mermaid
 mindmap
-  root((CSS Grunder))
+  root((CSS Fundamentals))
     Cascade
-      Regler för specificitet
-      Nedärvning
-      Prioriteringsordning
-      Konfliktlösning
+      Specificity Rules
+      Inheritance
+      Priority Order
+      Conflict Resolution
     Selectors
-      Elementtaggar
-      Klasser (.class)
-      ID:n (#id)
-      Kombinatorer
+      Element Tags
+      Classes (.class)
+      IDs (#id)
+      Combinators
     Box Model
-      Marginal
-      Kantlinje
-      Utfyllnad
-      Innehåll
+      Margin
+      Border
+      Padding
+      Content
     Layout
-      Positionering
-      Visningstyper
+      Positioning
+      Display Types
       Flexbox
-      Rutnät
+      Grid
     Visual Effects
-      Färger
-      Skuggor
-      Övergångar
-      Animationer
+      Colors
+      Shadows
+      Transitions
+      Animations
     Responsive Design
-      Mediefrågor
-      Flexibla enheter
-      Vyport-meta
-      Mobil först
+      Media Queries
+      Flexible Units
+      Viewport Meta
+      Mobile First
 ```
-## Förföreläsningsquiz
 
-[Förföreläsningsquiz](https://ff-quizzes.netlify.app/web/quiz/17)
+## Quiz före lektionen
 
-## Komma igång med CSS
+[Quiz före lektionen](https://ff-quizzes.netlify.app/web/quiz/17)
 
-CSS ses ofta bara som "att göra saker fina", men det har en mycket bredare funktion. CSS är som att vara regissör för en film – du kontrollerar inte bara hur allt ser ut, utan hur det rör sig, svarar på interaktion och anpassar sig till olika situationer.
+## Kom igång med CSS
 
-Modern CSS är otroligt kapabelt. Du kan skriva kod som automatiskt anpassar layouter för telefoner, surfplattor och datorer. Du kan skapa mjuka animationer som guidar användarens uppmärksamhet dit det behövs. Resultaten kan bli mycket imponerande när allt fungerar tillsammans.
+CSS ses ofta som något som bara handlar om att ”göra saker snygga”, men det har ett mycket bredare syfte. CSS är som att regissera en film – du bestämmer inte bara hur allt ser ut, utan också hur det rör sig, reagerar på interaktion och anpassar sig till olika situationer.
 
-> 💡 **Proffs-tips**: CSS utvecklas ständigt med nya funktioner och möjligheter. Kolla alltid [CanIUse.com](https://caniuse.com) för att verifiera webbläsarstöd för nyare CSS-funktioner innan du använder dem i produktionsprojekt.
+Modern CSS är anmärkningsvärt kraftfullt. Du kan skriva kod som automatiskt anpassar layouter för telefoner, surfplattor och stationära datorer. Du kan skapa mjuka animeringar som riktar användarnas uppmärksamhet dit den behövs. Resultatet kan bli imponerande när allt samverkar.
 
-**Det här ska vi uppnå i den här lektionen:**
-- **Skapa** en komplett visuell design för ditt terrarium med moderna CSS-tekniker
-- **Utforska** grundläggande koncept som kaskad, arv och CSS-väljare
-- **Genomföra** responsiv positionering och layoutstrategier
-- **Bygga** terrariumbehållaren med CSS-former och styling
+> 💡 **Proffstips**: CSS utvecklas ständigt med nya funktioner och möjligheter. Kontrollera alltid [CanIUse.com](https://caniuse.com) för att verifiera webbläsarstöd för nyare CSS-funktioner innan du använder dem i produktionsprojekt.
 
-### Förkunskapskrav
+**Det här kommer vi att göra under lektionen:**
+- **Skapar** en komplett visuell utformning av terrariet med moderna CSS-tekniker
+- **Utforskar** grundläggande begrepp som kaskad, arv och CSS-selektorer
+- **Implementerar** responsiv positionering och layoutstrategier
+- **Bygger** terrariets behållare med CSS-former och formgivning
 
-Du bör ha slutfört HTML-strukturen för ditt terrarium från förra lektionen och ha den redo för styling.
+### Förkunskaper
 
-> 📺 **Videoresurs**: Kolla in denna hjälpsamma videogenomgång
+Du bör ha färdigställt HTML-strukturen för terrariet från föregående lektion och vara redo att formge den.
+
+> 📺 **Videomaterial**: Ta en titt på den här användbara videogenomgången
 >
-> [![CSS Basics Tutorial](https://img.youtube.com/vi/6yIdOIV9p1I/0.jpg)](https://www.youtube.com/watch?v=6yIdOIV9p1I)
+> [![Handledningen Grunderna i CSS](https://img.youtube.com/vi/6yIdOIV9p1I/0.jpg)](https://www.youtube.com/watch?v=6yIdOIV9p1I)
 
-### Ställa in din CSS-fil
+### Konfigurera CSS-filen
 
-Innan vi kan börja styla måste vi koppla CSS till vår HTML. Denna koppling berättar för webbläsaren var den hittar stylinginstruktionerna för vårt terrarium.
+Innan vi kan börja formge behöver vi koppla CSS till HTML. Kopplingen talar om för webbläsaren var den hittar formateringsinstruktionerna för vårt terrarium.
 
-I din terrarium-mapp, skapa en ny fil som heter `style.css` och länka den i ditt HTML-dokuments `<head>`-sektion:
+Skapa en ny fil i terrariemappen som heter `style.css`, och länka sedan till den i HTML-dokumentets `<head>` avsnitt:
 
 ```html
 <link rel="stylesheet" href="./style.css" />
 ```
 
-**Det här gör koden:**
-- **Skapar** en koppling mellan dina HTML- och CSS-filer
-- **Berättar** för webbläsaren att ladda och använda stilarna från `style.css`
-- **Använder** attributet `rel="stylesheet"` för att specificera att detta är en CSS-fil
-- **Refererar** till sökvägen med `href="./style.css"`
+**Så här fungerar koden:**
+- **Skapar** en koppling mellan HTML- och CSS-filerna
+- **Talar om** för webbläsaren att läsa in och tillämpa formateringen från `style.css`
+- **Använder** attributet `rel="stylesheet"` för att ange att det här är en CSS-fil
+- **Anger** sökvägen till filen med `href="./style.css"`
 
 ## Förstå CSS-kaskaden
 
-Har du någonsin undrat varför CSS kallas "Cascading" Style Sheets? Stilar kaskadar ner likt ett vattenfall, och ibland krockar de med varandra.
+Har du någonsin undrat varför CSS kallas ”Cascading Style Sheets”? Stilar flödar nedåt som ett vattenfall och hamnar ibland i konflikt med varandra.
 
-Tänk på hur militära kommandostrukturer fungerar – en generell order kan säga "alla trupper ska bära grönt", men en särskild order till din enhet kan säga "bär uniform för ceremonin". Den mer specifika instruktionen har företräde. CSS följer samma logik, och genom att förstå denna hierarki blir felsökning mycket enklare.
+Tänk på hur militära befälsstrukturer fungerar – en generals order kan säga ”alla trupper bär grönt”, men en särskild order till din enhet kan säga ”bär paraduniform vid ceremonin”. Den mer specifika instruktionen gäller. CSS följer en liknande logik, och när du förstår den här hierarkin blir felsökningen mycket enklare.
 
-### Experimentera med kaskadprioritet
+### Testa kaskadens prioritet
 
-Låt oss se kaskaden i praktiken genom att skapa en stilkonflikt. Börja med att lägga till en inline-style på din `<h1>`-tagg:
+Vi ska se kaskaden i praktiken genom att skapa en stilkonflikt. Lägg först till en inline-stil i din `<h1>` tagg:
 
 ```html
 <h1 style="color: red">My Terrarium</h1>
 ```
 
-**Det här gör koden:**
-- **Applicerar** röd färg direkt på `<h1>`-elementet med inline-styling
-- **Använder** `style`-attributet för att bädda in CSS direkt i HTML
-- **Skapar** den högst prioriterade stilregeln för detta specifika element
+**Vad den här koden gör:**
+- **Ger** en röd färg direkt till `<h1>` elementet med hjälp av inline-formatering
+- **Använder** attributet `style` för att bädda in CSS direkt i HTML
+- **Skapar** den högst prioriterade stilregeln för just det här elementet
 
-Nästa steg, lägg till denna regel i din `style.css`-fil:
+Lägg sedan till den här regeln i din `style.css` fil:
 
 ```css
 h1 {
@@ -134,50 +136,51 @@ h1 {
 }
 ```
 
-**Här har vi:**
-- **Definierat** en CSS-regel som riktar sig till alla `<h1>`-element
-- **Satt** textfärgen till blå via en extern stylesheet
-- **Skapat** en mindre prioriterad regel jämfört med inline-stilar
+**Ovan har vi:**
+- **Definierat** en CSS-regel som riktar sig till alla `<h1>` element
+- **Angivit** textfärgen blå med hjälp av en extern formatmall
+- **Skapat** en regel med lägre prioritet än inline-stilar
 
-✅ **Kunskapscheck**: Vilken färg visas i din webbapp? Varför vinner den färgen? Kan du tänka dig scenarier där du vill åsidosätta stilar?
+✅ **Kunskapskontroll**: Vilken färg visas i din webbapp? Varför vinner den färgen? Kan du komma på situationer där du skulle vilja åsidosätta stilar?
 
 ```mermaid
 flowchart TD
-    A["Webbläsaren stöter på h1-element"] --> B{"Kontrollera inline-stilar"}
-    B -->|Hittad| C["style='color: red'"] 
-    B -->|Ingen| D{"Kontrollera ID-regler"}
-    C --> E["Tillämpa röd färg (1000 poäng)"]
-    D -->|Hittad| F["#heading { color: green }"]
-    D -->|Ingen| G{"Kontrollera klassregler"}
-    F --> H["Tillämpa grön färg (100 poäng)"]
-    G -->|Hittad| I[".title { color: blue }"]
-    G -->|Ingen| J{"Kontrollera elementregler"}
-    I --> K["Tillämpa blå färg (10 poäng)"]
-    J -->|Hittad| L["h1 { color: purple }"]
-    J -->|Ingen| M["Använd webbläsarens standard"]
-    L --> N["Tillämpa lila färg (1 poäng)"]
+    A["Browser encounters h1 element"] --> B{"Check for inline styles"}
+    B -->|Found| C["style='color: red'"] 
+    B -->|None| D{"Check for ID rules"}
+    C --> E["Apply red color (1000 points)"]
+    D -->|Found| F["#heading { color: green }"]
+    D -->|None| G{"Check for class rules"}
+    F --> H["Apply green color (100 points)"]
+    G -->|Found| I[".title { color: blue }"]
+    G -->|None| J{"Check element rules"}
+    I --> K["Apply blue color (10 points)"]
+    J -->|Found| L["h1 { color: purple }"]
+    J -->|None| M["Use browser default"]
+    L --> N["Apply purple color (1 point)"]
     
     style C fill:#ff6b6b
     style F fill:#51cf66
     style I fill:#339af0
     style L fill:#9775fa
 ```
-> 💡 **CSS Prioriteringsordning (högst till lägst):**
-> 1. **Inline-stilar** (style-attribut)
+
+> 💡 **CSS-prioritetsordning (högst till lägst):**
+> 1. **Inline-stilar** (style-attributet)
 > 2. **ID:n** (#myId)
-> 3. **Klassnamn** (.myClass) och attribut
-> 4. **Elementväljare** (h1, div, p)
-> 5. **Webbläsarstandarder**
+> 3. **Klasser** (.myClass) och attribut
+> 4. **Elementselektorer** (h1, div, p)
+> 5. **Webbläsarens standardvärden**
 
 ## CSS-arv i praktiken
 
-CSS-arv fungerar som genetik – element ärver vissa egenskaper från sina föräldraelement. Om du sätter fontfamilj på body-elementet använder all text inuti automatiskt samma font. Det liknar hur familjen Habsburgs karaktäristiska käke gick i arv genom generationer utan att specificeras för varje individ.
+CSS-arv fungerar ungefär som genetik – element ärver vissa egenskaper från sina föräldraelement. Om du anger typsnittsfamiljen på body-elementet använder all text inuti automatiskt samma typsnitt. Det påminner om hur den habsburgska familjens karakteristiska käklinje återkom i generationer utan att behöva anges för varje individ.
 
-Men inte allt ärvs. Textstilar som typsnitt och färger ärvs, men layoutegenskaper som marginaler och ramar gör det inte. Precis som barn kan ärva fysiska drag men inte sina föräldrars modestyling.
+Allt ärver dock inte egenskaper. Textstilar som typsnitt och färger ärvs, men layoutegenskaper som marginaler och ramar gör det inte. Ungefär som barn kan ärva fysiska drag, men inte sina föräldrars klädstil.
 
-### Observera font-arv
+### Observera typsnittsarv
 
-Låt oss se arv i praktiken genom att sätta en fontfamilj på `<body>`-elementet:
+Vi ska se arv i praktiken genom att ange en typsnittsfamilj för `<body>` elementet:
 
 ```css
 body {
@@ -185,46 +188,46 @@ body {
 }
 ```
 
-**Detta händer här:**
-- **Sätter** fontfamilj för hela sidan genom att rikta sig till `<body>`-elementet
-- **Använder** en font-stack med fallback-alternativ för bättre webbläsarkompatibilitet
-- **Applicerar** moderna systemfonter som ser bra ut på olika operativsystem
-- **Säkerställer** att alla underordnade element ärver detta typsnitt om det inte specifikt åsidosätts
+**Så här går det till:**
+- **Anger** typsnittsfamiljen för hela sidan genom att rikta sig till `<body>` elementet
+- **Använder** en lista med reservtypsnitt för bättre kompatibilitet mellan webbläsare
+- **Tillämpar** moderna systemtypsnitt som ser bra ut i olika operativsystem
+- **Säkerställer** att alla underordnade element ärver typsnittet, om det inte uttryckligen åsidosätts
 
-Öppna webbläsarens utvecklarverktyg (F12), navigera till Elements-fliken och inspektera ditt `<h1>`-element. Du kommer se att det ärver fontfamilj från body:
+Öppna webbläsarens utvecklarverktyg (F12), gå till fliken Elements och granska ditt `<h1>` element. Du ser att det ärver typsnittsfamiljen från body:
 
-![inherited font](../../../../translated_images/sv/1.cc07a5cbe114ad1d.webp)
+![ärvt typsnitt](../../../../translated_images/sv/1.cc07a5cbe114ad1d.webp)
 
-✅ **Experimentera**: Testa att sätta andra arvbara egenskaper på `<body>` som `color`, `line-height` eller `text-align`. Vad händer med din rubrik och andra element?
+✅ **Dags att experimentera**: Prova att ange andra ärftliga egenskaper för `<body>` som `color`, `line-height`eller `text-align`. Vad händer med rubriken och de andra elementen?
 
-> 📝 **Arvbara egenskaper inkluderar**: `color`, `font-family`, `font-size`, `line-height`, `text-align`, `visibility`
+> 📝 **Ärvda egenskaper omfattar**: `color`, `font-family`, `font-size`, `line-height`, `text-align`, `visibility`
 >
-> **Icke-arvbara egenskaper inkluderar**: `margin`, `padding`, `border`, `width`, `height`, `position`
+> **Egenskaper som inte ärvs omfattar**: `margin`, `padding`, `border`, `width`, `height`, `position`
 
-### 🔄 **Pedagogisk check-in**
-**CSS-grundförståelse**: Innan vi går vidare till väljare, se till att du kan:
+### 🔄 **Pedagogisk avstämning**
+**Förståelse för CSS-grunderna**: Kontrollera följande innan du går vidare till selektorer:
 - ✅ Förklara skillnaden mellan kaskad och arv
-- ✅ Förutsäga vilken stil som vinner i en specificitetskonflikt
+- ✅ Förutsäga vilken stil som vinner vid en specificitetskonflikt
 - ✅ Identifiera vilka egenskaper som ärvs från föräldraelement
-- ✅ Korrekt koppla CSS-filer till HTML
+- ✅ Koppla CSS-filer till HTML på rätt sätt
 
-**Snabb test**: Om du har dessa stilar, vilken färg får ett `<h1>` inuti en `<div class="special">`?
+**Snabbtest**: Om du har de här stilarna, vilken färg får en `<h1>` inuti en `<div class="special">` ?
 ```css
 div { color: blue; }
 .special { color: green; }
 h1 { color: red; }
 ```
-*Svar: Röd (elementväljaren riktar direkt sig till h1)*
+*Svar: Röd (elementselektorn riktar sig direkt till h1)*
 
-## Bemästra CSS-väljare
+## Bemästra CSS-selektorer
 
-CSS-väljare är ditt sätt att rikta in dig på specifika element för styling. De fungerar som att ge exakta instruktioner – istället för att säga "huset", säger du "det blå huset med den röda dörren på Maple Street".
+CSS-selektorer är ditt sätt att rikta in dig på specifika element för formatering. De fungerar som exakta vägbeskrivningar – i stället för att säga ”huset” kan du säga ”det blå huset med den röda dörren på Maple Street”.
 
-CSS erbjuder olika sätt att vara specifik, och att välja rätt väljare är som att välja rätt verktyg för uppgiften. Ibland vill du styla varje dörr i kvarteret, och ibland bara en specifik dörr.
+CSS erbjuder olika sätt att vara specifik, och att välja rätt selektor är som att välja rätt verktyg för uppgiften. Ibland behöver du formge varje dörr i kvarteret, och ibland bara en enda specifik dörr.
 
-### Elementväljare (taggar)
+### Elementselektorer (Taggar)
 
-Elementväljare riktar sig till HTML-element baserat på deras taggnamn. De är perfekta för att sätta grundläggande stilar som gäller brett på din sida:
+Elementselektorer riktar sig till HTML-element utifrån deras taggnamn. De passar utmärkt för att ange grundläggande stilar som gäller brett på sidan:
 
 ```css
 body {
@@ -241,19 +244,19 @@ h1 {
 }
 ```
 
-**Förstå dessa stilar:**
-- **Sätter** konsekvent typografi över hela sidan med `body`-väljaren
-- **Tar bort** webbläsarens standardmarginaler och padding för bättre kontroll
-- **Stylar** alla rubrikelement med färg, centrering och avstånd
-- **Använder** `rem`-enheter för skalbar och tillgänglig typsnittsstorlek
+**Så här fungerar formateringen:**
+- **Anger** enhetlig typografi för hela sidan med selektorn `body` som selektor
+- **Tar bort** webbläsarens standardmarginaler och utfyllnad för bättre kontroll
+- **Formger** alla rubrikelement med färg, justering och avstånd
+- **Använder** `rem` enheter för skalbar och tillgänglig textstorlek
 
-Medan elementväljare fungerar bra för generell styling, behöver du mer specifika väljare för att styla enskilda komponenter som växterna i ditt terrarium.
+Elementselektorer fungerar bra för allmän formgivning, men du behöver mer specifika selektorer för att formge enskilda komponenter, som växterna i terrariet.
 
-### ID-väljare för unika element
+### ID-selektorer för unika element
 
-ID-väljare använder `#`-symbol och riktar sig till element med specifika `id`-attribut. Eftersom ID:n måste vara unika på en sida är de perfekta för att styla individuella, speciella element som våra vänster- och högerbehållare för växterna.
+ID-selektorer använder symbolen `#` och riktar sig till element med särskilda `id` attribut. Eftersom ID:n måste vara unika på en sida passar de perfekt för att formge enskilda, särskilda element, som våra vänstra och högra växtbehållare.
 
-Låt oss skapa stylingen för terrariets sidobehållare där växterna kommer bo:
+Vi skapar formateringen för terrariets sidobehållare där växterna ska stå:
 
 ```css
 #left-container {
@@ -279,16 +282,16 @@ Låt oss skapa stylingen för terrariets sidobehållare där växterna kommer bo
 }
 ```
 
-**Det här uppnår koden:**
-- **Positionerar** behållare vid de yttersta vänster- och högersidorna med `absolute` positionering
-- **Använder** `vh` (viewporthöjd) enheter för responsiv höjd som anpassar sig till skärmstorlek
-- **Applicerar** `box-sizing: border-box` så padding ingår i total bredd
-- **Tar bort** onödiga `px` från nollvärden för renare kod
-- **Sätter** en subtil bakgrundsfärg som är mer behaglig än stark grå
+**Så här fungerar koden:**
+- **Placerar** behållare längst ut till vänster och höger med hjälp av `absolute` positionering
+- **Använder** `vh` (visningshöjd) enheter för en responsiv höjd som anpassas efter skärmstorleken
+- **Tillämpar** `box-sizing: border-box` så att utfyllnad ingår i den totala bredden
+- **Tar bort** onödiga `px` enheter från nollvärden för renare kod
+- **Anger** en diskret bakgrundsfärg som är behagligare för ögonen än skarpgrått
 
-✅ **Kodkvalitetsutmaning**: Lägg märke till att denna CSS bryter mot DRY-principen (Don't Repeat Yourself). Kan du refaktorera den med både ett ID och en klass?
+✅ **Kodkvalitetsutmaning**: Lägg märke till att den här CSS-koden bryter mot principen DRY (Don't Repeat Yourself) principen. Kan du refaktorera den med både ett ID och en klass?
 
-**Förbättrad metod:**
+**Förbättrat tillvägagångssätt:**
 ```html
 <div id="left-container" class="container"></div>
 <div id="right-container" class="container"></div>
@@ -314,26 +317,26 @@ Låt oss skapa stylingen för terrariets sidobehållare där växterna kommer bo
 }
 ```
 
-### Klassväljare för återanvändbara stilar
+### Klass-selektorer för återanvändbara stilar
 
-Klassväljare använder `.`-symbolen och är perfekta när du vill applicera samma stil på flera element. Till skillnad från ID:n kan klasser återanvändas över hela din HTML, vilket gör dem idealiska för konsekventa stilmönster.
+Klass-selektorer använder symbolen `.` och passar perfekt när du vill tillämpa samma stilar på flera element. Till skillnad från ID:n kan klasser återanvändas i hela HTML-koden, vilket gör dem lämpliga för enhetliga formateringsmönster.
 
-I vårt terrarium behöver varje växt liknande styling men även individuell positionering. Vi använder en kombination av klasser för delade stilar och ID:n för unik positionering.
+I terrariet behöver varje växt liknande formatering, men också en egen position. Vi använder en kombination av klasser för gemensamma stilar och ID:n för unik positionering.
 
 **Här är HTML-strukturen för varje växt:**
 ```html
 <div class="plant-holder">
-  <img class="plant" alt="Decorative plant for terrarium" id="plant1" src="../../../../translated_images/sv/plant1.d18b18ffe73da18f.png" />
+  <img class="plant" alt="Decorative plant for terrarium" id="plant1" src="./images/plant1.png" />
 </div>
 ```
 
-**Viktiga element förklarade:**
-- **Använder** `class="plant-holder"` för konsekvent containerstyling för alla växter
-- **Applicerar** `class="plant"` för gemensam bildstil och beteende
-- **Inkluderar** unikt `id="plant1"` för individuell positionering och JavaScript-interaktion
-- **Ger** beskrivande alt-text för skärmläsartillgänglighet
+**Förklaring av viktiga delar:**
+- **Använder** `class="plant-holder"` för enhetlig formatering av behållarna för alla växter
+- **Tillämpar** `class="plant"` för gemensam bildformatering och beteende
+- **Innehåller** unika `id="plant1"` för individuell positionering och JavaScript-interaktion
+- **Tillhandahåller** beskrivande alternativtext för skärmläsare
 
-Lägg nu till dessa stilar i din `style.css`-fil:
+Lägg nu till de här stilarna i din `style.css` fil:
 
 ```css
 .plant-holder {
@@ -355,35 +358,35 @@ Lägg nu till dessa stilar i din `style.css`-fil:
 }
 ```
 
-**Detta gör stilarna:**
-- **Skapar** relativ positionering för plant-holder för att etablera en positioneringskontext
-- **Sätter** varje plant-holder till 13% höjd, så att alla växter får plats vertikalt utan scrollning
-- **Flyttar** hållarna något åt vänster för att bättre centrera växterna i sina behållare
-- **Tillåter** växterna att skalas responsivt med `max-width` och `max-height`
-- **Använder** `z-index` för att placera växterna ovanför andra terrariumelement
-- **Lägger till** en subtil hover-effekt med CSS-transitioner för bättre användarinteraktion
+**Så här fungerar formateringen:**
+- **Skapar** relativ positionering för växthållaren för att skapa ett positioneringssammanhang
+- **Anger** höjden för varje växthållare till 13 %, så att alla växter får plats vertikalt utan att sidan behöver rullas
+- **Flyttar** hållarna en aning åt vänster för att centrera växterna bättre i behållarna
+- **Låter** växterna skalas responsivt med egenskaperna `max-width` och `max-height` egenskaperna
+- **Använder** `z-index` för att placera växterna ovanpå andra element i terrariet
+- **Lägger till** en diskret hovringseffekt med CSS-övergångar för bättre interaktion
 
-✅ **Kritiskt tänkande**: Varför behöver vi både `.plant-holder` och `.plant`-väljare? Vad skulle hända om vi försökte använda bara en?
+✅ **Kritiskt tänkande**: Varför behöver vi både `.plant-holder` och `.plant` selektorer? Vad skulle hända om vi försökte använda bara en av dem?
 
-> 💡 **Designmönster**: Containern (`.plant-holder`) styr layout och positionering, medan innehållet (`.plant`) styr utseende och skalning. Detta separerar och gör koden mer underhållbar och flexibel.
+> 💡 **Designmönster**: Behållaren (`.plant-holder`) styr layout och positionering, medan innehållet (`.plant`) styr utseende och skalning. Den här uppdelningen gör koden mer lättunderhållen och flexibel.
 
 ## Förstå CSS-positionering
 
-CSS-positionering är som att vara scenregissör för ett skådespel – du bestämmer var varje skådespelare står och hur de rör sig på scenen. Vissa följer standardformationen, medan andra behöver specifik positionering för dramatisk effekt.
+CSS-positionering är som att regissera en pjäs – du bestämmer var varje skådespelare står och hur hen rör sig på scenen. Vissa följer den vanliga uppställningen, medan andra behöver placeras särskilt för att skapa dramatisk effekt.
 
-När du förstår positionering blir många layoututmaningar hanterbara. Behöver du en navigeringsbar som stannar överst när användare scrollar? Positionering fixar det. Vill du ha en tooltip som dyker upp på en specifik plats? Det är också positionering.
+När du förstår positionering blir många layoututmaningar hanterbara. Behöver du en navigeringsrad som ligger kvar högst upp medan användarna rullar sidan? Det löser positionering. Vill du ha ett verktygstips som visas på en viss plats? Det handlar också om positionering.
 
-### De fem positionvärdena
+### De fem värdena för position
 
 ```mermaid
 quadrantChart
-    title CSS Positioneringsstrategi
-    x-axis Dokumentflöde --> Borttaget från flödet
-    y-axis Statisk position --> Exakt kontroll
-    quadrant-1 Absolut
-    quadrant-2 Fast
-    quadrant-3 Statisk
-    quadrant-4 Klistrig
+    title CSS Positioning Strategy
+    x-axis Document Flow --> Removed from Flow
+    y-axis Static Position --> Precise Control
+    quadrant-1 Absolute
+    quadrant-2 Fixed
+    quadrant-3 Static
+    quadrant-4 Sticky
     
     Static: [0.2, 0.2]
     Relative: [0.3, 0.6]
@@ -391,17 +394,18 @@ quadrantChart
     Fixed: [0.9, 0.7]
     Sticky: [0.5, 0.9]
 ```
-| Positionvärde | Beteende | Användningsfall |
+
+| Positionsvärde | Beteende | Användningsområde |
 |----------------|----------|----------|
-| `static` | Standardflöde, ignorerar top/left/right/bottom | Normal dokumentlayout |
-| `relative` | Positionerar relativt till sin normala position | Små justeringar, skapa positioneringskontext |
-| `absolute` | Positionerar relativt närmaste positionerade förfader | Exakt placering, överlagringar |
-| `fixed` | Positionerar relativt viewport | Navigeringsbarer, flytande element |
-| `sticky` | Växlar mellan relative och fixed beroende på scroll | Headers som hänger kvar vid scrollning |
+| `static` | Normalt flöde, ignorerar top/left/right/bottom | Vanlig dokumentlayout |
+| `relative` | Positionerad i förhållande till sin normala position | Små justeringar, skapar ett positioneringssammanhang |
+| `absolute` | Positionerad i förhållande till närmaste positionerade förfader | Exakt placering, överlagringar |
+| `fixed` | Positionerad i förhållande till visningsområdet | Navigeringsrader, flytande element |
+| `sticky` | Växlar mellan relativ och fixerad position beroende på rullning | Rubriker som sitter kvar vid rullning |
 
 ### Positionering i vårt terrarium
 
-Vårt terrarium använder en strategisk kombination av positioneringstyper för att skapa önskad layout:
+Terrariet använder en genomtänkt kombination av positioneringstyper för att skapa önskad layout:
 
 ```css
 /* Container positioning */
@@ -423,51 +427,51 @@ Vårt terrarium använder en strategisk kombination av positioneringstyper för 
 }
 ```
 
-**Så fungerar positioneringsstrategin:**
-- **Absoluta containers** är borttagna från normalt dokumentflöde och fästa vid skärmens kanter
-- **Relativa plant-hållare** skapar en positioneringskontext men stannar i dokumentflöde
-- **Absoluta plant** kan positioneras precist inom sina relativa containers
-- **Denna kombination** tillåter växter att staplas vertikalt samtidigt som de kan positioneras individuellt
+**Förstå positioneringsstrategin:**
+- **Absolut positionerade behållare** tas bort från det normala dokumentflödet och fästs vid skärmens kanter
+- **Relativt positionerade växthållare** skapar ett positioneringssammanhang samtidigt som de ligger kvar i dokumentflödet
+- **Absolut positionerade växter** kan placeras exakt inom sina relativa behållare
+- **Den här kombinationen** gör att växter kan staplas vertikalt samtidigt som de kan positioneras individuellt
 
-> 🎯 **Varför detta är viktigt**: `plant`-elementen behöver absolut positionering för att bli drag-and-drop-flyttbara i nästa lektion. Absolut positionering tar bort dem från normalt layoutflöde, vilket möjliggör drag-och-släpp-interaktioner.
+> 🎯 **Varför det här är viktigt**: De `plant` elementen behöver absolut positionering för att kunna dras i nästa lektion. Absolut positionering tar bort dem från det normala layoutflödet, vilket gör dra-och-släpp-interaktioner möjliga.
 
-✅ **Experimentera**: Testa att ändra positioneringsvärdena och observera resultaten:
+✅ **Dags att experimentera**: Prova att ändra positioneringsvärdena och observera resultaten:
 - Vad händer om du ändrar `.container` från `absolute` till `relative`?
-- Hur ändras layouten om `.plant-holder` använder `absolute` istället för `relative`?
-- Vad händer när du byter `.plant` till `relative` positionering?
+- Hur ändras layouten om `.plant-holder` använder `absolute` i stället för `relative`?
+- Vad händer när du byter `.plant` till positionering? `relative` positionering?
 
-### 🔄 **Pedagogisk Check-in**
-**CSS Positioneringsmästerskap**: Ta en paus för att verifiera din förståelse:
-- ✅ Kan du förklara varför växter behöver absolut positionering för drag-och-släpp?
+### 🔄 **Pedagogisk avstämning**
+**Bemästra CSS-positionering**: Pausa och kontrollera att du har förstått:
+- ✅ Kan du förklara varför växter behöver absolut positionering för dra-och-släpp?
 - ✅ Förstår du hur relativa behållare skapar ett positioneringssammanhang?
 - ✅ Varför använder sidobehållarna absolut positionering?
-- ✅ Vad skulle hända om du helt tog bort positioneringsdeklarationer?
+- ✅ Vad skulle hända om du tog bort alla positioneringsdeklarationer?
 
-**Verklighetskoppling**: Tänk på hur CSS-positionering speglar verklig layout:
-- **Statisk**: Böcker på en hylla (naturlig ordning)
-- **Relativ**: Flytta en bok lite men behålla dess plats
-- **Absolut**: Placera ett bokmärke på en exakt sidnummer
-- **Fast**: En klibbig lapp som syns när du bläddrar i sidor
+**Koppling till verkligheten**: Fundera på hur CSS-positionering motsvarar layout i verkligheten:
+- **Statisk**: Böcker i en bokhylla (naturlig ordning)
+- **Relativ**: Att flytta en bok lite utan att ta bort den från sin plats
+- **Absolut**: Att placera ett bokmärke vid ett exakt sidnummer
+- **Fixerad**: En självhäftande lapp som förblir synlig medan du bläddrar
 
-## Bygga Terrariet med CSS
+## Bygg terrariet med CSS
 
-Nu ska vi bygga en glasburk med enbart CSS – inga bilder eller grafikprogram behövs.
+Nu bygger vi en glasburk med enbart CSS – inga bilder eller grafikprogram behövs.
 
-Att skapa realistiskt glas, skuggor och djup med positionering och transparens visar CSS:s visuella möjligheter. Denna teknik speglar hur arkitekter inom Bauhaus-rörelsen använde enkla geometriska former för att skapa komplexa, vackra strukturer. När du förstår dessa principer kommer du känna igen CSS-tekniker bakom många webbdesigner.
+Att skapa realistiskt glas, skuggor och djup med positionering och transparens visar CSS:s visuella möjligheter. Tekniken påminner om hur arkitekter inom Bauhausrörelsen använde enkla geometriska former för att skapa komplexa och vackra strukturer. När du väl förstår principerna kommer du att känna igen CSS-teknikerna bakom många webbdesigner.
 
 ```mermaid
 flowchart LR
-    A[Burktopp] --> E[Komplett Terrarium]
-    B[Burkväggar] --> E
-    C[Jordlager] --> E
-    D[Burkbotten] --> E
-    F[Glaseffekter] --> E
+    A[Jar Top] --> E[Complete Terrarium]
+    B[Jar Walls] --> E
+    C[Dirt Layer] --> E
+    D[Jar Bottom] --> E
+    F[Glass Effects] --> E
     
-    A1["50% bredd<br/>5% höjd<br/>Topp position"] --> A
-    B1["60% bredd<br/>80% höjd<br/>Rundade hörn<br/>0.5 opacitet"] --> B
-    C1["60% bredd<br/>5% höjd<br/>Mörkbrun<br/>Bottenlager"] --> C
-    D1["50% bredd<br/>1% höjd<br/>Botten position"] --> D
-    F1["Subtila skuggor<br/>Transparens<br/>Z-index lager"] --> F
+    A1["50% width<br/>5% height<br/>Top position"] --> A
+    B1["60% width<br/>80% height<br/>Rounded corners<br/>0.5 opacity"] --> B
+    C1["60% width<br/>5% height<br/>Dark brown<br/>Bottom layer"] --> C
+    D1["50% width<br/>1% height<br/>Bottom position"] --> D
+    F1["Subtle shadows<br/>Transparency<br/>Z-index layering"] --> F
     
     style E fill:#d1e1df,stroke:#3a241d
     style A fill:#e8f5e8
@@ -475,9 +479,10 @@ flowchart LR
     style C fill:#8B4513
     style D fill:#e8f5e8
 ```
-### Skapa Glasburkens Komponenter
 
-Låt oss bygga terrariet burk-del för del. Varje del använder absolut positionering och procentbaserade storlekar för responsiv design:
+### Skapa glasburkens delar
+
+Nu bygger vi terrarieburken bit för bit. Varje del använder absolut positionering och procentbaserade mått för responsiv design:
 
 ```css
 .jar-walls {
@@ -529,198 +534,199 @@ Låt oss bygga terrariet burk-del för del. Varje del använder absolut position
 }
 ```
 
-**Förstå terrariets konstruktion:**
-- **Använder** procentbaserade dimensioner för responsiv skalning över alla skärmstorlekar
+**Förstå hur terrariet byggs upp:**
+- **Använder** procentbaserade mått för responsiv skalning på alla skärmstorlekar
 - **Positionerar** element absolut för att stapla och justera dem exakt
-- **Tillämpa** olika opacitetsvärden för att skapa glasets transparenseffekt
-- **Implementerar** lager med `z-index` så att växterna visas inne i burken
-- **Lägger till** subtil box-skugga och förfinade hörnradier för mer realistiskt utseende
+- **Använder** olika opacitetsvärden för att skapa glaseffekten
+- **Implementerar** `z-index` lager så att växterna ser ut att vara inuti burken
+- **Lägger till** diskret box-shadow och en väl avvägd border-radius för ett mer realistiskt utseende
 
-### Responsiv Design med Procent
+### Responsiv design med procent
 
-Lägg märke till att alla dimensioner använder procent istället för fasta pixelvärden:
+Lägg märke till att alla mått anges i procent i stället för fasta pixelvärden:
 
-**Varför detta är viktigt:**
-- **Säkerställer** att terrariet skalar proportionellt på alla skärmstorlekar
-- **Bibehåller** de visuella relationerna mellan burkens delar
-- **Ger** en konsekvent upplevelse från mobiltelefoner till stora skrivbordsskärmar
-- **Tillåter** designen att anpassa sig utan att bryta det visuella upplägget
+**Varför det här är viktigt:**
+- **Säkerställer** att terrariet skalas proportionellt på alla skärmstorlekar
+- **Bevarar** de visuella relationerna mellan burkens delar
+- **Ger** en enhetlig upplevelse på allt från mobiltelefoner till stora datorskärmar
+- **Gör det möjligt för** designen att anpassas utan att den visuella layouten går sönder
 
-### CSS-enheter i Praktiken
+### CSS-enheter i praktiken
 
-Vi använder `rem`-enheter för border-radius, vilka skalar i förhållande till rotfonstorleken. Detta skapar mer tillgängliga designer som respekterar användarens fontinställningar. Läs mer om [CSS relativa enheter](https://www.w3.org/TR/css-values-3/#font-relative-lengths) i den officiella specifikationen.
+Vi använder `rem` enheter för border-radius, som skalar i förhållande till rotteckenstorleken. Det ger mer tillgänglig design som tar hänsyn till användarens teckenstorleksinställningar. Läs mer om [CSS-relativa enheter](https://www.w3.org/TR/css-values-3/#font-relative-lengths) i den officiella specifikationen.
 
-✅ **Visuell experimentering**: Prova att ändra dessa värden och observera effekterna:
+✅ **Visuella experiment**: Prova att ändra de här värdena och observera effekterna:
 - Ändra burkens opacitet från 0.5 till 0.8 – hur påverkar det glasets utseende?
-- Justera jordfärgen från `#3a241d` till `#8B4513` – vilken visuell effekt ger det?
-- Modifiera jordens `z-index` till 2 – vad händer med lagringen?
+- Ändra jordens färg från `#3a241d` till `#8B4513` – vilken visuell effekt får det?
+- Ändra `z-index` för jorden till 2 – vad händer med lagerordningen?
 
-### 🔄 **Pedagogisk Check-in**
-**Förstå CSS Visuell Design**: Bekräfta din förståelse av visuell CSS:
-- ✅ Hur skapar procentbaserade dimensioner responsiv design?
-- ✅ Varför skapar opacitet glasets transparenseffekt?
-- ✅ Vilken roll spelar z-index i lagring av element?
-- ✅ Hur skapar border-radius värden burkens form?
+### 🔄 **Pedagogisk avstämning**
+**Förstå visuell design med CSS**: Kontrollera att du har förstått visuell CSS:
+- ✅ Hur ger procentbaserade mått responsiv design?
+- ✅ Varför skapar opacitet en glaseffekt?
+- ✅ Vilken roll spelar z-index när element staplas?
+- ✅ Hur skapar border-radius-värden burkens form?
 
-**Designprincip**: Lägg märke till hur vi bygger komplexa visuella element från enkla former:
-1. **Rektanglar** → **Rundade rektanglar** → **Burkkomponenter**
+**Designprincip**: Lägg märke till hur vi bygger komplexa bilder av enkla former:
+1. **Rektanglar** → **Rundade rektanglar** → **Burkens delar**
 2. **Platta färger** → **Opacitet** → **Glaseffekt**
-3. **Enskilda element** → **Layerad komposition** → **3D-utseende**
+3. **Enskilda element** → **Komposition i flera lager** → **Tredimensionellt utseende**
 
 ---
 
-## GitHub Copilot Agent Challenge 🚀
+## GitHub Copilot Agent-utmaning 🚀
 
-Använd Agent-läget för att lösa följande utmaning:
+Använd Agent-läget för att slutföra följande utmaning:
 
-**Beskrivning:** Skapa en CSS-animation som får terrarieväxterna att mjukt svaja fram och tillbaka, vilket simulerar en naturlig bris. Detta hjälper dig att träna CSS-animationer, transformeringar och keyframes samtidigt som terrariets visuella uttryck förbättras.
+**Beskrivning:** Skapa en CSS-animering som får terrariets växter att svaja mjukt fram och tillbaka och efterlikna en naturlig bris. Då får du öva på CSS-animationer, transforms och keyframes samtidigt som terrariets visuella utseende förbättras.
 
-**Prompt:** Lägg till CSS keyframe-animationer för att få växterna i terrariet att svaja försiktigt från sida till sida. Skapa en svängande animation som roterar varje planta lätt (2-3 grader) åt vänster och höger med en varaktighet på 3-4 sekunder, och applicera den på `.plant`-klassen. Se till att animationen körs oändligt och har en easing-funktion för naturlig rörelse.
+**Prompt:** Lägg till CSS-keyframe-animationer som får växterna i terrariet att svaja mjukt från sida till sida. Skapa en svajande animation som roterar varje växt lite grann (2–3 grader) åt vänster och höger med en varaktighet på 3–4 sekunder och tillämpa den på `.plant` klassen. Se till att animationen loopar oändligt och har en easing-funktion för naturliga rörelser.
 
-Läs mer om [agentläge](https://code.visualstudio.com/blogs/2025/02/24/introducing-copilot-agent-mode) här.
+Läs mer om [Agent-läget](https://code.visualstudio.com/blogs/2025/02/24/introducing-copilot-agent-mode) här.
 
-## 🚀 Utmaning: Lägg till Glansreflektioner i Glaset
+## 🚀 Utmaning: Lägg till glasreflexer
 
-Redo att förstärka ditt terrarium med realistiska glasreflektioner? Denna teknik lägger till djup och realism i designen.
+Redo att förbättra terrariet med realistiska glasreflexer? Den här tekniken ger designen mer djup och realism.
 
-Du skapar subtila högdagrar som simulerar hur ljus reflekteras från glasytor. Detta liknar hur renässansmålare som Jan van Eyck använde ljus och reflektion för att få målat glas att se tredimensionellt ut. Så här ser målet ut:
+Du ska skapa diskreta högdagrar som efterliknar hur ljus reflekteras från glasytor. Tillvägagångssättet liknar hur renässansmålare som Jan van Eyck använde ljus och reflexer för att få målat glas att se tredimensionellt ut. Så här ska slutresultatet se ut:
 
-![finished terrarium](../../../../translated_images/sv/terrarium-final.2f07047ffc597d0a.webp)
+![färdigt terrarium](../../../../translated_images/sv/terrarium-final.2f07047ffc597d0a.webp)
 
-**Din uppgift:**
-- **Skapa** subtila vita eller ljusa ovala former för glasreflektioner
+**Din utmaning:**
+- **Skapa** diskreta vita eller ljusa ovala former som glasreflexer
 - **Placera** dem strategiskt på burkens vänstra sida
-- **Applicera** lämplig opacitet och suddighet för realistisk ljusreflektion
-- **Använd** `border-radius` för att skapa organiska, bubbel-liknande former
-- **Experimentera** med gradienter eller box-skuggor för ökad realism
+- **Använd** lämplig opacitet och oskärpa för realistiska ljusreflexer
+- **Använd** `border-radius` för att skapa organiska, bubbliga former
+- **Experimentera** med gradienter eller box-shadows för ökad realism
 
-## Quiz efter Föreläsning
+## Kunskapskontroll efter lektionen
 
-[Quiz efter föreläsning](https://ff-quizzes.netlify.app/web/quiz/18)
+[Kunskapskontroll efter lektionen](https://ff-quizzes.netlify.app/web/quiz/18)
 
-## Utöka Din CSS-Kunskap
+## Fördjupa dina CSS-kunskaper
 
-CSS kan kännas komplext i början, men att förstå dessa kärnkoncept ger en solid grund för mer avancerade tekniker.
+CSS kan kännas komplicerat till en början, men om du förstår de här grundläggande begreppen får du en stabil grund för mer avancerade tekniker.
 
-**Dina nästa CSS-lärdomsområden:**
+**Nästa områden att lära dig inom CSS:**
 - **Flexbox** – förenklar justering och fördelning av element
-- **CSS Grid** – ger kraftfulla verktyg för att skapa komplexa layouter
-- **CSS-variabler** – minskar repetition och förbättrar underhållbarhet
-- **Responsiv design** – säkerställer att sajter fungerar bra på olika skärmstorlekar
+- **CSS Grid** – erbjuder kraftfulla verktyg för att skapa komplexa layouter
+- **CSS-variabler** – minskar upprepningar och gör koden enklare att underhålla
+- **Responsiv design** – säkerställer att webbplatser fungerar bra på olika skärmstorlekar
 
-### Interaktiva Inlärningsresurser
+### Interaktiva lärresurser
 
-Öva dessa koncept med dessa engagerande, praktiska spel:
-- 🐸 [Flexbox Froggy](https://flexboxfroggy.com/) – Bli mästare på Flexbox genom roliga utmaningar
-- 🌱 [Grid Garden](https://codepip.com/games/grid-garden/) – Lär dig CSS Grid genom att odla virtuella morötter
-- 🎯 [CSS Battle](https://cssbattle.dev/) – Testa dina CSS-färdigheter med kodningsutmaningar
+Öva på de här begreppen med roliga och praktiska spel:
+- 🐸 [Flexbox Froggy](https://flexboxfroggy.com/) – bemästra Flexbox genom roliga utmaningar
+- 🌱 [Grid Garden](https://codepip.com/games/grid-garden/) – lär dig CSS Grid genom att odla virtuella morötter
+- 🎯 [CSS Battle](https://cssbattle.dev/) – testa dina CSS-kunskaper med kodutmaningar
 
-### Ytterligare Lärande
+### Ytterligare lärande
 
-För komplett CSS-grundkunskap, genomför denna Microsoft Learn-modul: [Style your HTML app with CSS](https://docs.microsoft.com/learn/modules/build-simple-website/4-css-basics/?WT.mc_id=academic-77807-sagibbon)
+Gå igenom den här Microsoft Learn-modulen för att lära dig grunderna i CSS ordentligt: [Formge din HTML-app med CSS](https://learn.microsoft.com/training/modules/build-simple-website/4-css-basics/?WT.mc_id=academic-77807-sagibbon)
 
-### ⚡ **Vad Du Kan Göra på Nästa 5 Minuter**
-- [ ] Öppna DevTools och inspektera CSS-stilar på vilken webbplats som helst med Elements-panelen
+### ⚡ **Det här kan du göra under de kommande 5 minuterna**
+- [ ] Öppna DevTools och granska CSS-stilar på valfri webbplats med panelen Elements
 - [ ] Skapa en enkel CSS-fil och länka den till en HTML-sida
 - [ ] Prova att ändra färger med olika metoder: hex, RGB och namngivna färger
-- [ ] Öva boxmodellen genom att lägga till padding och marginal till en div
+- [ ] Öva på boxmodellen genom att lägga till padding och margin i en div
 
-### 🎯 **Vad Du Kan Uppnå den Närmaste Timmaren**
-- [ ] Slutför quizet efter lektionen och repetera CSS-grunder
-- [ ] Styla din HTML-sida med typsnitt, färger och avstånd
-- [ ] Skapa en enkel layout med flexbox eller grid
-- [ ] Experimentera med CSS-transitioner för mjuka effekter
-- [ ] Öva responsiv design med media queries
+### 🎯 **Det här kan du hinna med under den närmaste timmen**
+- [ ] Gör kunskapskontrollen efter lektionen och repetera grunderna i CSS
+- [ ] Formge din HTML-sida med teckensnitt, färger och avstånd
+- [ ] Skapa en enkel layout med Flexbox eller Grid
+- [ ] Experimentera med CSS-övergångar för mjuka effekter
+- [ ] Öva på responsiv design med media queries
 
-### 📅 **Din Veckolånga CSS-äventyr**
-- [ ] Slutför terrarium-stylinguppgiften med kreativ flair
-- [ ] Bemästra CSS Grid genom att bygga en fotogalleri-layout
-- [ ] Lär dig CSS-animationer för att ge liv åt dina designer
+### 📅 **Ditt veckolånga CSS-äventyr**
+- [ ] Slutför stylinguppgiften för terrariet med kreativ finess
+- [ ] Bemästra CSS Grid genom att bygga en layout för ett fotogalleri
+- [ ] Lär dig CSS-animationer och ge liv åt dina designer
 - [ ] Utforska CSS-preprocessorer som Sass eller Less
-- [ ] Studera designprinciper och tillämpa dem på din CSS
-- [ ] Analysera och återskapa intressanta designer du hittar online
+- [ ] Studera designprinciper och tillämpa dem i din CSS
+- [ ] Analysera och återskapa intressanta designer som du hittar på nätet
 
-### 🌟 **Din Månadslånga Design-Mästerskap**
-- [ ] Bygg ett komplett responsivt webbdesignsystem
+### 🌟 **Bemästra design under en månad**
+- [ ] Bygg ett komplett designsystem för en responsiv webbplats
 - [ ] Lär dig CSS-in-JS eller utility-first-ramverk som Tailwind
-- [ ] Bidra till open source-projekt med CSS-förbättringar
-- [ ] Bemästra avancerade CSS-koncept som CSS anpassade egenskaper och containment
+- [ ] Bidra med CSS-förbättringar till projekt med öppen källkod
+- [ ] Bemästra avancerade CSS-begrepp som anpassade CSS-egenskaper och containment
 - [ ] Skapa återanvändbara komponentbibliotek med modulär CSS
-- [ ] Mentor andra som lär sig CSS och dela designkunskap
+- [ ] Hjälp andra att lära sig CSS och dela med dig av dina designkunskaper
 
-## 🎯 Din CSS Mästerskapstidslinje
+## 🎯 Din tidslinje för att bemästra CSS
 
 ```mermaid
 timeline
-    title CSS Läroprogression
+    title CSS Learning Progression
     
-    section Grundläggande (10 minuter)
-        Filanslutning: Koppla CSS till HTML
-                       : Förstå kaskadregler
-                       : Lära sig ärvda grunder
+    section Foundation (10 minutes)
+        File Connection: Link CSS to HTML
+                       : Understand cascade rules
+                       : Learn inheritance basics
         
-    section Väljare (15 minuter)
-        Rikta Element: Elementevaluatorer
-                      : Klassmönster
-                      : ID-specifikhet
-                      : Kombinatorer
+    section Selectors (15 minutes)
+        Targeting Elements: Element selectors
+                          : Class patterns
+                          : ID specificity
+                          : Combinators
         
-    section Boxmodell (20 minuter)
-        Layoutgrunder: Marginal och utfyllnad
-                       : Kant-egenskaper
-                       : Innehållsstorlek
-                       : Behållning av boxstorlek
+    section Box Model (20 minutes)
+        Layout Fundamentals: Margin and padding
+                           : Border properties
+                           : Content sizing
+                           : Box-sizing behavior
         
-    section Positionering (25 minuter)
-        Elementplacering: Statisk vs relativ
-                         : Absolut positionering
-                         : Z-index lager
-                         : Responsiva enheter
+    section Positioning (25 minutes)
+        Element Placement: Static vs relative
+                         : Absolute positioning
+                         : Z-index layering
+                         : Responsive units
         
-    section Visuell Design (30 minuter)
-        Stilbehärskning: Färger och opacitet
-                         : Skuggor och effekter
-                         : Övergångar
-                         : Transform-egenskaper
+    section Visual Design (30 minutes)
+        Styling Mastery: Colors and opacity
+                       : Shadows and effects
+                       : Transitions
+                       : Transform properties
         
-    section Responsiv Design (45 minuter)
-        Multienhetsstöd: Media queries
-                        : Flexibla layouter
-                        : Mobil-först tillvägagångssätt
-                        : Vyportsoptimering
+    section Responsive Design (45 minutes)
+        Multi-Device Support: Media queries
+                            : Flexible layouts
+                            : Mobile-first approach
+                            : Viewport optimization
         
-    section Avancerade Tekniker (1 vecka)
-        Modern CSS: Flexbox-layouter
-                  : CSS Grid-system
-                  : Anpassade egenskaper
+    section Advanced Techniques (1 week)
+        Modern CSS: Flexbox layouts
+                  : CSS Grid systems
+                  : Custom properties
                   : Animation keyframes
         
-    section Professionella Färdigheter (1 månad)
-        CSS-arkitektur: Komponentmönster
-                        : Underhållbar kod
-                        : Prestandaoptimering
-                        : Webbläsarkompatibilitet
+    section Professional Skills (1 month)
+        CSS Architecture: Component patterns
+                        : Maintainable code
+                        : Performance optimization
+                        : Cross-browser compatibility
 ```
-### 🛠️ Din CSS Verktygslåda Sammanfattning
 
-Efter denna lektion har du nu:
-- **Förståelse för kaskad**: Hur stilar ärvs och åsidosätts
-- **Mästerskap i selektorer**: Exakt målinriktning med element, klasser och ID:n
-- **Positioneringsfärdigheter**: Strategisk placering och lagerindelning av element
+### 🛠️ Sammanfattning av din CSS-verktygslåda
+
+När du har slutfört den här lektionen har du nu:
+- **Förståelse för kaskaden**: Hur stilar ärvs och åsidosätter varandra
+- **Bemästrat selektorer**: Precisionsinriktning med element, klasser och ID:n
+- **Positioneringskunskaper**: Strategisk placering och lagerindelning av element
 - **Visuell design**: Skapa glaseffekter, skuggor och transparens
-- **Responsiva tekniker**: Procentbaserad layout som anpassar sig till alla skärmar
-- **Kodorganisation**: Ren, underhållbar CSS-struktur
+- **Responsiva tekniker**: Procentbaserade layouter som anpassar sig till alla skärmar
+- **Kodorganisation**: Ren CSS-struktur som är enkel att underhålla
 - **Moderna metoder**: Användning av relativa enheter och tillgängliga designmönster
 
-**Nästa steg**: Ditt terrarium har nu både struktur (HTML) och stil (CSS). Slutlektionen lägger till interaktivitet med JavaScript!
+**Nästa steg**: Ditt terrarium har nu både struktur (HTML) och stil (CSS). I den sista lektionen lägger vi till interaktivitet med JavaScript!
 
 ## Uppgift
 
-[CSS Omstrukturering](assignment.md)
+[Refaktorering av CSS](assignment.md)
 
 ---
 
 <!-- CO-OP TRANSLATOR DISCLAIMER START -->
 **Ansvarsfriskrivning**:
-Detta dokument har översatts med hjälp av AI-översättningstjänsten [Co-op Translator](https://github.com/Azure/co-op-translator). Även om vi strävar efter noggrannhet, var vänlig uppmärksam på att automatiska översättningar kan innehålla fel eller brister. Det ursprungliga dokumentet på dess originalspråk bör betraktas som den auktoritativa källan. För kritisk information rekommenderas professionell mänsklig översättning. Vi ansvarar inte för några missförstånd eller feltolkningar som uppstår till följd av användningen av denna översättning.
+Detta dokument har översatts med hjälp av AI-översättningstjänsten [Co-op Translator](https://github.com/Azure/co-op-translator). Även om vi strävar efter noggrannhet, var vänlig notera att automatiska översättningar kan innehålla fel eller brister. Det ursprungliga dokumentet på dess modersmål bör betraktas som den auktoritativa källan. För kritisk information rekommenderas professionell mänsklig översättning. Vi ansvarar inte för några missförstånd eller feltolkningar som uppstår till följd av användningen av denna översättning.
 <!-- CO-OP TRANSLATOR DISCLAIMER END -->
