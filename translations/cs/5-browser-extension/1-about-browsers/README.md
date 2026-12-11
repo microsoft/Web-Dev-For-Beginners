@@ -1,49 +1,50 @@
-# Browser Extension Project Part 1: Vše o prohlížečích
+# Projekt rozšíření prohlížeče, část 1: Vše o prohlížečích
 
 ```mermaid
 journey
-    title Vaše cesta vývoje rozšíření prohlížeče
-    section Základy
-      Pochopit prohlížeče: 3: Student
-      Naučit se typy rozšíření: 4: Student
-      Nastavit vývojové prostředí: 4: Student
-    section Vývoj
-      Vytvořit rozhraní: 4: Student
-      Přidat funkce: 5: Student
-      Zpracovat data: 5: Student
-    section Integrace
-      Testovat v prohlížeči: 5: Student
-      Ladit problémy: 4: Student
-      Vylepšit uživatelský zážitek: 5: Student
+    title Your Browser Extension Development Journey
+    section Foundation
+      Understand browsers: 3: Student
+      Learn extension types: 4: Student
+      Setup development: 4: Student
+    section Development
+      Build interface: 4: Student
+      Add functionality: 5: Student
+      Handle data: 5: Student
+    section Integration
+      Test in browser: 5: Student
+      Debug issues: 4: Student
+      Polish experience: 5: Student
 ```
-![Browser sketchnote](../../../../translated_images/cs/browser.60317c9be8b7f84a.webp)
+
+![Sketchnote o prohlížeči](../../../../translated_images/cs/browser.60317c9be8b7f84a.webp)
 > Sketchnote od [Wassim Chegham](https://dev.to/wassimchegham/ever-wondered-what-happens-when-you-type-in-a-url-in-an-address-bar-in-a-browser-3dob)
 
-## Přednáškový kvíz
+## Kvíz před lekcí
 
-[Přednáškový kvíz](https://ff-quizzes.netlify.app/web/quiz/23)
+[Kvíz před lekcí](https://ff-quizzes.netlify.app/web/quiz/23)
 
 ### Úvod
 
-Prohlížečové rozšíření jsou miniaplikace, které vylepšují váš zážitek z prohlížení webu. Podobně jako původní vize Tima Berners-Lee pro interaktivní web, rozšíření rozšiřují schopnosti prohlížeče mimo pouhé zobrazování dokumentů. Od správců hesel, kteří udržují vaše účty v bezpečí, až po výběr barev, který pomáhá designérům získat dokonalé odstíny, rozšíření řeší každodenní výzvy při prohlížení.
+Rozšíření prohlížeče jsou malé aplikace, které vylepšují vaše prohlížení webu. Podobně jako původní vize interaktivního webu Tima Berners-Leeho rozšiřují možnosti prohlížeče nad rámec pouhého zobrazování dokumentů. Od správců hesel, které chrání vaše účty, až po nástroje pro výběr barev, s nimiž mohou designéři najít dokonalé odstíny, řeší rozšíření každodenní problémy při prohlížení webu.
 
-Než začneme stavět vaše první rozšíření, pojďme pochopit, jak prohlížeče fungují. Stejně jako Alexander Graham Bell potřeboval porozumět přenosu zvuku, než vynalezl telefon, znalost základů prohlížečů vám pomůže vytvářet rozšíření, která se hladce integrují do existujících systémů prohlížeče.
+Než vytvoříme vaše první rozšíření, pojďme porozumět tomu, jak fungují prohlížeče. Stejně jako Alexander Graham Bell potřeboval před vynálezem telefonu porozumět přenosu zvuku, znalost základů prohlížečů vám pomůže vytvářet rozšíření, která se hladce začlení do stávajících systémů prohlížeče.
 
-Na konci této lekce porozumíte architektuře prohlížeče a začnete stavět své první rozšíření.
+Na konci této lekce budete rozumět architektuře prohlížeče a začnete vytvářet své první rozšíření.
 
 ```mermaid
 mindmap
-  root((Architektura prohlížeče))
+  root((Browser Architecture))
     Core Components
       Rendering Engine
       JavaScript Engine
       Network Stack
       Storage APIs
     User Interface
-      Adresní řádek
-      Správa panelů
-      Záložky
-      Ikony rozšíření
+      Address Bar
+      Tab Management
+      Bookmarks
+      Extension Icons
     Extension System
       Manifest Files
       Content Scripts
@@ -60,20 +61,21 @@ mindmap
       Performance Monitor
       Extension Inspector
 ```
+
 ## Porozumění webovým prohlížečům
 
-Webový prohlížeč je v podstatě sofistikovaný interpret dokumentů. Když zadáte „google.com“ do adresního řádku, prohlížeč provede složitou řadu operací – požádá o obsah ze serverů po celém světě, poté tento kód zanalyzuje a vykreslí do interaktivních webových stránek, které vidíte.
+Webový prohlížeč je v podstatě sofistikovaný interpret dokumentů. Když do adresního řádku zadáte „google.com“, prohlížeč provede složitou řadu operací – vyžádá si obsah ze serverů po celém světě a poté tento kód zpracuje a vykreslí jako interaktivní webové stránky, které vidíte.
 
-Tento proces odráží, jak byl první webový prohlížeč, WorldWideWeb, navržen Timem Berners-Leem v roce 1990, aby zpřístupnil hypertextové dokumenty všem.
+Tento proces odráží způsob, jakým Tim Berners-Lee v roce 1990 navrhl první webový prohlížeč WorldWideWeb, aby zpřístupnil hypertextové dokumenty všem.
 
-✅ **Trocha historie**: První prohlížeč se jmenoval 'WorldWideWeb' a vytvořil ho Sir Timothy Berners-Lee v roce 1990.
+✅ **Trocha historie**: První prohlížeč se jmenoval WorldWideWeb a v roce 1990 jej vytvořil sir Timothy Berners-Lee.
 
-![early browsers](../../../../translated_images/cs/earlybrowsers.d984b711cdf3a42d.webp)
-> Některé rané prohlížeče, podle [Karen McGrane](https://www.slideshare.net/KMcGrane/week-4-ixd-history-personal-computing)
+![rané prohlížeče](../../../../translated_images/cs/earlybrowsers.d984b711cdf3a42d.webp)
+> Některé rané prohlížeče, autor [Karen McGrane](https://www.slideshare.net/KMcGrane/week-4-ixd-history-personal-computing)
 
 ### Jak prohlížeče zpracovávají webový obsah
 
-Proces mezi zadáním URL a zobrazením webové stránky zahrnuje několik koordinovaných kroků, které probíhají během sekund:
+Proces od zadání adresy URL po zobrazení webové stránky zahrnuje několik koordinovaných kroků, které proběhnou během několika sekund:
 
 ```mermaid
 sequenceDiagram
@@ -83,72 +85,73 @@ sequenceDiagram
     participant DNS
     participant Server
     
-    User->>Browser: Zadá URL a stiskne Enter
-    Browser->>Extension: Spustí událost beforeRequest
-    Extension->>Extension: Zkontroluje, zda je třeba URL upravit
-    Browser->>DNS: Vyhledá IP adresu serveru
-    DNS->>Browser: Vrátí IP adresu
-    Browser->>Server: Požádá o obsah webové stránky
-    Server->>Browser: Odesílá HTML, CSS a JavaScript
-    Browser->>Extension: Spustí událost beforeResponse
-    Extension->>Extension: Upravit obsah, pokud je potřeba
-    Browser->>User: Vykreslí kompletní webovou stránku
-    Extension->>User: Zobrazí aktualizace UI rozšíření
+    User->>Browser: Types URL and presses Enter
+    Browser->>Extension: Trigger beforeRequest event
+    Extension->>Extension: Check if URL needs modification
+    Browser->>DNS: Looks up server IP address
+    DNS->>Browser: Returns IP address
+    Browser->>Server: Requests web page content
+    Server->>Browser: Sends HTML, CSS, and JavaScript
+    Browser->>Extension: Trigger beforeResponse event
+    Extension->>Extension: Modify content if needed
+    Browser->>User: Renders complete web page
+    Extension->>User: Show extension UI updates
 ```
-**Tento proces provádí:**
-- **Překládá** lidsky čitelnou URL na IP adresu serveru pomocí DNS dotazu
-- **Navazuje** zabezpečené spojení s webovým serverem pomocí protokolů HTTP nebo HTTPS
-- **Požaduje** specifický obsah webové stránky ze serveru
-- **Přijímá** HTML značky, CSS styly a JavaScriptový kód ze serveru
-- **Vykresluje** veškerý obsah do interaktivní webové stránky, kterou vidíte
+
+**Tento proces zajišťuje následující:**
+- **Přeloží** adresu URL čitelnou pro člověka na IP adresu serveru pomocí vyhledávání DNS
+- **Naváže** zabezpečené připojení k webovému serveru pomocí protokolu HTTP nebo HTTPS
+- **Vyžádá** si od serveru obsah konkrétní webové stránky
+- **Obdrží** ze serveru značky HTML, styly CSS a kód JavaScript
+- **Vykreslí** veškerý obsah do interaktivní webové stránky, kterou vidíte
 
 ### Hlavní funkce prohlížeče
 
-Moderní prohlížeče poskytují řadu funkcí, které mohou vývojáři rozšíření využít:
+Moderní prohlížeče nabízejí řadu funkcí, které mohou vývojáři rozšíření využít:
 
-| Funkce | Účel | Příležitosti pro rozšíření |
+| Funkce | Účel | Možnosti rozšíření |
 |---------|---------|------------------------|
-| **Rendering Engine** | Zobrazuje HTML, CSS a JavaScript | Úpravy obsahu, injektování stylů |
-| **JavaScript Engine** | Spouští JavaScriptový kód | Vlastní skripty, API interakce |
-| **Lokální úložiště** | Ukládá data lokálně | Uživatelská nastavení, cache |
-| **Síťová vrstva** | Řídí webové požadavky | Monitorování požadavků, analýza dat |
-| **Bezpečnostní model** | Chrání uživatele před škodlivým obsahem | Filtrování obsahu, bezpečnostní vylepšení |
+| **Vykreslovací modul** | Zobrazuje HTML, CSS a JavaScript | Úprava obsahu, vkládání stylů |
+| **Modul JavaScriptu** | Spouští kód JavaScript | Vlastní skripty, interakce s API |
+| **Místní úložiště** | Ukládá data místně | Uživatelské předvolby, data v mezipaměti |
+| **Síťová vrstva** | Zpracovává webové požadavky | Sledování požadavků, analýza dat |
+| **Model zabezpečení** | Chrání uživatele před škodlivým obsahem | Filtrování obsahu, vylepšení zabezpečení |
 
 **Porozumění těmto funkcím vám pomůže:**
-- **Identifikovat** kde může vaše rozšíření přinést největší užitek
-- **Vybrat** správné API prohlížeče pro funkčnost vašeho rozšíření
-- **Navrhnout** rozšíření, která efektivně spolupracují se systémem prohlížeče
-- **Zajistit**, že vaše rozšíření dodržuje nejlepší bezpečnostní praktiky
+- **Určit** kde může vaše rozšíření přinést největší přidanou hodnotu
+- **Vybrat** správná rozhraní API pro funkce vašeho rozšíření
+- **Navrhovat** rozšíření, která efektivně spolupracují se systémy prohlížeče
+- **Zajistit** aby vaše rozšíření dodržovalo osvědčené postupy zabezpečení prohlížeče
 
-### Úvahy o vývoji napříč prohlížeči
+### Co zvážit při vývoji pro různé prohlížeče
 
-Různé prohlížeče implementují standardy s drobnými odchylkami, podobně jako různé programovací jazyky mohou odlišně zpracovávat stejný algoritmus. Chrome, Firefox a Safari mají jedinečné charakteristiky, které musí vývojáři brát v úvahu během vývoje rozšíření.
+Různé prohlížeče implementují standardy s drobnými odchylkami, podobně jako různé programovací jazyky mohou odlišně zpracovávat stejný algoritmus. Chrome, Firefox a Safari mají každý své specifické vlastnosti, které musí vývojáři při vývoji rozšíření zohlednit.
 
-> 💡 **Užitečný tip**: Použijte [caniuse.com](https://www.caniuse.com) k ověření, které webové technologie jsou podporovány v různých prohlížečích. To je neocenitelné při plánování funkcí vašeho rozšíření!
+> 💡 **Tip pro profesionály**: Použijte [caniuse.com](https://www.caniuse.com) ke kontrole, které webové technologie podporují různé prohlížeče. To je neocenitelné při plánování funkcí vašeho rozšíření!
 
-**Klíčové úvahy pro vývoj rozšíření:**
+**Hlavní aspekty vývoje rozšíření:**
 - **Testujte** své rozšíření v prohlížečích Chrome, Firefox a Edge
-- **Přizpůsobte** se rozdílům v API rozšíření a formátech manifestu
-- **Zvládejte** různou výkonnost a omezení
-- **Poskytněte** náhradní řešení pro specifické funkce prohlížeče, které nemusí být dostupné
+- **Přizpůsobte se** různým rozhraním API a formátům manifestů rozšíření v jednotlivých prohlížečích
+- **Zohledněte** rozdílné výkonnostní charakteristiky a omezení
+- **Zajistěte** náhradní řešení pro funkce specifické pro konkrétní prohlížeč, které nemusí být dostupné
 
-✅ **Insight z analýzy**: Můžete zjistit, které prohlížeče vaši uživatelé preferují, instalací analytických balíčků ve svých webových projektech. Tato data vám pomohou určit, které prohlížeče podporovat prioritně.
+✅ **Poznatky z analytiky**: Pomocí instalace analytických balíčků do svých webových projektů můžete zjistit, které prohlížeče vaši uživatelé preferují. Tato data vám pomohou určit, které prohlížeče podporovat jako první.
 
-## Porozumění prohlížečovým rozšířením
+## Porozumění rozšířením prohlížeče
 
-Rozšíření prohlížeče řeší běžné problémy při prohlížení webu přidáním funkcí přímo do rozhraní prohlížeče. Místo potřeby samostatných aplikací nebo složitých pracovních postupů poskytují rozšíření okamžitý přístup k nástrojům a funkcím.
+Rozšíření prohlížeče řeší běžné problémy při prohlížení webu tím, že přidávají funkce přímo do rozhraní prohlížeče. Namísto samostatných aplikací nebo složitých pracovních postupů poskytují rozšíření okamžitý přístup k nástrojům a funkcím.
 
-Tento koncept odráží, jak raní průkopníci počítačů jako Douglas Engelbart představovali rozšíření lidských schopností technologií – rozšíření zdokonalují základní funkčnost vašeho prohlížeče.
+Tento koncept připomíná, jak si průkopníci počítačů, jako byl Douglas Engelbart, představovali rozšiřování lidských schopností pomocí technologií – rozšíření doplňují základní funkce vašeho prohlížeče.
 
 ```mermaid
 quadrantChart
-    title Kategorie rozšíření prohlížeče
-    x-axis Jednoduché --> Složité
-    y-axis Osobní použití --> Profesionální nástroje
-    quadrant-1 Nástroje pro vývojáře
-    quadrant-2 Firemní řešení
-    quadrant-3 Osobní užitečné nástroje
-    quadrant-4 Aplikace pro produktivitu
+    title Browser Extension Categories
+    x-axis Simple --> Complex
+    y-axis Personal Use --> Professional Tools
+    quadrant-1 Developer Tools
+    quadrant-2 Enterprise Solutions
+    quadrant-3 Personal Utilities
+    quadrant-4 Productivity Apps
     
     Ad Blockers: [0.3, 0.2]
     Password Managers: [0.7, 0.3]
@@ -159,112 +162,114 @@ quadrantChart
     Time Trackers: [0.7, 0.6]
     Screenshot Tools: [0.4, 0.4]
 ```
-**Populární kategorie rozšíření a jejich přínosy:**
-- **Nástroje produktivity**: Správci úkolů, aplikace pro poznámky a časovače, které pomáhají udržet pořádek
-- **Bezpečnostní vylepšení**: Správci hesel, blokátory reklam a nástroje na ochranu soukromí, které chrání vaše data
-- **Nástroje pro vývojáře**: Formátovače kódu, výběry barev a ladicí pomůcky, které zjednodušují vývoj
-- **Vylepšení obsahu**: Režimy čtení, stahovače videí a nástroje pro snímky obrazovky, které zlepšují váš zážitek z webu
 
-✅ **Reflexní otázka**: Jaká jsou vaše oblíbená rozšíření? Jaké konkrétní úkoly vykonávají a jak zlepšují váš zážitek z prohlížení?
+**Oblíbené kategorie rozšíření a jejich výhody:**
+- **Nástroje pro produktivitu**: Správci úkolů, aplikace na psaní poznámek a měřiče času, které vám pomáhají udržovat si přehled
+- **Vylepšení zabezpečení**: Správci hesel, blokátory reklam a nástroje pro ochranu soukromí, které chrání vaše data
+- **Vývojářské nástroje**: Formátovače kódu, nástroje pro výběr barev a nástroje na ladění, které zefektivňují vývoj
+- **Vylepšení obsahu**: Režimy čtení, nástroje pro stahování videí a nástroje pro pořizování snímků obrazovky, které zlepšují vaše zážitky z webu
 
-### 🔄 **Pedagogická kontrola**
-**Porozumění architektuře prohlížeče**: Než přistoupíte k vývoji rozšíření, ujistěte se, že umíte:
+✅ **Otázka k zamyšlení**: Jaká jsou vaše oblíbená rozšíření prohlížeče? Jaké konkrétní úkoly plní a jak zlepšují vaše prohlížení webu?
+
+### 🔄 **Průběžná kontrola porozumění**
+**Porozumění architektuře prohlížeče**: Než přejdete k vývoji rozšíření, ujistěte se, že dokážete:
 - ✅ Vysvětlit, jak prohlížeče zpracovávají webové požadavky a vykreslují obsah
-- ✅ Identifikovat hlavní komponenty architektury prohlížeče
-- ✅ Rozumět, jak se rozšíření integrují s funkcionalitou prohlížeče
-- ✅ Rozpoznat bezpečnostní model, který uživatele chrání
+- ✅ Určit hlavní součásti architektury prohlížeče
+- ✅ Porozumět tomu, jak se rozšíření integrují s funkcemi prohlížeče
+- ✅ Rozpoznat model zabezpečení, který chrání uživatele
 
-**Rychlý autotest**: Dokážete sledovat cestu od zadání URL až po zobrazení webové stránky?
-1. **DNS dotaz** převádí URL na IP adresu
-2. **HTTP požadavek** získává obsah ze serveru
-3. **Zpracování** analyzuje HTML, CSS a JavaScript
-4. **Vykreslení** zobrazuje finální webovou stránku
-5. **Rozšíření** mohou obsah upravit na několika krocích
+**Rychlý autotest**: Dokážete popsat cestu od zadání adresy URL až po zobrazení webové stránky?
+1. **Vyhledávání DNS** převede adresu URL na IP adresu
+2. **Požadavek HTTP** načte obsah ze serveru
+3. **Zpracování** zpracuje HTML, CSS a JavaScript
+4. **Vykreslení** zobrazí výslednou webovou stránku
+5. **Rozšíření** mohou upravovat obsah v několika fázích
 
 ## Instalace a správa rozšíření
 
-Porozumění procesu instalace rozšíření vám pomůže předvídat uživatelský zážitek při instalaci vašeho rozšíření. Proces instalace je standardizovaný v moderních prohlížečích s drobnými rozdíly v designu rozhraní.
+Porozumění procesu instalace rozšíření vám pomůže předvídat, jakou zkušenost budou mít uživatelé při instalaci vašeho rozšíření. Proces instalace je v moderních prohlížečích standardizovaný, s drobnými odlišnostmi v podobě rozhraní.
 
-![screenshot of the Edge browser showing the open edge://extensions page and open settings menu](../../../../translated_images/cs/install-on-edge.d68781acaf0b3d3d.webp)
+![snímek obrazovky prohlížeče Edge zobrazující otevřenou stránku edge://rozšíření a otevřenou nabídku nastavení](../../../../translated_images/cs/install-on-edge.d68781acaf0b3d3d.webp)
 
-> **Důležité**: Při testování vlastních rozšíření nezapomeňte zapnout režim vývojáře a povolit rozšíření z jiných obchodů.
+> **Důležité**: Při testování vlastních rozšíření nezapomeňte zapnout režim pro vývojáře a povolit rozšíření z jiných obchodů.
 
-### Vývojový proces instalace rozšíření
+### Postup instalace rozšíření během vývoje
 
-Když vyvíjíte a testujete vlastní rozšíření, postupujte podle tohoto pracovního toku:
+Při vývoji a testování vlastních rozšíření postupujte takto:
 
 ```mermaid
 flowchart TD
-    A[Napište kód] --> B[Sestavte rozšíření]
-    B --> C{První instalace?}
-    C -->|Ano| D[Nahrajte nerozbalené]
-    C -->|Ne| E[Znovu načíst rozšíření]
-    D --> F[Testujte funkčnost]
+    A[Write Code] --> B[Build Extension]
+    B --> C{First Install?}
+    C -->|Yes| D[Load Unpacked]
+    C -->|No| E[Reload Extension]
+    D --> F[Test Functionality]
     E --> F
-    F --> G{Funguje správně?}
-    G -->|Ne| H[Opravte chyby]
-    G -->|Ano| I[Připraveno pro uživatele]
+    F --> G{Working Correctly?}
+    G -->|No| H[Debug Issues]
+    G -->|Yes| I[Ready for Users]
     H --> A
-    I --> J[Publikovat do obchodu]
+    I --> J[Publish to Store]
     
     style A fill:#e1f5fe
     style F fill:#e8f5e8
     style I fill:#f3e5f5
     style J fill:#fff3e0
 ```
+
 ```bash
-# Krok 1: Vytvořte své rozšíření
+# Step 1: Build your extension
 npm run build
 ```
 
 **Co tento příkaz provádí:**
-- **Komplikuje** váš zdrojový kód do souborů připravených pro prohlížeč
-- **Kombinuje** JavaScriptové moduly do optimalizovaných balíčků
-- **Vytváří** finální soubory rozšíření ve složce `/dist`
-- **Připravuje** vaše rozšíření k instalaci a testování
+- **Zkompiluje** váš zdrojový kód do souborů připravených pro prohlížeč
+- **Sbalí** moduly JavaScriptu do optimalizovaných balíčků
+- **Vytvoří** finální soubory rozšíření ve `/dist` složce
+- **Připraví** vaše rozšíření k instalaci a testování
 
-**Krok 2: Přejděte do správy rozšíření v prohlížeči**
+**Krok 2: Přejděte do sekce rozšíření prohlížeče**
 1. **Otevřete** stránku správy rozšíření ve svém prohlížeči
-2. **Klikněte** na tlačítko "Nastavení a další" (ikona `...`) vpravo nahoře
-3. **Vyberte** "Rozšíření" v rozbalovací nabídce
+2. **Klikněte na** tlačítko Nastavení a další možnosti (s ikonou `...` ikony) vpravo nahoře
+3. **Vyberte** v rozbalovací nabídce možnost Rozšíření
 
 **Krok 3: Načtěte své rozšíření**
-- **Pro nové instalace**: Vyberte `load unpacked` a vyberte složku `/dist`
-- **Pro aktualizace**: Klikněte na `reload` vedle již nainstalovaného rozšíření
-- **Pro testování**: Zapněte "Režim vývojáře" pro přístup k dalším ladicím možnostem
+- **Při nové instalaci**: Vyberte `load unpacked` a zvolte svou `/dist` složku
+- **Při aktualizaci**: Klikněte na `reload` vedle již nainstalovaného rozšíření
+- **Při testování**: Zapněte režim pro vývojáře, abyste získali přístup k dalším funkcím ladění
 
-### Instalace rozšíření pro produkci
+### Instalace rozšíření pro běžné používání
 
-> ✅ **Poznámka**: Tyto vývojové instrukce jsou určeny pro rozšíření, která vytváříte sami. Pro instalaci publikovaných rozšíření navštivte oficiální obchody s rozšířeními jako [Microsoft Edge Add-ons store](https://microsoftedge.microsoft.com/addons/Microsoft-Edge-Extensions-Home).
+> ✅ **Poznámka**: Tyto pokyny pro vývoj se týkají výhradně rozšíření, která vytvoříte sami. Chcete-li instalovat publikovaná rozšíření, navštivte oficiální obchody s rozšířeními prohlížečů, například [obchod Microsoft Edge Add-ons](https://microsoftedge.microsoft.com/addons/Microsoft-Edge-Extensions-Home).
 
-**Rozdíl mezi nimi:**
-- **Vývojové instalace** umožňují testovat nevydaná rozšíření během vývoje
-- **Instalace z obchodu** poskytují ověřená, publikovaná rozšíření s automatickými aktualizacemi
-- **Sideloading** umožňuje instalaci rozšíření mimo oficiální obchody (vyžaduje režim vývojáře)
+**V čem se liší:**
+- **Instalace pro vývoj** vám umožňují testovat nepublikovaná rozšíření během vývoje
+- **Instalace z obchodu** nabízejí prověřená a publikovaná rozšíření s automatickými aktualizacemi
+- **Instalace z jiných zdrojů** umožňuje instalovat rozšíření mimo oficiální obchody (vyžaduje režim pro vývojáře)
 
-## Stavíme rozšíření pro uhlíkovou stopu
+## Vytvoření rozšíření pro sledování uhlíkové stopy
 
-Vytvoříme rozšíření prohlížeče, které zobrazuje uhlíkovou stopu využití energie ve vaší oblasti. Tento projekt demonstruje základní principy vývoje rozšíření a zároveň představuje praktický nástroj pro environmentální povědomí.
+Vytvoříme rozšíření prohlížeče, které zobrazuje uhlíkovou stopu spojenou se spotřebou energie ve vašem regionu. Tento projekt představuje základní koncepty vývoje rozšíření a zároveň vytváří praktický nástroj pro zvyšování povědomí o životním prostředí.
 
-Tento přístup následuje princip „učení praxí“, který se osvědčil již od John Deweyho vzdělávacích teorií – kombinace technických dovedností s významnými reálnými aplikacemi.
+Tento přístup vychází z principu „učení praxí“, který se osvědčil již od dob vzdělávacích teorií Johna Deweyho – propojuje technické dovednosti se smysluplnými aplikacemi v reálném světě.
 
 ### Požadavky projektu
 
-Než začnete vývoj, shromážděme potřebné zdroje a závislosti:
+Než začneme s vývojem, shromáždíme potřebné zdroje a závislosti:
 
-**Požadovaný přístup k API:**
-- **[CO2 Signal API klíč](https://www.co2signal.com/)**: Zadejte svou e-mailovou adresu pro bezplatný API klíč
-- **[Kód regionu](http://api.electricitymap.org/v3/zones)**: Najděte kód vašeho regionu pomocí [Electricity Map](https://www.electricitymap.org/map) (například Boston používá „US-NEISO“)
+**Zdroj dat (zdarma, není potřeba klíč API):**
+- **[Carbon Intensity API](https://carbon-intensity.github.io/api-definitions/)**: Provozuje ho britský provozovatel národní energetické soustavy (NESO). Uvádí, kolik CO₂ produkuje elektřina v jednotlivých regionech, a aktualizuje se každou půlhodinu. Není nutná žádná registrace.
+- **Oblast britského poštovního směrovacího čísla**: První část poštovního směrovacího čísla, například `SW1A`, `RG41` nebo `TF8`. API pokrývá pouze Velkou Británii (Anglii, Skotsko a Wales, nikoli Severní Irsko), takže pokud žijete jinde, použijte některý z těchto příkladů.
 
 **Vývojové nástroje:**
-- **[Node.js a NPM](https://www.npmjs.com)**: Nástroj pro správu balíčků pro instalaci závislostí projektu
-- **[Výchozí kód](../../../../5-browser-extension/start)**: Stáhněte si složku `start` pro zahájení vývoje
+- **[Node.js a npm](https://nodejs.org/en/download)**: Nainstalujte Node.js, abyste získali npm, nástroj, který instaluje závislosti tohoto projektu.
+- **[Základní kód](../../../../5-browser-extension/start)**: Stáhněte si složku `start` a začněte s vývojem
 
-✅ **Více se naučíte**: Zlepšete své schopnosti správy balíčků pomocí tohoto [komplexního Learn modulu](https://docs.microsoft.com/learn/modules/create-nodejs-project-dependencies/?WT.mc_id=academic-77807-sagibbon)
+✅ **Další informace**: Rozšiřte své dovednosti v oblasti správy balíčků pomocí tohoto [uceleného výukového modulu](https://learn.microsoft.com/training/modules/create-nodejs-project-dependencies/?WT.mc_id=academic-77807-sagibbon)
 
 ### Porozumění struktuře projektu
 
-Shrnutí struktury projektu pomáhá efektivně organizovat práci na vývoji. Podobně jako Alexandrijská knihovna byla organizována pro snadný přístup k vědomostem, dobře strukturovaná kódová báze zefektivňuje vývoj:
+Porozumění struktuře projektu pomáhá efektivně organizovat vývojovou práci. Stejně jako byla Alexandrijská knihovna uspořádána tak, aby bylo možné snadno vyhledávat informace, dobře strukturovaný kód usnadňuje vývoj:
 
 ```
 project-root/
@@ -279,36 +284,36 @@ project-root/
 └── webpack.config.js        # Build configuration
 ```
 
-**Co každý soubor dělá:**
+**Co jednotlivé soubory zajišťují:**
 - **`manifest.json`**: **Definuje** metadata rozšíření, oprávnění a vstupní body
 - **`index.html`**: **Vytváří** uživatelské rozhraní, které se zobrazí po kliknutí na rozšíření
-- **`background.js`**: **Řídí** úlohy na pozadí a posluchače událostí prohlížeče
-- **`main.js`**: **Obsahuje** finální sloučený JavaScript po sestavení
-- **`src/index.js`**: **Obsahuje** hlavní vývojový kód, který se zkompiluje do `main.js`
+- **`background.js`**: **Zpracovává** úlohy na pozadí a posluchače událostí prohlížeče
+- **`main.js`**: **Obsahuje** výsledný sbalený JavaScript po sestavení
+- **`src/index.js`**: **Obsahuje** váš hlavní vývojový kód, který se zkompiluje do `main.js`
 
-> 💡 **Tip pro organizaci**: Uložte si svůj API klíč a kód regionu v zabezpečené poznámce pro snadnou referenci během vývoje. Budete je potřebovat k testování funkčnosti rozšíření.
+> 💡 **Tip pro organizaci**: Vyberte si oblast poštovního směrovacího čísla, se kterou budete testovat, například `SW1A`, a mějte ji po ruce. Zadáte ji do rozšíření a ověříte, že funguje.
 
-✅ **Bezpečnostní poznámka**: Nikdy nesdílejte API klíče nebo citlivé přihlašovací údaje ve vašem repozitáři kódu. Ukážeme vám, jak s nimi bezpečně pracovat v dalších krocích.
+✅ **Bezpečnostní upozornění**: Toto API je veřejně dostupné, takže nepotřebujete klíč. Mnohá API ho ale vyžadují. Pokud jej potřebují, nikdy neukládejte klíče API ani jiné přihlašovací údaje do svého úložiště kódu.
 
-## Vytváření rozhraní rozšíření
+## Vytvoření rozhraní rozšíření
 
-Nyní sestavíme komponenty uživatelského rozhraní. Rozšíření používá dvouscreenový přístup: konfigurační obrazovku pro počáteční nastavení a výsledkovou obrazovku pro zobrazení dat.
+Nyní vytvoříme komponenty uživatelského rozhraní. Rozšíření používá dvě obrazovky: obrazovku nastavení pro počáteční konfiguraci a obrazovku výsledků pro zobrazení dat.
 
-Toto následuje princip postupného odhalování v designu rozhraní používaný od raných dob počítačů – odhalování informací a možností v logickém pořadí, aby uživatelé nebyli přetíženi.
+Vychází to z principu postupného odhalování informací používaného při návrhu rozhraní již od počátků výpočetní techniky – informace a možnosti se zpřístupňují v logickém pořadí, aby uživatele nezahltily.
 
 ### Přehled zobrazení rozšíření
 
-**Nastavení** - konfigurace prvního použití:
-![screenshot of the completed extension open in a browser, displaying a form with inputs for region name and API key.](../../../../translated_images/cs/1.b6da8c1394b07491.webp)
+**Zobrazení nastavení** – Konfigurace pro prvního uživatele:
+![snímek obrazovky dokončeného rozšíření zobrazující formulář s polem pro oblast britského poštovního směrovacího čísla.](../../../../translated_images/cs/1.b6da8c1394b07491.webp)
 
-**Výsledky** - zobrazení dat uhlíkové stopy:
-![screenshot of the completed extension displaying values for carbon usage and fossil fuel percentage for the US-NEISO region.](../../../../translated_images/cs/2.1dae52ff08042246.webp)
+**Zobrazení výsledků** – Zobrazení údajů o uhlíkové stopě:
+![snímek obrazovky dokončeného rozšíření zobrazující hodnoty spotřeby uhlíku a podílu fosilních paliv pro oblast Londýna (SW1A) .](../../../../translated_images/cs/2.1dae52ff08042246.webp)
 
 ### Vytvoření konfiguračního formuláře
 
-Formulář pro nastavení sbírá konfigurační údaje uživatele během prvního použití. Po nastavení jsou tyto informace uloženy do úložiště prohlížeče pro další session.
+Formulář nastavení shromažďuje údaje o konfiguraci uživatele při prvním použití. Po nastavení se tyto informace ukládají do úložiště prohlížeče pro další relace.
 
-V souboru `/dist/index.html` přidejte tuto strukturu formuláře:
+Do souboru `/dist/index.html` přidejte tuto strukturu formuláře:
 
 ```html
 <form class="form-data" autocomplete="on">
@@ -316,27 +321,24 @@ V souboru `/dist/index.html` přidejte tuto strukturu formuláře:
         <h2>New? Add your Information</h2>
     </div>
     <div>
-        <label for="region">Region Name</label>
-        <input type="text" id="region" required class="region-name" />
-    </div>
-    <div>
-        <label for="api">Your API Key from tmrow</label>
-        <input type="text" id="api" required class="api-key" />
+        <label for="region">UK postcode area</label>
+        <input type="text" id="region" required class="region-name" placeholder="SW1A" />
     </div>
     <button class="search-btn">Submit</button>
 </form>
 ```
 
-**Co tento formulář dělá:**
-- **Vytváří** sémantickou strukturu formuláře s odpovídajícími štítky a asociacemi vstupů
-- **Povoluje** automatické doplňování prohlížečem pro lepší uživatelský zážitek
-- **Požaduje** vyplnění obou polí před odesláním pomocí atributu `required`
-- **Organizuje** vstupy pomocí popisných názvů tříd pro snadné styly a cílení JavaScriptu
-- **Poskytuje** jasné instrukce uživatelům, kteří nastavují rozšíření poprvé
+**Co tento formulář zajišťuje:**
+- **Vytvoří** sémantickou strukturu formuláře se správnými popisky a propojením s poli
+- **Umožňuje** funkci automatického doplňování prohlížeče pro lepší uživatelský zážitek
+- **Vyžaduje** vyplnění pole před odesláním pomocí atributu `required` atribut
+- **Zobrazuje** ukázkovou hodnotu pomocí atributu `placeholder` atribut
+- **Uspořádá** vstupní pole pomocí popisných názvů tříd, které usnadňují stylování i výběr v JavaScriptu
+- **Poskytuje** jasné pokyny pro uživatele, kteří rozšíření nastavují poprvé
 
-### Vytváření zobrazení výsledků
+### Vytvoření zobrazení výsledků
 
-Dále vytvořte oblast pro výsledky, která bude zobrazovat data o uhlíkové stopě. Přidejte tento HTML pod formulář:
+Dále vytvořte oblast s výsledky, která zobrazí údaje o uhlíkové stopě. Přidejte následující kód HTML pod formulář:
 
 ```html
 <div class="result">
@@ -352,12 +354,12 @@ Dále vytvořte oblast pro výsledky, která bude zobrazovat data o uhlíkové s
 </div>
 ```
 
-**Co tato struktura obsahuje:**
-- **`loading`**: **Zobrazuje** zprávu o načítání během vyhledávání dat z API
-- **`errors`**: **Ukazuje** chybové zprávy, pokud volání API selže nebo data nejsou platná
-- **`data`**: **Drží** surová data pro ladění během vývoje
-- **`result-container`**: **Prezentuje** formátované informace o uhlíkové stopě uživatelům
-- **`clear-btn`**: **Umožňuje** uživatelům změnit region a znovu konfigurovat rozšíření
+**Co tato struktura zajišťuje:**
+- **`loading`**: **Zobrazuje** zprávu o načítání při získávání dat z API
+- **`errors`**: **Zobrazuje** chybové zprávy, pokud volání API selžou nebo jsou data neplatná
+- **`data`**: **Uchovává** nezpracovaná data pro ladění během vývoje
+- **`result-container`**: **Zobrazuje** uživatelům naformátované informace o uhlíkové stopě
+- **`clear-btn`**: **Umožňuje** uživatelům změnit oblast a znovu nakonfigurovat rozšíření
 
 ### Nastavení procesu sestavení
 
@@ -367,180 +369,182 @@ Nyní nainstalujeme závislosti projektu a otestujeme proces sestavení:
 npm install
 ```
 
-**Co tento instalační proces provádí:**
-- **Stahuje** Webpack a další vývojové závislosti uvedené v `package.json`
-- **Konfiguruje** nástroje pro sestavení pro překládání moderního JavaScriptu
-- **Připravuje** vývojové prostředí pro sestavení a testování rozšíření
-- **Umožňuje** balení, optimalizaci a napříč-prohlížečovou kompatibilitu
+**Co tento proces instalace zajišťuje:**
+- **Stáhne** Webpack a další vývojové závislosti uvedené v `package.json`
+- **Nakonfiguruje** sadu nástrojů pro sestavení a kompilaci moderního JavaScriptu
+- **Připraví** vývojové prostředí pro sestavování a testování rozšíření
+- **Umožní** balení kódu, optimalizaci a funkce kompatibility mezi prohlížeči
 
-> 💡 **Pohled do procesu sestavení**: Webpack sbalí váš zdrojový kód z `/src/index.js` do `/dist/main.js`. Tento proces optimalizuje kód pro produkci a zajišťuje kompatibilitu s prohlížeči.
+> 💡 **Pohled do procesu sestavení**: Webpack sbalí váš zdrojový kód z `/src/index.js` do `/dist/main.js`. Tento proces optimalizuje váš kód pro produkční prostředí a zajišťuje kompatibilitu s prohlížeči.
 
-### Testování vašeho pokroku
+### Ověření dosavadního pokroku
 
-V této fázi můžete otestovat své rozšíření:
-1. **Spusťte** příkaz pro sestavení kódu
-2. **Načtěte** rozšíření do svého prohlížeče v režimu pro vývojáře
-3. **Ověřte**, že se formulář zobrazuje správně a profesionálně
-4. **Zkontrolujte**, zda jsou všechny prvky formuláře správně zarovnané a funkční
+V tomto okamžiku můžete své rozšíření otestovat:
 
-**Co jste dosáhli:**
-- **Vytvořili** jste základní HTML strukturu pro vaše rozšíření
-- **Navrhli** jste rozhraní pro konfiguraci a výsledky s použitím správného sémantického značení
-- **Nastavili** jste moderní vývojový workflow za použití průmyslově standardních nástrojů
-- **Připravili** jste základy pro přidání interaktivní JavaScriptové funkčnosti
+1. **Spusťte** příkaz sestavení, který zkompiluje váš kód
+2. **Načtěte** rozšíření do prohlížeče pomocí vývojářského režimu
+3. **Ověřte** že se formulář správně zobrazuje a působí profesionálně
+4. **Zkontrolujte** zda jsou všechny prvky formuláře správně zarovnané a funkční
+
+**Co jste zvládli:**
+- **Vytvořili** základní strukturu HTML pro své rozšíření
+- **Vytvořili** rozhraní pro konfiguraci i výsledky se správným sémantickým značením
+- **Nastavili** moderní vývojový pracovní postup s využitím nástrojů odpovídajících oborovým standardům
+- **Připravili** základ pro doplnění interaktivních funkcí v JavaScriptu
 
 ### 🔄 **Pedagogická kontrola**
-**Pokrok ve vývoji rozšíření**: Ověřte své porozumění před pokračováním:
+**Pokrok ve vývoji rozšíření**: Než budete pokračovat, ověřte si, že látce rozumíte:
 - ✅ Dokážete vysvětlit účel jednotlivých souborů ve struktuře projektu?
-- ✅ Rozumíte, jak proces sestavení transformuje váš zdrojový kód?
-- ✅ Proč oddělujeme konfiguraci a výsledky do různých sekcí uživatelského rozhraní?
+- ✅ Rozumíte tomu, jak proces sestavení transformuje zdrojový kód?
+- ✅ Proč rozdělujeme konfiguraci a výsledky do různých částí uživatelského rozhraní?
 - ✅ Jak struktura formuláře podporuje použitelnost i přístupnost?
 
-**Porozumění vývojovému workflow**: Měli byste nyní být schopni:
-1. **Upravit** HTML a CSS pro uživatelské rozhraní rozšíření
-2. **Spustit** příkaz pro sestavení a překlad změn
-3. **Znovu načíst** rozšíření v prohlížeči k otestování aktualizací
-4. **Ladit** problémy pomocí nástrojů pro vývojáře v prohlížeči
+**Porozumění vývojovému pracovnímu postupu**: Nyní byste měli být schopni:
+1. **Upravovat** HTML a CSS rozhraní svého rozšíření
+2. **Spustit** příkaz sestavení, který zkompiluje vaše změny
+3. **Znovu načíst** rozšíření v prohlížeči a otestovat aktualizace
+4. **Ladit** problémy pomocí vývojářských nástrojů prohlížeče
 
-Dokončili jste první fázi vývoje prohlížečových rozšíření. Stejně jako bratři Wrightové nejprve museli porozumět aerodynamice před letem, tak pochopení těchto základních konceptů vás připravuje na vývoj složitějších interaktivních funkcí v další lekci.
+Dokončili jste první fázi vývoje rozšíření prohlížeče. Stejně jako bratři Wrightové nejprve potřebovali pochopit aerodynamiku, než dokázali vzlétnout, i pochopení těchto základních konceptů vás připraví na vytváření složitějších interaktivních funkcí v další lekci.
 
-## Výzva GitHub Copilot Agenta 🚀
+## Výzva pro agenta GitHub Copilot 🚀
 
-Použijte režim Agenta k dokončení následující výzvy:
+Pomocí režimu Agent splňte následující výzvu:
 
-**Popis:** Vylepšete rozšíření do prohlížeče přidáním validace formuláře a zpětné vazby uživateli, aby se zlepšila uživatelská zkušenost při zadávání API klíčů a regionálních kódů.
+**Popis:** Vylepšete rozšíření prohlížeče přidáním ověřování formuláře a zpětné vazby pro uživatele, aby se při zadávání oblasti PSČ zlepšila uživatelská zkušenost.
 
-**Zadání:** Vytvořte JavaScriptové validační funkce, které ověří, zda pole s API klíčem obsahuje alespoň 20 znaků a zda regionální kód odpovídá správnému formátu (například 'US-NEISO'). Přidejte vizuální zpětnou vazbu změnou barvy okraje inputu na zelenou pro platné hodnoty a červenou pro neplatné. Dále přidejte možnost přepínání zobrazení/skrytí API klíče pro bezpečnost.
+**Zadání:** Vytvořte ověřovací funkci v JavaScriptu, která zkontroluje, zda oblast PSČ vypadá jako první část britského poštovního směrovacího čísla: jedno nebo dvě písmena, za nimi číslice a poté případně písmeno nebo číslice (například „SW1A“, „RG41“ nebo „TF8“). Přidejte vizuální zpětnou vazbu: při platném vstupu změňte barvu okraje vstupního pole na zelenou a při neplatném na červenou. Pod pole také zobrazte krátkou nápovědu s příklady oblastí PSČ.
 
-Více o [režimu agenta](https://code.visualstudio.com/blogs/2025/02/24/introducing-copilot-agent-mode) se dozvíte zde.
+Další informace o [režimu agenta](https://code.visualstudio.com/blogs/2025/02/24/introducing-copilot-agent-mode) najdete zde.
 
 ## 🚀 Výzva
 
-Prohlédněte si obchod s rozšířeními prohlížeče a nainstalujte si jedno do svého prohlížeče. Můžete zkoumat jeho soubory zajímavými způsoby. Co zjistíte?
+Podívejte se do obchodu s rozšířeními prohlížeče a nějaké si do prohlížeče nainstalujte. Jeho soubory můžete prozkoumat zajímavými způsoby. Co zjistíte?
 
 ## Kvíz po lekci
 
 [Kvíz po lekci](https://ff-quizzes.netlify.app/web/quiz/24)
 
-## Přehled a samostudium
+## Opakování a samostudium
 
-V této lekci jste se dozvěděli něco o historii webových prohlížečů; využijte této příležitosti a přečtěte si více o tom, jak si tvůrci World Wide Web představovali jeho použití. Některé užitečné stránky jsou:
+V této lekci jste se dozvěděli něco málo o historii webových prohlížečů. Využijte tuto příležitost a přečtěte si více o tom, jak si vynálezci World Wide Webu představovali jeho využití. Užitečné informace najdete například na těchto stránkách:
 
 [Historie webových prohlížečů](https://www.mozilla.org/firefox/browsers/browser-history/)
 
-[Historie webu](https://webfoundation.org/about/vision/history-of-the-web/)
+[Jak vznikl World Wide Web a jak funguje](https://developer.mozilla.org/en-US/docs/Glossary/World_Wide_Web)
 
 [Rozhovor s Timem Berners-Leem](https://www.theguardian.com/technology/2019/mar/12/tim-berners-lee-on-30-years-of-the-web-if-we-dream-a-little-we-can-get-the-web-we-want)
 
-### ⚡ **Co můžete udělat během příštích 5 minut**
-- [ ] Otevřete stránku rozšíření Chrome/Edge (chrome://extensions) a prozkoumejte, co máte nainstalováno
-- [ ] Podívejte se na záložku Síť (Network) v DevTools vašeho prohlížeče při načítání webové stránky
-- [ ] Zkuste zobrazit zdroj stránky (Ctrl+U), abyste viděli strukturu HTML
-- [ ] Prozkoumejte libovolný prvek na stránce a upravte jeho CSS v DevTools
+### ⚡ **Co můžete zvládnout během následujících 5 minut**
+- [ ] Otevřete Chrome/stránku rozšíření pro Edge (chrome://extensions) a prozkoumejte, co máte nainstalováno
+- [ ] Při načítání webové stránky sledujte kartu Network ve vývojářských nástrojích prohlížeče
+- [ ] Zkuste zobrazit zdrojový kód stránky (Ctrl+U) a podívejte se na strukturu HTML
+- [ ] Prozkoumejte libovolný prvek webové stránky a upravte jeho CSS ve vývojářských nástrojích
 
-### 🎯 **Co můžete během této hodiny zvládnout**
-- [ ] Dokončit post-lesson kvíz a pochopit základy prohlížeče
-- [ ] Vytvořit základní manifest.json pro rozšíření prohlížeče
-- [ ] Sestavit jednoduché rozšíření "Hello World" s vyskakovacím oknem
-- [ ] Otestovat načtení rozšíření v režimu vývojáře
-- [ ] Prozkoumat dokumentaci pro vývoj rozšíření v cílovém prohlížeči
+### 🎯 **Co můžete zvládnout během této hodiny**
+- [ ] Dokončit kvíz po lekci a porozumět základům prohlížečů
+- [ ] Vytvořit základní soubor manifest.json pro rozšíření prohlížeče
+- [ ] Vytvořit jednoduché rozšíření „Hello World“, které zobrazí vyskakovací okno
+- [ ] Otestovat načtení rozšíření ve vývojářském režimu
+- [ ] Prozkoumat dokumentaci k rozšířením prohlížeče, který používáte
 
-### 📅 **Váš týdenní plán vývoje rozšíření**
-- [ ] Dokončit funkční rozšíření prohlížeče s reálným užitkem
-- [ ] Naučit se o content skriptech, background skriptech a popup interakcích
-- [ ] Ovládnout browser API jako úložiště, záložky a zasílání zpráv
-- [ ] Navrhnout uživatelsky přívětivá rozhraní pro vaše rozšíření
-- [ ] Testovat rozšíření na různých webech a scénářích
-- [ ] Publikovat rozšíření v obchodě s rozšířeními prohlížeče
+### 📅 **Vaše týdenní cesta k rozšíření**
+- [ ] Dokončit funkční rozšíření prohlížeče, které má praktické využití
+- [ ] Naučit se pracovat se skripty obsahu, skripty na pozadí a interakcemi vyskakovacích oken
+- [ ] Zvládnout rozhraní API prohlížeče, například úložiště, karty a zasílání zpráv
+- [ ] Navrhnout uživatelsky přívětivá rozhraní svého rozšíření
+- [ ] Otestovat rozšíření na různých webech a v různých situacích
+- [ ] Zveřejnit rozšíření v obchodě s rozšířeními prohlížeče
 
-### 🌟 **Váš měsíční plán vývoje prohlížeče**
-- [ ] Vytvořit více rozšíření řešících různé uživatelské problémy
-- [ ] Naučit se pokročilá browser API a bezpečnostní postupy
-- [ ] Přispívat do open source projektů pro rozšíření do prohlížeče
-- [ ] Ovládnout kompatibilitu napříč prohlížeči a progresivní vylepšení
-- [ ] Vytvářet nástroje a šablony pro vývoj rozšíření pro ostatní
-- [ ] Stát se expertem na rozšíření do prohlížeče, který pomáhá dalším vývojářům
+### 🌟 **Váš měsíční rozvoj v oblasti prohlížečů**
+- [ ] Vytvořit několik rozšíření, která řeší různé problémy uživatelů
+- [ ] Naučit se pokročilá rozhraní API prohlížeče a osvědčené postupy zabezpečení
+- [ ] Přispívat do projektů s otevřeným zdrojovým kódem zaměřených na rozšíření prohlížečů
+- [ ] Zvládnout kompatibilitu mezi prohlížeči a progresivní vylepšování
+- [ ] Vytvářet nástroje a šablony pro vývoj rozšíření, které pomohou ostatním
+- [ ] Stát se odborníkem na rozšíření prohlížečů, který pomáhá ostatním vývojářům
 
-## 🎯 Váš časový plán zvládnutí rozšíření prohlížeče
+## 🎯 Časová osa vašeho mistrovství v oblasti rozšíření prohlížečů
 
 ```mermaid
 timeline
-    title Vývoj rozšíření prohlížeče
+    title Browser Extension Development Progression
     
-    section Základy (15 minut)
-        Pochopení prohlížeče: Základní architektura
-                              : Renderovací proces
-                              : Body integrace rozšíření
+    section Foundation (15 minutes)
+        Browser Understanding: Core architecture
+                              : Rendering process
+                              : Extension integration points
         
-    section Nastavení (20 minut)
-        Vývojové prostředí: Struktura projektu
-                               : Konfigurace nástrojů pro sestavení
-                               : Režim vývojáře prohlížeče
-                               : Proces načítání rozšíření
+    section Setup (20 minutes)
+        Development Environment: Project structure
+                               : Build tools configuration
+                               : Browser developer mode
+                               : Extension loading process
         
-    section Návrh rozhraní (25 minut)
-        Uživatelská zkušenost: Struktura HTML
-                       : Stylování CSS
-                       : Validace formulářů
-                       : Responzivní design
+    section Interface Design (25 minutes)
+        User Experience: HTML structure
+                       : CSS styling
+                       : Form validation
+                       : Responsive design
         
-    section Hlavní funkce (35 minut)
-        Integrace JavaScriptu: Zpracování událostí
-                              : Interakce s API
-                              : Ukládání dat
-                              : Zpracování chyb
+    section Core Functionality (35 minutes)
+        JavaScript Integration: Event handling
+                              : API interactions
+                              : Data storage
+                              : Error handling
         
-    section API prohlížeče (45 minut)
-        Integrace platformy: Systém oprávnění
-                            : Storage API
-                            : Správa záložek
-                            : Kontextové menu
+    section Browser APIs (45 minutes)
+        Platform Integration: Permissions system
+                            : Storage APIs
+                            : Tab management
+                            : Context menus
         
-    section Pokročilé funkce (1 týden)
-        Profesionální rozšíření: Skripty na pozadí
-                               : Skripty obsahu
-                               : Kompatibilita napříč prohlížeči
-                               : Optimalizace výkonu
+    section Advanced Features (1 week)
+        Professional Extensions: Background scripts
+                               : Content scripts
+                               : Cross-browser compatibility
+                               : Performance optimization
         
-    section Publikování (2 týdny)
-        Distribuce: Odeslání do obchodu
-                   : Proces schvalování
-                   : Uživatelská zpětná vazba
-                   : Správa aktualizací
+    section Publishing (2 weeks)
+        Distribution: Store submission
+                   : Review process
+                   : User feedback
+                   : Update management
         
-    section Expertní úroveň (1 měsíc)
-        Ekosystém rozšíření: Pokročilá API
-                           : Nejlepší bezpečnostní postupy
-                           : Podnikové funkce
-                           : Integrace rámců
+    section Expert Level (1 month)
+        Extension Ecosystem: Advanced APIs
+                           : Security best practices
+                           : Enterprise features
+                           : Framework integration
 ```
-### 🛠️ Shrnutí vašeho nástroje pro vývoj rozšíření
+
+### 🛠️ Přehled vaší sady nástrojů pro vývoj rozšíření
 
 Po dokončení této lekce nyní máte:
-- **Znalosti architektury prohlížeče**: Pochopení renderovacích motorů, bezpečnostních modelů a integrace rozšíření
-- **Vývojové prostředí**: Moderní nástroje jako Webpack, NPM a možnosti ladění
-- **Základy UI/UX**: Sémantická HTML struktura s postupným odkrýváním obsahu
-- **Povědomí o bezpečnosti**: Pochopení oprávnění prohlížeče a bezpečných vývojových postupů
-- **Pojmy napříč prohlížeči**: Znalost kompatibility a testování
-- **Integrace API**: Základ práce s externími zdroji dat
-- **Profesionální workflow**: Průmyslové standardy vývoje a testování
+- **Znalosti architektury prohlížeče**: Porozumění vykreslovacím modulům, bezpečnostním modelům a integraci rozšíření
+- **Vývojové prostředí**: Moderní sada nástrojů zahrnující Webpack, NPM a možnosti ladění
+- **Uživatelské rozhraní/Základy uživatelské zkušenosti**: Sémantická struktura HTML se vzory postupného odhalování obsahu
+- **Povědomí o zabezpečení**: Porozumění oprávněním prohlížeče a bezpečným vývojovým postupům
+- **Koncepty vývoje pro více prohlížečů**: Znalosti o aspektech kompatibility a přístupech k testování
+- **Integrace API**: Základ pro práci s externími zdroji dat
+- **Profesionální pracovní postup**: Vývojové a testovací postupy podle oborových standardů
 
-**Aplikace v reálném světě**: Tyto dovednosti se přímo uplatní v:
-- **Webovém vývoji**: Single-page aplikace a progresivní webové aplikace
-- **Desktopových aplikacích**: Electron a webová desktopová řešení
-- **Mobilním vývoji**: Hybridní aplikace a webové mobilní produkty
-- **Podnikových nástrojích**: Interní produktivní aplikace a automatizace workflow
-- **Open Source**: Přispívání do projektů rozšíření a webových standardů
+**Využití v praxi**: Tyto dovednosti se přímo uplatní při:
+- **Vývoji webových aplikací**: Jednostránkových aplikacích a progresivních webových aplikacích
+- **Vývoji desktopových aplikací**: Aplikacích Electron a desktopovém softwaru založeném na webových technologiích
+- **Vývoji pro mobilní zařízení**: Hybridních aplikacích a mobilních řešeních založených na webových technologiích
+- **Podnikových nástrojích**: Interních aplikacích pro produktivitu a automatizaci pracovních postupů
+- **Otevřeném zdrojovém kódu**: Přispívání do projektů s rozšířeními prohlížečů a do webových standardů
 
-**Další úroveň**: Jste připraveni přidávat interaktivní funkce, pracovat s browser API a vytvářet rozšíření řešící skutečné uživatelské problémy!
+**Další úroveň**: Jste připraveni přidat interaktivní funkce, pracovat s rozhraními API prohlížeče a vytvářet rozšíření, která řeší skutečné problémy uživatelů!
 
-## Zadání
+## Zadání 
 
-[Restylujte své rozšíření](assignment.md)
+[Upravte vzhled svého rozšíření](assignment.md)
 
 ---
 
 <!-- CO-OP TRANSLATOR DISCLAIMER START -->
-**Prohlášení o omezení odpovědnosti**:  
-Tento dokument byl přeložen pomocí služby automatického překladu AI [Co-op Translator](https://github.com/Azure/co-op-translator). Přestože usilujeme o přesnost, mějte prosím na paměti, že automatizované překlady mohou obsahovat chyby nebo nepřesnosti. Původní dokument v jeho rodném jazyce by měl být považován za autoritativní zdroj. Pro důležité informace se doporučuje profesionální lidský překlad. Nejsme odpovědní za jakékoli nedorozumění či chybné výklady vyplývající z použití tohoto překladu.
+**Prohlášení o omezení odpovědnosti**:
+Tento dokument byl přeložen pomocí AI překladatelské služby [Co-op Translator](https://github.com/Azure/co-op-translator). Přestože usilujeme o co největší přesnost, mějte prosím na paměti, že automatizované překlady mohou obsahovat chyby nebo nepřesnosti. Originální dokument v jeho mateřském jazyce by měl být považován za autoritativní zdroj. Pro kritické informace se doporučuje profesionální lidský překlad. Nejsme odpovědní za jakékoli nedorozumění nebo nesprávné interpretace vzniklé použitím tohoto překladu.
 <!-- CO-OP TRANSLATOR DISCLAIMER END -->

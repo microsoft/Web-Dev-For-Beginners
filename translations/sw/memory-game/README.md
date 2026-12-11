@@ -1,41 +1,24 @@
-Hii ni mradi wa [Next.js](https://nextjs.org) uliotengenezwa kwa kutumia [`create-next-app`](https://github.com/vercel/next.js/tree/canary/packages/create-next-app).
+# Mchezo wa kumbukumbu
 
-## Kuanza
+Geuza kadi mbili kwa wakati mmoja. Zikilingana, hubaki wazi; zisipolingana, kumbuka ulipoziona kisha ujaribu tena. Anza na ubao wa 2 × 2, kisha ujaribu gridi kubwa zaidi yenye vipimo shufwa.
 
-Kwanza, endesha seva ya maendeleo:
+## Endesha mchezo
+
+Sakinisha [Node.js](https://nodejs.org/) 26. Kutoka kwenye mzizi wa hazina:
 
 ```bash
+cd memory-game
+npm ci
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Fungua [http://localhost:3000](http://localhost:3000) kwenye kivinjari chako ili kuona matokeo.
+Fungua `http://localhost:3000` (au anwani iliyoonyeshwa kwenye terminal yako). Ili kujaribu toleo la uzalishaji, simamisha seva ya usanidi kwa Ctrl+C, endesha `npm run build`, kisha `npm start`.
 
-Unaweza kuanza kuhariri ukurasa kwa kubadilisha `app/page.js`. Ukurasa unasasishwa moja kwa moja unavyohariri faili.
-
-Mradi huu unatumia [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) ili kuboresha na kupakia [Geist](https://vercel.com/font), familia mpya ya fonti kwa Vercel.
-
-## Jifunze Zaidi
-
-Ili kujifunza zaidi kuhusu Next.js, angalia rasilimali zifuatazo:
-
-- [Next.js Documentation](https://nextjs.org/docs) - jifunze kuhusu vipengele na API za Next.js.
-- [Learn Next.js](https://nextjs.org/learn) - mafunzo ya maingiliano ya Next.js.
-
-Unaweza kuangalia [hifadhi ya GitHub ya Next.js](https://github.com/vercel/next.js) - maoni na michango yako yanakaribishwa!
-
-## Kuweka kwenye Vercel
-
-Njia rahisi zaidi ya kuweka programu yako ya Next.js ni kutumia [Jukwaa la Vercel](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) kutoka kwa waandaaji wa Next.js.
-
-Angalia [hati za uwekaji wa Next.js](https://nextjs.org/docs/app/building-your-application/deploying) kwa maelezo zaidi.
+[Kijenzi cha mchezo](../../../memory-game/components/MemoryGame.jsx) kinatumia safu na vidhibiti matukio vilivyoletwa kwenye [Misingi ya JavaScript](../2-js-basics/README.md). Jaribu kufuatilia kinachotokea kwenye safu ya kadi zilizogeuzwa baada ya kubofya mara ya pili. [Mwongozo wa majaribio ya kozi](../tests/README.md) unaeleza jinsi ya kuendesha ukaguzi wa kulinganisha na kucheza tena.
 
 ---
 
-**Kanusho**:  
-Hati hii imetafsiriwa kwa kutumia huduma ya tafsiri ya AI [Co-op Translator](https://github.com/Azure/co-op-translator). Ingawa tunajitahidi kuhakikisha usahihi, tafadhali fahamu kuwa tafsiri za kiotomatiki zinaweza kuwa na makosa au kutokuwa sahihi. Hati ya asili katika lugha yake ya awali inapaswa kuzingatiwa kama chanzo cha mamlaka. Kwa taarifa muhimu, tafsiri ya kitaalamu ya binadamu inapendekezwa. Hatutawajibika kwa kutoelewana au tafsiri zisizo sahihi zinazotokana na matumizi ya tafsiri hii.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Kionyozo**:
+Hati hii imetafsiriwa kwa kutumia huduma ya tafsiri ya AI [Co-op Translator](https://github.com/Azure/co-op-translator). Ingawa tunajitahidi kupata usahihi, tafadhali fahamu kwamba tafsiri za kiotomatiki zinaweza kuwa na makosa au upungufu wa usahihi. Hati ya asili katika lugha yake halisi inapaswa kuchukuliwa kama chanzo cha mamlaka. Kwa taarifa muhimu, tafsiri ya kitaalamu inayofanywa na binadamu inapendekezwa. Hatutojibu kwa kuelewa vibaya au tafsiri potofu zinazotokea kutokana na matumizi ya tafsiri hii.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

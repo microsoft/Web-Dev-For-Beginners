@@ -1,7 +1,7 @@
 {
   "1-getting-started-lessons/1-intro-to-programming-languages/README.md": {
     "original_hash": "d6690ea17fe960aab0a8165d8cd7e666",
-    "translation_date": "2026-12-09T22:26:13+00:00",
+    "translation_date": "2026-12-11T01:15:32+00:00",
     "source_file": "1-getting-started-lessons/1-intro-to-programming-languages/README.md",
     "language_code": "fr"
   },
@@ -13,7 +13,7 @@
   },
   "1-getting-started-lessons/2-github-basics/README.md": {
     "original_hash": "4a2585e0effa5d0fb1cd905db565c791",
-    "translation_date": "2026-12-09T22:18:34+00:00",
+    "translation_date": "2026-12-11T01:15:05+00:00",
     "source_file": "1-getting-started-lessons/2-github-basics/README.md",
     "language_code": "fr"
   },
@@ -48,8 +48,8 @@
     "language_code": "fr"
   },
   "2-js-basics/1-data-types/README.md": {
-    "original_hash": "672b0bb6e8b431075f3bdb7130590d2d",
-    "translation_date": "2026-01-06T06:03:57+00:00",
+    "original_hash": "6b9f31bd1e521354d915618c19095d62",
+    "translation_date": "2026-12-11T01:06:36+00:00",
     "source_file": "2-js-basics/1-data-types/README.md",
     "language_code": "fr"
   },
@@ -187,7 +187,7 @@
   },
   "5-browser-extension/2-forms-browsers-local-storage/README.md": {
     "original_hash": "d255d90749ccf37eb55366818793ab53",
-    "translation_date": "2026-12-09T22:48:22+00:00",
+    "translation_date": "2026-12-11T01:14:05+00:00",
     "source_file": "5-browser-extension/2-forms-browsers-local-storage/README.md",
     "language_code": "fr"
   },
@@ -288,8 +288,8 @@
     "language_code": "fr"
   },
   "6-space-game/3-moving-elements-around/README.md": {
-    "original_hash": "8c55a2bd4bc0ebe4c88198fd563a9e09",
-    "translation_date": "2026-01-06T06:24:13+00:00",
+    "original_hash": "8f1655dd12e29c7c0b488c76f5ae8deb",
+    "translation_date": "2026-12-11T01:07:42+00:00",
     "source_file": "6-space-game/3-moving-elements-around/README.md",
     "language_code": "fr"
   },
@@ -517,7 +517,7 @@
   },
   "Git-Basics/README.md": {
     "original_hash": "1f672753fb292dc625faa6512b03772c",
-    "translation_date": "2026-12-09T22:09:57+00:00",
+    "translation_date": "2026-12-11T01:13:07+00:00",
     "source_file": "Git-Basics/README.md",
     "language_code": "fr"
   },
@@ -556,30 +556,6 @@
     "translation_date": "2025-08-23T22:20:57+00:00",
     "source_file": "_404.md",
     "language_code": "fr"
-  },
-  "__translation_failures__": {
-    "6-space-game/3-moving-elements-around/README.md": {
-      "original_hash": "8f1655dd12e29c7c0b488c76f5ae8deb",
-      "source_file": "6-space-game/3-moving-elements-around/README.md",
-      "language_code": "fr",
-      "failure_date": "2026-12-09T22:29:46+00:00",
-      "status": "failed",
-      "error_type": "MarkdownRecoveryError",
-      "error_message": "Markdown recovery failed for chunk 2 of 'README.md' on deployment 'localizeflow-markdown-terra': Markdown translation for chunk 2 of 'README.md' could not rebuild the protected Markdown layout: Response changed the parsed Markdown structure.",
-      "translator_version": "0.24.3",
-      "failure_policy_version": 1
-    },
-    "2-js-basics/1-data-types/README.md": {
-      "original_hash": "6b9f31bd1e521354d915618c19095d62",
-      "source_file": "2-js-basics/1-data-types/README.md",
-      "language_code": "fr",
-      "failure_date": "2026-12-09T22:43:00+00:00",
-      "status": "failed",
-      "error_type": "MarkdownRecoveryError",
-      "error_message": "Markdown recovery failed for chunk 1 of 'README.md' on deployment 'localizeflow-markdown-terra': Markdown translation for chunk 1 of 'README.md' could not rebuild the protected Markdown layout: Response changed the parsed Markdown structure.",
-      "translator_version": "0.24.3",
-      "failure_policy_version": 1
-    }
   },
   "docs/_navbar.md": {
     "original_hash": "555d931989233bd29e93f41c52c6e62d",

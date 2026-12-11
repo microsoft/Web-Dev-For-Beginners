@@ -1,32 +1,34 @@
-# Rozšíření prohlížeče Carbon Trigger: Hotový kód
+# Rozšíření prohlížeče Carbon Trigger: hotový kód
 
-Pomocí API C02 Signal od tmrow sledujte spotřebu elektřiny a vytvořte rozšíření prohlížeče, které vám přímo v prohlížeči připomene, jak náročná je spotřeba elektřiny ve vašem regionu. Používání tohoto rozšíření ad hoc vám pomůže činit rozhodnutí o vašich aktivitách na základě těchto informací.
+Toto rozšíření používá bezplatné rozhraní [Carbon Intensity API](https://carbon-intensity.github.io/api-definitions/) k zobrazení předpovědi uhlíkové intenzity elektřiny v poštovní směrovací oblasti ve Velké Británii. Hodnota v gramech CO₂ na kilowatthodinu odhaduje emise při výrobě jedné jednotky elektřiny. Nejde o měření spotřeby elektřiny ve vaší domácnosti.
 
-![snímek obrazovky rozšíření](../../../../translated_images/cs/extension-screenshot.0e7f5bfa110e92e3.webp)
+![dokončené rozšíření zobrazující údaje o uhlíkové intenzitě pro Londýn (SW1A)](../../../../translated_images/cs/2.1dae52ff08042246.webp)
 
 ## Začínáme
 
-Budete potřebovat mít nainstalovaný [npm](https://npmjs.com). Stáhněte si kopii tohoto kódu do složky na vašem počítači.
+Nainstalujte [Node.js a npm](https://nodejs.org/en/download) a poté otevřete terminál v této složce.
 
-Nainstalujte všechny potřebné balíčky:
+Nainstalujte všechny požadované balíčky:
 
 ```
-npm install
+npm ci
 ```
 
-Sestavte rozšíření pomocí webpacku:
+Sestavte rozšíření pomocí webpacku
 
 ```
 npm run build
 ```
 
-Pro instalaci na Edge použijte nabídku „tři tečky“ v pravém horním rohu prohlížeče a najděte panel Rozšíření. Odtud vyberte „Načíst nebalené“ pro načtení nového rozšíření. Na výzvu otevřete složku „dist“ a rozšíření se načte. Pro jeho použití budete potřebovat API klíč pro API CO2 Signal ([získejte ho zde e-mailem](https://www.co2signal.com/) – zadejte svůj e-mail do pole na této stránce) a [kód pro váš region](http://api.electricitymap.org/v3/zones) odpovídající [Electricity Map](https://www.electricitymap.org/map) (například v Bostonu používám „US-NEISO“).
+V Edge otevřete panel Rozšíření, zapněte **Režim pro vývojáře**, vyberte **Načíst rozbalené** a zvolte složku `dist`. Otevřete vyskakovací okno a zadejte poštovní směrovací oblast, například `SW1A`, `RG41` nebo `TF8`. Rozhraní API nevyžaduje klíč ani registraci. Pokrývá pouze Velkou Británii, takže pokud žijete jinde, vyzkoušejte některý z těchto příkladů.
 
 ![instalace](../../../../translated_images/cs/install-on-edge.78634f02842c4828.webp)
 
-Jakmile zadáte API klíč a region do rozhraní rozšíření, barevná tečka v liště rozšíření prohlížeče by se měla změnit tak, aby odrážela spotřebu energie ve vašem regionu, a poskytla vám doporučení, jaké energeticky náročné aktivity by pro vás byly vhodné. Koncept tohoto systému „teček“ mi byl inspirován rozšířením [Energy Lollipop](https://energylollipop.com/) pro emise v Kalifornii.
+Vyskakovací okno zobrazuje region, předpověď uhlíkové intenzity a procentuální podíl elektřiny vyrobené z plynu a uhlí. Barevná tečka ikony představuje uhlíkovou intenzitu. Nápad na tuto tečku se inspiroval [rozšířením Energy Lollipop](https://energylollipop.com/), které zobrazuje emise v Kalifornii.
 
 ---
 
-**Prohlášení**:  
-Tento dokument byl přeložen pomocí služby pro automatický překlad [Co-op Translator](https://github.com/Azure/co-op-translator). I když se snažíme o přesnost, mějte prosím na paměti, že automatické překlady mohou obsahovat chyby nebo nepřesnosti. Původní dokument v jeho původním jazyce by měl být považován za autoritativní zdroj. Pro důležité informace se doporučuje profesionální lidský překlad. Neodpovídáme za žádná nedorozumění nebo nesprávné interpretace vyplývající z použití tohoto překladu.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Prohlášení o omezení odpovědnosti**:
+Tento dokument byl přeložen pomocí AI překladatelské služby [Co-op Translator](https://github.com/Azure/co-op-translator). Přestože usilujeme o co největší přesnost, mějte prosím na paměti, že automatizované překlady mohou obsahovat chyby nebo nepřesnosti. Originální dokument v jeho mateřském jazyce by měl být považován za autoritativní zdroj. Pro kritické informace se doporučuje profesionální lidský překlad. Nejsme odpovědní za jakékoli nedorozumění nebo nesprávné interpretace vzniklé použitím tohoto překladu.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

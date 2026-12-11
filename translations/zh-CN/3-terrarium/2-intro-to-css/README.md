@@ -1,39 +1,40 @@
-# Terrarium Project 第二部分：CSS 介绍
+# 植物生态瓶项目第 2 部分：CSS 简介
 
 ```mermaid
 journey
-    title 你的 CSS 样式旅程
-    section 基础
-      连接 CSS 文件: 3: Student
-      理解层叠: 4: Student
-      学习继承: 4: Student
-    section 选择器
-      元素定位: 4: Student
-      类模式: 5: Student
-      ID 特异性: 5: Student
-    section 布局
-      定位元素: 4: Student
-      创建容器: 5: Student
-      搭建生态箱: 5: Student
-    section 打磨
-      添加视觉效果: 5: Student
-      响应式设计: 5: Student
-      玻璃反光: 5: Student
+    title Your CSS Styling Journey
+    section Foundation
+      Link CSS file: 3: Student
+      Understand cascade: 4: Student
+      Learn inheritance: 4: Student
+    section Selectors
+      Element targeting: 4: Student
+      Class patterns: 5: Student
+      ID specificity: 5: Student
+    section Layout
+      Position elements: 4: Student
+      Create containers: 5: Student
+      Build terrarium: 5: Student
+    section Polish
+      Add visual effects: 5: Student
+      Responsive design: 5: Student
+      Glass reflections: 5: Student
 ```
-![Introduction to CSS](../../../../translated_images/zh-CN/webdev101-css.3f7af5991bf53a20.webp)
-> 速写笔记作者 [Tomomi Imura](https://twitter.com/girlie_mac)
 
-还记得你的 HTML 生态瓶看起来很基础吗？CSS 就是把那个普通的结构变成视觉上更吸引人的东西。
+![CSS 简介](../../../../translated_images/zh-CN/webdev101-css.3f7af5991bf53a20.webp)
+> 图解笔记作者： [Tomomi Imura](https://twitter.com/girlie_mac)
 
-如果说 HTML 就像搭建房子的框架，那么 CSS 就是让它感觉像家的所有东西——油漆颜色、家具布置、灯光，以及房间之间的流动。想想凡尔赛宫最初只是一个简单的狩猎小屋，但经过精心的装饰和布局，就变成了世界上最宏伟的建筑之一。
+还记得你的 HTML 生态瓶看起来相当简单吗？CSS 能将这种朴素的结构变得赏心悦目。
 
-今天，我们将把你的生态瓶从功能性变成精致。你将学习如何精准定位元素，使布局响应不同屏幕尺寸，并创造让网站引人注目的视觉效果。
+如果说 HTML 就像搭建房子的框架，那么 CSS 就是让房子有家的感觉的一切——墙面的颜色、家具的摆放、灯光，以及房间之间的衔接。想想凡尔赛宫最初只是一个简朴的狩猎行宫，但经过对装饰和布局的精心设计，最终成为世界上最宏伟的建筑之一。
 
-本课结束时，你将看到战略性的 CSS 样式如何极大提升你的项目。让我们为你的生态瓶增添一些风格吧。
+今天，我们将把你的生态瓶从实用变得精致。你将学习如何精确定位元素、让布局适应不同屏幕尺寸，以及如何打造吸引人的视觉效果，让网站更具吸引力。
+
+学完本课后，你将了解如何通过巧妙的 CSS 样式大幅改进项目。让我们为你的生态瓶增添一些风格吧。
 
 ```mermaid
 mindmap
-  root((CSS 基础))
+  root((CSS Fundamentals))
     Cascade
       Specificity Rules
       Inheritance
@@ -65,68 +66,69 @@ mindmap
       Viewport Meta
       Mobile First
 ```
+
 ## 课前测验
 
 [课前测验](https://ff-quizzes.netlify.app/web/quiz/17)
 
-## CSS 入门
+## 开始学习 CSS
 
-CSS 常被认为只是“美化”，但它的作用远不止如此。CSS 就像电影导演——你不仅控制一切的外观，还控制其运动、响应交互以及适应不同情况。
+人们常常认为 CSS 只是“让东西变漂亮”，但它的作用远不止于此。CSS 就像电影导演——你不仅能控制一切的外观，还能控制它们如何移动、如何响应交互，以及如何适应不同情况。
 
-现代 CSS 非常强大。你可以编写代码，自动调整手机、平板和桌面电脑的布局。你可以创建平滑动画，引导用户注意力。所有功能协同工作时效果非常惊人。
+现代 CSS 的能力令人惊叹。你可以编写代码，让布局自动适应手机、平板电脑和台式电脑。你可以创建流畅的动画，在需要时引导用户的注意力。所有效果相互配合时，成果会相当出色。
 
-> 💡 **小贴士**：CSS 持续演进，增加新特性和功能。使用新 CSS 特性前，请务必访问 [CanIUse.com](https://caniuse.com) 检查浏览器支持情况。
+> 💡 <strong>专业提示</strong>: CSS 不断发展，持续推出新功能和能力。使用较新的 CSS 功能之前，请务必查看 [CanIUse.com](https://caniuse.com) 以确认浏览器支持情况，再将其用于生产项目。
 
-**本课目标：**
-- **创建** 用现代 CSS 技术完整设计你的生态瓶视觉效果
-- **探索** 级联、继承和 CSS 选择器等基础概念
-- **实现** 响应式定位和布局策略
-- **构建** 生态瓶容器，使用 CSS 形状和样式
+**本课将完成以下内容:**
+- <strong>创建</strong> 使用现代 CSS 技术为你的生态瓶打造完整的视觉设计
+- <strong>探索</strong> 层叠、继承和 CSS 选择器等基本概念
+- <strong>实现</strong> 响应式定位和布局策略
+- <strong>使用</strong> CSS 形状和样式构建生态瓶容器
 
-### 先修条件
+### 先决条件
 
-你应该完成了上一课的生态瓶 HTML 结构，准备好进行样式设计。
+你应该已经完成上一课中的生态瓶 HTML 结构，并准备好为其添加样式。
 
-> 📺 **视频资源**：观看此视频讲解
+> 📺 <strong>视频资源</strong>: 请观看这个实用的视频演示
 >
 > [![CSS 基础教程](https://img.youtube.com/vi/6yIdOIV9p1I/0.jpg)](https://www.youtube.com/watch?v=6yIdOIV9p1I)
 
-### 设置你的 CSS 文件
+### 设置 CSS 文件
 
-开始样式设计前，我们需要将 CSS 连接到 HTML。这让浏览器知道哪里能找到生态瓶的样式指令。
+开始添加样式之前，我们需要将 CSS 与 HTML 关联起来。这样浏览器就能找到生态瓶的样式说明。
 
-在你的生态瓶文件夹中，创建一个名为 `style.css` 的新文件，然后在 HTML 文档的 `<head>` 部分链接它：
+在生态瓶文件夹中，创建一个名为 `style.css`的新文件，然后在 HTML 文档的 `<head>` 部分中链接它：
 
 ```html
 <link rel="stylesheet" href="./style.css" />
 ```
 
-**此代码作用：**
-- **建立** HTML 和 CSS 文件之间的连接
-- **告诉**浏览器加载并应用 `style.css` 中的样式
-- **使用** `rel="stylesheet"` 属性声明这是 CSS 文件
-- **以** `href="./style.css"` 路径引用文件
+**这段代码的作用:**
+- <strong>建立</strong> HTML 文件与 CSS 文件之间的关联
+- <strong>告诉</strong> 浏览器加载并应用来自 `style.css`
+- <strong>使用</strong> 这个 `rel="stylesheet"` 属性来指定这是一个 CSS 文件
+- <strong>引用</strong> 包含该文件的路径 `href="./style.css"`
 
-## 理解 CSS 级联
+## 理解 CSS 层叠
 
-你有没有想过为什么 CSS 叫“层叠样式表”？样式像瀑布一样层叠，有时相互冲突。
+有没有想过 CSS 为什么叫“层叠样式表”？样式会像瀑布一样层层向下，有时还会彼此冲突。
 
-想象军队指挥结构——将军命令“所有士兵穿绿衣”，但某个单位的具体命令是“典礼穿礼服蓝”，这时具体命令优先。CSS 也遵循类似逻辑，理解此层级关系才能更好地调试。
+想想军队的指挥体系——将军可能下令“所有士兵穿绿色制服”，但你的部队可能收到一条更具体的命令：“仪式上穿礼服”。更具体的指令优先级更高。CSS 遵循类似的逻辑，理解这种层级关系能让调试容易得多。
 
-### 级联优先级实验
+### 试验层叠优先级
 
-让我们通过样式冲突来观察级联。先给你的 `<h1>` 标签添加行内样式：
+我们通过制造样式冲突来看看层叠的实际效果。首先，在你的 `<h1>` 标签中添加内联样式：
 
 ```html
 <h1 style="color: red">My Terrarium</h1>
 ```
 
-**代码做了什么：**
-- **直接** 用行内样式将 `<h1>` 设置为红色
-- **使用** `style` 属性直接在 HTML 中嵌入 CSS
-- **创建** 该元素的最高优先级样式规则
+**这段代码的作用:**
+- <strong>直接将</strong> 元素设置为红色 `<h1>` 使用内联样式
+- <strong>使用</strong> 这个 `style` 属性将 CSS 直接嵌入 HTML
+- <strong>为这个特定元素创建</strong> 优先级最高的样式规则
 
-接着，在你的 `style.css` 文件中添加以下规则：
+接着，将这条规则添加到你的 `style.css` 文件中：
 
 ```css
 h1 {
@@ -134,50 +136,51 @@ h1 {
 }
 ```
 
-**上述说明：**
-- **定义** 了所有 `<h1>` 元素的 CSS 规则
-- **用** 外部样式表将文本颜色设置为蓝色
-- **优先级** 低于行内样式
+**在上面的代码中，我们:**
+- <strong>定义了</strong> 一条 CSS 规则，作用于所有 `<h1>` 元素
+- <strong>设置</strong> 通过外部样式表将文本颜色设为蓝色
+- <strong>创建了</strong> 一条优先级低于内联样式的规则
 
-✅ **知识检测**：网页中显示的是哪个颜色？为什么这个颜色胜出？你能想到什么时候需要覆盖样式吗？
+✅ <strong>知识检查</strong>: 你的 Web 应用中会显示哪种颜色？为什么这种颜色会胜出？你能想到哪些可能需要覆盖样式的场景吗？
 
 ```mermaid
 flowchart TD
-    A["浏览器遇到 h1 元素"] --> B{"检查内联样式"}
-    B -->|找到| C["style='color: red'"] 
-    B -->|无| D{"检查 ID 规则"}
-    C --> E["应用红色 (1000 分)"]
-    D -->|找到| F["#heading { color: green }"]
-    D -->|无| G{"检查类规则"}
-    F --> H["应用绿色 (100 分)"]
-    G -->|找到| I[".title { color: blue }"]
-    G -->|无| J{"检查元素规则"}
-    I --> K["应用蓝色 (10 分)"]
-    J -->|找到| L["h1 { color: purple }"]
-    J -->|无| M["使用浏览器默认"]
-    L --> N["应用紫色 (1 分)"]
+    A["Browser encounters h1 element"] --> B{"Check for inline styles"}
+    B -->|Found| C["style='color: red'"] 
+    B -->|None| D{"Check for ID rules"}
+    C --> E["Apply red color (1000 points)"]
+    D -->|Found| F["#heading { color: green }"]
+    D -->|None| G{"Check for class rules"}
+    F --> H["Apply green color (100 points)"]
+    G -->|Found| I[".title { color: blue }"]
+    G -->|None| J{"Check element rules"}
+    I --> K["Apply blue color (10 points)"]
+    J -->|Found| L["h1 { color: purple }"]
+    J -->|None| M["Use browser default"]
+    L --> N["Apply purple color (1 point)"]
     
     style C fill:#ff6b6b
     style F fill:#51cf66
     style I fill:#339af0
     style L fill:#9775fa
 ```
-> 💡 **CSS 优先级顺序（从高到低）：**
-> 1. **行内样式**（style 属性）
-> 2. **ID 选择器**（#myId）
-> 3. **类选择器**（.myClass）和属性选择器
-> 4. **元素选择器**（h1，div，p）
-> 5. **浏览器默认**
 
-## CSS 继承原理
+> 💡 **CSS 优先级顺序 (从高到低):**
+> 1. <strong>内联样式</strong> (style 属性)
+> 2. **ID** (#myId)
+> 3. <strong>类</strong> (.myClass) 和属性
+> 4. <strong>元素选择器</strong> (h1、div、p)
+> 5. <strong>浏览器默认样式</strong>
 
-CSS 继承很像遗传学——元素继承父元素的某些属性。如果你给 body 元素设置字体，全页文本都会自动使用同样字体。这就像哈布斯堡王朝的家族下巴，在没有具体指定的情况下代代相传。
+## CSS 继承效果
 
-但不是所有属性都会继承。文本样式如字体和颜色会继承，布局属性如外边距和边框则不会。就像孩子可能继承父母的外貌特征，但不一定继承穿衣风格。
+CSS 继承类似遗传——元素会从父元素继承某些属性。如果你在 body 元素上设置字体系列，里面的所有文本都会自动使用相同的字体。这类似于哈布斯堡家族的标志性下颌特征代代相传，而无需针对每个家族成员单独指定。
+
+不过，并非所有属性都会被继承。字体和颜色等文本样式会继承，但边距和边框等布局属性不会。就像孩子可能会遗传父母的身体特征，却不会继承他们的穿衣风格。
 
 ### 观察字体继承
 
-试试给 `<body>` 元素设置字体：
+我们通过为 `<body>` 元素设置字体系列，来看看继承的实际效果：
 
 ```css
 body {
@@ -185,46 +188,46 @@ body {
 }
 ```
 
-**解释这里发生的事情：**
-- **设置** 全页面字体，针对 `<body>` 元素
-- **使用** 字体栈托底，提升浏览器兼容性
-- **应用** 现代系统字体，跨操作系统表现良好
-- **确保** 所有子元素继承字体，除非被特别覆盖
+**这段代码的作用:**
+- <strong>设置</strong> 作用于 `<body>` 元素的字体系列，使其应用于整个页面
+- <strong>使用</strong> 带有回退选项的字体栈，以提升浏览器兼容性
+- <strong>应用</strong> 在不同操作系统上都很美观的现代系统字体
+- <strong>确保</strong> 所有子元素都继承此字体，除非另行覆盖
 
-打开浏览器开发者工具（F12），切换到 Elements 面板，检查 `<h1>` 元素，你会看到它继承自 body 的字体：
+打开浏览器的开发者工具 (F12)，切换到 Elements 标签页，然后检查你的 `<h1>` 元素。你会看到它继承了 body 的字体系列：
 
-![inherited font](../../../../translated_images/zh-CN/1.cc07a5cbe114ad1d.webp)
+![继承的字体](../../../../translated_images/zh-CN/1.cc07a5cbe114ad1d.webp)
 
-✅ **试验时间**：尝试给 `<body>` 设置其他可继承属性如 `color`，`line-height` 或 `text-align`。你的标题和其他元素会发生什么变化？
+✅ <strong>动手试试</strong>: 尝试为 `<body>` 设置其他可继承属性，例如 `color`, `line-height`，或 `text-align`。标题和其他元素会发生什么变化？
 
-> 📝 **可继承属性包括**：`color`，`font-family`，`font-size`，`line-height`，`text-align`，`visibility`
+> 📝 <strong>可继承属性包括</strong>: `color`, `font-family`, `font-size`, `line-height`, `text-align`, `visibility`
 >
-> **不可继承属性包括**：`margin`，`padding`，`border`，`width`，`height`，`position`
+> <strong>不可继承属性包括</strong>: `margin`, `padding`, `border`, `width`, `height`, `position`
 
-### 🔄 **教学进度检查**
-**CSS 基础理解情况**：在学习选择器前，请确保你能：
-- ✅ 解释级联与继承的区别
-- ✅ 预测样式冲突中哪个样式会生效
-- ✅ 识别哪些属性会从父元素继承
-- ✅ 正确连接 CSS 和 HTML 文件
+### 🔄 <strong>教学检查</strong>
+**CSS 基础知识理解**: 继续学习选择器之前，请确保你能够：
+- ✅ 说明层叠与继承之间的区别
+- ✅ 预测在特异性冲突中哪种样式会生效
+- ✅ 找出哪些属性会从父元素继承
+- ✅ 正确地将 CSS 文件关联到 HTML
 
-**快速测试**：如果样式如下，`<div class="special">` 内的 `<h1>` 显示什么颜色？
+<strong>快速测试</strong>: 如果你有以下这些样式， `<h1>` 内的一个 `<div class="special">` 会是什么颜色？
 ```css
 div { color: blue; }
 .special { color: green; }
 h1 { color: red; }
 ```
-*答案：红色（元素选择器直接针对 h1）*
+*答案：红色 (元素选择器直接作用于 h1)*
 
-## 精通 CSS 选择器
+## 掌握 CSS 选择器
 
-CSS 选择器是你指定样式目标元素的方式。它们就像给出精确指示——不是说“那栋房子”，而是说“枫树街上蓝色门的房子”。
+CSS 选择器可以让你指定要设置样式的元素。它们就像精确的指路说明——你不会只说“那栋房子”，而会说“枫树街上那栋带红门的蓝色房子”。
 
-CSS 提供了多种定位方式，选择正确选择器就像选对工具。你有时要给整个街区的每扇门统一造型，有时只对某一扇特殊的门操作。
+CSS 提供了多种指定目标的方式，选择合适的选择器就像为任务选择适当的工具。有时你需要为整个街区的每扇门设置样式，有时则只需要设置某一扇特定的门。
 
-### 元素选择器（标签）
+### 元素选择器 (标签)
 
-元素选择器通过标签名称定位 HTML 元素。很适合设置页面全局基础样式：
+元素选择器根据标签名定位 HTML 元素。它们非常适合设置适用于页面大范围内容的基础样式：
 
 ```css
 body {
@@ -241,19 +244,19 @@ h1 {
 }
 ```
 
-**这些样式做了什么：**
-- **用** `body` 选择器设置统一字体排版
-- **清除** 浏览器默认的外边距和内边距，方便精准控制
-- **给所有标题元素** 设定颜色、对齐和间距
-- **使用** `rem` 单位，提升字体大小的可伸缩性与无障碍性
+**理解这些样式:**
+- <strong>设置</strong> 通过 `body` 选择器，在整个页面统一排版
+- <strong>移除</strong> 浏览器默认的外边距和内边距，以便更好地控制布局
+- <strong>为</strong> 所有标题元素设置颜色、对齐方式和间距
+- <strong>使用</strong> `rem` 单位设置可缩放且易于访问的字体大小
 
-虽然元素选择器适合通用样式，但针对生态瓶里的具体植物组件，你需要更具体的选择器。
+元素选择器适用于常规样式，但要为生态瓶中的植物等单个组件设置样式，你需要使用更具体的选择器。
 
-### ID 选择器用于唯一元素
+### 使用 ID 选择器定位独特元素
 
-ID 选择器用 `#` 符号，定位具有唯一 `id` 属性的元素。ID 在页面中唯一，非常适合样式化单个特定元素，比如生态瓶左、右侧的植物容器。
+ID 选择器使用 `#` 符号，定位具有特定 `id` 属性的元素。由于页面中的 ID 必须唯一，因此它们非常适合为单个特殊元素设置样式，例如左右两侧的植物容器。
 
-为你的生态瓶侧边容器创建样式：
+让我们为生态瓶两侧用于摆放植物的容器添加样式：
 
 ```css
 #left-container {
@@ -279,16 +282,16 @@ ID 选择器用 `#` 符号，定位具有唯一 `id` 属性的元素。ID 在页
 }
 ```
 
-**本代码实现：**
-- **用** `absolute` 定位将容器固定在屏幕左右边缘
-- **用** `vh`（视口高度）单位实现响应式高度，适应屏幕尺寸
-- **设置** `box-sizing: border-box`，确保内边距包括在宽度内
-- **移除** 零值的 `px` 单位，使代码简洁
-- **设置** 柔和背景色，比生硬灰色更舒适
+**这段代码的作用:**
+- <strong>将</strong> 容器定位到最左侧和最右侧，使用 `absolute` 定位方式
+- <strong>使用</strong> `vh` (视口高度) 单位设置响应式高度，使其能够根据屏幕尺寸调整
+- <strong>应用</strong> `box-sizing: border-box` 属性，使内边距计入总宽度
+- <strong>移除</strong> 不必要的 `px` 零值单位，让代码更简洁
+- <strong>设置</strong> 一种柔和的背景色，比刺眼的灰色更护眼
 
-✅ **代码质量挑战**：此 CSS 违反了 DRY（不重复自己）原则。你能用 ID 和类重构它吗？
+✅ <strong>代码质量挑战</strong>: 请注意，这段 CSS 违反了 DRY（ (不要重复自己) ）原则。你能同时使用 ID 和类来重构它吗？
 
-**改进方案：**
+**改进方案:**
 ```html
 <div id="left-container" class="container"></div>
 <div id="right-container" class="container"></div>
@@ -314,26 +317,26 @@ ID 选择器用 `#` 符号，定位具有唯一 `id` 属性的元素。ID 在页
 }
 ```
 
-### 类选择器用于可复用样式
+### 使用类选择器重用样式
 
-类选择器用 `.` 符号，适合给多个元素应用相同样式。不同于 ID，类可以在 HTML 中多次使用，适合统一样式模式。
+类选择器使用 `.` 符号。当你想对多个元素应用相同样式时，它们非常适合。与 ID 不同，类可以在 HTML 中重复使用，因此适合用于统一的样式模式。
 
-在生态瓶中，每株植物样式相似但定位不同。我们会用类做共享样式，用 ID 做单独定位。
+在我们的生态瓶中，每株植物都需要类似的样式，但也需要单独定位。我们将组合使用类来共享样式，并使用 ID 来单独定位。
 
-**各植物的 HTML 结构如下：**
+**每株植物的 HTML 结构如下:**
 ```html
 <div class="plant-holder">
-  <img class="plant" alt="Decorative plant for terrarium" id="plant1" src="../../../../translated_images/zh-CN/plant1.d18b18ffe73da18f.png" />
+  <img class="plant" alt="Decorative plant for terrarium" id="plant1" src="./images/plant1.png" />
 </div>
 ```
 
-**关键元素说明：**
-- **`class="plant-holder"`** 用于各植物容器，统一样式
-- **`class="plant"`** 用于植物图片，共享样式和行为
-- **`id="plant1"`** 唯一 ID，用于定位和 JS 交互
-- **提供** alt 文本，提升屏幕阅读器可访问性
+**关键元素说明:**
+- <strong>使用</strong> `class="plant-holder"` 为所有植物提供统一的容器样式
+- <strong>应用</strong> `class="plant"` 共享的图像样式和行为
+- <strong>包含</strong> 唯一的 `id="plant1"` 用于单独定位和 JavaScript 交互
+- <strong>提供</strong> 描述性替代文本，方便屏幕阅读器访问
 
-现在将这些样式添加到 `style.css`：
+现在将这些样式添加到你的 `style.css` 文件中：
 
 ```css
 .plant-holder {
@@ -355,35 +358,35 @@ ID 选择器用 `#` 符号，定位具有唯一 `id` 属性的元素。ID 在页
 }
 ```
 
-**样式详解：**
-- **为植物容器** 设定相对定位，创建定位依据
-- **设置** 每个容器高度为 13%，确保植物整体垂直可见无滚动
-- **稍微向左偏移**，更好地将植物居中在容器内
-- **让植物图片** 能响应式缩放，设置最大宽高限制
-- **用** `z-index` 让植物层级高于其他元素
-- **添加** 细微的悬停动画，提升用户交互体验
+**这些样式的作用:**
+- <strong>创建</strong> 植物容器的相对定位，为定位建立上下文
+- <strong>设置</strong> 每个植物容器的高度为 13%，确保所有植物都能垂直显示且无需滚动
+- <strong>将</strong> 容器稍微向左移，使植物在容器中更居中
+- <strong>允许</strong> 植物通过 `max-width` 和 `max-height` 属性进行响应式缩放
+- <strong>使用</strong> `z-index` 将植物叠放在生态瓶中的其他元素上方
+- <strong>添加</strong> 轻微的悬停效果，并使用 CSS 过渡提升交互体验
 
-✅ **深入思考**：为什么需要同时使用 `.plant-holder` 和 `.plant` 选择器？如果只用一个，会怎样？
+✅ <strong>批判性思考</strong>: 为什么我们同时需要 `.plant-holder` 和 `.plant` 选择器？如果只使用其中一种，会发生什么？
 
-> 💡 **设计模式**：容器 `.plant-holder` 负责布局和定位，内容 `.plant` 负责外观和缩放。分离职责让代码更易维护更灵活。
+> 💡 <strong>设计模式</strong>: 容器 (`.plant-holder`) 控制布局和定位，而内容 (`.plant`) 控制外观和缩放。这种分离方式让代码更易于维护，也更灵活。
 
 ## 理解 CSS 定位
 
-CSS 定位像舞台导演——你决定演员站哪里，怎么动。某些演员按标准站位，其它演员为了戏剧效果需要特殊定位。
+CSS 定位就像戏剧舞台的导演——你要安排每个演员站在哪里，以及他们如何在舞台上移动。有些演员遵循常规队形，有些则需要特别安排位置，以达到戏剧效果。
 
-理解定位后，很多布局问题迎刃而解。想要滚动页面时导航栏固定顶部？定位来帮忙。需要特定位置显示提示框？也是定位。
+理解定位后，许多布局难题都会迎刃而解。需要一个用户滚动页面时仍停留在顶部的导航栏？定位可以实现。想要一个出现在特定位置的工具提示？这同样可以通过定位实现。
 
-### 五种定位值
+### 五种 position 值
 
 ```mermaid
 quadrantChart
-    title CSS 定位策略
-    x-axis 文档流 --> 脱离文档流
-    y-axis 静态定位 --> 精确控制
-    quadrant-1 绝对定位
-    quadrant-2 固定定位
-    quadrant-3 静态定位
-    quadrant-4 粘性定位
+    title CSS Positioning Strategy
+    x-axis Document Flow --> Removed from Flow
+    y-axis Static Position --> Precise Control
+    quadrant-1 Absolute
+    quadrant-2 Fixed
+    quadrant-3 Static
+    quadrant-4 Sticky
     
     Static: [0.2, 0.2]
     Relative: [0.3, 0.6]
@@ -391,17 +394,18 @@ quadrantChart
     Fixed: [0.9, 0.7]
     Sticky: [0.5, 0.9]
 ```
-| 定位值 | 行为 | 用途 |
-|--------|------|------|
-| `static` | 默认文档流，忽略 top/left/right/bottom | 正常布局 |
-| `relative` | 相对于正常位置定位 | 微调位置，创建定位上下文 |
-| `absolute` | 相对于最近的定位祖先 | 精确定位，覆盖层 |
-| `fixed` | 相对于视口 | 固定导航栏，悬浮元素 |
-| `sticky` | 滚动时在 `relative` 和 `fixed` 之间切换 | 滚动固定头部 |
 
-### 生态瓶中的定位应用
+| 定位值 | 行为 | 适用场景 |
+|----------------|----------|----------|
+| `static` | 默认流式布局，忽略 top、/left、/right、/bottom | 正常文档布局 |
+| `relative` | 相对于其正常位置进行定位 | 小幅调整，创建定位上下文 |
+| `absolute` | 相对于最近的已定位祖先元素进行定位 | 精确放置、覆盖层 |
+| `fixed` | 相对于视口进行定位 | 导航栏、浮动元素 |
+| `sticky` | 根据滚动状态在相对定位与固定定位之间切换 | 滚动时固定的页眉 |
 
-我们用组合定位策略，创建所需布局：
+### 生态瓶中的定位
+
+我们的生态瓶策略性地组合使用了多种定位方式，以实现所需的布局：
 
 ```css
 /* Container positioning */
@@ -423,51 +427,51 @@ quadrantChart
 }
 ```
 
-**定位策略说明：**
-- **绝对容器** 从正常文档流移除，被钉在屏幕边缘
-- **相对植物容器** 保持文档流，同时创建定位上下文
-- **绝对植物** 可在相对容器内精准定位
-- **组合使用** 允许植物垂直堆叠，且能单独定位
+**理解定位策略:**
+- <strong>绝对定位的容器</strong> 会脱离正常文档流，并固定在屏幕边缘
+- <strong>相对定位的植物容器</strong> 会创建定位上下文，同时保留在文档流中
+- <strong>绝对定位的植物</strong> 可以在其相对定位容器内精确放置
+- <strong>这种组合</strong> 使植物能够垂直堆叠，同时各自独立定位
 
-> 🎯 **为什么重要**：`plant` 元素需要绝对定位，方便下一课实现拖拽。绝对定位将其从文档流中剥离，使拖放交互成为可能。
+> 🎯 <strong>这为何重要</strong>: 这些 `plant` 元素需要使用绝对定位，才能在下一课中变为可拖动元素。绝对定位会将它们从正常布局流中移除，从而实现拖放交互。
 
-✅ **实验时间**：尝试更改定位值，观察效果：
-- 将 `.container` 从 `absolute` 改为 `relative` 会怎样？
-- 如果 `.plant-holder` 使用 `absolute` 而不是 `relative`，布局会如何变化？
-- 当你将 `.plant` 切换为 `relative` 定位时会发生什么？
+✅ <strong>动手试试</strong>: 尝试更改定位值并观察结果：
+- 如果将 `.container` 从 `absolute` 改为 `relative`?
+- 如果布局使用 `.plant-holder` 而不是 `absolute` ，布局会如何变化 `relative`?
+- 切换 `.plant` 定位后会发生什么 `relative` ？
 
-### 🔄 **教学检查点**
-**CSS 定位掌握情况**：暂停，确认你的理解：
-- ✅ 你能解释为什么植物需要绝对定位来实现拖放吗？
-- ✅ 你理解相对容器如何创建定位上下文吗？
-- ✅ 为什么侧边容器使用绝对定位？
-- ✅ 如果完全移除定位声明，会发生什么？
+### 🔄 <strong>教学检查</strong>
+**掌握 CSS 定位**: 暂停一下，确认你是否理解：
+- ✅ 你能解释为什么植物需要绝对定位才能实现拖放吗？
+- ✅ 你理解相对定位容器如何创建定位上下文吗？
+- ✅ 为什么两侧的容器使用绝对定位？
+- ✅ 如果完全移除 position 声明，会发生什么？
 
-**现实世界联系**：思考 CSS 定位如何反映现实布局：
-- **静态**：书架上的书（自然顺序）
-- **相对**：稍微移动一本书，但保持它的位置
-- **绝对**：在特定页码放置书签
-- **固定**：翻页时仍然可见的贴纸
+<strong>联系现实世界</strong>: 想一想 CSS 定位如何映射现实中的布局：
+- <strong>静态</strong>: 书架上的书 (自然顺序)
+- <strong>相对</strong>: 稍微移动一本书，但仍保留它原来的位置
+- <strong>绝对</strong>: 将书签放在特定页码处
+- <strong>固定</strong>: 翻页时仍保持可见的便利贴
 
-## 使用 CSS 构建玻璃瓶
+## 用 CSS 构建玻璃生态瓶
 
-现在我们将仅用 CSS 构建一个玻璃罐——不需要图像或图形软件。
+现在，我们将只用 CSS 构建一个玻璃罐——不需要图片或图形软件。
 
-使用定位和透明度创建逼真的玻璃、阴影和深度效果，展示了 CSS 的视觉能力。这种技术类似包豪斯运动中的建筑师如何用简单的几何形状创造复杂且美丽的结构。一旦你理解了这些原理，就能认识出许多网页设计背后的 CSS 技巧。
+通过定位和透明度，创建逼真的玻璃、阴影和纵深效果，展示了 CSS 的视觉表现力。这种技巧也呼应了包豪斯运动中建筑师如何运用简单的几何形状，创造出复杂而美观的结构。理解这些原理后，你会发现许多网页设计背后的 CSS 技巧。
 
 ```mermaid
 flowchart LR
-    A[罐子顶部] --> E[完整生态瓶]
-    B[罐子墙壁] --> E
-    C[泥土层] --> E
-    D[罐子底部] --> E
-    F[玻璃效果] --> E
+    A[Jar Top] --> E[Complete Terrarium]
+    B[Jar Walls] --> E
+    C[Dirt Layer] --> E
+    D[Jar Bottom] --> E
+    F[Glass Effects] --> E
     
-    A1["宽度50%<br/>高度5%<br/>顶部位置"] --> A
-    B1["宽度60%<br/>高度80%<br/>圆角<br/>不透明度0.5"] --> B
-    C1["宽度60%<br/>高度5%<br/>深棕色<br/>底层"] --> C
-    D1["宽度50%<br/>高度1%<br/>底部位置"] --> D
-    F1["细微阴影<br/>透明度<br/>层叠顺序"] --> F
+    A1["50% width<br/>5% height<br/>Top position"] --> A
+    B1["60% width<br/>80% height<br/>Rounded corners<br/>0.5 opacity"] --> B
+    C1["60% width<br/>5% height<br/>Dark brown<br/>Bottom layer"] --> C
+    D1["50% width<br/>1% height<br/>Bottom position"] --> D
+    F1["Subtle shadows<br/>Transparency<br/>Z-index layering"] --> F
     
     style E fill:#d1e1df,stroke:#3a241d
     style A fill:#e8f5e8
@@ -475,9 +479,10 @@ flowchart LR
     style C fill:#8B4513
     style D fill:#e8f5e8
 ```
-### 创建玻璃罐组件
 
-让我们逐个构建生态瓶的罐体部分。每个部分都使用绝对定位和百分比尺寸以实现响应式设计：
+### 制作玻璃罐组件
+
+让我们逐步构建生态瓶的玻璃罐。每个部分都使用绝对定位和基于百分比的尺寸，以实现响应式设计：
 
 ```css
 .jar-walls {
@@ -529,43 +534,43 @@ flowchart LR
 }
 ```
 
-**理解生态瓶构建：**
-- **使用** 基于百分比的尺寸，实现所有屏幕尺寸的响应式缩放
-- **绝对定位** 元素，以精确地堆叠和对齐
-- **应用** 不同的不透明度值，创造玻璃透明效果
-- **实现** `z-index` 分层，使植物显示在瓶子内部
-- **添加** 细微的盒阴影和圆角边框，增强真实感
+**了解生态瓶的构造:**
+- <strong>使用</strong> 基于百分比的尺寸，使其能够在所有屏幕尺寸下响应式缩放
+- <strong>将</strong> 元素设为绝对定位，以便精确堆叠和对齐
+- <strong>应用</strong> 不同的透明度值，营造玻璃的透明效果
+- <strong>实现</strong> `z-index` 分层效果，让植物看起来位于罐子内部
+- <strong>添加</strong> 细腻的 box-shadow 和精致的 border-radius，让外观更加逼真
 
-### 百分比响应式设计
+### 使用百分比实现响应式设计
 
-注意所有尺寸都是用百分比，而非固定像素值：
+请注意，所有尺寸都使用百分比，而不是固定的像素值：
 
-**为什么重要：**
-- **确保** 生态瓶在任何屏幕尺寸下成比例缩放
-- **维护** 瓶子各部件间的视觉关系
-- **提供** 从手机到大型桌面显示器的一致体验
-- **允许** 设计自适应且不破坏视觉布局
+**为何重要:**
+- <strong>确保</strong> 生态瓶在任何屏幕尺寸下都按比例缩放
+- <strong>保持</strong> 罐子各组件之间的视觉关系
+- <strong>提供</strong> 从手机到大型桌面显示器都一致的体验
+- <strong>允许</strong> 设计灵活适配，同时不破坏视觉布局
 
-### CSS 单位示范
+### CSS 单位实践
 
-我们使用 `rem` 单位来设置圆角，它相对于根字体大小缩放。这样创建的设计更易访问，尊重用户的字体偏好。详见官方规范中的 [CSS 相对单位](https://www.w3.org/TR/css-values-3/#font-relative-lengths)。
+我们使用 `rem` 单位设置 border-radius，它会相对于根字体大小进行缩放。这有助于创建更易访问的设计，并尊重用户的字体偏好。详细了解 [CSS 相对单位](https://www.w3.org/TR/css-values-3/#font-relative-lengths) 请参阅官方规范。
 
-✅ **视觉实验**：尝试修改这些数值，观察效果：
-- 将罐子的透明度从 0.5 改为 0.8——这如何影响玻璃外观？
-- 将土壤颜色从 `#3a241d` 改为 `#8B4513`——视觉效果怎样改变？
-- 修改土壤的 `z-index` 为 2——分层效果发生了什么？
+✅ <strong>视觉实验</strong>: 尝试修改这些值并观察效果：
+- 将罐子的透明度从 0.5 改为 0.8——这会如何影响玻璃的外观？
+- 将泥土颜色从 `#3a241d` 改为 `#8B4513` ——这会带来怎样的视觉变化？
+- 将泥土的 `z-index` 改为 2——分层效果会有什么变化？
 
-### 🔄 **教学检查点**
-**CSS 视觉设计理解**：确认你对视觉 CSS 的掌握：
-- ✅ 百分比尺寸如何实现响应式设计？
-- ✅ 为什么透明度能创建玻璃透明效果？
-- ✅ `z-index` 在分层中起什么作用？
-- ✅ 圆角值如何塑造罐子形状？
+### 🔄 <strong>教学检查</strong>
+**理解 CSS 视觉设计**: 确认你已掌握 CSS 的视觉效果：
+- ✅ 基于百分比的尺寸如何实现响应式设计？
+- ✅ 为什么透明度会产生玻璃的透明效果？
+- ✅ z-index 在元素分层中起什么作用？
+- ✅ border-radius 值如何塑造罐子的形状？
 
-**设计原则**：注意我们如何用简单形状构建复杂视觉：
-1. **矩形** → **圆角矩形** → **罐子组件**
-2. **纯色** → **透明度** → **玻璃效果**
-3. **单个元素** → **分层组合** → **三维效果**
+<strong>设计原则</strong>: 请注意，我们如何用简单形状构建复杂的视觉效果：
+1. <strong>矩形</strong> → <strong>圆角矩形</strong> → <strong>罐子组件</strong>
+2. <strong>纯色</strong> → <strong>透明度</strong> → <strong>玻璃效果</strong>
+3. <strong>独立元素</strong> → <strong>分层构图</strong> → <strong>立体外观</strong>
 
 ---
 
@@ -573,146 +578,147 @@ flowchart LR
 
 使用 Agent 模式完成以下挑战：
 
-**描述：** 创建一个 CSS 动画，使生态瓶中的植物轻柔地摇摆，模拟自然微风效果。帮助你练习 CSS 动画、变换和关键帧，同时增强生态瓶的视觉吸引力。
+**说明:** 创建 CSS 动画，让生态瓶中的植物轻轻左右摇摆，模拟自然微风的效果。这将帮助你练习 CSS 动画、变换和关键帧，同时提升生态瓶的视觉吸引力。
 
-**提示：** 添加 CSS 关键帧动画，使生态瓶内的植物缓慢地左右摇摆。创建一个摇摆动画，让每棵植物左右旋转约 2-3 度，持续时间为 3-4 秒，应用于 `.plant` 类。确保动画无限循环，且采用缓动函数以获得自然流畅的动作。
+**提示词:** 添加 CSS 关键帧动画，让生态瓶中的植物轻柔地左右摇摆。创建摇摆动画，使每株植物轻微旋转 (2-3 度) ，向左和向右摆动，持续时间为 3-4 秒，并将动画应用到 `.plant` 类。确保动画无限循环，并使用缓动函数，让动作显得自然。
 
-了解更多关于 [agent 模式](https://code.visualstudio.com/blogs/2025/02/24/introducing-copilot-agent-mode) 。
+详细了解 [Agent 模式](https://code.visualstudio.com/blogs/2025/02/24/introducing-copilot-agent-mode) 请点击此处。
 
-## 🚀 挑战：添加玻璃反光效果
+## 🚀 挑战：添加玻璃反光
 
-准备好用真实的玻璃反光效果增强你的生态瓶吗？这项技术将为设计添加深度和真实感。
+准备好为生态瓶添加逼真的玻璃反光了吗？这项技巧能让设计更有纵深感，也更真实。
 
-你将创建细腻的高光，模拟光在玻璃表面的反射。这与文艺复兴画家扬·凡·艾克（Jan van Eyck）使用光线和反射使绘画玻璃呈现三维感的手法类似。你的目标如下：
+你将创建细腻的高光，模拟光线从玻璃表面反射的效果。这种方法类似于文艺复兴时期的画家扬·范·艾克如何运用光线和反射，使画中的玻璃呈现立体感。目标效果如下：
 
-![finished terrarium](../../../../translated_images/zh-CN/terrarium-final.2f07047ffc597d0a.webp)
+![完成后的生态瓶](../../../../translated_images/zh-CN/terrarium-final.2f07047ffc597d0a.webp)
 
-**你的挑战：**
-- **创建** 微妙的白色或浅色椭圆形反光
-- **将其定位** 在罐子的左侧恰当位置
-- **应用** 适当的不透明度和模糊效果，实现真实光反射
-- **用** `border-radius` 制造有机、气泡状形状
-- **尝试** 渐变或盒阴影增强真实感
+**你的挑战:**
+- <strong>创建</strong> 细腻的白色或浅色椭圆形，作为玻璃反光
+- <strong>将</strong> 它们策略性地放置在罐子的左侧
+- <strong>应用</strong> 适当的透明度和模糊效果，营造逼真的光线反射
+- <strong>使用</strong> `border-radius` 来创建自然的气泡状形状
+- <strong>尝试</strong> 使用渐变或 box-shadow 增强真实感
 
 ## 课后测验
 
 [课后测验](https://ff-quizzes.netlify.app/web/quiz/18)
 
-## 拓展你的 CSS 知识
+## 拓展 CSS 知识
 
-CSS 起初可能显得复杂，但掌握这些核心概念将为深入学习打下坚实基础。
+CSS 初学时可能会让人觉得复杂，但理解这些核心概念能为学习更高级的技巧打下坚实基础。
 
-**你的下一步 CSS 学习领域：**
-- **Flexbox** - 简化元素对齐和分布
-- **CSS 网格布局** - 强大工具，创建复杂布局
-- **CSS 变量** - 降低重复，提高可维护性
-- **响应式设计** - 确保网站在不同屏幕尺寸上表现良好
+**接下来可以学习的 CSS 领域:**
+- **Flexbox** ——简化元素的对齐与分布
+- **CSS Grid** ——提供强大的工具来创建复杂布局
+- **CSS 变量** ——减少重复并提高可维护性
+- <strong>响应式设计</strong> ——确保网站在不同屏幕尺寸下都能良好运行
 
 ### 互动学习资源
 
-通过这些有趣的实战游戏来练习概念：
-- 🐸 [Flexbox Froggy](https://flexboxfroggy.com/) - 通过有趣挑战掌握 Flexbox
-- 🌱 [Grid Garden](https://codepip.com/games/grid-garden/) - 通过种植虚拟胡萝卜学习 CSS 网格
-- 🎯 [CSS Battle](https://cssbattle.dev/) - 用编码挑战测试你的 CSS 技能
+通过这些有趣的实践游戏练习上述概念：
+- 🐸 [Flexbox Froggy](https://flexboxfroggy.com/) ——通过有趣的挑战掌握 Flexbox
+- 🌱 [Grid Garden](https://codepip.com/games/grid-garden/) ——通过种植虚拟胡萝卜学习 CSS Grid
+- 🎯 [CSS Battle](https://cssbattle.dev/) ——通过编程挑战检验你的 CSS 技能
 
-### 额外学习资源
+### 更多学习资源
 
-想系统学习 CSS 基础，完成微软学习模块：[用 CSS 样式化你的 HTML 应用](https://docs.microsoft.com/learn/modules/build-simple-website/4-css-basics/?WT.mc_id=academic-77807-sagibbon)
+如需全面学习 CSS 基础知识，请完成此 Microsoft Learn 模块： [使用 CSS 设置 HTML 应用的样式](https://learn.microsoft.com/training/modules/build-simple-website/4-css-basics/?WT.mc_id=academic-77807-sagibbon)
 
-### ⚡ **接下来 5 分钟你可以做什么**
-- [ ] 打开开发者工具，使用元素面板检查任何网站的 CSS 样式
-- [ ] 创建一个简单的 CSS 文件，并链接到 HTML 页面
-- [ ] 尝试用不同方式改变颜色：十六进制、RGB 和命名颜色
-- [ ] 通过添加内边距和外边距练习盒模型
+### ⚡ **接下来 5 分钟可以做什么**
+- [ ] 打开 DevTools，使用 Elements 面板检查任意网站上的 CSS 样式
+- [ ] 创建一个简单的 CSS 文件，并将其链接到 HTML 页面
+- [ ] 尝试使用不同方式设置颜色：十六进制、RGB 和颜色名称
+- [ ] 为 div 添加内边距和外边距，练习盒模型
 
-### 🎯 **接下来一小时你能完成什么**
-- [ ] 完成课后测验，复习 CSS 基础
-- [ ] 给你的 HTML 页面添加字体、颜色和间距样式
-- [ ] 使用 flexbox 或 grid 创建简单布局
-- [ ] 试验 CSS 过渡实现平滑效果
-- [ ] 用媒体查询练习响应式设计
+### 🎯 <strong>这一小时内可以完成的事</strong>
+- [ ] 完成课后测验并复习 CSS 基础知识
+- [ ] 为 HTML 页面设置字体、颜色和间距
+- [ ] 使用 Flexbox 或 Grid 创建简单布局
+- [ ] 尝试使用 CSS 过渡实现平滑效果
+- [ ] 使用媒体查询练习响应式设计
 
-### 📅 **你的 CSS 一周学习计划**
-- [ ] 富有创意地完成生态瓶样式作业
-- [ ] 通过建立照片图库布局掌握 CSS 网格
-- [ ] 学习 CSS 动画，让设计更生动
+### 📅 **一周 CSS 探索之旅**
+- [ ] 发挥创意，完成生态瓶样式设计作业
+- [ ] 通过构建照片墙布局掌握 CSS Grid
+- [ ] 学习 CSS 动画，让你的设计栩栩如生
 - [ ] 探索 Sass 或 Less 等 CSS 预处理器
-- [ ] 学习设计原则并应用到 CSS 中
-- [ ] 分析并复刻你在网上发现的有趣设计
+- [ ] 学习设计原则，并将其应用于 CSS
+- [ ] 分析并重现你在网上发现的有趣设计
 
-### 🌟 **你的 CSS 一个月设计精通计划**
-- [ ] 构建完整响应式网站设计系统
-- [ ] 学习 CSS-in-JS 或类似 Tailwind 的实用优先框架
-- [ ] 为开源项目贡献 CSS 优化
-- [ ] 掌握高级 CSS 概念，如自定义属性和封装内容
-- [ ] 创建可重用组件库，编写模块化 CSS
-- [ ] 指导他人学习 CSS，分享设计知识
+### 🌟 <strong>一个月掌握设计</strong>
+- [ ] 构建一套完整的响应式网站设计系统
+- [ ] 学习 CSS-in-JS 或 Tailwind 等实用优先框架
+- [ ] 通过改进 CSS 为开源项目做贡献
+- [ ] 掌握 CSS 自定义属性和容器等高级 CSS 概念
+- [ ] 使用模块化 CSS 创建可复用的组件库
+- [ ] 指导其他 CSS 学习者并分享设计知识
 
-## 🎯 你的 CSS 掌握时间线
+## 🎯 CSS 精通进度规划
 
 ```mermaid
 timeline
-    title CSS 学习进度
+    title CSS Learning Progression
     
-    section 基础（10分钟）
-        文件连接：将 CSS 连接到 HTML
-                  ：理解层叠规则
-                  ：学习继承基础
+    section Foundation (10 minutes)
+        File Connection: Link CSS to HTML
+                       : Understand cascade rules
+                       : Learn inheritance basics
         
-    section 选择器（15分钟）
-        定位元素：元素选择器
-                  ：类模式
-                  ：ID 特异性
-                  ：组合器
+    section Selectors (15 minutes)
+        Targeting Elements: Element selectors
+                          : Class patterns
+                          : ID specificity
+                          : Combinators
         
-    section 盒模型（20分钟）
-        布局基础：外边距和内边距
-                  ：边框属性
-                  ：内容尺寸
-                  ：盒模型行为
+    section Box Model (20 minutes)
+        Layout Fundamentals: Margin and padding
+                           : Border properties
+                           : Content sizing
+                           : Box-sizing behavior
         
-    section 定位（25分钟）
-        元素放置：静态与相对定位
-                  ：绝对定位
-                  ：层叠顺序（z-index）
-                  ：响应式单位
+    section Positioning (25 minutes)
+        Element Placement: Static vs relative
+                         : Absolute positioning
+                         : Z-index layering
+                         : Responsive units
         
-    section 视觉设计（30分钟）
-        样式掌握：颜色与不透明度
-                  ：阴影与效果
-                  ：过渡
-                  ：变换属性
+    section Visual Design (30 minutes)
+        Styling Mastery: Colors and opacity
+                       : Shadows and effects
+                       : Transitions
+                       : Transform properties
         
-    section 响应式设计（45分钟）
-        多设备支持：媒体查询
-                   ：灵活布局
-                   ：移动优先方法
-                   ：视口优化
+    section Responsive Design (45 minutes)
+        Multi-Device Support: Media queries
+                            : Flexible layouts
+                            : Mobile-first approach
+                            : Viewport optimization
         
-    section 高级技巧（1周）
-        现代 CSS：弹性盒布局
-                 ：CSS 网格系统
-                 ：自定义属性
-                 ：动画关键帧
+    section Advanced Techniques (1 week)
+        Modern CSS: Flexbox layouts
+                  : CSS Grid systems
+                  : Custom properties
+                  : Animation keyframes
         
-    section 专业技能（1个月）
-        CSS 架构：组件模式
-                  ：可维护代码
-                  ：性能优化
-                  ：跨浏览器兼容性
+    section Professional Skills (1 month)
+        CSS Architecture: Component patterns
+                        : Maintainable code
+                        : Performance optimization
+                        : Cross-browser compatibility
 ```
-### 🛠️ 你的 CSS 工具总结
 
-完成本课后，你已经拥有：
-- **层叠理解**：样式如何继承和覆盖
-- **选择器掌握**：精准定位元素、类和 ID
-- **定位技能**：战略性元素放置和分层
-- **视觉设计**：创建玻璃效果、阴影和透明度
-- **响应式技术**：基于百分比的布局适应任何屏幕
-- **代码组织**：清晰且可维护的 CSS 结构
-- **现代实践**：使用相对单位和无障碍设计模式
+### 🛠️ CSS 工具箱总结
 
-**下一步**：你的生态瓶现在有了结构（HTML）和样式（CSS）。最后一课将添加交互功能（JavaScript）！
+完成本课后，你现在已经掌握：
+- <strong>层叠理解</strong>: 样式如何继承并相互覆盖
+- <strong>选择器掌握</strong>: 使用元素、类和 ID 精准定位
+- <strong>定位技能</strong>: 策略性地放置元素并进行分层
+- <strong>视觉设计</strong>: 创建玻璃效果、阴影和透明度
+- <strong>响应式技巧</strong>: 能够适应各种屏幕的百分比布局
+- <strong>代码组织</strong>: 整洁、易维护的 CSS 结构
+- <strong>现代实践</strong>: 使用相对单位和无障碍设计模式
+
+<strong>下一步</strong>: 现在，你的生态瓶既有结构 (HTML) 也有样式 (CSS)。最后一课将使用 JavaScript 添加交互功能!
 
 ## 作业
 
@@ -722,5 +728,5 @@ timeline
 
 <!-- CO-OP TRANSLATOR DISCLAIMER START -->
 **免责声明**：
-本文件通过 AI 翻译服务 [Co-op Translator](https://github.com/Azure/co-op-translator) 进行翻译。虽然我们力求准确，但请注意自动翻译可能包含错误或不准确之处。原始语言的原始文档应被视为权威来源。对于重要信息，建议使用专业人工翻译。对于因使用本翻译而产生的任何误解或误释，我们不承担任何责任。
+本文件由 AI 翻译服务 [Co-op Translator](https://github.com/Azure/co-op-translator) 翻译完成。尽管我们力求准确，但请注意，自动翻译可能包含错误或不准确之处。原始语言版文件应视为权威来源。对于重要信息，建议使用专业人工翻译。我们对因使用本翻译而产生的任何误解或误释不承担责任。
 <!-- CO-OP TRANSLATOR DISCLAIMER END -->

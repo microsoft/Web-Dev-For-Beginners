@@ -1,8 +1,8 @@
-# Mradi wa Kiongezi cha Kivinjari Sehemu 1: Yote Kuhusu Vivinjari
+# Mradi wa Kiendelezi cha Kivinjari Sehemu ya 1: Yote kuhusu Vivinjari
 
 ```mermaid
 journey
-    title Safari Yako ya Maendeleo ya Kiendelezi cha Kivinjari
+    title Your Browser Extension Development Journey
     section Foundation
       Understand browsers: 3: Student
       Learn extension types: 4: Student
@@ -16,24 +16,25 @@ journey
       Debug issues: 4: Student
       Polish experience: 5: Student
 ```
-![Browser sketchnote](../../../../translated_images/sw/browser.60317c9be8b7f84a.webp)
-> Sketchnote na [Wassim Chegham](https://dev.to/wassimchegham/ever-wondered-what-happens-when-you-type-in-a-url-in-an-address-bar-in-a-browser-3dob)
 
-## Mtihani wa Kabla ya Mahadhara
+![Mchoro wa kivinjari](../../../../translated_images/sw/browser.60317c9be8b7f84a.webp)
+> Mchoro wa sketchnote umetengenezwa na [Wassim Chegham](https://dev.to/wassimchegham/ever-wondered-what-happens-when-you-type-in-a-url-in-an-address-bar-in-a-browser-3dob)
 
-[Mtihani wa kabla ya mhadhara](https://ff-quizzes.netlify.app/web/quiz/23)
+## Jaribio la Kabla ya Somo
+
+[Jaribio la kabla ya somo](https://ff-quizzes.netlify.app/web/quiz/23)
 
 ### Utangulizi
 
-Viendelezi vya kivinjari ni programu ndogo ndogo zinazoboresha uzoaji wako wa wavuti. Kama vile maono ya awali ya Tim Berners-Lee ya wavuti yenye mwingiliano, viendelezi huongeza uwezo wa kivinjari zaidi ya kutazama tu hati rahisi. Kuanzia wasimamizi wa nywila wanaohifadhi akaunti zako salama hadi wachukuaji wa rangi wanaosaidia wabunifu kuchukua vivuli kamili, viendelezi hutatua changamoto za kila siku za kuvinjari.
+Viendelezi vya kivinjari ni programu ndogo zinazoboresha matumizi yako ya kuvinjari wavuti. Kama maono ya awali ya Tim Berners-Lee kuhusu wavuti shirikishi, viendelezi huongeza uwezo wa kivinjari zaidi ya kuonyesha hati tu. Kuanzia wasimamizi wa manenosiri wanaoweka akaunti zako salama hadi viteuzi vya rangi vinavyowasaidia wabunifu kupata vivuli bora kabisa, viendelezi hutatua changamoto za kila siku za kuvinjari.
 
-Kabla ya tujenge kiendelezi chako cha kwanza, hebu tuelewe jinsi vivinjari vinavyofanya kazi. Kama Alexander Graham Bell alivyohitaji kuelewa usambazaji wa sauti kabla ya kugundua simu, kujua misingi ya kivinjari kutakusaidia kuunda viendelezi vinavyoelewana kwa urahisi na mifumo ya kivinjari iliyopo.
+Kabla hatujaunda kiendelezi chako cha kwanza, hebu tuelewe jinsi vivinjari hufanya kazi. Kama vile Alexander Graham Bell alivyohitaji kuelewa uenezaji wa sauti kabla ya kuvumbua simu, kujua misingi ya vivinjari kutakusaidia kuunda viendelezi vinavyounganishwa vizuri na mifumo iliyopo ya kivinjari.
 
-Mwisho wa somo hili, utakuwa umeelewa usanifu wa kivinjari na kuanza kujenga kiendelezi chako cha kwanza.
+Kufikia mwisho wa somo hili, utakuwa umeelewa usanifu wa kivinjari na utakuwa umeanza kuunda kiendelezi chako cha kwanza.
 
 ```mermaid
 mindmap
-  root((Kompyuta muundo wa kivinjari))
+  root((Browser Architecture))
     Core Components
       Rendering Engine
       JavaScript Engine
@@ -60,20 +61,21 @@ mindmap
       Performance Monitor
       Extension Inspector
 ```
+
 ## Kuelewa Vivinjari vya Wavuti
 
-Kivinjari cha wavuti ni kimsingi mfasiri wa hati kilichosindikwa kwa ustadi. Unapoandika "google.com" kwenye upau wa anuani, kivinjari hufanya mfululizo wa operesheni ngumu - kuomba maudhui kutoka kwa seva duniani kote, kisha kusoma na kuonyesha msimbo huo katika kurasa za wavuti zinazoshirikika unazoziona.
+Kimsingi, kivinjari cha wavuti ni kitafsiri cha hati cha hali ya juu. Unapoandika "google.com" kwenye upau wa anwani, kivinjari hufanya mfululizo changamano wa shughuli - huomba maudhui kutoka kwa seva duniani kote, kisha huchanganua na kuonyesha msimbo huo kama kurasa za wavuti shirikishi unazoziona.
 
-Mchakato huu unaendana na jinsi kivinjari cha kwanza cha wavuti, WorldWideWeb, kilivyotengenezwa na Tim Berners-Lee mwaka 1990 ili kufanya hati zilizo na viungo zivukewe na watu wote.
+Mchakato huu unafanana na jinsi kivinjari cha kwanza cha wavuti, WorldWideWeb, kilivyoundwa na Tim Berners-Lee mwaka wa 1990 ili kufanya hati zenye viungo ziweze kufikiwa na kila mtu.
 
-✅ **Historia Kidogo**: Kivinjari cha kwanza kilikuwa kinaitwa 'WorldWideWeb' na kilifanywa na Sir Timothy Berners-Lee mwaka 1990.
+✅ **Historia fupi**: Kivinjari cha kwanza kiliitwa 'WorldWideWeb' na kiliundwa na Sir Timothy Berners-Lee mwaka wa 1990.
 
-![early browsers](../../../../translated_images/sw/earlybrowsers.d984b711cdf3a42d.webp)
+![vivinjari vya awali](../../../../translated_images/sw/earlybrowsers.d984b711cdf3a42d.webp)
 > Baadhi ya vivinjari vya awali, kupitia [Karen McGrane](https://www.slideshare.net/KMcGrane/week-4-ixd-history-personal-computing)
 
-### Jinsi Vivinjari Vinavyosindika Maudhui ya Wavuti
+### Jinsi Vivinjari Vinavyochakata Maudhui ya Wavuti
 
-Mchakato kati ya kuingiza URL na kuona ukurasa wa wavuti unahusisha hatua kadhaa za kuratibu zinazotokea ndani ya sekunde chache:
+Mchakato kati ya kuingiza URL na kuona ukurasa wa wavuti unahusisha hatua kadhaa zinazoratibiwa na kufanyika ndani ya sekunde chache:
 
 ```mermaid
 sequenceDiagram
@@ -83,72 +85,73 @@ sequenceDiagram
     participant DNS
     participant Server
     
-    User->>Browser: Andika URL na bonyeza Ingia
-    Browser->>Extension: Chochea tukio la beforeRequest
-    Extension->>Extension: Angalia kama URL inahitaji mabadiliko
-    Browser->>DNS: Tafuta anwani ya IP ya seva
-    DNS->>Browser: Rudisha anwani ya IP
-    Browser->>Server: Ombi la maudhui ya ukurasa wa wavuti
-    Server->>Browser: Tuma HTML, CSS, na JavaScript
-    Browser->>Extension: Chochea tukio la beforeResponse
-    Extension->>Extension: Badilisha maudhui ikiwa kuna hitaji
-    Browser->>User: Onyesha ukurasa wa wavuti kamili
-    Extension->>User: Onyesha masasisho ya UI ya ugani
+    User->>Browser: Types URL and presses Enter
+    Browser->>Extension: Trigger beforeRequest event
+    Extension->>Extension: Check if URL needs modification
+    Browser->>DNS: Looks up server IP address
+    DNS->>Browser: Returns IP address
+    Browser->>Server: Requests web page content
+    Server->>Browser: Sends HTML, CSS, and JavaScript
+    Browser->>Extension: Trigger beforeResponse event
+    Extension->>Extension: Modify content if needed
+    Browser->>User: Renders complete web page
+    Extension->>User: Show extension UI updates
 ```
-**Hapa ni kile mchakato huu unachofanikisha:**
-- **Hubadilisha** URL inayosomwa na binadamu kuwa anwani ya IP ya seva kupitia utafutaji wa DNS
+
+**Hivi ndivyo mchakato huu unavyotekeleza:**
+- **Hutafsiri** URL inayosomeka na binadamu kuwa anwani ya IP ya seva kupitia utafutaji wa DNS
 - **Huanzisha** muunganisho salama na seva ya wavuti kwa kutumia itifaki za HTTP au HTTPS
-- **Huoomba** maudhui mahususi ya ukurasa wa wavuti kutoka kwa seva
-- **Hupokea** alama za HTML, mitindo ya CSS, na msimbo wa JavaScript kutoka kwa seva
-- **Huonyesha** maudhui yote kwenye ukurasa wa wavuti unaoshirikika unaoonekanwa
+- **Huomba** maudhui mahususi ya ukurasa wa wavuti kutoka kwa seva
+- **Hupokea** alama za HTML, mitindo ya CSS na msimbo wa JavaScript kutoka kwa seva
+- **Huonyesha** maudhui yote kama ukurasa wa wavuti shirikishi unaouona
 
 ### Vipengele Vikuu vya Kivinjari
 
-Vivinjari vya kisasa vinatoa vipengele vingi ambavyo waendelezaji wa viendelezi wanaweza kutumia:
+Vivinjari vya kisasa hutoa vipengele vingi ambavyo wasanidi wa viendelezi wanaweza kutumia:
 
-| Kipengele | Kusudi | Fursa za Kiendelezi |
+| Kipengele | Kusudi | Fursa za Viendelezi |
 |---------|---------|------------------------|
-| **Menginele wa Uonyesho** | Huuonyesha HTML, CSS, na JavaScript | Ubadilishaji wa maudhui, kuingiza mitindo |
-| **Menginele wa JavaScript** | Hutekeleza msimbo wa JavaScript | Skripti maalum, mwingiliano na API |
-| **Hifadhi ya Ndani** | Kuhifadhi data kwa ndani | Mapendeleo ya mtumiaji, data iliyohifadhiwa |
-| **Jumuiya ya Mtandao** | Kushughulikia maombi ya wavuti | Ufuatiliaji wa maombi, uchambuzi wa data |
-| **Mfumo wa Usalama** | Kulinda watumiaji dhidi ya maudhui ya hatari | Kichujio cha maudhui, maboresho ya usalama |
+| **Injini ya Uonyeshaji** | Huonyesha HTML, CSS na JavaScript | Kubadilisha maudhui, kuingiza mitindo |
+| **Injini ya JavaScript** | Hutekeleza msimbo wa JavaScript | Hati maalum, mwingiliano na API |
+| **Hifadhi ya Ndani** | Huhifadhi data ndani ya kifaa | Mapendeleo ya mtumiaji, data iliyoakibishwa |
+| **Rundo la Mtandao** | Hushughulikia maombi ya wavuti | Ufuatiliaji wa maombi, uchanganuzi wa data |
+| **Muundo wa Usalama** | Hulinda watumiaji dhidi ya maudhui hasidi | Uchujaji wa maudhui, maboresho ya usalama |
 
 **Kuelewa vipengele hivi kunakusaidia:**
-- **Tambua** mahali kiendelezi chako kinaweza kuongeza thamani zaidi
-- **Chagua** API sahihi za kivinjari kwa utendaji wa kiendelezi chako
-- **Buni** viendelezi vinavyofanya kazi kwa ufanisi na mifumo ya kivinjari
-- **Hakikisha** kiendelezi chako kinafuata mbinu bora za usalama wa kivinjari
+- **Kutambua** mahali ambapo kiendelezi chako kinaweza kuongeza thamani kubwa zaidi
+- **Kuchagua** API sahihi za kivinjari kwa utendaji wa kiendelezi chako
+- **Kubuni** viendelezi vinavyofanya kazi kwa ufanisi na mifumo ya kivinjari
+- **Kuhakikisha** kiendelezi chako kinafuata mbinu bora za usalama wa kivinjari
 
-### Mawazo Kuhusu Uundaji wa Viendelezi Kwa Vivinjari Tofauti
+### Mambo ya Kuzingatia katika Utengenezaji wa Vivinjari Mbalimbali
 
-Vivinjari tofauti hutekeleza viwango kwa tofauti ndogo ndogo, kama ilivyo kwa lugha tofauti za programu zinazoweza kushughulikia algorithimu hiyo hiyo kwa njia tofauti. Chrome, Firefox, na Safari kila moja ina sifa za kipekee ambazo waendelezaji wanapaswa kuzingatia wakati wa uundaji wa kiendelezi.
+Vivinjari tofauti hutekeleza viwango kwa tofauti ndogo ndogo, sawa na jinsi lugha tofauti za programu zinavyoweza kushughulikia algoriti ileile kwa njia tofauti. Chrome, Firefox na Safari kila kimoja kina sifa za kipekee ambazo wasanidi wanapaswa kuzingatia wanapotengeneza viendelezi.
 
-> 💡 **Ushauri Mkuu**: Tumia [caniuse.com](https://www.caniuse.com) kuchunguza ni teknolojia gani za wavuti zinazoendeshwa kwenye vivinjari tofauti. Hii ni muhimu sana unapopanga vipengele vya kiendelezi chako!
+> 💡 **Dokezo Muhimu**: Tumia [caniuse.com](https://www.caniuse.com) kuangalia ni teknolojia zipi za wavuti zinazotumika katika vivinjari tofauti. Hili ni muhimu sana unapopanga vipengele vya kiendelezi chako!
 
-**Mambo yanayozingatiwa kwa uundaji wa viendelezi:**
-- **Jaribu** kiendelezi chako kwenye vivinjari vya Chrome, Firefox, na Edge
-- **Linganya** na API za viendelezi na muundo wa maelezo za vivinjari tofauti
-- **Shughulikia** sifa tofauti za ufanisi na vikwazo
-- **Toa** mbadala kwa vipengele maalum vya kivinjari ambavyo huenda havipatikani
+**Mambo muhimu ya kuzingatia unapotengeneza viendelezi:**
+- **Jaribu** kiendelezi chako kwenye vivinjari vya Chrome, Firefox na Edge
+- **Badilisha** kiendelezi kulingana na API na miundo ya manifest tofauti za vivinjari
+- **Shughulikia** tofauti za utendaji na vikwazo
+- **Toa** njia mbadala za vipengele mahususi vya kivinjari ambavyo huenda visipatikane
 
-✅ **Uchambuzi wa Takwimu**: Unaweza kubaini ni vivinjari gani watumiaji wako wanapendelea kwa kufunga vifurushi vya takwimu katika miradi yako ya maendeleo ya wavuti. Hii data inakusaidia kipaumbele ni vivinjari gani vya kuunga mkono kwanza.
+✅ **Maarifa ya Uchanganuzi**: Unaweza kubaini vivinjari vinavyopendelewa na watumiaji wako kwa kusakinisha vifurushi vya uchanganuzi katika miradi yako ya utengenezaji wa wavuti. Data hii hukusaidia kutanguliza vivinjari vya kuunga mkono kwanza.
 
 ## Kuelewa Viendelezi vya Kivinjari
 
-Viendelezi vya kivinjari hutatua changamoto za kawaida za kuvinjari kwa kuongeza utendaji moja kwa moja kwenye interface ya kivinjari. Badala ya kuhitaji programu tofauti au taratibu tata, viendelezi hutoa ufikiaji wa haraka kwa zana na vipengele.
+Viendelezi vya kivinjari hutatua changamoto za kawaida za kuvinjari wavuti kwa kuongeza utendaji moja kwa moja kwenye kiolesura cha kivinjari. Badala ya kuhitaji programu tofauti au hatua changamano za kazi, viendelezi hutoa ufikiaji wa papo hapo wa zana na vipengele.
 
-Dhana hii inaendana na namna waanzilishi wa kompyuta wa zamani kama Douglas Engelbart walivyoona kuongeza uwezo wa binadamu kwa teknolojia - viendelezi huimarisha utendaji wa msingi wa kivinjari chako.
+Dhana hii inafanana na jinsi waanzilishi wa awali wa kompyuta kama Douglas Engelbart walivyowazia kuongeza uwezo wa binadamu kwa kutumia teknolojia - viendelezi huongeza utendaji msingi wa kivinjari chako.
 
 ```mermaid
 quadrantChart
-    title Aina za Viongezi vya Vivinjari
-    x-axis Rahisi --> Ngumu
-    y-axis Matumizi Binafsi --> Vifaa vya Kitaalamu
-    quadrant-1 Vifaa vya Waendelezaji
-    quadrant-2 Suluhisho za Kampuni
-    quadrant-3 Vifaa vya Binafsi
-    quadrant-4 Programu za Uzalishaji
+    title Browser Extension Categories
+    x-axis Simple --> Complex
+    y-axis Personal Use --> Professional Tools
+    quadrant-1 Developer Tools
+    quadrant-2 Enterprise Solutions
+    quadrant-3 Personal Utilities
+    quadrant-4 Productivity Apps
     
     Ad Blockers: [0.3, 0.2]
     Password Managers: [0.7, 0.3]
@@ -159,112 +162,114 @@ quadrantChart
     Time Trackers: [0.7, 0.6]
     Screenshot Tools: [0.4, 0.4]
 ```
-**Makundi maarufu ya viendelezi na faida zao:**
-- **Zana za Ufanisi**: Wasimamizi wa kazi, programu za kuchukua maelezo, na waandishi wa muda wanaokusaidia kuwa na mpangilio
-- **Maboresho ya Usalama**: Wasimamizi wa nywila, vizuizi vya matangazo, na zana za faragha zinazolinda data yako
-- **Zana za Mwaendelezaji**: Waumbaji wa msimbo, wachukuaji rangi, na zana za urekebishaji zinazorahisisha maendeleo
-- **Maboresho ya Maudhui**: Modu za kusoma, vipakua video, na zana za picha zinaboresha uzoaji wako wa wavuti
 
-✅ **Swali la Tafakari**: Ni viendelezi vipi vya kivinjari unavyopenda? Hufanya kazi gani maalum, na unaboreshaje uzoaji wako wa wavuti?
+**Aina maarufu za viendelezi na manufaa yake:**
+- **Zana za Tija**: Wasimamizi wa kazi, programu za kuandika madokezo na vifuatiliaji vya muda vinavyokusaidia kujipanga
+- **Maboresho ya Usalama**: Wasimamizi wa manenosiri, vizuia matangazo na zana za faragha zinazolinda data yako
+- **Zana za Wasanidi**: Vipangiliaji vya msimbo, viteuzi vya rangi na zana za utatuzi zinazorahisisha utengenezaji
+- **Uboreshaji wa Maudhui**: Hali za usomaji, vipakuzi vya video na zana za picha za skrini zinazoboresha matumizi yako ya wavuti
 
-### 🔄 **Kukagua Kielelezo cha Mafunzo**
-**Kuelewa Usanifu wa Kivinjari**: Kabla ya kuhamia kwa uundaji wa kiendelezi, hakikisha unaweza:
-- ✅ Eleza jinsi vivinjari vinavyosindika maombi ya wavuti na kuonyesha maudhui
-- ✅ Tambua vipengele kuu vya usanifu wa kivinjari
-- ✅ Elewa jinsi viendelezi vinavyounganishwa na utendaji wa kivinjari
-- ✅ Tambua mfano wa usalama unaowalinda watumiaji
+✅ **Swali la Tafakari**: Ni viendelezi vipi vya kivinjari unavyovipenda zaidi? Hufanya kazi gani mahususi, na huboresha vipi matumizi yako ya kuvinjari?
 
-**Jaribio la Haraka Lawe Mwendo**: Je, unaweza kufuatilia njia kutoka kuandika URL hadi kuona ukurasa wa wavuti?
+### 🔄 **Ukaguzi wa Ufundishaji**
+**Uelewa wa Usanifu wa Kivinjari**: Kabla ya kuendelea na utengenezaji wa viendelezi, hakikisha unaweza:
+- ✅ Kueleza jinsi vivinjari vinavyochakata maombi ya wavuti na kuonyesha maudhui
+- ✅ Kutambua vipengele vikuu vya usanifu wa kivinjari
+- ✅ Kuelewa jinsi viendelezi vinavyounganishwa na utendaji wa kivinjari
+- ✅ Kutambua muundo wa usalama unaowalinda watumiaji
+
+**Jaribio Fupi la Kujipima**: Je, unaweza kufuatilia njia kuanzia kuandika URL hadi kuona ukurasa wa wavuti?
 1. **Utafutaji wa DNS** hubadilisha URL kuwa anwani ya IP
-2. **Ombi la HTTP** hupata maudhui kutoka seva
-3. **Uchambuzi** husindika HTML, CSS, na JavaScript
-4. **Uonyesho** huuonyesha ukurasa wa mwisho
-5. **Viendelezi** vinaweza kubadilisha maudhui katika hatua mbalimbali
+2. **Ombi la HTTP** hupata maudhui kutoka kwa seva
+3. **Uchanganuzi** huchakata HTML, CSS na JavaScript
+4. **Uonyeshaji** huonyesha ukurasa wa mwisho wa wavuti
+5. **Viendelezi** vinaweza kubadilisha maudhui katika hatua kadhaa
 
-## Kufunga na Kudhibiti Viendelezi
+## Kusakinisha na Kusimamia Viendelezi
 
-Kuelewa mchakato wa usakinishaji wa kiendelezi hukusaidia kutarajia uzoaji wa mtumiaji wakati watu wanaposakinisha kiendelezi chako. Mchakato wa usakinishaji umeboreshwa kwa vivinjari vya kisasa, na tofauti ndogo ndogo katika muundo wa interface.
+Kuelewa mchakato wa usakinishaji wa viendelezi hukusaidia kutarajia matumizi ambayo watu watapata wanaposakinisha kiendelezi chako. Mchakato wa usakinishaji umesanifishwa katika vivinjari vya kisasa, huku kukiwa na tofauti ndogo katika muundo wa kiolesura.
 
-![screenshot of the Edge browser showing the open edge://extensions page and open settings menu](../../../../translated_images/sw/install-on-edge.d68781acaf0b3d3d.webp)
+![picha ya skrini ya kivinjari cha Edge inayoonyesha ukurasa wa edge://extensions uliofunguliwa na menyu ya mipangilio iliyo wazi](../../../../translated_images/sw/install-on-edge.d68781acaf0b3d3d.webp)
 
-> **Muhimu**: Hakikisha umeamilisha mode ya mwendelezaji na kuruhusu viendelezi kutoka maduka mengine wakati unajaribu viendelezi vyako binafsi.
+> **Muhimu**: Hakikisha umewasha hali ya msanidi na uruhusu viendelezi kutoka kwenye maduka mengine unapojaribu viendelezi vyako.
 
-### Mchakato wa Usakinishaji wa Kiendelezi wa Maendeleo
+### Mchakato wa Kusakinisha Kiendelezi cha Utengenezaji
 
-Unapokuwa ukitengeneza na kujaribu viendelezi vyako, fuata mtiririko huu:
+Unapotengeneza na kujaribu viendelezi vyako mwenyewe, fuata utaratibu huu:
 
 ```mermaid
 flowchart TD
-    A[Andika Msimbo] --> B[Jenga Kiendelezi]
-    B --> C{Usakinishaji wa Kwanza?}
-    C -->|Ndiyo| D[Pakia Bila Kukunjwa]
-    C -->|Hapana| E[Rejesha Kiendelezi]
-    D --> F[Jaribu Ufanisi]
+    A[Write Code] --> B[Build Extension]
+    B --> C{First Install?}
+    C -->|Yes| D[Load Unpacked]
+    C -->|No| E[Reload Extension]
+    D --> F[Test Functionality]
     E --> F
-    F --> G{Inafanya Kazi Sawasawa?}
-    G -->|Hapana| H[Tatua Masuala]
-    G -->|Ndiyo| I[Tayari kwa Watumiaji]
+    F --> G{Working Correctly?}
+    G -->|No| H[Debug Issues]
+    G -->|Yes| I[Ready for Users]
     H --> A
-    I --> J[Chapisha Duka]
+    I --> J[Publish to Store]
     
     style A fill:#e1f5fe
     style F fill:#e8f5e8
     style I fill:#f3e5f5
     style J fill:#fff3e0
 ```
+
 ```bash
-# Hatua ya 1: Jenga kifungu chako cha kuongeza kazi
+# Step 1: Build your extension
 npm run build
 ```
 
-**Kile amri hii inachofanikisha:**
-- **Inakusanya** msimbo wako wa chanzo kuwa faili zinazoweza kutumiwa na kivinjari
-- **Inachanganya** moduli za JavaScript katika vifurushi vilivyobinafsishwa
-- **Inatengeneza** faili za mwisho za kiendelezi kwenye folda ya `/dist`
-- **Inatayarisha** kiendelezi chako kwa ajili ya usakinishaji na majaribio
+**Amri hii hutekeleza yafuatayo:**
+- **Hukusanya** msimbo wako chanzo kuwa faili zinazoweza kutumiwa na kivinjari
+- **Hufungasha** moduli za JavaScript katika vifurushi vilivyoboreshwa
+- **Huzalisha** faili za mwisho za kiendelezi kwenye folda ya `/dist`
+- **Hutayarisha** kiendelezi chako kwa ajili ya kusakinisha na kujaribu
 
-**Hatua ya 2: Nenda kwa Viendelezi vya Kivinjari**
-1. **Fungua** ukurasa wa usimamizi wa viendelezi wa kivinjari chako
-2. **Bofya** kitufe cha "Mipangilio na zaidi" (ikoni ya `...`) juu kulia
-3. **Chagua** "Viendelezi" kwenye menyu inayoshuka
+**Hatua ya 2: Nenda kwenye Viendelezi vya Kivinjari**
+1. **Fungua** ukurasa wa usimamizi wa viendelezi vya kivinjari chako
+2. **Bofya** kitufe cha "Mipangilio na zaidi" (ikoni ya `...`) upande wa juu kulia
+3. **Chagua** "Viendelezi" kwenye menyu kunjuzi
 
 **Hatua ya 3: Pakia Kiendelezi Chako**
-- **Kwa usakinishaji mpya**: Chagua `load unpacked` na chagua folda yako ya `/dist`
-- **Kwa masasisho**: Bofya `reload` karibu na kiendelezi kilichosakinishwa tayari
-- **Kwa majaribio**: Washa "Developer mode" ili kupata vipengele vya ziada vya urekebishaji makosa
+- **Kwa usakinishaji mpya**: Chagua `load unpacked` na uchague folda yako ya `/dist`
+- **Kwa masasisho**: Bofya `reload` karibu na kiendelezi chako ambacho tayari kimesakinishwa
+- **Kwa majaribio**: Washa "Hali ya msanidi" ili kupata vipengele zaidi vya utatuzi
 
-### Usakinishaji wa Kiendelezi cha Uzalishaji
+### Usakinishaji wa Kiendelezi cha Matumizi Halisi
 
-> ✅ **Kumbuka**: Maelekezo haya ya maendeleo ni kwa viendelezi unavyoviunda mwenyewe. Kusakinisha viendelezi vilivyochapishwa, tembelea maduka rasmi ya viendelezi vya kivinjari kama [Microsoft Edge Add-ons store](https://microsoftedge.microsoft.com/addons/Microsoft-Edge-Extensions-Home).
+> ✅ **Kumbuka**: Maelekezo haya ya utengenezaji ni mahususi kwa viendelezi unavyojijengea. Ili kusakinisha viendelezi vilivyochapishwa, tembelea maduka rasmi ya viendelezi vya kivinjari kama vile [duka la Viongezi vya Microsoft Edge](https://microsoftedge.microsoft.com/addons/Microsoft-Edge-Extensions-Home).
 
 **Kuelewa tofauti:**
-- **Usakinishaji wa maendeleo** hukuwezesha kujaribu viendelezi visivyohamasishwa wakati wa maendeleo
-- **Usakinishaji wa maduka** hutoa viendelezi vilivyoidhinishwa, vilivyochapishwa na masasisho ya moja kwa moja
-- **Sideloading** huruhusu usakinishaji wa viendelezi kutoka nje ya maduka rasmi (inahitaji mode ya mwendelezaji)
+- **Usakinishaji wa utengenezaji** hukuwezesha kujaribu viendelezi ambavyo havijachapishwa wakati wa utengenezaji
+- **Usakinishaji wa dukani** hutoa viendelezi vilivyochapishwa na kukaguliwa, vyenye masasisho ya kiotomatiki
+- **Usakinishaji kutoka nje ya duka rasmi** huruhusu kusakinisha viendelezi kutoka nje ya maduka rasmi (unahitaji hali ya msanidi)
 
-## Kujenga Kiendelezi Chako cha Athari ya Kaboni
+## Kuunda Kiendelezi Chako cha Alama ya Kaboni
 
-Tutaunda kiendelezi cha kivinjari kinachoonyesha athari ya kaboni ya matumizi ya nishati ya eneo lako. Mradi huu unaonyesha dhana za msingi za uundaji wa viendelezi wakati unaunda zana yenye maana ya uelewa wa mazingira.
+Tutaunda kiendelezi cha kivinjari kinachoonyesha alama ya kaboni ya matumizi ya nishati katika eneo lako. Mradi huu unaonyesha dhana muhimu za utengenezaji wa viendelezi huku ukitengeneza zana ya vitendo ya kuongeza uelewa wa mazingira.
 
-Njia hii inafuata kanuni ya "kujifunza kwa kufanya" ambayo imeonyesha ufanisi tangu nadharia za elimu za John Dewey - kuchanganya ujuzi wa kiufundi na matumizi halisi ya maisha.
+Mbinu hii inafuata kanuni ya "kujifunza kwa vitendo" ambayo imethibitisha ufanisi tangu nadharia za elimu za John Dewey - kuunganisha ujuzi wa kiufundi na matumizi yenye maana katika ulimwengu halisi.
 
 ### Mahitaji ya Mradi
 
-Kabla ya kuanza maendeleo, hebu tukusanye rasilimali na utegemezi unaohitajika:
+Kabla ya kuanza utengenezaji, hebu tukusanye rasilimali na vitegemezi vinavyohitajika:
 
-**Ufikiaji wa API Unahitajika:**
-- **[API ya CO2 Signal key](https://www.co2signal.com/)**: Ingiza anuani yako ya barua pepe kupokea kiapi chako cha bure
-- **[Msimbo wa Mkoa](http://api.electricitymap.org/v3/zones)**: Tafuta msimbo wa mkoa wako kwa kutumia [Electricity Map](https://www.electricitymap.org/map) (kwa mfano, Boston hutumia 'US-NEISO')
+**Chanzo cha data (bila malipo, hakuna ufunguo wa API unaohitajika):**
+- **[API ya Ukali wa Kaboni](https://carbon-intensity.github.io/api-definitions/)**: Inaendeshwa na Mwendeshaji wa Kitaifa wa Mfumo wa Nishati wa Uingereza (NESO). Huripoti kiasi cha CO₂ kinachozalishwa na umeme katika kila eneo, na husasishwa kila baada ya nusu saa. Hakuna haja ya kujisajili.
+- **Eneo la msimbo wa posta wa Uingereza**: Sehemu ya kwanza ya msimbo wa posta, kwa mfano `SW1A`, `RG41` au `TF8`. API hii inahusu Uingereza Kuu pekee (Uingereza, Scotland na Wales, si Ireland Kaskazini), kwa hivyo ikiwa unaishi kwingineko, tumia mojawapo ya mifano hii.
 
-**Zana za Maendeleo:**
-- **[Node.js na NPM](https://www.npmjs.com)**: Zana za usimamizi wa vifurushi kwa kusakinisha utegemezi wa mradi
-- **[Msimbo wa kuanzia](../../../../5-browser-extension/start)**: Pakua folda `start` kuanza maendeleo
+**Zana za Utengenezaji:**
+- **[Node.js na npm](https://nodejs.org/en/download)**: Sakinisha Node.js ili upate npm, zana inayosakinisha vitegemezi vya mradi huu.
+- **[Msimbo wa kuanzia](../../../../5-browser-extension/start)**: Pakua folda ya `start` ili uanze utengenezaji
 
-✅ **Jifunze Zaidi**: Boresha ujuzi wako wa usimamizi wa vifurushi kwa kutumia [moduli kamili ya Kujifunza](https://docs.microsoft.com/learn/modules/create-nodejs-project-dependencies/?WT.mc_id=academic-77807-sagibbon)
+✅ **Jifunze Zaidi**: Boresha ujuzi wako wa usimamizi wa vifurushi kwa kutumia [moduli hii ya kina ya Learn](https://learn.microsoft.com/training/modules/create-nodejs-project-dependencies/?WT.mc_id=academic-77807-sagibbon)
 
 ### Kuelewa Muundo wa Mradi
 
-Kuelewa muundo wa mradi kunasaidia kupanga kazi za maendeleo kwa ufanisi. Kama vile Maktaba ya Alexandria ilivyopangwa kwa urahisi wa upatikanaji maarifa, msingi wa msimbo ulio pangiliwa vizuri hufanya maendeleo kuwa rahisi:
+Kuelewa muundo wa mradi husaidia kupanga kazi ya utengenezaji kwa ufanisi. Kama vile Maktaba ya Alexandria ilivyopangwa ili kuwezesha upatikanaji rahisi wa maarifa, msingi wa msimbo uliopangwa vizuri hurahisisha zaidi utengenezaji:
 
 ```
 project-root/
@@ -279,36 +284,36 @@ project-root/
 └── webpack.config.js        # Build configuration
 ```
 
-**Kuvunja kile kila faili hufanikisha:**
-- **`manifest.json`**: **Hufafanua** metadata ya kiendelezi, ruhusa, na njia za kuingia
-- **`index.html`**: **Hutengeneza** interface ya mtumiaji inayoonekana wakati watumiaji wanabofya kiendelezi chako
-- **`background.js`**: **Hushughulikia** kazi za nyuma na wasikilizaji wa matukio ya kivinjari
-- **`main.js`**: **Inayo** msimbo wa mwisho wa JavaScript baada ya mchakato wa kujenga
-- **`src/index.js`**: **Nyumba** ya msimbo wako mkuu wa maendeleo unaokusanywa katika `main.js`
+**Kufafanua kazi ya kila faili:**
+- **`manifest.json`**: **Hufafanua** metadata ya kiendelezi, ruhusa na sehemu za kuanzia
+- **`index.html`**: **Huunda** kiolesura cha mtumiaji kinachoonekana watumiaji wanapobofya kiendelezi chako
+- **`background.js`**: **Hushughulikia** kazi za usuli na visikilizaji vya matukio ya kivinjari
+- **`main.js`**: **Ina** JavaScript ya mwisho iliyofungashwa baada ya mchakato wa ujenzi
+- **`src/index.js`**: **Huhifadhi** msimbo wako mkuu wa utengenezaji unaokusanywa kuwa `main.js`
 
-> 💡 **Ushauri wa Mpangilio**: Hifadhi kitufe chako cha API na msimbo wa mkoa katika noti salama kwa urahisi wa marejeleo wakati wa maendeleo. Utahitaji thamani hizi kujaribu utendaji wa kiendelezi chako.
+> 💡 **Dokezo la Mpangilio**: Chagua eneo la msimbo wa posta utakalojaribu, kama vile `SW1A`, na uliweke karibu. Utaliandika kwenye kiendelezi chako ili kuthibitisha kuwa kinafanya kazi.
 
-✅ **Kumbuka Usalama**: Kamwe usiweka taarifa za API au nyaraka nyeti kwenye hifadhi yako ya msimbo. Tutakuonyesha jinsi ya kuzisimamia kwa usalama katika hatua zinazofuata.
+✅ **Dokezo la Usalama**: API hii iko wazi, kwa hivyo huhitaji ufunguo. API nyingi zinahitaji ufunguo. Zinapouhitaji, usiweke kamwe funguo za API au taarifa nyingine za uthibitishaji kwenye hazina yako ya msimbo.
 
-## Kuunda Interface ya Kiendelezi
+## Kuunda Kiolesura cha Kiendelezi
 
-Sasa tutajenga vipengele vya interface ya mtumiaji. Kiendelezi kinatumia njia ya skrini mbili: skrini ya usanidi kwa usanidi wa awali na skrini ya matokeo kwa maonyesho ya data.
+Sasa tutajenga vipengele vya kiolesura cha mtumiaji. Kiendelezi kinatumia mbinu ya skrini mbili: skrini ya usanidi wa awali na skrini ya matokeo ya kuonyesha data.
 
-Hii inafuata kanuni ya kufunua hatua kwa hatua inayotumika katika ubunifu wa interface tangu enzi za kwanza za kompyuta - kufunua taarifa na chaguzi mfululizo kwa mantiki ili kuepuka kuzidi mtumiaji.
+Hii inafuata kanuni ya ufichuaji wa hatua kwa hatua iliyotumika katika usanifu wa violesura tangu enzi za mwanzo za kompyuta - kuonyesha taarifa na chaguo kwa mfuatano wenye mantiki ili kuepuka kuwalemea watumiaji.
 
-### Muhtasari wa Maoni ya Kiendelezi
+### Muhtasari wa Mionekano ya Kiendelezi
 
-**Muonekano wa Usanidi** - usanidi kwa mtumiaji mara ya kwanza:
-![screenshot of the completed extension open in a browser, displaying a form with inputs for region name and API key.](../../../../translated_images/sw/1.b6da8c1394b07491.webp)
+**Mwonekano wa Usanidi** - Mipangilio ya mtumiaji anayetumia kwa mara ya kwanza:
+![picha ya skrini ya kiendelezi kilichokamilika, inayoonyesha fomu yenye sehemu ya kuingiza eneo la msimbo wa posta wa Uingereza.](../../../../translated_images/sw/1.b6da8c1394b07491.webp)
 
-**Muonekano wa Matokeo** - maonyesho ya data ya athari ya kaboni:
-![screenshot of the completed extension displaying values for carbon usage and fossil fuel percentage for the US-NEISO region.](../../../../translated_images/sw/2.1dae52ff08042246.webp)
+**Mwonekano wa Matokeo** - Onyesho la data ya alama ya kaboni:
+![picha ya skrini ya kiendelezi kilichokamilika inayoonyesha thamani za matumizi ya kaboni na asilimia ya mafuta ya kisukuku kwa eneo la London (SW1A).](../../../../translated_images/sw/2.1dae52ff08042246.webp)
 
-### Kujenga Fomu ya Usanidi
+### Kuunda Fomu ya Usanidi
 
-Fomu ya usanidi hukusanya data ya usanidi wa mtumiaji wakati wa matumizi ya kwanza. Baada ya kusanidiwa, taarifa hii huhifadhiwa kwenye hifadhi ya kivinjari kwa vipindi vijavyo.
+Fomu ya usanidi hukusanya data ya mipangilio ya mtumiaji wakati wa matumizi ya kwanza. Baada ya kusanidiwa, maelezo haya huhifadhiwa kwenye hifadhi ya kivinjari kwa matumizi katika vipindi vijavyo.
 
-Katika faili `/dist/index.html`, ongeza muundo huu wa fomu:
+Kwenye faili ya `/dist/index.html`, ongeza muundo huu wa fomu:
 
 ```html
 <form class="form-data" autocomplete="on">
@@ -316,27 +321,24 @@ Katika faili `/dist/index.html`, ongeza muundo huu wa fomu:
         <h2>New? Add your Information</h2>
     </div>
     <div>
-        <label for="region">Region Name</label>
-        <input type="text" id="region" required class="region-name" />
-    </div>
-    <div>
-        <label for="api">Your API Key from tmrow</label>
-        <input type="text" id="api" required class="api-key" />
+        <label for="region">UK postcode area</label>
+        <input type="text" id="region" required class="region-name" placeholder="SW1A" />
     </div>
     <button class="search-btn">Submit</button>
 </form>
 ```
 
-**Hii fomu inafanya yafuatayo:**
-- **Inaunda** muundo wa fomu wa maana na lebo na ushirikiano sahihi wa pembejeo
-- **Inawezesha** kazi ya kujaza kiotomatiki ya kivinjari kwa uzoaji bora wa mtumiaji
-- **Inahitaji** sehemu zote mbili kujazwa kabla ya kuwasilisha kwa kutumia sifa ya `required`
-- **Inapanga** pembejeo kwa majina ya darasa yaliyoelezea kwa urahisi wa mtindo na kulenga JavaScript
-- **Inatoa** maelekezo wazi kwa watumiaji wanaounda kiendelezi kwa mara ya kwanza
+**Hivi ndivyo fomu hii inavyotekeleza:**
+- **Huunda** muundo wa fomu wa kisemantiki wenye lebo sahihi na uhusishaji wa sehemu za kuingiza
+- **Huwezesha** utendaji wa kujaza kiotomatiki wa kivinjari ili kuboresha matumizi ya mtumiaji
+- **Huhitaji** sehemu ijazwe kabla ya kuwasilisha kwa kutumia sifa ya `required`
+- **Huonyesha** thamani ya mfano kwa kutumia sifa ya `placeholder`
+- **Hupanga** sehemu za kuingiza kwa majina ya madarasa yenye maelezo ili kurahisisha uwekaji wa mitindo na ulengaji wa JavaScript
+- **Hutoa** maelekezo yaliyo wazi kwa watumiaji wanaosanidi kiendelezi kwa mara ya kwanza
 
-### Kujenga Onyesho la Matokeo
+### Kuunda Onyesho la Matokeo
 
-Ifuatayo, tengeneza eneo la matokeo litakaloonyesha data ya athari ya kaboni. Ongeza HTML hii chini ya fomu:
+Kisha, unda eneo la matokeo litakaloonyesha data ya alama ya kaboni. Ongeza HTML hii chini ya fomu:
 
 ```html
 <div class="result">
@@ -352,195 +354,197 @@ Ifuatayo, tengeneza eneo la matokeo litakaloonyesha data ya athari ya kaboni. On
 </div>
 ```
 
-**Muhtasari wa kile muundo huu unatoa:**
-- **`loading`**: **Inaonyesha** ujumbe wa kupakia wakati data za API zinapopatikana
-- **`errors`**: **Inaonyesha** ujumbe wa makosa ikiwa simu za API zinashindwa au data si sahihi
-- **`data`**: **Inahifadhi** data mbichi kwa madhumuni ya urekebishaji makosa wakati wa maendeleo
-- **`result-container`**: **Inaonyesha** taarifa zilizopangwa za athari ya kaboni kwa watumiaji
-- **`clear-btn`**: **Inaruhusu** watumiaji kubadilisha mkoa wao na kusanidi kiendelezi upya
+**Kufafanua kile ambacho muundo huu hutoa:**
+- **`loading`**: **Huonyesha** ujumbe wa kupakia wakati data ya API inapopatikana
+- **`errors`**: **Huonyesha** ujumbe wa hitilafu ikiwa maombi ya API yatashindwa au data si sahihi
+- **`data`**: **Huhifadhi** data ghafi kwa madhumuni ya utatuzi wakati wa utengenezaji
+- **`result-container`**: **Huwasilisha** taarifa zilizopangwa za alama ya kaboni kwa watumiaji
+- **`clear-btn`**: **Huwaruhusu** watumiaji kubadilisha eneo lao na kusanidi upya kiendelezi
 
-### Kuanzisha Mchakato wa Kujenga
+### Kuweka Mchakato wa Ujenzi
 
-Sasa tuwe tukisakinisha utegemezi wa mradi na kujaribu mchakato wa kujenga:
+Sasa hebu tusakinishe vitegemezi vya mradi na tujaribu mchakato wa ujenzi:
 
 ```bash
 npm install
 ```
 
-**Mchakato huu wa usakinishaji unafanikisha:**
-- **Inapakua** Webpack na utegemezi mwingine wa maendeleo ulioratibiwa kwenye `package.json`
-- **Inapanga** zana ya kujenga kwa kukusanya JavaScript ya kisasa
-- **Inatayarisha** mazingira ya maendeleo kwa ujenzi na majaribio ya kiendelezi
-- **Inawezesha** kuchanganya msimbo, kuboresha, na sifa za kuendana na vivinjari tofauti
+**Mchakato huu wa usakinishaji hutekeleza yafuatayo:**
+- **Hupakua** Webpack na vitegemezi vingine vya utengenezaji vilivyobainishwa kwenye `package.json`
+- **Husanidi** mnyororo wa zana za ujenzi kwa ajili ya kukusanya JavaScript ya kisasa
+- **Hutayarisha** mazingira ya utengenezaji kwa ajili ya kujenga na kujaribu viendelezi
+- **Huwwzesha** ufungashaji wa msimbo, uboreshaji na vipengele vya uoanifu wa vivinjari mbalimbali
 
-> 💡 **Uelewa wa Mchakato wa Kujenga**: Webpack huchanganya msimbo wako wa chanzo kutoka `/src/index.js` na kuuleta ndani ya `/dist/main.js`. Mchakato huu huimarisha msimbo wako kwa ajili ya uzalishaji na kuhakikisha ulinganifu na vivinjari.
+> 💡 **Maarifa kuhusu Mchakato wa Ujenzi**: Webpack huunganisha msimbo wako wa chanzo kutoka `/src/index.js` hadi `/dist/main.js`. Mchakato huu huboresha msimbo wako kwa ajili ya uzalishaji na kuhakikisha kuwa unaoana na vivinjari.
 
-### Kuandika Jaribio la Maendeleo Yako
+### Kupima Maendeleo Yako
 
-Katika hatua hii, unaweza kujaribu kiendelezi chako:
-1. **Endesha** amri ya kujenga kuunda msimbo wako
-2. **Pakia** ugani kwenye kivinjari chako ukitumia hali ya msanidi programu
-3. **Thibitisha** kwamba fomu inaonyesha vizuri na inaonekana ya kitaalamu
-4. **Kagua** kwamba vipengele vyote vya fomu vimepangiliwa kwa usahihi na vinafanya kazi
+Kwa wakati huu, unaweza kujaribu kiendelezi chako:
 
-**Umefanikisha:**
-- **Umejenga** muundo wa msingi wa HTML kwa ugani wako
-- **Umetengeneza** vipindi vya usanidi na matokeo vyenye alama sahihi za semantiki
-- **Umeanzisha** mtiririko wa kazi wa maendeleo wa kisasa ukitumia zana za viwango vya sekta
-- **Umeandaa** msingi wa kuongeza utendaji wa mwingiliano wa JavaScript
+1. **Endesha** amri ya ujenzi ili kukompaili msimbo wako
+2. **Pakia** kiendelezi kwenye kivinjari chako ukitumia hali ya msanidi programu
+3. **Thibitisha** kuwa fomu inaonyeshwa ipasavyo na inaonekana ya kitaalamu
+4. **Angalia** kuwa vipengele vyote vya fomu vimepangiliwa ipasavyo na vinafanya kazi
 
-### 🔄 **Ukaguzi wa Kifaransa**
-**Maendeleo ya Maendeleo ya Ugani**: Thibitisha uelewa wako kabla ya kuendelea:
-- ✅ Unaweza kuelezea kusudi la kila faili katika muundo wa mradi?
-- ✅ Unaelewa jinsi mchakato wa kujenga unavyobadilisha msimbo wako wa chanzo?
-- ✅ Kwa nini tunatenganisha usanidi na matokeo katika sehemu tofauti za UI?
-- ✅ Jinsi gani muundo wa fomu unavyounga mkono matumizi na upatikanaji?
+**Uliyofanikiwa kutimiza:**
+- **Umeunda** muundo msingi wa HTML wa kiendelezi chako
+- **Umeunda** violesura vya usanidi na matokeo vyenye alama za kisemantiki zinazofaa
+- **Umeweka** mtiririko wa kisasa wa uundaji ukitumia zana za kiwango cha tasnia
+- **Umetayarisha** msingi wa kuongeza utendaji shirikishi wa JavaScript
 
-**Uelewa wa Mtiririko wa Maendeleo**: Sasa unapaswa kuwa na uwezo wa:
-1. **Badilisha** HTML na CSS kwa kiolesura cha ugani wako
-2. **Endesha** amri ya kujenga kuunda mabadiliko yako
-3. **Pakia upya** ugani kwenye kivinjari chako kujaribu sasisho
-4. **Rekebisha** shida ukitumia zana za msanidi programu wa kivinjari
+### 🔄 **Tathmini ya Kujifunza**
+**Maendeleo ya Uundaji wa Kiendelezi**: Thibitisha uelewa wako kabla ya kuendelea:
+- ✅ Je, unaweza kueleza madhumuni ya kila faili katika muundo wa mradi?
+- ✅ Je, unaelewa jinsi mchakato wa ujenzi unavyobadilisha msimbo wako wa chanzo?
+- ✅ Kwa nini tunatenganisha usanidi na matokeo katika sehemu tofauti za kiolesura cha mtumiaji?
+- ✅ Muundo wa fomu unasaidiaje urahisi wa matumizi na ufikivu?
 
-Umekamilisha awamu ya kwanza ya maendeleo ya ugani wa kivinjari. Kama vile ndugu Wright walihitaji kwanza kuelewa angaa kabla ya kufikia kuruka, kuelewa dhana hizi za msingi kunakuandaa kujenga vipengele ngumu vya mwingiliano katika somo lijalo.
+**Uelewa wa Mtiririko wa Uundaji**: Sasa unapaswa kuweza:
+1. **Kurekebisha** HTML na CSS za kiolesura cha kiendelezi chako
+2. **Kuendesha** amri ya ujenzi ili kukompaili mabadiliko yako
+3. **Kupakia upya** kiendelezi kwenye kivinjari chako ili kujaribu masasisho
+4. **Kutatua** matatizo ukitumia zana za msanidi programu za kivinjari
 
-## Changamoto ya GitHub Copilot Agent 🚀
+Umekamilisha awamu ya kwanza ya uundaji wa viendelezi vya kivinjari. Kama vile akina Wright walivyohitaji kwanza kuelewa kanuni za aerodinamiki kabla ya kufanikiwa kuruka, kuelewa dhana hizi za msingi kunakutayarisha kujenga vipengele shirikishi tata zaidi katika somo linalofuata.
 
-Tumia hali ya Agent kutimiza changamoto ifuatayo:
+## Changamoto ya Wakala wa GitHub Copilot 🚀
 
-**Maelezo:** Boresha ugani wa kivinjari kwa kuongezea uhalali wa fomu na vipengele vya mrejesho wa mtumiaji kuboresha uzoefu wa mtumiaji wakati wa kuingiza funguo za API na misimbo ya kanda.
+Tumia hali ya Agent kukamilisha changamoto ifuatayo:
 
-**Mwongozo:** Tengeneza kazi za kuhalalisha JavaScript zinazokagua ikiwa uwanja wa ufunguo wa API una angalau herufi 20 na ikiwa msimbo wa kanda unazingatia muundo sahihi (kama 'US-NEISO'). Ongeza mrejesho wa kuona kwa kubadilisha rangi ya mipaka ya pembejeo kuwa kijani kwa pembejeo sahihi na nyekundu kwa zisizo sahihi. Pia ongeza kipengele cha kubadilisha kuonyesha/kuficha ufunguo wa API kwa madhumuni ya usalama.
+**Maelezo:** Boresha kiendelezi cha kivinjari kwa kuongeza uthibitishaji wa fomu na vipengele vya mrejesho kwa mtumiaji ili kuboresha matumizi ya mtumiaji anapoingiza eneo la msimbo wa posta.
+
+**Maelekezo:** Unda kitendakazi cha uthibitishaji cha JavaScript kinachoangalia ikiwa sehemu ya eneo la msimbo wa posta inafanana na sehemu ya kwanza ya msimbo wa posta wa Uingereza: herufi moja au mbili, kisha tarakimu moja, ikifuatiwa na herufi au tarakimu ya hiari (kama vile 'SW1A', 'RG41' au 'TF8'). Ongeza mrejesho unaoonekana kwa kubadilisha rangi ya ukingo wa sehemu ya kuingiza data iwe kijani kwa ingizo halali na nyekundu kwa ingizo lisilo halali. Pia onyesha dokezo fupi chini ya sehemu hiyo lenye mifano ya maeneo ya misimbo ya posta.
 
 Jifunze zaidi kuhusu [hali ya agent](https://code.visualstudio.com/blogs/2025/02/24/introducing-copilot-agent-mode) hapa.
 
 ## 🚀 Changamoto
 
-Tazama duka la ugani wa kivinjari na usakinishe moja kwenye kivinjari chako. Unaweza kuchunguza faili zake kwa njia za kuvutia. Unagundua nini?
+Angalia duka la viendelezi vya kivinjari na usakinishe kiendelezi kimoja kwenye kivinjari chako. Unaweza kuchunguza faili zake kwa njia za kuvutia. Umegundua nini?
 
-## Mtihani Baada ya Taaluma
+## Jaribio la Baada ya Somo
 
-[Mtihani baada ya taaluma](https://ff-quizzes.netlify.app/web/quiz/24)
+[Jaribio la baada ya somo](https://ff-quizzes.netlify.app/web/quiz/24)
 
-## Mapitio & Kujifunza Binafsi
+## Mapitio na Kujisomea
 
-Katika somo hili ulijifunza kidogo kuhusu historia ya kivinjari cha wavuti; tumia fursa hii kujifunza jinsi wavumbuzi wa World Wide Web walivyotazamia matumizi yake kwa kusoma zaidi kuhusu historia yake. Baadhi ya tovuti zenye msaada ni:
+Katika somo hili umejifunza kidogo kuhusu historia ya kivinjari cha wavuti; tumia fursa hii kujifunza jinsi wavumbuzi wa Wavuti ya Ulimwenguni Pote walivyofikiria matumizi yake kwa kusoma zaidi kuhusu historia yake. Baadhi ya tovuti muhimu ni:
 
 [Historia ya Vivinjari vya Wavuti](https://www.mozilla.org/firefox/browsers/browser-history/)
 
-[Historia ya Wavuti](https://webfoundation.org/about/vision/history-of-the-web/)
+[Jinsi Wavuti ya Ulimwenguni Pote ilivyoanza na jinsi inavyofanya kazi](https://developer.mozilla.org/en-US/docs/Glossary/World_Wide_Web)
 
-[Mazungumzo na Tim Berners-Lee](https://www.theguardian.com/technology/2019/mar/12/tim-berners-lee-on-30-years-of-the-web-if-we-dream-a-little-we-can-get-the-web-we-want)
+[Mahojiano na Tim Berners-Lee](https://www.theguardian.com/technology/2019/mar/12/tim-berners-lee-on-30-years-of-the-web-if-we-dream-a-little-we-can-get-the-web-we-want)
 
 ### ⚡ **Unachoweza Kufanya Katika Dakika 5 Zijazo**
-- [ ] Fungua ukurasa wa ugani wa Chrome/Edge (chrome://extensions) na chunguza ulio wasakinisha
-- [ ] Tazama kichupo cha Mtandao cha DevTools cha kivinjari chako wakati wa kupakia ukurasa wa wavuti
-- [ ] Jaribu kutazama chanzo cha ukurasa (Ctrl+U) kuona muundo wa HTML
-- [ ] Kagua kipengele chochote cha ukurasa wa wavuti na badilisha CSS yake ndani ya DevTools
+- [ ] Fungua ukurasa wa viendelezi vya Chrome/Edge (chrome://extensions) na uchunguze vilivyosakinishwa
+- [ ] Angalia kichupo cha Network katika DevTools ya kivinjari chako unapopakia ukurasa wa wavuti
+- [ ] Jaribu kutazama msimbo chanzo wa ukurasa (Ctrl+U) ili kuona muundo wa HTML
+- [ ] Kagua kipengele chochote cha ukurasa wa wavuti na urekebishe CSS yake katika DevTools
 
-### 🎯 **Unachoweza Kufanikisha Saa Hii**
-- [ ] Maliza mtihani baada ya somo na kuelewa misingi ya kivinjari
-- [ ] Unda faili la msingi manifest.json kwa ugani wa kivinjari
-- [ ] Jenga ugani rahisi "Hello World" unaoonyesha popup
-- [ ] Jaribu kupakia ugani wako katika hali ya msanidi programu
-- [ ] Chunguza nyaraka za ugani wa kivinjari kwa kivinjari unacholenga
+### 🎯 **Unachoweza Kukamilisha Katika Saa Hii**
+- [ ] Kamilisha jaribio la baada ya somo na uelewe misingi ya vivinjari
+- [ ] Unda faili ya msingi ya manifest.json ya kiendelezi cha kivinjari
+- [ ] Unda kiendelezi rahisi cha "Hello World" kinachoonyesha dirisha ibukizi
+- [ ] Jaribu kupakia kiendelezi chako katika hali ya msanidi programu
+- [ ] Chunguza nyaraka za viendelezi vya kivinjari chako lengwa
 
-### 📅 **Safari Yako ya Wiki Moja ya Ugani**
-- [ ] Maliza ugani wa kivinjari unaofanya kazi na una matumizi halisi
-- [ ] Jifunze kuhusu scripts za maudhui, scripts za nyuma, na mwingiliano wa popup
-- [ ] Kuwa mtaalamu wa APIs za kivinjari kama hifadhi, tabs, na ujumbe
-- [ ] Tumia muundo wa urafiki wa mtumiaji kwa ugani wako
-- [ ] Jaribu ugani wako katika tovuti na mazingira tofauti
-- [ ] Chapisha ugani wako kwenye duka la ugani la kivinjari
+### 📅 **Safari Yako ya Wiki Moja ya Viendelezi**
+- [ ] Kamilisha kiendelezi cha kivinjari kinachofanya kazi na chenye manufaa halisi
+- [ ] Jifunze kuhusu hati za maudhui, hati za usuli na mwingiliano wa madirisha ibukizi
+- [ ] Fahamu vyema API za kivinjari kama vile hifadhi, vichupo na utumaji ujumbe
+- [ ] Buni violesura vinavyomfaa mtumiaji kwa kiendelezi chako
+- [ ] Jaribu kiendelezi chako kwenye tovuti na hali tofauti
+- [ ] Chapisha kiendelezi chako kwenye duka la viendelezi vya kivinjari
 
-### 🌟 **Maendeleo Yako ya Mwezi wa Ugani wa Kivinjari**
-- [ ] Jenga ugani nyingi zinazotatua matatizo tofauti ya watumiaji
-- [ ] Jifunze APIs za kivinjari za kiwango cha juu na mbinu bora za usalama
-- [ ] Changia miradi ya ugani wa kivinjari ya chanzo huria
-- [ ] Zaidi ya kufuzu ufanisi wa kivinjari mbali mbali na kuongeza maendeleo polepole
-- [ ] Tengeneza zana za maendeleo ya ugani na templeti kwa wengine
-- [ ] Kuwa mtaalamu wa ugani wa kivinjari anayesaidia wasanidi programu wengine
+### 🌟 **Maendeleo Yako ya Mwezi Mmoja ya Vivinjari**
+- [ ] Unda viendelezi vingi vinavyotatua matatizo tofauti ya watumiaji
+- [ ] Jifunze API za kina za kivinjari na mbinu bora za usalama
+- [ ] Changia katika miradi huria ya viendelezi vya kivinjari
+- [ ] Fahamu vyema uoanifu kati ya vivinjari na uboreshaji unaoendelea
+- [ ] Unda zana na violezo vya uundaji wa viendelezi kwa ajili ya wengine
+- [ ] Kuwa mtaalamu wa viendelezi vya kivinjari anayewasaidia wasanidi programu wengine
 
-## 🎯 Ratiba Yako ya Ujuzi wa Ugani wa Kivinjari
+## 🎯 Ratiba Yako ya Kufahamu Vyema Viendelezi vya Kivinjari
 
 ```mermaid
 timeline
-    title Maendeleo ya Kuendeleza Kiongezi cha Kivinjari
+    title Browser Extension Development Progression
     
-    section Msingi (dakika 15)
-        Browser Understanding: Muundo msingi
-                              : Mchakato wa kuonyesha
-                              : Vipengele vya kuunganishwa vya kiongezi
+    section Foundation (15 minutes)
+        Browser Understanding: Core architecture
+                              : Rendering process
+                              : Extension integration points
         
-    section Setup (dakika 20)
-        Development Environment: Muundo wa mradi
-                               : Mipangilio ya zana za kujenga
-                               : Hali ya mende wa kivinjari kwa watengenezaji
-                               : Mchakato wa kupakia kiongezi
+    section Setup (20 minutes)
+        Development Environment: Project structure
+                               : Build tools configuration
+                               : Browser developer mode
+                               : Extension loading process
         
-    section Interface Design (dakika 25)
-        User Experience: Muundo wa HTML
-                       : Ubunifu wa CSS
-                       : Uhakiki wa fomu
-                       : Ubunifu unaobadilika
+    section Interface Design (25 minutes)
+        User Experience: HTML structure
+                       : CSS styling
+                       : Form validation
+                       : Responsive design
         
-    section Core Functionality (dakika 35)
-        JavaScript Integration: Usimamizi wa matukio
-                              : Mwingiliano na API
-                              : Uhifadhi wa data
-                              : Usimamizi wa makosa
+    section Core Functionality (35 minutes)
+        JavaScript Integration: Event handling
+                              : API interactions
+                              : Data storage
+                              : Error handling
         
-    section Browser APIs (dakika 45)
-        Platform Integration: Mfumo wa ruhusa
-                            : API za uhifadhi
-                            : Usimamizi wa tabo
-                            : Menyu za muktadha
+    section Browser APIs (45 minutes)
+        Platform Integration: Permissions system
+                            : Storage APIs
+                            : Tab management
+                            : Context menus
         
-    section Advanced Features (wiki 1)
-        Professional Extensions: Skripti za nyuma
-                               : Skripti za maudhui
-                               : Ulinganifu wa vivinjari mbalimbali
-                               : Uboreshaji wa utendaji
+    section Advanced Features (1 week)
+        Professional Extensions: Background scripts
+                               : Content scripts
+                               : Cross-browser compatibility
+                               : Performance optimization
         
-    section Publishing (wiki 2)
-        Distribution: Uwasilishaji duka
-                   : Mchakato wa ukaguzi
-                   : Maoni ya watumiaji
-                   : Usimamizi wa masasisho
+    section Publishing (2 weeks)
+        Distribution: Store submission
+                   : Review process
+                   : User feedback
+                   : Update management
         
-    section Expert Level (mwezi 1)
-        Extension Ecosystem: API za hali ya juu
-                           : Mbinu bora za usalama
-                           : Vipengele vya biashara
-                           : Uunganisho wa mfumo
+    section Expert Level (1 month)
+        Extension Ecosystem: Advanced APIs
+                           : Security best practices
+                           : Enterprise features
+                           : Framework integration
 ```
-### 🛠️ Muhtasari wa Zana Zako za Maendeleo ya Ugani
+
+### 🛠️ Muhtasari wa Zana za Uundaji wa Viendelezi Vyako
 
 Baada ya kukamilisha somo hili, sasa una:
-- **Maarifa ya Muundo wa Kivinjari**: Uelewa wa injini za uchoraji, mifumo ya usalama, na muunganisho wa ugani
-- **Mazingira ya Maendeleo**: Zana za kisasa kama Webpack, NPM, na uwezo wa kuondoa hitilafu
-- **Msingi wa UI/UX**: Muundo wa HTML wa semantiki na mifumo ya kufichua hatua kwa hatua
-- **Uelewa wa Usalama**: Uelewa wa ruhusa za kivinjari na taratibu salama za maendeleo
-- **Dhana za Kivinjari Nyingine**: Maarifa ya mambo ya ulinganifu na mbinu za upimaji
-- **Muunganisho wa API**: msingi wa kufanya kazi na vyanzo vya data vya nje
-- **Mtiririko wa Kazi wa Kitaaluma**: Taratibu za viwango vya sekta za maendeleo na upimaji
+- **Maarifa ya Usanifu wa Kivinjari**: Uelewa wa injini za uwasilishaji, miundo ya usalama na ujumuishaji wa viendelezi
+- **Mazingira ya Uundaji**: Msururu wa kisasa wa zana wenye Webpack, NPM na uwezo wa kutatua hitilafu
+- **Msingi wa UI/UX**: Muundo wa HTML wa kisemantiki wenye mifumo ya ufunuaji wa hatua kwa hatua
+- **Uelewa wa Usalama**: Uelewa wa ruhusa za kivinjari na mbinu salama za uundaji
+- **Dhana za Uoanifu kati ya Vivinjari**: Maarifa kuhusu mambo ya kuzingatia katika uoanifu na mbinu za majaribio
+- **Ujumuishaji wa API**: Msingi wa kufanya kazi na vyanzo vya data vya nje
+- **Mtiririko wa Kitaalamu wa Kazi**: Taratibu za uundaji na majaribio za kiwango cha tasnia
 
-**Matumizi Halisi:** Hizi ujuzi hutumika moja kwa moja kwa:
-- **Maendeleo ya Wavuti**: Programu za kurasa moja na programu za wavuti zinazoendelea
-- **Programu za Desktop**: Electron na programu za desktop zinazotegemea wavuti
-- **Maendeleo ya Simu**: Programu mseto na suluhisho za simu za wavuti
-- **Zana za Shirika**: Programu za uzalishaji wa ndani na otomatiki ya mtiririko wa kazi
-- **Chanzo Huria**: Kuchangia miradi ya ugani wa kivinjari na viwango vya wavuti
+**Matumizi Halisi**: Ujuzi huu unatumika moja kwa moja katika:
+- **Uundaji wa Wavuti**: Programu za ukurasa mmoja na programu za wavuti zinazoendelea
+- **Programu za Kompyuta**: Programu za Electron na programu za kompyuta za mezani za wavuti
+- **Uundaji wa Programu za Simu**: Programu mseto na suluhisho za simu za mkononi zinazotegemea wavuti
+- **Zana za Biashara**: Programu za ndani za kuongeza tija na uwekaji otomatiki wa mitiririko ya kazi
+- **Programu Huria**: Kuchangia katika miradi ya viendelezi vya kivinjari na viwango vya wavuti
 
-**Kiwambo Kinafuata:** Uko tayari kuongeza utendaji wa mwingiliano, kufanya kazi na APIs za kivinjari, na kuunda ugani unaotatua matatizo halisi ya watumiaji!
+**Hatua Inayofuata**: Uko tayari kuongeza utendaji shirikishi, kufanya kazi na API za kivinjari na kuunda viendelezi vinavyotatua matatizo halisi ya watumiaji!
 
-## Wajibu
+## Kazi ya Ziada 
 
-[Badilisha mtindo wa ugani wako](assignment.md)
+[Badilisha mtindo wa kiendelezi chako](assignment.md)
 
 ---
 
 <!-- CO-OP TRANSLATOR DISCLAIMER START -->
-**Kiarifu cha Msamaha**:
-Hati hii imetafsiriwa kwa kutumia huduma ya tafsiri ya AI [Co-op Translator](https://github.com/Azure/co-op-translator). Ingawa tunajitahidi kuhakikisha usahihi, tafadhali fahamu kwamba tafsiri za kiotomatiki zinaweza kuwa na makosa au upotoshaji. Hati ya awali katika lugha yake asilia inapaswa kuzingatiwa kama chanzo cha mamlaka. Kwa taarifa muhimu, tafsiri ya kitaalamu ya binadamu inashauriwa. Hatuna wajibu wowote kwa kutoelewana au tafsiri potofu zinazotokana na matumizi ya tafsiri hii.
+**Kionyozo**:
+Hati hii imetafsiriwa kwa kutumia huduma ya tafsiri ya AI [Co-op Translator](https://github.com/Azure/co-op-translator). Ingawa tunajitahidi kupata usahihi, tafadhali fahamu kwamba tafsiri za kiotomatiki zinaweza kuwa na makosa au upungufu wa usahihi. Hati ya asili katika lugha yake halisi inapaswa kuchukuliwa kama chanzo cha mamlaka. Kwa taarifa muhimu, tafsiri ya kitaalamu inayofanywa na binadamu inapendekezwa. Hatutojibu kwa kuelewa vibaya au tafsiri potofu zinazotokea kutokana na matumizi ya tafsiri hii.
 <!-- CO-OP TRANSLATOR DISCLAIMER END -->

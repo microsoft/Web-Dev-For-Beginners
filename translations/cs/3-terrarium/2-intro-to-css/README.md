@@ -1,132 +1,134 @@
-# Terrárium Projekt Část 2: Úvod do CSS
+# Projekt terária, část 2: Úvod do CSS
 
 ```mermaid
 journey
-    title Vaše cesta za stylováním CSS
-    section Základy
-      Propojit CSS soubor: 3: Student
-      Pochopit kaskádu: 4: Student
-      Naučit se dědičnost: 4: Student
-    section Selektory
-      Cílení na elementy: 4: Student
-      Vzory tříd: 5: Student
-      Specifičnost ID: 5: Student
-    section Rozvržení
-      Pozicovat prvky: 4: Student
-      Vytvářet kontejnery: 5: Student
-      Postavit terárium: 5: Student
-    section Dokončení
-      Přidat vizuální efekty: 5: Student
-      Responzivní design: 5: Student
-      Skleněné odrazy: 5: Student
+    title Your CSS Styling Journey
+    section Foundation
+      Link CSS file: 3: Student
+      Understand cascade: 4: Student
+      Learn inheritance: 4: Student
+    section Selectors
+      Element targeting: 4: Student
+      Class patterns: 5: Student
+      ID specificity: 5: Student
+    section Layout
+      Position elements: 4: Student
+      Create containers: 5: Student
+      Build terrarium: 5: Student
+    section Polish
+      Add visual effects: 5: Student
+      Responsive design: 5: Student
+      Glass reflections: 5: Student
 ```
+
 ![Úvod do CSS](../../../../translated_images/cs/webdev101-css.3f7af5991bf53a20.webp)
 > Sketchnote od [Tomomi Imura](https://twitter.com/girlie_mac)
 
-Vzpomínáte si, jak vaše HTML terrárium vypadalo docela základně? CSS je místo, kde přeměníme tu obyčejnou strukturu v něco vizuálně přitažlivého.
+Pamatujete, jak vaše terárium v HTML vypadalo poněkud jednoduše? Právě pomocí CSS proměníme tuto strohou strukturu v něco vizuálně přitažlivého.
 
-Pokud je HTML jako stavba rámu domu, pak CSS je vše, co z něj dělá domov – barvy na stěnách, rozmístění nábytku, osvětlení a jak místnosti spolu plynule navazují. Zamyslete se, jak se Palác ve Versailles začal jako jednoduchý lovecký zámeček, ale pečlivá pozornost k dekoraci a uspořádání ho proměnila v jednu z nejvýznamnějších budov světa.
+Pokud je HTML jako stavba rámu domu, pak CSS představuje vše, díky čemu působí jako domov – barvy nátěrů, rozmístění nábytku, osvětlení i propojení místností. Představte si, jak Versailleský palác začínal jako jednoduchý lovecký zámeček, ale pečlivá pozornost věnovaná výzdobě a uspořádání z něj udělala jednu z nejvelkolepějších budov na světě.
 
-Dnes proměníme vaše terrárium z funkčního na uhlazené. Naučíte se, jak přesně umisťovat prvky, jak vytvořit rozvržení reagující na různé velikosti obrazovky a vytvořit vizuální přitažlivost, která weby činí poutavými.
+Dnes proměníme vaše terárium z funkčního na propracované. Naučíte se přesně umisťovat prvky, přizpůsobovat rozvržení různým velikostem obrazovek a vytvářet vizuálně poutavé webové stránky.
 
-Na konci této lekce uvidíte, jak strategický CSS styling může dramaticky zlepšit váš projekt. Přidejme vašemu terráriu trochu stylu.
+Na konci této lekce uvidíte, jak může promyšlené stylování pomocí CSS výrazně vylepšit váš projekt. Pojďme vašemu teráriu dodat styl.
 
 ```mermaid
 mindmap
-  root((Základy CSS))
+  root((CSS Fundamentals))
     Cascade
-      Pravidla specifičnosti
-      Dědičnost
-      Pořadí priority
-      Řešení konfliktů
+      Specificity Rules
+      Inheritance
+      Priority Order
+      Conflict Resolution
     Selectors
-      Elementové značky
-      Třídy (.class)
-      ID (#id)
-      Kombinátory
+      Element Tags
+      Classes (.class)
+      IDs (#id)
+      Combinators
     Box Model
-      Okraje
-      Ohraničení
-      Výplň
-      Obsah
+      Margin
+      Border
+      Padding
+      Content
     Layout
-      Pozicování
-      Typy zobrazení
+      Positioning
+      Display Types
       Flexbox
-      Mřížka
+      Grid
     Visual Effects
-      Barvy
-      Stíny
-      Přechody
-      Animace
+      Colors
+      Shadows
+      Transitions
+      Animations
     Responsive Design
       Media Queries
-      Flexibilní jednotky
-      Meta viewport
+      Flexible Units
+      Viewport Meta
       Mobile First
 ```
-## Přednáškový kvíz
 
-[Přednáškový kvíz](https://ff-quizzes.netlify.app/web/quiz/17)
+## Kvíz před lekcí
+
+[Kvíz před lekcí](https://ff-quizzes.netlify.app/web/quiz/17)
 
 ## Začínáme s CSS
 
-CSS je často považováno jen za „dělání věcí hezčími“, ale slouží mnohem širšímu účelu. CSS je jako být režisérem filmu – kontrolujete nejen, jak vše vypadá, ale i jak se pohybuje, reaguje na interakce a přizpůsobuje se různým situacím.
+CSS se často považuje jen za nástroj na „zkrášlování“, jeho účel je ale mnohem širší. CSS je jako režie filmu – ovlivňujete nejen to, jak vše vypadá, ale také jak se prvky pohybují, reagují na interakci a přizpůsobují různým situacím.
 
-Moderní CSS je neuvěřitelně schopné. Můžete psát kód, který automaticky upravuje rozvržení pro telefony, tablety i desktopové počítače. Můžete vytvářet plynulé animace, které vedou pozornost uživatelů tam, kde je potřeba. Výsledky mohou být opravdu působivé, když vše funguje spolu.
+Moderní CSS toho dokáže opravdu hodně. Můžete psát kód, který automaticky přizpůsobuje rozvržení telefonům, tabletům i stolním počítačům. Můžete vytvářet plynulé animace, které podle potřeby přitahují pozornost uživatelů. Když vše spolupracuje, výsledky mohou být opravdu působivé.
 
-> 💡 **Profesionální tip**: CSS se neustále vyvíjí s novými funkcemi a možnostmi. Vždy si ověřte na [CanIUse.com](https://caniuse.com) podporu prohlížečů nových CSS funkcí před jejich použitím v produkčních projektech.
+> 💡 **Tip odborníka**: CSS se neustále vyvíjí a přináší nové funkce a možnosti. Vždy si ověřte na [CanIUse.com](https://caniuse.com) podporu novějších funkcí CSS v prohlížečích, než je použijete v produkčních projektech.
 
-**Toto si v lekci osvojíte:**
-- **Vytvoříme** kompletní vizuální design vašeho terrária pomocí moderních CSS technik
-- **Prozkoumáme** základní koncepty jako kaskáda, dědičnost a CSS selektory
-- **Implementujeme** responzivní umístění a strategie rozvržení
-- **Postavíme** kontejner terrária pomocí CSS tvarů a stylování
+**V této lekci se naučíme následující:**
+- **Vytvoří** úplný vizuální návrh terária pomocí moderních technik CSS
+- **Prozkoumá** základní koncepty, jako je kaskáda, dědičnost a selektory CSS
+- **Použije** responzivní umisťování prvků a strategie rozvržení
+- **Vytvoří** kontejner terária pomocí tvarů a stylování CSS
 
-### Požadavky
+### Předpoklady
 
-Měli byste mít dokončenou HTML strukturu vašeho terrária z předchozí lekce a připravenou k stylování.
+Měli byste mít z předchozí lekce hotovou strukturu HTML svého terária a připravenou ke stylování.
 
-> 📺 **Video zdroj**: Podívejte se na tento užitečný video průvodce
+> 📺 **Videozdroj**: Podívejte se na tento užitečný videonávod
 >
-> [![CSS Basics Tutorial](https://img.youtube.com/vi/6yIdOIV9p1I/0.jpg)](https://www.youtube.com/watch?v=6yIdOIV9p1I)
+> [![Základy CSS – výukový kurz](https://img.youtube.com/vi/6yIdOIV9p1I/0.jpg)](https://www.youtube.com/watch?v=6yIdOIV9p1I)
 
 ### Nastavení souboru CSS
 
-Než začneme se stylováním, musíme propojit CSS s naším HTML. Toto propojení říká prohlížeči, kde najde instrukce pro stylování našeho terrária.
+Než začneme se stylováním, musíme propojit CSS s HTML. Toto propojení prohlížeči sdělí, kde najde pokyny ke stylování našeho terária.
 
-Ve složce vašeho terrária vytvořte nový soubor s názvem `style.css` a propojte ho v `<head>` sekci vašeho HTML dokumentu:
+Ve složce terária vytvořte nový soubor s názvem `style.css`, poté jej propojte v dokumentu HTML v části `<head>` :
 
 ```html
 <link rel="stylesheet" href="./style.css" />
 ```
 
 **Co tento kód dělá:**
-- **Vytváří** propojení mezi vaším HTML a CSS soubory
-- **Říká** prohlížeči, aby načetl a aplikoval styly ze souboru `style.css`
-- **Používá** atribut `rel="stylesheet"` pro specifikaci, že se jedná o CSS soubor
-- **Odkazuje** na cestu souboru s `href="./style.css"`
+- **Vytvoří** propojení mezi soubory HTML a CSS
+- **Řekne** prohlížeči, aby načetl a použil styly ze souboru `style.css`
+- **Používá** atribut `rel="stylesheet"` k určení, že jde o soubor CSS
+- **Odkazuje na** cestu k souboru pomocí `href="./style.css"`
 
-## Pochopení CSS kaskády
+## Jak funguje kaskáda CSS
 
-Už jste se někdy ptali, proč se CSS říká „Cascading“ Style Sheets (kaskádové styly)? Styly kaskádovitě přecházejí dolů jako vodopád a někdy si navzájem odporují.
+Přemýšleli jste někdy, proč se CSS nazývá „Cascading“ Style Sheets? Styly kaskádovitě stékají dolů jako vodopád a někdy si navzájem odporují.
 
-Přemýšlejte, jak fungují vojenské velení – generální rozkaz může říkat „všichni vojáci noste zelenou“, ale specifický rozkaz vaší jednotce říká „na ceremonii noste slavnostní uniformu“. Specifičtější instrukce má přednost. CSS se řídí podobnou logikou a pochopení této hierarchie pomáhá při odstraňování chyb.
+Představte si, jak funguje vojenská hierarchie – rozkaz generála může znít „všichni vojáci si obléknou zelenou uniformu“, ale konkrétní rozkaz pro vaši jednotku může znít „na slavnostní událost si oblečte modrou vycházkovou uniformu“. Konkrétnější pokyn má přednost. CSS se řídí podobnou logikou a pochopení této hierarchie výrazně usnadňuje hledání chyb.
 
-### Experiment s prioritou kaskády
+### Experimentování s prioritou kaskády
 
-Pojďme vidět kaskádu v akci vytvořením konfliktu stylů. Nejprve přidejte inline styl do vašeho `<h1>` tagu:
+Vyzkoušejme si kaskádu v praxi a vytvořme konflikt stylů. Nejprve přidejte vložený styl do značky `<h1>` :
 
 ```html
 <h1 style="color: red">My Terrarium</h1>
 ```
 
 **Co tento kód dělá:**
-- **Aplikuje** červenou barvu přímo na `<h1>` prvek pomocí inline stylu
-- **Používá** atribut `style` pro vložení CSS přímo do HTML
-- **Vytváří** styl s nejvyšší prioritou pro tento konkrétní prvek
+- **Použije** červenou barvu přímo na prvek `<h1>` pomocí vloženého stylování
+- **Používá** atribut `style` k vložení CSS přímo do HTML
+- **Vytvoří** pravidlo stylu s nejvyšší prioritou pro tento konkrétní prvek
 
-Dále přidejte toto pravidlo do vašeho souboru `style.css`:
+Poté přidejte toto pravidlo do souboru `style.css` :
 
 ```css
 h1 {
@@ -134,50 +136,51 @@ h1 {
 }
 ```
 
-**V uvedeném jsme:**
-- **Definovali** CSS pravidlo, které cílí na všechny `<h1>` prvky
+**Ve výše uvedeném kódu jsme:**
+- **Definovali** pravidlo CSS, které cílí na všechny prvky `<h1>` prvky
 - **Nastavili** barvu textu na modrou pomocí externího stylopisu
-- **Vytvořili** pravidlo s nižší prioritou oproti inline stylům
+- **Vytvořili** pravidlo s nižší prioritou než vložené styly
 
-✅ **Ověření znalostí**: Jaká barva se zobrazí ve vaší webové aplikaci? Proč tato barva vyhraje? Můžete vymyslet situace, kdy byste chtěli styly přepsat?
+✅ **Ověření znalostí**: Jaká barva se zobrazí ve vaší webové aplikaci? Proč má tato barva přednost? Napadají vás situace, kdy byste chtěli styly přepsat?
 
 ```mermaid
 flowchart TD
-    A["Prohlížeč narazí na prvek h1"] --> B{"Kontrola vložených stylů"}
-    B -->|Nalezeno| C["style='color: red'"] 
-    B -->|Žádné| D{"Kontrola pravidel podle ID"}
-    C --> E["Použij červenou barvu (1000 bodů)"]
-    D -->|Nalezeno| F["#heading { color: green }"]
-    D -->|Žádné| G{"Kontrola pravidel podle třídy"}
-    F --> H["Použij zelenou barvu (100 bodů)"]
-    G -->|Nalezeno| I[".title { color: blue }"]
-    G -->|Žádné| J{"Kontrola pravidel podle elementu"}
-    I --> K["Použij modrou barvu (10 bodů)"]
-    J -->|Nalezeno| L["h1 { color: purple }"]
-    J -->|Žádné| M["Použij výchozí nastavení prohlížeče"]
-    L --> N["Použij fialovou barvu (1 bod)"]
+    A["Browser encounters h1 element"] --> B{"Check for inline styles"}
+    B -->|Found| C["style='color: red'"] 
+    B -->|None| D{"Check for ID rules"}
+    C --> E["Apply red color (1000 points)"]
+    D -->|Found| F["#heading { color: green }"]
+    D -->|None| G{"Check for class rules"}
+    F --> H["Apply green color (100 points)"]
+    G -->|Found| I[".title { color: blue }"]
+    G -->|None| J{"Check element rules"}
+    I --> K["Apply blue color (10 points)"]
+    J -->|Found| L["h1 { color: purple }"]
+    J -->|None| M["Use browser default"]
+    L --> N["Apply purple color (1 point)"]
     
     style C fill:#ff6b6b
     style F fill:#51cf66
     style I fill:#339af0
     style L fill:#9775fa
 ```
-> 💡 **Pořadí priority CSS (od nejvyšší po nejnižší):**
-> 1. **Inline styly** (atribut style)
-> 2. **ID selektory** (#myId)
+
+> 💡 **Pořadí priorit CSS (od nejvyšší po nejnižší):**
+> 1. **Vložené styly** (atribut style)
+> 2. **ID** (#myId)
 > 3. **Třídy** (.myClass) a atributy
-> 4. **Element selektory** (h1, div, p)
+> 4. **Selektory prvků** (h1, div, p)
 > 5. **Výchozí styly prohlížeče**
 
-## CSS dědičnost v praxi
+## Dědičnost v CSS v praxi
 
-CSS dědičnost funguje jako genetika – prvky dědí určité vlastnosti od svých rodičovských prvků. Pokud nastavíte font family na element `<body>`, veškerý text uvnitř automaticky používá stejný font. Je to podobné, jako charakteristická čelist habsburské rodiny, která se objevila v několika generacích, aniž by byla definována pro každého jednotlivce.
+Dědičnost CSS funguje jako genetika – prvky dědí určité vlastnosti od svých rodičovských prvků. Nastavíte-li rodinu písem pro prvek body, veškerý text uvnitř automaticky použije stejné písmo. Je to podobné, jako když se typická čelist habsburské rodiny objevovala napříč generacemi, aniž by se její tvar určoval každému jednotlivci zvlášť.
 
-Není však všechno dědičné. Textové styly jako fonty a barvy ano, ale rozvržení jako okraje a rámečky se nedědí. Stejně jako děti mohou zdědit fyzické rysy, ale ne oblečení svých rodičů.
+Ne všechno se ale dědí. Textové styly, jako jsou písma a barvy, se dědí, vlastnosti rozvržení, například okraje a rámečky, nikoli. Je to jako u dětí, které mohou zdědit tělesné rysy, ale ne módní vkus svých rodičů.
 
-### Pozorování dědičnosti fontu
+### Pozorování dědičnosti písem
 
-Podívejme se na dědičnost v akci nastavením font family na element `<body>`:
+Podívejme se na dědičnost v praxi nastavením rodiny písem pro prvek `<body>` :
 
 ```css
 body {
@@ -186,45 +189,45 @@ body {
 ```
 
 **Co se zde děje:**
-- **Nastavuje** font family pro celou stránku cílením na element `<body>`
-- **Používá** font stack s náhradními možnostmi pro lepší kompatibilitu
-- **Aplikuje** moderní systémové fonty, které vypadají skvěle na různých operačních systémech
-- **Zajišťuje**, že všechny podřízené prvky dědí tento font, pokud není specificky přepsán
+- **Nastaví** rodinu písem pro celou stránku výběrem prvku `<body>` prvek
+- **Používá** seznam písem s náhradními možnostmi pro lepší kompatibilitu s prohlížeči
+- **Použije** moderní systémová písma, která dobře vypadají v různých operačních systémech
+- **Zajistí** aby všechny podřízené prvky dědily toto písmo, pokud se jejich styl výslovně nepřepíše
 
-Otevřete nástroje pro vývojáře prohlížeče (F12), přejděte na záložku Elements a prohlédněte si váš `<h1>` element. Uvidíte, že dědí font family od těla:
+Otevřete vývojářské nástroje prohlížeče (F12), přejděte na kartu Elements a zkontrolujte prvek `<h1>` . Uvidíte, že dědí rodinu písem od prvku body:
 
-![děděný font](../../../../translated_images/cs/1.cc07a5cbe114ad1d.webp)
+![zděděné písmo](../../../../translated_images/cs/1.cc07a5cbe114ad1d.webp)
 
-✅ **Zkouška**: Vyzkoušejte nastavit další děditelné vlastnosti na element `<body>`, např. `color`, `line-height` nebo `text-align`. Co se stane s vaším nadpisem a dalšími prvky?
+✅ **Čas na experimentování**: Zkuste nastavit další děditelné vlastnosti prvku `<body>` například `color`, `line-height`, nebo `text-align`. Co se stane s nadpisem a dalšími prvky?
 
 > 📝 **Mezi děditelné vlastnosti patří**: `color`, `font-family`, `font-size`, `line-height`, `text-align`, `visibility`
 >
 > **Mezi neděditelné vlastnosti patří**: `margin`, `padding`, `border`, `width`, `height`, `position`
 
-### 🔄 **Pedagogická kontrola**
-**Pochopení základů CSS**: Než přejdeme k selektorům, ujistěte se, že umíte:
+### 🔄 **Kontrola porozumění**
+**Porozumění základům CSS**: Než přejdete k selektorům, ujistěte se, že dokážete:
 - ✅ Vysvětlit rozdíl mezi kaskádou a dědičností
-- ✅ Předpovědět, který styl vyhraje při konfliktu specifičnosti
-- ✅ Identifikovat vlastnosti děditelné z rodičovských prvků
-- ✅ Správně propojit CSS soubory s HTML
+- ✅ Předpovědět, který styl zvítězí při konfliktu specificity
+- ✅ Určit, které vlastnosti se dědí od rodičovských prvků
+- ✅ Správně propojit soubory CSS s HTML
 
-**Rychlý test**: Pokud máte tyto styly, jakou barvu bude mít `<h1>` uvnitř `<div class="special">`?
+**Rychlý test**: Pokud máte tyto styly, jakou barvu bude mít prvek `<h1>` uvnitř prvku `<div class="special">` ?
 ```css
 div { color: blue; }
 .special { color: green; }
 h1 { color: red; }
 ```
-*Odpověď: Červená (element selektor přímo cílí na h1)*
+*Odpověď: Červenou (selektor prvku cílí přímo na h1)*
 
-## Ovládání CSS selektorů
+## Zvládnutí selektorů CSS
 
-CSS selektory jsou způsob, jak cílit na konkrétní prvky pro stylování. Fungují jako přesné instrukce – místo „dům“ řeknete „modrý dům s červenými dveřmi v ulici Maple“.
+Selektory CSS slouží k výběru konkrétních prvků, které chcete stylovat. Fungují jako přesné pokyny – místo „ten dům“ můžete říct „modrý dům s červenými dveřmi v Javorové ulici“.
 
-CSS nabízí různé způsoby, jak být specifický, a správný výběr selektoru je jako výběr správného nástroje pro práci. Někdy potřebujete stylovat všechny dveře v okolí, jindy jen jedny konkrétní.
+CSS nabízí různé způsoby, jak výběr upřesnit, a zvolit správný selektor je jako vybrat vhodný nástroj pro daný úkol. Někdy potřebujete nastylovat všechny dveře v sousedství a jindy jen jedny konkrétní.
 
-### Element selektory (tagy)
+### Selektory prvků (Značky)
 
-Element selektory cílí na HTML prvky podle jejich značky. Jsou ideální pro nastavení základních stylů, které se mají aplikovat široce na stránce:
+Selektory prvků vybírají prvky HTML podle názvu jejich značky. Hodí se k nastavení základních stylů, které se vztahují na větší část stránky:
 
 ```css
 body {
@@ -241,19 +244,19 @@ h1 {
 }
 ```
 
-**Rozbor těchto stylů:**
-- **Nastavuje** konzistentní typografii pro celou stránku pomocí selektoru `body`
-- **Odstraňuje** výchozí okraje a padding prohlížeče pro lepší kontrolu
-- **Styluje** všechny nadpisové elementy barvou, zarovnáním a odsazením
-- **Používá** jednotky `rem` pro škálovatelné, přístupné velikosti písma
+**Jak těmto stylům porozumět:**
+- **Nastaví** jednotnou typografii na celé stránce pomocí selektoru `body` selektor
+- **Odstraní** výchozí okraje a vnitřní odsazení prohlížeče, abyste měli větší kontrolu
+- **Nastyluje** všechny prvky nadpisů barvou, zarovnáním a mezerami
+- **Používá** `rem` jednotky pro škálovatelnou a přístupnou velikost písma
 
-Zatímco element selektory fungují dobře pro obecné stylování, budete potřebovat specifičtější selektory pro stylování jednotlivých komponent jako jsou rostliny ve vašem terráriu.
+Selektory prvků se dobře hodí pro obecné stylování, ale k nastylování jednotlivých komponent, jako jsou rostliny v teráriu, budete potřebovat konkrétnější selektory.
 
-### ID selektory pro unikátní prvky
+### Selektory ID pro jedinečné prvky
 
-ID selektory používají symbol `#` a cílí na prvky se specifickým atributem `id`. Protože ID musí být na stránce unikátní, jsou ideální pro stylování izolovaných, speciálních prvků jako naše levé a pravé kontejnery rostlin.
+Selektory ID používají symbol `#` a vybírají prvky s konkrétními atributy `id` . Protože ID musí být na stránce jedinečná, skvěle se hodí ke stylování jednotlivých zvláštních prvků, jako jsou levý a pravý kontejner na rostliny.
 
-Vytvořme stylování pro postranní kontejnery našeho terrária, kde rostliny budou:
+Vytvořme styly pro boční kontejnery terária, ve kterých budou rostliny:
 
 ```css
 #left-container {
@@ -279,16 +282,16 @@ Vytvořme stylování pro postranní kontejnery našeho terrária, kde rostliny 
 }
 ```
 
-**Co tento kód umí:**
-- **Umísťuje** kontejnery k levému a pravému okraji pomocí `absolute` pozicování
-- **Používá** jednotky `vh` (výška viewportu) pro responzivní výšku přizpůsobující se velikosti obrazovky
-- **Aplikuje** `box-sizing: border-box` tak, aby padding byl zahrnut v celkové šířce
-- **Odstraňuje** zbytečné `px` jednotky u nulových hodnot kvůli čistšímu kódu
-- **Nastavuje** jemné pozadí, které je příjemnější pro oči než ostrá šedá
+**Co tento kód dělá:**
+- **Umístí** kontejnery k úplně levému a pravému okraji pomocí vlastnosti `absolute` position
+- **Používá jednotky** `vh` (výšky zobrazovací plochy) pro responzivní výšku, která se přizpůsobuje velikosti obrazovky
+- **Použije** `box-sizing: border-box` tak, aby se vnitřní odsazení započítávalo do celkové šířky
+- **Odstraní** zbytečné jednotky `px` z nulových hodnot pro přehlednější kód
+- **Nastaví** jemnou barvu pozadí, která je příjemnější pro oči než výrazná šedá
 
-✅ **Výzva k optimalizaci kódu**: Všimněte si, že tento CSS porušuje zásadu DRY (Don’t Repeat Yourself). Dokážete jej refaktorovat pomocí kombinace ID a třídy?
+✅ **Výzva ke zlepšení kvality kódu**: Všimněte si, že tento CSS porušuje zásadu DRY (Neopakuj se) . Dokážete kód přepracovat pomocí ID i třídy?
 
-**Lepší přístup:**
+**Vylepšený přístup:**
 ```html
 <div id="left-container" class="container"></div>
 <div id="right-container" class="container"></div>
@@ -314,26 +317,26 @@ Vytvořme stylování pro postranní kontejnery našeho terrária, kde rostliny 
 }
 ```
 
-### Třídní selektory pro opakované styly
+### Selektory tříd pro opakovaně použitelné styly
 
-Třídní selektory používají symbol `.` a jsou perfektní, když chcete aplikovat stejné styly na více prvků. Na rozdíl od ID lze třídy používat opakovaně v celém HTML, což je ideální pro konzistentní stylování vzorů.
+Selektory tříd používají symbol `.` a jsou ideální, když chcete stejné styly použít na více prvků. Na rozdíl od ID lze třídy v HTML používat opakovaně, takže se hodí pro jednotné vzory stylování.
 
-V našem terráriu každá rostlina potřebuje podobné stylování, ale také individuální umístění. Použijeme kombinaci tříd pro společné styly a ID pro jedinečné pozice.
+V našem teráriu potřebuje každá rostlina podobné styly, ale také vlastní umístění. Pro společné styly použijeme kombinaci tříd a pro jedinečné umístění ID.
 
-**Toto je HTML struktura každé rostliny:**
+**Zde je struktura HTML pro každou rostlinu:**
 ```html
 <div class="plant-holder">
-  <img class="plant" alt="Decorative plant for terrarium" id="plant1" src="../../../../translated_images/cs/plant1.d18b18ffe73da18f.png" />
+  <img class="plant" alt="Decorative plant for terrarium" id="plant1" src="./images/plant1.png" />
 </div>
 ```
 
-**Vysvětlení klíčových prvků:**
-- **Používá** `class="plant-holder"` pro konzistentní stylování kontejneru u všech rostlin
-- **Aplikuje** `class="plant"` pro společné styly obrázku a chování
-- **Obsahuje** unikátní `id="plant1"` pro individuální pozici a JavaScriptovou interakci
-- **Poskytuje** popisný alt text pro přístupnost čteček obrazovky
+**Vysvětlení důležitých prvků:**
+- **Používá** `class="plant-holder"` pro jednotné stylování kontejnerů všech rostlin
+- **Použije** `class="plant"` pro společné stylování a chování obrázků
+- **Obsahuje** jedinečné `id="plant1"` pro individuální umístění a interakci s JavaScriptem
+- **Poskytuje** popisný alternativní text pro přístupnost čteček obrazovky
 
-Nyní přidejte tyto styly do vašeho souboru `style.css`:
+Nyní přidejte tyto styly do souboru `style.css` :
 
 ```css
 .plant-holder {
@@ -355,35 +358,35 @@ Nyní přidejte tyto styly do vašeho souboru `style.css`:
 }
 ```
 
-**Co tyto styly dělají:**
-- **Vytváří** relativní pozicování pro držitele rostliny, aby byl kontext pozicování
-- **Nastavuje** výšku každého držitele rostliny na 13 %, aby všechny rostliny vešly vertikálně bez posouvání
-- **Posouvá** držitele mírně doleva pro lepší vystředění rostlin v kontejnerech
-- **Umožňuje** rostlinám škálovat se responzivně pomocí `max-width` a `max-height`
-- **Používá** `z-index` pro vrstvení rostlin nad ostatní prvky v terráriu
-- **Přidává** jemný hover efekt s CSS přechody pro lepší interakci uživatele
+**Rozbor těchto stylů:**
+- **Vytvoří** relativní umístění držáku rostliny, které stanoví kontext umístění
+- **Nastaví** výšku každého držáku rostliny na 13 %, aby se všechny rostliny vešly na výšku bez posouvání
+- **Posune** držáky mírně doleva, aby byly rostliny v kontejnerech lépe vystředěné
+- **Umožní** rostlinám responzivně měnit velikost pomocí vlastností `max-width` a `max-height` vlastnosti
+- **Používá** `z-index` k umístění rostlin nad ostatní prvky terária
+- **Přidá** jemný efekt při najetí ukazatele pomocí přechodů CSS, které zlepšují interakci s uživatelem
 
-✅ **Kritické myšlení**: Proč potřebujeme oba selektory `.plant-holder` a `.plant`? Co by se stalo, kdybychom použili jen jeden?
+✅ **Kritické uvažování**: Proč potřebujeme obojí: selektory `.plant-holder` a `.plant` ? Co by se stalo, kdybychom zkusili použít jen jeden?
 
-> 💡 **Designový vzor**: Kontejner (`.plant-holder`) kontroluje rozvržení a pozicování, zatímco obsah (`.plant`) kontroluje vzhled a škálování. Toto rozdělení dělá kód udržitelnějším a flexibilnějším.
+> 💡 **Návrhový vzor**: Kontejner (`.plant-holder`) řídí rozvržení a umístění, zatímco obsah (`.plant`) řídí vzhled a změnu velikosti. Díky tomuto oddělení je kód lépe udržovatelný a pružnější.
 
-## Pochopení CSS pozicování
+## Porozumění umisťování v CSS
 
-CSS pozicování je jako být režisérem divadelní hry – určujete, kde každý herec stojí a jak se pohybuje po jevišti. Někteří herci následují základní formaci, zatímco jiní potřebují specifické umístění pro dramatický efekt.
+Umisťování v CSS je jako režie divadelního představení – určujete, kde každý herec stojí a jak se pohybuje po jevišti. Někteří herci dodržují běžné rozestavení, jiní potřebují přesné umístění pro dramatický efekt.
 
-Jakmile pochopíte pozicování, mnohé výzvy rozvržení se stanou zvládnutelnými. Potřebujete navigační lištu, která zůstane nahoře, když uživatelé scrollují? O to se postará pozicování. Chcete tooltip, který se objeví na konkrétním místě? To je taky pozicování.
+Jakmile porozumíte umisťování, zvládnete řadu problémů s rozvržením. Potřebujete navigační lištu, která zůstane nahoře, když uživatelé posouvají stránku? To vyřeší umisťování. Chcete bublinovou nápovědu, která se objeví na určitém místě? I to je umisťování.
 
-### Pět hodnot pozice
+### Pět hodnot vlastnosti position
 
 ```mermaid
 quadrantChart
-    title Strategie pozicování v CSS
-    x-axis Tok dokumentu --> Odstraněno z toku
-    y-axis Statická pozice --> Přesná kontrola
-    quadrant-1 Absolutní
-    quadrant-2 Pevná
-    quadrant-3 Statická
-    quadrant-4 Lepivá
+    title CSS Positioning Strategy
+    x-axis Document Flow --> Removed from Flow
+    y-axis Static Position --> Precise Control
+    quadrant-1 Absolute
+    quadrant-2 Fixed
+    quadrant-3 Static
+    quadrant-4 Sticky
     
     Static: [0.2, 0.2]
     Relative: [0.3, 0.6]
@@ -391,17 +394,18 @@ quadrantChart
     Fixed: [0.9, 0.7]
     Sticky: [0.5, 0.9]
 ```
-| Hodnota pozice | Chování | Použití |
+
+| Hodnota position | Chování | Použití |
 |----------------|----------|----------|
-| `static` | Výchozí tok, ignoruje top/left/right/bottom | Normální uspořádání dokumentu |
-| `relative` | Pozicováno relativně k vlastní normální pozici | Malé úpravy, vytváření kontextu pozicování |
-| `absolute` | Pozicováno relativně k nejbližšímu pozicovanému předkovi | Přesné umístění, překryvy |
-| `fixed` | Pozicováno relativně k viewportu | Navigační lišty, plovoucí prvky |
-| `sticky` | Přepíná mezi relativním a fixním na základě scrollování | Hlavičky, které zůstávají při scrollování přilepené |
+| `static` | Výchozí tok, ignoruje top/left/right/bottom | Běžné rozvržení dokumentu |
+| `relative` | Umístěno vzhledem k běžné pozici | Drobné úpravy, vytvoření kontextu umístění |
+| `absolute` | Umístěno vzhledem k nejbližšímu předkovi s nastaveným umístěním | Přesné umístění, překryvy |
+| `fixed` | Umístěno vzhledem k zobrazovací ploše | Navigační lišty, plovoucí prvky |
+| `sticky` | Při posouvání se přepíná mezi relativním a pevným umístěním | Záhlaví, která zůstávají na místě při posouvání |
 
-### Pozicování v našem terráriu
+### Umisťování v našem teráriu
 
-Naše terrárium používá strategickou kombinaci typů pozicování k vytvoření požadovaného rozvržení:
+Naše terárium používá promyšlenou kombinaci typů umístění, aby vytvořilo požadované rozvržení:
 
 ```css
 /* Container positioning */
@@ -423,51 +427,51 @@ Naše terrárium používá strategickou kombinaci typů pozicování k vytvoře
 }
 ```
 
-**Vysvětlení strategie pozicování:**
-- **Absolutní kontejnery** jsou odstraněny z normálního toku dokumentu a přilepeny k okrajům obrazovky
-- **Relativní držitelé rostlin** vytváří kontext pozicování, ale zůstávají v toku dokumentu
-- **Absolutní rostliny** lze přesně umístit v rámci relativních kontejnerů
-- **Tato kombinace** umožňuje skládání rostlin vertikálně a zároveň jejich individuální pozicování
+**Vysvětlení strategie umisťování:**
+- **Absolutně umístěné kontejnery** jsou vyjmuty z běžného toku dokumentu a připnuty k okrajům obrazovky
+- **Relativně umístěné držáky rostlin** vytvářejí kontext umístění a zároveň zůstávají v toku dokumentu
+- **Absolutní umístění rostlin** umožňuje přesně je umístit v rámci jejich relativních kontejnerů
+- **Tato kombinace** umožňuje rostliny vrstvit svisle a každou z nich umístit samostatně
 
-> 🎯 **Proč je to důležité**: Prvky „plant“ potřebují absolutní pozicování, aby mohly být tažitelné v další lekci. Absolutní pozicování je odstraní z normálního layoutu a umožní drag-and-drop interakce.
+> 🎯 **Proč je to důležité**: Prvky `plant` potřebují absolutní umístění, aby s nimi bylo možné v příští lekci přetahovat. Absolutní umístění vyjme prvky z běžného toku rozvržení, a umožní tak interakce přetahování.
 
-✅ **Experiment**: Vyzkoušejte změnit hodnoty pozicování a pozorujte výsledky:
-- Co se stane, pokud změníte `.container` z `absolute` na `relative`?
-- Jak se změní rozvržení, pokud `.plant-holder` používá `absolute` místo `relative`?
-- Co se stane, když přepnete `.plant` na `relative` pozicování?
+✅ **Čas na experimentování**: Zkuste změnit hodnoty umístění a sledujte výsledky:
+- Co se stane, když změníte `.container` z `absolute` na `relative`?
+- Jak se změní rozvržení, když `.plant-holder` použije `absolute` místo `relative`?
+- Co se stane, když přepnete `.plant` na `relative` umístění?
 
 ### 🔄 **Pedagogická kontrola**
-**Mistrovství v CSS pozicování**: Zastavte se a ověřte si své porozumění:
-- ✅ Dokážete vysvětlit, proč rostliny potřebují absolutní pozicování pro drag-and-drop?
-- ✅ Rozumíte, jak relativní kontejnery vytvářejí kontext pozicování?
-- ✅ Proč boční kontejnery používají absolutní pozicování?
-- ✅ Co by se stalo, kdybyste úplně odstranili deklarace pozicování?
+**Ověření znalostí CSS pozicování**: Na chvíli se zastavte a ověřte si, že látce rozumíte:
+- ✅ Dokážete vysvětlit, proč rostliny potřebují absolutní umístění, aby s nimi bylo možné přetahovat?
+- ✅ Rozumíte tomu, jak relativní kontejnery vytvářejí kontext pro umístění?
+- ✅ Proč boční kontejnery používají absolutní umístění?
+- ✅ Co by se stalo, kdybyste úplně odstranili deklarace umístění?
 
-**Spojení s reálným světem**: Zamyslete se, jak CSS pozicování odráží reálné rozvržení:
-- **Static**: Knihy na polici (přirozené pořadí)
-- **Relative**: Posunutí knihy trochu, ale zachování jejího místa
-- **Absolute**: Umístění záložky na přesné číslo stránky
-- **Fixed**: Lepicí lístek, který zůstává viditelný při převracení stránek
+**Souvislost s reálným světem**: Zamyslete se nad tím, jak CSS pozicování odpovídá rozvržení v reálném světě:
+- **Statické**: Knihy na polici (přirozené pořadí)
+- **Relativní**: Mírné posunutí knihy, která si přitom zachová své místo
+- **Absolutní**: Umístění záložky na přesně určené číslo stránky
+- **Pevné**: Samolepicí poznámka, která zůstává viditelná při listování stránkami
 
-## Tvorba terária pomocí CSS
+## Vytvoření terária pomocí CSS
 
-Nyní vytvoříme skleněnou nádobu pouze pomocí CSS – bez obrázků nebo grafického softwaru.
+Nyní vytvoříme skleněnou nádobu pouze pomocí CSS – bez obrázků a grafických programů.
 
-Vytváření realisticky vypadajícího skla, stínů a hloubkových efektů pomocí pozicování a průhlednosti demonstruje vizuální schopnosti CSS. Tato technika odráží způsob, jakým architekti z Bauhausu používali jednoduché geometrické tvary k vytvoření složitých a krásných struktur. Jakmile tato pravidla pochopíte, rozpoznáte CSS techniky za mnoha webovými designy.
+Vytváření realisticky vypadajícího skla, stínů a prostorových efektů pomocí pozicování a průhlednosti ukazuje vizuální možnosti CSS. Tato technika připomíná, jak architekti hnutí Bauhaus využívali jednoduché geometrické tvary k vytváření složitých a krásných staveb. Jakmile těmto principům porozumíte, rozpoznáte techniky CSS v mnoha webových návrzích.
 
 ```mermaid
 flowchart LR
-    A[Víčko sklenice] --> E[Dokončené terárium]
-    B[Stěny sklenice] --> E
-    C[Vrstvy půdy] --> E
-    D[Spodní část sklenice] --> E
-    F[Skleněné efekty] --> E
+    A[Jar Top] --> E[Complete Terrarium]
+    B[Jar Walls] --> E
+    C[Dirt Layer] --> E
+    D[Jar Bottom] --> E
+    F[Glass Effects] --> E
     
-    A1["50% šířka<br/>5% výška<br/>Horní pozice"] --> A
-    B1["60% šířka<br/>80% výška<br/>Zaoblené rohy<br/>0.5 neprůhlednost"] --> B
-    C1["60% šířka<br/>5% výška<br/>Tmavě hnědá<br/>Spodní vrstva"] --> C
-    D1["50% šířka<br/>1% výška<br/>Spodní pozice"] --> D
-    F1["Jemné stíny<br/>Průhlednost<br/>Vrstevnice Z-indexu"] --> F
+    A1["50% width<br/>5% height<br/>Top position"] --> A
+    B1["60% width<br/>80% height<br/>Rounded corners<br/>0.5 opacity"] --> B
+    C1["60% width<br/>5% height<br/>Dark brown<br/>Bottom layer"] --> C
+    D1["50% width<br/>1% height<br/>Bottom position"] --> D
+    F1["Subtle shadows<br/>Transparency<br/>Z-index layering"] --> F
     
     style E fill:#d1e1df,stroke:#3a241d
     style A fill:#e8f5e8
@@ -475,9 +479,10 @@ flowchart LR
     style C fill:#8B4513
     style D fill:#e8f5e8
 ```
-### Tvorba komponent skleněné nádoby
 
-Pojďme sestavit terárium kousek po kousku. Každá část využívá absolutní pozicování a procentuální rozměry pro responzivní design:
+### Vytvoření částí skleněné nádoby
+
+Postavme terárium po jednotlivých částech. Každá z nich využívá absolutní umístění a rozměry určené v procentech, aby se návrh přizpůsoboval různým obrazovkám:
 
 ```css
 .jar-walls {
@@ -529,198 +534,199 @@ Pojďme sestavit terárium kousek po kousku. Každá část využívá absolutn�
 }
 ```
 
-**Pochopení konstrukce terária:**
-- **Používá** rozměry v procentech pro responzivní škálování na všech obrazovkách
-- **Pozicuje** prvky absolutně, aby se přesně stohovaly a zarovnávaly
-- **Aplikuje** různé hodnoty průhlednosti k vytvoření efektu skla
-- **Implementuje** vrstvení pomocí `z-index`, aby rostliny byly uvnitř nádoby
-- **Přidává** jemné stíny a upravené zaoblení rohů pro realistický vzhled
+**Jak je terárium sestaveno::**
+- **Používá** rozměry v procentech pro přizpůsobitelné měřítko na všech velikostech obrazovek
+- **Umísťuje** prvky absolutně, aby je bylo možné přesně vrstvit a zarovnávat
+- **Používá** různé hodnoty neprůhlednosti k vytvoření efektu průhledného skla
+- **Zajišťuje** `z-index` vrstvení, díky kterému rostliny vypadají, jako by byly uvnitř nádoby
+- **Přidává** jemný stín box-shadow a propracovaný border-radius pro realističtější vzhled
 
-### Responzivní design s procenty
+### Responzivní návrh pomocí procent
 
-Všimněte si, že všechny rozměry jsou v procentech místo pevných pixelů:
+Všimněte si, že všechny rozměry jsou určené v procentech, nikoli v pevných pixelech:
 
 **Proč je to důležité:**
-- **Zajišťuje**, že terárium se proporčně škáluje na jakékoliv obrazovce
-- **Udržuje** vizuální vztahy mezi komponenty nádoby
-- **Poskytuje** konzistentní zážitek od mobilů po velké monitory
-- **Umožňuje** designu adaptovat se bez rozbití vizuálního rozvržení
+- **Zajišťuje** proporcionální změnu velikosti terária na jakékoli obrazovce
+- **Zachovává** vizuální vztahy mezi jednotlivými částmi nádoby
+- **Poskytuje** konzistentní prostředí od mobilních telefonů až po velké stolní monitory
+- **Umožňuje** přizpůsobení návrhu bez narušení vizuálního rozvržení
 
-### Použití CSS jednotek v praxi
+### Jednotky CSS v praxi
 
-Používáme jednotky `rem` pro border-radius, které se škálují relativně ke kořenové velikosti písma. To vytváří přístupnější designy respektující uživatelské preference fontů. Více o [relativních jednotkách CSS](https://www.w3.org/TR/css-values-3/#font-relative-lengths) v oficiální specifikaci.
+Používáme `rem` jednotky pro border-radius, jejichž velikost se mění relativně ke kořenové velikosti písma. Díky tomu vznikají přístupnější návrhy, které respektují uživatelské nastavení velikosti písma. Další informace najdete v části [Relativní jednotky CSS](https://www.w3.org/TR/css-values-3/#font-relative-lengths) oficiální specifikace.
 
-✅ **Vizualní experimenty**: Zkuste upravit tyto hodnoty a pozorujte efekty:
-- Změňte průhlednost nádoby z 0.5 na 0.8 – jak to ovlivní vzhled skla?
-- Upravte barvu hlíny z `#3a241d` na `#8B4513` – jaký to má vizuální dopad?
-- Změňte `z-index` hlíny na 2 – co se stane s vrstvením?
+✅ **Vizuální experimentování**: Zkuste upravit tyto hodnoty a sledujte výsledky:
+- Změňte neprůhlednost nádoby z 0.5 na 0.8 – jak to ovlivní vzhled skla?
+- Změňte barvu hlíny z `#3a241d` na `#8B4513` – jaký to má vizuální dopad?
+- Upravte `z-index` hlíny na hodnotu 2 – co se stane s vrstvením?
 
 ### 🔄 **Pedagogická kontrola**
-**Porozumění vizuálnímu designu v CSS**: Potvrďte své znalosti vizuálního CSS:
-- ✅ Jak procentuální rozměry vytvářejí responzivní design?
-- ✅ Proč průhlednost vytváří efekt skleněné průhlednosti?
-- ✅ Jakou roli hraje z-index při vrstvení prvků?
-- ✅ Jak zaoblení rohů (border-radius) vytváří tvar nádoby?
+**Porozumění vizuálnímu návrhu v CSS**: Ověřte si, že rozumíte vizuálním možnostem CSS:
+- ✅ Jak rozměry určené v procentech umožňují vytvářet responzivní návrhy?
+- ✅ Proč neprůhlednost vytváří efekt průhledného skla?
+- ✅ Jakou úlohu hraje z-index při vrstvení prvků?
+- ✅ Jak hodnoty border-radius vytvářejí tvar nádoby?
 
-**Princip designu**: Všimněte si, jak stavíme složité vizuály z jednoduchých tvarů:
-1. **Obdélníky** → **Zaoblené obdélníky** → **Komponenty nádoby**
-2. **Plné barvy** → **Průhlednost** → **Efekt skla**
-3. **Jednotlivé prvky** → **Vrstvená kompozice** → **3D vzhled**
+**Princip návrhu**: Všimněte si, jak z jednoduchých tvarů vytváříme složité vizuální prvky:
+1. **Obdélníky** → **Zaoblené obdélníky** → **Části nádoby**
+2. **Jednotlivé barvy** → **Neprůhlednost** → **Efekt skla**
+3. **Jednotlivé prvky** → **Vrstvená kompozice** → **Trojrozměrný vzhled**
 
 ---
 
-## Výzva GitHub Copilot Agenta 🚀
+## Výzva s agentem GitHub Copilot 🚀
 
-Použijte režim Agenta k dokončení následující výzvy:
+Dokončete následující výzvu pomocí režimu agenta:
 
-**Popis:** Vytvořte CSS animaci, která jemně houpá rostliny v teráriu ze strany na stranu, simulujíc přirozený vánek. Pomůže vám procvičit CSS animace, transformace a klíčové snímky a zároveň zlepší vizuální atraktivitu terária.
+**Popis:** Vytvořte animaci CSS, díky níž se rostliny v teráriu budou jemně kývat sem a tam, jako by je ovíval přirozený vánek. Procvičíte si animace CSS, transformace a klíčové snímky a zároveň vylepšíte vzhled svého terária.
 
-**Pokyn:** Přidejte CSS animace klíčových snímků, které jemně houpají rostliny v teráriu ze strany na stranu. Vytvořte houpavou animaci, která mírně (2-3 stupně) otáčí každou rostlinu doleva a doprava v délce 3-4 sekund, a aplikujte ji na třídu `.plant`. Zajistěte, aby animace běžela nekonečně a měla easing pro přirozený pohyb.
+**Pokyn:** Přidejte animace CSS pomocí klíčových snímků, aby se rostliny v teráriu jemně kývaly ze strany na stranu. Vytvořte animaci kývání, která každou rostlinu mírně otáčí (o 2–3 stupně) doleva a doprava po dobu 3–4 sekund a použijte ji na `.plant` třídu. Zajistěte, aby se animace nekonečně opakovala a používala funkci zmírnění pro přirozený pohyb.
 
-Více o [režimu agenta](https://code.visualstudio.com/blogs/2025/02/24/introducing-copilot-agent-mode) se dozvíte zde.
+Další informace o [režimu agenta](https://code.visualstudio.com/blogs/2025/02/24/introducing-copilot-agent-mode) najdete zde.
 
-## 🚀 Výzva: Přidání skleněných odlesků
+## 🚀 Výzva: Přidání odlesků na skle
 
-Připraveni vylepšit vaše terárium o realistické skleněné odlesky? Tato technika přidá designu hloubku a realističnost.
+Chcete své terárium vylepšit realistickými odlesky na skle? Tato technika dodá návrhu hloubku a realističnost.
 
-Vytvoříte jemné odlesky, které simulují, jak se světlo odráží od skleněných povrchů. Tento přístup je podobný tomu, jak renesanční malíři jako Jan van Eyck používali světlo a odraz k vytvoření trojrozměrného dojmu malovaného skla. Takto to chcete dosáhnout:
+Vytvoříte jemná světla, která napodobí odraz světla od skleněných povrchů. Tento přístup připomíná, jak renesanční malíři, například Jan van Eyck, využívali světlo a odrazy, aby malované sklo působilo trojrozměrně. Vaším cílem je dosáhnout tohoto výsledku:
 
-![finished terrarium](../../../../translated_images/cs/terrarium-final.2f07047ffc597d0a.webp)
+![hotové terárium](../../../../translated_images/cs/terrarium-final.2f07047ffc597d0a.webp)
 
 **Vaše výzva:**
-- **Vytvořit** jemné bílé nebo světlé oválné tvary pro skleněné odlesky
-- **Umístit** je strategicky na levé straně nádoby
-- **Aplikovat** vhodné průhlednosti a rozostření pro realistický odraz světla
-- **Použít** `border-radius` k vytvoření organických, bublinových tvarů
-- **Experimentovat** s přechody nebo stíny pro lepší realističnost
+- **Vytvořte** jemné bílé nebo světlé oválné tvary, které budou představovat odlesky na skle
+- **Umístěte** je vhodně na levou stranu nádoby
+- **Použijte** odpovídající neprůhlednost a rozmazání, aby odraz světla působil realisticky
+- **Použijte** `border-radius` k vytváření organických tvarů připomínajících bubliny
+- **Experimentujte** s přechody nebo stíny box-shadow pro realističtější vzhled
 
-## Kvíz po přednášce
+## Kvíz po lekci
 
-[Kvíz po přednášce](https://ff-quizzes.netlify.app/web/quiz/18)
+[Kvíz po lekci](https://ff-quizzes.netlify.app/web/quiz/18)
 
 ## Rozšiřte své znalosti CSS
 
-CSS může být zpočátku složité, ale pochopení těchto základních pojmů poskytuje pevné základy pro pokročilé techniky.
+CSS se může zpočátku zdát složité, ale pochopení těchto základních konceptů vám poskytne pevný základ pro pokročilejší techniky.
 
-**Vaše další oblasti učení CSS:**
-- **Flexbox** - zjednodušuje zarovnání a distribuci prvků
-- **CSS Grid** - nabízí výkonné nástroje pro tvorbu složitých rozvržení
-- **CSS Proměnné** - snižují opakování a zlepšují udržovatelnost
-- **Responzivní design** - zajišťuje dobrou funkčnost na různých zařízeních
+**Další oblasti CSS ke studiu:**
+- **Flexbox** – zjednodušuje zarovnávání a rozmísťování prvků
+- **CSS Grid** – nabízí výkonné nástroje pro vytváření složitých rozvržení
+- **Proměnné CSS** – omezují opakování a usnadňují údržbu
+- **Responzivní návrh** – zajišťuje správné fungování webů na obrazovkách různých velikostí
 
-### Interaktivní vzdělávací zdroje
+### Interaktivní výukové zdroje
 
-Procvičujte tyto koncepty pomocí těchto zábavných a praktických her:
-- 🐸 [Flexbox Froggy](https://flexboxfroggy.com/) - Ovládněte Flexbox pomocí zábavných úkolů
-- 🌱 [Grid Garden](https://codepip.com/games/grid-garden/) - Naučte se CSS Grid pěstováním virtuálních mrkví
-- 🎯 [CSS Battle](https://cssbattle.dev/) - Otestujte své CSS dovednosti v kódovacích výzvách
+Procvičte si tyto koncepty pomocí zábavných interaktivních her:
+- 🐸 [Flexbox Froggy](https://flexboxfroggy.com/) – ovládněte Flexbox prostřednictvím zábavných výzev
+- 🌱 [Grid Garden](https://codepip.com/games/grid-garden/) – naučte se CSS Grid pěstováním virtuální mrkve
+- 🎯 [CSS Battle](https://cssbattle.dev/) – prověřte své dovednosti CSS pomocí programátorských výzev
 
-### Další učení
+### Další vzdělávání
 
-Pro komplexní základy CSS dokončete modul Microsoft Learn: [Stylujte svou HTML aplikaci pomocí CSS](https://docs.microsoft.com/learn/modules/build-simple-website/4-css-basics/?WT.mc_id=academic-77807-sagibbon)
+Chcete-li důkladně zvládnout základy CSS, projděte si tento modul Microsoft Learn: [Stylování aplikace HTML pomocí CSS](https://learn.microsoft.com/training/modules/build-simple-website/4-css-basics/?WT.mc_id=academic-77807-sagibbon)
 
-### ⚡ **Co můžete udělat během následujících 5 minut**
-- [ ] Otevřít DevTools a prozkoumat CSS styly na jakékoliv stránce pomocí panelu Elements
-- [ ] Vytvořit jednoduchý CSS soubor a propojit ho s HTML stránkou
-- [ ] Zkusit měnit barvy pomocí různých metod: hex, RGB, a pojmenovaných barev
-- [ ] Procvičit box model přidáním paddingu a marginu k divu
+### ⚡ **Co můžete zvládnout během příštích 5 minut**
+- [ ] Otevřete DevTools a na libovolném webu si na panelu Elements prohlédněte styly CSS
+- [ ] Vytvořte jednoduchý soubor CSS a propojte ho se stránkou HTML
+- [ ] Vyzkoušejte změnit barvy různými způsoby: pomocí hexadecimálních hodnot, RGB a pojmenovaných barev
+- [ ] Procvičte si box model přidáním vnitřního a vnějšího okraje prvku div
 
 ### 🎯 **Co můžete zvládnout během této hodiny**
-- [ ] Dokončit kvíz po lekci a zopakovat základy CSS
-- [ ] Stylovat HTML stránku pomocí fontů, barev a odsazení
-- [ ] Vytvořit jednoduché rozvržení pomocí flexboxu nebo gridu
-- [ ] Experimentovat s CSS přechody pro plynulé efekty
-- [ ] Procvičit responzivní design s media queries
+- [ ] Dokončete kvíz po lekci a zopakujte si základy CSS
+- [ ] Upravte vzhled stránky HTML pomocí písem, barev a mezer
+- [ ] Vytvořte jednoduché rozvržení pomocí Flexboxu nebo Gridu
+- [ ] Vyzkoušejte přechody CSS pro plynulé efekty
+- [ ] Procvičte si responzivní návrh pomocí mediálních dotazů
 
-### 📅 **Vaše týdenní CSS dobrodružství**
-- [ ] Dokončit zadání pro stylování terária s kreativním přístupem
-- [ ] Ovládnout CSS Grid tvorbou galerie fotografií
-- [ ] Naučit se CSS animace pro oživení svých designů
-- [ ] Prozkoumat CSS preprocesory jako Sass nebo Less
-- [ ] Studovat principy designu a aplikovat je v CSS
-- [ ] Analyzovat a znovu vytvořit zajímavé designy online
+### 📅 **Týdenní dobrodružství s CSS**
+- [ ] Kreativně dokončete úkol zaměřený na stylování terária
+- [ ] Zvládněte CSS Grid vytvořením rozvržení fotogalerie
+- [ ] Naučte se animace CSS a vdechněte svým návrhům život
+- [ ] Prozkoumejte preprocesory CSS, jako jsou Sass nebo Less
+- [ ] Prostudujte si principy návrhu a uplatněte je v CSS
+- [ ] Analyzujte zajímavé návrhy, které najdete online, a zkuste je napodobit
 
-### 🌟 **Vaše měsíční mistrovství v designu**
-- [ ] Vytvořit kompletní systém responsivního webdesignu
-- [ ] Naučit se CSS-in-JS nebo utility-first frameworky jako Tailwind
-- [ ] Přispívat do open source projektů se zlepšeními CSS
-- [ ] Ovládnout pokročilé koncepty CSS jako vlastní vlastnosti a containment
-- [ ] Vytvořit znovupoužitelné knihovny komponent s modulárním CSS
-- [ ] Mentorovat další, kdo se učí CSS, a sdílet designové znalosti
+### 🌟 **Měsíční cesta k mistrovství v návrhu**
+- [ ] Vytvořte kompletní systém pro návrh responzivních webů
+- [ ] Naučte se CSS-in-JS nebo frameworky založené na utilitách, jako je Tailwind
+- [ ] Přispějte k projektům s otevřeným zdrojovým kódem vylepšeními CSS
+- [ ] Zvládněte pokročilé koncepty CSS, jako jsou vlastní vlastnosti CSS a containment
+- [ ] Vytvářejte opakovaně použitelné knihovny komponent pomocí modulárního CSS
+- [ ] Veďte ostatní, kteří se učí CSS, a sdílejte své znalosti návrhu
 
-## 🎯 Váš časový plán zvládnutí CSS
+## 🎯 Časová osa vašeho mistrovství v CSS
 
 ```mermaid
 timeline
-    title Progres učení CSS
+    title CSS Learning Progression
     
-    section Základy (10 minut)
-        File Connection: Propojení CSS s HTML
-                       : Pochopení pravidel kaskády
-                       : Naučit se základy dědičnosti
+    section Foundation (10 minutes)
+        File Connection: Link CSS to HTML
+                       : Understand cascade rules
+                       : Learn inheritance basics
         
-    section Selektory (15 minut)
-        Targeting Elements: Selektory elementů
-                          : Vzory tříd
-                          : Specifičnost ID
-                          : Kombinátory
+    section Selectors (15 minutes)
+        Targeting Elements: Element selectors
+                          : Class patterns
+                          : ID specificity
+                          : Combinators
         
-    section Box Model (20 minut)
-        Layout Fundamentals: Okraje a vnitřní odsazení
-                           : Vlastnosti rámečku
-                           : Velikost obsahu
-                           : Chování box-sizing
+    section Box Model (20 minutes)
+        Layout Fundamentals: Margin and padding
+                           : Border properties
+                           : Content sizing
+                           : Box-sizing behavior
         
-    section Positioning (25 minut)
-        Element Placement: Statické vs relativní
-                         : Absolutní pozicování
-                         : Vrstva Z-index
-                         : Responsivní jednotky
+    section Positioning (25 minutes)
+        Element Placement: Static vs relative
+                         : Absolute positioning
+                         : Z-index layering
+                         : Responsive units
         
-    section Visual Design (30 minut)
-        Styling Mastery: Barvy a průhlednost
-                       : Stíny a efekty
-                       : Přechody
-                       : Vlastnosti transformace
+    section Visual Design (30 minutes)
+        Styling Mastery: Colors and opacity
+                       : Shadows and effects
+                       : Transitions
+                       : Transform properties
         
-    section Responsive Design (45 minut)
-        Multi-Device Support: Mediální dotazy
-                            : Flexibilní rozvržení
-                            : Přístup mobile-first
-                            : Optimalizace viewportu
+    section Responsive Design (45 minutes)
+        Multi-Device Support: Media queries
+                            : Flexible layouts
+                            : Mobile-first approach
+                            : Viewport optimization
         
-    section Advanced Techniques (1 týden)
-        Modern CSS: Flexbox rozvržení
-                  : CSS Grid systémy
-                  : Vlastní vlastnosti
-                  : Klíčové snímky animací
+    section Advanced Techniques (1 week)
+        Modern CSS: Flexbox layouts
+                  : CSS Grid systems
+                  : Custom properties
+                  : Animation keyframes
         
-    section Professional Skills (1 měsíc)
-        CSS Architecture: Vzory komponent
-                        : Udržovatelný kód
-                        : Optimalizace výkonu
-                        : Kompatibilita mezi prohlížeči
+    section Professional Skills (1 month)
+        CSS Architecture: Component patterns
+                        : Maintainable code
+                        : Performance optimization
+                        : Cross-browser compatibility
 ```
-### 🛠️ Shrnutí vašeho CSS nástroje
 
-Po dokončení této lekce máte nyní:
-- **Porozumění kaskádě**: Jak se styly dědí a přepisují
-- **Mistrovství selektorů**: Precizní cílení na elementy, třídy a ID
-- **Dovednosti pozicování**: Strategické umisťování a vrstvení prvků
-- **Vizuální design**: Vytváření skleněných efektů, stínů a průhlednosti
-- **Responzivní techniky**: Rozvržení založená na procentech, která se přizpůsobí obrazovce
-- **Organizace kódu**: Čistá, udržitelná struktura CSS
-- **Moderní přístupy**: Používání relativních jednotek a přístupných designových vzorů
+### 🛠️ Přehled vaší sady nástrojů CSS
 
-**Další kroky**: Vaše terárium má nyní strukturu (HTML) i styl (CSS). Závěrečná lekce přidá interaktivitu pomocí JavaScriptu!
+Po dokončení této lekce nyní zvládáte:
+- **Porozumění kaskádě**: Jak se styly dědí a vzájemně přepisují
+- **Zvládnutí selektorů**: Přesné výběry prvků pomocí značek, tříd a ID
+- **Dovednosti v oblasti pozicování**: Strategické umísťování prvků a jejich vrstvení
+- **Vizuální návrh**: Vytváření efektů skla, stínů a průhlednosti
+- **Responzivní techniky**: Rozvržení v procentech, které se přizpůsobí každé obrazovce
+- **Organizace kódu**: Přehledná a snadno udržovatelná struktura CSS
+- **Moderní postupy**: Používání relativních jednotek a přístupných vzorů návrhu
 
-## Zadání
+**Další kroky**: Vaše terárium má nyní strukturu (HTML) i styl (CSS). V závěrečné lekci přidáme interaktivitu pomocí JavaScriptu!
 
-[CSS Refactoring](assignment.md)
+## Úkol
+
+[Refaktoring CSS](assignment.md)
 
 ---
 
 <!-- CO-OP TRANSLATOR DISCLAIMER START -->
-**Prohlášení o vyloučení odpovědnosti**:
-Tento dokument byl přeložen pomocí služby automatického překladu AI [Co-op Translator](https://github.com/Azure/co-op-translator). I když usilujeme o přesnost, mějte prosím na paměti, že automatické překlady mohou obsahovat chyby nebo nepřesnosti. Originální dokument v jeho rodném jazyce by měl být považován za autoritativní zdroj. Pro důležité informace se doporučuje profesionální lidský překlad. Nejsme odpovědni za jakékoli nedorozumění nebo chybné výklady vyplývající z použití tohoto překladu.
+**Prohlášení o omezení odpovědnosti**:
+Tento dokument byl přeložen pomocí AI překladatelské služby [Co-op Translator](https://github.com/Azure/co-op-translator). Přestože usilujeme o co největší přesnost, mějte prosím na paměti, že automatizované překlady mohou obsahovat chyby nebo nepřesnosti. Originální dokument v jeho mateřském jazyce by měl být považován za autoritativní zdroj. Pro kritické informace se doporučuje profesionální lidský překlad. Nejsme odpovědní za jakékoli nedorozumění nebo nesprávné interpretace vzniklé použitím tohoto překladu.
 <!-- CO-OP TRANSLATOR DISCLAIMER END -->

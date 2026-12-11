@@ -1,38 +1,39 @@
-# Projekt rozšíření prohlížeče část 2: Zavolat API, použít místní úložiště
+# Projekt rozšíření prohlížeče, část 2: volání API a použití místního úložiště
 
 ```mermaid
 journey
-    title Vaše cesta integrací a ukládáním API
-    section Základy
-      Nastavení odkazů DOM: 3: Student
-      Přidání posluchačů událostí: 4: Student
-      Zpracování odeslání formuláře: 4: Student
-    section Správa dat
-      Implementace lokálního úložiště: 4: Student
-      Vytváření API volání: 5: Student
-      Zpracování asynchronních operací: 5: Student
-    section Uživatelská zkušenost
-      Přidání zpracování chyb: 5: Student
-      Vytvoření stavů načítání: 4: Student
-      Vylepšení interakcí: 5: Student
+    title Your API Integration & Storage Journey
+    section Foundation
+      Setup DOM references: 3: Student
+      Add event listeners: 4: Student
+      Handle form submission: 4: Student
+    section Data Management
+      Implement local storage: 4: Student
+      Build API calls: 5: Student
+      Handle async operations: 5: Student
+    section User Experience
+      Add error handling: 5: Student
+      Create loading states: 4: Student
+      Polish interactions: 5: Student
 ```
-## Kvíz před přednáškou
 
-[Kvíz před přednáškou](https://ff-quizzes.netlify.app/web/quiz/25)
+## Kvíz před lekcí
+
+[Kvíz před lekcí](https://ff-quizzes.netlify.app/web/quiz/25)
 
 ## Úvod
 
-Pamatujete na to rozšíření prohlížeče, které jste začali vytvářet? Momentálně máte hezky vypadající formulář, ale je v podstatě statický. Dnes ho oživíme tím, že ho připojíme k reálným datům a dáme mu paměť.
+Vzpomínáte si na rozšíření prohlížeče, které jste začali vytvářet? Zatím máte pěkně vypadající formulář, ale v podstatě je statický. Dnes ho oživíme tím, že ho připojíme ke skutečným datům a přidáme mu paměť.
 
-Přemýšlejte o počítačích řízení mise Apollo - neukazovaly jen fixní informace. Neustále komunikovaly s kosmickou lodí, aktualizovaly telemetrická data a pamatovaly si kritické parametry mise. To je ten druh dynamického chování, který dnes budujeme. Vaše rozšíření se připojí na internet, získá skutečná data o prostředí a zapamatuje si vaše nastavení pro příště.
+Představte si počítače řídicího střediska mise Apollo – nezobrazovaly jen neměnné informace. Neustále komunikovaly s kosmickými loděmi, aktualizovaly telemetrická data a uchovávaly důležité parametry mise. Právě takové dynamické chování dnes vytvoříme. Vaše rozšíření se připojí k internetu, získá skutečná data o životním prostředí a zapamatuje si vaše nastavení pro příště.
 
-Integrace API může znít složitě, ale ve skutečnosti jde jen o naučení vašeho kódu komunikovat s jinými službami. Ať už získáváte data o počasí, příspěvky ze sociálních médií nebo informace o uhlíkové stopě, jako budeme dělat dnes, jde především o navázání těchto digitálních spojení. Prozkoumáme také, jak prohlížeče mohou uchovávat informace - podobně jako knihovny používaly katalogy kartiček, aby si pamatovaly, kde která kniha patří.
+Integrace API může znít složitě, ale ve skutečnosti jde jen o to naučit kód komunikovat s dalšími službami. Ať už načítáte údaje o počasí, příspěvky ze sociálních sítí nebo informace o uhlíkové stopě, jako dnes, vždy jde o navázání těchto digitálních spojení. Podíváme se také na to, jak prohlížeče uchovávají informace – podobně jako knihovny používaly katalogy lístků k zapamatování, kam patří knihy.
 
-Na konci této lekce budete mít rozšíření prohlížeče, které stahuje skutečná data, ukládá uživatelská nastavení a poskytuje plynulý zážitek. Pojďme začít!
+Na konci této lekce budete mít rozšíření prohlížeče, které načítá skutečná data, ukládá uživatelské předvolby a nabízí plynulé používání. Pusťme se do toho!
 
 ```mermaid
 mindmap
-  root((Dynamická rozšíření))
+  root((Dynamic Extensions))
     DOM Manipulation
       Element Selection
       Event Handling
@@ -45,7 +46,7 @@ mindmap
       User Preferences
     API Integration
       HTTP Requests
-      Authentication
+      URL Building
       Data Parsing
       Error Handling
     Async Programming
@@ -59,47 +60,45 @@ mindmap
       Smooth Transitions
       Data Validation
 ```
-✅ Řiďte se číslovanými segmenty v příslušných souborech, abyste věděli, kde umístit svůj kód
 
-## Nastavení prvků k manipulaci v rozšíření
+✅ Podle číselných označení v příslušných souborech zjistěte, kam vložit kód
 
-Než bude váš JavaScript moci manipulovat s rozhraním, potřebuje reference na konkrétní HTML prvky. Představte si to jako dalekohled, který musí být namířený na určité hvězdy - než Galileo mohl studovat Jupiterovy měsíce, musel nejdříve najít a zaostřit samotný Jupiter.
+## Připravte prvky, se kterými bude rozšíření pracovat
 
-V souboru `index.js` vytvoříme proměnné `const`, které zachytí reference na každý důležitý prvek formuláře. Je to podobné, jako když vědci označují své přístroje - místo hledání v celé laboratoři mohou přímo přistupovat k tomu, co potřebují.
+Než může JavaScript pracovat s rozhraním, potřebuje odkazy na konkrétní prvky HTML. Představte si dalekohled, který je třeba namířit na konkrétní hvězdy – než mohl Galileo zkoumat Jupiterovy měsíce, musel nejprve najít a zaostřit na samotný Jupiter.
+
+Ve svém `index.js` souboru vytvoříme `const` proměnné, které uchovají odkazy na jednotlivé důležité prvky formuláře. Je to podobné jako označování vědeckého vybavení – místo abyste pokaždé hledali v celé laboratoři, můžete přímo sáhnout po tom, co potřebujete.
 
 ```mermaid
 flowchart LR
-    A[JavaScript Kód] --> B[document.querySelector]
-    B --> C[CSS Selektory]
-    C --> D[HTML Prvky]
+    A[JavaScript Code] --> B[document.querySelector]
+    B --> C[CSS Selectors]
+    C --> D[HTML Elements]
     
     D --> E[".form-data"]
     D --> F[".region-name"]
-    D --> G[".api-key"]
     D --> H[".loading"]
     D --> I[".errors"]
     D --> J[".result-container"]
     
-    E --> K[Formulářový Prvek]
-    F --> L[Vstupní Pole]
-    G --> M[Vstupní Pole]
-    H --> N[UI Prvek]
-    I --> O[UI Prvek]
-    J --> P[UI Prvek]
+    E --> K[Form Element]
+    F --> L[Input Field]
+    H --> N[UI Element]
+    I --> O[UI Element]
+    J --> P[UI Element]
     
     style A fill:#e1f5fe
     style D fill:#e8f5e8
     style K fill:#fff3e0
     style L fill:#fff3e0
-    style M fill:#fff3e0
 ```
+
 ```javascript
-// formulářová pole
+// form fields
 const form = document.querySelector('.form-data');
 const region = document.querySelector('.region-name');
-const apiKey = document.querySelector('.api-key');
 
-// výsledky
+// results
 const errors = document.querySelector('.errors');
 const loading = document.querySelector('.loading');
 const results = document.querySelector('.result-container');
@@ -110,15 +109,15 @@ const clearBtn = document.querySelector('.clear-btn');
 ```
 
 **Co tento kód dělá:**
-- **Zachycuje** prvky formuláře pomocí `document.querySelector()` s CSS selektory tříd
-- **Vytváří** reference na vstupní pole pro název regionu a API klíč
-- **Ustavuje** spojení na prvky zobrazující výsledky dat o spotřebě uhlíku
-- **Nastavuje** přístup k prvkům uživatelského rozhraní, jako jsou indikátory načítání a chybové zprávy
-- **Ukládá** každou referenci do proměnné `const` pro snadné opakované použití v kódu
+- **Získá** prvky formuláře pomocí `document.querySelector()` selektorů CSS tříd
+- **Vytvoří** odkaz na vstupní pole pro oblast PSČ
+- **Naváže** spojení s prvky zobrazujícími výsledky údajů o uhlíkové stopě
+- **Zajistí** přístup k prvkům uživatelského rozhraní, jako jsou indikátory načítání a chybové zprávy
+- **Uloží** odkaz na každý prvek do `const` proměnné, kterou lze snadno opakovaně použít v celém kódu
 
 ## Přidání posluchačů událostí
 
-Nyní zajistíme, aby vaše rozšíření reagovalo na uživatelské akce. Posluchači událostí jsou způsob, jakým váš kód sleduje interakce uživatele. Představte si je jako operátory ve starých telefonních ústřednách - naslouchali příchozím hovorům a spojovali správné obvody, když někdo chtěl navázat spojení.
+Teď zajistíme, aby vaše rozšíření reagovalo na akce uživatele. Posluchače událostí používá váš kód ke sledování interakcí uživatele. Představte si je jako operátory v prvních telefonních ústřednách – čekali na příchozí hovory a propojovali správné okruhy, když se někdo chtěl spojit.
 
 ```mermaid
 sequenceDiagram
@@ -128,69 +127,69 @@ sequenceDiagram
     participant API
     participant Storage
     
-    User->>Form: Vyplní region/API klíč
-    User->>Form: Klikne na odeslat
-    Form->>JavaScript: Spustí událost odeslání
+    User->>Form: Fills out postcode area
+    User->>Form: Clicks submit
+    Form->>JavaScript: Triggers submit event
     JavaScript->>JavaScript: handleSubmit(e)
-    JavaScript->>Storage: Uloží uživatelská nastavení
-    JavaScript->>API: Získá údaje o uhlíku
-    API->>JavaScript: Vrátí data
-    JavaScript->>Form: Aktualizuje rozhraní s výsledky
+    JavaScript->>Storage: Save user preferences
+    JavaScript->>API: Fetch carbon data
+    API->>JavaScript: Returns data
+    JavaScript->>Form: Update UI with results
     
-    User->>Form: Klikne na tlačítko vymazat
-    Form->>JavaScript: Spustí událost kliknutí
-    JavaScript->>Storage: Vymaže uložená data
-    JavaScript->>Form: Resetuje do počátečního stavu
+    User->>Form: Clicks clear button
+    Form->>JavaScript: Triggers click event
+    JavaScript->>Storage: Clear saved data
+    JavaScript->>Form: Reset to initial state
 ```
+
 ```javascript
 form.addEventListener('submit', (e) => handleSubmit(e));
 clearBtn.addEventListener('click', (e) => reset(e));
 init();
 ```
 
-**Co tato koncepce znamená:**
-- **Připojuje** posluchač odeslání formuláře, který se spustí, když uživatelé stisknou Enter nebo kliknou na odeslat
-- **Spojuje** posluchač kliknutí k tlačítku vymazání pro resetování formuláře
-- **Předává** objekt události `(e)` obslužným funkcím pro další kontrolu
-- **Volá** funkci `init()` ihned, aby nastavila počáteční stav rozšíření
+**Vysvětlení těchto pojmů:**
+- **Připojí** posluchač události odeslání k formuláři, který se spustí, když uživatel stiskne Enter nebo klikne na tlačítko Odeslat
+- **Propojí** posluchač události kliknutí s tlačítkem pro vymazání, které resetuje formulář
+- **Předá** objekt události `(e)` obslužným funkcím, aby měly větší kontrolu
+- **Zavolá** funkci `init()` okamžitě a nastaví tak počáteční stav rozšíření
 
-✅ Všimněte si zjednodušené syntaxe šipkové funkce použité zde. Tento moderní přístup v JavaScriptu je čistší než tradiční funkční výrazy, ale obě fungují stejně dobře!
+✅ Všimněte si zde použité zkrácené syntaxe šipkových funkcí. Tento moderní přístup k JavaScriptu je přehlednější než tradiční zápis funkcí, ale oba způsoby fungují stejně dobře!
 
 ### 🔄 **Pedagogická kontrola**
-**Porozumění zpracování událostí**: Než přejdete k inicializaci, ujistěte se, že:
-- ✅ Dokážete vysvětlit, jak `addEventListener` spojuje uživatelské akce s JavaScriptovými funkcemi
-- ✅ Chápete, proč předáváme objekt události `(e)` do obslužných funkcí
-- ✅ Rozumíte rozdílu mezi událostmi `submit` a `click`
-- ✅ Umíte popsat, kdy a proč se volá funkce `init()`
+**Porozumění zpracování událostí**: Než přejdete k inicializaci, ujistěte se, že dokážete:
+- ✅ Vysvětlit, jak `addEventListener` propojuje akce uživatele s funkcemi JavaScriptu
+- ✅ Pochopit, proč předáváme objekt události `(e)` obslužným funkcím
+- ✅ Rozpoznat rozdíl mezi `submit` a `click` událostmi
+- ✅ Popsat, kdy se spustí funkce `init()` a proč
 
-**Rychlý test**: Co by se stalo, kdybyste zapomněli `e.preventDefault()` u odeslání formuláře?
-*Odpověď: Stránka by se znovu načetla, což by ztratilo veškerý stav JavaScriptu a přerušilo uživatelský zážitek*
+**Rychlý test pro sebe**: Co by se stalo, kdybyste při odeslání formuláře zapomněli `e.preventDefault()` ?
+*Odpověď: Stránka by se znovu načetla, čímž by se ztratil veškerý stav JavaScriptu a přerušilo by se používání stránky*
 
-## Vytvoření funkcí pro inicializaci a reset
+## Vytvoření inicializační a resetovací funkce
 
-Vytvoříme logiku inicializace pro vaše rozšíření. Funkce `init()` je jako navigační systém lodi kontrolující své přístroje - zjistí aktuální stav a podle toho upraví rozhraní. Kontroluje, zda už někdo vaše rozšíření používal, a načte jeho předchozí nastavení.
+Vytvořme inicializační logiku vašeho rozšíření. Funkce `init()` je jako navigační systém lodi, který kontroluje přístroje – zjišťuje aktuální stav a podle něj upravuje rozhraní. Kontroluje, zda už někdo vaše rozšíření použil, a načte jeho předchozí nastavení.
 
-Funkce `reset()` poskytuje uživatelům nový začátek - podobně jako vědci mezi experimenty resetují přístroje, aby zajistili čistá data.
+Funkce `reset()` umožňuje uživatelům začít znovu – podobně jako vědci před experimentem resetují své přístroje, aby měli čistá data.
 
 ```javascript
 function init() {
-	// Zkontrolujte, zda uživatel má předchozí uložené API přihlašovací údaje
-	const storedApiKey = localStorage.getItem('apiKey');
+	// Check if the user has already saved a postcode area
 	const storedRegion = localStorage.getItem('regionName');
 
-	// Nastavte ikonu rozšíření na obecnou zelenou (zástupný symbol pro budoucí lekci)
-	// TODO: Implementujte aktualizaci ikony v příští lekci
+	// Set extension icon to generic green (placeholder for future lesson)
+	// TODO: Implement icon update in next lesson
 
-	if (storedApiKey === null || storedRegion === null) {
-		// První uživatel: zobrazte formulář nastavení
+	if (storedRegion === null) {
+		// First-time user: show the setup form
 		form.style.display = 'block';
 		results.style.display = 'none';
 		loading.style.display = 'none';
 		clearBtn.style.display = 'none';
 		errors.textContent = '';
 	} else {
-		// Vracející se uživatel: automaticky načtěte jejich uložená data
-		displayCarbonUsage(storedApiKey, storedRegion);
+		// Returning user: load their saved data automatically
+		displayCarbonUsage(storedRegion);
 		results.style.display = 'none';
 		form.style.display = 'none';
 		clearBtn.style.display = 'block';
@@ -199,287 +198,329 @@ function init() {
 
 function reset(e) {
 	e.preventDefault();
-	// Vymažte uložený region, aby uživatel mohl zvolit nové umístění
+	// Clear stored region to allow user to choose a new location
 	localStorage.removeItem('regionName');
-	// Restartujte inicializační proces
+	// Restart the initialization process
 	init();
 }
 ```
 
 **Co se zde děje:**
-- **Načítá** uložený API klíč a region z místního úložiště prohlížeče
-- **Kontroluje**, zda jde o nového uživatele (žádné uložené údaje) nebo uživatele vracejícího se
-- **Zobrazuje** formulář nastavení pro nové uživatele a skrývá ostatní prvky rozhraní
-- **Načítá** uložená data automaticky pro vracející se uživatele a zobrazuje možnost resetu
-- **Řídí** stav uživatelského rozhraní na základě dostupných dat
+- **Načte** uloženou oblast PSČ z místního úložiště prohlížeče
+- **Zkontroluje** zda jde o nového uživatele (zatím nejsou uložena žádná data) nebo o vracejícího se uživatele
+- **Zobrazí** novým uživatelům úvodní formulář a skryje ostatní prvky rozhraní
+- **Načte** vracejícím se uživatelům automaticky uložená data a zobrazí možnost resetování
+- **Spravuje** stav uživatelského rozhraní podle dostupných dat
 
-**Klíčové koncepty lokálního úložiště:**
-- **Udržuje** data mezi relacemi prohlížeče (na rozdíl od session storage)
-- **Ukládá** data jako páry klíč-hodnota pomocí `getItem()` a `setItem()`
-- **Vrací** `null`, pokud pro daný klíč neexistují žádná data
-- **Poskytuje** jednoduchý způsob, jak zapamatovat uživatelská nastavení
+**Důležité informace o Local Storage:**
+- **Uchovává** data mezi relacemi prohlížeče (na rozdíl od úložiště relace)
+- **Ukládá** data ve dvojicích klíč–hodnota pomocí `getItem()` a `setItem()`
+- **Vrací** `null` v případě, že pro daný klíč neexistují žádná data
+- **Poskytuje** jednoduchý způsob, jak si zapamatovat uživatelské předvolby a nastavení
 
-> 💡 **Porozumění úložišti v prohlížeči**: [LocalStorage](https://developer.mozilla.org/docs/Web/API/Window/localStorage) dává vašemu rozšíření trvalou paměť. Přemýšlejte, jak starověká Alexandrijská knihovna uchovávala svitky - informace zůstaly dostupné i potom, co učenci odešli a vrátili se.
+> 💡 **Informace o úložišti prohlížeče**: [LocalStorage](https://developer.mozilla.org/docs/Web/API/Window/localStorage) je jako trvalá paměť pro vaše rozšíření. Představte si, jak starověká Alexandrijská knihovna uchovávala svitky – informace zůstaly dostupné, i když učenci odešli a později se vrátili.
 >
 > **Hlavní vlastnosti:**
-> - **Přetrvává** i po zavření prohlížeče
-> - **Přežívá** restart počítače a havárie prohlížeče
-> - **Poskytuje** dostatečný prostor pro uživatelská nastavení
+> - **Uchovává** data i po zavření prohlížeče
+> - **Přežije** restart počítače i pád prohlížeče
+> - **Poskytuje** dostatek prostoru pro ukládání uživatelských předvoleb
 > - **Nabízí** okamžitý přístup bez síťového zpoždění
 
-> **Důležitá poznámka**: Vaše rozšíření má vlastní izolované místní úložiště, které je oddělené od běžných webových stránek. To zajišťuje bezpečnost a zabraňuje konfliktům s jinými weby.
+> **Důležitá poznámka**: Rozšíření prohlížeče má vlastní izolované místní úložiště, oddělené od běžných webových stránek. To zvyšuje bezpečnost a předchází konfliktům s jinými weby.
 
-Své uložené údaje si můžete prohlédnout otevřením nástrojů pro vývojáře prohlížeče (F12), přechodem na záložku **Application** a rozbalením sekce **Local Storage**.
+Uložená data si můžete zobrazit otevřením vývojářských nástrojů prohlížeče (F12), přechodem na kartu **Aplikace** a rozbalením sekce **Místní úložiště** .
 
 ```mermaid
 stateDiagram-v2
-    [*] --> CheckStorage: Spuštění rozšíření
-    CheckStorage --> FirstTime: Žádná uložená data
-    CheckStorage --> Returning: Data nalezena
+    [*] --> CheckStorage: Extension starts
+    CheckStorage --> FirstTime: No stored data
+    CheckStorage --> Returning: Data found
     
-    FirstTime --> ShowForm: Zobrazit konfigurační formulář
-    ShowForm --> UserInput: Uživatel zadává data
-    UserInput --> SaveData: Uložit do localStorage
-    SaveData --> FetchAPI: Získat data o uhlíku
+    FirstTime --> ShowForm: Display setup form
+    ShowForm --> UserInput: User enters data
+    UserInput --> SaveData: Store in localStorage
+    SaveData --> FetchAPI: Get carbon data
     
-    Returning --> LoadData: Načíst z localStorage
-    LoadData --> FetchAPI: Získat data o uhlíku
+    Returning --> LoadData: Read from localStorage
+    LoadData --> FetchAPI: Get carbon data
     
-    FetchAPI --> ShowResults: Zobrazit data
-    ShowResults --> UserAction: Uživatelská interakce
+    FetchAPI --> ShowResults: Display data
+    ShowResults --> UserAction: User interacts
     
-    UserAction --> Reset: Kliknuto tlačítko vymazat
-    UserAction --> ShowResults: Zobrazit data
+    UserAction --> Reset: Clear button clicked
+    UserAction --> ShowResults: View data
     
-    Reset --> ClearStorage: Odstranit uložená data
-    ClearStorage --> FirstTime: Návrat ke konfiguraci
+    Reset --> ClearStorage: Remove saved data
+    ClearStorage --> FirstTime: Back to setup
 ```
-![Panel místního úložiště](../../../../translated_images/cs/localstorage.472f8147b6a3f8d1.webp)
 
-> ⚠️ **Bezpečnostní upozornění**: Ve výrobních aplikacích ukládání API klíčů do LocalStorage představuje bezpečnostní rizika, protože k těmto datům může přistupovat JavaScript. Pro výukové účely tento přístup stačí, ale reálné aplikace by měly používat bezpečné serverové úložiště pro citlivé údaje.
+Po odeslání `SW1A`se v sekci **Místní úložiště** zobrazí jedna položka pro vaše rozšíření:
+
+| Klíč | Hodnota |
+|---|---|
+| `regionName` | `SW1A` |
+
+> ⚠️ **Bezpečnostní upozornění**: Oblast PSČ není tajná, takže LocalStorage je pro její uložení vhodné. Mnoho rozhraní API však vyžaduje klíč API a každý JavaScript spuštěný na stránce může číst LocalStorage. Skutečné aplikace proto uchovávají klíče a další přihlašovací údaje v zabezpečeném úložišti na straně serveru.
 
 ## Zpracování odeslání formuláře
 
-Nyní zpracujeme, co se stane, když někdo odešle váš formulář. Prohlížeče běžně po odeslání formuláře stránku znovu načtou, ale my toto chování zachytíme, abychom vytvořili plynulejší zážitek.
+Teď se budeme věnovat tomu, co se stane, když někdo odešle váš formulář. Prohlížeče při odeslání formuláře ve výchozím nastavení znovu načtou stránku, ale tomuto chování zabráníme a zajistíme plynulejší používání.
 
-Tento přístup je analogický tomu, jak řídící středisko mise zpracovává komunikaci s kosmickou lodí - místo resetování celého systému při každém přenosu udržují nepřetržitý provoz a zároveň zpracovávají nové informace.
+Tento přístup připomíná způsob, jakým řídicí středisko zpracovává komunikaci s kosmickými loděmi – místo resetování celého systému při každém přenosu se systém nepřetržitě používá a zároveň zpracovává nové informace.
 
 Vytvořte funkci, která zachytí událost odeslání formuláře a získá vstup uživatele:
 
 ```javascript
 function handleSubmit(e) {
 	e.preventDefault();
-	setUpUser(apiKey.value, region.value);
+	// Tidy the input: " sw1a " becomes "SW1A"
+	const postcodeArea = region.value.trim().toUpperCase();
+	setUpUser(postcodeArea);
 }
 ```
 
-**V předchozím kódu jsme:**
-- **Zabránili** výchozímu chování odeslání formuláře, které by obnovilo stránku
-- **Získali** hodnoty uživatelských vstupů z polí API klíč a region
-- **Předali** data formuláře funkci `setUpUser()` pro další zpracování
-- **Udrželi** chování jedné stránky bez znovunačítání
+**V uvedeném kódu jsme:**
+- **Zabránili** výchozímu chování při odeslání formuláře, které by obnovilo stránku
+- **Upravili** hodnotu pole pro oblast PSČ: `trim()` odstranili přebytečné mezery a `toUpperCase()` změnili písmena na velká
+- **Předali** data formuláře funkci `setUpUser()` ke zpracování
+- **Zachovali** chování jednostránkové aplikace tím, že jsme zabránili opětovnému načtení stránky
 
-✅ Pamatujte, že vaše HTML pole formuláře mají atribut `required`, takže prohlížeč automaticky ověří, že uživatel zadal jak API klíč, tak region před spuštěním této funkce.
+✅ Nezapomeňte, že pole formuláře HTML obsahují atribut `required` , takže prohlížeč automaticky zkontroluje, zda uživatel zadal oblast PSČ, než se tato funkce spustí.
 
-## Nastavení uživatelských preferencí
+## Nastavení uživatelských předvoleb
 
-Funkce `setUpUser` je odpovědná za uložení uživatelských přihlašovacích údajů a zahájení prvního volání API. Toto poskytuje hladký přechod od nastavení k zobrazení výsledků.
+Funkce `setUpUser` uloží oblast PSČ uživatele a spustí první volání API. Tím se zajistí plynulý přechod od nastavení k zobrazení výsledků.
 
 ```javascript
-function setUpUser(apiKey, regionName) {
-	// Uložit uživatelské přihlašovací údaje pro budoucí relace
-	localStorage.setItem('apiKey', apiKey);
+function setUpUser(regionName) {
+	// Save the postcode area for future sessions
 	localStorage.setItem('regionName', regionName);
 	
-	// Aktualizovat uživatelské rozhraní pro zobrazení stavu načítání
+	// Update UI to show loading state
 	loading.style.display = 'block';
 	errors.textContent = '';
 	clearBtn.style.display = 'block';
 	
-	// Načíst data o spotřebě uhlíku pomocí uživatelských přihlašovacích údajů
-	displayCarbonUsage(apiKey, regionName);
+	// Fetch carbon usage data for that area
+	displayCarbonUsage(regionName);
 }
 ```
 
-**Krok za krokem, co se děje:**
-- **Ukládá** API klíč a název regionu do místního úložiště pro budoucí použití
-- **Zobrazuje** indikátor načítání, aby uživatelé viděli, že data se získávají
-- **Maže** předchozí chybové zprávy z displeje
-- **Ukazuje** tlačítko pro vymazání, aby uživatelé mohli později nastavení resetovat
-- **Spouští** API volání pro získání aktuálních dat o spotřebě uhlíku
+**Co se děje krok za krokem:**
+- **Uloží** oblast PSČ do místního úložiště pro pozdější použití
+- **Zobrazí** indikátor načítání, aby uživatelé věděli, že se načítají data
+- **Vymaže** všechny předchozí chybové zprávy zobrazené na stránce
+- **Zobrazí** tlačítko pro vymazání, aby uživatelé mohli později resetovat nastavení
+- **Spustí** volání API, které načte skutečná data o uhlíkové stopě
 
-Tato funkce vytváří plynulý uživatelský zážitek tím, že spravuje jak trvalost dat, tak aktualizace uživatelského rozhraní v jednom koordinovaném kroku.
+Tato funkce zajišťuje plynulé používání tím, že koordinovaně spravuje ukládání dat i aktualizace uživatelského rozhraní.
 
-## Zobrazení dat o spotřebě uhlíku
+## Zobrazení údajů o uhlíkové stopě
 
-Nyní připojíme vaše rozšíření k externím zdrojům dat prostřednictvím API. To promění vaše rozšíření ze samostatného nástroje na něco, co umí přistupovat k aktuálním informacím z celého internetu.
+Teď propojíme vaše rozšíření s externími zdroji dat prostřednictvím API. Díky tomu se z něj stane nástroj, který není samostatný, ale dokáže získávat aktuální informace z celého internetu.
 
-**Porozumění API**
+**Informace o API**
 
-[API](https://www.webopedia.com/TERM/A/API.html) jsou způsoby, jak různé aplikace spolu komunikují. Představte si je jako telegrafní systém, který spojoval vzdálená města v 19. století - operátoři posílali požadavky na vzdálené stanice a přijímali odpovědi s požadovanými informacemi. Když kontrolujete sociální sítě, položíte hlasovému asistentovi otázku nebo používáte aplikaci na doručování, API umožňují tyto výměny dat.
+[API](https://developer.mozilla.org/en-US/docs/Glossary/API) umožňují různým aplikacím vzájemně komunikovat. Představte si je jako telegrafní síť, která v 19. století spojovala vzdálená města – operátoři posílali požadavky na vzdálené stanice a dostávali zpět požadované informace. Pokaždé, když kontrolujete sociální sítě, položíte otázku hlasovému asistentovi nebo použijete aplikaci pro doručování, zajišťují API výměnu dat.
 
 ```mermaid
 flowchart TD
-    A[Vaše Rozšíření] --> B[HTTP Požadavek]
-    B --> C[CO2 Signal API]
-    C --> D{Platný Požadavek?}
-    D -->|Ano| E[Dotaz Databáze]
-    D -->|Ne| F[Vrátit Chybu]
-    E --> G[Data o Uhlíku]
-    G --> H[JSON Odpověď]
-    H --> I[Vaše Rozšíření]
+    A[Your Extension] --> B[HTTP Request]
+    B --> C[Carbon Intensity API]
+    C --> D{Valid Request?}
+    D -->|Yes| E[Query Database]
+    D -->|No| F[Return Error]
+    E --> G[Carbon Data]
+    G --> H[JSON Response]
+    H --> I[Your Extension]
     F --> I
-    I --> J[Aktualizovat UI]
+    I --> J[Update UI]
     
-    subgraph "API Požadavek"
-        K[Hlavičky: auth-token]
-        L[Parametry: countryCode]
-        M[Metoda: GET]
+    subgraph "API Request"
+        K["Path: /regional/postcode/SW1A"]
+        L["Header: Accept: application/json"]
+        M[Method: GET]
     end
     
-    subgraph "API Odpověď"
-        N[Intenzita Uhlíku]
-        O[% Fosilního Paliva]
-        P[Časové Razítko]
+    subgraph "API Response"
+        N[Carbon Intensity]
+        O[Generation Mix]
+        P[Time Period]
     end
     
     style C fill:#e8f5e8
     style G fill:#fff3e0
     style I fill:#e1f5fe
 ```
-**Klíčové koncepty REST API:**
-- **REST** znamená 'Representational State Transfer' (přeneseně reprezentativní stav)
-- **Používá** standardní HTTP metody (GET, POST, PUT, DELETE) pro práci s daty
-- **Vrací** data v předvídatelných formátech, typicky JSON
-- **Poskytuje** konzistentní URL koncové body pro různé typy požadavků
 
-✅ API [CO2 Signal](https://www.co2signal.com/), které použijeme, poskytuje v reálném čase data o uhlíkové intenzitě elektrických sítí po celém světě. Pomáhá uživatelům pochopit environmentální dopad jejich spotřeby elektřiny!
+**Důležité informace o REST API:**
+- **REST** je zkratka pro Representational State Transfer
+- **Používá** standardní metody HTTP (GET, POST, PUT, DELETE) pro práci s daty
+- **Vrací** data v předvídatelných formátech, obvykle JSON
+- **Poskytuje** konzistentní koncové body s adresami URL pro různé typy požadavků
 
-> 💡 **Porozumění asynchronnímu JavaScriptu**: Klíčové slovo [`async`](https://developer.mozilla.org/docs/Web/JavaScript/Reference/Statements/async_function) umožňuje vašemu kódu současně zpracovávat více operací. Když požádáte server o data, nechcete, aby se celé rozšíření zaseklo - to by bylo jako když řízení letového provozu přestane fungovat, dokud nereaguje jeden letadlo.
+✅ Rozhraní API [Carbon Intensity API](https://carbon-intensity.github.io/api-definitions/) které použijeme, provozuje britský provozovatel národní energetické soustavy (NESO). Je zdarma, nevyžaduje klíč API a poskytuje údaje o uhlíkové intenzitě i skladbě paliv používaných k výrobě elektřiny v jednotlivých oblastech Velké Británie. Aktualizuje se každou půlhodinu a pomáhá uživatelům porozumět dopadu spotřeby elektřiny na životní prostředí!
+
+> 💡 **Informace o asynchronním JavaScriptu**: Klíčové slovo [`async` keyword](https://developer.mozilla.org/docs/Web/JavaScript/Reference/Statements/async_function) umožňuje vašemu kódu zpracovávat více operací současně. Když požádáte server o data, nechcete, aby se celé rozšíření zaseklo – bylo by to jako zastavit veškerý provoz řízení letového provozu, dokud se neozve jedno letadlo.
 >
 > **Hlavní výhody:**
-> - **Udržuje** rozšíření responzivní během načítání dat
-> - **Dovoluje** pokračovat v běhu jiného kódu během síťových požadavků
-> - **Zlepšuje** čitelnost kódu oproti tradičním callbackům
-> - **Umožňuje** elegantní zpracování chyb síťového provozu
+> - **Zachovává** responzivitu rozšíření během načítání dat
+> - **Umožňuje** pokračovat ve vykonávání dalšího kódu během síťových požadavků
+> - **Zlepšuje** čitelnost kódu ve srovnání s tradičním přístupem založeným na zpětných voláních
+> - **Umožňuje** elegantně zpracovávat chyby sítě
 
-Tady je krátké video o `async`:
+Zde je krátké video o `async`:
 
-[![Async and Await for managing promises](https://img.youtube.com/vi/YwmlRkrxvkk/0.jpg)](https://youtube.com/watch?v=YwmlRkrxvkk "Async and Await for managing promises")
+[![asynchronním zpracování příslibů pomocí Async a Await](https://img.youtube.com/vi/YwmlRkrxvkk/0.jpg)](https://youtube.com/watch?v=YwmlRkrxvkk "Async and Await for managing promises")
 
-> 🎥 Klikněte na obrázek výše pro video o async/await.
+> 🎥 Kliknutím na obrázek výše spustíte video o async/await.
 
 ### 🔄 **Pedagogická kontrola**
-**Porozumění asynchronnímu programování**: Před ponořením do funkce API si ověřte, že rozumíte:
-- ✅ Proč používáme `async/await` místo blokování celého rozšíření
-- ✅ Jak bloky `try/catch` elegantně zpracovávají chyby sítě
+**Porozumění asynchronnímu programování**: Než přejdete k funkci API, ověřte si, že rozumíte těmto bodům:
+- ✅ Proč používáme `async/await` místo zablokování celého rozšíření
+- ✅ Jak bloky `try/catch` umožňují elegantně zpracovat síťové chyby
 - ✅ Rozdíl mezi synchronními a asynchronními operacemi
-- ✅ Proč mohou volání API selhat a jak tyto chyby řešit
+- ✅ Proč volání API mohou selhat a jak tyto chyby zpracovat
 
-**Reálné příklady asynchronního chování:**
-- **Objednávání jídla**: Nečekáte v kuchyni - dostanete účtenku a můžete dělat jiné věci
-- **Odesílání e-mailů**: Vaše aplikace nezamrzne během odesílání - můžete napsat další e-maily
-- **Načítání webových stránek**: Obrázky se načítají postupně, zatímco už čtete text
+**Souvislost s praxí**: Zamyslete se nad těmito každodenními příklady asynchronního zpracování:
+- **Objednávání jídla**: Nečekáte u kuchyně – dostanete účtenku a věnujete se jiným činnostem
+- **Odesílání e-mailů**: E-mailová aplikace během odesílání nezamrzne – můžete psát další e-maily
+- **Načítání webových stránek**: Obrázky se načítají postupně, zatímco vy už můžete číst text
 
-**Průběh autentizace API:**
+**Průběh požadavku API**:
 ```mermaid
 sequenceDiagram
-    participant Ext as Rozšíření
-    participant API as CO2 Signal API
-    participant DB as Databáze
+    participant Ext as Extension
+    participant API as Carbon Intensity API
+    participant DB as Database
     
-    Ext->>API: Požadavek s auth-tokenem
-    API->>API: Ověřit token
-    API->>DB: Dotaz na údaje o uhlíku
-    DB->>API: Vrátit data
-    API->>Ext: JSON odpověď
-    Ext->>Ext: Aktualizovat UI
+    Ext->>API: GET /regional/postcode/SW1A
+    API->>API: Look up the region for SW1A
+    API->>DB: Query carbon data
+    DB->>API: Return data
+    API->>Ext: JSON response
+    Ext->>Ext: Update UI
 ```
-Vytvořte funkci, která načte a zobrazí data o spotřebě uhlíku:
+
+Vytvořte funkci, která načte a zobrazí údaje o uhlíkové stopě:
 
 ```javascript
-// Moderní přístup pomocí fetch API (není potřeba žádných externích závislostí)
-async function displayCarbonUsage(apiKey, region) {
+// Modern fetch API approach (no external dependencies needed)
+async function displayCarbonUsage(regionName) {
 	try {
-		// Získat data o intenzitě uhlíku z API CO2 Signal
-		const response = await fetch('https://api.co2signal.com/v1/latest', {
-			method: 'GET',
-			headers: {
-				'auth-token': apiKey,
-				'Content-Type': 'application/json'
-			},
-			// Přidat parametry dotazu pro konkrétní region
-			...new URLSearchParams({ countryCode: region }) && {
-				url: `https://api.co2signal.com/v1/latest?countryCode=${region}`
-			}
-		});
+		// Fetch carbon intensity data for the postcode area (no API key needed)
+		const response = await fetch(
+			`https://api.carbonintensity.org.uk/regional/postcode/${encodeURIComponent(regionName)}`,
+			{ headers: { Accept: 'application/json' } }
+		);
 
-		// Zkontrolovat, zda byl požadavek na API úspěšný
+		// Check if the API request was successful
 		if (!response.ok) {
 			throw new Error(`API request failed: ${response.status}`);
 		}
 
 		const data = await response.json();
-		const carbonData = data.data;
+		// The region and its latest reading are the first items in two arrays
+		const regionData = data.data[0];
+		const reading = regionData.data[0];
 
-		// Vypočítat zaokrouhlenou hodnotu intenzity uhlíku
-		const carbonIntensity = Math.round(carbonData.carbonIntensity);
+		const carbonIntensity = reading.intensity.forecast;
+		// Add up the share of electricity made from gas and coal
+		const fossilFuelPercentage = reading.generationmix
+			.filter((source) => source.fuel === 'gas' || source.fuel === 'coal')
+			.reduce((total, source) => total + source.perc, 0);
 
-		// Aktualizovat uživatelské rozhraní načtenými daty
+		// Update the user interface with fetched data
 		loading.style.display = 'none';
 		form.style.display = 'none';
-		myregion.textContent = region.toUpperCase();
+		myregion.textContent = `${regionData.shortname} (${regionName})`;
 		usage.textContent = `${carbonIntensity} grams (grams CO₂ emitted per kilowatt hour)`;
-		fossilfuel.textContent = `${carbonData.fossilFuelPercentage.toFixed(2)}% (percentage of fossil fuels used to generate electricity)`;
+		fossilfuel.textContent = `${fossilFuelPercentage.toFixed(2)}% (percentage of electricity made from gas and coal)`;
 		results.style.display = 'block';
 
-		// TODO: calculateColor(carbonIntensity) - implementovat v další lekci
+		// TODO: calculateColor(carbonIntensity) - implement in next lesson
 
 	} catch (error) {
 		console.error('Error fetching carbon data:', error);
 		
-		// Zobrazit uživatelsky přívětivou chybovou zprávu
+		// Show user-friendly error message
 		loading.style.display = 'none';
 		results.style.display = 'none';
-		errors.textContent = 'Sorry, we couldn\'t fetch data for that region. Please check your API key and region code.';
+		errors.textContent = 'Sorry, we couldn\'t fetch data for that area. Please check the postcode area, for example SW1A.';
 	}
 }
 ```
 
+Zde je příklad JSONu, který API vrátilo pro `SW1A` 9. prosince 2026. Čísla se mění každou půlhodinu:
+
+```json
+{
+  "data": [
+    {
+      "regionid": 13,
+      "dnoregion": "UKPN London",
+      "shortname": "London",
+      "postcode": "SW1A",
+      "data": [
+        {
+          "from": "2026-12-09T13:00Z",
+          "to": "2026-12-09T13:30Z",
+          "intensity": { "forecast": 224, "index": "high" },
+          "generationmix": [
+            { "fuel": "biomass", "perc": 4.4 },
+            { "fuel": "coal", "perc": 0 },
+            { "fuel": "imports", "perc": 6.2 },
+            { "fuel": "gas", "perc": 48.1 },
+            { "fuel": "nuclear", "perc": 8.7 },
+            { "fuel": "other", "perc": 0 },
+            { "fuel": "hydro", "perc": 0.1 },
+            { "fuel": "solar", "perc": 4.3 },
+            { "fuel": "wind", "perc": 28.2 }
+          ]
+        }
+      ]
+    }
+  ]
+}
+```
+
+Plyn a uhlí dohromady tvoří 48,1 %, takže rozšíření v Londýně zobrazuje 48,10 % elektřiny z fosilních paliv. Hodnota `index` je vlastní hodnocení API od velmi nízkého po velmi vysoké.
+
 **Co se zde děje:**
-- **Používá** moderní API `fetch()` místo externích knihoven jako Axios pro čistý, nezávislý kód
-- **Provádí** správnou kontrolu chyb pomocí `response.ok` pro včasné zachycení selhání API
-- **Zpracovává** asynchronní operace pomocí `async/await` pro čitelnější tok kódu
-- **Autentizuje** se pomocí `auth-token` hlavičky v CO2 Signal API
-- **Parsuje** JSON odpověď a získává data o uhlíkové intenzitě
-- **Aktualizuje** více prvků uživatelského rozhraní s naformátovanými environmentálními daty
-- **Zobrazuje** uživatelsky přívětivé chybové zprávy při selhání API volání
+- **Používá** moderní rozhraní `fetch()` místo externích knihoven, jako je Axios, takže je kód čistší a nezávislý na dalších závislostech
+- **Zajišťuje** správnou kontrolu chyb pomocí `response.ok` k včasnému zachycení selhání API
+- **Zpracovává** asynchronní operace pomocí `async/await` pro přehlednější tok kódu
+- **Sestavuje** adresu URL požadavku z oblasti PSČ pomocí šablonového řetězce, přičemž používá `encodeURIComponent()` aby byla hodnota bezpečná pro vložení do adresy URL
+- **Analyzuje** data odpovědi JSON a získává z nich údaje o uhlíkové intenzitě
+- **Sčítá** podíly plynu a uhlí ve skladbě výroby pomocí `filter()` a `reduce()`
+- **Aktualizuje** více prvků uživatelského rozhraní pomocí formátovaných údajů o životním prostředí
+- **Zobrazuje** uživatelsky srozumitelné chybové zprávy při selhání volání API
 
-**Demonstrování klíčových moderních konceptů JavaScriptu:**
-- **Šablonové literály** s `${}` syntaxí pro čisté formátování řetězců
+**Předvedené důležité moderní koncepty JavaScriptu:**
+- **Šablonové řetězce** se syntaxí `${}` pro přehledné formátování řetězců
 - **Zpracování chyb** pomocí bloků try/catch pro robustní aplikace
-- **Async/await** vzor pro elegantní síťová volání
-- **Destrukturalizace objektů** pro extrakci specifických dat z odpovědí API
-- **Řetězení metod** pro více manipulací s DOM
+- **Async/await** přístup pro elegantní zpracování síťových požadavků
+- **Metody polí** jako `filter()` a `reduce()` pro práci se seznamy dat
+- **Řetězení metod** pro vícenásobné úpravy DOM
 
-✅ Tato funkce ukazuje několik důležitých konceptů webového vývoje - komunikaci s externími servery, autentizaci, zpracování dat, aktualizaci rozhraní a elegantní správu chyb. To jsou základní dovednosti, které profesionální vývojáři běžně používají.
+✅ Tato funkce předvádí několik důležitých konceptů vývoje webu – komunikaci s externími servery, zpracování dat, aktualizaci rozhraní a elegantní správu chyb. Jde o základní dovednosti, které profesionální vývojáři pravidelně používají.
 
 ```mermaid
 flowchart TD
-    A[Zahájit volání API] --> B[Načíst požadavek]
-    B --> C{Síť úspěšná?}
-    C -->|Ne| D[Chyba sítě]
-    C -->|Ano| E{Odpověď OK?}
-    E -->|Ne| F[Chyba API]
-    E -->|Ano| G[Zpracovat JSON]
-    G --> H{Platná data?}
-    H -->|Ne| I[Chyba dat]
-    H -->|Ano| J[Aktualizovat UI]
+    A[Start API Call] --> B[Fetch Request]
+    B --> C{Network Success?}
+    C -->|No| D[Network Error]
+    C -->|Yes| E{Response OK?}
+    E -->|No| F[API Error]
+    E -->|Yes| G[Parse JSON]
+    G --> H{Valid Data?}
+    H -->|No| I[Data Error]
+    H -->|Yes| J[Update UI]
     
-    D --> K[Zobrazit chybovou zprávu]
+    D --> K[Show Error Message]
     F --> K
     I --> K
-    J --> L[Skrýt načítání]
+    J --> L[Hide Loading]
     K --> L
     
     style A fill:#e1f5fe
@@ -487,168 +528,171 @@ flowchart TD
     style K fill:#ffebee
     style L fill:#f3e5f5
 ```
+
 ### 🔄 **Pedagogická kontrola**
-**Kompletní porozumění systému**: Ověřte svou znalost celého toku:
+**Kompletní porozumění systému**: Ověřte si, že ovládáte celý průběh:
 - ✅ Jak reference na DOM umožňují JavaScriptu ovládat rozhraní
-- ✅ Proč místní úložiště zajišťuje trvalost mezi relacemi prohlížeče
-- ✅ Jak async/await dělají volání API bez zamrznutí rozšíření
-- ✅ Co se stane při selhání volání API a jak jsou chyby řešeny
-- ✅ Proč uživatelský zážitek obsahuje indikátory načítání a chybové zprávy
+- ✅ Proč místní úložiště zajišťuje uchování dat mezi relacemi prohlížeče
+- ✅ Jak async/await umožňuje volání API, aniž by došlo k zamrznutí rozšíření
+- ✅ Co se stane, když volání API selžou, a jak se zpracovávají chyby
+- ✅ Proč uživatelská zkušenost zahrnuje indikátory načítání a chybové zprávy
 
 🎉 **Co jste dokázali:** Vytvořili jste rozšíření prohlížeče, které:
-- **Připojuje** se k internetu a získává skutečná environmentální data
-- **Ukládá** uživatelská nastavení mezi relacemi
-- **Elegantně** zpracovává chyby místo pádu
-- **Poskytuje** plynulý, profesionální uživatelský zážitek
+- **Se připojuje** k internetu a získává skutečná data o životním prostředí
+- **Uchovává** nastavení uživatele mezi relacemi
+- **Zvládá** chyby elegantně, místo aby spadlo
+- **Poskytuje** plynulou a profesionální uživatelskou zkušenost
 
-Otestujte svou práci spuštěním `npm run build` a obnovením rozšíření v prohlížeči. Nyní máte funkční sledovač uhlíkové stopy. Další lekce přidá dynamickou funkčnost ikony k dokončení rozšíření.
+Otestujte svou práci spuštěním `npm run build` a obnovením rozšíření v prohlížeči. Nyní máte funkční nástroj pro sledování uhlíkové stopy. V příští lekci přidáte dynamickou funkčnost ikon, abyste rozšíření dokončili.
 
 ---
 
-## Výzva GitHub Copilot Agenta 🚀
+## Výzva pro agenta GitHub Copilot 🚀
 
-Použijte režim Agenta k dokončení následující výzvy:
-**Popis:** Vylepšete rozšíření prohlížeče přidáním zlepšení pro zpracování chyb a funkcí pro uživatelský zážitek. Tento úkol vám pomůže procvičit práci s API, lokálním uložištěm a manipulací s DOM pomocí moderních JavaScriptových vzorů.
+Pomocí režimu Agent splňte následující výzvu:
 
-**Výzva:** Vytvořte rozšířenou verzi funkce displayCarbonUsage, která zahrnuje: 1) Mechanismus opakování při neúspěšných voláních API s exponenciálním zpětným odkladem, 2) Validaci vstupu pro kód regionu před voláním API, 3) Animaci načítání s indikátory průběhu, 4) Cachování odpovědí API v localStorage s časovými razítky vypršení platnosti (cache po dobu 30 minut) a 5) Funkci pro zobrazení historických dat z předchozích volání API. Také přidejte správné komentáře ve stylu TypeScript JSDoc dokumentující všechny parametry funkcí a návratové typy.
+**Popis:** Vylepšete rozšíření prohlížeče přidáním lepšího zpracování chyb a funkcí pro zlepšení uživatelské zkušenosti. Tato výzva vám pomůže procvičit práci s API, místním úložištěm a manipulací s DOM pomocí moderních vzorů JavaScriptu.
 
-Více o [režimu agenta](https://code.visualstudio.com/blogs/2025/02/24/introducing-copilot-agent-mode) se dozvíte zde.
+**Zadání:** Vytvořte vylepšenou verzi funkce displayCarbonUsage, která zahrnuje: 1) Mechanismus opakování neúspěšných volání API s exponenciálním prodlužováním prodlevy, 2) Ověření vstupu pro kód regionu před voláním API, 3) Animaci načítání s indikátory průběhu, 4) Ukládání odpovědí API do mezipaměti v localStorage s časovými razítky vypršení platnosti (ukládejte do mezipaměti po dobu 30 minut) a 5) Funkci pro zobrazení historických údajů z předchozích volání API. Přidejte také odpovídající komentáře JSDoc ve stylu TypeScriptu, které dokumentují všechny parametry funkcí a návratové typy.
+
+Více informací o [režimu Agent](https://code.visualstudio.com/blogs/2025/02/24/introducing-copilot-agent-mode) najdete zde.
 
 ## 🚀 Výzva
 
-Rozšiřte své znalosti o API zkoumáním množství API založených na prohlížeči, která jsou k dispozici pro webový vývoj. Vyberte si jedno z těchto API prohlížeče a vytvořte malou ukázku:
+Rozšiřte své znalosti o API tím, že prozkoumáte širokou škálu API dostupných v prohlížečích pro vývoj webových aplikací. Vyberte si jedno z těchto API prohlížeče a vytvořte malou ukázku:
 
-- [Geolocation API](https://developer.mozilla.org/docs/Web/API/Geolocation_API) – Získání aktuální polohy uživatele
-- [Notification API](https://developer.mozilla.org/docs/Web/API/Notifications_API) – Odesílání desktopových notifikací
-- [HTML Drag and Drop API](https://developer.mozilla.org/docs/Web/API/HTML_Drag_and_Drop_API) – Vytváření interaktivních táhni-a-pusť rozhraní
-- [Web Storage API](https://developer.mozilla.org/docs/Web/API/Web_Storage_API) – Pokročilé techniky lokálního úložiště
-- [Fetch API](https://developer.mozilla.org/docs/Web/API/Fetch_API) – Moderní alternativa k XMLHttpRequest
+- [Geolocation API](https://developer.mozilla.org/docs/Web/API/Geolocation_API) - Získejte aktuální polohu uživatele
+- [Notification API](https://developer.mozilla.org/docs/Web/API/Notifications_API) - Odesílejte oznámení na plochu
+- [HTML Drag and Drop API](https://developer.mozilla.org/docs/Web/API/HTML_Drag_and_Drop_API) - Vytvářejte interaktivní rozhraní pro přetahování
+- [Web Storage API](https://developer.mozilla.org/docs/Web/API/Web_Storage_API) - Pokročilé techniky práce s místním úložištěm
+- [Fetch API](https://developer.mozilla.org/docs/Web/API/Fetch_API) - Moderní alternativa k XMLHttpRequest
 
-**Výzkumné otázky k úvaze:**
-- Jaké reálné problémy toto API řeší?
-- Jak API zvládá chyby a hraniční případy?
-- Jaká bezpečnostní opatření jsou nutná při používání tohoto API?
-- Jak je toto API podporováno v různých prohlížečích?
+**Otázky k zamyšlení při průzkumu:**
+- Jaké problémy z reálného světa toto API řeší?
+- Jak API zpracovává chyby a okrajové případy?
+- Jaká bezpečnostní hlediska je třeba vzít v úvahu při používání tohoto API?
+- Jak široce je toto API podporováno v různých prohlížečích?
 
-Po výzkumu určete, jaké vlastnosti činí API přátelské pro vývojáře a spolehlivé.
+Po průzkumu určete, jaké vlastnosti dělají API přívětivým pro vývojáře a spolehlivým.
 
-## Test po přednášce
+## Kvíz po přednášce
 
-[Test po přednášce](https://ff-quizzes.netlify.app/web/quiz/26)
+[Kvíz po přednášce](https://ff-quizzes.netlify.app/web/quiz/26)
 
-## Přehled a samostudium
+## Opakování a samostudium
 
-V této lekci jste se naučili o LocalStorage a API, oba jsou velmi užitečné pro profesionální webového vývojáře. Můžete si promyslet, jak tyto dvě věci spolupracují? Přemýšlejte, jak byste navrhli webovou stránku, která by ukládala položky pro použití API.
+V této lekci jste se dozvěděli o LocalStorage a API, které jsou pro profesionálního webového vývojáře velmi užitečné. Dokážete si představit, jak tyto dvě věci spolupracují? Zamyslete se nad tím, jak byste navrhli web, který by ukládal položky určené k použití prostřednictvím API.
 
 ### ⚡ **Co můžete udělat během příštích 5 minut**
-- [ ] Otevřete záložku Application v DevTools a prozkoumejte localStorage na jakémkoliv webu
-- [ ] Vytvořte jednoduchý HTML formulář a otestujte validaci ve webovém prohlížeči
-- [ ] Vyzkoušejte ukládání a získávání dat pomocí localStorage v konzoli prohlížeče
-- [ ] Prohlédněte si data formuláře odesílaná v záložce Síť (Network)
+- [ ] Otevřete v DevTools kartu Application a prozkoumejte localStorage na libovolném webu
+- [ ] Vytvořte jednoduchý formulář HTML a vyzkoušejte ověřování formuláře v prohlížeči
+- [ ] Zkuste v konzoli prohlížeče ukládat a načítat data pomocí localStorage
+- [ ] Prohlédněte si odesílaná data formuláře pomocí karty Network
 
-### 🎯 **Co můžete zvládnout během hodiny**
-- [ ] Úspěšně splnit test po lekci a pochopit koncepty zpracování formulářů
-- [ ] Vytvořit formulář v rozšíření prohlížeče, který ukládá uživatelská nastavení
-- [ ] Implementovat validaci formulářů na straně klienta s užitečnými chybovými zprávami
-- [ ] Procvičit používání API chrome.storage pro ukládání dat rozšíření
-- [ ] Vytvořit uživatelské rozhraní reagující na uložená uživatelská nastavení
+### 🎯 **Co můžete zvládnout během této hodiny**
+- [ ] Dokončete kvíz po lekci a osvojte si koncepty zpracování formulářů
+- [ ] Vytvořte formulář v rozšíření prohlížeče, který ukládá uživatelské předvolby
+- [ ] Implementujte ověřování formuláře na straně klienta s užitečnými chybovými zprávami
+- [ ] Procvičte si používání rozhraní chrome.storage API pro uchovávání dat v rozšíření
+- [ ] Vytvořte uživatelské rozhraní, které reaguje na uložená nastavení uživatele
 
-### 📅 **Váš týdenní vývoj rozšíření**
-- [ ] Dokončit plně vybavené rozšíření prohlížeče s funkcionalitou formuláře
-- [ ] Ovládnout různé možnosti úložišť: lokální, synchronizované a session storage
-- [ ] Implementovat pokročilé funkce formulářů jako automatické dokončování a validaci
-- [ ] Přidat export/import uživatelských dat
-- [ ] Testovat své rozšíření důkladně v různých prohlížečích
-- [ ] Vylepšit uživatelský zážitek a zpracování chyb ve svém rozšíření
+### 📅 **Týden budování rozšíření**
+- [ ] Dokončete plnohodnotné rozšíření prohlížeče s funkcemi formulářů
+- [ ] Osvojte si různé možnosti ukládání: local, sync a session storage
+- [ ] Implementujte pokročilé funkce formulářů, jako je automatické doplňování a ověřování
+- [ ] Přidejte funkce importu a exportu uživatelských dat
+- [ ] Důkladně otestujte rozšíření v různých prohlížečích
+- [ ] Vylaďte uživatelskou zkušenost a zpracování chyb ve svém rozšíření
 
-### 🌟 **Měsíční zvládnutí webových API**
-- [ ] Vytvářet složité aplikace využívající různá úložiště prohlížeče
-- [ ] Naučit se vzory vývoje offline-first
-- [ ] Přispívat do open source projektů s uchováváním dat
-- [ ] Ovládnout vývoj se zaměřením na soukromí a dodržování GDPR
-- [ ] Vytvářet znovupoužitelné knihovny pro zpracování formulářů a správu dat
-- [ ] Sdílet znalosti o webových API a vývoji rozšíření
+### 🌟 **Měsíc zvládání webových API**
+- [ ] Vytvářejte komplexní aplikace s využitím různých rozhraní API pro ukládání dat v prohlížeči
+- [ ] Seznamte se se vzory vývoje s důrazem na fungování offline
+- [ ] Přispívejte do open source projektů, které se zabývají uchováváním dat
+- [ ] Osvojte si vývoj zaměřený na ochranu soukromí a dodržování GDPR
+- [ ] Vytvářejte opakovaně použitelné knihovny pro zpracování formulářů a správu dat
+- [ ] Sdílejte znalosti o webových API a vývoji rozšíření
 
-## 🎯 Časový plán vašeho mistrovství vývoje rozšíření
+## 🎯 Časová osa zvládnutí vývoje rozšíření
 
 ```mermaid
 timeline
-    title Vývoj dovedností v integraci API a ukládání dat
+    title API Integration & Storage Learning Progression
     
-    section Základy DOM (15 minut)
-        Reference prvků: zvládnutí querySelectoru
-                        : Nastavení posluchačů událostí
-                        : Základy správy stavu
+    section DOM Fundamentals (15 minutes)
+        Element References: querySelector mastery
+                          : Event listener setup
+                          : State management basics
         
-    section Lokální úložiště (20 minut)
-        Perzistence dat: Ukládání klíč-hodnota
-                        : Správa relací
-                        : Řízení uživatelských preferencí
-                        : Nástroje pro kontrolu úložiště
+    section Local Storage (20 minutes)
+        Data Persistence: Key-value storage
+                        : Session management
+                        : User preference handling
+                        : Storage inspection tools
         
-    section Zpracování formulářů (25 minut)
-        Uživatelský vstup: Validace formulářů
-                        : Prevence událostí
-                        : Extrakce dat
-                        : Přechody stavů UI
+    section Form Handling (25 minutes)
+        User Input: Form validation
+                  : Event prevention
+                  : Data extraction
+                  : UI state transitions
         
-    section Integrace API (35 minut)
-        Externí komunikace: HTTP požadavky
-                          : Vzory autentizace
-                          : Parsování JSON dat
-                          : Zpracování odpovědí
+    section API Integration (35 minutes)
+        External Communication: HTTP requests
+                              : Building request URLs
+                              : JSON data parsing
+                              : Response handling
         
-    section Asynchronní programování (40 minut)
-        Moderní JavaScript: Práce s Promisy
-                          : Vzory async/await
-                          : Správa chyb
-                          : Nezablokující operace
+    section Async Programming (40 minutes)
+        Modern JavaScript: Promise handling
+                         : Async/await patterns
+                         : Error management
+                         : Non-blocking operations
         
-    section Zpracování chyb (30 minut)
-        Robustní aplikace: Bloky try/catch
-                         : Přátelské zprávy pro uživatele
-                         : Graceful degradation
-                         : Techniky ladění
+    section Error Handling (30 minutes)
+        Robust Applications: Try/catch blocks
+                           : User-friendly messages
+                           : Graceful degradation
+                           : Debugging techniques
         
-    section Pokročilé vzory (1 týden)
-        Profesionální rozvoj: Strategie cachování
-                            : Omezení rychlosti (rate limiting)
-                            : Mechanismy opakování
-                            : Optimalizace výkonu
+    section Advanced Patterns (1 week)
+        Professional Development: Caching strategies
+                                : Rate limiting
+                                : Retry mechanisms
+                                : Performance optimization
         
-    section Produkční dovednosti (1 měsíc)
-        Firemní vlastnosti: Bezpečnostní osvědčené postupy
-                           : Verzionování API
-                           : Monitorování a logování
-                           : Škálovatelná architektura
+    section Production Skills (1 month)
+        Enterprise Features: Security best practices
+                           : API versioning
+                           : Monitoring & logging
+                           : Scalable architecture
 ```
-### 🛠️ Shrnutí vašeho nástroje pro Full-Stack vývoj
 
-Po dokončení této lekce nyní máte:
-- **Zvládnutí DOM**: Precizní cílení a manipulace s elementy
-- **Odbornost ve Storage**: Trvalé řízení dat pomocí localStorage
-- **Integrace API**: Stahování dat v reálném čase a autentizace
+### 🛠️ Přehled vaší sady nástrojů pro full-stack vývoj
+
+Po dokončení této lekce nyní ovládáte:
+- **Zvládnutí DOM**: Přesné vyhledávání a manipulaci s prvky
+- **Odbornost v ukládání dat**: Trvalou správu dat pomocí localStorage
+- **Integraci API**: Získávání dat v reálném čase a parsování JSON
 - **Asynchronní programování**: Neblokující operace s moderním JavaScriptem
-- **Zpracování chyb**: Odolné aplikace, které elegantně zvládají selhání
-- **Uživatelská zkušenost**: Stavy načítání, validace a plynulé interakce
-- **Moderní vzory**: fetch API, async/await a funkce ES6+
+- **Zpracování chyb**: Robustní aplikace, které elegantně zvládají selhání
+- **Uživatelskou zkušenost**: Indikátory načítání, ověřování a plynulé interakce
+- **Moderní vzory**: Fetch API, async/await a funkce ES6+
 
-**Profesní dovednosti získané:** Implementovali jste vzory používané v:
-- **Webových aplikacích**: Jednostránkové aplikace s externími zdroji dat
-- **Mobilním vývoji**: Aplikace řízené API s offline možnostmi
-- **Desktopovém softwaru**: Electron aplikace s trvalým uložištěm
-- **Podnikových systémech**: Autentizace, cachování a zpracování chyb
-- **Moderních frameworcích**: Vzory správy dat React/Vue/Angular
+**Získané profesionální dovednosti**: Implementovali jste vzory používané v:
+- **Webových aplikacích**: Jednostránkových aplikacích s externími zdroji dat
+- **Vývoji mobilních aplikací**: Aplikacích řízených API s možností fungovat offline
+- **Desktopovém softwaru**: Aplikacích Electron s trvalým ukládáním dat
+- **Podnikových systémech**: Autentizaci, ukládání do mezipaměti a zpracování chyb
+- **Moderních frameworkech**: Vzorech správy dat v React/Vue/Angular
 
-**Další úroveň:** Jste připraveni prozkoumat pokročilá témata jako caching strategie, WebSocket spojení v reálném čase nebo složité řízení stavů!
+**Další úroveň**: Jste připraveni prozkoumat pokročilá témata, jako jsou strategie ukládání do mezipaměti, připojení WebSocket v reálném čase nebo komplexní správa stavu!
 
 ## Zadání
 
-[Adoptujte API](assignment.md)
+[Osvojte si API](assignment.md)
 
 ---
 
 <!-- CO-OP TRANSLATOR DISCLAIMER START -->
-**Upozornění**:  
-Tento dokument byl přeložen pomocí AI překladatelské služby [Co-op Translator](https://github.com/Azure/co-op-translator). Přestože usilujeme o přesnost, mějte prosím na paměti, že automatické překlady mohou obsahovat chyby nebo nepřesnosti. Originální dokument v jeho rodném jazyce by měl být považován za autoritativní zdroj. Pro důležité informace se doporučuje profesionální lidský překlad. Neručíme za jakékoli nedorozumění nebo nesprávné interpretace vzniklé použitím tohoto překladu.
+**Prohlášení o omezení odpovědnosti**:
+Tento dokument byl přeložen pomocí AI překladatelské služby [Co-op Translator](https://github.com/Azure/co-op-translator). Přestože usilujeme o co největší přesnost, mějte prosím na paměti, že automatizované překlady mohou obsahovat chyby nebo nepřesnosti. Originální dokument v jeho mateřském jazyce by měl být považován za autoritativní zdroj. Pro kritické informace se doporučuje profesionální lidský překlad. Nejsme odpovědní za jakékoli nedorozumění nebo nesprávné interpretace vzniklé použitím tohoto překladu.
 <!-- CO-OP TRANSLATOR DISCLAIMER END -->

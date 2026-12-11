@@ -13,7 +13,7 @@
   },
   "1-getting-started-lessons/2-github-basics/README.md": {
     "original_hash": "4a2585e0effa5d0fb1cd905db565c791",
-    "translation_date": "2026-12-09T23:11:50+00:00",
+    "translation_date": "2026-12-11T01:14:44+00:00",
     "source_file": "1-getting-started-lessons/2-github-basics/README.md",
     "language_code": "es"
   },
@@ -48,8 +48,8 @@
     "language_code": "es"
   },
   "2-js-basics/1-data-types/README.md": {
-    "original_hash": "672b0bb6e8b431075f3bdb7130590d2d",
-    "translation_date": "2026-01-06T07:13:55+00:00",
+    "original_hash": "6b9f31bd1e521354d915618c19095d62",
+    "translation_date": "2026-12-11T01:06:32+00:00",
     "source_file": "2-js-basics/1-data-types/README.md",
     "language_code": "es"
   },
@@ -288,8 +288,8 @@
     "language_code": "es"
   },
   "6-space-game/3-moving-elements-around/README.md": {
-    "original_hash": "8c55a2bd4bc0ebe4c88198fd563a9e09",
-    "translation_date": "2026-01-06T07:34:10+00:00",
+    "original_hash": "8f1655dd12e29c7c0b488c76f5ae8deb",
+    "translation_date": "2026-12-11T01:07:11+00:00",
     "source_file": "6-space-game/3-moving-elements-around/README.md",
     "language_code": "es"
   },
@@ -517,7 +517,7 @@
   },
   "Git-Basics/README.md": {
     "original_hash": "1f672753fb292dc625faa6512b03772c",
-    "translation_date": "2026-12-09T23:01:58+00:00",
+    "translation_date": "2026-12-11T01:13:04+00:00",
     "source_file": "Git-Basics/README.md",
     "language_code": "es"
   },
@@ -556,30 +556,6 @@
     "translation_date": "2025-08-24T11:56:03+00:00",
     "source_file": "_404.md",
     "language_code": "es"
-  },
-  "__translation_failures__": {
-    "6-space-game/3-moving-elements-around/README.md": {
-      "original_hash": "8f1655dd12e29c7c0b488c76f5ae8deb",
-      "source_file": "6-space-game/3-moving-elements-around/README.md",
-      "language_code": "es",
-      "failure_date": "2026-12-09T23:21:41+00:00",
-      "status": "failed",
-      "error_type": "MarkdownRecoveryError",
-      "error_message": "Markdown recovery failed for chunk 2 of 'README.md' on deployment 'localizeflow-markdown-terra': Markdown translation for chunk 2 of 'README.md' could not rebuild the protected Markdown layout: Response changed the parsed Markdown structure.",
-      "translator_version": "0.24.3",
-      "failure_policy_version": 1
-    },
-    "2-js-basics/1-data-types/README.md": {
-      "original_hash": "6b9f31bd1e521354d915618c19095d62",
-      "source_file": "2-js-basics/1-data-types/README.md",
-      "language_code": "es",
-      "failure_date": "2026-12-09T23:35:40+00:00",
-      "status": "failed",
-      "error_type": "MarkdownRecoveryError",
-      "error_message": "Markdown recovery failed for chunk 1 of 'README.md' on deployment 'localizeflow-markdown-terra': Markdown translation for chunk 1 of 'README.md' could not rebuild the protected Markdown layout: Response contained an ambiguous extra JSON value.",
-      "translator_version": "0.24.3",
-      "failure_policy_version": 1
-    }
   },
   "docs/_navbar.md": {
     "original_hash": "555d931989233bd29e93f41c52c6e62d",

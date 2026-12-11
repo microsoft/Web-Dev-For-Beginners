@@ -1,153 +1,156 @@
-# Construire un jeu spatial Partie 3 : Ajouter du mouvement
+# Créer un jeu spatial, partie 3 : ajouter du mouvement
 
 ```mermaid
 journey
-    title Votre Parcours d'Animation de Jeu
-    section Bases du Mouvement
-      Comprendre les principes du mouvement: 3: Student
-      Apprendre la mise à jour des coordonnées: 4: Student
-      Implémenter le mouvement de base: 4: Student
-    section Contrôles du Joueur
-      Gérer les événements clavier: 4: Student
-      Empêcher les comportements par défaut: 5: Student
-      Créer des contrôles réactifs: 5: Student
-    section Systèmes de Jeu
-      Construire la boucle de jeu: 5: Student
-      Gérer le cycle de vie des objets: 5: Student
-      Implémenter le modèle pub/sub: 5: Student
+    title Your Game Animation Journey
+    section Movement Basics
+      Understand motion principles: 3: Student
+      Learn coordinate updates: 4: Student
+      Implement basic movement: 4: Student
+    section Player Controls
+      Handle keyboard events: 4: Student
+      Prevent default behaviors: 5: Student
+      Create responsive controls: 5: Student
+    section Game Systems
+      Build game loop: 5: Student
+      Manage object lifecycle: 5: Student
+      Implement pub/sub pattern: 5: Student
 ```
-Pensez à vos jeux préférés – ce qui les rend captivants, ce ne sont pas seulement de jolis graphismes, mais la façon dont tout bouge et répond à vos actions. Pour l'instant, votre jeu spatial est comme une belle peinture, mais nous allons ajouter du mouvement qui lui donnera vie.
 
-Quand les ingénieurs de la NASA ont programmé l'ordinateur de guidage pour les missions Apollo, ils ont fait face à un défi similaire : comment faire en sorte qu'un vaisseau spatial réponde aux commandes du pilote tout en maintenant automatiquement les corrections de trajectoire ? Les principes que nous allons apprendre aujourd'hui font écho à ces mêmes concepts – gérer un mouvement contrôlé par le joueur parallèlement aux comportements automatiques du système.
+Pensez à vos jeux préférés : ce qui les rend captivants, ce ne sont pas seulement leurs jolis graphismes, mais aussi la façon dont tout bouge et réagit à vos actions. Pour l'instant, votre jeu spatial ressemble à une belle peinture, mais nous allons bientôt y ajouter du mouvement pour lui donner vie.
 
-Dans cette leçon, vous apprendrez à faire glisser des vaisseaux spatiaux à l'écran, à répondre aux commandes du joueur et à créer des mouvements fluides. Nous décomposerons tout en concepts gérables qui se construisent naturellement les uns sur les autres.
+Lorsque les ingénieurs de la NASA ont programmé l'ordinateur de guidage des missions Apollo, ils ont dû relever un défi similaire : comment faire réagir un vaisseau spatial aux commandes du pilote tout en corrigeant automatiquement sa trajectoire ? Les principes que nous allons découvrir aujourd'hui font écho à ces mêmes concepts : gérer les mouvements contrôlés par le joueur en parallèle des comportements automatiques du système.
 
-À la fin, les joueurs piloteront leur vaisseau héros autour de l'écran tandis que les vaisseaux ennemis patrouilleront au-dessus. Plus important encore, vous comprendrez les principes fondamentaux qui animent les systèmes de mouvement dans les jeux.
+Dans cette leçon, vous apprendrez à faire glisser les vaisseaux spatiaux à l'écran, à les faire réagir aux commandes du joueur et à créer des mouvements fluides. Nous décomposerons tout en concepts faciles à assimiler qui s'enchaînent naturellement.
+
+À la fin, les joueurs pourront piloter leur vaisseau héroïque à l'écran tandis que les vaisseaux ennemis patrouilleront au-dessus. Plus important encore, vous comprendrez les principes fondamentaux qui régissent les systèmes de mouvement des jeux.
 
 ```mermaid
 mindmap
-  root((Animation de Jeu))
-    Types de Mouvement
-      Contrôlé par le Joueur
-      Mouvement Automatique
-      Basé sur la Physique
-      Trajectoires Scriptées
-    Gestion des Événements
-      Entrée Clavier
-      Événements Souris
-      Contrôles Tactiles
-      Prévention par Défaut
-    Boucle de Jeu
-      Mise à Jour de la Logique
-      Rendu de l'Image
-      Nettoyage du Canvas
-      Contrôle du Taux de Rafraîchissement
-    Gestion des Objets
-      Mises à Jour de la Position
-      Détection de Collisions
-      Gestion du Cycle de Vie
-      Suivi de l'État
+  root((Game Animation))
+    Movement Types
+      Player Controlled
+      Automatic Motion
+      Physics Based
+      Scripted Paths
+    Event Handling
+      Keyboard Input
+      Mouse Events
+      Touch Controls
+      Default Prevention
+    Game Loop
+      Update Logic
+      Render Frame
+      Clear Canvas
+      Frame Rate Control
+    Object Management
+      Position Updates
+      Collision Detection
+      Lifecycle Management
+      State Tracking
     Communication
-      Modèle Pub/Sub
-      Émetteurs d'Événements
-      Passage de Messages
-      Couplage Faible
+      Pub/Sub Pattern
+      Event Emitters
+      Message Passing
+      Loose Coupling
 ```
-## Quiz pré-conférence
 
-[Quiz pré-conférence](https://ff-quizzes.netlify.app/web/quiz/33)
+## Quiz avant la leçon
 
-## Comprendre le mouvement dans les jeux
+[Quiz avant la leçon](https://ff-quizzes.netlify.app/web/quiz/33)
 
-Les jeux prennent vie lorsque les choses commencent à bouger, et il y a fondamentalement deux façons dont cela se produit :
+## Comprendre les mouvements dans un jeu
 
-- **Mouvement contrôlé par le joueur** : lorsque vous appuyez sur une touche ou cliquez avec la souris, quelque chose bouge. C'est la connexion directe entre vous et votre monde de jeu.
-- **Mouvement automatique** : lorsque le jeu décide lui-même de déplacer des éléments – comme ces vaisseaux ennemis qui doivent patrouiller l'écran que vous fassiez quelque chose ou non.
+Les jeux prennent vie lorsque les éléments commencent à bouger, et cela se produit essentiellement de deux façons :
 
-Faire bouger des objets à l'écran d'un ordinateur est plus simple que vous ne le pensez. Vous vous souvenez de ces coordonnées x et y en cours de mathématiques ? C'est exactement avec cela que nous travaillons ici. Quand Galilée a observé les lunes de Jupiter en 1610, il faisait en quelque sorte la même chose – tracer des positions dans le temps pour comprendre les mouvements.
+- **Mouvement contrôlé par le joueur**: Lorsque vous appuyez sur une touche ou cliquez avec la souris, quelque chose bouge. C'est le lien direct entre vous et l'univers de votre jeu.
+- **Mouvement automatique**: Lorsque le jeu décide lui-même de déplacer des éléments, par exemple ces vaisseaux ennemis qui doivent patrouiller à l'écran, que vous fassiez quelque chose ou non.
 
-Faire bouger des choses à l'écran, c'est comme créer une animation en flipbook – vous devez suivre ces trois étapes simples :
+Faire bouger des objets sur un écran d'ordinateur est plus simple que vous ne le pensez. Vous vous souvenez des coordonnées x et y en cours de maths ? C'est exactement ce que nous utilisons ici. Lorsque Galilée a suivi les lunes de Jupiter en 1610, il faisait essentiellement la même chose : représenter des positions au fil du temps pour comprendre les mouvements.
+
+Déplacer des éléments à l'écran, c'est comme créer un folioscope animé : il suffit de suivre ces trois étapes simples :
 
 ```mermaid
 flowchart LR
-    A["Image N"] --> B["Mettre à jour les positions"]
-    B --> C["Effacer la toile"]
-    C --> D["Dessiner les objets"]
-    D --> E["Image N+1"]
-    E --> F{Continuer ?}
-    F -->|Oui| B
-    F -->|Non| G["Jeu terminé"]
+    A["Frame N"] --> B["Update Positions"]
+    B --> C["Clear Canvas"]
+    C --> D["Draw Objects"]
+    D --> E["Frame N+1"]
+    E --> F{Continue?}
+    F -->|Yes| B
+    F -->|No| G["Game Over"]
     
-    subgraph "Cycle d'animation"
-        H["1. Calculer les nouvelles positions"]
-        I["2. Effacer l'image précédente"]
-        J["3. Rendre la nouvelle image"]
+    subgraph "Animation Cycle"
+        H["1. Calculate new positions"]
+        I["2. Erase previous frame"]
+        J["3. Render new frame"]
     end
     
     style B fill:#e1f5fe
     style C fill:#ffebee
     style D fill:#e8f5e8
 ```
-1. **Mettre à jour la position** – changer l'endroit où doit se trouver votre objet (peut-être le déplacer de 5 pixels vers la droite)
-2. **Effacer l'ancienne image** – nettoyer l'écran pour ne pas voir de traînées fantômes partout
-3. **Dessiner la nouvelle image** – placer votre objet à son nouvel emplacement
 
-Faites cela assez vite, et bam ! Vous obtenez un mouvement fluide qui paraît naturel aux joueurs.
+1. **Mettre à jour la position** – Changer l'emplacement où doit se trouver l'objet (par exemple, le déplacer de 5 pixels vers la droite)
+2. **Effacer l'ancienne image** – Effacer l'écran pour éviter de voir des traînées fantomatiques partout
+3. **Dessiner la nouvelle image** – Placer l'objet à son nouvel emplacement
+
+Faites cela assez rapidement et, hop! vous obtenez un mouvement fluide qui semble naturel aux joueurs.
 
 Voici à quoi cela peut ressembler en code :
 
 ```javascript
-// Définir l'emplacement du héros
+// Set the hero's location
 hero.x += 5;
-// Effacer le rectangle qui contient le héros
+// Clear the rectangle that hosts the hero
 ctx.clearRect(0, 0, canvas.width, canvas.height);
-// Redessiner l'arrière-plan du jeu et le héros
+// Redraw the game background and hero
 ctx.fillRect(0, 0, canvas.width, canvas.height);
 ctx.fillStyle = "black";
 ctx.drawImage(heroImg, hero.x, hero.y);
 ```
 
-**Voici ce que fait ce code :**
+**Voici ce que fait ce code:**
 - **Met à jour** la coordonnée x du héros de 5 pixels pour le déplacer horizontalement
-- **Efface** toute la zone du canvas pour supprimer l'image précédente
-- **Remplit** le canvas avec une couleur de fond noire
-- **Redessine** l’image du héros à sa nouvelle position
+- **Efface** toute la zone du canevas pour supprimer l'image précédente
+- **Remplit** le canevas d'une couleur de fond noire
+- **Redessine** l'image du héros à sa nouvelle position
 
-✅ Pouvez-vous penser à une raison pour laquelle redessiner votre héros plusieurs fois par seconde pourrait engendrer des coûts de performance ? Lisez à propos des [alternatives à ce modèle](https://developer.mozilla.org/en-US/docs/Web/API/Canvas_API/Tutorial/Optimizing_canvas).
+✅ Pourquoi le fait de redessiner votre héros plusieurs fois par seconde pourrait-il entraîner des coûts en performances ? Lisez l'article sur les [alternatives à cette approche](https://developer.mozilla.org/en-US/docs/Web/API/Canvas_API/Tutorial/Optimizing_canvas).
 
 ## Gérer les événements clavier
 
-C'est ici que nous connectons la saisie du joueur à l'action du jeu. Quand quelqu'un appuie sur la barre d'espace pour tirer un laser ou touche une flèche pour esquiver un astéroïde, votre jeu doit détecter et répondre à cette saisie.
+C'est ici que nous relions les commandes du joueur aux actions du jeu. Lorsqu'une personne appuie sur la barre d'espace pour tirer un laser ou sur une touche fléchée pour esquiver un astéroïde, votre jeu doit détecter cette entrée et y réagir.
 
-Les événements clavier se produisent au niveau de la fenêtre, ce qui signifie que toute votre fenêtre de navigateur écoute ces frappes. Les clics de souris, quant à eux, peuvent être liés à des éléments spécifiques (comme cliquer sur un bouton). Pour notre jeu spatial, nous allons nous concentrer sur les contrôles clavier car c’est ce qui donne aux joueurs cette sensation classique d’arcade.
+Les événements clavier se produisent au niveau de la fenêtre, ce qui signifie que la fenêtre entière de votre navigateur écoute ces frappes. Les clics de souris, en revanche, peuvent être associés à des éléments spécifiques (comme le fait de cliquer sur un bouton). Pour notre jeu spatial, nous nous concentrerons sur les commandes au clavier, car elles donnent aux joueurs cette sensation classique de jeu d'arcade.
 
-Cela me rappelle comment, au 19ᵉ siècle, les opérateurs de télégraphe devaient traduire le morse en messages significatifs – nous faisons quelque chose de similaire, traduisant les touches en commandes de jeu.
+Cela me rappelle les opérateurs télégraphiques du XIXe siècle, qui devaient traduire les entrées en code Morse en messages compréhensibles : nous faisons quelque chose de semblable en traduisant les frappes en commandes de jeu.
 
-Pour gérer un événement, vous devez utiliser la méthode `addEventListener()` de la fenêtre et lui fournir deux paramètres. Le premier paramètre est le nom de l'événement, par exemple `keyup`. Le second est la fonction qui sera invoquée lorsque l'événement se produit.
+Pour gérer un événement, vous devez utiliser la `addEventListener()` méthode de l'objet window et lui fournir deux paramètres d'entrée. Le premier paramètre est le nom de l'événement, par exemple `keyup`. Le deuxième paramètre est la fonction qui doit être appelée lorsque l'événement se produit.
 
 Voici un exemple :
 
 ```javascript
 window.addEventListener('keyup', (evt) => {
-  // evt.key = représentation sous forme de chaîne de la touche
+  // evt.key = string representation of the key
   if (evt.key === 'ArrowUp') {
-    // faire quelque chose
+    // do something
   }
 });
 ```
 
-**Décomposons ce qui se passe ici :**
-- **Écoute** les événements clavier sur toute la fenêtre
-- **Capture** l'objet event qui contient des informations sur la touche pressée
-- **Vérifie** si la touche pressée correspond à une touche précise (dans ce cas, la flèche haut)
-- **Exécute** du code lorsque la condition est remplie
+**Voici ce qui se passe, en détail:**
+- **Écoute** les événements clavier dans toute la fenêtre
+- **Capture** l'objet événement, qui contient des informations sur la touche enfoncée
+- **Vérifie** si la touche enfoncée correspond à une touche spécifique (dans ce cas, la flèche vers le haut)
+- **Exécute** le code lorsque la condition est remplie
 
-Pour les événements clavier, il y a deux propriétés sur l’objet event que vous pouvez utiliser pour voir quelle touche a été pressée :
+Pour les événements clavier, vous pouvez utiliser deux propriétés de l'événement pour savoir quelle touche a été enfoncée :
 
-- `key` - c'est une représentation en chaîne de la touche pressée, par exemple `'ArrowUp'`
-- `keyCode` - c'est une représentation numérique, par exemple `37` correspond à `ArrowLeft`
+- `key` - il s'agit d'une représentation sous forme de chaîne de la touche enfoncée, par exemple `'ArrowUp'`
+- `keyCode` - il s'agit d'une représentation numérique, par exemple `37`, correspond à `ArrowLeft`
 
-✅ La manipulation des événements clavier est utile hors du développement de jeux. À quoi d'autre cette technique pourrait-elle servir selon vous ?
+✅ La manipulation des événements clavier est utile en dehors du développement de jeux. À quelles autres utilisations de cette technique pouvez-vous penser ?
 
 ```mermaid
 sequenceDiagram
@@ -157,21 +160,22 @@ sequenceDiagram
     participant GameLogic
     participant Hero
     
-    User->>Browser: Appuie sur la touche FlècheHaut
-    Browser->>EventSystem: événement keydown
+    User->>Browser: Presses ArrowUp key
+    Browser->>EventSystem: keydown event
     EventSystem->>EventSystem: preventDefault()
     EventSystem->>GameLogic: emit('KEY_EVENT_UP')
-    GameLogic->>Hero: héros.y -= 5
-    Hero->>Hero: Met à jour la position
+    GameLogic->>Hero: hero.y -= 5
+    Hero->>Hero: Update position
     
-    Note over Browser,GameLogic: Le flux d'événements empêche les comportements par défaut du navigateur
-    Note over GameLogic,Hero: Le modèle pub/sub permet une communication propre
+    Note over Browser,GameLogic: Event flow prevents browser defaults
+    Note over GameLogic,Hero: Pub/sub pattern enables clean communication
 ```
-### Touches spéciales : un avertissement !
 
-Certaines touches ont des comportements intégrés au navigateur qui peuvent interférer avec votre jeu. Les touches fléchées font défiler la page et la barre d'espace fait sauter vers le bas – des comportements que vous ne voulez pas quand quelqu'un pilote son vaisseau spatial.
+### Touches spéciales : attention!
 
-Nous pouvons empêcher ces comportements par défaut et laisser notre jeu gérer les entrées à la place. C’est similaire à la façon dont les premiers programmeurs informatiques devaient outrepasser les interruptions système pour créer des comportements personnalisés – nous faisons la même chose au niveau du navigateur. Voici comment :
+Certaines touches ont des comportements intégrés au navigateur qui peuvent perturber votre jeu. Les touches fléchées font défiler la page et la barre d'espace la fait défiler vers le bas : ce n'est pas ce que vous voulez lorsqu'une personne essaie de piloter son vaisseau spatial.
+
+Nous pouvons empêcher ces comportements par défaut et laisser notre jeu gérer les entrées à la place. Cela ressemble à la façon dont les premiers programmeurs informatiques devaient remplacer les interruptions système pour créer des comportements personnalisés : nous faisons simplement cela au niveau du navigateur. Voici comment :
 
 ```javascript
 const onKeyDown = function (e) {
@@ -180,83 +184,83 @@ const onKeyDown = function (e) {
     case 37:
     case 39:
     case 38:
-    case 40: // Flèches directionnelles
+    case 40: // Arrow keys
     case 32:
       e.preventDefault();
-      break; // Espace
+      break; // Space
     default:
-      break; // ne bloque pas les autres touches
+      break; // do not block other keys
   }
 };
 
 window.addEventListener('keydown', onKeyDown);
 ```
 
-**Comprendre ce code de prévention :**
-- **Vérifie** les codes de touches spécifiques qui peuvent causer un comportement indésirable du navigateur
-- **Empêche** l’action par défaut du navigateur pour les flèches et la barre d’espace
+**Comprendre ce code de prévention:**
+- **Vérifie** la présence de codes de touche spécifiques susceptibles de provoquer un comportement indésirable du navigateur
+- **Empêche** l'action par défaut du navigateur pour les touches fléchées et la barre d'espace
 - **Permet** aux autres touches de fonctionner normalement
-- **Utilise** `e.preventDefault()` pour stopper le comportement intégré du navigateur
+- **Utilise** `e.preventDefault()` pour arrêter le comportement intégré du navigateur
 
-### 🔄 **Vérification pédagogique**
-**Compréhension de la gestion des événements** : Avant de passer au mouvement automatique, assurez-vous de pouvoir :
-- ✅ Expliquer la différence entre les événements `keydown` et `keyup`
-- ✅ Comprendre pourquoi on empêche les comportements par défaut du navigateur
-- ✅ Décrire comment les écouteurs d’événements connectent la saisie utilisateur à la logique du jeu
-- ✅ Identifier quelles touches pourraient interférer avec les contrôles du jeu
+### 🔄 **Point de contrôle pédagogique**
+**Compréhension de la gestion des événements**: Avant de passer aux mouvements automatiques, assurez-vous de pouvoir :
+- ✅ Expliquer la différence entre les événements `keydown` et `keyup` événements
+- ✅ Comprendre pourquoi nous empêchons les comportements par défaut du navigateur
+- ✅ Décrire comment les écouteurs d'événements relient les entrées de l'utilisateur à la logique du jeu
+- ✅ Déterminer quelles touches peuvent perturber les commandes du jeu
 
-**Auto-test rapide** : Que se passerait-il si vous ne préveniez pas le comportement par défaut pour les flèches ?
-*Réponse : Le navigateur ferait défiler la page, perturbant le mouvement du jeu*
+**Petit test d'autoévaluation**: Que se passerait-il si vous n'empêchiez pas le comportement par défaut des touches fléchées ?
+*Réponse : le navigateur ferait défiler la page, ce qui perturberait les mouvements du jeu*
 
-**Architecture du système d’événements** : Vous comprenez maintenant :
-- **Écoute au niveau de la fenêtre** : capturer les événements au niveau du navigateur
-- **Propriétés de l'objet event** : chaînes `key` vs nombres `keyCode`
-- **Empêcher le comportement par défaut** : stopper les comportements indésirables du navigateur
-- **Logique conditionnelle** : répondre à des combinaisons de touches spécifiques
+**Architecture du système d'événements**: Vous comprenez maintenant :
+- **Écoute au niveau de la fenêtre**: Capturer les événements au niveau du navigateur
+- **Propriétés de l'objet événement**: `key` chaînes de caractères contre `keyCode` nombres
+- **Prévention du comportement par défaut**: Arrêter les comportements indésirables du navigateur
+- **Logique conditionnelle**: Réagir à des combinaisons de touches spécifiques
 
-## Mouvement induit par le jeu
+## Mouvement généré par le jeu
 
-Parlons maintenant des objets qui bougent sans commande du joueur. Pensez aux vaisseaux ennemis qui croisent l'écran, aux projectiles qui volent en ligne droite, ou aux nuages qui dérivent en arrière-plan. Ce mouvement autonome rend votre monde de jeu vivant même quand personne ne touche aux contrôles.
+Parlons maintenant des objets qui bougent sans intervention du joueur. Pensez aux vaisseaux ennemis qui traversent l'écran, aux balles qui filent en ligne droite ou aux nuages qui dérivent en arrière-plan. Ces mouvements autonomes donnent vie à l'univers de votre jeu, même lorsque personne ne touche aux commandes.
 
-Nous utilisons les minuteries intégrées de JavaScript pour mettre à jour les positions à intervalles réguliers. Ce concept est similaire au fonctionnement des horloges à pendule – un mécanisme régulier qui déclenche des actions temporisées cohérentes. Voici à quel point cela peut être simple :
+Nous utilisons les minuteries intégrées de JavaScript pour mettre à jour les positions à intervalles réguliers. Ce concept ressemble au fonctionnement des horloges à pendule : un mécanisme régulier déclenche des actions constantes à intervalles précis. Voici à quel point cela peut être simple :
 
 ```javascript
 const id = setInterval(() => {
-  // Déplacer l'ennemi sur l'axe y
+  // Move the enemy on the y axis
   enemy.y += 10;
 }, 100);
 ```
 
-**Voici ce que fait ce code de mouvement :**
-- **Crée** une minuterie qui s’exécute toutes les 100 millisecondes
-- **Met à jour** la coordonnée y de l’ennemi de 10 pixels à chaque fois
-- **Stocke** l’ID de l’intervalle pour pouvoir l’arrêter plus tard si besoin
-- **Déplace** l’ennemi automatiquement vers le bas de l’écran
+**Voici ce que fait ce code de mouvement:**
+- **Crée** une minuterie qui s'exécute toutes les 100 millisecondes
+- **Met à jour** la coordonnée y de l'ennemi de 10 pixels à chaque exécution
+- **Stocke** l'identifiant de l'intervalle afin de pouvoir l'arrêter plus tard si nécessaire
+- **Déplace** automatiquement l'ennemi vers le bas de l'écran
 
 ## La boucle de jeu
 
-Voici le concept qui relie tout – la boucle de jeu. Si votre jeu était un film, la boucle de jeu serait le projecteur, montrant image par image si vite que tout paraît se mouvoir en douceur.
+Voici le concept qui relie tout : la boucle de jeu. Si votre jeu était un film, la boucle de jeu serait le projecteur, qui affiche les images les unes après les autres si rapidement que tout semble bouger de façon fluide.
 
-Chaque jeu a une telle boucle qui tourne en arrière-plan. C’est une fonction qui met à jour tous les objets du jeu, redessine l’écran et répète ce processus en continu. Elle suit votre héros, tous les ennemis, tous les lasers qui volent – l’état complet du jeu.
+Chaque jeu possède une boucle qui s'exécute en arrière-plan. Il s'agit d'une fonction qui met à jour tous les objets du jeu, redessine l'écran et répète continuellement ce processus. Elle suit votre héros, tous les ennemis, les lasers qui volent dans tous les sens : l'état complet du jeu.
 
-Ce concept me rappelle comment les premiers animateurs cinématographiques comme Walt Disney redessinaient les personnages image après image pour créer l’illusion du mouvement. Nous faisons la même chose, mais avec du code au lieu de crayons.
+Ce concept me rappelle les premiers animateurs de cinéma, comme Walt Disney, qui devaient redessiner les personnages image par image pour créer l'illusion du mouvement. Nous faisons la même chose, mais avec du code plutôt que des crayons.
 
-Voici à quoi ressemble typiquement une boucle de jeu, exprimée en code :
+Voici à quoi peut généralement ressembler une boucle de jeu, exprimée en code :
 
 ```mermaid
 flowchart TD
-    A["Démarrer la boucle de jeu"] --> B["Effacer le canevas"]
-    B --> C["Remplir l'arrière-plan"]
-    C --> D["Mettre à jour les objets de jeu"]
-    D --> E["Dessiner le héros"]
-    E --> F["Dessiner les ennemis"]
-    F --> G["Dessiner les éléments de l'interface"]
-    G --> H["Attendre la prochaine image"]
-    H --> I{Le jeu tourne ?}
-    I -->|Oui| B
-    I -->|Non| J["Fin du jeu"]
+    A["Start Game Loop"] --> B["Clear Canvas"]
+    B --> C["Fill Background"]
+    C --> D["Update Game Objects"]
+    D --> E["Draw Hero"]
+    E --> F["Draw Enemies"]
+    F --> G["Draw UI Elements"]
+    G --> H["Wait for Next Frame"]
+    H --> I{Game Running?}
+    I -->|Yes| B
+    I -->|No| J["End Game"]
     
-    subgraph "Contrôle du taux de trame"
+    subgraph "Frame Rate Control"
         K["60 FPS = 16.67ms"]
         L["30 FPS = 33.33ms"]
         M["10 FPS = 100ms"]
@@ -267,6 +271,7 @@ flowchart TD
     style E fill:#e8f5e8
     style F fill:#e8f5e8
 ```
+
 ```javascript
 const gameLoopId = setInterval(() => {
   function gameLoop() {
@@ -281,28 +286,28 @@ const gameLoopId = setInterval(() => {
 }, 200);
 ```
 
-**Comprendre la structure de la boucle de jeu :**
-- **Efface** tout le canvas pour supprimer l’image précédente
-- **Remplit** l’arrière-plan avec une couleur unie
-- **Dessine** tous les objets du jeu à leurs positions actuelles
+**Comprendre la structure de la boucle de jeu:**
+- **Efface** tout le canevas pour supprimer l'image précédente
+- **Remplit** l'arrière-plan avec une couleur unie
+- **Dessine** tous les objets du jeu à leur position actuelle
 - **Répète** ce processus toutes les 200 millisecondes pour créer une animation fluide
-- **Gère** le taux de rafraîchissement en contrôlant le timing de l’intervalle
+- **Gère** la fréquence d'images en contrôlant le minutage de l'intervalle
 
-## Continuer le jeu spatial
+## Poursuivre le jeu spatial
 
-Nous allons maintenant ajouter du mouvement à la scène statique que vous avez construite précédemment. Nous allons la transformer en une expérience interactive. Nous allons avancer étape par étape pour que chaque morceau se construise sur les précédents.
+Nous allons maintenant ajouter du mouvement à la scène statique créée précédemment. Nous allons la transformer, en passant d'une capture d'écran à une expérience interactive. Nous allons procéder étape par étape pour nous assurer que chaque élément s'appuie sur le précédent.
 
-Récupérez le code là où nous nous étions arrêtés dans la leçon précédente (ou commencez avec le code dans le dossier [Part II - starter](../../../../6-space-game/3-moving-elements-around/your-work) si vous avez besoin de repartir à zéro).
+Récupérez le code de la leçon précédente, là où nous nous sommes arrêtés (ou commencez avec le code du dossier [de démarrage de la partie II](../../../../6-space-game/3-moving-elements-around/your-work) si vous souhaitez repartir de zéro).
 
-**Voici ce que nous construisons aujourd’hui :**
-- **Contrôles du héros** : Les flèches piloteront votre vaisseau spatial à l’écran
-- **Mouvement des ennemis** : Ces vaisseaux aliens commenceront leur avance
+**Voici ce que nous allons créer aujourd'hui:**
+- **Commandes du héros**: Les touches fléchées permettront de piloter votre vaisseau spatial à l'écran
+- **Mouvement des ennemis**: Les vaisseaux extraterrestres commenceront leur avancée
 
-Commençons à implémenter ces fonctionnalités.
+Commençons à mettre en œuvre ces fonctionnalités.
 
 ## Étapes recommandées
 
-Repérez les fichiers qui ont été créés pour vous dans le sous-dossier `your-work`. Il doit contenir les éléments suivants :
+Repérez les fichiers qui ont été créés pour vous dans le `your-work` sous-dossier. Il devrait contenir les éléments suivants :
 
 ```bash
 -| assets
@@ -313,27 +318,27 @@ Repérez les fichiers qui ont été créés pour vous dans le sous-dossier `your
 -| package.json
 ```
 
-Vous commencez votre projet dans le dossier `your-work` en tapant :
+Vous démarrez votre projet dans le dossier `your-work` en saisissant :
 
 ```bash
 cd your-work
 npm start
 ```
 
-**Ce que fait cette commande :**
-- **Navigue** vers le répertoire de votre projet
-- **Lance** un serveur HTTP à l’adresse `http://localhost:5000`
-- **Sert** vos fichiers de jeu pour que vous puissiez les tester dans un navigateur
+**Voici ce que fait cette commande:**
+- **Accède** au répertoire de votre projet
+- **Démarre** un serveur HTTP à l'adresse `http://localhost:5000`
+- **Diffuse** les fichiers de votre jeu afin que vous puissiez le tester dans un navigateur
 
-Cela démarrera un serveur HTTP à l’adresse `http://localhost:5000`. Ouvrez un navigateur et saisissez cette adresse, vous devriez voir le héros et tous les ennemis ; rien ne bouge – pour l’instant !
+La commande ci-dessus démarrera un serveur HTTP à l'adresse `http://localhost:5000`. Ouvrez un navigateur et saisissez cette adresse ; pour le moment, le héros et tous les ennemis devraient s'afficher, mais rien ne bouge encore!
 
-### Ajouter du code
+### Ajouter le code
 
-1. **Ajoutez des objets dédiés** pour `hero`, `enemy` et `game object`, ils doivent avoir des propriétés `x` et `y`. (Souvenez-vous de la partie sur [l'héritage ou la composition](../README.md)).
+1. **Ajouter des objets dédiés** pour `hero`, `enemy` et `game object`. Ils devraient avoir des propriétés `x` et `y` . Consultez de nouveau l' [introduction à l'héritage et à la composition](../1-introduction/README.md) si vous avez besoin d'un rappel.
 
-   *ASTUCE* `game object` devrait être celui qui possède `x` et `y` ainsi que la capacité de se dessiner sur un canvas.
+   *CONSEIL* `game object` devrait être celui qui possède `x` et `y` ainsi que la capacité de se dessiner lui-même sur un canevas.
 
-   > **Conseil** : Commencez par ajouter une nouvelle classe `GameObject` avec un constructeur comme ci-dessous, puis dessinez-la sur le canvas :
+   > **Astuce**: Commencez par ajouter une nouvelle classe `GameObject` avec son constructeur défini comme ci-dessous, puis dessinez-la sur le canevas :
 
     ```javascript
     class GameObject {
@@ -353,49 +358,50 @@ Cela démarrera un serveur HTTP à l’adresse `http://localhost:5000`. Ouvrez u
     }
     ```
 
-    **Comprendre cette classe de base :**
-    - **Définit** des propriétés communes à tous les objets du jeu (position, taille, image)
-    - **Inclut** un indicateur `dead` pour savoir si l’objet doit être supprimé
-    - **Fournit** une méthode `draw()` qui rend l’objet sur le canvas
-    - **Fixe** des valeurs par défaut pour toutes les propriétés que les classes enfants peuvent redéfinir
+    **Comprendre cette classe de base:**
+    - **Définit** les propriétés communes à tous les objets du jeu (position, taille, image)
+    - **Inclut** un indicateur `dead` permettant de savoir si l'objet doit être supprimé
+    - **Fournit** une méthode `draw()` qui dessine l'objet sur le canevas
+    - **Définit** des valeurs par défaut pour toutes les propriétés que les classes enfants peuvent remplacer
 
-```mermaid
-classDiagram
-    class GameObject {
-        +x: number
-        +y: number
-        +dead: boolean
-        +type: string
-        +width: number
-        +height: number
-        +img: Image
-        +draw(ctx)
-    }
-    
-    class Hero {
-        +speed: number
-        +type: "Héros"
-        +width: 98
-        +height: 75
-    }
-    
-    class Enemy {
-        +type: "Ennemi"
-        +width: 98
-        +height: 50
-        +setInterval()
-    }
-    
-    GameObject <|-- Hero
-    GameObject <|-- Enemy
-    
-    class EventEmitter {
-        +listeners: object
-        +on(message, listener)
-        +emit(message, payload)
-    }
-```
-    Maintenant, étendez cette `GameObject` pour créer le `Hero` et l’`Enemy` :
+    ```mermaid
+    classDiagram
+        class GameObject {
+            +x: number
+            +y: number
+            +dead: boolean
+            +type: string
+            +width: number
+            +height: number
+            +img: Image
+            +draw(ctx)
+        }
+        
+        class Hero {
+            +speed: number
+            +type: "Hero"
+            +width: 98
+            +height: 75
+        }
+        
+        class Enemy {
+            +type: "Enemy"
+            +width: 98
+            +height: 50
+            +setInterval()
+        }
+        
+        GameObject <|-- Hero
+        GameObject <|-- Enemy
+        
+        class EventEmitter {
+            +listeners: object
+            +on(message, listener)
+            +emit(message, payload)
+        }
+    ```
+
+    Maintenant, étendez cette `GameObject` pour créer les `Hero` et `Enemy`:
     
     ```javascript
     class Hero extends GameObject {
@@ -428,53 +434,53 @@ classDiagram
     }
     ```
 
-    **Concepts clés dans ces classes :**
-    - **Hérite** de `GameObject` avec le mot-clé `extends`
+    **Concepts clés de ces classes:**
+    - **Hérite** de `GameObject` à l'aide du mot-clé `extends` keyword
     - **Appelle** le constructeur parent avec `super(x, y)`
-    - **Définit** des dimensions et propriétés spécifiques pour chaque type d’objet
-    - **Implémente** un mouvement automatique pour les ennemis avec `setInterval()`
+    - **Définit** des dimensions et des propriétés spécifiques à chaque type d'objet
+    - **Met en œuvre** le mouvement automatique des ennemis à l'aide de `setInterval()`
 
-2. **Ajoutez des gestionnaires d’événements clavier** pour gérer la navigation (déplacer le héros haut/bas gauche/droite)
+2. **Ajouter des gestionnaires d'événements clavier** pour gérer les déplacements au clavier (déplacer le héros vers le haut/vers le bas et vers la gauche/vers la droite)
 
-   *RAPPEL* c’est un système cartésien, le coin supérieur gauche est `0,0`. N’oubliez pas d’ajouter du code pour bloquer le *comportement par défaut*.
+   *À RETENIR* il s'agit d'un système cartésien, le coin supérieur gauche est `0,0`. Pensez également à ajouter du code pour empêcher le *comportement par défaut*
 
-   > **Conseil** : Créez votre fonction `onKeyDown` et attachez-la à la fenêtre :
+   > **Astuce**: Créez votre fonction `onKeyDown` et associez-la à l'objet window :
 
    ```javascript
    const onKeyDown = function (e) {
      console.log(e.keyCode);
-     // Ajouter le code de la leçon ci-dessus pour arrêter le comportement par défaut
+     // Add the code from the lesson above to stop default behavior
      switch (e.keyCode) {
        case 37:
        case 39:
        case 38:
-       case 40: // Flèches directionnelles
+       case 40: // Arrow keys
        case 32:
          e.preventDefault();
-         break; // Espace
+         break; // Space
        default:
-         break; // ne pas bloquer les autres touches
+         break; // do not block other keys
      }
    };
 
    window.addEventListener("keydown", onKeyDown);
    ```
     
-   **Ce que fait ce gestionnaire d’événements :**
-   - **Écoute** les événements `keydown` sur toute la fenêtre
-   - **Affiche** dans la console le code de la touche pour vous aider à déboguer les touches pressées
-   - **Empêche** le comportement par défaut du navigateur pour les flèches et la barre d’espace
+   **Voici ce que fait ce gestionnaire d'événements:**
+   - **Écoute** les événements keydown dans toute la fenêtre
+   - **Enregistre** le code de la touche pour vous aider à déboguer et à identifier les touches enfoncées
+   - **Empêche** le comportement par défaut du navigateur pour les touches fléchées et la barre d'espace
    - **Permet** aux autres touches de fonctionner normalement
    
-   Regardez la console de votre navigateur à ce stade, vous verrez les frappes de touches affichées.
+   À ce stade, vérifiez la console de votre navigateur et observez les frappes qui y sont enregistrées. 
 
-3. **Implémentez** le [pattern Pub-Sub](../README.md), cela gardera votre code propre dans les parties restantes.
+3. **Implémenter** le [modèle de publication-abonnement](../README.md), cela permettra de garder votre code propre pendant que vous poursuivez les étapes suivantes.
 
-   Le modèle Publish-Subscribe aide à organiser votre code en séparant la détection des événements de leur gestion. Cela rend votre code plus modulaire et plus facile à maintenir.
+   Le modèle de publication-abonnement aide à organiser votre code en séparant la détection des événements de leur gestion. Votre code devient ainsi plus modulaire et plus facile à maintenir.
 
-   Pour cette dernière partie, vous pouvez :
+   Pour réaliser cette dernière partie, vous pouvez :
 
-   1. **Ajouter un écouteur d’événements** sur la fenêtre :
+   1. **Ajouter un écouteur d'événements** sur l'objet window :
 
        ```javascript
        window.addEventListener("keyup", (evt) => {
@@ -490,34 +496,35 @@ classDiagram
        });
        ```
 
-   **Ce que fait ce système d’événements :**
-   - **Détecte** les entrées clavier et les convertit en événements personnalisés du jeu
+   **Voici ce que fait ce système d'événements:**
+   - **Détecte** les entrées clavier et les convertit en événements de jeu personnalisés
    - **Sépare** la détection des entrées de la logique du jeu
-   - **Facilite** le changement des contrôles sans affecter le code du jeu
-   - **Permet** à plusieurs systèmes de répondre à la même entrée
+   - **Permet** de modifier facilement les commandes plus tard, sans affecter le code du jeu
+   - **Permet** à plusieurs systèmes de réagir à la même entrée
 
-```mermaid
-flowchart TD
-    A["Entrée Clavier"] --> B["Écouteur d'Événements Fenêtre"]
-    B --> C["Émetteur d'Événements"]
-    C --> D["ÉVÉNEMENT_TOUCHE_UP"]
-    C --> E["ÉVÉNEMENT_TOUCHE_DOWN"]
-    C --> F["ÉVÉNEMENT_TOUCHE_GAUCHE"]
-    C --> G["ÉVÉNEMENT_TOUCHE_DROITE"]
-    
-    D --> H["Mouvement du Héros"]
-    D --> I["Système Sonore"]
-    D --> J["Effets Visuels"]
-    
-    E --> H
-    F --> H
-    G --> H
-    
-    style A fill:#e1f5fe
-    style C fill:#e8f5e8
-    style H fill:#fff3e0
-```
-   2. **Créer une classe EventEmitter** pour publier et s’abonner aux messages :
+   ```mermaid
+   flowchart TD
+       A["Keyboard Input"] --> B["Window Event Listener"]
+       B --> C["Event Emitter"]
+       C --> D["KEY_EVENT_UP"]
+       C --> E["KEY_EVENT_DOWN"]
+       C --> F["KEY_EVENT_LEFT"]
+       C --> G["KEY_EVENT_RIGHT"]
+       
+       D --> H["Hero Movement"]
+       D --> I["Sound System"]
+       D --> J["Visual Effects"]
+       
+       E --> H
+       F --> H
+       G --> H
+       
+       style A fill:#e1f5fe
+       style C fill:#e8f5e8
+       style H fill:#fff3e0
+   ```
+
+   2. **Créer une classe EventEmitter** pour publier et s'abonner à des messages :
 
        ```javascript
        class EventEmitter {
@@ -531,8 +538,16 @@ flowchart TD
            }
            this.listeners[message].push(listener);
          }
-       
-   3. **Ajouter des constantes** et configurer l’EventEmitter :
+
+         emit(message, payload = null) {
+           if (this.listeners[message]) {
+             this.listeners[message].forEach(listener => listener(message, payload));
+           }
+         }
+       }
+       ```
+
+   3. **Ajouter des constantes** et configurer EventEmitter :
 
        ```javascript
        const Messages = {
@@ -551,13 +566,13 @@ flowchart TD
            eventEmitter = new EventEmitter();
        ```
 
-   **Comprendre la configuration :**
-   - **Définit** des constantes pour les messages afin d’éviter les fautes de frappe et faciliter la refactorisation
-   - **Déclare** des variables pour les images, le contexte du canvas, et l’état du jeu
-   - **Crée** un émetteur d’événements global pour le système pub-sub
+   **Comprendre la configuration:**
+   - **Définit** des constantes de message pour éviter les fautes de frappe et faciliter la refactorisation
+   - **Déclare** des variables pour les images, le contexte du canevas et l’état du jeu
+   - **Crée** un émetteur d’événements global pour le système de publication/abonnement
    - **Initialise** un tableau pour contenir tous les objets du jeu
 
-   4. **Initialisez le jeu**
+   4. **Initialiser le jeu**
 
        ```javascript
        function initGame() {
@@ -576,10 +591,16 @@ flowchart TD
          eventEmitter.on(Messages.KEY_EVENT_LEFT, () => {
            hero.x -= 5;
          });
-       
-4. **Configurez la boucle de jeu**
 
-   Refactorez la fonction `window.onload` pour initialiser le jeu et mettre en place une boucle de jeu avec un bon intervalle. Vous ajouterez également un faisceau laser :
+         eventEmitter.on(Messages.KEY_EVENT_RIGHT, () => {
+           hero.x += 5;
+         });
+       }
+       ```
+
+4. **Configurer la boucle de jeu**
+
+   Refactorisez la `window.onload` fonction pour initialiser le jeu et configurer une boucle de jeu à intervalle régulier. Vous allez également ajouter un rayon laser :
 
     ```javascript
     window.onload = async () => {
@@ -599,16 +620,16 @@ flowchart TD
     };
     ```
 
-   **Comprendre la configuration du jeu :**
-   - **Attend** que la page soit complètement chargée avant de commencer
-   - **Récupère** l’élément canvas et son contexte de rendu 2D
-   - **Charge** tous les assets image de manière asynchrone avec `await`
-   - **Démarre** la boucle de jeu qui tourne à des intervalles de 100 ms (10 FPS)
+   **Comprendre la configuration du jeu:**
+   - **Attend** que la page soit entièrement chargée avant de démarrer
+   - **Récupère** l’élément canevas et son contexte de rendu 2D
+   - **Charge** toutes les ressources image de manière asynchrone à l’aide de `await`
+   - **Lance** la boucle de jeu à intervalles de 100 ms (10 images par seconde)
    - **Efface** et redessine tout l’écran à chaque image
 
-5. **Ajoutez du code** pour déplacer les ennemis à un certain intervalle
+5. **Ajouter du code** pour déplacer les ennemis à intervalles réguliers
 
-    Refactorez la fonction `createEnemies()` pour créer les ennemis et les pousser dans la nouvelle classe gameObjects :
+    Refactorisez la `createEnemies()` fonction pour créer les ennemis et les ajouter à la nouvelle classe gameObjects :
 
     ```javascript
     function createEnemies() {
@@ -627,67 +648,11 @@ flowchart TD
     }
     ```
 
-    **Ce que fait la création des ennemis :**
-    - **Calcule** les positions pour centrer les ennemis sur l’écran
-    - **Crée** une grille d’ennemis avec des boucles imbriquées
-    - **Assigne** l’image de l’ennemi à chaque objet ennemi
-    - **Ajoute** chaque ennemi dans le tableau global des objets du jeu
-    
-    et ajoutez une fonction `createHero()` qui fait un processus similaire pour le héros.
-    
-    ```javascript
-    function createHero() {
-      hero = new Hero(
-        canvas.width / 2 - 45,
-        canvas.height - canvas.height / 4
-      );
-      hero.img = heroImg;
-      gameObjects.push(hero);
-    }
-    ```
-
-    **Ce que fait la création du héros :**
-    - **Positionne** le héros en bas au centre de l’écran
-    - **Assigne** l’image du héros à l’objet héros
-    - **Ajoute** le héros au tableau des objets du jeu pour le rendu
-
-    et enfin, ajoutez une fonction `drawGameObjects()` pour commencer le dessin :
-
-    ```javascript
-    function drawGameObjects(ctx) {
-      gameObjects.forEach(go => go.draw(ctx));
-    }
-    ```
-
-    **Comprendre la fonction de dessin :**
-    - **Itère** sur tous les objets du jeu dans le tableau
-    - **Appelle** la méthode `draw()` sur chaque objet
-    - **Passe** le contexte du canvas pour que les objets puissent se dessiner eux-mêmes
-
-    ### 🔄 **Vérification Pédagogique**
-    **Compréhension complète du système de jeu** : Vérifiez votre maîtrise de toute l’architecture :
-    - ✅ Comment l’héritage permet à Hero et Enemy de partager les propriétés communes de GameObject ?
-    - ✅ Pourquoi le modèle pub/sub rend votre code plus maintenable ?
-    - ✅ Quel rôle joue la boucle de jeu dans la création d’une animation fluide ?
-    - ✅ Comment les écouteurs d’événements connectent les entrées utilisateur au comportement des objets du jeu ?
-
-    **Intégration système** : Votre jeu démontre maintenant :
-    - **Conception orientée objet** : classes de base avec héritage spécialisé
-    - **Architecture pilotée par les événements** : modèle pub/sub pour un couplage lâche
-    - **Cadre d’animation** : boucle de jeu avec mises à jour de frame constantes
-    - **Gestion des entrées** : événements clavier avec prévention du comportement par défaut
-    - **Gestion des ressources** : chargement d’images et rendu de sprites
-
-    **Patrons professionnels** : Vous avez implémenté :
-    - **Séparation des responsabilités** : logique de jeu séparée du rendu
-    - **Polymorphisme** : tous les objets du jeu partagent une interface de dessin commune
-    - **Passage de messages** : communication propre entre composants
-    - **Gestion des ressources** : gestion efficace des sprites et animations
-
-    Vos ennemis devraient commencer à avancer sur votre vaisseau héros !
-      }
-    }
-    ```
+    **Ce que fait la création des ennemis:**
+    - **Calcule** les positions permettant de centrer les ennemis à l’écran
+    - **Crée** une grille d’ennemis à l’aide de boucles imbriquées
+    - **Attribue** l’image de l’ennemi à chaque objet ennemi
+    - **Ajoute** chaque ennemi au tableau global des objets du jeu
     
     and add a `createHero()` function to do a similar process for the hero.
     
@@ -702,7 +667,12 @@ flowchart TD
     }
     ```
 
-    et enfin, ajoutez une fonction `drawGameObjects()` pour commencer le dessin :
+    **Ce que fait la création du héros:**
+    - **Positionne** le héros en bas, au centre de l’écran
+    - **Attribue** l’image du héros à l’objet héros
+    - **Ajoute** le héros au tableau des objets du jeu pour le rendu
+
+    and finally, add a `drawGameObjects()` function to start the drawing:
 
     ```javascript
     function drawGameObjects(ctx) {
@@ -710,173 +680,199 @@ flowchart TD
     }
     ```
 
-    Vos ennemis devraient commencer à avancer sur votre vaisseau héros !
+    **Comprendre la fonction de dessin:**
+    - **Parcourt** tous les objets du jeu dans le tableau
+    - **Appelle** la `draw()` méthode sur chaque objet
+    - **Transmet** le contexte du canevas afin que les objets puissent se dessiner eux-mêmes
+
+    **🔄 Pedagogical Check-in**
+    **Complete Game System Understanding**: Verify your mastery of the entire architecture:
+    - ✅ How does inheritance allow Hero and Enemy to share common GameObject properties?
+    - ✅ Why does the pub/sub pattern make your code more maintainable?
+    - ✅ What role does the game loop play in creating smooth animation?
+    - ✅ How do event listeners connect user input to game object behavior?
+
+    **System Integration**: Your game now demonstrates:
+    - **Object-Oriented Design**: Base classes with specialized inheritance
+    - **Event-Driven Architecture**: Pub/sub pattern for loose coupling
+    - **Animation Framework**: Game loop with consistent frame updates
+    - **Input Handling**: Keyboard events with default prevention
+    - **Asset Management**: Image loading and sprite rendering
+
+    **Professional Patterns**: You've implemented:
+    - **Separation of Concerns**: Input, logic, and rendering separated
+    - **Polymorphism**: All game objects share common drawing interface
+    - **Message Passing**: Clean communication between components
+    - **Resource Management**: Efficient sprite and animation handling
+
+    Your enemies should start advancing on your hero spaceship!
 
 ---
 
-## Défi GitHub Copilot Agent 🚀
+## Défi de l’agent GitHub Copilot 🚀
 
-Voici un défi qui améliorera la finition de votre jeu : ajouter des limites et des contrôles fluides. Actuellement, votre héros peut sortir de l’écran, et les mouvements peuvent paraître saccadés.
+Voici un défi qui améliorera les finitions de votre jeu : ajouter des limites et des commandes fluides. Pour l’instant, votre héros peut sortir de l’écran et ses déplacements peuvent sembler saccadés.
 
-**Votre mission :** Faites en sorte que votre vaisseau spatial se comporte de façon plus réaliste en implémentant des limites à l’écran et un mouvement fluide. C’est similaire à la façon dont les systèmes de contrôle de vol de la NASA empêchent les engins spatiaux de dépasser des paramètres opérationnels sûrs.
+**Votre mission:** Rendez votre vaisseau spatial plus réaliste en mettant en place des limites d’écran et des déplacements fluides. C’est comparable aux systèmes de contrôle de vol de la NASA, qui empêchent les engins spatiaux de dépasser les paramètres opérationnels sécuritaires.
 
-**Voici ce qu’il faut construire :** Créez un système qui maintient votre vaisseau héros à l’intérieur de l’écran, et faites en sorte que les commandes soient fluides. Quand le joueur maintient une touche fléchée enfoncée, le vaisseau doit glisser de manière continue plutôt que d’avancer par sauts discrets. Envisagez d’ajouter un retour visuel lorsque le vaisseau touche les limites de l’écran – peut-être un effet subtil indiquant la bordure de la zone de jeu.
+**Voici ce que vous allez créer:** Créez un système qui maintient votre vaisseau spatial à l’écran et rend les commandes plus fluides. Lorsque les joueurs maintiennent une touche fléchée enfoncée, le vaisseau doit glisser continuellement plutôt que d’avancer par à-coups. Envisagez d’ajouter un retour visuel lorsque le vaisseau atteint les limites de l’écran, par exemple un effet subtil indiquant le bord de la zone de jeu.
 
-En savoir plus sur [le mode agent](https://code.visualstudio.com/blogs/2025/02/24/introducing-copilot-agent-mode) ici.
+En savoir plus sur le [mode agent](https://code.visualstudio.com/blogs/2025/02/24/introducing-copilot-agent-mode) ici.
 
 ## 🚀 Défi
 
-L’organisation du code devient de plus en plus importante à mesure que les projets grandissent. Vous avez peut-être remarqué que votre fichier devient surchargé avec fonctions, variables et classes mêlées ensemble. Cela me rappelle comment les ingénieurs de la mission Apollo ont dû créer des systèmes clairs et maintenables sur lesquels plusieurs équipes pouvaient travailler simultanément.
+L’organisation du code prend de plus en plus d’importance à mesure que les projets grandissent. Vous avez peut-être remarqué que votre fichier se remplit de fonctions, de variables et de classes mélangées. Cela me rappelle comment les ingénieurs qui organisaient le code de la mission Apollo ont dû créer des systèmes clairs et faciles à maintenir sur lesquels plusieurs équipes pouvaient travailler simultanément.
 
-**Votre mission :**
-Pensez comme un architecte logiciel. Comment organiseriez-vous votre code pour que dans six mois, vous (ou un collègue) puissiez comprendre ce qui se passe ? Même si tout reste dans un seul fichier pour l’instant, vous pouvez créer une meilleure organisation :
+**Votre mission:**
+Pensez comme un architecte logiciel. Comment organiseriez-vous votre code pour que, dans six mois, vous (ou un coéquipier) puissiez comprendre ce qui se passe ? Même si tout reste dans un seul fichier pour le moment, vous pouvez mieux l’organiser :
 
-- **Regrouper les fonctions liées** avec des en-têtes de commentaires clairs
-- **Séparer les responsabilités** - garder la logique du jeu séparée du rendu
-- **Utiliser des conventions de nommage** cohérentes pour variables et fonctions
-- **Créer des modules** ou namespaces pour organiser les différents aspects de votre jeu
-- **Ajouter de la documentation** qui explique le but de chaque section majeure
+- **Regrouper les fonctions apparentées** avec des commentaires d’en-tête clairs
+- **Séparer les responsabilités** — séparer la logique du jeu du rendu
+- **Utiliser des conventions de nommage** cohérentes pour les variables et les fonctions
+- **Créer des modules** ou des espaces de noms pour organiser les différents aspects de votre jeu
+- **Ajouter de la documentation** qui explique le rôle de chaque grande section
 
-**Questions de réflexion :**
-- Quelles parties de votre code sont les plus difficiles à comprendre lors d’un retour ultérieur ?
+**Questions de réflexion:**
+- Quelles parties de votre code sont les plus difficiles à comprendre lorsque vous y revenez ?
 - Comment pourriez-vous organiser votre code pour faciliter la contribution d’une autre personne ?
-- Que se passerait-il si vous vouliez ajouter de nouvelles fonctionnalités comme des power-ups ou différents types d’ennemis ?
+- Que se passerait-il si vous vouliez ajouter de nouvelles fonctionnalités, comme des bonus ou différents types d’ennemis ?
 
-## Quiz post-lecture
+## Quiz après le cours
 
-[Quiz post-lecture](https://ff-quizzes.netlify.app/web/quiz/34)
+[Quiz après le cours](https://ff-quizzes.netlify.app/web/quiz/34)
 
-## Revue & Auto-apprentissage
+## Révision et étude autonome
 
-Nous avons tout construit à partir de zéro, ce qui est fantastique pour apprendre, mais voici un petit secret – il existe d’excellents frameworks JavaScript qui peuvent se charger de beaucoup de tâches lourdes pour vous. Une fois que vous serez à l’aise avec les fondamentaux que nous avons abordés, il vaut la peine de [explorer ce qui est disponible](https://github.com/collections/javascript-game-engines).
+Nous avons tout construit à partir de zéro, ce qui est formidable pour apprendre, mais voici un petit secret : il existe d’excellents frameworks JavaScript qui peuvent se charger d’une grande partie du travail. Une fois que vous maîtriserez les notions fondamentales abordées, cela vaut la peine d’ [explorer les possibilités](https://github.com/collections/javascript-game-engines).
 
-Pensez aux frameworks comme à une boîte à outils bien équipée plutôt que de fabriquer chaque outil à la main. Ils peuvent résoudre de nombreux défis d’organisation du code dont nous avons parlé, en plus d’offrir des fonctionnalités qu’il vous faudrait des semaines pour coder vous-même.
+Imaginez les frameworks comme une boîte à outils bien garnie, au lieu de devoir fabriquer chaque outil vous-même. Ils peuvent résoudre bon nombre des problèmes d’organisation du code dont nous avons parlé et offrir des fonctionnalités qui vous prendraient des semaines à développer vous-même.
 
-**Choses qui valent la peine d’être explorées :**
-- Comment les moteurs de jeu organisent le code – vous serez émerveillé par les patrons ingénieux qu’ils utilisent
-- Astuces de performance pour faire tourner les jeux canvas parfaitement fluides  
-- Fonctionnalités modernes de JavaScript qui peuvent rendre votre code plus propre et plus maintenable
-- Différentes approches pour gérer les objets du jeu et leurs relations
+**Quelques pistes à explorer:**
+- Comment les moteurs de jeu organisent le code — vous serez étonné par l’ingéniosité des modèles qu’ils utilisent
+- Les astuces de performance qui rendent les jeux sur canevas parfaitement fluides  
+- Les fonctionnalités JavaScript modernes qui peuvent rendre votre code plus clair et plus facile à maintenir
+- Les différentes approches de gestion des objets du jeu et de leurs relations
 
-## 🎯 Votre calendrier de maîtrise de l’animation de jeu
+## 🎯 Votre parcours vers la maîtrise de l’animation de jeux
 
 ```mermaid
 timeline
-    title Progression d'apprentissage Animation et Interaction de Jeu
+    title Game Animation & Interaction Learning Progression
     
-    section Fondamentaux du Mouvement (20 minutes)
-        Principes d'Animation : Animation par trame
-                            : Mises à jour de position
-                            : Systèmes de coordonnées
-                            : Mouvement fluide
+    section Movement Fundamentals (20 minutes)
+        Animation Principles: Frame-based animation
+                            : Position updates
+                            : Coordinate systems
+                            : Smooth movement
         
-    section Systèmes d'Événements (25 minutes)
-        Entrée Utilisateur : Gestion des événements clavier
-                         : Prévention du comportement par défaut
-                         : Propriétés des objets événements
-                         : Écoute au niveau de la fenêtre
+    section Event Systems (25 minutes)
+        User Input: Keyboard event handling
+                  : Default behavior prevention
+                  : Event object properties
+                  : Window-level listening
         
-    section Architecture de Jeu (30 minutes)
-        Conception d'Objets : Modèles d'héritage
-                          : Création de classe de base
-                          : Comportements spécialisés
-                          : Interfaces polymorphiques
+    section Game Architecture (30 minutes)
+        Object Design: Inheritance patterns
+                     : Base class creation
+                     : Specialized behaviors
+                     : Polymorphic interfaces
         
-    section Schémas de Communication (35 minutes)
-        Implémentation Pub/Sub : Émetteurs d'événements
-                              : Constantes de message
-                              : Couplage faible
-                              : Intégration système
+    section Communication Patterns (35 minutes)
+        Pub/Sub Implementation: Event emitters
+                              : Message constants
+                              : Loose coupling
+                              : System integration
         
-    section Maîtrise de la Boucle de Jeu (40 minutes)
-        Systèmes Temps Réel : Contrôle du taux de trames
-                           : Cycle mise à jour/rendu
-                           : Gestion d'état
-                           : Optimisation des performances
+    section Game Loop Mastery (40 minutes)
+        Real-time Systems: Frame rate control
+                         : Update/render cycle
+                         : State management
+                         : Performance optimization
         
-    section Techniques Avancées (45 minutes)
-        Fonctionnalités Professionnelles : Détection de collision
-                                       : Simulation physique
-                                       : Automates d'état
-                                       : Systèmes de composants
+    section Advanced Techniques (45 minutes)
+        Professional Features: Collision detection
+                             : Physics simulation
+                             : State machines
+                             : Component systems
         
-    section Concepts du Moteur de Jeu (1 semaine)
-        Compréhension du Framework : Systèmes entité-composant
-                                  : Graphes de scène
-                                  : Pipelines d'actifs
-                                  : Profilage de performance
+    section Game Engine Concepts (1 week)
+        Framework Understanding: Entity-component systems
+                               : Scene graphs
+                               : Asset pipelines
+                               : Performance profiling
         
-    section Compétences de Production (1 mois)
-        Développement Professionnel : Organisation du code
-                                  : Collaboration en équipe
-                                  : Stratégies de test
-                                  : Optimisation du déploiement
+    section Production Skills (1 month)
+        Professional Development: Code organization
+                                : Team collaboration
+                                : Testing strategies
+                                : Deployment optimization
 ```
-### 🛠️ Résumé de votre boîte à outils de développement de jeu
 
-Après avoir complété cette leçon, vous avez maintenant maîtrisé :
-- **Principes d’animation** : mouvement basé sur les frames et transitions fluides
-- **Programmation pilotée par événements** : gestion des entrées clavier avec une bonne gestion des événements
-- **Conception orientée objet** : hiérarchies d’héritage et interfaces polymorphes
-- **Patrons de communication** : architecture pub/sub pour un code maintenable
-- **Architecture de boucle de jeu** : cycles de mise à jour et de rendu en temps réel
-- **Systèmes d’entrée** : cartographie du contrôle utilisateur avec prévention des comportements par défaut
-- **Gestion des ressources** : chargement de sprites et techniques de rendu efficaces
+### 🛠️ Récapitulatif de votre boîte à outils de développement de jeux
+
+Après avoir terminé cette leçon, vous maîtrisez désormais :
+- **Principes d’animation**: Déplacements basés sur les images et transitions fluides
+- **Programmation événementielle**: Gestion des entrées clavier avec une bonne gestion des événements
+- **Conception orientée objet**: Hiérarchies d’héritage et interfaces polymorphes
+- **Modèles de communication**: Publication//abonnement pour un code facile à maintenir
+- **Architecture de boucle de jeu**: Cycles de mise à jour et de rendu en temps réel
+- **Systèmes de saisie**: Association des commandes utilisateur avec prévention des comportements par défaut
+- **Gestion des ressources**: Chargement des sprites et techniques de rendu efficaces
 
 ### ⚡ **Ce que vous pouvez faire dans les 5 prochaines minutes**
-- [ ] Ouvrir la console du navigateur et essayer `addEventListener('keydown', console.log)` pour voir les événements clavier
-- [ ] Créer un simple élément div et le déplacer avec les flèches du clavier
-- [ ] Expérimenter avec `setInterval` pour créer un mouvement continu
-- [ ] Essayer de prévenir le comportement par défaut avec `event.preventDefault()`
+- [ ] Ouvrez la console du navigateur et essayez `addEventListener('keydown', console.log)` pour voir les événements du clavier
+- [ ] Créez un élément div simple et déplacez-le à l’aide des touches fléchées
+- [ ] Expérimentez avec `setInterval` pour créer un déplacement continu
+- [ ] Essayez d’empêcher le comportement par défaut avec `event.preventDefault()`
 
-### 🎯 **Ce que vous pouvez accomplir cette heure**
-- [ ] Compléter le quiz post-lesson et comprendre la programmation pilotée par événements
-- [ ] Construire le vaisseau héros mobile avec commandes clavier complètes
-- [ ] Implémenter des mouvements fluides d’ennemis
-- [ ] Ajouter des limites pour empêcher les objets de jeu de sortir de l’écran
-- [ ] Créer une détection basique de collision entre objets du jeu
+### 🎯 **Ce que vous pouvez accomplir en une heure**
+- [ ] Terminez le quiz de fin de leçon et comprenez la programmation événementielle
+- [ ] Créez le vaisseau spatial du héros mobile avec toutes les commandes clavier
+- [ ] Mettez en œuvre des trajectoires de déplacement fluides pour les ennemis
+- [ ] Ajoutez des limites pour empêcher les objets du jeu de sortir de l’écran
+- [ ] Créez une détection de collision élémentaire entre les objets du jeu
 
 ### 📅 **Votre parcours d’animation sur une semaine**
-- [ ] Terminer le jeu spatial complet avec mouvements et interactions polis
-- [ ] Ajouter des schémas de mouvements avancés comme courbes, accélération et physique
-- [ ] Implémenter des transitions fluides et fonctions d’easing
-- [ ] Créer des effets de particules et systèmes de retour visuel
-- [ ] Optimiser la performance du jeu pour du 60fps fluide
-- [ ] Ajouter des contrôles tactiles mobiles et un design responsive
+- [ ] Terminez le jeu spatial avec des déplacements et des interactions soignés
+- [ ] Ajoutez des trajectoires de déplacement avancées, comme des courbes, de l’accélération et de la physique
+- [ ] Mettez en œuvre des transitions fluides et des fonctions d’accélération
+- [ ] Créez des effets de particules et des systèmes de retour visuel
+- [ ] Optimisez les performances du jeu pour obtenir un gameplay fluide à 60 images par seconde
+- [ ] Ajoutez des commandes tactiles pour mobile et une conception adaptative
 
-### 🌟 **Votre développement interactif sur un mois**
-- [ ] Construire des applications interactives complexes avec des systèmes d’animation avancés
-- [ ] Apprendre des bibliothèques d’animation comme GSAP ou créer votre propre moteur d’animation
-- [ ] Contribuer à des projets open source de développement de jeux et d’animation
-- [ ] Maîtriser l’optimisation des performances pour des applications graphiques intensives
-- [ ] Créer du contenu pédagogique sur le développement de jeux et l’animation
-- [ ] Constituer un portfolio montrant vos compétences avancées en programmation interactive
+### 🌟 **Votre parcours de développement interactif sur un mois**
+- [ ] Créez des applications interactives complexes dotées de systèmes d’animation avancés
+- [ ] Apprenez à utiliser des bibliothèques d’animation comme GSAP ou créez votre propre moteur d’animation
+- [ ] Contribuez au développement de jeux et à des projets d’animation open source
+- [ ] Maîtrisez l’optimisation des performances pour les applications gourmandes en graphismes
+- [ ] Créez du contenu pédagogique sur le développement de jeux et l’animation
+- [ ] Constituez un portfolio mettant en valeur vos compétences avancées en programmation interactive
 
-**Applications réelles** : Vos compétences en animation de jeu s’appliquent directement à :
-- **Applications Web interactives** : tableaux de bord dynamiques et interfaces en temps réel
-- **Visualisation de données** : graphiques animés et graphismes interactifs
-- **Logiciels éducatifs** : simulations interactives et outils d’apprentissage
-- **Développement mobile** : jeux tactiles et gestion des gestes
-- **Applications de bureau** : apps Electron avec animations fluides
-- **Animations Web** : bibliothèques CSS et JavaScript d’animation
+**Applications concrètes**: Vos compétences en animation de jeux s’appliquent directement aux domaines suivants :
+- **Applications Web interactives**: Tableaux de bord dynamiques et interfaces en temps réel
+- **Visualisation des données**: Graphiques animés et éléments visuels interactifs
+- **Logiciels éducatifs**: Simulations interactives et outils d’apprentissage
+- **Développement mobile**: Jeux tactiles et gestion des gestes
+- **Applications de bureau**: Applications Electron avec des animations fluides
+- **Animations Web**: Bibliothèques d’animation CSS et JavaScript
 
-**Compétences professionnelles acquises** : Vous pouvez maintenant :
-- **Architecturer** des systèmes pilotés par événements évolutifs
-- **Implémenter** des animations fluides via des principes mathématiques
-- **Déboguer** des systèmes d’interaction complexes avec les outils développeurs
-- **Optimiser** la performance des jeux pour différents appareils et navigateurs
-- **Concevoir** des structures de code maintenables avec des patrons éprouvés
+**Compétences professionnelles acquises**: Vous pouvez désormais :
+- **Concevoir l’architecture de** systèmes événementiels capables de s’adapter à une complexité croissante
+- **Mettre en œuvre** des animations fluides fondées sur des principes mathématiques
+- **Déboguer** des systèmes d’interaction complexes à l’aide des outils de développement du navigateur
+- **Optimiser** les performances du jeu sur différents appareils et navigateurs
+- **Concevoir** des structures de code faciles à maintenir à l’aide de modèles éprouvés
 
-**Concepts de développement de jeux maîtrisés** :
-- **Gestion du taux de rafraîchissement** : comprendre les FPS et le contrôle du timing
-- **Gestion des entrées** : systèmes clavier et événement multi-plateformes
-- **Cycle de vie des objets** : création, mise à jour et destruction
-- **Synchronisation d’état** : garder l’état du jeu cohérent à travers les frames
-- **Architecture événementielle** : communication découplée entre systèmes de jeu
+**Concepts de développement de jeux maîtrisés**:
+- **Gestion de la fréquence d’images**: Comprendre les images par seconde et les commandes de chronométrage
+- **Gestion des entrées**: Systèmes clavier et événementiels multiplateformes
+- **Cycle de vie des objets**: Modèles de création, de mise à jour et de destruction
+- **Synchronisation de l’état**: Maintenir la cohérence de l’état du jeu d’une image à l’autre
+- **Architecture événementielle**: Communication découplée entre les systèmes du jeu
 
-**Niveau supérieur** : Vous êtes prêt à ajouter détection de collisions, systèmes de score, effets sonores, ou à explorer des frameworks modernes comme Phaser ou Three.js !
+**Étape suivante**: Vous êtes prêt à ajouter la détection des collisions, des systèmes de score, des effets sonores ou à explorer des frameworks de jeu modernes comme Phaser ou Three.js!
 
-🌟 **Succès débloqué** : Vous avez construit un système de jeu interactif complet avec une architecture professionnelle !
+🌟 **Succès débloqué**: Vous avez créé un système de jeu interactif complet reposant sur des modèles d’architecture professionnels!
 
 ## Devoir
 
@@ -885,6 +881,6 @@ Après avoir complété cette leçon, vous avez maintenant maîtrisé :
 ---
 
 <!-- CO-OP TRANSLATOR DISCLAIMER START -->
-**Avertissement** :  
-Ce document a été traduit à l’aide du service de traduction automatisée [Co-op Translator](https://github.com/Azure/co-op-translator). Bien que nous nous efforçons d’assurer l’exactitude, veuillez noter que les traductions automatisées peuvent contenir des erreurs ou des inexactitudes. Le document original dans sa langue d’origine doit être considéré comme la source faisant autorité. Pour les informations critiques, une traduction professionnelle humaine est recommandée. Nous ne sommes pas responsables des malentendus ou des interprétations erronées résultant de l’utilisation de cette traduction.
+**Avertissement** :
+Ce document a été traduit à l'aide du service de traduction automatique [Co-op Translator](https://github.com/Azure/co-op-translator). Bien que nous nous efforçions d'assurer l'exactitude, veuillez noter que les traductions automatisées peuvent contenir des erreurs ou des inexactitudes. Le document original dans sa langue native doit être considéré comme la source faisant autorité. Pour les informations critiques, il est recommandé de recourir à une traduction professionnelle réalisée par un humain. Nous ne saurions être tenus responsables des malentendus ou erreurs d'interprétation découlant de l'utilisation de cette traduction.
 <!-- CO-OP TRANSLATOR DISCLAIMER END -->

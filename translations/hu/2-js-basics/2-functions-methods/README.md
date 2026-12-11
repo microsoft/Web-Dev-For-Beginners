@@ -1,16 +1,16 @@
-# JavaScript Alapok: Metódusok és Függvények
+# JavaScript-alapok: metódusok és függvények
 
-![JavaScript Basics - Functions](../../../../translated_images/hu/webdev101-js-functions.be049c4726e94f8b.webp)
-> Vázlat Tomomi Imura tollából ([Tomomi Imura](https://twitter.com/girlie_mac))
+![JavaScript-alapok – függvények](../../../../translated_images/hu/webdev101-js-functions.be049c4726e94f8b.webp)
+> Sketchnote: [Tomomi Imura](https://twitter.com/girlie_mac)
 
 ```mermaid
 journey
-    title A JavaScript függvényeid kalandja
-    section Alapok
+    title Your JavaScript Functions Adventure
+    section Foundation
       Function Syntax: 5: You
       Calling Functions: 4: You
       Parameters & Arguments: 5: You
-    section Haladó Fogalmak
+    section Advanced Concepts
       Return Values: 4: You
       Default Parameters: 5: You
       Function Composition: 4: You
@@ -19,78 +19,80 @@ journey
       Anonymous Functions: 4: You
       Higher-Order Functions: 5: You
 ```
-## Előadás Előtti Kvíz
-[Előadás előtti kvíz](https://ff-quizzes.netlify.app)
 
-Ugyanannak a kódnak az ismételt írása az egyik leggyakoribb frusztráció a programozásban. A függvények ezt a problémát oldják meg azzal, hogy lehetővé teszik a kód újrahasznosítható blokkokba csomagolását. Gondolj a függvényekre úgy, mint azokra a szabványosított alkatrészekre, amelyek Henry Ford futószalagját forradalmivá tették – ha egyszer létrehozol egy megbízható elemet, bárhol használhatod, anélkül, hogy újra kellene építened.
+## Óra előtti kvíz
+[Óra előtti kvíz](https://ff-quizzes.netlify.app/web/quiz/9)
 
-A függvények lehetővé teszik, hogy a kód egy darabját összecsomagold, és aztán újra felhasználd a programod során. Ahelyett, hogy mindenhol ugyanazt a logikát másolnád be, egyszer létrehozod a függvényt, és hívod, amikor szükséges. Ez a megközelítés rendezetté teszi a kódod, és sokkal egyszerűbbé válik a frissítés.
+Ugyanannak a kódnak az ismételt megírása a programozás egyik leggyakoribb bosszúsága. A függvények úgy oldják meg ezt a problémát, hogy lehetővé teszik a kód újrafelhasználható blokkokba csomagolását. Gondolj a függvényekre úgy, mint azokra a szabványosított alkatrészekre, amelyek forradalmivá tették Henry Ford futószalagját – ha egyszer létrehozol egy megbízható alkatrészt, bárhol felhasználhatod, ahol szükség van rá, anélkül hogy mindent elölről kellene kezdened.
 
-Ebben a leckében megtanulod, hogyan készíts saját függvényeket, hogyan adj át nekik információt, és hogyan kapj vissza hasznos eredményeket. Megismered a függvények és metódusok közötti különbséget, tanulsz modern szintaxisokat, és meglátod, hogyan működhetnek együtt a függvények. Lépésről lépésre átvezetünk ezeken a fogalmakon.
+A függvények lehetővé teszik, hogy kódrészleteket csomagolj össze, így újra felhasználhatod őket a programodban. Ahelyett, hogy mindenhol ugyanazt a logikát másolnád és illesztenéd be, egyszer létrehozhatsz egy függvényt, majd bármikor meghívhatod, amikor szükséged van rá. Ez a megközelítés rendezetten tartja a kódodat, és jelentősen megkönnyíti a frissítéseket.
 
-[![Metódusok és Függvények](https://img.youtube.com/vi/XgKsD6Zwvlc/0.jpg)](https://youtube.com/watch?v=XgKsD6Zwvlc "Metódusok és Függvények")
+Ebben a leckében megtanulod, hogyan hozhatsz létre saját függvényeket, hogyan adhatsz át nekik információt, és hogyan kaphatsz vissza hasznos eredményeket. Felfedezed a függvények és a metódusok közötti különbséget, megismered a modern szintaktikai megoldásokat, és megnézed, hogyan működhetnek együtt a függvények. Lépésről lépésre építjük fel ezeket a fogalmakat.
 
-> 🎥 Kattints a fenti képre, hogy megnézz egy videót a metódusokról és függvényekről.
+[![Metódusok és függvények](https://img.youtube.com/vi/XgKsD6Zwvlc/0.jpg)](https://youtube.com/watch?v=XgKsD6Zwvlc "Metódusok és függvények")
 
-> Ezt a leckét elvégezheted a [Microsoft Learn oldalán](https://docs.microsoft.com/learn/modules/web-development-101-functions/?WT.mc_id=academic-77807-sagibbon)!
+> 🎥 Kattints a fenti képre a metódusokról és függvényekről szóló videó megtekintéséhez.
+
+> Ezt a leckét a [Microsoft Learn](https://learn.microsoft.com/training/modules/web-development-101-functions/?WT.mc_id=academic-77807-sagibbon) webhelyen is elvégezheted!
 
 ```mermaid
 mindmap
-  root((JavaScript Függvények))
+  root((JavaScript Functions))
     Basic Concepts
       Declaration
-        Hagyományos szintaxis
-        Nyíllal írt függvény szintaxis
+        Traditional syntax
+        Arrow function syntax
       Calling
-        Zárójelek használata
-        Zárójelek szükségesek
+        Using parentheses
+        Parentheses required
     Parameters
       Input Values
-        Több paraméter
-        Alapértelmezett értékek
+        Multiple parameters
+        Default values
       Arguments
-        Átadott értékek
-        Bármilyen típus lehet
+        Values passed in
+        Can be any type
     Return Values
       Output Data
-        return utasítás
-        Kilépés a függvényből
+        return statement
+        Exit function
       Use Results
-        Változókban tárolás
-        Függvények láncolása
+        Store in variables
+        Chain functions
     Advanced Patterns
       Higher-Order
-        Függvények paraméterként
-        Visszahívások
+        Functions as parameters
+        Callbacks
       Anonymous
-        Név nem szükséges
-        Inline definíció
+        No name needed
+        Inline definition
 ```
+
 ## Függvények
 
-A függvény egy önállóan zárt kódblokk, amely egy adott feladatot végez el. Olyan logikát foglal magába, amit előhívhatsz, amikor csak szükség van rá.
+A függvény egy önálló kódblokk, amely egy adott feladatot hajt végre. Olyan logikát foglal magába, amelyet bármikor végrehajthatsz, amikor szükséges.
 
-Ahelyett, hogy ugyanazt a kódot több helyen írnád meg a programban, csomagold be egy függvénybe, és hívd meg a függvényt, amikor szükséges. Ez a megközelítés megtisztítja a kódod, és a módosításokat sokkal könnyebbé teszi. Gondolj csak bele, milyen nehéz lenne karbantartani, ha egy logikát 20 különböző helyen kellene megváltoztatnod a kódbázisban.
+Ahelyett, hogy többször is ugyanazt a kódot írnád meg a programodban, becsomagolhatod egy függvénybe, majd bármikor meghívhatod, amikor szükséged van rá. Ez a megközelítés tisztán tartja a kódodat, és jelentősen megkönnyíti a frissítéseket. Gondolj bele, milyen karbantartási kihívást jelentene, ha a kódbázisod 20 különböző pontján szétszórt logikát kellene módosítanod.
 
-Fontos, hogy leíró neveket adj a függvényeidnek. Egy jól elnevezett függvény világosan kommunikálja a célját – amikor például a `cancelTimer()`-t látod, azonnal érted, mit tesz, ahogyan egy egyértelműen felcímkézett gomb is pontosan megmutatja, mi történik, ha rákattintasz.
+Elengedhetetlen, hogy a függvényeidnek beszédes neveket adj. Egy jól elnevezett függvény egyértelműen jelzi a célját – amikor meglátod a `cancelTimer()` kifejezést, azonnal megérted, mit csinál, ahogy egy jól feliratozott gomb is pontosan megmutatja, mi történik, ha rákattintasz.
 
 ## Függvény létrehozása és meghívása
 
-Nézzük meg, hogyan lehet létrehozni egy függvényt. A szintaxis egy következetes mintát követ:
+Nézzük meg, hogyan hozhatunk létre egy függvényt. A szintaxis következetes mintát követ:
 
 ```javascript
-function nameOfFunction() { // függvény definíció
- // függvény definíció/törzs
+function nameOfFunction() { // function definition
+ // function definition/body
 }
 ```
 
-Bontsuk le ezt:
-- A `function` kulcsszó jelzi a JavaScriptnek: „Hé, most egy függvényt hozok létre!”
-- A `nameOfFunction` helyére adhatod a függvényed leíró nevét
-- A zárójelek `()` paraméterek helye (erről majd hamarosan szó lesz)
-- A kapcsos zárójelek `{}` tartalmazzák a tényleges kódot, ami akkor fut le, amikor meghívod a függvényt
+Bontsuk ezt részekre:
+- A `function` kulcsszó azt mondja a JavaScriptnek: „Hé, függvényt hozok létre!”
+- A `nameOfFunction` helyére írod a függvény beszédes nevét
+- A zárójelek `()` közé adhatod meg a paramétereket (mindjárt erre is kitérünk)
+- A kapcsos zárójelek `{}` tartalmazzák a függvény meghívásakor lefutó tényleges kódot
 
-Most készítsünk egy egyszerű üdvözlő függvényt, hogy lássuk ezt a gyakorlatban:
+Hozzunk létre egy egyszerű üdvözlő függvényt, hogy lássuk, hogyan működik:
 
 ```javascript
 function displayGreeting() {
@@ -98,57 +100,58 @@ function displayGreeting() {
 }
 ```
 
-Ez a függvény kiírja a "Hello, world!" üzenetet a konzolra. Miután definiáltad, bármennyiszer használhatod.
+Ez a függvény kiírja a „Hello, world!” szöveget a konzolra. Miután definiáltad, annyiszor használhatod, ahányszor szükséges.
 
-A függvény végrehajtásához (vagyis a "meghívásához") írd le a nevét, majd tedd utána a zárójeleket. A JavaScript megengedi, hogy a függvényt a hívás előtt vagy után definiáld – a JavaScript motor kezeli a végrehajtási sorrendet.
+A függvény végrehajtásához (vagy „meghívásához”) írd le a nevét, majd tedd utána a zárójeleket. A JavaScript lehetővé teszi, hogy a függvényt a meghívása előtt vagy után definiáld – a JavaScript-motor gondoskodik a végrehajtás sorrendjéről.
 
 ```javascript
-// a függvényünk hívása
+// calling our function
 displayGreeting();
 ```
 
-Ennek a sor futtatásakor lefut az összes kód a `displayGreeting` függvényen belül, és a böngésző konzolján megjelenik a "Hello, world!" üzenet. Ezt a függvényt többször is meghívhatod.
+Amikor lefuttatod ezt a sort, végrehajtódik a `displayGreeting` függvényben található összes kód, és a böngésződ konzoljában megjelenik a „Hello, world!” szöveg. A függvényt többször is meghívhatod.
 
-### 🧠 **Függvény Alapismeretek Ellenőrzése: Az Első Függvényeid Felépítése**
+### 🧠 **Függvényalapok ellenőrzése: az első függvények létrehozása**
 
-**Nézzük, hogy állsz az alapokkal:**
-- Meg tudod magyarázni, miért használunk kapcsos zárójeleket `{}` a függvénydefinícióban?
-- Mi történik, ha a `displayGreeting`-et írod ki zárójelek nélkül?
-- Miért lehet hasznos ugyanazt a függvényt többször meghívni?
+**Nézzük meg, hogyan boldogulsz az alapvető függvényekkel:**
+- El tudod magyarázni, miért használunk kapcsos zárójeleket `{}` a függvénydefiníciókban?
+- Mi történik, ha a zárójelek nélkül írod le ezt: `displayGreeting`?
+- Miért lehet hasznos többször meghívni ugyanazt a függvényt?
 
 ```mermaid
 flowchart TD
-    A["✏️ Függvény meghatározása"] --> B["📦 Kód csomagolása"]
-    B --> C["🏷️ Nevezd el"]
-    C --> D["📞 Hívás ha szükséges"]
-    D --> E["🔄 Használat újra bárhol"]
+    A["✏️ Define Function"] --> B["📦 Package Code"]
+    B --> C["🏷️ Give it a Name"]
+    C --> D["📞 Call When Needed"]
+    D --> E["🔄 Reuse Anywhere"]
     
-    F["💡 Előnyök"] --> F1["Nincs kódismétlés"]
-    F --> F2["Könnyű karbantartás"]
-    F --> F3["Átlátható szervezés"]
-    F --> F4["Könnyebb tesztelés"]
+    F["💡 Benefits"] --> F1["No code repetition"]
+    F --> F2["Easy to maintain"]
+    F --> F3["Clear organization"]
+    F --> F4["Easier testing"]
     
     style A fill:#e3f2fd
     style E fill:#e8f5e8
     style F fill:#fff3e0
 ```
-> **Megjegyzés:** Ezekben a leckékben **metódusokat** is használtál. A `console.log()` egy metódus – lényegében egy olyan függvény, amely a `console` objektumhoz tartozik. A legfőbb különbség, hogy a metódusok objektumokhoz kötöttek, míg a függvények önállóan léteznek. Sok fejlesztő ezeket a kifejezéseket beszélgetésekben szinonimaként használja.
 
-### Függvényírás legjobb gyakorlatai
+> **Megjegyzés:** Ezekben a leckékben végig **metódusokat** használtál. A `console.log()` egy metódus – lényegében egy függvény, amely a `console` objektumhoz tartozik. A legfontosabb különbség, hogy a metódusok objektumokhoz kapcsolódnak, míg a függvények önállóak. A fejlesztők közül sokan hétköznapi beszélgetésekben felváltva használják ezeket a kifejezéseket.
 
-Íme néhány tipp, hogy nagyszerű függvényeket írj:
+### Ajánlott függvényhasználati gyakorlatok
 
-- Adj a függvényeidnek világos, leíró neveket – később hálás leszel magadnak!
-- Használj **camelCase** írásmódot többszavas nevekhez (például `calculateTotal` a `calculate_total` helyett)
-- Törekedj arra, hogy minden függvény egyetlen dolgot csináljon jól
+Íme néhány tipp, amelyek segítenek kiváló függvényeket írni:
 
-## Információ átvitele függvénynek
+- Adj a függvényeidnek világos, beszédes neveket – a jövőbeli éned hálás lesz érte!
+- Több szóból álló neveknél használd a **camelCase** írásmódot (például `calculateTotal` a `calculate_total` helyett)
+- Minden függvény egyetlen feladatra összpontosítson, és azt végezze jól
 
-A `displayGreeting` függvényünk korlátozott – csak mindenki számára "Hello, world!"-öt tud megjeleníteni. A paraméterek lehetővé teszik, hogy a függvény rugalmasabb és hasznosabb legyen.
+## Információ átadása egy függvénynek
 
-A **paraméterek** olyan helyőrzők, ahová minden futtatáskor különböző értékeket adhatsz, így ugyanaz a függvény különböző információkkal dolgozhat.
+A `displayGreeting` függvényünk korlátozott – csak a „Hello, world!” szöveget tudja megjeleníteni mindenkinek. A paraméterek rugalmasabbá és hasznosabbá teszik a függvényeket.
 
-A paramétereket a zárójelek között sorolod fel a függvény definiálásakor, vesszővel elválasztva:
+A **paraméterek** helyőrzőként szolgálnak, amelyekbe a függvény használatakor különböző értékeket helyezhetsz. Így ugyanaz a függvény minden meghíváskor más információval dolgozhat.
+
+A paramétereket a függvény definíciójakor, a zárójelek között sorolod fel; több paramétert vesszővel választasz el:
 
 ```javascript
 function name(param, param2, param3) {
@@ -156,9 +159,9 @@ function name(param, param2, param3) {
 }
 ```
 
-Minden paraméter úgy viselkedik, mint egy helyőrző – amikor valaki meghívja a függvényed, ő majd megadja azokat a tényleges értékeket, amelyek ezekbe a helyekbe kerülnek.
+Minden paraméter helyőrzőként működik – amikor valaki meghívja a függvényedet, tényleges értékeket ad meg, amelyek ezekre a helyekre kerülnek.
 
-Frissítsük az üdvözlő függvényünket úgy, hogy elfogadjon valaki nevét:
+Módosítsuk az üdvözlő függvényt úgy, hogy elfogadja valakinek a nevét:
 
 ```javascript
 function displayGreeting(name) {
@@ -167,44 +170,45 @@ function displayGreeting(name) {
 }
 ```
 
-Láthatod, hogy hogyan használunk backtickeket (`` ` ``) és `${}`-t, hogy közvetlenül az üzenetbe illesszük be a nevet – ez egy ún. template literal, ami nagyon kényelmes módja a változókat tartalmazó szövegek építésének.
+Figyeld meg, hogy backtickeket (`` ` ``) és `${}`-t használunk, hogy közvetlenül beillesszük a nevet az üzenetünkbe – ezt sablonliterálnak nevezzük, és nagyon praktikus módja annak, hogy változókat tartalmazó karakterláncokat hozzunk létre.
 
-Most már amikor meghívjuk a függvényt, bármilyen nevet átadhatunk neki:
+Most már bármilyen nevet átadhatunk a függvénynek a meghívásakor:
 
 ```javascript
 displayGreeting('Christopher');
-// a program futtatásakor megjeleníti, hogy "Hello, Christopher!"
+// displays "Hello, Christopher!" when run
 ```
 
-A JavaScript a `'Christopher'` stringet a `name` paraméterhez rendeli, így személyre szabott üzenetet hoz létre: "Hello, Christopher!"
+A JavaScript fogja a `'Christopher'` karakterláncot, hozzárendeli a `name` paraméterhez, majd létrehozza a személyre szabott „Hello, Christopher!” üzenetet.
 
 ```mermaid
 flowchart LR
-    A["🎯 Függvényhívás"] --> B["📥 Paraméterek"]
-    B --> C["⚙️ Függvénytörzs"]
-    C --> D["📤 Eredmény"]
+    A["🎯 Function Call"] --> B["📥 Parameters"]
+    B --> C["⚙️ Function Body"]
+    C --> D["📤 Result"]
     
     A1["displayGreeting('Alice')"] --> A
-    B1["név = 'Alice'"] --> B
-    C1["Sablonszöveg\n\`Helló, \${név}!\`"] --> C
-    D1["'Helló, Alice!'"] --> D
+    B1["name = 'Alice'"] --> B
+    C1["Template literal\n\`Hello, \${name}!\`"] --> C
+    D1["'Hello, Alice!'"] --> D
     
-    E["🔄 Paramétertípusok"] --> E1["Szövegek"]
-    E --> E2["Számok"]
-    E --> E3["Logikai értékek"]
-    E --> E4["Objektumok"]
-    E --> E5["Függvények"]
+    E["🔄 Parameter Types"] --> E1["Strings"]
+    E --> E2["Numbers"]
+    E --> E3["Booleans"]
+    E --> E4["Objects"]
+    E --> E5["Functions"]
     
     style A fill:#e3f2fd
     style C fill:#e8f5e8
     style D fill:#fff3e0
     style E fill:#f3e5f5
 ```
+
 ## Alapértelmezett értékek
 
-Mi van akkor, ha néhány paramétert opcionálissá szeretnénk tenni? Itt jönnek jól az alapértelmezett értékek!
+Mi van akkor, ha néhány paramétert opcionálissá szeretnénk tenni? Ilyenkor jönnek jól az alapértelmezett értékek!
 
-Tegyük fel, hogy meg akarjuk engedni, hogy a köszönés szavát testre szabják, de ha valaki nem ad meg egyet, akkor alapból "Hello"-t használunk. Alapértelmezett értéket az egyenlőségjellel tudsz megadni, hasonlóan egy változó értékadásához:
+Tegyük fel, hogy szeretnénk lehetővé tenni, hogy az emberek személyre szabják az üdvözlőszót, de ha nem adnak meg ilyet, tartalékként a „Hello” szót használjuk. Az alapértelmezett értékeket az egyenlőségjel használatával állíthatod be, ugyanúgy, mint egy változó értékének megadásakor:
 
 ```javascript
 function displayGreeting(name, salutation='Hello') {
@@ -212,26 +216,26 @@ function displayGreeting(name, salutation='Hello') {
 }
 ```
 
-Itt a `name` még mindig kötelező, de a `salutation` rendelkezik egy tartalék értékkel `'Hello'`, ha senki nem ad meg más köszöntést.
+Itt a `name` továbbra is kötelező, de a `salutation` alapértelmezett értéke a `'Hello'`, ha senki nem ad meg másik üdvözlést.
 
-Most kétféleképpen is meghívhatjuk ezt a függvényt:
+Most két különböző módon hívhatjuk meg ezt a függvényt:
 
 ```javascript
 displayGreeting('Christopher');
-// kiírja, hogy "Hello, Christopher"
+// displays "Hello, Christopher"
 
 displayGreeting('Christopher', 'Hi');
-// kiírja, hogy "Hi, Christopher"
+// displays "Hi, Christopher"
 ```
 
-Az első híváskor a JavaScript az alapértelmezett "Hello" szót használja, mivel nem adtunk meg köszöntést. A második híváskor a saját "Hi" köszönésünk jelenik meg. Ez a rugalmasság teszi a függvényeket alkalmazkodóvá különböző helyzetekhez.
+Az első meghívásnál a JavaScript az alapértelmezett „Hello” szót használja, mivel nem adtunk meg üdvözlést. A második meghívásnál helyette az egyéni „Hi” szót használja. Ez a rugalmasság lehetővé teszi, hogy a függvények különböző helyzetekhez alkalmazkodjanak.
 
-### 🎛️ **Paraméterek Mesterellenőrzése: Függvények Rugalmasabbá Tétele**
+### 🎛️ **Paraméterek mesterfokon: rugalmas függvények**
 
-**Teszteld a paraméterek ismeretét:**
-- Mi a különbség egy paraméter és egy argumentum között?
+**Ellenőrizd, mennyire érted a paramétereket:**
+- Mi a különbség a paraméter és az argumentum között?
 - Miért hasznosak az alapértelmezett értékek a valós programozásban?
-- Meg tudod jósolni, mi történik, ha több argumentumot adsz át, mint amennyi paraméter?
+- Meg tudod jósolni, mi történik, ha több argumentumot adsz át, mint ahány paraméter van?
 
 ```mermaid
 stateDiagram-v2
@@ -239,36 +243,37 @@ stateDiagram-v2
     [*] --> WithParams: function greet(name) {}
     [*] --> WithDefaults: function greet(name, greeting='Hi') {}
     
-    NoParams --> Static: Mindig ugyanaz az eredmény
-    WithParams --> Dynamic: Bemenet szerint változik
-    WithDefaults --> Flexible: Opcionális testreszabás
+    NoParams --> Static: Same output always
+    WithParams --> Dynamic: Changes with input
+    WithDefaults --> Flexible: Optional customization
     
     Static --> [*]
     Dynamic --> [*]
     Flexible --> [*]
     
     note right of WithDefaults
-        A legrugalmasabb megközelítés
-        Visszafelé kompatibilis
+        Most flexible approach
+        Backwards compatible
     end note
 ```
-> **Pro tipp**: Az alapértelmezett paraméterek felhasználóbarátabbá teszik a függvényeidet. A felhasználók gyorsan elkezdhetik használni azokat ésszerű alapértékekkel, és mégis testre szabhatják, ha kell!
+
+> **Profi tipp**: Az alapértelmezett paraméterek felhasználóbarátabbá teszik a függvényeidet. A felhasználók gyorsan elkezdhetik a használatukat az ésszerű alapértelmezett értékekkel, de szükség esetén továbbra is testre szabhatják őket!
 
 ## Visszatérési értékek
 
-Eddig a függvényeink csak üzeneteket írtak ki a konzolra, de mi van, ha azt szeretnéd, hogy egy függvény számoljon ki valamit és adja vissza az eredményt?
+Az eddigi függvényeink csak üzeneteket írtak ki a konzolra, de mi van akkor, ha azt szeretnéd, hogy egy függvény kiszámítson valamit, majd visszaadja az eredményt?
 
-Itt jönnek képbe a **visszatérési értékek**. Ahelyett, hogy csak megjelenítene valamit, a függvény visszaadhat egy értéket, amit eltárolhatsz egy változóban vagy más kódrészekben felhasználhatsz.
+Erre valók a **visszatérési értékek**. Ahelyett, hogy csak megjelenítene valamit, egy függvény visszaadhat egy értéket, amelyet eltárolhatsz egy változóban, vagy felhasználhatsz a kódod más részeiben.
 
-Érték visszaadásához használd a `return` kulcsszót, majd írd meg, mit szeretnél visszaadni:
+Érték visszaadásához használd a `return` kulcsszót, amelyet a visszaadni kívánt érték követ:
 
 ```javascript
 return myVariable;
 ```
 
-Fontos megjegyezni: amikor egy függvény eléri a `return` utasítást, azonnal leáll, és visszaküldi az értéket annak, aki meghívta.
+Fontos tudnivaló: amikor egy függvény elér egy `return` utasítást, azonnal leáll, és visszaadja az értéket a függvény meghívójának.
 
-Alakítsuk át az üdvözlő függvényt úgy, hogy ne írja ki az üzenetet, hanem adja vissza:
+Módosítsuk az üdvözlő függvényt úgy, hogy kiírás helyett visszaadja az üzenetet:
 
 ```javascript
 function createGreetingMessage(name) {
@@ -277,81 +282,83 @@ function createGreetingMessage(name) {
 }
 ```
 
-Most nem írja ki az üdvözlést, hanem létrehozza az üzenetet és visszaadja nekünk.
+Most az üdvözlés kiírása helyett ez a függvény létrehozza az üzenetet, és visszaadja nekünk.
 
-A visszaadott értéket el tudjuk tárolni egy változóban, mint bármely más értéket:
+A visszaadott értéket ugyanúgy eltárolhatjuk egy változóban, mint bármely más értéket:
 
 ```javascript
 const greetingMessage = createGreetingMessage('Christopher');
 ```
 
-Most a `greetingMessage` változó tartalmazza a "Hello, Christopher" szöveget, és bárhol használhatjuk – megjeleníthetjük egy weboldalon, beilleszthetjük egy emailbe vagy átadhatjuk másik függvénynek.
+Most a `greetingMessage` változó a „Hello, Christopher” értéket tartalmazza, és bárhol felhasználhatjuk a kódunkban – megjeleníthetjük egy weboldalon, beilleszthetjük egy e-mailbe, vagy átadhatjuk egy másik függvénynek.
 
 ```mermaid
 flowchart TD
-    A["🔧 Függvény feldolgozása"] --> B{"return utasítás?"}
-    B -->|Igen| C["📤 Visszatérési érték"]
-    B -->|Nem| D["📭 Visszatérés undefined-del"]
+    A["🔧 Function Processing"] --> B{"return statement?"}
+    B -->|Yes| C["📤 Return Value"]
+    B -->|No| D["📭 Return undefined"]
     
-    C --> E["💾 Változóba tárolás"]
-    C --> F["🔗 Kifejezésben használat"]
-    C --> G["📞 Függvénynek átadás"]
+    C --> E["💾 Store in Variable"]
+    C --> F["🔗 Use in Expression"]
+    C --> G["📞 Pass to Function"]
     
-    D --> H["⚠️ Általában nem hasznos"]
+    D --> H["⚠️ Usually not useful"]
     
-    I["📋 Visszatérési érték használata"] --> I1["Eredmények kiszámítása"]
-    I --> I2["Bemenet érvényesítése"]
-    I --> I3["Adatok átalakítása"]
-    I --> I4["Objektumok létrehozása"]
+    I["📋 Return Value Uses"] --> I1["Calculate results"]
+    I --> I2["Validate input"]
+    I --> I3["Transform data"]
+    I --> I4["Create objects"]
     
     style C fill:#e8f5e8
     style D fill:#ffebee
     style I fill:#e3f2fd
 ```
-### 🔄 **Visszatérési Értékek Ellenőrzése: Eredmények Visszakapása**
 
-**Értékeld a visszatérési értékek ismeretét:**
-- Mi történik a függvény visszatérési utasítása után lévő kóddal?
-- Miért jobb gyakran visszaadni értékeket, mint csak kiírni őket a konzolra?
-- Tud egy függvény különböző típusú értékeket (sztring, szám, logikai) visszaadni?
+### 🔄 **A visszatérési értékek ellenőrzése: eredmények visszakapása**
+
+**Mérd fel, mennyire érted a visszatérési értékeket:**
+- Mi történik egy függvényben a `return` utasítás utáni kóddal?
+- Miért jobb gyakran az értékek visszaadása, mint a konzolra való egyszerű kiírás?
+- Visszaadhat egy függvény különböző típusú értékeket (karakterláncot, számot, logikai értéket)?
 
 ```mermaid
-pie title "Gyakori visszatérési érték típusok"
-    "Sztringek" : 30
-    "Számok" : 25
-    "Objektumok" : 20
-    "Boolean értékek" : 15
-    "Tömbök" : 10
+pie title "Common Return Value Types"
+    "Strings" : 30
+    "Numbers" : 25
+    "Objects" : 20
+    "Booleans" : 15
+    "Arrays" : 10
 ```
-> **Fontos megfigyelés**: Azok a függvények, amelyek visszatérési értékeket adnak, sokoldalúbbak, mert a hívó dönti el, mi történjen az eredménnyel. Ez modulárisabbá és újrahasználhatóbbá teszi a kódod!
 
-## Függvények paraméterként függvényeknek
+> **Lényeges felismerés**: A visszatérési értékkel rendelkező függvények sokoldalúbbak, mert a hívó dönti el, mit kezd az eredménnyel. Ettől a kódod modulárisabbá és újrafelhasználhatóbbá válik!
 
-Függvényeket átadhatsz paraméterként más függvényeknek. Ez a fogalom eleinte bonyolultnak tűnhet, de egy erős eszköz, amely rugalmas programozási mintákat tesz lehetővé.
+## Függvények átadása függvények paramétereként
 
-Ezt a mintát gyakran használjuk olyan helyeken, ahol azt mondjuk, hogy „amikor valami történik, csináld meg ezt a másik dolgot”. Például: „amikor a számláló végzett, futtasd ezt a kódot”, vagy „amikor a felhasználó rákattint a gombra, hívd ezt a függvényt”.
+A függvényeket paraméterként is átadhatjuk más függvényeknek. Bár ez a fogalom elsőre bonyolultnak tűnhet, olyan hatékony lehetőség, amely rugalmas programozási mintákat tesz lehetővé.
 
-Nézzük a `setTimeout`-ot, ami beépített függvény: vár egy adott időt, majd lefuttat egy kódot. Meg kell mondanunk, milyen kódot futtasson – erre tökéletes egy függvény átadása!
+Ez a minta nagyon gyakori, amikor azt szeretnéd mondani: „ha történik valami, csináld ezt a másik dolgot”. Például: „amikor lejár az időzítő, futtasd le ezt a kódot”, vagy „amikor a felhasználó rákattint a gombra, hívd meg ezt a függvényt”.
 
-Próbáld ki ezt a kódot – 3 másodperc múlva egy üzenetet fogsz látni:
+Nézzük meg a `setTimeout` függvényt, amely egy beépített függvény: vár egy bizonyos ideig, majd lefuttat egy kódrészletet. Meg kell adnunk neki, hogy milyen kódot futtasson – erre tökéletes megoldás egy függvény átadása!
+
+Próbáld ki ezt a kódot – 3 másodperc múlva megjelenik egy üzenet:
 
 ```javascript
 function displayDone() {
   console.log('3 seconds has elapsed');
 }
-// az időzítő értéke milliszekundumban van
+// timer value is in milliseconds
 setTimeout(displayDone, 3000);
 ```
 
-Figyeld meg, hogy a `displayDone`-t (zárójelek nélkül) adjuk át a `setTimeout`-nak. Nem mi hívjuk meg a függvényt, hanem átadjuk a `setTimeout`-nak, hogy „3 másodperc múlva hívd ezt meg”.
+Figyeld meg, hogy a `displayDone` függvényt (zárójelek nélkül) adjuk át a `setTimeout` függvénynek. Nem mi magunk hívjuk meg a függvényt – átadjuk a `setTimeout` függvénynek, és azt mondjuk: „hívd meg ezt 3 másodperc múlva”.
 
-### Név nélküli (anonim) függvények
+### Névtelen függvények
 
-Néha szükség van egy függvényre csak egyetlen alkalommal, és nem akarsz nevet adni neki. Gondolj csak bele – ha csak egyszer használod, miért ne hagynád a kódod tisztán anélkül, hogy egy extra névvel bonyolítanád?
+Néha csak egyetlen feladatra van szükséged egy függvényre, és nem akarsz nevet adni neki. Gondolj bele – ha csak egyszer használod a függvényt, miért zsúfolnád tele a kódodat egy fölösleges névvel?
 
-A JavaScript lehetővé teszi, hogy **anonim függvényeket** hozz létre – olyan függvényeket, amelyeknek nincs nevük, és ott definiálod őket, ahol éppen szükséged van rájuk.
+A JavaScript lehetővé teszi **névtelen függvények** létrehozását – ezeknek nincs nevük, és közvetlenül ott definiálhatók, ahol szükséged van rájuk.
 
-Így néz ki, ha átírod a számláló példánkat anonim függvénnyel:
+Így írhatjuk át az időzítő példáját névtelen függvény használatával:
 
 ```javascript
 setTimeout(function() {
@@ -359,15 +366,15 @@ setTimeout(function() {
 }, 3000);
 ```
 
-Ugyanazt az eredményt éri el, de a függvény közvetlenül a `setTimeout` hívásában van definiálva, így nem kell külön függvénydeklaráció.
+Ugyanazt az eredményt kapjuk, de a függvényt közvetlenül a `setTimeout` hívásán belül definiáljuk, így nincs szükség külön függvénydeklarációra.
 
-### Nyílfüggvények (fat arrow functions)
+### Nyílfüggvények
 
-A modern JavaScript-ben van egy még rövidebb írásmód a függvényekhez, az úgynevezett **nyílfüggvények**. Ezek `=>` jelölést használnak (ami egy nyílra hasonlít – érted?), és nagyon népszerűek a fejlesztők körében.
+A modern JavaScriptben a függvények írásának van egy még rövidebb módja is: ezeket **nyílfüggvényeknek** nevezzük. A `=>` jelet használják (ami egy nyílra hasonlít – érted?), és nagyon népszerűek a fejlesztők körében.
 
-A nyílfüggvényekkel kihagyhatod a `function` kulcsszót, és tömörebb kódot írhatsz.
+A nyílfüggvényekkel elhagyhatod a `function` kulcsszót, és tömörebb kódot írhatsz.
 
-Íme a számláló példa nyílfüggvénnyel:
+Íme az időzítő példánk nyílfüggvény használatával:
 
 ```javascript
 setTimeout(() => {
@@ -375,29 +382,29 @@ setTimeout(() => {
 }, 3000);
 ```
 
-A `()` a paraméterek helye (itt üres), utána jön a nyíl `=>`, majd a függvény törzse kapcsos zárójelben. Ez ugyanazt a funkciót biztosítja, tömörebb szintaxissal.
+A `()` helyére kerülnek a paraméterek (ebben az esetben üres), ezt követi a nyíl `=>`, végül pedig a függvénytörzs kapcsos zárójelek között. Ez ugyanazt a funkcionalitást biztosítja tömörebb szintaxissal.
 
 ```mermaid
 flowchart LR
-    A["📝 Függvénystílusok"] --> B["Hagyományos"]
-    A --> C["Nyíl"]
-    A --> D["Névtelen"]
+    A["📝 Function Styles"] --> B["Traditional"]
+    A --> C["Arrow"]
+    A --> D["Anonymous"]
     
-    B --> B1["function név() {}"]
-    B --> B2["Fel van emelve"]
-    B --> B3["Névvel ellátott"]
+    B --> B1["function name() {}"]
+    B --> B2["Hoisted"]
+    B --> B3["Named"]
     
-    C --> C1["const név = () => {}"]
-    C --> C2["Tömör szintaxis"]
-    C --> C3["Modern stílus"]
+    C --> C1["const name = () => {}"]
+    C --> C2["Concise syntax"]
+    C --> C3["Modern style"]
     
     D --> D1["function() {}"]
-    D --> D2["Névtelen"]
-    D --> D3["Egyszeri használat"]
+    D --> D2["No name"]
+    D --> D3["One-time use"]
     
-    E["⏰ Mikor használd"] --> E1["Hagyományos: újrahasználható függvények"]
-    E --> E2["Nyíl: rövid visszahívások"]
-    E --> E3["Névtelen: eseménykezelők"]
+    E["⏰ When to Use"] --> E1["Traditional: Reusable functions"]
+    E --> E2["Arrow: Short callbacks"]
+    E --> E3["Anonymous: Event handlers"]
     
     style A fill:#e3f2fd
     style B fill:#e8f5e8
@@ -405,26 +412,27 @@ flowchart LR
     style D fill:#f3e5f5
     style E fill:#e0f2f1
 ```
-### Mikor melyiket használjuk?
 
-Mikor használd az egyes megoldásokat? Egy praktikus iránymutatás: ha többször is használni fogod a függvényt, adj neki nevet és definiáld külön. Ha csak egy konkrét, egyszeri célra kell, fontold meg az anonim függvényt. A nyílfüggvények és a hagyományos szintaxis is helyes választás, bár a nyílfüggvények egyre elterjedtebbek a modern JavaScript kódbázisokban.
+### Mikor melyik megoldást használd?
 
-### 🎨 **Függvény Stílusok Ellenőrzése: A Megfelelő Szintaxis Kiválasztása**
+Mikor érdemes az egyes megközelítéseket használnod? Gyakorlati irányelv: ha többször használod a függvényt, adj neki nevet, és külön definiáld. Ha csak egy konkrét célra szolgál, fontold meg egy névtelen függvény használatát. A nyílfüggvények és a hagyományos szintaxis egyaránt érvényes megoldások, bár a nyílfüggvények elterjedtek a modern JavaScript-kódbázisokban.
 
-**Teszteld a szintaxis ismereted:**
-- Mikor előnyösebb a nyílfüggvény a hagyományossal szemben?
-- Mi az anonim függvények fő előnye?
-- Tudsz olyan helyzetet mondani, amikor egy névvel ellátott függvény jobb, mint egy anonim?
+### 🎨 **A függvénystílusok mesterfokon: a megfelelő szintaxis kiválasztása**
+
+**Ellenőrizd, mennyire érted a szintaxist:**
+- Mikor részesítenéd előnyben a nyílfüggvényeket a hagyományos függvényszintaxissal szemben?
+- Mi a névtelen függvények legfőbb előnye?
+- Tudsz olyan helyzetet mondani, amikor egy névvel ellátott függvény jobb választás egy névtelen függvénynél?
 
 ```mermaid
 quadrantChart
-    title Függvényválasztási döntési mátrix
-    x-axis Egyszerű --> Összetett
-    y-axis Egyszeri használat --> Újrahasznosítható
-    quadrant-1 Nyílfüggvények
-    quadrant-2 Névvel ellátott függvények
-    quadrant-3 Névtelen függvények
-    quadrant-4 Hagyományos függvények
+    title Function Choice Decision Matrix
+    x-axis Simple --> Complex
+    y-axis One-time use --> Reusable
+    quadrant-1 Arrow Functions
+    quadrant-2 Named Functions
+    quadrant-3 Anonymous Functions
+    quadrant-4 Traditional Functions
     
     Event Handlers: [0.3, 0.2]
     Utility Functions: [0.7, 0.8]
@@ -432,73 +440,74 @@ quadrantChart
     Class Methods: [0.8, 0.7]
     Mathematical Operations: [0.4, 0.6]
 ```
-> **Modern trend**: A nyílfüggvények egyre inkább az alapértelmezett választássá válnak sok fejlesztőnél, a tömör szintaxisuk miatt, de a hagyományos függvényeknek is megvan a helyük!
+
+> **Modern irányzat**: Tömör szintaxisuk miatt sok fejlesztő számára a nyílfüggvények válnak az alapértelmezett választássá, de a hagyományos függvényeknek is megvan a maguk helye!
 
 ---
 
 
 
-## 🚀 Feladat
+## 🚀 Kihívás
 
-Meg tudod fogalmazni egy mondatban a függvények és metódusok közti különbséget? Próbáld meg!
+El tudod mondani egy mondatban, mi a különbség a függvények és a metódusok között? Próbáld meg!
 
-## GitHub Copilot Agent Feladat 🚀
+## GitHub Copilot Agent-kihívás 🚀
 
-Használd az Agent módot az alábbi kihívás teljesítéséhez:
+Használd az Agent módot a következő kihívás teljesítéséhez:
 
-**Leírás:** Készíts egy hasznos matematikai függvénykönyvtárat, amely bemutatja a leckében tárgyalt különböző függvényfogalmakat, beleértve a paramétereket, alapértelmezett értékeket, visszatérési értékeket és a nyílfüggvényeket.
+**Leírás:** Hozz létre egy matematikai függvényeket tartalmazó segédkönyvtárat, amely bemutatja a leckében tárgyalt különböző függvényfogalmakat, köztük a paramétereket, az alapértelmezett értékeket, a visszatérési értékeket és a nyílfüggvényeket.
 
-**Prompt:** Hozz létre egy `mathUtils.js` nevű JavaScript fájlt, amely a következő függvényeket tartalmazza:
-1. Egy `add` nevű függvény, amely két paramétert fogad és visszaadja az összegüket
-2. Egy `multiply` nevű függvény alapértelmezett paraméterértékekkel (a második paraméter alapértelmezettként 1)
-3. Egy `square` nevű nyílfüggvény, amely egy számot fogad és visszaadja annak négyzetét
-4. Egy `calculate` nevű függvény, amely paraméterként másik függvényt és két számot fogad, majd alkalmazza a függvényt ezekre a számokra
-5. Mutasd be minden függvény hívását megfelelő tesztesetekkel
+**Utasítás:** Hozz létre egy `mathUtils.js` nevű JavaScript-fájlt, amely a következő függvényeket tartalmazza:
+1. Egy `add` nevű függvényt, amely két paramétert kap, és visszaadja az összegüket
+2. Egy `multiply` nevű függvényt alapértelmezett paraméterértékekkel (a második paraméter alapértelmezett értéke 1)
+3. Egy `square` nevű nyílfüggvényt, amely egy számot kap, és visszaadja a négyzetét
+4. Egy `calculate` nevű függvényt, amely paraméterként egy másik függvényt és két számot kap, majd alkalmazza a függvényt ezekre a számokra
+5. Mutasd be az egyes függvények meghívását megfelelő tesztesetekkel
 
-További információk az [agent módról](https://code.visualstudio.com/blogs/2025/02/24/introducing-copilot-agent-mode).
+Itt tudhatsz meg többet az [Agent módról](https://code.visualstudio.com/blogs/2025/02/24/introducing-copilot-agent-mode).
 
-## Előadás Utáni Kvíz
-[Előadás utáni kvíz](https://ff-quizzes.netlify.app)
+## Óra utáni kvíz
+[Óra utáni kvíz](https://ff-quizzes.netlify.app/web/quiz/10)
 
-## Áttekintés & Önálló tanulás
+## Ismétlés és önálló tanulás
 
-Érdemes többet olvasni a [nyílfüggvényekről](https://developer.mozilla.org/docs/Web/JavaScript/Reference/Functions/Arrow_functions), mert egyre inkább használatosak a kódbázisokban. Gyakorold, hogy először egy függvényt írsz, aztán újraírjátok ezt a szintaxist használva.
+Érdemes [kicsit többet olvasni a nyílfüggvényekről](https://developer.mozilla.org/docs/Web/JavaScript/Reference/Functions/Arrow_functions), mivel egyre gyakrabban használják őket a kódbázisokban. Gyakorold egy függvény megírását, majd írd át ezzel a szintaxissal.
 
-## Házi feladat
+## Feladat
 
-[Fun with Functions](assignment.md)
+[Játék a függvényekkel](assignment.md)
 
 ---
 
-## 🧰 **A JavaScript Függvények Eszköztára Összefoglaló**
+## 🧰 **A JavaScript-függvények eszköztárának összefoglalása**
 
 ```mermaid
 graph TD
-    A["🎯 JavaScript Függvények"] --> B["📋 Függvénydeklaráció"]
-    A --> C["📥 Paraméterek"]
-    A --> D["📤 Visszatérési értékek"]
-    A --> E["🎨 Modern szintaxis"]
+    A["🎯 JavaScript Functions"] --> B["📋 Function Declaration"]
+    A --> C["📥 Parameters"]
+    A --> D["📤 Return Values"]
+    A --> E["🎨 Modern Syntax"]
     
     B --> B1["function name() {}"]
-    B --> B2["Leíró elnevezés"]
-    B --> B3["Újrafelhasználható kódrészek"]
+    B --> B2["Descriptive naming"]
+    B --> B3["Reusable code blocks"]
     
-    C --> C1["Bemeneti adatok"]
-    C --> C2["Alapértelmezett értékek"]
-    C --> C3["Több paraméter"]
+    C --> C1["Input data"]
+    C --> C2["Default values"]
+    C --> C3["Multiple parameters"]
     
-    D --> D1["return utasítás"]
-    D --> D2["Függvény kilépés"]
-    D --> D3["Adat visszaadása"]
+    D --> D1["return statement"]
+    D --> D2["Exit function"]
+    D --> D3["Pass data back"]
     
-    E --> E1["Arrow függvények: () =>"]
-    E --> E2["Névtelen függvények"]
-    E --> E3["Magasabb rendű függvények"]
+    E --> E1["Arrow functions: () =>"]
+    E --> E2["Anonymous functions"]
+    E --> E3["Higher-order functions"]
     
-    F["⚡ Fő előnyök"] --> F1["Kód újrafelhasználhatóság"]
-    F --> F2["Jobb szervezés"]
-    F --> F3["Egyszerűbb tesztelés"]
-    F --> F4["Moduláris tervezés"]
+    F["⚡ Key Benefits"] --> F1["Code reusability"]
+    F --> F2["Better organization"]
+    F --> F3["Easier testing"]
+    F --> F4["Modular design"]
     
     style A fill:#e3f2fd
     style B fill:#e8f5e8
@@ -507,68 +516,70 @@ graph TD
     style E fill:#e0f2f1
     style F fill:#fce4ec
 ```
+
 ---
 
-## 🚀 A JavaScript Függvények Mesteri Használatának Idővonala
+## 🚀 A JavaScript-függvények elsajátításának ütemterve
 
-### ⚡ **Mit Tudsz Megtenni a Következő 5 Percben**
-- [ ] Írj egy egyszerű függvényt, ami visszaadja a kedvenc számodat
-- [ ] Készíts egy függvényt, aminek két paramétere van, és összeadja azokat
-- [ ] Próbáld meg átalakítani egy hagyományos függvényt arrow function szintaxisra  
-- [ ] Gyakorold a kihívást: magyarázd el a függvények és metódusok közötti különbséget  
+### ⚡ **Amit a következő 5 percben tehetsz**
+- [ ] Írj egy egyszerű függvényt, amely visszaadja a kedvenc számodat
+- [ ] Hozz létre egy két paraméteres függvényt, amely összeadja őket
+- [ ] Próbálj meg egy hagyományos függvényt nyílfüggvény-szintaxisra átírni
+- [ ] Gyakorold a kihívást: magyarázd el a függvények és metódusok közötti különbséget
 
-### 🎯 **Mit érhetsz el ezen az órán**  
-- [ ] Fejezd be az óra utáni kvízt, és nézd át az esetleg zavaros fogalmakat  
-- [ ] Építsd meg a matematikai segédfüggvények könyvtárát a GitHub Copilot kihívás alapján  
-- [ ] Hozz létre egy függvényt, amely paraméterként egy másik függvényt használ  
-- [ ] Gyakorold alapértelmezett paraméterekkel írt függvények írását  
-- [ ] Kísérletezz template literálokkal a függvények visszatérési értékeiben  
+### 🎯 **Amit ezen az órán elérhetsz**
+- [ ] Töltsd ki az óra utáni kvízt, és nézd át az esetleges zavaros fogalmakat
+- [ ] Építsd meg a GitHub Copilot-kihívás matematikai segédfüggvényeket tartalmazó könyvtárát
+- [ ] Hozz létre egy függvényt, amely egy másik függvényt használ paraméterként
+- [ ] Gyakorold az alapértelmezett paramétereket használó függvények írását
+- [ ] Kísérletezz sablonliterálokkal a függvények visszatérési értékeiben
 
-### 📅 **Hét napos függvény mesterkurzusod**  
-- [ ] Fejezd be a „Szórakozás a függvényekkel” feladatot kreatív módon  
-- [ ] Refaktorálj ismétlődő kódot, amit írtál, újrahasználható függvényekké  
-- [ ] Építs egy kis számológépet kizárólag függvények használatával (globális változók nélkül)  
-- [ ] Gyakorold az arrow function-öket tömbmódszerekkel, mint a `map()` és `filter()`  
-- [ ] Hozz létre egy hasznos segédfüggvény gyűjteményt gyakori feladatokhoz  
-- [ ] Tanulmányozd a magasabb rendű függvényeket és a funkcionális programozás fogalmait  
+### 📅 **Egyhetes függvénymesteri programod**
+- [ ] Kreatívan oldd meg a „Játék a függvényekkel” feladatot
+- [ ] Alakítsd át újrafelhasználható függvényekké az általad írt ismétlődő kód egy részét
+- [ ] Építs egy kis számológépet kizárólag függvényekkel (globális változók nélkül)
+- [ ] Gyakorold a nyílfüggvényeket olyan tömbmetódusokkal, mint a `map()` és a `filter()`
+- [ ] Hozz létre segédfüggvény-gyűjteményt gyakori feladatokhoz
+- [ ] Tanulmányozd a magasabb rendű függvényeket és a funkcionális programozás fogalmait
 
-### 🌟 **Hónapos átalakulásod**  
-- [ ] Sajátítsd el a haladó függvényfogalmakat, mint a closures és scope  
-- [ ] Építs egy projektet, amely erősen használ függvénykompozíciót  
-- [ ] Járulj hozzá open source projektekhez a függvény dokumentációk fejlesztésével  
-- [ ] Taníts meg másokat a függvényekről és a különböző szintaxis stílusokról  
-- [ ] Fedezd fel a funkcionális programozási paradigmákat JavaScriptben  
-- [ ] Készíts egy személyes, újrahasználható függvény könyvtárat jövőbeli projektekhez  
+### 🌟 **Egy hónapos átalakulásod**
+- [ ] Sajátítsd el a haladó függvényfogalmakat, például a closure-öket és a hatókört
+- [ ] Építs egy olyan projektet, amely nagymértékben használja a függvénykompozíciót
+- [ ] Járulj hozzá a nyílt forráskódú projektekhez a függvények dokumentációjának fejlesztésével
+- [ ] Taníts meg valaki mást a függvényekre és a különböző szintaxisstílusokra
+- [ ] Ismerkedj meg a funkcionális programozási paradigmákkal JavaScriptben
+- [ ] Hozz létre saját újrafelhasználható függvénykönyvtárat a jövőbeli projektjeidhez
 
-### 🏆 **Végső Függvények Bajnoka Ellenőrzés**
+### 🏆 **Záró bejelentkezés a függvénybajnokoknak**
 
-**Ünnepeld meg függvénymesterséged:**  
-- Mi a leghasznosabb függvény, amit eddig létrehoztál?  
-- Hogyan változtatta meg a függvények tanulása a kód szervezéséhez való hozzáállásodat?  
-- Melyik függvényszintaxist részesíted előnyben, és miért?  
-- Milyen valós problémát oldanál meg egy függvény megírásával?  
+**Ünnepeld meg, hogy mesterien bánsz a függvényekkel:**
+- Mi a leghasznosabb függvény, amit eddig létrehoztál?
+- Hogyan változtatta meg a függvények megismerése a kódszervezésről alkotott gondolkodásodat?
+- Melyik függvényszintaxist részesíted előnyben, és miért?
+- Milyen valós problémát oldanál meg egy függvény megírásával?
 
 ```mermaid
 journey
-    title A függvények iránti magabiztosságod alakulása
-    section Ma
-      Szintaxis zavar: 3: You
-      Alapok megértése: 4: You
-      Egyszerű függvények írása: 5: You
-    section Ezen a héten
-      Paraméterek használata: 4: You
-      Értékek visszaadása: 5: You
-      Modern szintaxis: 5: You
-    section Jövő hónapban
-      Függvénykompozíció: 5: You
-      Haladó minták: 5: You
-      Mások tanítása: 5: You
-```  
-> 🎉 **Mesterévé váltál a programozás egyik legerősebb fogalmának!** A függvények nagyobb programok építőkövei. Minden alkalmazás, amit valaha készítesz, használni fogja a függvényeket a kód szervezésére, újrahasználatára és strukturálására. Most már érted, hogyan csomagolhatod a logikát újrahasználható komponensekbe, így hatékonyabb és eredményesebb programozóvá válsz. Üdvözlünk a moduláris programozás világában! 🚀
+    title Your Function Confidence Evolution
+    section Today
+      Confused by Syntax: 3: You
+      Understanding Basics: 4: You
+      Writing Simple Functions: 5: You
+    section This Week
+      Using Parameters: 4: You
+      Returning Values: 5: You
+      Modern Syntax: 5: You
+    section Next Month
+      Function Composition: 5: You
+      Advanced Patterns: 5: You
+      Teaching Others: 5: You
+```
+
+> 🎉 **Elsajátítottad a programozás egyik leghatékonyabb fogalmát!** A függvények a nagyobb programok építőkövei. Minden alkalmazás, amit valaha készítesz, függvényeket fog használni a kód rendszerezésére, újrafelhasználására és strukturálására. Most már érted, hogyan csomagolhatod a logikát újrafelhasználható komponensekbe, így hatékonyabb programozóvá válhatsz. Üdv a moduláris programozás világában! 🚀
 
 ---
 
 <!-- CO-OP TRANSLATOR DISCLAIMER START -->
-**Felelősségkizárás**:
-Ez a dokumentum az AI fordító szolgáltatás, a [Co-op Translator](https://github.com/Azure/co-op-translator) segítségével készült. Bár igyekszünk a pontosságra, kérjük, vegye figyelembe, hogy az automatikus fordítások hibákat vagy pontatlanságokat tartalmazhatnak. Az eredeti, anyanyelven készült dokumentumot kell tekinteni a hivatalos forrásnak. Fontos információk esetén professzionális, humán fordítást javaslunk. Nem vállalunk felelősséget a fordítás használatából eredő félreértésekért vagy félrefordításokért.
+**Jogi nyilatkozat**:
+Ez a dokumentum az AI fordítási szolgáltatás, a [Co-op Translator](https://github.com/Azure/co-op-translator) segítségével készült. Bár az pontosságra törekszünk, kérjük, vegye figyelembe, hogy az automatikus fordítások hibákat vagy pontatlanságokat tartalmazhatnak. Az eredeti dokumentum az anyanyelvén tekintendő hiteles forrásnak. Fontos információk esetén professzionális emberi fordítást javasolunk. Nem vállalunk felelősséget semmilyen félreértésért vagy téves értelmezésért, amely ebből a fordításból ered.
 <!-- CO-OP TRANSLATOR DISCLAIMER END -->

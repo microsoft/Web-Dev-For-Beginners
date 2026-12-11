@@ -1,204 +1,237 @@
-# Vytvořte chat asistenta s AI
+# Vytvořte chatovacího asistenta s AI
 
-Pamatujete, jak v Star Treku posádka nenuceně mluvila s počítačem lodi, kladla mu složité otázky a dostávala promyšlené odpovědi? To, co v 60. letech vypadalo jako čistá science fiction, je dnes něco, co můžete vytvořit pomocí webových technologií, které už znáte.
+Pamatujete si na Star Trek, kde posádka bezstarostně konverzovala s lodním počítačem, pokládala mu složité otázky a dostávala promyšlené odpovědi? To, co v 60. letech působilo jako čistá science fiction, si dnes můžete vytvořit pomocí webových technologií, které už znáte.
 
-V této lekci vytvoříme AI chat asistenta pomocí HTML, CSS, JavaScriptu a nějaké backendové integrace. Objevíte, jak ty samé dovednosti, které se učíte, mohou spojit s výkonnými AI službami, které dokážou rozumět kontextu a generovat smysluplné odpovědi.
+V této lekci vytvoříme chatovacího asistenta s AI pomocí HTML, CSS, JavaScriptu a integrace s backendem. Zjistíte, jak lze stejnými dovednostmi, které jste se dosud učili, propojit aplikaci s výkonnými službami AI, jež dokážou chápat kontext a vytvářet smysluplné odpovědi.
 
-Představte si AI jako přístup k obrovské knihovně, která nejenže najde informace, ale také je syntetizuje do koherentních odpovědí přizpůsobených vašim konkrétním otázkám. Místo prohledávání tisíců stránek dostanete přímé, kontextuální odpovědi.
+Představte si AI jako přístup k rozsáhlé knihovně, která nejen vyhledává informace, ale také je dokáže syntetizovat do souvislých odpovědí přizpůsobených vašim konkrétním otázkám. Místo prohledávání tisíců stránek dostanete přímé odpovědi zohledňující kontext.
 
-Integrace probíhá přes známé webové technologie, které spolupracují. HTML vytváří rozhraní chatu, CSS se stará o vizuální design, JavaScript řídí uživatelské interakce a backendové API spojuje vše s AI službami. Je to podobné jako různé sekce orchestru, které společně vytvářejí symfonii.
+Integrace probíhá prostřednictvím známých webových technologií, které spolupracují. HTML vytváří chatovací rozhraní, CSS se stará o vizuální podobu, JavaScript zpracovává interakce uživatele a backendové API vše propojuje se službami AI. Je to podobné, jako když různé části orchestru spolupracují na vytvoření symfonie.
 
-V podstatě stavíme most mezi přirozenou lidskou komunikací a strojovým zpracováním. Naučíte se jak technickou implementaci integrace AI služeb, tak i návrhové vzory, které činí interakce intuitivními.
+V podstatě stavíme most mezi přirozenou lidskou komunikací a strojovým zpracováním. Naučíte se jak technicky integrovat služby AI, tak používat návrhové vzory, díky nimž interakce působí intuitivně.
 
-Na konci této lekce vám integrace AI bude připadat méně jako záhadný proces a spíše jako další API, se kterým můžete pracovat. Pochopíte základní vzory, které pohánějí aplikace jako ChatGPT a Claude, za použití stejných principů webového vývoje, které se učíte.
+Na konci této lekce vám integrace AI bude připadat méně jako záhadný proces a více jako další API, se kterým můžete pracovat. Pochopíte základní vzory, které pohánějí aplikace jako ChatGPT a Claude, a využijete přitom stejné principy vývoje webových aplikací, které jste se dosud učili.
 
-## ⚡ Co můžete udělat během příštích 5 minut
+## ⚡ Co zvládnete během příštích 5 minut
 
-**Rychlý start pro zaneprázdněné vývojáře**
+**Rychlý postup pro zaneprázdněné vývojáře**
 
 ```mermaid
 flowchart LR
-    A[⚡ 5 minut] --> B[Získat GitHub token]
-    B --> C[Testovat AI hřiště]
-    C --> D[Zkopírovat Python kód]
-    D --> E[Zobrazit odpovědi AI]
+    A[⚡ 5 minutes] --> B[Pick a model provider]
+    B --> C[Set LLM settings]
+    C --> D[Save Python code]
+    D --> E[See AI responses]
 ```
-- **Minuta 1**: Navštivte [GitHub Models Playground](https://github.com/marketplace/models/azure-openai/gpt-4o-mini/playground) a vytvořte osobní přístupový token
-- **Minuta 2**: Otestujte AI interakce přímo v rozhraní playgroundu
-- **Minuta 3**: Klikněte na záložku "Code" a zkopírujte Python ukázku
-- **Minuta 4**: Spusťte kód lokálně s vaším tokenem: `GITHUB_TOKEN=your_token python test.py`
-- **Minuta 5**: Sledujte, jak se vygeneruje vaše první AI odpověď z vlastního kódu
 
-**Rychlý testovací kód**:
+- **1. minuta**: Vyberte poskytovatele modelu: nasaďte model v [Microsoft Foundry](https://ai.azure.com/) nebo nainstalujte [Ollama](https://ollama.com/) (viz [Výběr poskytovatele modelu AI](#choosing-an-ai-model-provider))
+- **2. minuta**: Nastavte `LLM_BASE_URL`, `LLM_API_KEY` a `LLM_MODEL` proměnné prostředí pro tohoto poskytovatele (`export LLM_MODEL="gpt-5-mini"` v macOS/Linuxu, `$env:LLM_MODEL="gpt-5-mini"` v PowerShellu)
+- **3. minuta**: Uložte níže uvedený kód jako `test.py`
+- **4. minuta**: Spusťte jej: `python test.py`
+- **5. minuta**: Sledujte, jak váš vlastní kód vygeneruje první odpověď AI
+
+**Kód pro rychlý test**:
 ```python
 import os
 from openai import OpenAI
 
 client = OpenAI(
-    base_url="https://models.github.ai/inference",
-    api_key="your_token_here"
+    base_url=os.environ["LLM_BASE_URL"],
+    api_key=os.environ["LLM_API_KEY"]
 )
 
 response = client.chat.completions.create(
     messages=[{"role": "user", "content": "Hello AI!"}],
-    model="openai/gpt-4o-mini"
+    model=os.environ["LLM_MODEL"]
 )
 
 print(response.choices[0].message.content)
 ```
 
-**Proč je to důležité**: Za 5 minut zažijete kouzlo programové AI interakce. To představuje základní stavební prvek, který pohání každou AI aplikaci, kterou používáte.
+**Proč je to důležité**: Za 5 minut zažijete kouzlo programové interakce s AI. Jde o základní stavební kámen, na kterém stojí každá aplikace s AI, kterou používáte.
 
 Takto bude vypadat váš hotový projekt:
 
-![Chat app interface showing conversation between user and AI assistant](../../../translated_images/cs/screenshot.0a1ee0d123df681b.webp)
+![Rozhraní chatovací aplikace zobrazující konverzaci mezi uživatelem a asistentem AI](../../../translated_images/cs/screenshot.0a1ee0d123df681b.webp)
 
-## 🗺️ Vaše cesta za vývojem AI aplikací
+## 🗺️ Vaše cesta vývojem aplikací s AI
 
 ```mermaid
 journey
-    title Od webového vývoje k AI integraci
-    section Porozumění základům AI
-      Objevte koncepty generativní AI: 4: You
-      Prozkoumejte platformu GitHub Models: 6: You
-      Ovládněte parametry a výzvy AI: 8: You
-    section Integrace backendu
-      Vytvořte Python API server: 5: You
-      Implementujte volání AI funkcí: 7: You
-      Zpracovávejte asynchronní operace: 8: You
-    section Vývoj frontendu
-      Vytvořte moderní chatovací rozhraní: 6: You
-      Ovládněte interakce v reálném čase: 8: You
-      Vytvořte responzivní uživatelskou zkušenost: 9: You
-    section Profesionální aplikace
-      Nasazení kompletního AI systému: 7: You
-      Optimalizujte vzory výkonu: 8: You
-      Vytvořte aplikaci připravenou pro produkci: 9: You
+    title From Web Development to AI Integration
+    section Understanding AI Foundations
+      Discover generative AI concepts: 4: You
+      Connect to an AI model provider: 6: You
+      Master AI parameters and prompts: 8: You
+    section Backend Integration
+      Build Python API server: 5: You
+      Implement AI function calls: 7: You
+      Handle async operations: 8: You
+    section Frontend Development
+      Create modern chat interface: 6: You
+      Master real-time interactions: 8: You
+      Build responsive user experience: 9: You
+    section Professional Application
+      Deploy complete AI system: 7: You
+      Optimize performance patterns: 8: You
+      Create production-ready app: 9: You
 ```
-**Cíl vaší cesty**: Na konci této lekce budete mít vytvořenou kompletní aplikaci s podporou AI, která používá stejné technologie a vzory, jež pohánějí moderní AI asistenty jako ChatGPT, Claude a Google Bard.
 
-## Pochopení AI: Od záhady k mistrovství
+**Cíl vaší cesty**: Na konci této lekce vytvoříte kompletní aplikaci poháněnou AI pomocí stejných technologií a vzorů, které pohánějí moderní asistenty AI, jako jsou ChatGPT, Claude a Google Bard.
 
-Než se ponoříme do kódu, pojďme si vysvětlit, s čím pracujeme. Pokud jste dříve používali API, znáte základní vzor: pošlete požadavek, obdržíte odpověď.
+## Porozumění AI: od záhady k mistrovství
 
-AI API fungují podobně, ale místo získávání předem uložených dat z databáze generují nové odpovědi na základě vzorů naučených z obrovského množství textů. Představte si to jako rozdíl mezi knihovní katalogovou službou a znalým knihovníkem, který dokáže syntetizovat informace z různých zdrojů.
+Než se pustíme do kódu, pojďme si ujasnit, s čím pracujeme. Pokud už jste používali API, znáte základní postup: odešlete požadavek a obdržíte odpověď. 
 
-### Co je vlastně "Generativní AI"?
+API AI mají podobnou strukturu, ale místo načítání předem uložených dat z databáze vytvářejí nové odpovědi na základě vzorů, které se naučily z obrovského množství textu. Je to jako rozdíl mezi katalogizačním systémem knihovny a vzdělaným knihovníkem, který dokáže syntetizovat informace z více zdrojů.
 
-Představte si, jak Rosettská deska umožnila vědcům porozumět egyptským hieroglyfům tím, že našla vzory mezi známými a neznámými jazyky. AI modely fungují podobně – hledají vzory v obrovských množstvích textu, aby pochopily, jak jazyk funguje, a pak tyto vzory používají k vytváření vhodných odpovědí na nové otázky.
+### Co vlastně znamená „generativní AI“?
 
-**Tady je jednoduché srovnání:**
-- **Tradiční databáze**: Jako kdybyste žádali o svůj rodný list – pokaždé dostanete stejný dokument
-- **Vyhledávač**: Jako poradit se s knihovníkem o knihách o kočkách – ukáže vám, co je k dispozici
-- **Generativní AI**: Jako zeptat se znalého přítele na kočky – řekne vám zajímavé věci svými slovy, přizpůsobené tomu, co chcete vědět
+Představte si, jak Rosettská deska pomohla učencům porozumět egyptským hieroglyfům díky rozpoznání vzorů mezi známými a neznámými jazyky. Modely AI fungují podobně – v obrovském množství textu hledají vzory, aby pochopily, jak funguje jazyk, a pak tyto vzory využívají k vytváření vhodných odpovědí na nové otázky.
+
+**Vysvětlím to na jednoduchém srovnání:**
+- **Tradiční databáze**: Jako když požádáte o rodný list – pokaždé dostanete úplně stejný dokument
+- **Vyhledávač**: Jako když požádáte knihovníka, aby našel knihy o kočkách – ukáže vám, co je k dispozici
+- **Generativní AI**: Jako když se zeptáte kamaráda, který se vyzná v kočkách – poví vám vlastními slovy zajímavé věci přizpůsobené tomu, co chcete vědět
 
 ```mermaid
 graph LR
-    A[Vaše otázka] --> B[AI model]
-    B --> C[Rozpoznávání vzorů]
-    C --> D[Generování obsahu]
-    D --> E[Kontextová odpověď]
+    A[Your Question] --> B[AI Model]
+    B --> C[Pattern Recognition]
+    C --> D[Content Generation]
+    D --> E[Contextual Response]
     
-    F[Tréninková data<br/>Knihy, články, web] --> B
+    F[Training Data<br/>Books, Articles, Web] --> B
 ```
-### Jak se AI modely učí (jednoduchá verze)
 
-AI modely se učí díky expozici obrovským datasetům obsahujícím texty z knih, článků a rozhovorů. Během tohoto procesu identifikují vzory v:
-- Jak jsou myšlenky strukturované v psané komunikaci
-- Která slova se často objevují společně
-- Jak typicky probíhají rozhovory
-- Kontextuální rozdíly mezi formální a neformální komunikací
+### Jak se modely AI učí (Zjednodušená verze)
 
-**Je to podobné jako archeologové, kteří rozlušťují starověké jazyky**: analyzují tisíce příkladů, aby pochopili gramatiku, slovní zásobu a kulturní kontext, až se nakonec naučí interpretovat nové texty pomocí těchto vzorů.
+Modely AI se učí na základě obrovských datových sad obsahujících texty z knih, článků a konverzací. Během tohoto procesu rozpoznávají vzory v následujících oblastech:
+- Jak se v písemné komunikaci strukturuje myšlení
+- Která slova se běžně vyskytují společně
+- Jak obvykle probíhají konverzace
+- Kontextové rozdíly mezi formální a neformální komunikací
 
-### Proč GitHub Models?
+**Je to podobné, jako když archeologové rozlušťují starověké jazyky**: analyzují tisíce příkladů, aby porozuměli gramatice, slovní zásobě a kulturním souvislostem, a nakonec dokážou interpretovat nové texty pomocí naučených vzorů.
 
-Používáme GitHub Models z praktického důvodu – umožňuje nám přístup k AI na úrovni podniku bez nutnosti nastavovat vlastní AI infrastrukturu (a věřte, teď to rozhodně nechcete dělat!). Je to jako používat počasovou API místo pokusu předpovídat počasí sami zaváděním stanic všude.
+### Výběr poskytovatele modelu AI
 
-Je to v podstatě "AI jako služba" a nejlepší na tom je, že začít je zdarma, takže můžete experimentovat bez obav z vysokých nákladů.
+Voláme hotový model AI z velmi praktického důvodu – získáme přístup k výkonné AI, aniž bychom museli nastavovat vlastní infrastrukturu AI (a věřte mi, to teď dělat nechcete!). Představte si to jako používání meteorologického API místo pokusů předpovídat počasí vlastními silami a zřizování meteorologických stanic všude kolem.
+
+V podstatě jde o „AI jako službu“. Náš kód používá knihovnu OpenAI pro Python, která funguje s každým poskytovatelem nabízejícím API kompatibilní s OpenAI. Poskytovatele tedy můžete změnit úpravou tří nastavení, aniž byste museli měnit kód.
+
+> ℹ️ Tato lekce dříve používala GitHub Models. [GitHub ukončil službu GitHub Models 30. července 2026](https://blog.github.com/changelog/2026-07-01-github-models-is-being-fully-retired-on-july-30-2026/) a místo ní doporučuje Microsoft Foundry.
 
 ```mermaid
 graph LR
-    A[Frontend Chat UI] --> B[Váš Backend API]
-    B --> C[GitHub Modely API]
-    C --> D[Zpracování AI Modelu]
+    A[Frontend Chat UI] --> B[Your Backend API]
+    B --> C[AI Provider API]
+    C --> D[AI Model Processing]
     D --> C
     C --> B
     B --> A
 ```
-Použijeme GitHub Models pro naši backendovou integraci, která poskytuje přístup k profesionálním AI schopnostem přes vývojářsky přívětivé rozhraní. [GitHub Models Playground](https://github.com/marketplace/models/azure-openai/gpt-4o-mini/playground) slouží jako testovací prostředí, kde můžete experimentovat s různými AI modely a pochopit jejich schopnosti před implementací do kódu.
 
-## 🧠 Ekosystém vývoje AI aplikací
+Pokud si chcete vyzkoušet odesílání zpráv bez účtu nebo stahování modelu, použijte [cvičení s místním echo](../10-ai-framework-project/solution/README.md#practice-without-a-model). Místo generování odpovědi vaši zprávu zopakuje. Chcete-li získávat generované odpovědi, vyberte jednoho z těchto poskytovatelů:
+
+| | Microsoft Foundry | Ollama |
+|---|---|---|
+| **Kde model běží** | V cloudu | Na vašem vlastním počítači |
+| **Co potřebujete** | Předplatné Azure (používání modelu může být zpoplatněno, proto si ověřte ceny a kvóty) | Počítač s dostatkem místa na disku a paměti pro spuštění modelu |
+| **Nejvhodnější pro** | Rychlé odpovědi a nejnovější modely | Bezplatné experimentování offline |
+
+#### Možnost 1: Microsoft Foundry
+
+1. Přejděte na [Microsoft Foundry](https://ai.azure.com/) a vytvořte (nebo otevřete) projekt.
+2. Otevřete [katalog modelů](https://ai.azure.com/catalog/models) a nasaďte chatovací model, například `gpt-5-mini`.
+3. Na stránce **Přehled** projektu zkopírujte **koncový bod** a **klíč API**.
+4. Použijte tato nastavení (později v této lekci je vložíte do `.env` souboru [později v této lekci](#setting-up-your-environment-file)). V adrese URL použijte název prostředku a jako model název svého nasazení:
+
+   ```bash
+   LLM_BASE_URL=https://<your-resource-name>.services.ai.azure.com/openai/v1/
+   LLM_API_KEY=<your-foundry-api-key>
+   LLM_MODEL=gpt-5-mini
+   ```
+
+#### Možnost 2: Ollama (zdarma, běží lokálně)
+
+1. Nainstalujte [Ollama](https://ollama.com/).
+2. Stáhněte model: `ollama pull gemma4:e4b`
+3. Použijte tato nastavení. Ollama klíč ignoruje, ale knihovna OpenAI ho stále vyžaduje:
+
+   ```bash
+   LLM_BASE_URL=http://localhost:11434/v1/
+   LLM_API_KEY=ollama
+   LLM_MODEL=gemma4:e4b
+   ```
+
+## 🧠 Ekosystém vývoje aplikací s AI
 
 ```mermaid
 mindmap
-  root((Vývoj AI))
+  root((AI Development))
     Understanding AI
       Generative Models
-        Rozpoznávání vzorů
-        Generování obsahu
-        Porozumění kontextu
-        Syntéza odpovědí
+        Pattern Recognition
+        Content Generation
+        Context Understanding
+        Response Synthesis
       AI Parameters
-        Řízení teploty
-        Limity tokenů
-        Filtrování Top-p
-        Systémové výzvy
+        Temperature Control
+        Token Limits
+        Top-p Filtering
+        System Prompts
     Backend Architecture
       API Integration
-        Modely GitHubu
-        Autentizace
-        Zpracování požadavků
-        Správa chyb
+        Model Providers
+        Authentication
+        Request Handling
+        Error Management
       Python Infrastructure
-        Rámec FastAPI
-        Asynchronní operace
-        Ochrana prostředí
-        Konfigurace CORS
+        FastAPI Framework
+        Async Operations
+        Environment Security
+        CORS Configuration
     Frontend Experience
       Chat Interface
-        Aktualizace v reálném čase
-        Historie zpráv
-        Zpětná vazba uživatelů
-        Stav načítání
+        Real-time Updates
+        Message History
+        User Feedback
+        Loading States
       Modern Web Tech
-        Třídy ES6
+        ES6 Classes
         Async/Await
-        Manipulace s DOM
-        Zpracování událostí
+        DOM Manipulation
+        Event Handling
     Professional Patterns
       Security Best Practices
-        Správa tokenů
-        Validace vstupů
-        Prevence XSS
-        Hraniční kontroly chyb
+        Token Management
+        Input Validation
+        XSS Prevention
+        Error Boundaries
       Production Readiness
-        Optimalizace výkonu
-        Responzivní design
-        Přístupnost
-        Testovací strategie
+        Performance Optimization
+        Responsive Design
+        Accessibility
+        Testing Strategies
 ```
-**Základní princip**: Vývoj AI aplikací kombinuje tradiční webové dovednosti s integrací AI služeb, vytvářející inteligentní aplikace, které působí přirozeně a reagují na uživatele.
 
-![GitHub Models AI Playground interface with model selection and testing area](../../../translated_images/cs/playground.d2b927122224ff8f.webp)
+**Základní princip**: Vývoj aplikací s AI kombinuje tradiční dovednosti vývoje webových aplikací s integrací služeb AI a umožňuje vytvářet inteligentní aplikace, které působí přirozeně a reagují na uživatele.
 
-**Co dělá playground tak užitečným:**
-- **Vyzkoušejte** různé AI modely jako GPT-4o-mini, Claude a další (vše zdarma!)
-- **Otestujte** své nápady a prompt předtím, než začnete psát kód
-- **Získejte** připravené ukázky kódu ve svém oblíbeném programovacím jazyce
-- **Nastavte** parametry jako úroveň kreativity a délku odpovědi a pozorujte dopad na výstup
+**Než začnete psát kód, vyzkoušejte svůj model.** Ať už jste zvolili kteréhokoli poskytovatele, vyplatí se nejprve experimentovat:
+- **Otestujte** své nápady a zadání ještě před napsáním kódu
+- **Porovnejte** odpovědi různých modelů na stejnou otázku
+- **Upravte** nastavení, například míru kreativity a délku odpovědi, a sledujte, jak ovlivňují výstup
 
-Jakmile si trochu pohrajete, stačí kliknout na záložku "Code" a vybrat programovací jazyk, abyste získali implementační kód, který budete potřebovat.
+V Microsoft Foundry otevřete své nasazení v prostředí Playground na portálu. V Ollama spusťte `ollama run gemma4:e4b` a chatujte s modelem v terminálu.
 
-![Playground choice showing code generation options for different programming languages](../../../translated_images/cs/playground-choice.1d23ba7d407f4758.webp)
+## Nastavení integrace s backendem v Pythonu
 
-## Nastavení Python backendové integrace
+Nyní implementujeme integraci AI pomocí Pythonu. Python se pro aplikace s AI výborně hodí díky jednoduché syntaxi a výkonným knihovnám. Začneme krátkým skriptem, který zavolá váš model, a pak ho upravíme na opakovaně použitelnou funkci připravenou pro produkční prostředí.
 
-Nyní implementujeme AI integraci za pomoci Pythonu. Python je skvělý pro AI aplikace díky své jednoduché syntaxi a silným knihovnám. Začneme kódem z playgroundu GitHub Models a pak jej přepracujeme do znovupoužitelné, produkčně připravené funkce.
+### Porozumění základní implementaci
 
-### Pochopení základní implementace
-
-Když z playgroundu stáhnete Python kód, dostanete něco, co vypadá takto. Nebojte se, pokud to ze začátku působí složitě – pojďme si to rozebrat kousek po kousku:
+Tady je úvodní skript. Nedělejte si starosti, pokud se vám zpočátku zdá složitý – projdeme si ho krok za krokem:
 
 ```python
 """Run this model in Python
@@ -208,11 +241,10 @@ Když z playgroundu stáhnete Python kód, dostanete něco, co vypadá takto. Ne
 import os
 from openai import OpenAI
 
-# Pro autentizaci u modelu budete muset v nastavení GitHubu vygenerovat osobní přístupový token (PAT).
-# Vytvořte svůj PAT token podle pokynů zde: https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/managing-your-personal-access-tokens
+# Read the provider settings you chose in "Choosing an AI model provider"
 client = OpenAI(
-    base_url="https://models.github.ai/inference",
-    api_key=os.environ["GITHUB_TOKEN"],
+    base_url=os.environ["LLM_BASE_URL"],
+    api_key=os.environ["LLM_API_KEY"],
 )
 
 response = client.chat.completions.create(
@@ -226,26 +258,23 @@ response = client.chat.completions.create(
             "content": "What is the capital of France?",
         }
     ],
-    model="openai/gpt-4o-mini",
-    temperature=1,
-    max_tokens=4096,
-    top_p=1
+    model=os.environ["LLM_MODEL"],
 )
 
 print(response.choices[0].message.content)
 ```
 
-**Co se v kódu děje:**
-- **Importujeme** nástroje, které potřebujeme: `os` pro čtení proměnných prostředí a `OpenAI` pro komunikaci s AI
-- **Nastavujeme** klienta OpenAI, aby směřoval na AI servery GitHubu místo přímo na OpenAI
-- **Autentizujeme** se pomocí speciálního GitHub tokenu (více o tom za chvíli!)
-- **Strukturalizujeme** náš rozhovor s různými "rolemi" – představte si to jako nastavení scény pro divadelní hru
-- **Posíláme** náš požadavek AI s nějakými doladěnými parametry
-- **Vytahujeme** skutečný text odpovědi ze všech dat, která se vrátí
+**Co se v tomto kódu děje:**
+- **Importujeme** potřebné nástroje: `os` pro čtení proměnných prostředí a `OpenAI` pro komunikaci s AI
+- **Nastavíme** klienta OpenAI tak, aby používal vámi vybraného poskytovatele (`LLM_BASE_URL`) místo přímého připojení k OpenAI
+- **Ověříme totožnost** pomocí klíče API vašeho poskytovatele (za chvíli si řekneme víc o tom, jak ho zabezpečit!)
+- **Strukturujeme** konverzaci pomocí různých „rolí“ – představte si to jako přípravu scény pro divadelní hru
+- **Odešleme** požadavek modelu uvedenému v `LLM_MODEL`
+- **Získáme** samotný text odpovědi ze všech vrácených dat
 
-### Pochopení rolí zpráv: rámec AI konverzace
+### Porozumění rolím zpráv: rámec konverzace s AI
 
-AI konverzace používají specifickou strukturu s různými "rolemi", které mají určité účely:
+Konverzace s AI mají specifickou strukturu s různými „rolemi“, které plní odlišné účely:
 
 ```python
 messages=[
@@ -260,97 +289,99 @@ messages=[
 ]
 ```
 
-**Představte si to jako režii hry:**
-- **Role systému**: Jako režijní pokyny pro herce – říká AI, jak se chovat, jakou mít osobnost a jak odpovídat
-- **Role uživatele**: Skutečná otázka nebo zpráva od osoby, která vaši aplikaci používá
-- **Role asistenta**: AI odpověď (tu neodesíláte, ale objevuje se v historii konverzace)
+**Představte si, že režírujete divadelní hru:**
+- **Role system**: Jako scénické pokyny pro herce – říká AI, jak se má chovat, jakou má mít osobnost a jak má odpovídat
+- **Role user**: Skutečná otázka nebo zpráva od osoby používající vaši aplikaci
+- **Role assistant**: Odpověď AI (tuto zprávu neodesíláte, ale zobrazuje se v historii konverzace)
 
-**Analogie z reálného života**: Představte si, že představujete kamaráda na večírku:
-- **Systémová zpráva**: „Tohle je moje kamarádka Sarah, je doktorka, která výborně vysvětluje lékařské pojmy jednoduše“
-- **Uživatelská zpráva**: „Můžeš mi vysvětlit, jak fungují vakcíny?“
-- **Asistentova odpověď**: Sarah odpovídá jako přátelská doktorka, ne jako právník nebo kuchař
+**Příklad z reálného života**: Představte si, že na večírku někomu představujete kamarádku:
+- **Zpráva system**: "„Tohle je moje kamarádka Sarah, je lékařka a umí skvěle vysvětlovat lékařské pojmy jednoduchými slovy“
+- **Zpráva user**: "„Můžeš vysvětlit, jak fungují vakcíny?“
+- **Odpověď assistant**: Sarah odpovídá jako přátelská lékařka, ne jako právnička nebo kuchařka
 
-### Pochopení AI parametrů: doladění chování odpovědi
+### Porozumění parametrům AI: přizpůsobení chování odpovědí
 
-Číselné parametry v AI API volání řídí, jak model generuje odpovědi. Tato nastavení vám umožňují přizpůsobit chování AI pro různé účely:
+Číselné parametry v API voláních AI určují, jak model generuje odpovědi. Díky těmto nastavením můžete upravit chování AI pro různé případy použití:
 
-#### Teplota (0.0 až 2.0): Regulátor kreativity
+> ⚠️ **Ne každý model tato nastavení podporuje.** Reasoning modely, jako například `gpt-5-mini` odmítají `temperature`, `top_p` a `max_tokens`. Pokud s nimi chcete experimentovat, použijte model, který je podporuje, například model Ollama nebo model `Llama-3.3-70B-Instruct` z katalogu modelů Foundry. Proto hotová funkce `call_llm` odesílá pouze ta nastavení, která jí předáte.
 
-**Co dělá**: Řídí, jak kreativní nebo předvídatelné budou odpovědi AI.
+#### Teplota (0,0 až 2,0): ovladač kreativity
 
-**Představte si to jako úroveň improvizace jazzového hudebníka:**
-- **Teplota = 0,1**: Hraje úplně stejnou melodii pokaždé (velmi předvídatelné)
-- **Teplota = 0,7**: Přidává pár vhodných variací, ale stále je rozpoznatelný (vyvážená kreativita)
-- **Teplota = 1,5**: Plně experimentální jazz s neočekávanými obraty (velmi nepředvídatelné)
+**Co dělá**: Určuje, jak kreativní nebo předvídatelné budou odpovědi AI.
+
+**Představte si to jako míru improvizace jazzového hudebníka:**
+- **Teplota = 0,1**: Pokaždé zahraje úplně stejnou melodii (vysoce předvídatelné)
+- **Teplota = 0,7**: Přidá několik vkusných obměn, ale melodie zůstane rozpoznatelná (vyvážená kreativita)
+- **Teplota = 1,5**: Čistě experimentální jazz s nečekanými zvraty (vysoce nepředvídatelné)
 
 ```python
-# Velmi předvídatelné odpovědi (dobré pro faktické otázky)
+# Very predictable responses (good for factual questions)
 response = client.chat.completions.create(
     messages=[{"role": "user", "content": "What is 2+2?"}],
-    temperature=0.1  # Téměř vždy odpoví „4“
+    temperature=0.1  # Will almost always say "4"
 )
 
-# Kreativní odpovědi (dobré pro brainstorming)
+# Creative responses (good for brainstorming)
 response = client.chat.completions.create(
     messages=[{"role": "user", "content": "Write a creative story opening"}],
-    temperature=1.2  # Vygeneruje jedinečné, nečekané příběhy
+    temperature=1.2  # Will generate unique, unexpected stories
 )
 ```
 
-#### Max Tokens (1 až 4096+): Kontrola délky odpovědi
+#### Maximální počet tokenů (1 až 4096+): omezení délky odpovědi
 
-**Co dělá**: Nastavuje limit, jak dlouhá může být odpověď AI.
+**Co dělá**: Nastavuje maximální délku odpovědi AI.
 
-**Tokeny jsou zhruba ekvivalentní slovům** (asi 1 token = 0,75 slov v angličtině):
-- **max_tokens=50**: Krátké a výstižné (jako SMS)
-- **max_tokens=500**: Pěkný odstavec nebo dva
+**Představte si tokeny jako jednotky zhruba odpovídající slovům** (v angličtině je 1 token přibližně 0,75 slova):
+- **max_tokens=50**: Krátká a výstižná odpověď (jako textová zpráva)
+- **max_tokens=500**: Jeden nebo dva pěkné odstavce
 - **max_tokens=2000**: Podrobné vysvětlení s příklady
 
 ```python
-# Krátké, výstižné odpovědi
+# Short, concise answers
 response = client.chat.completions.create(
     messages=[{"role": "user", "content": "Explain JavaScript"}],
-    max_tokens=100  # Nutí k stručnému vysvětlení
+    max_tokens=100  # Forces a brief explanation
 )
 
-# Podrobné, komplexní odpovědi
+# Detailed, comprehensive answers  
 response = client.chat.completions.create(
     messages=[{"role": "user", "content": "Explain JavaScript"}],
-    max_tokens=1500  # Umožňuje podrobné vysvětlení s příklady
+    max_tokens=1500  # Allows for detailed explanations with examples
 )
 ```
 
-#### Top_p (0,0 až 1,0): Parametr zaměření
+#### Top_p (0,0 až 1,0): parametr zaměření
 
-**Co dělá**: Řídí, jak moc se AI soustředí na nejpravděpodobnější odpovědi.
+**Co dělá**: Určuje, nakolik se AI zaměřuje na nejpravděpodobnější odpovědi.
 
-**Představte si AI, která má obrovskou slovní zásobu seřazenou podle pravděpodobnosti slov:**
-- **top_p=0,1**: Zvažuje jen nejpravděpodobnějších 10 % slov (velmi zaměřené)
-- **top_p=0,9**: Zahrnuje 90 % možných slov (více kreativní)
-- **top_p=1,0**: Zahrnuje všechna slova (maximální rozmanitost)
+**Představte si, že AI má obrovskou slovní zásobu seřazenou podle pravděpodobnosti výskytu každého slova:**
+- **top_p=0.1**: Zvažuje pouze 10 % nejpravděpodobnějších slov (velmi zaměřené)
+- **top_p=0.9**: Zvažuje 90 % možných slov (kreativnější)
+- **top_p=1.0**: Zvažuje všechna slova (maximální rozmanitost)
 
-**Například**: Pokud se zeptáte „Obloha je obvykle…“
-- **Nízké top_p**: Řekne téměř jistě „modrá“
-- **Vysoké top_p**: Může říct „modrá“, „zamračená“, „rozlehlá“, „měnící se“, „krásná“ atd.
+**Například**: Když se zeptáte „Obloha bývá obvykle…“
+- **Nízká hodnota top_p**: Téměř jistě odpoví „modrá“
+- **Vysoká hodnota top_p**: Může odpovědět „modrá“, „zatažená“, „rozlehlá“, „proměnlivá“, „krásná“ atd.
 
-### Shrnutí: Kombinace parametrů pro různé případy použití
+### Vše dohromady: kombinace parametrů pro různé případy použití
 
 ```python
-# Pro faktické, konzistentní odpovědi (jako dokumentační bot)
+# For factual, consistent answers (like a documentation bot)
 factual_params = {
     "temperature": 0.2,
     "max_tokens": 300,
     "top_p": 0.3
 }
 
-# Pro pomoc s kreativním psaním
+# For creative writing assistance
 creative_params = {
     "temperature": 1.1,
     "max_tokens": 1000,
     "top_p": 0.9
 }
 
-# Pro konverzační, užitečné odpovědi (vyvážené)
+# For conversational, helpful responses (balanced)
 conversational_params = {
     "temperature": 0.7,
     "max_tokens": 500,
@@ -360,14 +391,14 @@ conversational_params = {
 
 ```mermaid
 quadrantChart
-    title Matice optimalizace parametrů AI
-    x-axis Nízká kreativita --> Vysoká kreativita
-    y-axis Krátká odpověď --> Dlouhá odpověď
+    title AI Parameter Optimization Matrix
+    x-axis Low Creativity --> High Creativity
+    y-axis Short Response --> Long Response
     
-    quadrant-1 Kreativní obsah
-    quadrant-2 Detailní analýza
-    quadrant-3 Rychlá fakta
-    quadrant-4 Konverzační AI
+    quadrant-1 Creative Content
+    quadrant-2 Detailed Analysis
+    quadrant-3 Quick Facts
+    quadrant-4 Conversational AI
     
     Documentation Bot: [0.2, 0.3]
     Customer Service: [0.4, 0.4]
@@ -375,32 +406,24 @@ quadrantChart
     Creative Writer: [0.9, 0.9]
     Brainstorming Tool: [0.8, 0.8]
 ```
-**Proč jsou tyto parametry důležité**: Různé aplikace potřebují různé typy odpovědí. Zákaznický servis by měl být konzistentní a faktický (nízká teplota), zatímco kreativní pomocník pro psaní by měl být imaginativní a různorodý (vysoká teplota). Porozumění těmto parametrům vám dává kontrolu nad osobností AI a stylem odpovědí.
-```
 
-**Here's what's happening in this code:**
-- **We import** the tools we need: `os` for reading environment variables and `OpenAI` for talking to the AI
-- **We set up** the OpenAI client to point to GitHub's AI servers instead of OpenAI directly
-- **We authenticate** using a special GitHub token (more on that in a minute!)
-- **We structure** our conversation with different "roles" – think of it like setting the scene for a play
-- **We send** our request to the AI with some fine-tuning parameters
-- **We extract** the actual response text from all the data that comes back
+**Proč jsou tyto parametry důležité**: Různé aplikace potřebují různé typy odpovědí. Chatbot zákaznické podpory by měl odpovídat konzistentně a věcně (nízká teplota), zatímco asistent pro kreativní psaní by měl být nápaditý a nabízet rozmanité odpovědi (vysoká teplota). Když těmto parametrům porozumíte, získáte kontrolu nad osobností AI i stylem jejích odpovědí.
 
-> 🔐 **Security Note**: Never hardcode API keys in your source code! Always use environment variables to store sensitive credentials like your `GITHUB_TOKEN`.
+> 🔐 **Bezpečnostní upozornění**: Nikdy nevkládejte klíče API přímo do zdrojového kódu! Citlivé přihlašovací údaje, jako je váš `LLM_API_KEY`.
 
-### Creating a Reusable AI Function
+### Vytvoření opakovaně použitelné funkce AI
 
-Let's refactor this code into a clean, reusable function that we can easily integrate into our web application:
+Uložte následující příklad jako `llm.py` do stejné složky jako soubor `api.py`, který vytvoříte za chvíli. Webový endpoint bude z tohoto modulu importovat `call_llm`.
 
 ```python
 import asyncio
+import logging
+import os
+from dotenv import load_dotenv
 from openai import AsyncOpenAI
 
-# Use AsyncOpenAI for better performance
-client = AsyncOpenAI(
-    base_url="https://models.github.ai/inference",
-    api_key=os.environ["GITHUB_TOKEN"],
-)
+load_dotenv()
+logger = logging.getLogger(__name__)
 
 async def call_llm_async(prompt: str, system_message: str = "You are a helpful assistant."):
     """
@@ -414,23 +437,17 @@ async def call_llm_async(prompt: str, system_message: str = "You are a helpful a
         str: The AI's response to the prompt
     """
     try:
-        response = await client.chat.completions.create(
-            messages=[
-                {
-                    "role": "system",
-                    "content": system_message,
-                },
-                {
-                    "role": "user",
-                    "content": prompt,
-                }
-            ],
-            model="openai/gpt-4o-mini",
-            temperature=1,
-            max_tokens=4096,
-            top_p=1
-        )
-        return response.choices[0].message.content
+        async with AsyncOpenAI(
+            base_url=os.environ["LLM_BASE_URL"], api_key=os.environ["LLM_API_KEY"]
+        ) as client:
+            response = await client.chat.completions.create(
+                messages=[
+                    {"role": "system", "content": system_message},
+                    {"role": "user", "content": prompt},
+                ],
+                model=os.environ["LLM_MODEL"],
+            )
+            return response.choices[0].message.content
     except Exception as e:
         logger.error(f"AI API error: {str(e)}")
         return "I'm sorry, I'm having trouble processing your request right now."
@@ -441,48 +458,48 @@ def call_llm(prompt: str, system_message: str = "You are a helpful assistant."):
     return asyncio.run(call_llm_async(prompt, system_message))
 ```
 
-**Co tato vylepšená funkce dělá:**
-- **Přijímá** dva parametry: prompt uživatele a volitelnou systémovou zprávu
+**Jak této vylepšené funkci porozumět:**
+- **Přijímá** dva parametry: uživatelský prompt a volitelnou systémovou zprávu
 - **Poskytuje** výchozí systémovou zprávu pro obecné chování asistenta
-- **Používá** správné typové nápovědy v Pythonu pro lepší dokumentaci kódu
-- **Obsahuje** detailní docstring vysvětlující účel a parametry funkce
-- **Vrací** jen obsah odpovědi, aby se snadno používala v našem webovém API
-- **Zachovává** stejné parametry modelu pro konzistentní chování AI
+- **Používá** správné typové anotace Pythonu pro lepší dokumentaci kódu
+- **Obsahuje** podrobný docstring vysvětlující účel funkce a její parametry
+- **Vrací** pouze obsah odpovědi, takže se snadno používá v našem webovém API
+- **Používá** stejná nastavení poskytovatele (`LLM_BASE_URL`, `LLM_API_KEY` a `LLM_MODEL`) jako úvodní skript
 
-### Kouzlo systémových promptů: programování osobnosti AI
+### Kouzlo systémových promptů: Programování osobnosti AI
 
-Pokud parametry řídí, jak AI přemýšlí, systémové prompty řídí, kdo AI „myslí“, že je. To je upřímně jedna z nejsilnějších částí práce s AI – v podstatě dáváte AI kompletní osobnost, úroveň odbornosti a způsob komunikace.
+Pokud parametry řídí, jak AI přemýšlí, systémové prompty řídí, za koho se AI považuje. Upřímně, tohle je jedna z nejúžasnějších částí práce s AI – v podstatě AI dáváte kompletní osobnost, úroveň odbornosti a styl komunikace.
 
-**Představte si systémové prompty jako herecký casting různých rolí**: Místo jednoho obecného asistenta můžete vytvořit specializované experty pro různé situace. Potřebujete trpělivého učitele? Kreativního brainstormingového partnera? Rigorózního obchodního poradce? Stačí změnit systémový prompt!
+**Představte si systémové prompty jako obsazování různých herců do různých rolí**: Místo jednoho univerzálního asistenta můžete vytvořit specializované odborníky pro různé situace. Potřebujete trpělivého učitele? Kreativního partnera pro brainstorming? Přímočarého obchodního poradce? Stačí změnit systémový prompt!
 
-#### Proč jsou systémové prompty tak silné
+#### Proč jsou systémové prompty tak mocné
 
-Zajímavé je, že AI modely byly trénovány na nespočtu konverzací, kde lidé zaujímají různé role a úrovně odbornosti. Když AI dáte konkrétní roli, je to jako přepnout vypínač, který aktivuje všechny ty naučené vzory.
+A teď ta fascinující část: modely AI byly trénovány na nesčetných konverzacích, v nichž lidé přebírají různé role a úrovně odbornosti. Když AI přidělíte konkrétní roli, je to jako přepnutí vypínače, které aktivuje všechny ty naučené vzorce.
 
-**Je to jako method acting pro AI**: Řekněte herci „jsi moudrý starý profesor“ a sledujte, jak automaticky upraví držení těla, slovník a chování. AI dělá něco velmi podobného s jazykovými vzory.
+**Je to jako metoda hereckého prožívání pro AI**: Řekněte herci „jsi moudrý starý profesor“ a sledujte, jak automaticky přizpůsobí držení těla, slovní zásobu i způsoby. AI dělá něco pozoruhodně podobného se svými jazykovými vzorci.
 
-#### Jak vytvořit efektivní systémové prompty: umění a věda
+#### Tvorba účinných systémových promptů: umění i věda
 
 **Anatomie skvělého systémového promptu:**
-1. **Role/identita**: Kdo AI je?
-2. **Odbornost**: Co zná?
+1. **Role/identita**: Kdo je AI?
+2. **Odbornost**: Co ví?
 3. **Styl komunikace**: Jak mluví?
-4. **Konkrétní instrukce**: Na co se má zaměřit?
+4. **Konkrétní pokyny**: Na co by se měla zaměřit?
 
 ```python
-# ❌ Nejasný systémový pokyn
+# ❌ Vague system prompt
 "You are helpful."
 
-# ✅ Podrobný, efektivní systémový pokyn
+# ✅ Detailed, effective system prompt
 "You are Dr. Sarah Chen, a senior software engineer with 15 years of experience at major tech companies. You explain programming concepts using real-world analogies and always provide practical examples. You're patient with beginners and enthusiastic about helping them understand complex topics."
 ```
 
 #### Příklady systémových promptů s kontextem
 
-Podívejme se, jak různé systémové prompty vytvoří naprosto odlišné osobnosti AI:
+Podívejme se, jak různé systémové prompty vytvářejí zcela odlišné osobnosti AI:
 
 ```python
-# Příklad 1: Trpělivý učitel
+# Example 1: The Patient Teacher
 teacher_prompt = """
 You are an experienced programming instructor who has taught thousands of students. 
 You break down complex concepts into simple steps, use analogies from everyday life, 
@@ -490,7 +507,7 @@ and always check if the student understands before moving on. You're encouraging
 and never make students feel bad for not knowing something.
 """
 
-# Příklad 2: Kreativní spolupracovník
+# Example 2: The Creative Collaborator  
 creative_prompt = """
 You are a creative writing partner who loves brainstorming wild ideas. You're 
 enthusiastic, imaginative, and always build on the user's ideas rather than 
@@ -498,7 +515,7 @@ replacing them. You ask thought-provoking questions to spark creativity and
 offer unexpected perspectives that make stories more interesting.
 """
 
-# Příklad 3: Strategický obchodní poradce
+# Example 3: The Strategic Business Advisor
 business_prompt = """
 You are a strategic business consultant with an MBA and 20 years of experience 
 helping startups scale. You think in frameworks, provide structured advice, 
@@ -507,34 +524,34 @@ probing questions to understand the full business context before giving advice.
 """
 ```
 
-#### Systémové prompty v akci
+#### Systémové prompty v praxi
 
-Otestujme stejnou otázku s různými systémovými prompty a uvidíme dramatické rozdíly:
+Otestujme stejnou otázku s různými systémovými prompty a podívejme se na výrazné rozdíly:
 
-**Otázka**: „Jak řeším uživatelskou autentifikaci v mé webové aplikaci?“
+**Otázka**: „Jak mám ve své webové aplikaci řešit ověřování uživatelů?“
 
 ```python
-# S pokynem učitele:
+# With teacher prompt:
 teacher_response = call_llm(
     "How do I handle user authentication in my web app?",
     teacher_prompt
 )
-# Typická odpověď: "Skvělá otázka! Rozdělme autentizaci na jednoduché kroky.
-# Představte si to jako výběrčího v nočním klubu kontrolujícího průkazy totožnosti..."
+# Typical response: "Great question! Let's break authentication down into simple steps. 
+# Think of it like a nightclub bouncer checking IDs..."
 
-# S obchodním pokynem:
+# With business prompt:
 business_response = call_llm(
     "How do I handle user authentication in my web app?", 
     business_prompt
 )
-# Typická odpověď: "Z strategického hlediska je autentizace zásadní pro důvěru uživatele
-# a dodržování předpisů. Nastíním rámec zohledňující bezpečnost,
-# uživatelský zážitek a škálovatelnost..."
+# Typical response: "From a strategic perspective, authentication is crucial for user 
+# trust and regulatory compliance. Let me outline a framework considering security, 
+# user experience, and scalability..."
 ```
 
-#### Pokročilé techniky systémových promptů
+#### Pokročilé techniky práce se systémovými prompty
 
-**1. Nastavení kontextu**: Dejte AI pozadí informace
+**1. Nastavení kontextu**: Poskytněte AI informace o pozadí
 ```python
 system_prompt = """
 You are helping a junior developer who just started their first job at a startup. 
@@ -543,7 +560,7 @@ Be encouraging and explain things step-by-step without being condescending.
 """
 ```
 
-**2. Formátování výstupu**: Řekněte AI, jak strukturovat odpovědi  
+**2. Formátování výstupu**: Řekněte AI, jak má strukturovat odpovědi
 ```python
 system_prompt = """
 You are a technical mentor. Always structure your responses as:
@@ -554,8 +571,8 @@ You are a technical mentor. Always structure your responses as:
 5. Next Steps for Learning
 """
 ```
-  
-**3. Nastavení omezení**: Definujte, co by AI NEMĚLA dělat  
+
+**3. Nastavení omezení**: Určete, co AI NEMÁ dělat
 ```python
 system_prompt = """
 You are a coding tutor focused on teaching best practices. Never write complete 
@@ -563,130 +580,133 @@ solutions for the user - instead, guide them with hints and questions so they
 learn by doing. Always explain the 'why' behind coding decisions.
 """
 ```
-  
-#### Proč je to důležité pro vašeho chat asistenta
 
-Pochopení systémových promptů vám dává neuvěřitelnou sílu vytvořit specializované AI asistenty:  
-- **Bot zákaznické podpory**: Užitečný, trpělivý, se znalostí pravidel  
-- **Výukový tutor**: Povzbuzující, krok za krokem, kontroluje pochopení  
-- **Kreativní partner**: Nápaditý, rozvíjí myšlenky, ptá se "co kdyby?"  
-- **Technický expert**: Přesný, detailní, dbá na bezpečnost
+#### Proč je to důležité pro vašeho chatovacího asistenta
 
-**Hlavní poznatek**: Nejste jen volající AI API – vytváříte vlastní AI osobnost, která slouží vašemu konkrétnímu případu použití. To je důvod, proč moderní AI aplikace působí šité na míru a užitečné, nikoli obecné.
+Díky znalosti systémových promptů získáte neuvěřitelnou možnost vytvářet specializované asistenty AI:
+- **Bot zákaznické podpory**: ochotný, trpělivý, dbá na pravidla
+- **Lektor**: povzbuzuje, postupuje krok za krokem, ověřuje porozumění
+- **Kreativní partner**: nápaditý, rozvíjí myšlenky, ptá se „co kdyby?“
+- **Technický odborník**: přesný, podrobný, dbá na bezpečnost
 
-### 🎯 Pedagogická kontrola: Programování AI osobnosti
+**Klíčové poznání**: Nevoláte jen API AI – vytváříte vlastní osobnost AI, která slouží vašemu konkrétnímu účelu. Díky tomu působí moderní aplikace AI přizpůsobeně a užitečně, nikoli univerzálně.
 
-**Zastavte se a zamyslete**: Právě jste se naučili programovat AI osobnosti pomocí systémových promptů. To je základní dovednost v moderním vývoji AI aplikací.
+### 🎯 Pedagogická kontrola porozumění: Programování osobnosti AI
 
-**Rychlé sebehodnocení**:  
-- Dokážete vysvětlit, čím se systémové prompty liší od běžných uživatelských zpráv?  
-- Jaký je rozdíl mezi parametry temperature a top_p?  
-- Jak byste vytvořili systémový prompt pro konkrétní případ použití (například tutor kódování)?
+**Zastavte se a zamyslete**: Právě jste se naučili programovat osobnosti AI pomocí systémových promptů. To je základní dovednost při vývoji moderních aplikací AI.
 
-**Spojení s reálným světem**: Techniky systémových promptů, které jste se naučili, se používají v každé velké AI aplikaci – od GitHub Copilota až po konverzační rozhraní ChatGPT. Ovládáte stejné postupy, jaké používají AI týmy ve velkých technologických firmách.
+**Rychlé sebehodnocení**:
+- Dokážete vysvětlit, jak se systémové prompty liší od běžných uživatelských zpráv?
+- Jaký je rozdíl mezi parametry temperature a top_p?
+- Jak byste vytvořili systémový prompt pro konkrétní použití (například lektora programování)?
 
-**Výzva**: Jak byste navrhli různé AI osobnosti pro různé typy uživatelů (začátečník vs expert)? Zvažte, jak jeden základní AI model může díky prompt engineeringu sloužit různým cílovým skupinám.
+**Souvislost s praxí**: Techniky systémových promptů, které jste se naučili, se používají ve všech významných aplikacích AI – od asistence při programování v GitHub Copilot až po konverzační rozhraní ChatGPT. Osvojujete si stejné postupy, jaké používají týmy produktů AI ve velkých technologických společnostech.
 
-## Vytvoření Web API pomocí FastAPI: Vaše výkonné AI komunikační centrum
+**Výzva k zamyšlení**: Jak byste navrhli různé osobnosti AI pro různé typy uživatelů (začátečníky a odborníky)? Zamyslete se, jak by tentýž základní model AI mohl prostřednictvím prompt engineeringu sloužit různým skupinám uživatelů.
 
-Nyní postavme backend, který propojí frontend s AI službami. Použijeme FastAPI, moderní Python framework, který vyniká ve tvorbě API pro AI aplikace.
+## Vytvoření webového API pomocí FastAPI: vaše vysoce výkonné komunikační centrum pro AI
 
-FastAPI nabízí několik výhod pro tento typ projektu: vestavěná asynchronní podpora pro zpracování více požadavků současně, automatická generace dokumentace API a výborný výkon. Váš FastAPI server funguje jako prostředník, který přijímá požadavky z frontendu, komunikuje s AI službami a vrací naformátované odpovědi.
+Teď vytvoříme backend, který propojí váš frontend se službami AI. Použijeme FastAPI, moderní framework pro Python, který se skvěle hodí k vytváření API pro aplikace AI.
 
-### Proč FastAPI pro AI aplikace?
+FastAPI nabízí pro tento typ projektu několik výhod: vestavěnou podporu asynchronního zpracování souběžných požadavků, automatické generování dokumentace API a vynikající výkon. Server FastAPI funguje jako prostředník, který přijímá požadavky z frontendu, komunikuje se službami AI a vrací naformátované odpovědi.
 
-Možná přemýšlíte: „Nemohu AI volat přímo z JavaScriptu frontendu?“ nebo „Proč FastAPI místo Flasku nebo Djangoinu?“ Skvělé otázky!
+### Proč FastAPI pro aplikace AI?
 
-**Důvody, proč je FastAPI ideální pro to, co stavíme:**  
-- **Asynchronní jako výchozí**: Zvládne najednou vyřizovat více AI požadavků bez zaseknutí  
-- **Automatická dokumentace**: Navštivte `/docs` a získáte krásnou, interaktivní dokumentaci API zdarma  
-- **Vestavěná validace**: Odhalí chyby dřív, než způsobí problémy  
-- **Bleskově rychlý**: Jeden z nejrychlejších Python frameworků  
-- **Moderní Python**: Využívá nejnovější a nejlepší Python funkce
+Možná vás napadá: „Nemůžu volat AI přímo z JavaScriptu na frontendu?“ nebo „Proč FastAPI místo Flasku či Djanga?“ To jsou skvělé otázky!
 
-**Proč vůbec potřebujeme backend:**
+**Tady je důvod, proč je FastAPI pro to, co vytváříme, ideální:**
+- **Asynchronní zpracování ve výchozím nastavení**: Zvládá zpracovávat více požadavků na AI najednou, aniž by se zaseklo
+- **Automatická dokumentace**: Přejděte na `/docs` a zdarma získáte přehlednou interaktivní stránku s dokumentací API
+- **Vestavěná validace**: Zachytí chyby dřív, než způsobí problémy
+- **Blesková rychlost**: Jeden z nejrychlejších frameworků pro Python
+- **Moderní Python**: Využívá všechny nejnovější a nejlepší funkce Pythonu
 
-**Bezpečnost**: Váš AI API klíč je jako heslo – pokud ho vložíte do frontendového JavaScriptu, kdokoli, kdo uvidí zdrojový kód vašich webových stránek, ho může ukrást a zneužít vaše AI kredity. Backend uchovává citlivé údaje v bezpečí.
+**A tady je důvod, proč vůbec potřebujeme backend:**
 
-**Omezení a kontrola**: Backend vám umožní kontrolovat, jak často mohou uživatelé posílat požadavky, implementovat autentizaci uživatelů a přidávat logování pro sledování využití.
+**Zabezpečení**: Klíč API pro AI je jako heslo – pokud ho vložíte do JavaScriptu na frontendu, může ho ukrást a použít vaše kredity na AI kdokoli, kdo si zobrazí zdrojový kód vašeho webu. Backend udržuje citlivé přihlašovací údaje v bezpečí.
 
-**Zpracování dat**: Můžete chtít ukládat konverzace, filtrovat nevhodný obsah nebo kombinovat více AI služeb. Logika to všechno probíhá na backendu.
+**Omezování počtu požadavků a řízení**: Backend vám umožňuje řídit, jak často mohou uživatelé odesílat požadavky, implementovat ověřování uživatelů a přidávat záznamy pro sledování využití.
 
-**Architektura připomíná model klient-server:**  
-- **Frontend**: Vrstva uživatelského rozhraní pro interakci  
-- **Backend API**: Vrstva zpracování a směrování požadavků  
-- **AI služba**: Externí výpočty a generování odpovědí  
-- **Proměnné prostředí**: Bezpečné uložení konfigurace a přístupových údajů
+**Zpracování dat**: Možná budete chtít ukládat konverzace, filtrovat nevhodný obsah nebo kombinovat více služeb AI. Právě v backendu se nachází tato logika.
 
-### Pochopení toku požadavku a odpovědi
+**Architektura připomíná model klient-server:**
+- **Frontend**: vrstva uživatelského rozhraní pro interakci
+- **Backendové API**: vrstva pro zpracování a směrování požadavků
+- **Služba AI**: externí výpočty a generování odpovědí
+- **Proměnné prostředí**: bezpečná konfigurace a ukládání přihlašovacích údajů
 
-Pojďme sledovat, co se děje, když uživatel odešle zprávu:
+### Princip toku požadavků a odpovědí
+
+Pojďme si krok za krokem projít, co se děje, když uživatel odešle zprávu:
 
 ```mermaid
 sequenceDiagram
-    participant User as 👤 Uživateli
+    participant User as 👤 User
     participant Frontend as 🌐 Frontend
     participant API as 🔧 FastAPI Server
-    participant AI as 🤖 AI služba
+    participant AI as 🤖 AI Service
     
-    User->>Frontend: Zadává "Ahoj AI!"
-    Frontend->>API: POST /hello {"message": "Ahoj AI!"}
-    Note over API: Ověřuje požadavek<br/>Přidává systémovou výzvu
-    API->>AI: Odesílá formátovaný požadavek
-    AI->>API: Vrací odpověď AI
-    Note over API: Zpracovává odpověď<br/>Loguje konverzaci
-    API->>Frontend: {"response": "Ahoj! Jak vám mohu pomoci?"}
-    Frontend->>User: Zobrazuje zprávu AI
-```  
-**Porozumění jednotlivým krokům:**  
-1. **Interakce uživatele**: Osoba zadává text do chatovacího rozhraní  
-2. **Zpracování frontendu**: JavaScript zachytí vstup a naformátuje ho jako JSON  
-3. **Validace API**: FastAPI automaticky ověří požadavek pomocí Pydantic modelů  
-4. **Integrace AI**: Backend přidá kontext (systémový prompt) a zavolá AI službu  
-5. **Zpracování odpovědi**: API přijme odpověď AI a může ji upravit podle potřeby  
-6. **Zobrazení ve frontendu**: JavaScript zobrazí odpověď v chatovacím rozhraní
+    User->>Frontend: Types "Hello AI!"
+    Frontend->>API: POST /hello {"message": "Hello AI!"}
+    Note over API: Validates request<br/>Adds system prompt
+    API->>AI: Sends formatted request
+    AI->>API: Returns AI response
+    Note over API: Processes response<br/>Logs conversation
+    API->>Frontend: {"response": "Hello! How can I help?"}
+    Frontend->>User: Displays AI message
+```
 
-### Porozumění architektuře API
+**Co se děje v jednotlivých krocích:**
+1. **Interakce uživatele**: Osoba píše do chatovacího rozhraní
+2. **Zpracování na frontendu**: JavaScript zachytí vstup a naformátuje ho jako JSON
+3. **Validace API**: FastAPI automaticky ověří požadavek pomocí modelů Pydantic
+4. **Integrace AI**: Backend přidá kontext (systémový prompt) a zavolá službu AI
+5. **Zpracování odpovědi**: API přijme odpověď AI a v případě potřeby ji může upravit
+6. **Zobrazení na frontendu**: JavaScript zobrazí odpověď v chatovacím rozhraní
+
+### Princip architektury API
 
 ```mermaid
 sequenceDiagram
     participant Frontend
     participant FastAPI
     participant AI Function
-    participant GitHub Models
+    participant AI Provider
     
-    Frontend->>FastAPI: POST /hello {"message": "Ahoj AI!"}
+    Frontend->>FastAPI: POST /hello {"message": "Hello AI!"}
     FastAPI->>AI Function: call_llm(message, system_prompt)
-    AI Function->>GitHub Models: API request
-    GitHub Models->>AI Function: AI response
+    AI Function->>AI Provider: API request
+    AI Provider->>AI Function: AI response
     AI Function->>FastAPI: response text
-    FastAPI->>Frontend: {"response": "Ahoj! Jak vám mohu pomoci?"}
-```  
+    FastAPI->>Frontend: {"response": "Hello! How can I help?"}
+```
+
 ```mermaid
 flowchart TD
-    A[Uživatelský vstup] --> B[Validace na frontend]
-    B --> C[HTTP POST požadavek]
-    C --> D[FastAPI router]
-    D --> E[Validace Pydantic]
-    E --> F[Volání funkce AI]
-    F --> G[GitHub Models API]
-    G --> H[Zpracování odpovědi]
-    H --> I[JSON odpověď]
-    I --> J[Aktualizace frontendu]
+    A[User Input] --> B[Frontend Validation]
+    B --> C[HTTP POST Request]
+    C --> D[FastAPI Router]
+    D --> E[Pydantic Validation]
+    E --> F[AI Function Call]
+    F --> G[AI Provider API]
+    G --> H[Response Processing]
+    H --> I[JSON Response]
+    I --> J[Frontend Update]
     
-    subgraph "Bezpečnostní vrstva"
-        K[CORS middleware]
-        L[Proměnné prostředí]
-        M[Zpracování chyb]
+    subgraph "Security Layer"
+        K[CORS Middleware]
+        L[Environment Variables]
+        M[Error Handling]
     end
     
     D --> K
     F --> L
     H --> M
-```  
+```
+
 ### Vytvoření aplikace FastAPI
 
-Postupně si vytvoříme API. Vytvořte soubor `api.py` s tímto FastAPI kódem:
+Vytvořme naše API krok za krokem. Vytvořte soubor s názvem `api.py` a vložte do něj následující kód FastAPI:
 
 ```python
 # api.py
@@ -696,27 +716,27 @@ from pydantic import BaseModel
 from llm import call_llm
 import logging
 
-# Nastavit protokolování
+# Configure logging
 logging.basicConfig(level=logging.INFO)
 logger = logging.getLogger(__name__)
 
-# Vytvořit FastAPI aplikaci
+# Create FastAPI application
 app = FastAPI(
     title="AI Chat API",
     description="A high-performance API for AI-powered chat applications",
     version="1.0.0"
 )
 
-# Nastavit CORS
+# Configure CORS
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["*"],  # Nastavit vhodně pro produkci
+    allow_origins=["*"],  # Configure appropriately for production
     allow_credentials=True,
     allow_methods=["*"],
     allow_headers=["*"],
 )
 
-# Pydantic modely pro validaci požadavků/odpovědí
+# Pydantic models for request/response validation
 class ChatMessage(BaseModel):
     message: str
 
@@ -738,18 +758,16 @@ async def health_check():
     return {"status": "healthy", "service": "ai-chat-api"}
 
 @app.post("/hello", response_model=ChatResponse)
-async def chat_endpoint(chat_message: ChatMessage):
+def chat_endpoint(chat_message: ChatMessage):
     """Main chat endpoint that processes messages and returns AI responses."""
     try:
-        # Vyextrahovat a ověřit zprávu
+        # Extract and validate message
         message = chat_message.message.strip()
         if not message:
             raise HTTPException(status_code=400, detail="Message cannot be empty")
         
-        logger.info(f"Processing message: {message[:50]}...")
-        
-        # Zavolat AI službu (poznámka: call_llm by měla být asynchronní pro lepší výkon)
-        ai_response = await call_llm_async(message, "You are a helpful and friendly assistant.")
+        logger.info("Processing chat message")
+        ai_response = call_llm(message, "You are a helpful and friendly assistant.")
         
         logger.info("AI response generated successfully")
         return ChatResponse(response=ai_response)
@@ -762,239 +780,231 @@ async def chat_endpoint(chat_message: ChatMessage):
 
 if __name__ == "__main__":
     import uvicorn
-    uvicorn.run(app, host="0.0.0.0", port=5000, reload=True)
+    # reload=True needs the app as an import string: "file_name:variable_name"
+    uvicorn.run("api:app", host="0.0.0.0", port=5000, reload=True)
 ```
-  
-**Porozumění implementaci FastAPI:**  
-- **Importuje** FastAPI pro moderní webové framework funkce a Pydantic pro validaci dat  
-- **Vytváří** automatickou dokumentaci API (dostupnou na `/docs` při běhu serveru)  
-- **Aktivuje** CORS middleware pro povolení požadavků z různých zdrojů frontendu  
-- **Definuje** Pydantic modely pro automatickou validaci požadavků/odpovědí a dokumentaci  
-- **Používá** asynchronní endpointy pro lepší výkon při paralelním zpracování požadavků  
-- **Implementuje** správné HTTP status kódy a zpracování chyb s HTTPException  
-- **Zahrnuje** strukturované logování pro monitoring a ladění  
-- **Poskytuje** health check endpoint pro sledování stavu služby
 
-**Klíčové výhody FastAPI oproti tradičním frameworkům:**  
-- **Automatická validace**: Pydantic modely garantují integritu dat před zpracováním  
-- **Interaktivní dokumentace**: Na `/docs` naleznete auto-generovanou testovatelnou dokumentaci API  
-- **Typová bezpečnost**: Python typové anotace zabraňují runtime chybám a zvyšují kvalitu kódu  
-- **Asynchronní podpora**: Zpracuje více AI požadavků najednou bez blokování  
+**Jak implementaci FastAPI porozumět:**
+- **Importuje** FastAPI pro funkce moderního webového frameworku a Pydantic pro validaci dat
+- **Vytváří** automatickou dokumentaci API (k dispozici na `/docs` po spuštění serveru)
+- **Povoluje** middleware CORS, aby umožnil požadavky z frontendu pocházející z různých originů
+- **Definuje** modely Pydantic pro automatickou validaci a dokumentaci požadavků a odpovědí
+- **Používá** běžný chatovací endpoint `def`, takže FastAPI spouští synchronní pomocnou funkci `call_llm` ve vlákně pracovníka
+- **Implementuje** správné stavové kódy HTTP a zpracování chyb pomocí HTTPException
+- **Zahrnuje** strukturované protokolování pro monitorování a ladění
+- **Poskytuje** endpoint pro kontrolu stavu, který umožňuje monitorovat stav služby
+
+**Hlavní výhody FastAPI oproti tradičním frameworkům:**
+- **Automatická validace**: Modely Pydantic zajišťují integritu dat před zpracováním
+- **Interaktivní dokumentace**: Přejděte na `/docs`, kde najdete automaticky generovanou dokumentaci API, kterou lze testovat
+- **Typová bezpečnost**: Typové anotace Pythonu předcházejí chybám za běhu a zlepšují kvalitu kódu
+- **Podpora asynchronního zpracování**: Zpracovávejte více požadavků na AI současně, aniž by se navzájem blokovaly
 - **Výkon**: Výrazně rychlejší zpracování požadavků pro aplikace v reálném čase
 
-### Porozumění CORS: Bezpečnostní stráž webu
+### Princip CORS: bezpečnostní strážce webu
 
-CORS (Cross-Origin Resource Sharing) je jako bezpečnostní hlídač u budovy, který kontroluje, jestli návštěvníci smí vstoupit. Pojďme pochopit, proč je to důležité a jak to ovlivňuje vaši aplikaci.
+CORS (Cross-Origin Resource Sharing, sdílení prostředků mezi různými originy) je jako bezpečnostní strážce u vchodu do budovy, který kontroluje, zda návštěvníci smějí vstoupit. Pojďme si vysvětlit, proč je to důležité a jak to ovlivňuje vaši aplikaci.
 
 #### Co je CORS a proč existuje?
 
-**Problém**: Představte si, že by jakákoli webová stránka mohla bez vašeho svolení posílat požadavky na váš bankovní web. To by byla bezpečnostní noční můra! Prohlížeče to ve výchozím nastavení zabraňují pomocí „Same-Origin Policy.“
+**Problém**: Představte si, že by jakýkoli web mohl bez vašeho svolení vaším jménem odesílat požadavky na web vaší banky. To by byla bezpečnostní noční můra! Prohlížeče tomu ve výchozím nastavení brání pomocí „zásad stejného původu“.
 
-**Same-Origin Policy**: Prohlížeče dovolují webovým stránkám posílat požadavky pouze na stejnou doménu, port a protokol, ze kterých byly načteny.
+**Zásady stejného původu**: Prohlížeč běžně brání JavaScriptu na jednom originu číst odpověď z jiného originu. Origin tvoří kombinace protokolu, názvu hostitele a portu. CORS umožňuje serveru sdělit prohlížeči, které další originy mohou číst jeho odpovědi.
 
-**Analogie ze života**: Je to jako bezpečnostní služba v bytovém domě – jen obyvatelé (stejný origin) mají přístup do budovy. Pokud chcete pustit přítele (jiný origin), musíte o tom hlídače výslovně informovat.
+**Přirovnání z běžného života**: Je to jako zabezpečení bytového domu – ve výchozím nastavení mohou do budovy vstoupit pouze obyvatelé (stejný origin). Pokud chcete pustit na návštěvu kamaráda (jiný origin), musíte bezpečnostní službě výslovně říct, že je to v pořádku.
 
-#### CORS ve vašem vývojovém prostředí
+#### CORS ve vývojovém prostředí
 
-Během vývoje běží frontend a backend na různých portech:  
-- Frontend: `http://localhost:3000` (nebo file:// při přímém otevření HTML)  
+Během vývoje běží frontend a backend na různých portech:
+- Frontend: `http://localhost:3000` (nebo file:// při přímém otevření HTML)
 - Backend: `http://localhost:5000`
 
-I když jsou na stejném počítači, považují se za „různé originy“!
+Považují se za „různé originy“, přestože běží na stejném počítači!
 
 ```python
 from fastapi.middleware.cors import CORSMiddleware
 
-app = FastAPI(__name__)
-CORS(app)   # Toto říká prohlížečům: „Je v pořádku, aby jiné zdroje prováděly požadavky na toto API“
+# Replace the middleware block in api.py; do not create a second app.
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=["http://localhost:3000"],
+    allow_methods=["POST"],
+    allow_headers=["Content-Type"],
+)
 ```
-  
-**Co konfigurace CORS v praxi dělá:**  
-- **Přidává** speciální HTTP hlavičky do odpovědí API, které říkají prohlížeči „tomu je tento cross-origin požadavek povolen“  
-- **Zpracovává** „preflight“ požadavky (prohlížeče někdy ověřují oprávnění před odesláním skutečného požadavku)  
-- **Zabraňuje** nechvalně známé chybě „blocked by CORS policy“ v konzoli prohlížeče
 
-#### CORS bezpečnost: Vývoj vs produkce
+**Co konfigurace CORS dělá v praxi:**
+- **Přidává** do odpovědí API zvláštní hlavičky HTTP, které prohlížečům říkají „tento požadavek z jiného originu je povolen“
+- **Zpracovává** předběžné požadavky (prohlížeče někdy před odesláním skutečného požadavku ověřují oprávnění)
+- **Předchází** obávané chybě „blocked by CORS policy“ v konzoli prohlížeče
 
-```python
-# 🚨 Vývoj: Povolit VŠECHNY zdroje (praktické, ale nebezpečné)
-CORS(app)
+#### Zabezpečení CORS: vývojové prostředí a produkční prostředí
 
-# ✅ Produkce: Povolit pouze vaši konkrétní doménu frontend
-CORS(app, origins=["https://yourdomain.com", "https://www.yourdomain.com"])
+V `allow_origins` použijte adresu, na které frontend skutečně zpřístupňujete. U nasazeného frontendu to znamená jeho HTTPS origin místo `localhost`. CORS není ověřování: nezabrání klientovi, který není prohlížečem, volat vaše API. Tento výukový projekt ponechte soukromý.
 
-# 🔒 Pokročilé: Různé zdroje pro různá prostředí
-if app.debug:  # Režim vývoje
-    CORS(app, origins=["http://localhost:3000", "http://127.0.0.1:3000"])
-else:  # Produkční režim
-    CORS(app, origins=["https://yourdomain.com"])
-```
-  
-**Proč je to důležité**: Ve vývoji je `CORS(app)` jako mít otevřené dveře – pohodlné, ale nezabezpečené. V produkci chcete přesně definovat, které weby mohou vaše API používat.
+#### Běžné scénáře CORS a jejich řešení
 
-#### Běžné scénáře CORS a řešení
+| Scénář | Problém | Řešení |
+|----------|---------|----------|
+| **Lokální vývoj** | Frontend se nemůže spojit s backendem | Přidejte do FastAPI CORSMiddleware |
+| **GitHub Pages + Heroku** | Nasazený frontend se nemůže spojit s API | Přidejte URL svého GitHub Pages do originů CORS |
+| **Vlastní doména** | Chyby CORS v produkčním prostředí | Upravte originy CORS tak, aby odpovídaly vaší doméně |
+| **Mobilní aplikace** | Aplikace se nemůže spojit s webovým API | Přidejte doménu své aplikace nebo opatrně použijte `*` |
 
-| Scénář             | Problém                   | Řešení                             |
-|--------------------|---------------------------|----------------------------------|
-| **Lokální vývoj**   | Frontend nedosáhne backend| Přidat CORSMiddleware do FastAPI |
-| **GitHub Pages + Heroku** | Nasazený frontend nemůže volat API | Přidat URL GitHub Pages do CORS |
-| **Vlastní doména**  | CORS chyby v produkci      | Aktualizovat CORS origins dle domény |
-| **Mobilní aplikace**| Aplikace nemá přístup k webovému API | Přidat doménu aplikace nebo použít `*` opatrně |
-
-**Tip na závěr**: V DevTools v záložce Síť můžete zkontrolovat CORS hlavičky v odpovědích. Hledejte např. `Access-Control-Allow-Origin`.
+**Užitečný tip**: Hlavičky CORS můžete zkontrolovat v nástrojích pro vývojáře svého prohlížeče na kartě Network. V odpovědi hledejte hlavičky jako `Access-Control-Allow-Origin`.
 
 ### Zpracování chyb a validace
 
-Všimněte si, že naše API obsahuje správné zpracování chyb:
+Všimněte si, že naše API správně zpracovává chyby:
 
 ```python
-# Ověřte, že jsme obdrželi zprávu
+# Validate that we received a message
 if not message:
-    return jsonify({"error": "Message field is required"}), 400
+    raise HTTPException(status_code=400, detail="Message cannot be empty")
 ```
-  
-**Klíčové principy validace:**  
-- **Kontroluje** požadovaná pole před zpracováním požadavku  
-- **Vrací** smysluplné chybové zprávy v JSON formátu  
-- **Používá** správné HTTP status kódy (400 pro špatné požadavky)  
-- **Poskytuje** jasnou zpětnou vazbu, která pomůže frontendovým vývojářům s laděním
 
-## Nastavení a spuštění vašeho backendu
+**Základní principy validace:**
+- **Kontroluje** povinná pole před zpracováním požadavků
+- **Vrací** smysluplné chybové zprávy ve formátu JSON
+- **Používá** odpovídající stavové kódy HTTP (400 pro chybné požadavky)
+- **Poskytuje** jasnou zpětnou vazbu, která pomáhá vývojářům frontendu ladit problémy
 
-Nyní, když máme připravenou integraci AI a FastAPI server, pojďme vše spustit. Nastavení zahrnuje instalaci Python závislostí, konfiguraci proměnných prostředí a spuštění vývojového serveru.
+## Nastavení a spuštění backendu
 
-### Nastavení Python prostředí
+Teď, když máme připravenou integraci AI i server FastAPI, pojďme všechno spustit. Nastavení zahrnuje instalaci závislostí Pythonu, konfiguraci proměnných prostředí a spuštění vývojového serveru.
 
-Nastavíme si Python vývojové prostředí. Virtuální prostředí jsou jako Manhattan Project – každý projekt má svůj izolovaný prostor s konkrétními nástroji a závislostmi, aby se vzájemně nerušily.
+### Nastavení prostředí Pythonu
+
+Použijte Python 3.12 nebo novější. Virtuální prostředí odděluje balíčky tohoto projektu od ostatních projektů v Pythonu. V systému macOS nebo Linux:
 
 ```bash
-# Přejděte do vašeho backendového adresáře
-cd backend
+# From the repository root, to run the supplied solution:
+cd 9-chat-project/solution/backend/python
 
-# Vytvořte virtuální prostředí (jako vytvoření čisté místnosti pro váš projekt)
-python -m venv venv
+# Create a virtual environment (like creating a clean room for your project)
+python3 -m venv venv
 
-# Aktivujte ho (Linux/Mac)
+# Activate it (Linux/Mac)
 source ./venv/bin/activate
 
-# Na Windows použijte:
-# venv\Scripts\activate
-
-# Nainstalujte dobré věci
-pip install openai fastapi uvicorn python-dotenv
+python -m pip install openai fastapi uvicorn python-dotenv
 ```
-  
-**Co jsme právě udělali:**  
-- **Vytvořili** vlastní izolovanou bublinu Pythonu, kde můžeme instalovat balíčky bez ovlivnění ostatních projektů  
-- **Aktivovali** ji, aby terminál věděl, že má používat toto specifické prostředí  
-- **Nainstalovali** základní balíčky: OpenAI pro AI magii, FastAPI pro webové API, Uvicorn pro spuštění serveru a python-dotenv pro bezpečné načítání tajemství
 
-**Vysvětlení klíčových závislostí:**  
-- **FastAPI**: Moderní, rychlý webový framework s automatickou dokumentací API  
-- **Uvicorn**: Bleskově rychlý ASGI server pro běh FastAPI aplikací  
-- **OpenAI**: Oficiální knihovna pro GitHub Modely a integraci OpenAI API  
-- **python-dotenv**: Bezpečné načítání proměnných prostředí ze souborů .env
+V systému Windows otevřete PowerShell a použijte:
 
-### Konfigurace prostředí: Jak udržet tajemství v bezpečí
+```powershell
+cd 9-chat-project/solution/backend/python
+py -3 -m venv venv
+.\venv\Scripts\Activate.ps1
+python -m pip install openai fastapi uvicorn python-dotenv
+```
 
-Než spustíme API, pojďme si říct jedno z nejdůležitějších pravidel webového vývoje: jak udržet svoje tajemství skutečně tajemstvími. Proměnné prostředí jsou jako bezpečnostní schránka, ke které má přístup jen vaše aplikace.
+V příkazovém řádku prostředí Command Prompt jej aktivujte pomocí `venv\Scripts\activate.bat`.
+
+**Co jsme právě udělali:**
+- **Vytvořili** jsme vlastní malé prostředí Pythonu, do kterého můžeme instalovat balíčky, aniž bychom ovlivnili cokoli jiného
+- **Aktivovali** jsme ho, aby náš terminál věděl, že má používat právě toto prostředí
+- **Nainstalovali** jsme základní balíčky: OpenAI pro kouzla AI, FastAPI pro naše webové API, Uvicorn pro jeho skutečné spuštění a python-dotenv pro bezpečnou správu tajných údajů
+
+**Vysvětlení hlavních závislostí:**
+- **FastAPI**: moderní a rychlý webový framework s automatickou dokumentací API
+- **Uvicorn**: bleskově rychlý server ASGI, který spouští aplikace FastAPI
+- **OpenAI**: oficiální knihovna OpenAI, která funguje také s poskytovateli kompatibilními s OpenAI, například Microsoft Foundry a Ollama
+- **python-dotenv**: bezpečné načítání proměnných prostředí ze souborů .env
+
+### Konfigurace prostředí: uchovávejte tajné údaje v bezpečí
+
+Než spustíme naše API, musíme probrat jednu z nejdůležitějších lekcí webového vývoje: jak zajistit, aby vaše tajné údaje skutečně zůstaly tajné. Proměnné prostředí jsou jako bezpečný trezor, ke kterému má přístup pouze vaše aplikace.
 
 #### Co jsou proměnné prostředí?
 
-**Představte si proměnné prostředí jako bezpečný trezor** – uložíte do něj cennosti a pouze vy (a vaše aplikace) máte klíč, jak je vyjmout. Místo aby citlivé údaje byly přímo v kódu (který vidí doslova každý), ukládají se bezpečně v prostředí.
+**Představte si proměnné prostředí jako bezpečnostní schránku** – uložíte do ní své cennosti a jen vy (a vaše aplikace) máte klíč k jejich vyzvednutí. Místo abyste citlivé údaje zapisovali přímo do kódu (kde je může vidět doslova kdokoli), bezpečně je uložíte do prostředí.
 
-**Rozdíl je:**
-- **Špatný způsob**: Heslo napsané na lepícím papírku přilepeném na monitoru  
-- **Správný způsob**: Heslo uložené v bezpečném správci hesel, ke kterému máte přístup jen vy
+**V čem je rozdíl:**
+- **Špatný způsob**: Napsat si heslo na samolepicí lístek a nalepit ho na monitor
+- **Správný způsob**: Uložit heslo do zabezpečeného správce hesel, ke kterému máte přístup pouze vy
 
 #### Proč jsou proměnné prostředí důležité
 
 ```python
-# 🚨 NIKDY TO NEDĚLEJTE - API klíč je viditelný pro všechny
+# 🚨 NEVER DO THIS - API key visible to everyone
 client = OpenAI(
-    api_key="ghp_1234567890abcdef...",  # Každý ho může ukrást!
-    base_url="https://models.github.ai/inference"
+    api_key="my-secret-key-1234567890",  # Anyone can steal this!
+    base_url="https://my-resource.services.ai.azure.com/openai/v1/"
 )
 
-# ✅ DĚLEJTE TO TAKTO - API klíč je ukládán bezpečně
+# ✅ DO THIS - API key stored securely
 client = OpenAI(
-    api_key=os.environ["GITHUB_TOKEN"],  # Přístup má jen vaše aplikace
-    base_url="https://models.github.ai/inference"
+    api_key=os.environ["LLM_API_KEY"],  # Only your app can access this
+    base_url=os.environ["LLM_BASE_URL"]
 )
 ```
-  
-**Co se stane, když máte tajemství napevno vložená v kódu:**  
-1. **Vystavení v verzovacím systému**: Každý s přístupem ke Git repozitáři vidí váš API klíč  
-2. **Veřejné repozitáře**: Když to nahrajete na GitHub, váš klíč je viditelný celému internetu  
-3. **Sdílení v týmu**: Další vývojáři projektu získají přístup k vašemu osobnímu API klíči  
-4. **Bezpečnostní rizika**: Pokud někdo ukradne váš API klíč, může vyčerpat vaše AI kredity
 
-#### Vytvoření vašeho konfiguračního souboru .env
+**Co se stane, když tajné údaje zapíšete napevno do kódu:**
+1. **Odhalení ve správě verzí**: Každý, kdo má přístup k vašemu repozitáři Git, uvidí váš API klíč
+2. **Veřejné repozitáře**: Pokud kód nahrajete na GitHub, váš klíč uvidí celý internet
+3. **Sdílení v týmu**: Ostatní vývojáři pracující na vašem projektu získají přístup k vašemu osobnímu API klíči
+4. **Narušení bezpečnosti**: Pokud vám někdo ukradne API klíč, může využívat vaše kredity pro AI
 
-V backendovém adresáři vytvořte soubor `.env`. Tento soubor lokalně ukládá vaše tajemství:
+#### Nastavení souboru prostředí
+
+Vytvořte soubor `.env` v adresáři backendu. Tento soubor ukládá vaše tajné údaje lokálně:
 
 ```bash
-# Soubor .env - Tento by NEMĚL být nikdy přidán do Git
-GITHUB_TOKEN=your_github_personal_access_token_here
-FASTAPI_DEBUG=True
-ENVIRONMENT=development
+# .env file - This should NEVER be committed to Git
+LLM_BASE_URL=https://<your-resource-name>.services.ai.azure.com/openai/v1/
+LLM_API_KEY=your_api_key_here
+LLM_MODEL=gpt-5-mini
 ```
-  
-**Jak funguje soubor .env:**  
-- **Jedno tajemství na řádek** v podobě `KEY=value`  
-- **Bez mezer** okolo rovnítka  
-- **Nemusíte používat uvozovky** kolem hodnot (většinou)  
+
+Používáte Ollama? Pro tři řádky použijte hodnoty Ollama z části [Výběr poskytovatele modelu AI](#choosing-an-ai-model-provider) namísto uvedených `LLM_` řádků.
+
+**Jak funguje soubor .env:**
+- **Jeden tajný údaj na řádek** ve formátu `KEY=value` bez dalších údajů na řádku
+- **Žádné mezery** kolem znaménka rovná se
+- **Žádné uvozovky** kolem hodnot nejsou potřeba (obvykle)
 - **Komentáře** začínají znakem `#`
 
-#### Vytvoření osobního přístupového tokenu pro GitHub
+#### Kde najít API klíč
 
-Váš GitHub token je jako speciální heslo, které dává aplikaci oprávnění používat GitHub AI služby:
+Váš API klíč je jako speciální heslo, které vaší aplikaci umožňuje používat modely AI vašeho poskytovatele:
 
-**Postup vytvoření tokenu:**  
-1. **Přejděte na GitHub Nastavení** → Developer settings → Personal access tokens → Tokens (classic)  
-2. **Klikněte na "Generate new token (classic)"**  
-3. **Nastavte expiraci** (30 dní pro testování, delší pro produkci)  
-4. **Vyberte oprávnění**: Zaškrtněte „repo“ a další potřebná práva  
-5. **Vygenerujte token** a okamžitě ho zkopírujte (už ho jednou neuvidíte!)  
-6. **Vložte ho do souboru .env**
+- **Microsoft Foundry**: zkopírujte klíč ze stránky **Overview** vašeho projektu (viz [Možnost 1: Microsoft Foundry](#option-1-microsoft-foundry)) a vložte jej do souboru `.env` . Zacházejte s ním jako s heslem a nikdy ho nesdílejte.
+- **Ollama**: běží na vašem počítači a klíče nekontroluje, takže funguje libovolná hodnota, například `ollama` .
 
-```bash
-# Příklad toho, jak váš token vypadá (tohle je falešné!)
-GITHUB_TOKEN=ghp_1A2B3C4D5E6F7G8H9I0J1K2L3M4N5O6P7Q8R
-```
-  
 #### Načítání proměnných prostředí v Pythonu
 
 ```python
 import os
 from dotenv import load_dotenv
+from openai import OpenAI
 
-# Načíst proměnné prostředí ze souboru .env
+# Load environment variables from .env file
 load_dotenv()
 
-# Nyní k nim můžete bezpečně přistupovat
-api_key = os.environ.get("GITHUB_TOKEN")
+# Now you can access them securely
+api_key = os.environ.get("LLM_API_KEY")
 if not api_key:
-    raise ValueError("GITHUB_TOKEN not found in environment variables!")
+    raise ValueError("LLM_API_KEY not found in environment variables!")
 
 client = OpenAI(
     api_key=api_key,
-    base_url="https://models.github.ai/inference"
+    base_url=os.environ["LLM_BASE_URL"]
 )
 ```
-  
-**Co tento kód dělá:**  
-- **Načte** váš `.env` soubor a zpřístupní proměnné Pythonu  
-- **Kontroluje**, zda je token dostupný (dobrá praxe pro ošetření chyb)  
-- **Vyhodí** jasnou chybu, pokud token chybí  
-- **Používá** token bezpečně, aniž by ho vystavoval v kódu
 
-#### Bezpečnost Git: Soubor .gitignore
+**Co tento kód dělá:**
+- **Načte** váš soubor .env a zpřístupní jeho proměnné Pythonu
+- **Zkontroluje** zda požadovaný klíč existuje (správné ošetření chyb!)
+- **Vyvolá** srozumitelnou chybu, pokud klíč chybí
+- **Použije** klíč bezpečně, aniž by jej odhalil v kódu
 
-Soubor `.gitignore` říká Gitu, které soubory nikdy nesledovat nebo nahrávat:
+#### Zabezpečení Gitu: soubor .gitignore
+
+Soubor `.gitignore` říká Gitu, které soubory nikdy nesledovat ani nenahrávat:
 
 ```bash
-# .gitignore - Přidejte tyto řádky
+# .gitignore - Add these lines
 .env
 *.env
 .env.local
@@ -1003,55 +1013,56 @@ __pycache__/
 venv/
 .vscode/
 ```
-  
-**Proč je to klíčové**: Jakmile přidáte `.env` do `.gitignore`, Git tento soubor ignoruje a vyhnete se tak nechtěnému nahrání tajemství na GitHub.
 
-#### Různá prostředí, různá tajemství
+**Proč je to zásadní**: Jakmile přidáte `.env` do souboru `.gitignore`, Git bude váš soubor prostředí ignorovat a zabrání vám tak v nechtěném nahrání tajných údajů na GitHub.
 
-Profesionální aplikace používají různé API klíče pro různá prostředí:
+#### Různá prostředí, různé tajné údaje
+
+Profesionální aplikace používají pro různá prostředí různé API klíče:
 
 ```bash
-# .env.vyvoj
-GITHUB_TOKEN=your_development_token
+# .env.development
+LLM_API_KEY=your_development_key
 DEBUG=True
 
-# .env.produkce
-GITHUB_TOKEN=your_production_token
+# .env.production  
+LLM_API_KEY=your_production_key
 DEBUG=False
 ```
-  
-**Proč je to důležité**: Nechcete, aby vaše testování ovlivnilo kvótu AI v produkci a chcete mít různou úroveň zabezpečení podle prostředí.
 
-### Spuštění vývojového serveru: Oživení vašeho FastAPI
-Teď přichází vzrušující okamžik – spuštění vašeho FastAPI vývojového serveru a sledování, jak vaše AI integrace ožívá! FastAPI používá Uvicorn, bleskurychlý ASGI server, který je speciálně navržen pro asynchronní Python aplikace.
+**Proč na tom záleží**: Nechcete, aby vaše vývojové experimenty ovlivňovaly produkční kvótu pro používání AI, a pro různá prostředí potřebujete různé úrovně zabezpečení.
 
-#### Pochopení procesu spuštění FastAPI serveru
+### Spuštění vývojového serveru: Oživte své FastAPI
+
+Teď přichází vzrušující okamžik – spuštění vývojového serveru FastAPI a oživení vaší integrace AI! FastAPI používá Uvicorn, bleskově rychlý server ASGI navržený speciálně pro asynchronní aplikace v Pythonu.
+
+#### Jak probíhá spuštění serveru FastAPI
 
 ```bash
-# Metoda 1: Přímé spuštění Pythonu (zahrnuje automatické znovunačtení)
+# Method 1: Direct Python execution (includes auto-reload)
 python api.py
 
-# Metoda 2: Použití Uvicorn přímo (více kontroly)
+# Method 2: Using Uvicorn directly (more control)
 uvicorn api:app --host 0.0.0.0 --port 5000 --reload
 ```
 
-Když spustíte tento příkaz, děje se za scénou následující:
+Když spustíte tento příkaz, na pozadí se stane následující:
 
-**1. Python načte vaši FastAPI aplikaci**:
+**1. Python načte vaši aplikaci FastAPI**:
 - Importuje všechny požadované knihovny (FastAPI, Pydantic, OpenAI atd.)
-- Načte proměnné prostředí z vašeho souboru `.env`
-- Vytvoří instanci FastAPI aplikace s automatickou dokumentací
+- Načte proměnné prostředí ze souboru `.env` .
+- Vytvoří instanci aplikace FastAPI s automatickou dokumentací
 
-**2. Uvicorn konfiguruje ASGI server**:
-- Naváže spojení na portu 5000 s asynchronními schopnostmi zpracování požadavků
+**2. Uvicorn nakonfiguruje server ASGI**:
+- Naváže se na port 5000 a umožní asynchronní zpracování požadavků
 - Nastaví směrování požadavků s automatickou validací
-- Povolení hot reload pro vývoj (restartuje při změně souborů)
-- Generuje interaktivní API dokumentaci
+- Zapne automatické opětovné načítání pro vývoj (při změnách souborů se restartuje)
+- Vygeneruje interaktivní dokumentaci API
 
 **3. Server začne naslouchat**:
-- Ve vašem terminálu se zobrazí: `INFO: Uvicorn running on http://0.0.0.0:5000`
-- Server dokáže obsluhovat více současných AI požadavků
-- Vaše API je připravené s automatickou dokumentací na `http://localhost:5000/docs`
+- V terminálu uvidíte: `INFO: Uvicorn running on http://0.0.0.0:5000`
+- Server dokáže zpracovávat více souběžných požadavků na AI
+- Vaše API je připravené a automatická dokumentace je dostupná na adrese `http://localhost:5000/docs`
 
 #### Co byste měli vidět, když vše funguje
 
@@ -1065,46 +1076,45 @@ INFO:     Waiting for application startup.
 INFO:     Application startup complete.
 ```
 
-**Pochopení výstupu FastAPI:**
-- **Will watch for changes**: Automatické přenačítání povoleno pro vývoj
-- **Uvicorn running**: Vysokovýkonný ASGI server je aktivní
-- **Started reloader process**: Sledovač souborů pro automatické restarty
-- **Application startup complete**: FastAPI aplikace úspěšně inicializována
-- **Interactive docs available**: Navštivte `/docs` pro automatickou API dokumentaci
+**Jak rozumět výstupu FastAPI:**
+- **Will watch for changes**: Automatické opětovné načítání je pro vývoj zapnuté
+- **Uvicorn running**: Výkonný server ASGI je aktivní
+- **Started reloader process**: Sledování souborů pro automatické restarty
+- **Application startup complete**: Aplikace FastAPI byla úspěšně inicializována
+- **Interaktivní dokumentace je dostupná**: Navštivte `/docs` pro automaticky generovanou dokumentaci API
 
-#### Testování vašeho FastAPI: Více výkonných metod
+#### Testování FastAPI: několik účinných přístupů
 
-FastAPI nabízí několik pohodlných způsobů, jak otestovat vaše API, včetně automatické interaktivní dokumentace:
+FastAPI nabízí několik pohodlných způsobů testování API, včetně automatické interaktivní dokumentace:
 
-**Metoda 1: Interaktivní API dokumentace (doporučeno)**
+**Metoda 1: Interaktivní dokumentace API (Doporučeno)**
 1. Otevřete prohlížeč a přejděte na `http://localhost:5000/docs`
-2. Uvidíte Swagger UI se všemi zdokumentovanými endpointy
-3. Klikněte na `/hello` → "Try it out" → Zadejte testovací zprávu → "Execute"
-4. Odpověď uvidíte přímo v prohlížeči s odpovídajícím formátováním
+2. Uvidíte Swagger UI s dokumentací všech endpointů
+3. Klikněte na `/hello` → „Try it out“ → zadejte testovací zprávu → „Execute“
+4. Odpověď se správným formátováním uvidíte přímo v prohlížeči
 
 **Metoda 2: Základní test v prohlížeči**
-1. Přejděte na `http://localhost:5000` pro kořenový endpoint
+1. Přejděte na `http://localhost:5000` pro přístup ke kořenovému endpointu
 2. Přejděte na `http://localhost:5000/health` pro kontrolu stavu serveru
-3. Tím potvrdíte, že váš FastAPI server správně běží
+3. Tím ověříte, že váš server FastAPI správně běží
 
-**Metoda 2: Test z příkazové řádky (pokročilé)**
+**Metoda 3: Test z příkazového řádku (Pokročilé)**
 ```bash
-# Test s curl (pokud je dostupný)
+# Test with curl (if available)
 curl -X POST http://localhost:5000/hello \
   -H "Content-Type: application/json" \
   -d '{"message": "Hello AI!"}'
 
-# Očekávaná odpověď:
-# {"response": "Ahoj! Jsem váš AI asistent. Jak vám mohu dnes pomoci?"}
+# Expected response:
+# {"response": "Hello! I'm your AI assistant. How can I help you today?"}
 ```
 
-**Metoda 3: Python testovací skript**
+**Metoda 4: Testovací skript v Pythonu** (nejprve nainstalujte `requests` do svého virtuálního prostředí)
 ```python
-# test_api.py - Vytvořte tento soubor pro testování vaší API
+# test_api.py - Create this file to test your API
 import requests
-import json
 
-# Otestujte API endpoint
+# Test the API endpoint
 url = "http://localhost:5000/hello"
 data = {"message": "Tell me a joke about programming"}
 
@@ -1116,125 +1126,76 @@ else:
     print("Error:", response.status_code, response.text)
 ```
 
-#### Řešení běžných problémů při startu
+#### Řešení běžných problémů při spuštění
 
-| Chybová zpráva | Co to znamená | Jak to opravit |
+| Chybová zpráva | Co znamená | Jak ji opravit |
 |---------------|---------------|------------|
-| `ModuleNotFoundError: No module named 'fastapi'` | FastAPI není nainstalováno | Spusťte `pip install fastapi uvicorn` ve vašem virtuálním prostředí |
-| `ModuleNotFoundError: No module named 'uvicorn'` | ASGI server není nainstalován | Spusťte `pip install uvicorn` ve vašem virtuálním prostředí |
-| `KeyError: 'GITHUB_TOKEN'` | Proměnná prostředí nenalezena | Zkontrolujte váš `.env` soubor a volání `load_dotenv()` |
-| `Address already in use` | Port 5000 je obsazen | Ukončete jiné procesy používající port 5000 nebo změňte port |
-| `ValidationError` | Data požadavku neodpovídají Pydantic modelu | Zkontrolujte, zda formát požadavku odpovídá očekávanému schématu |
-| `HTTPException 422` | Nezpracovatelná entita | Validace požadavku selhala, zkontrolujte `/docs` pro správný formát |
-| `OpenAI API error` | Selhání autentizace AI služby | Ověřte, zda je váš GitHub token správný a má příslušná oprávnění |
+| `ModuleNotFoundError: No module named 'fastapi'` | FastAPI není nainstalováno | Spusťte `pip install fastapi uvicorn` ve svém virtuálním prostředí |
+| `ModuleNotFoundError: No module named 'uvicorn'` | Server ASGI není nainstalován | Spusťte `pip install uvicorn` ve svém virtuálním prostředí |
+| `OSError: Missing environment variable(s): LLM_API_KEY` | Proměnná prostředí nebyla nalezena | Zkontrolujte, zda váš soubor `.env` obsahuje `LLM_BASE_URL`, `LLM_API_KEY` a `LLM_MODEL`a zda je ve stejné složce jako `api.py` |
+| `Address already in use` | Port 5000 je obsazený | Ukončete ostatní procesy používající port 5000 nebo změňte port |
+| `ValidationError` | Data požadavku neodpovídají modelu Pydantic | Zkontrolujte, zda formát požadavku odpovídá očekávanému schématu |
+| `HTTPException 422` | Nezpracovatelná entita | Validace požadavku selhala, zkontrolujte správný formát v `/docs` . |
+| `OpenAI API error` | Ověření u služby AI selhalo | Zkontrolujte, zda `LLM_BASE_URL`, `LLM_API_KEY` a `LLM_MODEL` odpovídají vašemu poskytovateli (pro Microsoft Foundry je `LLM_MODEL` název vašeho nasazení) |
 
-#### Nejlepší postupy pro vývoj
+#### Osvědčené postupy při vývoji
 
-**Hot Reloading**: FastAPI s Uvicorn poskytuje automatické přenačítání při ukládání změn do Python souborů. To znamená, že můžete upravovat kód a okamžitě testovat bez nutnosti manuálního restartu.
+**Automatické opětovné načítání**: FastAPI s Uvicornem umožňuje automatické opětovné načtení při uložení změn v souborech Pythonu. Kód tak můžete upravovat a okamžitě testovat bez ručního restartování.
 
 ```python
-# Explicitně povolit horké načítání
+# Enable hot reloading explicitly
 if __name__ == "__main__":
-    app.run(host="0.0.0.0", port=5000, debug=True)  # debug=True povoluje horké načítání
+    import uvicorn
+    uvicorn.run("api:app", host="127.0.0.1", port=5000, reload=True)
 ```
 
-**Logging pro vývoj**: Přidejte logování, abyste pochopili, co se děje:
+**Protokolování při vývoji**: Chcete-li zjistit, ke kterému kroku se dostáváte, přidejte záznam do protokolu uvnitř existující obslužné funkce `/hello` . Zaznamenejte událost, nikoli něčí zprávu, odpověď modelu nebo API klíč.
 
 ```python
-import logging
-
-# Nastavit protokolování
-logging.basicConfig(level=logging.INFO)
-logger = logging.getLogger(__name__)
-
-@app.route("/hello", methods=["POST"])
-def hello():
-    data = request.get_json()
-    message = data.get("message", "")
-    
-    logger.info(f"Received message: {message}")
-    
-    if not message:
-        logger.warning("Empty message received")
-        return jsonify({"error": "Message field is required"}), 400
-    
-    try:
-        response = call_llm(message, "You are a helpful and friendly assistant.")
-        logger.info(f"AI response generated successfully")
-        return jsonify({"response": response})
-    except Exception as e:
-        logger.error(f"AI API error: {str(e)}")
-        return jsonify({"error": "AI service temporarily unavailable"}), 500
+logger.info("Chat request validated")
 ```
 
-**Proč logování pomáhá**: Během vývoje přesně vidíte, jaké požadavky přicházejí, jak AI odpovídá a kde se vyskytují chyby. To výrazně urychluje debugování.
+### Konfigurace pro GitHub Codespaces: Snadný vývoj v cloudu
 
-### Konfigurace pro GitHub Codespaces: Cloudový vývoj snadno
+GitHub Codespaces je jako výkonný vývojový počítač v cloudu, ke kterému máte přístup z libovolného prohlížeče. Pokud pracujete v Codespaces, je třeba provést několik dalších kroků, aby byl backend přístupný frontendu.
 
-GitHub Codespaces je jako mít výkonný vývojový počítač v cloudu, ke kterému máte přístup z jakéhokoliv prohlížeče. Pokud pracujete v Codespaces, je potřeba udělat pár dalších kroků, aby byl váš backend přístupný z frontendu.
+#### Jak funguje síť v Codespaces
 
-#### Pochopení síťování v Codespaces
-
-V lokálním vývojovém prostředí vše běží na stejném počítači:
+V místním vývojovém prostředí běží vše na stejném počítači:
 - Backend: `http://localhost:5000`
 - Frontend: `http://localhost:3000` (nebo file://)
 
-V Codespaces běží vaše vývojové prostředí na serverech GitHubu, takže "localhost" znamená něco jiného. GitHub automaticky vytváří veřejné URL pro vaše služby, ale musíte je správně nakonfigurovat.
+V Codespaces běží servery na vzdáleném počítači, zatímco prohlížeč běží na vašem počítači. Obě strany propojuje soukromé přesměrování portů. Viditelnost portu ponechte nastavenou na **Private**: tento příklad nemá na backendu přihlašování ani limit útraty.
 
 #### Konfigurace Codespaces krok za krokem
 
-**1. Spusťte svůj backend server**:
+**1. Spusťte oba servery uvnitř codespace.** Nejprve postupujte podle návodu na [nastavení backendu](./solution/backend/python/README.md) . V jeho složce s aktivním virtuálním prostředím spusťte:
 ```bash
-cd backend
 python api.py
 ```
 
-Uvidíte známou zprávu o spuštění FastAPI/Uvicorn, ale běží to uvnitř Codespace prostředí.
+Ve druhém terminálu codespace spusťte [frontend](./solution/frontend/README.md) na portu 3000.
 
-**2. Nastavte viditelnost portu**:
-- Najděte záložku "Ports" ve spodním panelu VS Code
-- Najděte port 5000 v seznamu
-- Klikněte pravým tlačítkem na port 5000
-- Vyberte "Port Visibility" → "Public"
+**2. Připojte se ze svého počítače.** V terminálu **na svém počítači**, se přihlaste do GitHub CLI (`gh auth login`)a poté spusťte následující příkaz. Pokud budete vyzváni, vyberte stejný codespace a nechte příkaz běžet:
 
-**Proč jej zpřístupnit veřejně?** Ve výchozím nastavení jsou porty v Codespaces soukromé (přístupné jen vám). Umožněním veřejného přístupu váš frontend (běžící v prohlížeči) může komunikovat s backendem.
-
-**3. Získejte své veřejné URL**:
-Po zpřístupnění portu uvidíte URL jako:
-```
-https://your-codespace-name-5000.app.github.dev
+```bash
+gh codespace ports forward 5000:5000 3000:3000
 ```
 
-**4. Aktualizujte konfiguraci frontendu**:
-```javascript
-// Ve vašem frontendovém souboru app.js aktualizujte BASE_URL:
-this.BASE_URL = "https://your-codespace-name-5000.app.github.dev";
-```
+Příkaz [forward](https://cli.github.com/manual/gh_codespace_ports_forward) se ve výchozím nastavení naváže na loopback. Otevřete `http://localhost:3000` na svém počítači. Frontend může používat svou stávající adresu backendu `http://localhost:5000` bez zveřejnění kteréhokoli portu.
 
-#### Pochopení Codespace URL
-
-URL v Codespaces mají předvídatelný vzor:
-```
-https://[codespace-name]-[port].app.github.dev
-```
-
-**Vysvětlení:**
-- `codespace-name`: unikátní identifikátor vašeho Codespace (obvykle obsahuje vaše uživatelské jméno)
-- `port`: číslo portu, na kterém vaše služba běží (5000 pro naši FastAPI aplikaci)
-- `app.github.dev`: doména GitHubu pro Codespace aplikace
-
-#### Testování nastavení Codespaces
+#### Testování nastavení codespace
 
 **1. Otestujte backend přímo**:
-Otevřete své veřejné URL v nové záložce prohlížeče. Měli byste vidět:
-```
-Welcome to the AI Chat API. Send POST requests to /hello with JSON payload containing 'message' field.
+Otevřete `http://localhost:5000/health` na nové kartě prohlížeče. Měli byste vidět:
+```json
+{"status":"healthy","service":"ai-chat-api"}
 ```
 
-**2. Testujte s nástroji pro vývojáře v prohlížeči**:
+**2. Otestujte pomocí vývojářských nástrojů prohlížeče**:
 ```javascript
-// Otevřete konzoli prohlížeče a otestujte své API
-fetch('https://your-codespace-name-5000.app.github.dev/hello', {
+// Open browser console and test your API
+fetch('http://localhost:5000/hello', {
   method: 'POST',
   headers: {'Content-Type': 'application/json'},
   body: JSON.stringify({message: 'Hello from Codespaces!'})
@@ -1243,64 +1204,63 @@ fetch('https://your-codespace-name-5000.app.github.dev/hello', {
 .then(data => console.log(data));
 ```
 
-#### Codespaces vs Lokální vývoj
+#### Codespaces a místní vývoj
 
-| Aspekt | Lokální vývoj | GitHub Codespaces |
-|--------|--------------|-------------------|
-| **Čas na nastavení** | Delší (instalace Pythonu, závislostí) | Okamžitý (přednastavené prostředí) |
-| **Přístupová URL** | `http://localhost:5000` | `https://xyz-5000.app.github.dev` |
-| **Nastavení portu** | Automatické | Manuální (zpřístupnit porty) |
-| **Perzistence souborů** | Lokální počítač | GitHub repository |
-| **Spolupráce** | Obtížné sdílet prostředí | Snadné sdílení odkazu na Codespace |
-| **Závislost na internetu** | Pouze pro AI API volání | Nutná pro vše |
+| Hledisko | Místní vývoj | GitHub Codespaces |
+|--------|-------------------|-------------------|
+| **Závislosti** | Instalace ve virtuálním prostředí | Instalace ve virtuálním prostředí uvnitř codespace |
+| **Adresa backendu v prohlížeči** | `http://localhost:5000` | `http://localhost:5000` při spuštěném soukromém přesměrování |
+| **Kde jsou uloženy úpravy** | Váš místní pracovní adresář | Codespace, dokud je neuložíte do commitu a neodešlete |
+| **Závislost na internetu** | Pouze pro volání API služby AI | Je nutný pro vše |
 
-#### Tipy pro vývoj v Codespaces
+#### Tipy pro vývoj v codespace
 
 **Proměnné prostředí v Codespaces**:
-Váš `.env` soubor funguje stejně v Codespaces, ale můžete proměnné prostředí nastavit také přímo v Codespace:
+Soubor `.env` funguje v Codespaces stejně, ale proměnné prostředí můžete nastavit také přímo v codespace:
 
 ```bash
-# Nastavit proměnnou prostředí pro aktuální relaci
-export GITHUB_TOKEN="your_token_here"
+# Set environment variables for the current session
+export LLM_BASE_URL="https://<your-resource-name>.services.ai.azure.com/openai/v1/"
+export LLM_API_KEY="your_api_key_here"
+export LLM_MODEL="gpt-5-mini"
 
-# Nebo přidat do vašeho .bashrc pro trvalost
-echo 'export GITHUB_TOKEN="your_token_here"' >> ~/.bashrc
 ```
 
 **Správa portů**:
 - Codespaces automaticky rozpozná, když vaše aplikace začne naslouchat na portu
-- Můžete současně přeposílat více portů (užitečné, pokud přidáte databázi)
-- Porty zůstávají přístupné, dokud váš Codespace běží
+- Můžete přesměrovat více portů současně (užitečné, pokud později přidáte databázi)
+- Porty zůstávají přístupné, dokud váš codespace běží
 
-**Vývojový pracovní postup**:
+**Pracovní postup při vývoji**:
 1. Provádějte změny kódu ve VS Code
-2. FastAPI se automaticky přenačítá (díky Uvicorn reload módu)
-3. Ihned testujte změny přes veřejné URL
-4. Commitujte a pushujte, až jste připraveni
+2. FastAPI se automaticky znovu načte (díky režimu opětovného načítání v Uvicornu)
+3. Testujte změny přes soukromý místní port
+4. Až budete připraveni, vytvořte commit a odešlete jej
 
-> 💡 **Užitečný tip**: Při vývoji si přidejte záložku na backend URL Codespace. Jelikož názvy Codespace jsou stabilní, URL se nebude měnit, pokud používáte stejný Codespace.
+Po dokončení zastavte přesměrování pomocí Ctrl+C v místním terminálu.
 
-## Vytvoření chatovacího rozhraní frontendu: Kde se potkávají lidé a AI
+## Vytvoření chatového rozhraní frontendu: Kde se lidé setkávají s AI
 
-Teď vybudujeme uživatelské rozhraní – tu část, která určuje, jak lidé komunikují s vaším AI asistentem. Stejně jako design původního rozhraní iPhonu, zaměřujeme se na to, aby složitá technologie působila intuitivně a přirozeně.
+Nyní vytvoříme uživatelské rozhraní – část, která určuje, jak lidé komunikují s vaším AI asistentem. Podobně jako při návrhu rozhraní původního iPhonu se zaměříme na to, aby se složitá technologie používala intuitivně a přirozeně.
 
-### Pochopení moderní frontend architektury
+### Jak funguje moderní architektura frontendu
 
-Naše chatovací rozhraní bude to, co nazýváme „Single Page Application“ nebo SPA. Místo staromódního přístupu, kdy každé kliknutí načítá novou stránku, naše aplikace se aktualizuje plynule a okamžitě:
+Naše chatové rozhraní bude takzvaná jednostránková aplikace neboli SPA. Na rozdíl od staršího přístupu, kdy každé kliknutí načte novou stránku, se naše aplikace aktualizuje plynule a okamžitě:
 
-**Staré weby**: Jako čtení fyzické knihy – listujete po úplně nových stránkách  
-**Naše chatovací aplikace**: Jako používání telefonu – všechno plyne a aktualizuje se bez přerušení
+**Starší weby**: Jako čtení tištěné knihy – obracíte zcela nové stránky
+**Naše chatová aplikace**: Jako používání telefonu – vše plynule navazuje a aktualizuje se
 
 ```mermaid
 graph TD
-    A[Uživatel napíše zprávu] --> B[JavaScript zachytí vstup]
-    B --> C[Ověření a formátování dat]
-    C --> D[Odeslat na backendové API]
-    D --> E[Zobrazit stav načítání]
-    E --> F[Obdržet odpověď AI]
-    F --> G[Aktualizovat rozhraní chatu]
-    G --> H[Připraveno na další zprávu]
-```  
+    A[User Types Message] --> B[JavaScript Captures Input]
+    B --> C[Validate & Format Data]
+    C --> D[Send to Backend API]
+    D --> E[Display Loading State]
+    E --> F[Receive AI Response]
+    F --> G[Update Chat Interface]
+    G --> H[Ready for Next Message]
+```
+
 ```mermaid
 classDiagram
     class ChatApp {
@@ -1321,45 +1281,46 @@ classDiagram
         +setLoading(isLoading)
     }
     
-    ChatApp --> DOM : manipuluje
-    ChatApp --> FastAPI : odesílá požadavky
-```  
-### Tři pilíře frontend vývoje
+    ChatApp --> DOM : manipulates
+    ChatApp --> FastAPI : sends requests
+```
 
-Každá frontend aplikace – od jednoduchých webů až po složité aplikace jako Discord nebo Slack – stojí na třech základních technologiích. Představte si je jako základ všeho, co vidíte a s čím interagujete na webu:
+### Tři pilíře vývoje frontendu
 
-**HTML (Struktura)**: To je váš základ  
-- Určuje, jaké prvky existují (tlačítka, textová pole, kontejnery)  
-- Dává obsahu význam (tohle je nadpis, tohle je formulář atd.)  
+Každá frontendová aplikace – od jednoduchých webů po složité aplikace jako Discord nebo Slack – stojí na třech základních technologiích. Představte si je jako základ všeho, co na webu vidíte a s čím pracujete:
+
+**HTML (Struktura)**: To jsou vaše základy
+- Určuje, jaké prvky existují (tlačítka, textová pole, kontejnery)
+- Dává obsahu význam (toto je nadpis, toto je formulář atd.)
 - Vytváří základní strukturu, na které vše ostatní staví
 
-**CSS (Prezentace)**: To je váš interiérový designér  
-- Dělá všechno krásným (barvy, fonty, rozvržení)  
-- Zpracovává různé velikosti obrazovek (mobil, notebook, tablet)  
+**CSS (Vzhled)**: To je váš interiérový designér
+- Díky němu vše krásně vypadá (barvy, písma, rozvržení)
+- Přizpůsobuje zobrazení různým velikostem obrazovek (telefon, notebook nebo tablet)
 - Vytváří plynulé animace a vizuální zpětnou vazbu
 
-**JavaScript (Chování)**: To je váš mozek  
-- Reaguje na uživatelské akce (kliknutí, psaní, rolování)  
-- Komunikuje s backendem a aktualizuje stránku  
-- Dělá vše interaktivním a dynamickým
+**JavaScript (Chování)**: To je váš mozek
+- Reaguje na činnosti uživatelů (klikání, psaní, posouvání stránky)
+- Komunikuje s backendem a aktualizuje stránku
+- Díky němu je vše interaktivní a dynamické
 
-**Představte si to jako architektonický návrh:**  
-- **HTML**: Stavební plán (definice prostor a vztahů)  
-- **CSS**: Estetický a environmentální design (vizuální styl a uživatelský zážitek)  
-- **JavaScript**: Mechanické systémy (funkčnost a interaktivita)
+**Představte si to jako architektonický návrh:**
+- **HTML**: Stavební plán (vymezení prostor a vztahů)
+- **CSS**: Estetický návrh a návrh prostředí (vizuální styl a uživatelský zážitek)
+- **JavaScript**: Technické systémy (funkčnost a interaktivita)
 
-### Proč záleží na moderní architektuře JavaScriptu
+### Proč je důležitá moderní architektura JavaScriptu
 
-Naše chatovací aplikace bude používat moderní JavaScriptové vzory, které uvidíte i v profesionálních aplikacích. Pochopení těchto konceptů vám pomůže růst jako vývojáři:
+Naše chatová aplikace bude používat moderní postupy JavaScriptu, se kterými se setkáte v profesionálních aplikacích. Porozumění těmto konceptům vám pomůže v dalším vývojářském růstu:
 
-**Architektura založená na třídách**: Organizujeme náš kód do tříd, což je jako vytváření plánů pro objekty  
-**Async/Await**: Moderní způsob, jak řešit operace, které trvají déle (např. API volání)  
-**Programování řízené událostmi**: Aplikace reaguje na uživatelské akce (kliknutí, stisky kláves), místo aby běžela v nekonečné smyčce  
-**Manipulace s DOM**: Dynamicky aktualizuje obsah webové stránky na základě interakcí uživatele a odpovědí API
+**Architektura založená na třídách**: Kód uspořádáme do tříd, což je jako vytváření plánů pro objekty
+**Async/Await**: Moderní způsob práce s operacemi, které nějakou dobu trvají (například volání API)
+**Programování řízené událostmi**: Naše aplikace reaguje na akce uživatelů (kliknutí, stisknutí kláves) namísto běhu ve smyčce
+**Manipulace s DOM**: Dynamická aktualizace obsahu webové stránky na základě interakcí uživatelů a odpovědí API
 
 ### Nastavení struktury projektu
 
-Vytvořte složku frontend s touto uspořádanou strukturou:
+Vytvořte adresář frontendu s touto uspořádanou strukturou:
 
 ```text
 frontend/
@@ -1368,18 +1329,18 @@ frontend/
 └── styles.css      # Visual styling
 ```
 
-**Pochopení architektury:**  
-- **Odděluje** starosti mezi strukturou (HTML), chováním (JavaScript) a prezentací (CSS)  
-- **Udržuje** jednoduchou strukturu souborů, která se snadno naviguje a upravuje  
-- **Následuje** nejlepší webové vývojové praktiky pro organizaci a udržovatelnost
+**Porozumění architektuře:**
+- **Odděluje** jednotlivé oblasti: strukturu (HTML), chování (JavaScript) a prezentaci (CSS)
+- **Udržuje** jednoduchou strukturu souborů, ve které se snadno orientuje a kterou lze snadno upravovat
+- **Dodržuje** osvědčené postupy vývoje webu pro organizaci a snadnou údržbu
 
-### Budování HTML základu: Semantická struktura pro přístupnost
+### Vytvoření základu HTML: sémantická struktura pro přístupnost
 
-Začneme strukturou HTML. Moderní webový vývoj klade důraz na „semantické HTML“ – používaní HTML prvků, které jasně popisují svůj účel, ne jen vzhled. To dělá vaši aplikaci přístupnou pro čtečky obrazovky, vyhledávače a další nástroje.
+Začněme strukturou HTML. Moderní vývoj webu klade důraz na „sémantické HTML“ – používání prvků HTML, které jasně popisují svůj účel, nejen vzhled. Díky tomu je vaše aplikace přístupná čtečkám obrazovky, vyhledávačům a dalším nástrojům.
 
-**Proč je semantické HTML důležité**: Představte si, že popisujete svou chatovací aplikaci někomu po telefonu. Řeknete „je tam hlavička s titulkem, hlavní oblast, kde jsou konverzace, a formulář dole pro psaní zpráv.“ Semantické HTML používá prvky, které odpovídají tomuto přirozenému popisu.
+**Proč je sémantické HTML důležité**: Představte si, že někomu po telefonu popisujete svou chatovací aplikaci. Řekli byste: „Je tam záhlaví s názvem, hlavní oblast, kde se zobrazují konverzace, a dole formulář pro psaní zpráv.“ Sémantické HTML používá prvky odpovídající tomuto přirozenému popisu.
 
-Vytvořte `index.html` s touto promyšleně strukturovanou značkovací strukturou:
+Vytvořte `index.html` s touto promyšleně strukturovanou značkou:
 
 ```html
 <!DOCTYPE html>
@@ -1420,77 +1381,78 @@ Vytvořte `index.html` s touto promyšleně strukturovanou značkovací struktur
 </body>
 </html>
 ```
-  
-**Pochopení jednotlivých HTML prvků a jejich účelu:**
 
-#### Struktura dokumentu  
-- **`<!DOCTYPE html>`**: Říká prohlížeči, že se jedná o moderní HTML5  
-- **`<html lang="en">`**: Určuje jazyk stránky pro čtečky a překladače  
-- **`<meta charset="UTF-8">`**: Zajišťuje správné kódování znaků pro mezinárodní text  
-- **`<meta name="viewport"...>`**: Umožňuje responzivní zobrazení na mobilech kontroloí zoom a velikost
+**Porozumění jednotlivým prvkům HTML a jejich účelu:**
 
-#### Semantické prvky  
-- **`<header>`**: Jasně identifikuje horní část s titulkem a popisem  
-- **`<main>`**: Vyhrazuje hlavní oblast obsahu (kde probíhají konverzace)  
-- **`<form>`**: Semanticky správný prvek pro uživatelský vstup, umožňuje správnou klávesovou navigaci
+#### Struktura dokumentu
+- **`<!DOCTYPE html>`**: Říká prohlížeči, že jde o moderní HTML5
+- **`<html lang="en">`**: Určuje jazyk stránky pro čtečky obrazovky a překladatelské nástroje
+- **`<meta charset="UTF-8">`**: Zajišťuje správné kódování znaků pro mezinárodní text
+- **`<meta name="viewport"...>`**: Zajišťuje přizpůsobení stránky mobilním zařízením řízením přiblížení a měřítka
 
-#### Přístupnost  
-- **`role="log"`**: Říká čtečkám, že tato oblast obsahuje chronologický záznam zpráv  
-- **`aria-live="polite"`**: Oznamuje nové zprávy čtečkám, aniž by přerušoval  
-- **`aria-label`**: Poskytuje popisné štítky formulářovým ovládacím prvkům  
-- **`required`**: Prohlížeč ověřuje, že uživatel zadá zprávu před odesláním
+#### Sémantické prvky
+- **`<header>`**: Jasně označuje horní část s názvem a popisem
+- **`<main>`**: Určuje hlavní oblast obsahu (kde probíhají konverzace)
+- **`<form>`**: Je sémanticky správný pro uživatelský vstup a umožňuje správnou navigaci pomocí klávesnice
 
-#### Integrace CSS a JavaScriptu  
-- **`class` atributy**: Poskytují kotevní body pro CSS styly (např. `chat-container`, `input-group`)  
-- **`id` atributy**: Umožňují JavaScriptu najít a manipulovat s konkrétními prvky  
-- **Umístění skriptu**: JavaScript je načten na konci, aby se nejdřív načetlo HTML
+#### Funkce přístupnosti
+- **`role="log"`**: Říká čtečkám obrazovky, že tato oblast obsahuje chronologický záznam zpráv
+- **`aria-live="polite"`**: Upozorňuje čtečky obrazovky na nové zprávy, aniž by přerušil jejich čtení
+- **`aria-label`**: Poskytuje popisné štítky pro ovládací prvky formuláře
+- **`required`**: Prohlížeč ověřuje, že uživatelé před odesláním zadali zprávu
 
-**Proč tato struktura funguje:**  
-- **Logický tok**: Hlavička → Hlavní obsah → Vstupní formulář odpovídá přirozenému pořadí čtení  
-- **Klávesnicově přístupné**: Uživatelé mohou procházet všechna interaktivní místa tabulátorem  
-- **Přátelské ke čtečkám obrazovky**: Jasné orientační body a popisy pro zrakově postižené  
-- **Responzivní design**: Meta viewport umožňuje adaptaci na různá zařízení  
-- **Progresivní zlepšování**: Funguje i kdyby CSS nebo JavaScript nefungoval či se nenačetl
+#### Integrace CSS a JavaScriptu
+- **Atributy `class`**: Poskytují háčky pro stylování v CSS (např. `chat-container`, `input-group`)
+- **Atributy `id`**: Umožňují JavaScriptu vyhledávat a upravovat konkrétní prvky
+- **Umístění skriptu**: Soubor JavaScriptu se načítá na konci, aby se nejprve načetlo HTML
 
-### Přidání interaktivního JavaScriptu: Logika moderní webové aplikace
-Nyní vytvoříme JavaScript, který oživí naše chatovací rozhraní. Použijeme moderní JavaScriptové vzory, se kterými se setkáte v profesionálním webovém vývoji, včetně ES6 tříd, async/await a událostmi řízeného programování.
+**Proč tato struktura funguje:**
+- **Logický tok**: Záhlaví → Hlavní obsah → Vstupní formulář odpovídá přirozenému pořadí čtení
+- **Přístupnost pomocí klávesnice**: Uživatelé mohou procházet všechny interaktivní prvky pomocí klávesy Tab
+- **Přívětivost pro čtečky obrazovky**: Jasné orientační body a popisy pro uživatele se zrakovým postižením
+- **Přizpůsobení mobilním zařízením**: Meta tag viewport umožňuje responzivní design
+- **Postupné vylepšování**: Funguje, i když se CSS nebo JavaScript nenačte
 
-#### Pochopení moderní JavaScriptové architektury
+### Přidání interaktivního JavaScriptu: logika moderní webové aplikace
 
-Místo psaní procedurálního kódu (série funkcí, které se spouštějí za sebou) vytvoříme **architekturu založenou na třídách**. Můžete si třídu představit jako plán pro vytváření objektů – podobně jako architektonický plán může sloužit k postavení více domů.
+Nyní vytvoříme JavaScript, který oživí naše chatovací rozhraní. Použijeme moderní vzory JavaScriptu, se kterými se setkáte při profesionálním vývoji webu, včetně tříd ES6, async/await a programování řízeného událostmi.
 
-**Proč používat třídy pro webové aplikace?**
-- **Organizace**: Veškerá související funkcionalita je seskupena pohromadě
-- **Opakovatelnost**: Můžete vytvořit více instancí chatu na stejné stránce
-- **Udržovatelnost**: Snazší ladění a úprava konkrétních funkcí
-- **Profesionální standard**: Tento vzor je používán ve frameworkech jako React, Vue a Angular
+#### Porozumění moderní architektuře JavaScriptu
+
+Místo psaní procedurálního kódu (řady funkcí, které se spouštějí v pořadí) vytvoříme **architekturu založenou na třídách**. Třídu si představte jako plán pro vytváření objektů – podobně jako podle plánu architekta lze postavit několik domů.
+
+**Proč používat třídy ve webových aplikacích?**
+- **Organizace**: Všechny související funkce jsou seskupeny dohromady
+- **Opětovná použitelnost**: Na stejné stránce můžete vytvořit několik instancí chatu
+- **Snadná údržba**: Konkrétní funkce se snadněji ladí a upravují
+- **Profesionální standard**: Tento vzor se používá ve frameworkách jako React, Vue a Angular
 
 Vytvořte `app.js` s tímto moderním, dobře strukturovaným JavaScriptem:
 
 ```javascript
-// app.js - Logika moderní chatovací aplikace
+// app.js - Modern chat application logic
 
 class ChatApp {
     constructor() {
-        // Získejte odkazy na DOM prvky, se kterými budeme manipulovat
+        // Get references to DOM elements we'll need to manipulate
         this.messages = document.getElementById("messages");
         this.form = document.getElementById("chatForm");
         this.input = document.getElementById("messageInput");
         this.sendButton = document.getElementById("sendBtn");
         
-        // Nakonfigurujte zde URL svého backendu
-        this.BASE_URL = "http://localhost:5000"; // Aktualizujte toto pro vaše prostředí
+        // Configure your backend URL here
+        this.BASE_URL = "http://localhost:5000"; // Update this for your environment
         this.API_ENDPOINT = `${this.BASE_URL}/hello`;
         
-        // Nastavte posluchače událostí při vytvoření chatovací aplikace
+        // Set up event listeners when the chat app is created
         this.initializeEventListeners();
     }
     
     initializeEventListeners() {
-        // Naslouchejte odeslání formuláře (když uživatel klikne na Odeslat nebo stiskne Enter)
+        // Listen for form submission (when user clicks Send or presses Enter)
         this.form.addEventListener("submit", (e) => this.handleSubmit(e));
         
-        // Také naslouchejte klávese Enter v poli pro zadávání (lepší uživatelská zkušenost)
+        // Also listen for Enter key in the input field (better UX)
         this.input.addEventListener("keypress", (e) => {
             if (e.key === "Enter" && !e.shiftKey) {
                 e.preventDefault();
@@ -1500,31 +1462,31 @@ class ChatApp {
     }
     
     async handleSubmit(event) {
-        event.preventDefault(); // Zabraňte formuláři v obnovení stránky
+        event.preventDefault(); // Prevent form from refreshing the page
         
         const messageText = this.input.value.trim();
-        if (!messageText) return; // Neodesílejte prázdné zprávy
+        if (!messageText) return; // Don't send empty messages
         
-        // Poskytněte uživateli zpětnou vazbu, že se něco děje
+        // Provide user feedback that something is happening
         this.setLoading(true);
         
-        // Přidejte uživatelskou zprávu do chatu okamžitě (optimistické UI)
+        // Add user message to chat immediately (optimistic UI)
         this.appendMessage(messageText, "user");
         
-        // Vymažte vstupní pole, aby uživatel mohl napsat další zprávu
+        // Clear input field so user can type next message
         this.input.value = '';
         
         try {
-            // Zavolejte AI API a čekejte na odpověď
+            // Call the AI API and wait for response
             const reply = await this.callAPI(messageText);
             
-            // Přidejte odpověď AI do chatu
+            // Add AI response to chat
             this.appendMessage(reply, "assistant");
         } catch (error) {
             console.error('API Error:', error);
             this.appendMessage("Sorry, I'm having trouble connecting right now. Please try again.", "error");
         } finally {
-            // Znovu aktivujte rozhraní bez ohledu na úspěch nebo selhání
+            // Re-enable the interface regardless of success or failure
             this.setLoading(false);
         }
     }
@@ -1577,38 +1539,38 @@ class ChatApp {
     }
 }
 
-// Inicializujte chatovací aplikaci při načtení stránky
+// Initialize the chat application when the page loads
 document.addEventListener("DOMContentLoaded", () => {
     new ChatApp();
 });
 ```
 
-#### Pochopení každého JavaScriptového konceptu
+#### Porozumění jednotlivým konceptům JavaScriptu
 
-**Struktura třídy ES6**:
+**Struktura tříd ES6**:
 ```javascript
 class ChatApp {
     constructor() {
-        // Toto se spustí při vytvoření nové instance ChatApp
-        // Je to jako funkce "setup" pro váš chat
+        // This runs when you create a new ChatApp instance
+        // It's like the "setup" function for your chat
     }
     
     methodName() {
-        // Metody jsou funkce, které patří do třídy
-        // Mohou přistupovat k vlastnostem třídy pomocí "this"
+        // Methods are functions that belong to the class
+        // They can access class properties using "this"
     }
 }
 ```
 
-**Vzorec Async/Await**:
+**Vzor Async/Await**:
 ```javascript
-// Starý způsob (callback peklo):
+// Old way (callback hell):
 fetch(url)
   .then(response => response.json())
   .then(data => console.log(data))
   .catch(error => console.error(error));
 
-// Moderní způsob (async/await):
+// Modern way (async/await):
 try {
     const response = await fetch(url);
     const data = await response.json();
@@ -1618,41 +1580,41 @@ try {
 }
 ```
 
-**Událostmi řízené programování**:
-Místo neustálého kontrolování, zda něco nastalo, „nasloucháme“ událostem:
+**Programování řízené událostmi**:
+Místo neustálého kontrolování, zda se něco stalo, budeme na události „naslouchat“:
 ```javascript
-// Když je formulář odeslán, spusťte handleSubmit
+// When form is submitted, run handleSubmit
 this.form.addEventListener("submit", (e) => this.handleSubmit(e));
 
-// Když je stisknuta klávesa Enter, také spusťte handleSubmit
+// When Enter key is pressed, also run handleSubmit
 this.input.addEventListener("keypress", (e) => { /* ... */ });
 ```
 
 **Manipulace s DOM**:
 ```javascript
-// Vytvořit nové prvky
+// Create new elements
 const messageElement = document.createElement("div");
 
-// Upravit jejich vlastnosti
+// Modify their properties
 messageElement.className = "message user";
 messageElement.innerHTML = "Hello world!";
 
-// Přidat na stránku
+// Add to the page
 this.messages.appendChild(messageElement);
 ```
 
-#### Bezpečnost a osvědčené postupy
+#### Zabezpečení a osvědčené postupy
 
 **Prevence XSS**:
 ```javascript
 escapeHtml(text) {
     const div = document.createElement('div');
-    div.textContent = text;  // Toto automaticky escapuje HTML
+    div.textContent = text;  // This automatically escapes HTML
     return div.innerHTML;
 }
 ```
 
-**Proč je to důležité**: Pokud uživatel napíše `<script>alert('hack')</script>`, tato funkce zajistí, že se zobrazí jako text místo spuštění kódu.
+**Proč je to důležité**: Pokud uživatel zadá `<script>alert('hack')</script>`, tato funkce zajistí, že se zobrazí jako text, nikoli že se spustí jako kód.
 
 **Zpracování chyb**:
 ```javascript
@@ -1660,46 +1622,46 @@ try {
     const reply = await this.callAPI(messageText);
     this.appendMessage(reply, "assistant");
 } catch (error) {
-    // Zobrazit uživatelsky přívětivou chybu místo pádu aplikace
+    // Show user-friendly error instead of breaking the app
     this.appendMessage("Sorry, I'm having trouble...", "error");
 }
 ```
 
-**Zohlednění uživatelské zkušenosti**:
-- **Optimistické UI**: Okamžitě přidejte uživatelskou zprávu, nečekejte na odpověď serveru
-- **Stavy načítání**: Zakázat tlačítka a zobrazit „Odesílám...“ během čekání
-- **Automatický scroll**: Udržujte aktuální zprávy viditelné
-- **Validace vstupu**: Neodesílejte prázdné zprávy
-- **Klávesové zkratky**: Klávesa Enter odesílá zprávy (jako v opravdových chat aplikacích)
+**Aspekty uživatelského prostředí**:
+- **Optimistické UI**: Zprávu uživatele přidejte okamžitě, nečekejte na odpověď serveru
+- **Stavy načítání**: Během čekání deaktivujte tlačítka a zobrazte „Odesílání...“
+- **Automatické posouvání**: Nejnovější zprávy ponechte viditelné
+- **Ověřování vstupu**: Neodesílejte prázdné zprávy
+- **Klávesové zkratky**: Klávesa Enter odesílá zprávy (jako ve skutečných chatovacích aplikacích)
 
-#### Pochopení toku aplikace
+#### Porozumění toku aplikace
 
-1. **Načtení stránky** → spustí se událost `DOMContentLoaded` → vytvoří se `new ChatApp()`
-2. **Spuštění konstruktoru** → získání odkazů na prvky DOM → nastavení posluchačů událostí
-3. **Uživatel napíše zprávu** → stiskne Enter nebo klikne na Odeslat → spustí `handleSubmit`
-4. **handleSubmit** → validuje vstup → zobrazí stav načítání → zavolá API
-5. **API odpovídá** → přidá AI zprávu do chatu → znovu povolí rozhraní
-6. **Připraveno na další zprávu** → uživatel může pokračovat v konverzaci
+1. **Načte se stránka** → spustí se událost `DOMContentLoaded` → vytvoří se `new ChatApp()`
+2. **Spustí se konstruktor** → Získá reference na prvky DOM → Nastaví posluchače událostí
+3. **Uživatel napíše zprávu** → Stiskne Enter nebo klikne na tlačítko Odeslat → Spustí se `handleSubmit`
+4. **handleSubmit** → Ověří vstup → Zobrazí stav načítání → Zavolá API
+5. **API odpoví** → Přidá zprávu AI do chatu → Znovu povolí rozhraní
+6. **Připraveno na další zprávu** → Uživatel může pokračovat v konverzaci
 
-Tato architektura je škálovatelná – můžete snadno přidat funkce jako úpravu zpráv, nahrávání souborů nebo více konverzačních vláken bez přepisování jádra.
+Tato architektura je škálovatelná – můžete snadno přidat funkce, jako je úprava zpráv, nahrávání souborů nebo více konverzačních vláken, aniž byste museli přepisovat základní strukturu.
 
-### 🎯 Pedagogická kontrola: Moderní frontendová architektura
+### 🎯 Pedagogická kontrola: moderní architektura frontendu
 
-**Pochopení architektury**: Implementovali jste kompletní single-page aplikaci pomocí moderních JavaScriptových vzorů. To představuje profesionální úroveň frontendového vývoje.
+**Porozumění architektuře**: Implementovali jste kompletní jednostránkovou aplikaci s využitím moderních vzorů JavaScriptu. Jde o vývoj frontendu na profesionální úrovni.
 
 **Osvojené klíčové koncepty**:
-- **Architektura ES6 tříd**: Organizovaná, udržovatelná struktura kódu
-- **Async/Await vzory**: Moderní asynchronní programování
-- **Událostmi řízené programování**: Reaktivní design uživatelského rozhraní
-- **Bezpečnostní osvědčené postupy**: Prevence XSS a validace vstupu
+- **Architektura tříd ES6**: Organizovaná a snadno udržovatelná struktura kódu
+- **Vzory Async/Await**: Moderní asynchronní programování
+- **Programování řízené událostmi**: Návrh responzivního uživatelského rozhraní
+- **Osvědčené bezpečnostní postupy**: Prevence XSS a ověřování vstupu
 
-**Spojení s průmyslem**: Vzory, které jste se naučili (architektura založená na třídách, asynchronní operace, manipulace s DOM) jsou základem moderních frameworků jako React, Vue a Angular. Stavíte s architektonickým myšlením používaným v produkčních aplikacích.
+**Souvislost s praxí**: Vzory, které jste se naučili (architektura založená na třídách, asynchronní operace, manipulace s DOM), tvoří základ moderních frameworků, jako jsou React, Vue a Angular. Při vývoji používáte stejné architektonické uvažování jako u produkčních aplikací.
 
-**Reflexní otázka**: Jak byste rozšířili tuto chatovací aplikaci, aby zvládala více konverzací nebo uživatelskou autentifikaci? Zvažte potřebné architektonické změny a vývoj struktury třídy.
+**Otázka k zamyšlení**: Jak byste tuto chatovací aplikaci rozšířili o podporu více konverzací nebo ověřování uživatelů? Zvažte potřebné změny architektury a to, jak by se vyvíjela struktura tříd.
 
-### Stylování vašeho chatovacího rozhraní
+### Stylování chatovacího rozhraní
 
-Nyní vytvoříme moderní, vizuálně atraktivní chatovací rozhraní pomocí CSS. Dobré stylování dodá vaší aplikaci profesionální pocit a zlepší uživatelský zážitek. Použijeme moderní CSS vlastnosti jako Flexbox, CSS Grid a vlastní proměnné pro responzivní a přístupný design.
+Nyní pomocí CSS vytvoříme moderní a vizuálně působivé chatovací rozhraní. Díky kvalitnímu stylování působí aplikace profesionálněji a zlepšuje celkové uživatelské prostředí. Pro responzivní a přístupný design použijeme moderní funkce CSS, jako jsou Flexbox, CSS Grid a vlastní vlastnosti.
 
 Vytvořte `styles.css` s těmito komplexními styly:
 
@@ -1960,166 +1922,164 @@ body {
 }
 ```
 
-**Pochopení CSS architektury:**
-- **Používá** CSS vlastní proměnné (variables) pro konzistentní téma a snadnou údržbu
-- **Implementuje** Flexbox layout pro responzivní design a správné zarovnání
-- **Obsahuje** plynulé animace pro zobrazování zpráv bez rozptylování
-- **Zajišťuje** vizuální odlišení uživatelských zpráv, AI odpovědí a stavů chyb
-- **Podporuje** responzivní design fungující na desktopu i mobilních zařízeních
-- **Zohledňuje** přístupnost s preferencemi pro snížený pohyb a správné kontrastní poměry
-- **Nabízí** podporu tmavého režimu podle systémových preferencí uživatele
+**Porozumění architektuře CSS:**
+- **Využívá** vlastní vlastnosti CSS (proměnné) pro jednotné téma a snadnou údržbu
+- **Implementuje** rozvržení Flexbox pro responzivní design a správné zarovnání
+- **Zahrnuje** plynulé animace zobrazování zpráv, které nepůsobí rušivě
+- **Zajišťuje** vizuální odlišení zpráv uživatele, odpovědí AI a chybových stavů
+- **Podporuje** responzivní design, který funguje na počítačích i mobilních zařízeních
+- **Zohledňuje** přístupnost díky nastavení omezení pohybu a vhodnému kontrastu
+- **Nabízí** podporu tmavého režimu podle systémových předvoleb uživatele
 
-### Nastavení URL backendu
+### Nastavení adresy URL backendu
 
-Posledním krokem je aktualizace `BASE_URL` ve vašem JavaScriptu, aby odpovídala vašemu backendovému serveru:
+Pokud postupujete podle návodu založeného na třídách, nastavte adresu backendu v konstruktoru:
 
 ```javascript
-// Pro lokální vývoj
 this.BASE_URL = "http://localhost:5000";
-
-// Pro GitHub Codespaces (vyměňte za svou skutečnou URL)
-this.BASE_URL = "https://your-codespace-name-5000.app.github.dev";
 ```
 
-**Určení adresy backendu:**
-- **Lokální vývoj**: Použijte `http://localhost:5000`, pokud máte frontend i backend lokálně
-- **Codespaces**: Najděte URL backendu v záložce Ports po zpřístupnění portu 5000
-- **Produkce**: Nahraďte skutečnou doménou při nasazení na hostingovou službu
+**Jak určit adresu URL backendu:**
+- **Lokální vývoj**: Pokud spouštíte frontend i backend lokálně, použijte `http://localhost:5000`
+- **Codespaces**: Výše uvedené přesměrování soukromého portu používá stejnou adresu. [Dodávaný frontend](../../../9-chat-project/solution/frontend/app.js) používá `const BASE_URL` místo vlastnosti třídy; jeho výchozí hodnota už odpovídá.
+- **Produkční prostředí**: Při nasazování na hostingovou službu nahraďte adresu svou skutečnou doménou
 
-> 💡 **Tip pro testování**: Backend můžete otestovat přímo návštěvou základní URL ve vašem prohlížeči. Měli byste vidět uvítací zprávu z FastAPI serveru.
+> 💡 **Tip k testování**: Backend můžete otestovat přímo tak, že v prohlížeči navštívíte kořenovou adresu URL. Měli byste zobrazit uvítací zprávu svého serveru FastAPI.
 
 
 
 ## Testování a nasazení
 
-Nyní, když máte postavené jak frontendové, tak backendové komponenty, vyzkoušíme, že vše spolu funguje, a prozkoumáme možnosti nasazení, jak svého chat asistenta sdílet s ostatními.
+Nyní, když máte vytvořené komponenty frontendu i backendu, otestujeme, zda vše funguje společně, a prozkoumáme možnosti nasazení, abyste mohli svého chatovacího asistenta sdílet s ostatními.
 
-### Průběh lokálního testování
+### Postup lokálního testování
 
-Postupujte podle těchto kroků k otestování vaší kompletní aplikace:
+Při testování celé aplikace postupujte takto:
 
 ```mermaid
 graph TD
-    A[Spustit backendový server] --> B[Nastavit proměnné prostředí]
-    B --> C[Testovat API koncové body]
-    C --> D[Otevřít frontend v prohlížeči]
-    D --> E[Testovat funkci chatu]
-    E --> F[Ladit případné problémy]
+    A[Start Backend Server] --> B[Configure Environment Variables]
+    B --> C[Test API Endpoints]
+    C --> D[Open Frontend in Browser]
+    D --> E[Test Chat Functionality]
+    E --> F[Debug Any Issues]
 ```
+
 **Postup testování krok za krokem:**
 
-1. **Spusťte backendový server**:
+1. **Spusťte server backendu**:
    ```bash
-   cd backend
-   source venv/bin/activate  # nebo venv\Scripts\activate ve Windows
+   cd 9-chat-project/solution/backend/python
+   source venv/bin/activate  # or venv\Scripts\activate on Windows
    python api.py
    ```
 
 2. **Ověřte, že API funguje**:
-   - Otevřete `http://localhost:5000` ve svém prohlížeči
-   - Měli byste vidět uvítací zprávu z FastAPI serveru
+   - Otevřete `http://localhost:5000` v prohlížeči
+   - Měli byste zobrazit uvítací zprávu svého serveru FastAPI
 
 3. **Otevřete frontend**:
    - Přejděte do adresáře frontendu
    - Otevřete `index.html` ve webovém prohlížeči
-   - Nebo použijte VS Code rozšíření Live Server pro lepší vývojový zážitek
+   - Nebo pro lepší vývojový komfort použijte rozšíření Live Server ve VS Code
 
-4. **Otestujte chatovací funkčnost**:
+4. **Otestujte funkčnost chatu**:
    - Napište zprávu do vstupního pole
    - Klikněte na „Odeslat“ nebo stiskněte Enter
-   - Ověřte, že AI odpovídá správně
-   - Zkontrolujte v konzoli prohlížeče případné JavaScriptové chyby
+   - Ověřte, že AI odpovídá vhodným způsobem
+   - Zkontrolujte, zda se v konzoli prohlížeče neobjevují chyby JavaScriptu
 
 ### Řešení běžných problémů
 
 | Problém | Příznaky | Řešení |
-|---------|----------|--------|
-| **Chyba CORS** | Frontend se nedostane k backendu | Ujistěte se, že FastAPI CORSMiddleware je správně nakonfigurováno |
-| **Chyba API klíče** | Odpovědi 401 Unauthorized | Zkontrolujte svou proměnnou prostředí `GITHUB_TOKEN` |
-| **Připojení odmítnuto** | Síťové chyby ve frontendu | Ověřte URL backendu a běžící Flask server |
-| **Žádná AI odpověď** | Prázdné nebo chybové odpovědi | Prohlédněte backendové logy kvůli limitům API nebo problémům s autentizací |
+|---------|----------|----------|
+| **Chyba CORS** | Frontend se nemůže spojit s backendem | Ověřte, že je middleware CORSMiddleware ve FastAPI správně nakonfigurován |
+| **Chyba klíče API** | Odpovědi 401 Unauthorized | Zkontrolujte proměnnou prostředí `LLM_API_KEY` |
+| **Připojení odmítnuto** | Chyby sítě ve frontendu | Ověřte adresu URL backendu a zkontrolujte, že server FastAPI běží |
+| **Žádná odpověď AI** | Prázdné nebo chybové odpovědi | Zkontrolujte v protokolech backendu problémy s limitem využití API nebo ověřováním |
 
 **Běžné kroky ladění:**
-- **Kontrola** konzole vývojářských nástrojů v prohlížeči na chyby v JavaScriptu
-- **Ověření** v Network záložce úspěšných požadavků a odpovědí API
-- **Revize** výstupu terminálu backendu na chyby Pythonu nebo API
-- **Potvrzení** správného načtení a dostupnosti environmentálních proměnných
+- **Zkontrolujte** konzoli vývojářských nástrojů prohlížeče, zda neobsahuje chyby JavaScriptu
+- **Ověřte**, že karta Network zobrazuje úspěšné požadavky a odpovědi API
+- **Prohlédněte** výstup terminálu backendu, zda neobsahuje chyby Pythonu nebo problémy s API
+- **Potvrďte**, že jsou proměnné prostředí správně načtené a dostupné
 
-## 📈 Časová osa vašeho zvládnutí vývoje AI aplikací
+## 📈 Časová osa vašeho mistrovství ve vývoji aplikací AI
 
 ```mermaid
 timeline
-    title Kompletní cesta vývoje AI aplikací
+    title Complete AI Application Development Journey
     
-    section Základy AI
-        Pochopení generativní AI
-            : Pochopit koncepty rozpoznávání vzorů
-            : Ovládnout řízení parametrů AI
-            : Naučit se techniky prompt inženýrství
+    section AI Foundations
+        Understanding Generative AI
+            : Grasp pattern recognition concepts
+            : Master AI parameter control
+            : Learn prompt engineering techniques
         
-        Integrace GitHub modelů
-            : Orientovat se na platformách AI služeb
-            : Zabezpečeně zvládat autentizaci
-            : Optimalizovat parametry modelu
+        AI Provider Integration
+            : Navigate AI service platforms
+            : Handle authentication securely
+            : Optimize model parameters
     
-    section Vývoj backendu
-        Architektura Python API
-            : Vytvářet aplikace FastAPI
-            : Implementovat asynchronní operace
-            : Vytvářet zabezpečené koncové body
+    section Backend Development
+        Python API Architecture
+            : Build FastAPI applications
+            : Implement async operations
+            : Create secure endpoints
         
-        Integrace AI služeb
-            : Připojit se k externím AI API
-            : Zvládat limitování požadavků
-            : Implementovat hranice chyb
+        AI Service Integration
+            : Connect to external AI APIs
+            : Handle rate limiting
+            : Implement error boundaries
     
-    section Mistrovství frontendu
-        Moderní JavaScript vzory
-            : Ovládnout architekturu ES6 tříd
-            : Implementovat asynchronní/čekací toky
-            : Vytvářet responzivní rozhraní
+    section Frontend Mastery
+        Modern JavaScript Patterns
+            : Master ES6 class architecture
+            : Implement async/await flows
+            : Build responsive interfaces
         
-        Uživatelský zážitek v reálném čase
-            : Vytvářet dynamická chatovací rozhraní
-            : Zvládat stavy načítání
-            : Optimalizovat uživatelské interakce
+        Real-time User Experience
+            : Create dynamic chat interfaces
+            : Handle loading states
+            : Optimize user interactions
     
-    section Připravenost na produkci
-        Bezpečnost & výkon
-            : Implementovat bezpečnou správu tokenů
-            : Předcházet XSS zranitelnostem
-            : Optimalizovat výkon API
+    section Production Readiness
+        Security & Performance
+            : Implement secure token management
+            : Prevent XSS vulnerabilities
+            : Optimize API performance
         
-        Profesionální nasazení
-            : Vytvářet škálovatelné architektury
-            : Vytvářet udržitelný kód
-            : Dokumentovat vývojové procesy
+        Professional Deployment
+            : Build scalable architectures
+            : Create maintainable code
+            : Document development processes
 ```
-**🎓 Milník absolvování**: Úspěšně jste vytvořili kompletní aplikaci poháněnou AI za použití stejných technologií a architektonických vzorů, které pohánějí moderní AI asistenty. Tyto dovednosti reprezentují spojení tradičního webového vývoje s moderní AI integrací.
 
-**🔄 Další úroveň schopností**:
-- Připravenost prozkoumat pokročilé AI frameworky (LangChain, LangGraph)
-- Schopnost vytvářet multimodální AI aplikace (text, obrázek, hlas)
-- Výbava k implementaci vektorových databází a systémů vyhledávání
-- Základ pro strojové učení a doladění AI modelů
+**🎓 Slavnostní milník**: Úspěšně jste vytvořili kompletní aplikaci poháněnou AI s využitím stejných technologií a architektonických vzorů, které pohánějí moderní asistenty AI. Tyto dovednosti představují průnik tradičního vývoje webu a nejmodernější integrace AI.
 
-## Výzva GitHub Copilot Agenta 🚀
+**🔄 Možnosti další úrovně**:
+- Jste připraveni prozkoumat pokročilé frameworky AI (LangChain, LangGraph)
+- Jste připraveni vytvářet multimodální aplikace AI (text, obraz, hlas)
+- Máte vše potřebné k implementaci vektorových databází a systémů pro vyhledávání informací
+- Máte vytvořené základy pro strojové učení a dolaďování modelů AI
 
-Použijte režim Agenta k dokončení následující výzvy:
+## Výzva GitHub Copilot Agent 🚀
 
-**Popis:** Vylepšete chat asistenta přidáním historie konverzací a uchovávání zpráv. Tato výzva vám pomůže pochopit, jak spravovat stav v chat aplikacích a implementovat ukládání dat pro lepší uživatelský zážitek.
+K dokončení následující výzvy použijte režim Agent:
 
-**Zadání:** Upravte chat aplikaci tak, aby zahrnovala historii konverzací přetrvávající mezi relacemi. Přidejte funkci ukládání chat zpráv do lokálního úložiště, zobrazování historie konverzace při načtení stránky a tlačítko „Vymazat historii“. Implementujte také indikátory psaní a časová razítka zpráv pro realističtější zážitek z chatu.
+**Popis:** Vylepšete chatovacího asistenta přidáním historie konverzací a trvalého ukládání zpráv. Tato výzva vám pomůže pochopit správu stavu v chatovacích aplikacích a implementaci ukládání dat pro lepší uživatelský komfort.
 
-Více o [režimu agent](https://code.visualstudio.com/blogs/2025/02/24/introducing-copilot-agent-mode) se dozvíte zde.
+**Zadání:** Upravte chatovací aplikaci tak, aby obsahovala historii konverzací, která přetrvá mezi jednotlivými relacemi. Přidejte funkci ukládání chatovacích zpráv do místního úložiště, zobrazte historii konverzací při načtení stránky a přidejte tlačítko „Vymazat historii“. Implementujte také indikátory psaní a časová razítka zpráv, aby chat působil realističtěji.
 
-## Úkol: Vytvořte svého osobního AI asistenta
+Více informací o [režimu Agent](https://code.visualstudio.com/blogs/2025/02/24/introducing-copilot-agent-mode) najdete zde.
 
-Nyní vytvoříte svou vlastní implementaci AI asistenta. Nepůjde jen o kopírování kódu z tutoriálu, ale o příležitost aplikovat koncepty a vytvořit něco, co odráží vaše vlastní zájmy a použití.
+## Zadání: Vytvořte svého osobního asistenta AI
 
-### Požadavky projektu
+Nyní vytvoříte vlastní implementaci asistenta AI. Místo pouhého kopírování kódu z tutoriálu můžete uplatnit získané znalosti a vytvořit něco, co odráží vaše zájmy a potřeby.
 
-Nastavme projekt s čistou, organizovanou strukturou:
+### Požadavky na projekt
+
+Připravme váš projekt s přehlednou a organizovanou strukturou:
 
 ```text
 my-ai-assistant/
@@ -2135,69 +2095,69 @@ my-ai-assistant/
 └── README.md           # Tell the world about your creation
 ```
 
-### Hlavní implementační úkoly
+### Základní úkoly implementace
 
-**Backendový vývoj:**
-- **Vezměte** náš FastAPI kód a přetvořte jej podle sebe
-- **Vytvořte** jedinečnou AI osobnost – třeba užitečný kuchařský asistent, kreativního partnera pro psaní nebo studijního kamaráda?
-- **Přidejte** robustní zpracování chyb, aby se aplikace nerozpadla při problémech
-- **Napište** jasnou dokumentaci pro každého, kdo chce pochopit, jak funguje vaše API
+**Vývoj backendu:**
+- **Vezměte** náš kód FastAPI a upravte si ho podle sebe
+- **Vytvořte** jedinečnou osobnost AI – třeba užitečného kuchařského asistenta, partnera pro tvůrčí psaní nebo studijního parťáka
+- **Přidejte** důkladné zpracování chyb, aby aplikace nespadla, když se něco pokazí
+- **Napište** přehlednou dokumentaci pro každého, kdo chce porozumět fungování vašeho API
 
-**Frontendový vývoj:**
-- **Postavte** chatovací rozhraní, které je intuitivní a přívětivé
-- **Napište** čistý, moderní JavaScript, za který byste se nemuseli stydět před ostatními vývojáři
-- **Navrhněte** vlastní stylování, které odráží osobnost vašeho AI – zábavné a barevné? Čisté a minimalistické? Je to jen na vás!
-- **Ujistěte se**, že to funguje skvěle na telefonech i počítačích
+**Vývoj frontendu:**
+- **Vytvořte** chatovací rozhraní, které působí intuitivně a přívětivě
+- **Napište** čistý a moderní JavaScript, který budete rádi ukazovat ostatním vývojářům
+- **Navrhněte** vlastní stylování, které bude odrážet osobnost vaší AI – zábavné a barevné? Čisté a minimalistické? Je to jen na vás!
+- **Zajistěte**, aby aplikace skvěle fungovala na telefonech i počítačích
 
-**Požadavky na personalizaci:**
-- **Zvolte** jedinečné jméno a osobnost vašeho AI asistenta – třeba něco, co reflektuje vaše zájmy nebo problémy, které chcete řešit
-- **Přizpůsobte** vizuální design tak, aby ladil s osobností asistenta
-- **Napište** poutavou uvítací zprávu, která lidi motivuje začít si povídat
-- **Otestujte** asistenta s různými druhy otázek a sledujte, jak reaguje
+**Požadavky na přizpůsobení:**
+- **Vyberte** jedinečné jméno a osobnost svého asistenta AI – třeba něco, co odráží vaše zájmy nebo problémy, které chcete řešit
+- **Upravte** vizuální design tak, aby odpovídal charakteru vašeho asistenta
+- **Napište** poutavou uvítací zprávu, díky které budou chtít lidé začít konverzovat
+- **Otestujte** svého asistenta různými typy otázek a sledujte, jak odpovídá
 
 ### Nápady na vylepšení (volitelné)
 
-Chcete projekt posunout dál? Zde je pár zábavných nápadů k prozkoumání:
+Chcete svůj projekt posunout na další úroveň? Zde je několik zábavných nápadů, které můžete prozkoumat:
 
-| Funkce | Popis | Dovednosti, které procvičíte |
-|--------|-------|------------------------------|
-| **Historie zpráv** | Zapamatuje si konverzace i po obnovení stránky | Práce s localStorage, JSON |
-| **Indikátory psaní** | Ukazuje „AI právě píše...“ během čekání na odpověď | CSS animace, asynchronní programování |
-| **Časová razítka zpráv** | Zobrazuje čas odeslání každé zprávy | Formátování data/času, UX design |
-| **Export chatu** | Umožní uživatelům stáhnout konverzaci | Práce se soubory, export dat |
-| **Přepínání témat** | Přepínání světlého/tmavého režimu | CSS proměnné, uživatelské preference |
-| **Hlasový vstup** | Přidání převodu řeči na text | Web API, přístupnost |
+| Funkce | Popis | Dovednosti, které si procvičíte |
+|---------|-------------|------------------------|
+| **Historie zpráv** | Uchovávání konverzací i po obnovení stránky | Práce s localStorage, zpracování JSON |
+| **Indikátory psaní** | Zobrazení textu „AI píše...“ během čekání na odpovědi | Animace CSS, asynchronní programování |
+| **Časová razítka zpráv** | Zobrazení času odeslání jednotlivých zpráv | Formátování data a času, návrh UX |
+| **Export chatu** | Možnost stáhnout si konverzaci | Práce se soubory, export dat |
+| **Přepínání motivů** | Přepínání světlého a tmavého režimu | Proměnné CSS, uživatelské předvolby |
+| **Hlasový vstup** | Přidání funkce převodu řeči na text | Webová API, přístupnost |
 
 ### Testování a dokumentace
 
 **Zajištění kvality:**
-- **Testujte** aplikaci s různými typy vstupů a okrajovými případy
+- **Otestujte** svou aplikaci s různými typy vstupů a hraničními případy
 - **Ověřte**, že responzivní design funguje na různých velikostech obrazovky
-- **Zkontrolujte** přístupnost pomocí klávesové navigace a čteček obrazovky
-- **Validujte** HTML a CSS pro splnění standardů
+- **Zkontrolujte** přístupnost pomocí navigace klávesnicí a čteček obrazovky
+- **Ověřte** soulad HTML a CSS se standardy
 
 **Požadavky na dokumentaci:**
-- **Napište** README.md vysvětlující váš projekt a jak jej spustit
-- **Přiložte** screenshoty chatovacího rozhraní v akci
-- **Zdokumentujte** případné speciální funkce nebo úpravy, které jste přidali
-- **Poskytněte** jasné instrukce pro nastavení ostatním vývojářům
+- **Napište** README.md, který popisuje váš projekt a vysvětluje, jak ho spustit
+- **Přiložte** snímky obrazovky svého chatovacího rozhraní v akci
+- **Zdokumentujte** všechny jedinečné funkce nebo úpravy, které jste přidali
+- **Uveďte** jasné pokyny k nastavení pro ostatní vývojáře
 
 ### Pokyny k odevzdání
 
-**Dodávky projektu:**
-1. Kompletní složka s projektem a veškerým zdrojovým kódem
-2. README.md s popisem projektu a návodem na spuštění
-3. Screenshoty zobrazující vašeho chat asistenta v akci
-4. Krátké zamyšlení o tom, co jste se naučili a jaké výzvy jste potkali
+**Výstupy projektu:**
+1. Kompletní složka projektu se všemi zdrojovými kódy
+2. README.md s popisem projektu a pokyny k nastavení
+3. Snímky obrazovky zachycující vašeho chatovacího asistenta v akci
+4. Stručné zamyšlení nad tím, co jste se naučili a jakým výzvám jste čelili
 
 **Kritéria hodnocení:**
-- **Funkčnost**: Funguje chatovací asistent očekávaně?
-- **Kvalita kódu**: Je kód dobře organizovaný, komentovaný a udržovatelný?
+- **Funkčnost**: Funguje chatovací asistent podle očekávání?
+- **Kvalita kódu**: Je kód dobře uspořádaný, okomentovaný a snadno udržovatelný?
 - **Design**: Je rozhraní vizuálně přitažlivé a uživatelsky přívětivé?
 - **Kreativita**: Jak jedinečná a personalizovaná je vaše implementace?
-- **Dokumentace**: Jsou instrukce k nastavení jasné a kompletní?
+- **Dokumentace**: Jsou pokyny k nastavení jasné a úplné?
 
-> 💡 **Tip pro úspěch**: Začněte s hlavními požadavky, pak přidávejte vylepšení, až bude vše fungovat. Zaměřte se na důkladně vyladěnou základní zkušenost před přidáváním pokročilých funkcí.
+> 💡 **Tip pro úspěch**: Nejprve začněte se základními požadavky a až bude vše fungovat, přidávejte vylepšení. Než přidáte pokročilé funkce, zaměřte se na vytvoření propracovaného základního prostředí.
 
 ## Řešení
 
@@ -2205,18 +2165,18 @@ Chcete projekt posunout dál? Zde je pár zábavných nápadů k prozkoumání:
 
 ## Bonusové výzvy
 
-Chcete svého AI asistenta posunout na další úroveň? Vyzkoušejte tyto pokročilé výzvy, které prohloubí vaše porozumění AI integraci a webovému vývoji.
+Chcete posunout svého AI asistenta na vyšší úroveň? Vyzkoušejte tyto pokročilé výzvy, které prohloubí vaše znalosti integrace AI a vývoje webových aplikací.
 
 ### Přizpůsobení osobnosti
 
-Skutečná magie nastává, když dáte svému AI asistentovi jedinečnou osobnost. Experimentujte s různými systémovými podněty, abyste vytvořili specializované asistenty:
+To pravé kouzlo nastává, když svému AI asistentovi dáte jedinečnou osobnost. Experimentujte s různými systémovými prompty a vytvářejte specializované asistenty:
 
 **Příklad profesionálního asistenta:**
 ```python
 call_llm(message, "You are a professional business consultant with 20 years of experience. Provide structured, actionable advice with specific steps and considerations.")
 ```
 
-**Příklad kreativního pomocníka pro psaní:**
+**Příklad pomocníka pro tvůrčí psaní:**
 ```python
 call_llm(message, "You are an enthusiastic creative writing coach. Help users develop their storytelling skills with imaginative prompts and constructive feedback.")
 ```
@@ -2226,67 +2186,67 @@ call_llm(message, "You are an enthusiastic creative writing coach. Help users de
 call_llm(message, "You are a patient senior developer who explains complex programming concepts using simple analogies and practical examples.")
 ```
 
-### Frontendová vylepšení
+### Vylepšení frontendu
 
-Proměňte své chatovné rozhraní těmito vizuálními a funkčními vylepšeními:
+Vylepšete své chatovací rozhraní pomocí těchto vizuálních a funkčních úprav:
 
-**Pokročilé CSS funkce:**
-- **Implementujte** plynulé animace a přechody zpráv
-- **Přidejte** vlastní designy chatovacích bublin pomocí CSS tvarů a přechodů
-- **Vytvořte** animaci indikátoru psaní pro chvíle, kdy AI „přemýšlí“
-- **Navrhněte** emoji reakce nebo systém hodnocení zpráv
+**Pokročilé funkce CSS:**
+- **Implementujte** plynulé animace zpráv a přechody
+- **Přidejte** vlastní designy chatovacích bublin pomocí tvarů a přechodů v CSS
+- **Vytvořte** animovaný indikátor psaní, který se zobrazí, když AI „přemýšlí“
+- **Navrhněte** reakce pomocí emoji nebo systém hodnocení zpráv
 
-**JavaScriptová vylepšení:**
-- **Přidejte** klávesové zkratky (Ctrl+Enter pro odeslání, Escape pro vymazání)
-- **Implementujte** vyhledávání a filtrování zpráv
+**Vylepšení JavaScriptu:**
+- **Přidejte** klávesové zkratky (Ctrl+Enter pro odeslání, Escape pro vymazání vstupu)
+- **Implementujte** funkci vyhledávání a filtrování zpráv
 - **Vytvořte** funkci exportu konverzace (stažení jako text nebo JSON)
-- **Přidejte** automatické ukládání do localStorage, aby nedošlo ke ztrátě zpráv
+- **Přidejte** automatické ukládání do localStorage, abyste zabránili ztrátě zpráv
 
-### Pokročilá AI integrace
+### Pokročilá integrace AI
 
-**Více AI osobností:**
-- **Vytvořte** rozbalovací menu pro přepínání mezi různými AI osobnostmi
+**Více osobností AI:**
+- **Vytvořte** rozevírací nabídku pro přepínání mezi různými osobnostmi AI
 - **Uložte** preferovanou osobnost uživatele do localStorage
-- **Implementujte** přepínání kontextu, které udržuje tok konverzace
+- **Implementujte** přepínání kontextu, které zachová plynulý průběh konverzace
 
-**Chytré funkce odpovědí:**
-- **Přidejte** kontextovou znalost konverzace (AI si pamatuje předchozí zprávy)
-- **Implementujte** chytrá doporučení na základě tématu konverzace
-- **Vytvořte** tlačítka rychlých odpovědí pro běžné otázky
+**Funkce chytrých odpovědí:**
+- **Přidejte** povědomí o kontextu konverzace (AI si pamatuje předchozí zprávy)
+- **Implementujte** chytré návrhy na základě tématu konverzace
+- **Vytvořte** tlačítka pro rychlé odpovědi na časté otázky
 
-> 🎯 **Cíl učení**: Tyto bonusové výzvy vám pomohou pochopit pokročilé vzory webového vývoje a techniky integrace AI, které se používají v produkčních aplikacích.
+> 🎯 **Cíl učení**: Tyto bonusové výzvy vám pomohou porozumět pokročilým vzorům vývoje webových aplikací a technikám integrace AI, které se používají v produkčních aplikacích.
 
 ## Shrnutí a další kroky
 
-Gratulujeme! Úspěšně jste vybudovali kompletní chatovacího asistenta poháněného AI od základu. Tento projekt vám poskytl praktické zkušenosti s moderními technologiemi webového vývoje a integrací AI – dovednosti, které jsou v dnešním technologickém světě stále cennější.
+Gratulujeme! Úspěšně jste od základů vytvořili kompletní chatovacího asistenta s AI. Tento projekt vám poskytl praktické zkušenosti s moderními technologiemi pro vývoj webových aplikací a integrací AI – dovednostmi, které jsou v dnešním technologickém prostředí stále cennější.
 
-### Čeho jste dosáhli
+### Co jste zvládli
 
-Během této lekce jste se naučili několik klíčových technologií a konceptů:
+Během této lekce jste si osvojili několik klíčových technologií a konceptů:
 
 **Vývoj backendu:**
-- **Integrovali** jste GitHub Models API pro funkce AI
-- **Postavili** jste RESTful API pomocí Flask s řádným zpracováním chyb
-- **Implementovali** bezpečné ověřování pomocí proměnných prostředí
-- **Nakonfigurovali** jste CORS pro cross-origin požadavky mezi frontendem a backendem
+- **Propojili** jste aplikaci s poskytovatelem AI modelů (Microsoft Foundry nebo Ollama), který zajišťuje funkce AI
+- **Vytvořili** jste RESTful API pomocí FastAPI se správným ošetřením chyb
+- **Implementovali** jste zabezpečené ověřování pomocí proměnných prostředí
+- **Nastavili** jste CORS pro požadavky napříč doménami mezi frontendem a backendem
 
 **Vývoj frontendu:**
 - **Vytvořili** jste responzivní chatovací rozhraní pomocí sémantického HTML
-- **Implementovali** moderní JavaScript s async/await a architekturou založenou na třídách
-- **Navrhli** atraktivní uživatelské rozhraní s CSS Grid, Flexboxem a animacemi
-- **Přidali** jste funkce přístupnosti a principy responzivního designu
+- **Implementovali** jste moderní JavaScript s async/await a architekturou založenou na třídách
+- **Navrhli** jste poutavé uživatelské rozhraní pomocí CSS Grid, Flexboxu a animací
+- **Přidali** jste funkce přístupnosti a uplatnili principy responzivního designu
 
-**Full-stack integrace:**
-- **Propojili** frontend a backend přes HTTP API volání
-- **Zvládli** jste interakce uživatelů v reálném čase a asynchronní tok dat
-- **Implementovali** jste zpracování chyb a zpětnou vazbu uživatelům v celé aplikaci
-- **Testovali** jste kompletní pracovní tok aplikace od vstupu uživatele po odpověď AI
+**Integrace full-stack aplikace:**
+- **Propojili** jste frontend a backend prostřednictvím volání HTTP API
+- **Ošetřili** jste interakce s uživatelem v reálném čase a asynchronní tok dat
+- **Implementovali** jste v celé aplikaci ošetření chyb a zpětnou vazbu pro uživatele
+- **Otestovali** jste kompletní pracovní postup aplikace od vstupu uživatele až po odpověď AI
 
-### Klíčové výstupy učení
+### Klíčové výsledky učení
 
 ```mermaid
 mindmap
-  root((Dovednosti aplikace AI Chat))
+  root((AI Chat App Skills))
     API Integration
       Authentication
       Error Handling
@@ -2296,79 +2256,83 @@ mindmap
       Modern CSS
       ES6+ JavaScript
     User Experience
-      Responzivní design
-      Přístupnost
-      Interakce v reálném čase
+      Responsive Design
+      Accessibility
+      Real-time Interaction
     AI Understanding
       Prompt Engineering
-      Parametry modelu
-      Průběh konverzace
+      Model Parameters
+      Conversation Flow
 ```
-Tento projekt vás seznámil se základy vytváření aplikací poháněných AI, které představují budoucnost webového vývoje. Nyní rozumíte tomu, jak začlenit schopnosti AI do tradičních webových aplikací a vytvářet poutavé uživatelské zážitky, které působí inteligentně a citlivě.
 
-### Profesionální uplatnění
+Tento projekt vás seznámil se základy tvorby aplikací s AI, které představují budoucnost vývoje webových aplikací. Nyní rozumíte tomu, jak integrovat funkce AI do tradičních webových aplikací a vytvářet poutavé uživatelské prostředí, které působí inteligentně a pohotově.
 
-Dovednosti, které jste získali v této lekci, jsou přímo použitelné v moderních softwarových kariérách:
+### Uplatnění v praxi
 
-- **Full-stack webový vývoj** za použití moderních frameworků a API
-- **Integrace AI** do webových aplikací a mobilních aplikací
-- **Návrh a vývoj API** pro architektury mikroservis
-- **Vývoj uživatelského rozhraní** se zaměřením na přístupnost a responzivní design
-- **Praktiky DevOps** včetně konfigurace prostředí a nasazení
+Dovednosti, které jste si v této lekci osvojili, můžete přímo uplatnit v moderních profesích v oblasti vývoje softwaru:
 
-### Pokračování ve vaší AI vývojové cestě
+- **Full-stack vývoj webových aplikací** pomocí moderních frameworků a API
+- **Integrace AI** do webových a mobilních aplikací
+- **Návrh a vývoj API** pro architektury mikroslužeb
+- **Vývoj uživatelských rozhraní** se zaměřením na přístupnost a responzivní design
+- **Postupy DevOps** včetně konfigurace prostředí a nasazení
 
-**Další kroky ve vzdělávání:**
-- **Prozkoumejte** pokročilejší modely AI a API (GPT-4, Claude, Gemini)
-- **Naučte se** techniky prompt engineeringu pro lepší AI odpovědi
-- **Studujte** návrh konverzací a principy uživatelské zkušenosti chatbotů
-- **Zkoumejte** bezpečnost AI, etiku a odpovědné praktiky vývoje AI
+### Pokračování v cestě za vývojem AI
+
+**Další kroky při učení:**
+- **Prozkoumejte** pokročilejší modely a API AI (GPT-4, Claude, Gemini)
+- **Naučte se** techniky prompt engineeringu pro kvalitnější odpovědi AI
+- **Prostudujte** návrh konverzací a principy uživatelského prostředí chatbotů
+- **Prozkoumejte** bezpečnost, etiku a zásady odpovědného vývoje AI
 - **Vytvářejte** složitější aplikace s pamětí konverzace a povědomím o kontextu
 
-**Pokročilé nápady na projekty:**
-- Víceuživatelské chatovací místnosti s AI moderací
-- Chatboti zákaznického servisu s AI
-- Vzdělávací asistenti s přizpůsobeným učením
-- Spolupracovníci na kreativní psaní s různými AI osobnostmi
-- Asistenti pro technickou dokumentaci pro vývojáře
+**Nápady na pokročilé projekty:**
+- Víceuživatelské chatovací místnosti s moderováním pomocí AI
+- Chatboti zákaznické podpory s AI
+- Vzdělávací asistenti pro doučování s personalizovaným učením
+- Spolupracovníci při tvůrčím psaní s různými osobnostmi AI
+- Asistenti pro technickou dokumentaci určení vývojářům
 
 ## Začínáme s GitHub Codespaces
 
-Chcete si tento projekt vyzkoušet v cloudovém vývojovém prostředí? GitHub Codespaces poskytuje kompletní vývojové prostředí ve vašem prohlížeči, ideální pro experimentování s AI aplikacemi bez potřeby lokálního nastavení.
+Chcete si tento projekt vyzkoušet v cloudovém vývojovém prostředí? GitHub Codespaces nabízí kompletní vývojové prostředí ve vašem prohlížeči, které se skvěle hodí k experimentování s aplikacemi AI bez nutnosti lokálního nastavení.
 
 ### Nastavení vývojového prostředí
 
-**Krok 1: Vytvořte z šablony**
-- **Přejděte** do [repositáře Web Dev For Beginners](https://github.com/microsoft/Web-Dev-For-Beginners)
-- **Klikněte** na „Use this template“ v pravém horním rohu (ujistěte se, že máte přihlášený účet GitHub)
+**Krok 1: Vytvořte projekt ze šablony**
+- **Přejděte** do [úložiště Web Dev For Beginners](https://github.com/microsoft/Web-Dev-For-Beginners)
+- **Klikněte** v pravém horním rohu na „Použít tuto šablonu“ (ujistěte se, že jste přihlášeni ke GitHubu)
 
-![Rozhraní pro vytvoření ze šablony, ukazující zelené tlačítko "Use this template"](../../../translated_images/cs/template.67ad477109d29a2b.webp)
+![Rozhraní pro vytvoření projektu ze šablony se zeleným tlačítkem „Použít tuto šablonu“](../../../translated_images/cs/template.67ad477109d29a2b.webp)
 
 **Krok 2: Spusťte Codespaces**
-- **Otevřete** právě vytvořený repozitář
-- **Klikněte** na zelené tlačítko "Code" a vyberte "Codespaces"
-- **Zvolte** "Create codespace on main" pro spuštění vašeho vývojového prostředí
+- **Otevřete** nově vytvořené úložiště
+- **Klikněte** na zelené tlačítko „Code“ a vyberte „Codespaces“
+- **Vyberte** „Vytvořit codespace ve větvi main“ a spusťte vývojové prostředí
 
 ![Rozhraní pro vytvoření codespace s možnostmi spuštění cloudového vývojového prostředí](../../../translated_images/cs/codespace.bcecbdf5d2747d3d.webp)
 
 **Krok 3: Konfigurace prostředí**
 Po načtení Codespace budete mít k dispozici:
-- **Předinstalované** Python, Node.js a všechny potřebné vývojové nástroje
-- **Rozhraní VS Code** s rozšířeními pro webový vývoj
-- **Terminálový přístup** pro spuštění backend a frontend serverů
-- **Přesměrování portů** pro testování vašich aplikací
+- **Předinstalovaný** Python, Node.js a všechny potřebné vývojové nástroje
+- **Rozhraní VS Code** s rozšířeními pro vývoj webových aplikací
+- **Přístup k terminálu** pro spuštění backendových a frontendových serverů
+- **Přesměrování portů** pro testování aplikací
+
+**Krok 4: Přidejte nastavení poskytovatele AI**
+Codespaces vám neposkytne klíč AI. Přidejte `LLM_BASE_URL`, `LLM_API_KEY` a `LLM_MODEL` jako [tajné kódy Codespaces](https://docs.github.com/en/codespaces/managing-your-codespaces/managing-secrets-for-your-codespaces), nebo je vložte do souboru `.env` svého backendu. Pokud používáte Ollama, musí běžet na stejném místě jako váš backend, takže Microsoft Foundry bývá v Codespace obvykle jednodušší volbou.
 
 **Co Codespaces nabízí:**
-- **Odstraňuje** problémy s nastavením a konfigurací lokálního prostředí
-- **Poskytuje** konzistentní vývojové prostředí na různých zařízeních
-- **Obsahuje** předkonfigurované nástroje a rozšíření pro webový vývoj
+- **Eliminuje** problémy s nastavením a konfigurací lokálního prostředí
+- **Poskytuje** konzistentní vývojové prostředí napříč různými zařízeními
+- **Obsahuje** předem nakonfigurované nástroje a rozšíření pro vývoj webových aplikací
 - **Nabízí** bezproblémovou integraci s GitHubem pro správu verzí a spolupráci
 
-> 🚀 **Profesionální tip**: Codespaces je ideální pro učení a prototypování AI aplikací, protože automaticky zvládá veškerou složitou konfiguraci prostředí, což vám umožní soustředit se na tvorbu a učení místo řešení konfigurace.
+> 🚀 **Tip od profesionála**: Codespaces se skvěle hodí k učení a vytváření prototypů aplikací AI, protože automaticky vyřeší veškeré složité nastavení prostředí a umožní vám soustředit se na tvorbu a učení namísto řešení problémů s konfigurací.
 
 ---
 
 <!-- CO-OP TRANSLATOR DISCLAIMER START -->
-**Prohlášení o vyloučení odpovědnosti**:
-Tento dokument byl přeložen pomocí AI překladatelské služby [Co-op Translator](https://github.com/Azure/co-op-translator). Přestože usilujeme o přesnost, mějte prosím na paměti, že automatizované překlady mohou obsahovat chyby nebo nepřesnosti. Původní dokument v jeho mateřském jazyce by měl být považován za závazný zdroj. Pro kritické informace se doporučuje profesionální překlad lidským překladatelem. Nejsme odpovědní za jakékoli nedorozumění nebo nesprávné výklady vyplývající z použití tohoto překladu.
+**Prohlášení o omezení odpovědnosti**:
+Tento dokument byl přeložen pomocí AI překladatelské služby [Co-op Translator](https://github.com/Azure/co-op-translator). Přestože usilujeme o co největší přesnost, mějte prosím na paměti, že automatizované překlady mohou obsahovat chyby nebo nepřesnosti. Originální dokument v jeho mateřském jazyce by měl být považován za autoritativní zdroj. Pro kritické informace se doporučuje profesionální lidský překlad. Nejsme odpovědní za jakékoli nedorozumění nebo nesprávné interpretace vzniklé použitím tohoto překladu.
 <!-- CO-OP TRANSLATOR DISCLAIMER END -->

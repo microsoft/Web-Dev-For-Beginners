@@ -1,140 +1,142 @@
-# JavaScript Alapok: Tömbök és Ciklusok
+# JavaScript-alapok: tömbök és ciklusok
 
-![JavaScript Basics - Arrays](../../../../translated_images/hu/webdev101-js-arrays.439d7528b8a29455.webp)
-> Sketchnote készítette: [Tomomi Imura](https://twitter.com/girlie_mac)
+![JavaScript-alapok – tömbök](../../../../translated_images/hu/webdev101-js-arrays.439d7528b8a29455.webp)
+> Vázlatrajz: [Tomomi Imura](https://twitter.com/girlie_mac)
 
 ```mermaid
 journey
-    title A tömbjeid és ciklusaid kalandja
-    section Tömb alapok
-      Tömbök létrehozása: 5: You
-      Elem elérése: 4: You
-      Tömb metódusok: 5: You
-    section Ciklus mesterfok
-      For ciklusok: 4: You
-      While ciklusok: 5: You
-      Modern szintaxis: 4: You
-    section Adatfeldolgozás
-      Tömb + ciklusok: 5: You
-      Valós világ alkalmazások: 4: You
-      Teljesítmény optimalizálás: 5: You
+    title Your Arrays & Loops Adventure
+    section Array Fundamentals
+      Creating Arrays: 5: You
+      Accessing Elements: 4: You
+      Array Methods: 5: You
+    section Loop Mastery
+      For Loops: 4: You
+      While Loops: 5: You
+      Modern Syntax: 4: You
+    section Data Processing
+      Array + Loops: 5: You
+      Real-world Applications: 4: You
+      Performance Optimization: 5: You
 ```
-## Előadás előtti kvíz
-[Előadás előtti kvíz](https://ff-quizzes.netlify.app/web/quiz/13)
 
-Gondolkodtál már azon, hogyan tartják számon a weboldalak a kosárban lévő termékeket, vagy hogyan jelenítik meg a barátlistádat? Itt jönnek képbe a tömbök és a ciklusok. A tömbök olyan digitális tárolók, amelyek több információt is magukban tartanak, míg a ciklusok lehetővé teszik, hogy az összes adatot hatékonyan kezeld ismétlődő kód nélkül.
+## Előzetes kvíz
+[Előzetes kvíz](https://ff-quizzes.netlify.app/web/quiz/13)
 
-Ezek a két fogalom együtt alapját képezik az információkezelésnek a programjaidban. Megtanulod, hogyan menj el a minden lépést kézzel leíró módszertől egy okos, hatékony kód kialakításáig, ami akár százakat vagy ezreket is képes gyorsan feldolgozni.
+Elgondolkodtál már azon, hogyan tartják számon a weboldalak a bevásárlókosár elemeit, vagy hogyan jelenítik meg az ismerőseid listáját? Ehhez tömbökre és ciklusokra van szükség. A tömbök olyan digitális tárolók, amelyek több információt is őriznek, a ciklusok pedig lehetővé teszik, hogy ismétlődő kód nélkül, hatékonyan dolgozzunk fel minden adatot.
 
-A lecke végére megérted, hogyan lehet összetett adatfeldolgozási feladatokat néhány sor kóddal megoldani. Fedezzük fel ezeket az alapvető programozási fogalmakat!
+Ez a két fogalom együtt alkotja a programokban történő adatkezelés alapját. Megtanulhatod, hogyan léphetsz túl az egyes lépések kézi leírásán, és hogyan készíthetsz olyan okos, hatékony kódot, amely gyorsan képes akár több száz vagy ezer elemet is feldolgozni.
+
+A lecke végére megérted, hogyan végezhetsz el összetett adatfeldolgozási feladatokat mindössze néhány sor kóddal. Fedezzük fel ezeket az alapvető programozási fogalmakat.
 
 [![Tömbök](https://img.youtube.com/vi/1U4qTyq02Xw/0.jpg)](https://youtube.com/watch?v=1U4qTyq02Xw "Arrays")
 
 [![Ciklusok](https://img.youtube.com/vi/Eeh7pxtTZ3k/0.jpg)](https://www.youtube.com/watch?v=Eeh7pxtTZ3k "Loops")
 
-> 🎥 Kattints a fenti képekre a tömbökről és ciklusokról szóló videókért.
+> 🎥 A tömbökről és ciklusokról szóló videókért kattints a fenti képekre.
 
-> Ezt a leckét elvégezheted a [Microsoft Learn-en](https://docs.microsoft.com/learn/modules/web-development-101-arrays/?WT.mc_id=academic-77807-sagibbon)!
+> Ezt a leckét a [Microsoft Learn](https://learn.microsoft.com/training/modules/web-development-101-arrays/?WT.mc_id=academic-77807-sagibbon)!
 
 ```mermaid
 mindmap
-  root((Adatfeldolgozás))
+  root((Data Processing))
     Arrays
       Structure
-        Négyzetes zárójelek szintaxisa
-        Nulláról induló indexelés
-        Dinamikus méretezés
+        Square brackets syntax
+        Zero-based indexing
+        Dynamic sizing
       Operations
         push/pop
         shift/unshift
         indexOf/includes
       Types
-        Számok tömbje
-        Karakterláncok tömbje
-        Vegyes típusok
+        Numbers array
+        Strings array
+        Mixed types
     Loops
       For Loops
-        Iterációk számlálása
-        Tömbfeldolgozás
-        Megjósolható folyamat
+        Counting iterations
+        Array processing
+        Predictable flow
       While Loops
-        Feltétel alapú
-        Ismeretlen iterációk
-        Felhasználói bemenet
+        Condition-based
+        Unknown iterations
+        User input
       Modern Syntax
         for...of
         forEach
-        Funkcionális módszerek
+        Functional methods
     Applications
       Data Analysis
-        Statisztika
-        Szűrés
-        Átalakítások
+        Statistics
+        Filtering
+        Transformations
       User Interfaces
-        Listák
-        Menüek
-        Galériák
+        Lists
+        Menus
+        Galleries
 ```
+
 ## Tömbök
 
-Gondolj a tömbökre úgy, mint egy digitális iratszekrényre – ahelyett, hogy egy fiókban csak egy dokumentumot tárolnál, több kapcsolódó elemet rendezhetsz egyetlen, strukturált tárolóban. Programozási értelemben a tömbök lehetővé teszik, hogy több információt tárolj egy rendezett csomagban.
+Képzeld el a tömböket digitális irattartóként: ahelyett, hogy minden dokumentumot külön fiókban tárolnál, több kapcsolódó elemet is rendszerezhetsz egyetlen, strukturált tárolóban. A programozásban a tömbök segítségével több információt tárolhatsz egyetlen rendezett csomagban.
 
-Akár egy fényképgalériát építesz, teendőlistát kezelsz, vagy egy játék magas pontszámait tartod nyilván, a tömbök az adatkezelés alapját adják. Nézzük meg, hogyan működnek.
+Akár fotógalériát készítesz, akár teendőlistát kezelsz, akár egy játékban követed a legmagasabb pontszámokat, a tömbök biztosítják az adatok rendszerezésének alapját. Nézzük meg, hogyan működnek.
 
-✅ Mindenütt ott vannak a tömbök! Tudsz mondani egy valós példát egy tömbre, például egy napelem tömböt?
+✅ A tömbök mindenütt ott vannak! Tudsz mondani egy való életből vett példát tömbre, például egy napelemparkot?
 
 ### Tömbök létrehozása
 
-A tömb létrehozása szuper egyszerű – csak használj szögletes zárójeleket!
+Tömböt létrehozni nagyon egyszerű – csak szögletes zárójeleket kell használni!
 
 ```javascript
-// Üres tömb - olyan, mint egy üres bevásárlókocsi, amely várja a termékeket
+// Empty array - like an empty shopping cart waiting for items
 const myArray = [];
 ```
 
 **Mi történik itt?**
-Épp most hoztál létre egy üres tárolót ezekkel a szögletes zárójelekkel `[]`. Gondolj rá úgy, mint egy üres könyvespolcra – készen áll arra, hogy bármilyen könyvet rendszerezz benne.
+Ezekkel a szögletes zárójelekkel épp most hoztál létre egy üres tárolót `[]`. Képzeld el úgy, mint egy üres könyvtári polcot: készen áll arra, hogy elhelyezd rajta a rendszerezni kívánt könyveket.
 
-Tömbödet kezdettől fogva töltheted kezdeti értékekkel is:
+A tömböt már kezdettől fogva feltöltheted kezdeti értékekkel is:
 
 ```javascript
-// A fagyizó ízválasztéka
+// Your ice cream shop's flavor menu
 const iceCreamFlavors = ["Chocolate", "Strawberry", "Vanilla", "Pistachio", "Rocky Road"];
 
-// Egy felhasználó profiladatai (különböző típusú adatok keveréke)
+// A user's profile info (mixing different types of data)
 const userData = ["John", 25, true, "developer"];
 
-// Kedvenc tantárgyad dolgozatai
+// Test scores for your favorite class
 const scores = [95, 87, 92, 78, 85];
 ```
 
-**Érdekes dolgok, amikre figyelj:**
-- A tömbben tárolhatsz szöveget, számokat, vagy akár igaz/hamis értékeket is
-- Csak vesszővel válaszd el az elemeket – könnyű!
-- A tömbök tökéletesek kapcsolódó adatok egyben tartására
+**Érdekességek:**
+- Szöveget, számokat, sőt true/és false értékeket is tárolhatsz ugyanabban a tömbben
+- Csak vesszővel válaszd el az elemeket – ilyen egyszerű!
+- A tömbök tökéletesek a kapcsolódó információk egy helyen történő tárolására
 
 ```mermaid
 flowchart LR
-    A["📦 Tömbök"] --> B["Létrehozás [ ]"]
-    A --> C["Több elem tárolása"]
-    A --> D["Hozzáférés index alapján"]
+    A["📦 Arrays"] --> B["Create [ ]"]
+    A --> C["Store Multiple Items"]
+    A --> D["Access by Index"]
     
     B --> B1["const arr = []"]
     B --> B2["const arr = [1,2,3]"]
     
-    C --> C1["Számok"]
-    C --> C2["Szövegek"]
-    C --> C3["Logikai értékek"]
-    C --> C4["Vegyes típusok"]
+    C --> C1["Numbers"]
+    C --> C2["Strings"]
+    C --> C3["Booleans"]
+    C --> C4["Mixed Types"]
     
-    D --> D1["arr[0] = első"]
-    D --> D2["arr[1] = második"]
-    D --> D3["arr[2] = harmadik"]
+    D --> D1["arr[0] = first"]
+    D --> D2["arr[1] = second"]
+    D --> D3["arr[2] = third"]
     
-    E["📊 Tömb index"] --> E1["0. index: első"]
-    E --> E2["1. index: második"]
-    E --> E3["2. index: harmadik"]
-    E --> E4["n-1. index: utolsó"]
+    E["📊 Array Index"] --> E1["Index 0: First"]
+    E --> E2["Index 1: Second"]
+    E --> E3["Index 2: Third"]
+    E --> E4["Index n-1: Last"]
     
     style A fill:#e3f2fd
     style B fill:#e8f5e8
@@ -142,164 +144,166 @@ flowchart LR
     style D fill:#f3e5f5
     style E fill:#e0f2f1
 ```
-### Tömb indexelése
 
-Itt van valami, ami elsőre furcsa lehet: a tömbök az elemeket 0-tól számozzák, nem 1-től. Ez a nullával kezdődő indexelés a számítógép memóriájának működéséből ered – régi programozói konvenció, ami már a korai C nyelvű programozás idején is létezett. Minden helyhez a tömbben tartozik egy saját címszám, amelyet **index**-nek hívunk.
+### Tömbindexelés
+
+Elsőre talán szokatlannak tűnhet, de a tömbök elemeinek számozása 0-val kezdődik, nem 1-gyel. Ez a nullától induló indexelés a számítógép memóriájának működésében gyökerezik – a programozási nyelvek, például a C korai időszaka óta bevett szokás. A tömb minden egyes helyének saját címértéke van, amelyet **indexnek**.
 
 | Index | Érték | Leírás |
 |-------|-------|-------------|
-| 0 | "Csokoládé" | Első elem |
-| 1 | "Eper" | Második elem |
-| 2 | "Vanília" | Harmadik elem |
-| 3 | "Pisztácia" | Negyedik elem |
-| 4 | "Rocky Road" | Ötödik elem |
+| 0 | „Csokoládé” | Első elem |
+| 1 | „Eper” | Második elem |
+| 2 | „Vanília” | Harmadik elem |
+| 3 | „Pisztácia” | Negyedik elem |
+| 4 | „Rocky Road” | Ötödik elem |
 
-✅ Meglep, hogy a tömbök nullás indextől indulnak? Néhány programozási nyelvben 1-től kezdik az indexelést. Érdekes története van ennek, amit elolvashatsz a [Wikipédián](https://en.wikipedia.org/wiki/Zero-based_numbering).
+✅ Meglep, hogy a tömbök indexelése nullával kezdődik? Egyes programozási nyelvekben az indexek 1-től indulnak. Ennek érdekes története van, amelyről [a Wikipédián olvashatsz](https://en.wikipedia.org/wiki/Zero-based_numbering).
 
-**Tömb elemeinek elérése:**
+**Tömbelemek elérése:**
 
 ```javascript
 const iceCreamFlavors = ["Chocolate", "Strawberry", "Vanilla", "Pistachio", "Rocky Road"];
 
-// Egyedi elemek elérése zárójel notációval
-console.log(iceCreamFlavors[0]); // "Csokoládé" - első elem
-console.log(iceCreamFlavors[2]); // "Vanília" - harmadik elem
-console.log(iceCreamFlavors[4]); // "Rocky Road" - utolsó elem
+// Access individual elements using bracket notation
+console.log(iceCreamFlavors[0]); // "Chocolate" - first element
+console.log(iceCreamFlavors[2]); // "Vanilla" - third element
+console.log(iceCreamFlavors[4]); // "Rocky Road" - last element
 ```
 
-**Levezetés, mi történik itt:**
-- **Használ** szögletes zárójelezést az indexszel az elemek eléréséhez
-- **Visszatér** a tömb adott pozícióján tárolt értékkel
-- **0-tól kezd** számlálni, így az első elem indexe 0
+**Nézzük meg, mi történik:**
+- **A** szögletes zárójeles jelölés az indexszámmal együtt az elemek elérésére szolgál
+- **Visszaadja** a tömb adott pozícióján tárolt értéket
+- **A számozás** 0-tól indul, így az első elem indexe 0
 
-**Tömb elemeinek módosítása:**
+**Tömbelemek módosítása:**
 
 ```javascript
-// Egy létező érték megváltoztatása
+// Change an existing value
 iceCreamFlavors[4] = "Butter Pecan";
-console.log(iceCreamFlavors[4]); // "Vajdió"
+console.log(iceCreamFlavors[4]); // "Butter Pecan"
 
-// Új elem hozzáadása a végén
+// Add a new element at the end
 iceCreamFlavors[5] = "Cookie Dough";
-console.log(iceCreamFlavors[5]); // "Süti Tészta"
+console.log(iceCreamFlavors[5]); // "Cookie Dough"
 ```
 
-**Az előző példában:**
-- **Módosítottuk** az 4-es indexű elemet "Rocky Road"-ról "Butter Pecan"-ra
-- **Beszúrtunk** egy új elemet "Cookie Dough" néven az 5-ös indexen
-- **Automatikusan** megnöveltük a tömb hosszát, amikor a határon túl bővítettünk
+**A fenti példában:**
+- **módosítottuk** a 4-es indexű elemet: a „Rocky Road” helyett „Vajas pekándió” került oda
+- **hozzáadtunk** egy új elemet, a „Cookie Dough”-t, az 5-ös indexhez
+- **automatikusan megnöveltük** a tömb hosszát, amikor az aktuális tartományon túl adtunk hozzá elemet
 
-### Tömb hossza és gyakori metódusok
+### A tömb hossza és gyakori metódusai
 
-A tömbök beépített tulajdonságokkal és metódusokkal rendelkeznek, amik megkönnyítik az adatkezelést.
+A tömbök beépített tulajdonságokkal és metódusokkal rendelkeznek, amelyek sokkal könnyebbé teszik az adatokkal való munkát.
 
-**Tömb hosszának lekérdezése:**
+**A tömb hosszának meghatározása:**
 
 ```javascript
 const iceCreamFlavors = ["Chocolate", "Strawberry", "Vanilla", "Pistachio", "Rocky Road"];
 console.log(iceCreamFlavors.length); // 5
 
-// A hossz automatikusan frissül, ahogy a tömb változik
+// Length updates automatically as array changes
 iceCreamFlavors.push("Mint Chip");
 console.log(iceCreamFlavors.length); // 6
 ```
 
 **Fontos tudnivalók:**
-- **Visszaadja** az elemek összes számát a tömbben
-- **Automatikusan frissül**, amikor elemeket adsz hozzá vagy törölsz
-- **Dinamikus számlálást ad**, ami hasznos ciklusokhoz és ellenőrzéshez
+- **Visszaadja** a tömb elemeinek teljes számát
+- **Automatikusan frissül** elemek hozzáadásakor vagy eltávolításakor
+- **Dinamikus elemszámot biztosít** ami hasznos a ciklusoknál és az ellenőrzésnél
 
-**Lényeges tömb metódusok:**
+**Alapvető tömbmetódusok:**
 
 ```javascript
 const fruits = ["apple", "banana", "orange"];
 
-// Elemek hozzáadása
-fruits.push("grape");           // Hozzáadás a végéhez: ["alma", "banán", "narancs", "szőlő"]
-fruits.unshift("strawberry");   // Hozzáadás az elejére: ["eper", "alma", "banán", "narancs", "szőlő"]
+// Add elements
+fruits.push("grape");           // Adds to end: ["apple", "banana", "orange", "grape"]
+fruits.unshift("strawberry");   // Adds to beginning: ["strawberry", "apple", "banana", "orange", "grape"]
 
-// Elemek eltávolítása
-const lastFruit = fruits.pop();        // Eltávolítja és visszaadja a "szőlőt"
-const firstFruit = fruits.shift();     // Eltávolítja és visszaadja az "epert"
+// Remove elements
+const lastFruit = fruits.pop();        // Removes and returns "grape"
+const firstFruit = fruits.shift();     // Removes and returns "strawberry"
 
-// Elemek keresése
-const index = fruits.indexOf("banana"); // Visszaadja az 1-et ("banán" pozíciója)
-const hasApple = fruits.includes("apple"); // Visszaadja az igaz értéket
+// Find elements
+const index = fruits.indexOf("banana"); // Returns 1 (position of "banana")
+const hasApple = fruits.includes("apple"); // Returns true
 ```
 
-**Ezekről a metódusokról tudnod kell:**
-- **Hozzáad** elemeket a `push()` (végén) és az `unshift()` (elején)
-- **Eltávolít** elemeket a `pop()` (végén) és a `shift()` (elején)
-- **Megkeres** elemeket az `indexOf()` segítségével, és ellenőrzi a létezésüket az `includes()`-zal
-- **Visszaad** hasznos értékeket, mint eltávolított elemek vagy pozíciók
+**Ezeknek a metódusoknak a megértése:**
+- **Hozzáad** elemeket a `push()` (végére) és a `unshift()` (elejére)
+- **Eltávolít** elemeket a `pop()` (végéről) és az `shift()` (elejéről)
+- **Megkeresi** az elemeket `indexOf()` és ellenőrzi, hogy léteznek-e `includes()`
+- **Visszaad** hasznos értékeket, például az eltávolított elemeket vagy azok indexét
 
-✅ Próbáld ki! Használd böngésződ konzolját, hogy létrehozz és kezelj egy saját tömböt.
+✅ Próbáld ki te is! Hozz létre és módosíts egy általad készített tömböt a böngésződ konzoljában.
 
-### 🧠 **Tömb alapok ellenőrzése: Adatok rendszerezése**
+### 🧠 **A tömbök alapjai – az adatok rendszerezése**
 
-**Teszteld a tömbös tudásod:**
-- Miért gondolod, hogy a tömbök 0-tól számolnak és nem 1-től?
-- Mi történik, ha olyan indexet próbálsz elérni, ami nem létezik (pl. `arr[100]` egy 5 elemű tömbben)?
-- Tudsz mondani három valós példát, ahol a tömbök hasznosak lehetnek?
+**Tedd próbára a tömbökről szerzett tudásodat:**
+- Szerinted miért 0-tól indul a tömbök számozása 1 helyett?
+- Mi történik, ha olyan indexet próbálsz elérni, amely nem létezik (például `arr[100]` egy 5 elemű tömbben)?
+- Tudsz mondani három olyan valós életből vett helyzetet, amelyben hasznosak lennének a tömbök?
 
 ```mermaid
 stateDiagram-v2
     [*] --> EmptyArray: const arr = []
-    EmptyArray --> WithItems: Elemek hozzáadása
-    WithItems --> Accessing: Indexek használata
-    Accessing --> Modifying: Értékek módosítása
-    Modifying --> Processing: Metódusok használata
+    EmptyArray --> WithItems: Add elements
+    WithItems --> Accessing: Use indexes
+    Accessing --> Modifying: Change values
+    Modifying --> Processing: Use methods
     
     WithItems --> WithItems: push(), unshift()
     Processing --> Processing: pop(), shift()
     
     note right of Accessing
-        Nulláról induló indexelés
-        arr[0] = első elem
+        Zero-based indexing
+        arr[0] = first element
     end note
     
     note right of Processing
-        Beépített metódusok
-        Dinamikus műveletek
+        Built-in methods
+        Dynamic operations
     end note
 ```
-> **Valós tapasztalat**: A programozásban a tömbök mindenhol jelen vannak! Közösségi média hírfolyamok, bevásárlókosarak, képgalériák, lejátszási listák - ezek mind tömbök a háttérben!
+
+> **Gyakorlati tudnivaló**: A tömbök mindenütt jelen vannak a programozásban! A közösségi oldalak hírfolyamai, a bevásárlókosarak, a fotógalériák és a lejátszási listák dalai – a háttérben mind tömbök!
 
 ## Ciklusok
 
-Gondolj arra a hírhedt büntetésre Charles Dickens regényeiben, ahol a diákoknak többszörös sorokban kellett ugyanazt írogatniuk táblára. Képzeld el, ha valaki csak annyit mondhatna, hogy „írd le ezt a mondatot 100-szor”, és az meg is történne automatikusan. Pont ezt csinálják a ciklusok a kódoddal.
+Gondolj Charles Dickens regényeinek híres büntetésére, amikor a diákoknak újra és újra sorokat kellett írniuk egy palatáblára. Képzeld el, hogy egyszerűen utasíthatnál valakit: „írd le ezt a mondatot 100-szor”, és a feladat automatikusan elkészülne. Pontosan ezt teszik a ciklusok a kódoddal.
 
-A ciklusok olyanok, mint egy kitartó asszisztens, aki hibátlanul ismételheti el a feladatokat. Akár a bevásárlókosár minden elemét leellenőriznéd, vagy az összes képet megmutatnád egy albumban, a ciklusok hatékonyan kezelik az ismétlődést.
+A ciklusok olyanok, mint egy fáradhatatlan segítő, aki hibázás nélkül képes ismételni a feladatokat. Akár a bevásárlókosár minden elemét kell ellenőrizned, akár egy album összes fényképét kell megjelenítened, a ciklusok hatékonyan kezelik az ismétlést.
 
-A JavaScript többféle ciklustípust kínál. Nézzük meg mindegyiket, és értsük meg, hogy mikor érdemes használni őket.
+A JavaScript többféle ciklust kínál. Nézzük meg mindegyiket, és értsük meg, mikor érdemes használni őket.
 
 ```mermaid
 flowchart TD
-    A["🔄 Ciklustípusok"] --> B["For ciklus"]
-    A --> C["While ciklus"]
-    A --> D["For...of ciklus"]
-    A --> E["forEach metódus"]
+    A["🔄 Loop Types"] --> B["For Loop"]
+    A --> C["While Loop"]
+    A --> D["For...of Loop"]
+    A --> E["forEach Method"]
     
-    B --> B1["Ismert iterációk"]
-    B --> B2["Számláló alapú"]
-    B --> B3["for(init; feltétel; növelés)"]
+    B --> B1["Known iterations"]
+    B --> B2["Counter-based"]
+    B --> B3["for(init; condition; increment)"]
     
-    C --> C1["Ismeretlen iterációk"]
-    C --> C2["Feltétel alapú"]
-    C --> C3["while(feltétel)"]
+    C --> C1["Unknown iterations"]
+    C --> C2["Condition-based"]
+    C --> C3["while(condition)"]
     
     D --> D1["Modern ES6+"]
-    D --> D2["Tömb iteráció"]
-    D --> D3["for(elem a tömbön)"]
+    D --> D2["Array iteration"]
+    D --> D3["for(item of array)"]
     
-    E --> E1["Funkcionális stílus"]
-    E --> E2["Tömb metódus"]
-    E --> E3["tömb.forEach(visszahívás)"]
+    E --> E1["Functional style"]
+    E --> E2["Array method"]
+    E --> E3["array.forEach(callback)"]
     
-    F["⏰ Mikor használjuk"] --> F1["For: Számlálás, indexek"]
-    F --> F2["While: Felhasználói bevitel, keresés"]
-    F --> F3["For...of: Egyszerű iteráció"]
-    F --> F4["forEach: Funkcionális programozás"]
+    F["⏰ When to Use"] --> F1["For: Counting, indexes"]
+    F --> F2["While: User input, searching"]
+    F --> F3["For...of: Simple iteration"]
+    F --> F4["forEach: Functional programming"]
     
     style A fill:#e3f2fd
     style B fill:#e8f5e8
@@ -308,57 +312,58 @@ flowchart TD
     style E fill:#e0f2f1
     style F fill:#fce4ec
 ```
+
 ### For ciklus
 
-A `for` ciklus olyan, mintha időzítőt állítanál be – pontosan tudod, hányszor akarod, hogy valami megtörténjen. Nagyon szervezett és kiszámítható, ami tökéletessé teszi tömbökkel való munkához vagy amikor számolnod kell.
+A `for` ciklus olyan, mint egy időzítő beállítása: pontosan tudod, hányszor szeretnéd, hogy valami megtörténjen. Jól rendszerezett és kiszámítható, ezért tökéletes tömbök feldolgozására vagy dolgok megszámlálására.
 
-**For ciklus szerkezete:**
+**A for ciklus felépítése:**
 
-| Része | Célja | Példa |
+| Összetevő | Célja | Példa |
 |-----------|---------|----------|
-| **Inicializálás** | Kezdőérték beállítása | `let i = 0` |
-| **Feltétel** | Mikor folytatódjon | `i < 10` |
-| **Inkrementálás** | Hogyan frissít | `i++` |
+| **Inicializálás** | Beállítja a kezdőértéket | `let i = 0` |
+| **Feltétel** | Meghatározza, hogy folytatódjon-e | `i < 10` |
+| **Növelés** | Meghatározza, hogyan frissüljön az érték | `i++` |
 
 ```javascript
-// Számolás 0-tól 9-ig
+// Counting from 0 to 9
 for (let i = 0; i < 10; i++) {
   console.log(`Count: ${i}`);
 }
 
-// Gyakoribb példa: pontszámok feldolgozása
+// More practical example: processing scores
 const testScores = [85, 92, 78, 96, 88];
 for (let i = 0; i < testScores.length; i++) {
   console.log(`Student ${i + 1}: ${testScores[i]}%`);
 }
 ```
 
-**Lépésről lépésre, mi történik:**
-- **Inicializálja** az `i` számlálót 0 értékkel
-- **Ellenőrzi** az `i < 10` feltételt minden iteráció elején
+**Lépésről lépésre, ez történik:**
+- **Inicializálja** a számlálóváltozót `i` 0-ra a ciklus elején
+- **Ellenőrzi** a feltételt `i < 10` minden iteráció előtt
 - **Végrehajtja** a kódblokkot, ha a feltétel igaz
-- **Növeli** `i` értékét 1-gyel az `i++` kifejezéssel minden iteráció után
-- **Megáll**, mikor a feltétel hamissá válik (amikor `i` eléri a 10-et)
+- **Növeli** `i` az értéket 1-gyel minden iteráció után a `i++`
+- **Leáll** amikor a feltétel hamissá válik (amikor `i` eléri a 10-et)
 
-✅ Futtasd ezt a kódot a böngésző konzoljában! Mi történik, ha kicsit módosítasz az számláló, feltétel vagy az iteráció kifejezésen? Tudod-e visszafelé futtatni, számolás visszafele készítésével?
+✅ Futtasd ezt a kódot a böngésződ konzoljában. Mi történik, ha kis változtatásokat végzel a számlálón, a feltételen vagy az iterációs kifejezésen? Meg tudod fordítani a futását, hogy visszaszámlálást hozz létre?
 
-### 🗓️ **For ciklus tudáspróba: Kontrollált ismétlés**
+### 🗓️ **A for ciklus mesterfokon – szabályozott ismétlés**
 
-**Értékeld for ciklusos tudásod:**
-- Mik a for ciklus három része, és mit csinál mindegyik?
-- Hogyan iterálnál végig egy tömbön visszafelé?
-- Mi történik, ha elfelejted az inkrementálást (`i++`)?
+**Mérd fel, mennyire érted a for ciklusokat:**
+- Mi a for ciklus három része, és melyik mire való?
+- Hogyan járnál végig visszafelé egy tömbön?
+- Mi történik, ha elfelejted a növelést (`i++`)?
 
 ```mermaid
 flowchart TD
-    A["🚀 For ciklus indítása"] --> B["Inicializálás: let i = 0"]
-    B --> C{"Feltétel: i < array.length?"}
-    C -->|true| D["Kódblokk végrehajtása"]
-    D --> E["Növelés: i++"]
+    A["🚀 Start For Loop"] --> B["Initialize: let i = 0"]
+    B --> C{"Condition: i < array.length?"}
+    C -->|true| D["Execute code block"]
+    D --> E["Increment: i++"]
     E --> C
-    C -->|false| F["✅ Kilépés a ciklusból"]
+    C -->|false| F["✅ Exit loop"]
     
-    G["📋 Gyakori minták"] --> G1["for(let i=0; i<n; i++)"]
+    G["📋 Common Patterns"] --> G1["for(let i=0; i<n; i++)"]
     G --> G2["for(let i=n-1; i>=0; i--)"]
     G --> G3["for(let i=0; i<arr.length; i+=2)"]
     
@@ -366,27 +371,28 @@ flowchart TD
     style F fill:#e8f5e8
     style G fill:#fff3e0
 ```
-> **Ciklus bölcsesség**: A for ciklusok tökéletesek, ha pontosan tudod, hányszor kell megismételni valamit. A leggyakoribb választás tömbök feldolgozásához!
+
+> **Ciklusbölcsesség**: A for ciklusok tökéletesek, ha pontosan tudod, hányszor kell megismételni valamit. Tömbfeldolgozásnál ez a leggyakoribb választás!
 
 ### While ciklus
 
-A `while` ciklus egy „csináld ezt, amíg…” típusú ciklus, amely esetében lehet, hogy nem tudod előre, hányszor fog lefutni, de azt tudod, mikor kell megállnia. Tökéletes például akkor, ha a felhasználótól vársz adatot, amíg meg nem kapod, vagy keresel egy adatot egészen addig, amíg meg nem találod.
+A `while` ciklus olyan, mintha azt mondanád: „folytasd, amíg...” – lehet, hogy nem tudod pontosan, hányszor fut le, de azt tudod, mikor kell leállnia. Tökéletes például arra, hogy addig kérj be adatot a felhasználótól, amíg meg nem adja a szükséges információt, vagy addig keress az adatok között, amíg meg nem találod, amit keresel.
 
-**While ciklus jellemzői:**
-- **Folyamatosan fut**, amíg a feltétel igaz
-- **Manuális kezelést** igényel a számláló változókra
-- **Feltételt ellenőriz** minden iteráció előtt
-- **Veszélye** a végtelen ciklus, ha a feltétel sosem válik hamissá
+**A while ciklus jellemzői:**
+- **Addig folytatja** a végrehajtást, amíg a feltétel igaz
+- **Kézi kezelést igényel** bármely számlálóváltozó esetében
+- **Ellenőrzi** a feltételt minden iteráció előtt
+- **Fennáll a veszélye** a végtelen ciklusnak, ha a feltétel soha nem válik hamissá
 
 ```javascript
-// Alap számlálási példa
+// Basic counting example
 let i = 0;
 while (i < 10) {
   console.log(`While count: ${i}`);
-  i++; // Ne felejtsd el növelni!
+  i++; // Don't forget to increment!
 }
 
-// Gyakorlati példa: felhasználói bemenet feldolgozása
+// More practical example: processing user input
 let userInput = "";
 let attempts = 0;
 const maxAttempts = 3;
@@ -401,108 +407,109 @@ if (attempts >= maxAttempts) {
 }
 ```
 
-**Ezeket a példákat értsd meg:**
-- **Kezeli** a számláló változót `i` kézzel a ciklus törzsén belül
-- **Növeli** a számlálót a végtelen ciklus megelőzéséhez
-- **Bemutat** gyakorlati esetet felhasználói bevitel gyorsítására és próbálkozások korlátozására
-- **Tartalmaz** biztonsági mechanizmusokat végtelen futás ellen
+**Példák értelmezése:**
+- **Kezeli** a számlálóváltozót `i` kézzel a ciklus törzsén belül
+- **Növeli** a számláló értékét a végtelen ciklus elkerülése érdekében
+- **Bemutat** egy gyakorlati példát felhasználói adatbevitellel és próbálkozásszám-korláttal
+- **Tartalmaz** biztonsági mechanizmusokat a végtelen futás elkerülésére
 
-### ♾️ **While ciklus tudáspróba: Feltétel alapú ismétlés**
+### ♾️ **A while ciklus bölcs használata – feltételalapú ismétlés**
 
-**Teszteld a while ciklus tudásodat:**
-- Mi a legnagyobb veszély while ciklusok használatakor?
-- Mikor választanál while ciklust egy for ciklus helyett?
-- Hogyan lehet megakadályozni a végtelen ciklust?
+**Tedd próbára a while ciklusról szerzett tudásodat:**
+- Mi a fő veszély a while ciklusok használatakor?
+- Mikor választanál while ciklust for ciklus helyett?
+- Hogyan kerülheted el a végtelen ciklusokat?
 
 ```mermaid
 flowchart LR
-    A["🔄 While és For"] --> B["While ciklus"]
-    A --> C["For ciklus"]
+    A["🔄 While vs For"] --> B["While Loop"]
+    A --> C["For Loop"]
     
-    B --> B1["Ismeretlen ismétlések"]
-    B --> B2["Feltételvezérelt"]
-    B --> B3["Felhasználói input, keresés"]
-    B --> B4["⚠️ Kockázat: végtelen ciklusok"]
+    B --> B1["Unknown iterations"]
+    B --> B2["Condition-driven"]
+    B --> B3["User input, searching"]
+    B --> B4["⚠️ Risk: infinite loops"]
     
-    C --> C1["Ismert ismétlések"]
-    C --> C2["Számlálóvezérelt"]
-    C --> C3["Tömb feldolgozása"]
-    C --> C4["✅ Biztonságos: kiszámítható vége"]
+    C --> C1["Known iterations"]
+    C --> C2["Counter-driven"]
+    C --> C3["Array processing"]
+    C --> C4["✅ Safe: predictable end"]
     
-    D["🛡️ Biztonsági tippek"] --> D1["Mindig módosítsd a feltétel változót"]
-    D --> D2["Tartsd be a kilépési feltételeket"]
-    D --> D3["Állíts be maximális ismétlés korlátokat"]
+    D["🛡️ Safety Tips"] --> D1["Always modify condition variable"]
+    D --> D2["Include escape conditions"]
+    D --> D3["Set maximum iteration limits"]
     
     style A fill:#e3f2fd
     style B fill:#fff3e0
     style C fill:#e8f5e8
     style D fill:#ffebee
 ```
-> **Biztonság először**: A while ciklusok erősek, de gondos feltételvezérlést igényelnek. Mindig gondoskodj arról, hogy a feltétel idővel hamissá váljon!
 
-### Modern ciklus alternatívák
+> **Első a biztonság**: A while ciklusok hatékonyak, de a feltételek gondos kezelését igénylik. Mindig gondoskodj arról, hogy a ciklus feltétele idővel hamissá váljon!
 
-A JavaScript modern ciklus szintaxist kínál, mely olvashatóbb és kevesebb hibalehetőséget ad.
+### Modern ciklusalternatívák
+
+A JavaScript modern ciklusszintaxist is kínál, amely olvashatóbbá és kevésbé hibalehetőségessé teheti a kódot.
 
 **For...of ciklus (ES6+):**
 
 ```javascript
 const colors = ["red", "green", "blue", "yellow"];
 
-// Modern megközelítés - tisztább és biztonságosabb
+// Modern approach - cleaner and safer
 for (const color of colors) {
   console.log(`Color: ${color}`);
 }
 
-// Összehasonlítás a hagyományos for ciklussal
+// Compare with traditional for loop
 for (let i = 0; i < colors.length; i++) {
   console.log(`Color: ${colors[i]}`);
 }
 ```
 
-**A for...of előnyei:**
-- **Eltünteti** az index kezelést és a hibalehetőségeket
-- **Közvetlen hozzáférést** biztosít a tömb elemeihez
-- **Javítja** a kód olvashatóságát és csökkenti a szintaxishibákat
+**A for...of legfontosabb előnyei:**
+- **Megszünteti** az indexek kezelését és az eggyel való eltévesztésből adódó hibákat
+- **Közvetlen hozzáférést biztosít** a tömb elemeihez
+- **Javítja** a kód olvashatóságát, és csökkenti a szintaxis összetettségét
 
 **forEach metódus:**
 
 ```javascript
 const prices = [9.99, 15.50, 22.75, 8.25];
 
-// forEach használata funkcionális programozási stílusban
+// Using forEach for functional programming style
 prices.forEach((price, index) => {
   console.log(`Item ${index + 1}: $${price.toFixed(2)}`);
 });
 
-// forEach nyíl függvényekkel egyszerű műveletekhez
+// forEach with arrow functions for simple operations
 prices.forEach(price => console.log(`Price: $${price}`));
 ```
 
-**A forEach-ről tudnod kell:**
-- **Minden tömbelemen** futtat egy függvényt
-- **Átadja** az elem értékét és indexét paraméterként
-- **Nem állítható meg idő előtt** (ellentétben a hagyományos ciklusokkal)
-- **Nem ad vissza új tömböt** (undefined eredményt ad)
+**Amit a forEach metódusról tudni kell:**
+- **Végrehajt** egy függvényt a tömb minden elemére
+- **Átadja** paraméterként az elem értékét és az indexét is
+- **Nem lehet** idő előtt leállítani (a hagyományos ciklusokkal ellentétben)
+- **Visszatérési értéke** undefined (nem hoz létre új tömböt)
 
-✅ Miért választanál for ciklust a while helyett? 17 ezer ember tette fel ugyanezt a kérdést a StackOverflow-n, és néhány vélemény [érdekes lehet számodra](https://stackoverflow.com/questions/39969145/while-loops-vs-for-loops-in-javascript).
+✅ Mikor választanál egy `for` ciklust egy `while` ciklus helyett? Hasonlítsd össze a két példát az [MDN ciklusokról és iterációról szóló útmutatójában](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Loops_and_iteration). Melyiket választanád egy tömb minden elemének bejárásához?
 
-### 🎨 **Modern ciklus szintaxis tudáspróba: Az ES6+ elfogadása**
+### 🎨 **Modern ciklusszintaxis – az ES6 felkarolása+**
 
-**Értékeld modern JavaScript tudásodat:**
-- Mik a for...of előnyei a hagyományos for ciklusokhoz képest?
-- Mikor részesítenéd mégis előnyben a hagyományos for ciklust?
-- Mi a különbség a forEach és a map között?
+**Mérd fel, mennyire érted a modern JavaScriptet:**
+- Milyen előnyei vannak a `for...of` a hagyományos for ciklusokkal szemben?
+- Mikor választanád mégis a hagyományos for ciklust?
+- Mi a különbség a `forEach` és a `map`?
 
 ```mermaid
 quadrantChart
-    title Ciklusválasztási útmutató
-    x-axis Hagyományos --> Modern
-    y-axis Egyszerű --> Összetett
-    quadrant-1 Modern Összetett
-    quadrant-2 Hagyományos Összetett
-    quadrant-3 Hagyományos Egyszerű
-    quadrant-4 Modern Egyszerű
+    title Loop Selection Guide
+    x-axis Traditional --> Modern
+    y-axis Simple --> Complex
+    quadrant-1 Modern Complex
+    quadrant-2 Traditional Complex
+    quadrant-3 Traditional Simple
+    quadrant-4 Modern Simple
     
     Traditional For: [0.2, 0.7]
     While Loop: [0.3, 0.6]
@@ -510,35 +517,36 @@ quadrantChart
     forEach: [0.9, 0.4]
     Array Methods: [0.8, 0.8]
 ```
-> **Modern trend**: Az ES6+ szintaxisok, mint a `for...of` és a `forEach` egyre gyakrabban használtak, mert tisztábbak és kevesebb hibához vezetnek!
+
+> **Modern irányzat**: Az olyan ES6+ szintaxisok, mint a `for...of` és a `forEach` egyre inkább a tömbök bejárásának előnyben részesített módszerévé válnak, mert tisztábbak és kevesebb hibalehetőséget rejtenek!
 
 ## Ciklusok és tömbök
 
-A tömbök és ciklusok kombinációja hatékony adatfeldolgozást tesz lehetővé. Ez a páros az alapja sok programozási feladatnak, legyen szó listák megjelenítéséről vagy statisztikák számításáról.
+A tömbök és ciklusok kombinálásával hatékony adatfeldolgozás valósítható meg. Ez a párosítás számos programozási feladat alapja, a listák megjelenítésétől a statisztikák kiszámításáig.
 
-**Hagyományos tömb feldolgozás:**
+**Hagyományos tömbfeldolgozás:**
 
 ```javascript
 const iceCreamFlavors = ["Chocolate", "Strawberry", "Vanilla", "Pistachio", "Rocky Road"];
 
-// Klasszikus for ciklus megközelítés
+// Classic for loop approach
 for (let i = 0; i < iceCreamFlavors.length; i++) {
   console.log(`Flavor ${i + 1}: ${iceCreamFlavors[i]}`);
 }
 
-// Modern for...of megközelítés
+// Modern for...of approach
 for (const flavor of iceCreamFlavors) {
   console.log(`Available flavor: ${flavor}`);
 }
 ```
 
-**Értelmezzük a megközelítéseket:**
-- **Használja** a tömb hosszát a ciklus határának meghatározására
-- **Index alapján** éri el az elemeket hagyományos for ciklusokban
-- **Közvetlenül** hozzáfér az elemekhez for...of ciklusban
-- **Egyszer** dolgozza fel minden elemet
+**Nézzük meg az egyes megközelítéseket:**
+- **A** tömb hosszának tulajdonságát használja a ciklus határának meghatározására
+- **Eléri** az elemeket index alapján a hagyományos for ciklusokban
+- **Közvetlen hozzáférést biztosít** az elemekhez a for...of ciklusokban
+- **Feldolgoz** minden tömbelemet pontosan egyszer
 
-**Gyakorlati adatfeldolgozás példa:**
+**Gyakorlati példa adatfeldolgozásra:**
 
 ```javascript
 const studentGrades = [85, 92, 78, 96, 88, 73, 89];
@@ -546,7 +554,7 @@ let total = 0;
 let highestGrade = studentGrades[0];
 let lowestGrade = studentGrades[0];
 
-// Az összes értékelés feldolgozása egyetlen ciklussal
+// Process all grades with a single loop
 for (let i = 0; i < studentGrades.length; i++) {
   const grade = studentGrades[i];
   total += grade;
@@ -567,105 +575,107 @@ console.log(`Lowest: ${lowestGrade}`);
 ```
 
 **Így működik ez a kód:**
-- **Inicializál** változókat összeg és extrém értékek követésére
-- **Feldolgozza** az összes jegyet egy hatékony ciklusban
+- **Inicializálja** az összeget és a szélsőértékeket követő változókat
+- **Feldolgoz** minden jegyet egyetlen hatékony ciklussal
 - **Összegzi** az értékeket az átlag kiszámításához
-- **Nyomon követi** a legmagasabb és legalacsonyabb értékeket
-- **Kiszámolja** a végső statisztikákat a ciklus után
+- **Nyilvántartja** a legmagasabb és legalacsonyabb értékeket az iteráció során
+- **Kiszámítja** a végső statisztikákat a ciklus befejezése után
 
-✅ Kísérletezz saját tömböddel a böngésződ konzoljában!
+✅ Kísérletezz a saját készítésű tömböd elemein való végighaladással a böngésződ konzoljában.
 
 ```mermaid
 flowchart TD
-    A["📦 Tömb adat"] --> B["🔄 Ciklus feldolgozás"]
-    B --> C["📈 Eredmények"]
+    A["📦 Array Data"] --> B["🔄 Loop Processing"]
+    B --> C["📈 Results"]
     
     A1["[85, 92, 78, 96, 88]"] --> A
     
-    B --> B1["Összeg számítása"]
-    B --> B2["Min/max keresése"]
-    B --> B3["Feltételek számlálása"]
-    B --> B4["Adatok átalakítása"]
+    B --> B1["Calculate total"]
+    B --> B2["Find min/max"]
+    B --> B3["Count conditions"]
+    B --> B4["Transform data"]
     
-    C --> C1["Átlag: 87.8"]
-    C --> C2["Legmagasabb: 96"]
-    C --> C3["Átmenők: 5/5"]
-    C --> C4["Betűjegyek"]
+    C --> C1["Average: 87.8"]
+    C --> C2["Highest: 96"]
+    C --> C3["Passing: 5/5"]
+    C --> C4["Letter grades"]
     
-    D["⚡ Feldolgozási minták"] --> D1["Halmozás (összeg)"]
-    D --> D2["Összehasonlítás (min/max)"]
-    D --> D3["Szűrés (feltételek)"]
-    D --> D4["Leképezés (átalakítás)"]
+    D["⚡ Processing Patterns"] --> D1["Accumulation (sum)"]
+    D --> D2["Comparison (min/max)"]
+    D --> D3["Filtering (conditions)"]
+    D --> D4["Mapping (transformation)"]
     
     style A fill:#e3f2fd
     style B fill:#fff3e0
     style C fill:#e8f5e8
     style D fill:#f3e5f5
 ```
+
 ---
 
-## GitHub Copilot Ügynök kihívás 🚀
+## GitHub Copilot Agent-kihívás 🚀
 
-Használd az Ügynök módot a következő kihívás teljesítéséhez:
+Az alábbi kihívás teljesítéséhez használd az Agent módot:
 
-**Leírás:** Készíts egy átfogó adatfeldolgozó függvényt, amely tömböket és ciklusokat egyesít, hogy elemezzen egy adathalmazt és jelentős betekintéseket generáljon.
+**Leírás:** Készíts átfogó adatfeldolgozó függvényt, amely tömbök és ciklusok kombinálásával elemez egy adathalmazt, és hasznos következtetéseket von le belőle.
 
-**Feladat:** Hozz létre egy `analyzeGrades` nevű függvényt, amely tömböt fogad diákjegyek objektumaival (mindegyik neve és pontszáma), és visszaad egy objektumot statisztikákkal, beleértve a legmagasabb és legalacsonyabb pontszámot, az átlagot, a vizsgát teljesítők számát (pontszám >= 70), valamint az átlagnál jobb eredményt elért diákok neveit tömb formájában. Használj minimum két különböző ciklust a megoldásban.
+**Utasítás:** Hozz létre egy `analyzeGrades` nevű függvényt, amely tanulói jegyek objektumainak tömbjét kapja meg (melynek minden eleme name és score tulajdonságot tartalmaz) és olyan objektumot ad vissza, amely statisztikákat tartalmaz, köztük a legmagasabb jegyet, a legalacsonyabb jegyet, az átlagjegyet, a sikeresen teljesítő tanulók számát (jegy >= 70)és az átlag feletti eredményt elérő tanulók nevének tömbjét. A megoldásban legalább két különböző ciklustípust használj.
 
-További információ az [ügynök módról](https://code.visualstudio.com/blogs/2025/02/24/introducing-copilot-agent-mode) itt.
+Tudj meg többet az [Agent módról](https://code.visualstudio.com/blogs/2025/02/24/introducing-copilot-agent-mode) itt.
 
 ## 🚀 Kihívás
-A JavaScript több modern tömbmetódust kínál, amelyek egyes feladatok esetén kiválthatják a hagyományos ciklusokat. Fedezd fel a [forEach](https://developer.mozilla.org/docs/Web/JavaScript/Reference/Global_Objects/Array/forEach), [for-of](https://developer.mozilla.org/docs/Web/JavaScript/Reference/Statements/for...of), [map](https://developer.mozilla.org/docs/Web/JavaScript/Reference/Global_Objects/Array/map), [filter](https://developer.mozilla.org/docs/Web/JavaScript/Reference/Global_Objects/Array/filter) és [reduce](https://developer.mozilla.org/docs/Web/JavaScript/Reference/Global_Objects/Array/reduce) metódusokat.
 
-**A te kihívásod:** Refaktoráld a diákok jegyeinek példáját legalább három különböző tömbmetódussal. Figyeld meg, milyen sokkal tisztább és olvashatóbb lesz a kód a modern JavaScript szintaxissal.
+A JavaScript számos modern tömbmetódust kínál, amelyek bizonyos feladatoknál kiválthatják a hagyományos ciklusokat. Fedezd fel a következőket: [forEach](https://developer.mozilla.org/docs/Web/JavaScript/Reference/Global_Objects/Array/forEach), [for-of](https://developer.mozilla.org/docs/Web/JavaScript/Reference/Statements/for...of), [map](https://developer.mozilla.org/docs/Web/JavaScript/Reference/Global_Objects/Array/map), [filter](https://developer.mozilla.org/docs/Web/JavaScript/Reference/Global_Objects/Array/filter), valamint a [reduce](https://developer.mozilla.org/docs/Web/JavaScript/Reference/Global_Objects/Array/reduce). 
+
+**A kihívásod:** Refaktoráld a tanulói jegyeket kezelő példát legalább három különböző tömbmetódus használatával. Figyeld meg, mennyivel letisztultabb és olvashatóbb lesz a kód a modern JavaScript-szintaxissal.
 
 ## Előadás utáni kvíz
 [Előadás utáni kvíz](https://ff-quizzes.netlify.app/web/quiz/14)
 
 
-## Áttekintés & Önálló tanulás
+## Áttekintés és önálló tanulás
 
-A JavaScript tömbjeihez számos nagyon hasznos adatmanipulációs metódus kapcsolódik. [Ismerkedj meg ezekkel a metódusokkal](https://developer.mozilla.org/docs/Web/JavaScript/Reference/Global_Objects/Array), és próbálj ki néhányat (például a push, pop, slice és splice) egy általad létrehozott tömbön.
+A JavaScript-tömbök számos metódussal rendelkeznek, amelyek rendkívül hasznosak az adatok kezeléséhez. [Olvass ezekről a metódusokról](https://developer.mozilla.org/docs/Web/JavaScript/Reference/Global_Objects/Array) és próbálj ki néhányat (például a push, pop, slice és splice metódusokat) egy általad létrehozott tömbön.
 
 ## Feladat
 
-[Tömb bejárása ciklussal](assignment.md)
+[Tömb bejárása](assignment.md)
 
 ---
 
-## 📊 **A tömbök és ciklusok eszköztárának összefoglalója**
+## 📊 **A tömbökről és ciklusokról szóló összefoglalód**
 
 ```mermaid
 graph TD
-    A["🎯 Tömbök és ciklusok mesterfokon"] --> B["📦 Tömbök alapjai"]
-    A --> C["🔄 Ciklustípusok"]
-    A --> D["🔗 Adatfeldolgozás"]
-    A --> E["🎨 Modern technikák"]
+    A["🎯 Arrays & Loops Mastery"] --> B["📦 Array Fundamentals"]
+    A --> C["🔄 Loop Types"]
+    A --> D["🔗 Data Processing"]
+    A --> E["🎨 Modern Techniques"]
     
-    B --> B1["Létrehozás: [ ]"]
-    B --> B2["Indexelés: arr[0]"]
-    B --> B3["Metódusok: push, pop"]
-    B --> B4["Tulajdonságok: length"]
+    B --> B1["Creation: [ ]"]
+    B --> B2["Indexing: arr[0]"]
+    B --> B3["Methods: push, pop"]
+    B --> B4["Properties: length"]
     
-    C --> C1["For: ismert ismétlések"]
-    C --> C2["While: feltétel alapú"]
-    C --> C3["For...of: közvetlen hozzáférés"]
-    C --> C4["forEach: funkcionális"]
+    C --> C1["For: Known iterations"]
+    C --> C2["While: Condition-based"]
+    C --> C3["For...of: Direct access"]
+    C --> C4["forEach: Functional"]
     
-    D --> D1["Statisztika számítás"]
-    D --> D2["Adatátalakítás"]
-    D --> D3["Szűrés és keresés"]
-    D --> D4["Valós idejű feldolgozás"]
+    D --> D1["Statistics calculation"]
+    D --> D2["Data transformation"]
+    D --> D3["Filtering & searching"]
+    D --> D4["Real-time processing"]
     
-    E --> E1["Nyílfüggvények"]
-    E --> E2["Metódus láncolás"]
-    E --> E3["Destrukturálás"]
-    E --> E4["Sablonszövegek"]
+    E --> E1["Arrow functions"]
+    E --> E2["Method chaining"]
+    E --> E3["Destructuring"]
+    E --> E4["Template literals"]
     
-    F["💡 Fő előnyök"] --> F1["Hatékony adatkezelés"]
-    F --> F2["Csökkentett kódsokszorosítás"]
-    F --> F3["Skálázható megoldások"]
-    F --> F4["Tiszta szintaxis"]
+    F["💡 Key Benefits"] --> F1["Efficient data handling"]
+    F --> F2["Reduced code repetition"]
+    F --> F3["Scalable solutions"]
+    F --> F4["Cleaner syntax"]
     
     style A fill:#e3f2fd
     style B fill:#e8f5e8
@@ -674,68 +684,70 @@ graph TD
     style E fill:#e0f2f1
     style F fill:#fce4ec
 ```
+
 ---
 
-## 🚀 A tömbök és ciklusok elsajátításának idővonala
+## A tömbök és ciklusok mesterévé válásod ütemterve
 
-### ⚡ **Mit tudsz tenni a következő 5 percben**
-- [ ] Készíts egy kedvenc filmjeidből álló tömböt, és érj el konkrét elemeket
+### ⚡ **Amit a következő 5 percben megtehetsz**
+- [ ] Hozz létre egy tömböt a kedvenc filmjeiddel, és kérd le belőle a megadott elemeket
 - [ ] Írj egy for ciklust, amely 1-től 10-ig számol
-- [ ] Próbáld ki a leckéből származó modern tömbmetódus kihívást
+- [ ] Próbáld ki az órán tanult modern tömbmetódusokkal kapcsolatos kihívást
 - [ ] Gyakorold a tömbindexelést a böngésződ konzoljában
 
-### 🎯 **Mit érhetsz el ezen az órán**
-- [ ] Teljesítsd az előadás utáni kvízt, és nézd át az esetleges nehéz témákat
-- [ ] Építsd meg a GitHub Copilot kihívásából származó átfogó jegy-elemzőt
-- [ ] Készíts egy egyszerű bevásárlókosarat, amely hozzáad és eltávolít tételeket
-- [ ] Gyakorold a különböző ciklustípusok közötti átalakítást
-- [ ] Kísérletezz olyan tömbmetódusokkal, mint a `push`, `pop`, `slice` és `splice`
+### 🎯 **Amit egy óra alatt elérhetsz**
+- [ ] Töltsd ki az előadás utáni kvízt, és nézd át a nehéznek bizonyult témákat
+- [ ] Készítsd el a GitHub Copilot-kihívás átfogó jegyelemzőjét
+- [ ] Készíts egy egyszerű bevásárlókosarat, amelyhez elemeket adhatsz hozzá és amelyből eltávolíthatod őket
+- [ ] Gyakorold az átalakítást a különböző ciklustípusok között
+- [ ] Kísérletezz olyan tömbmetódusokkal, mint a `push`, `pop`, `slice`és `splice`
 
-### 📅 **Az egész hetes adatfeldolgozási utad**
-- [ ] Teljesítsd a "Tömb bejárása ciklussal" feladatot kreatív továbbfejlesztésekkel
-- [ ] Építs egy teendőlista alkalmazást tömbök és ciklusok segítségével
-- [ ] Készíts egy egyszerű statisztika kalkulátort numerikus adatokhoz
-- [ ] Gyakorold a [MDN tömbmetódusokat](https://developer.mozilla.org/docs/Web/JavaScript/Reference/Global_Objects/Array)
-- [ ] Építs fotógaléria vagy zenei lejátszási lista felületet
-- [ ] Fedezd fel a funkcionális programozást a `map`, `filter` és `reduce` segítségével
+### 📅 **Egyhetes adatfeldolgozási kalandod**
+- [ ] Egészítsd ki kreatív fejlesztésekkel a „Tömb bejárása” feladatot
+- [ ] Készíts teendőlista-alkalmazást tömbök és ciklusok használatával
+- [ ] Készíts egyszerű statisztikai számológépet számszerű adatokhoz
+- [ ] Gyakorolj a következőkkel: [MDN-tömbmetódusok](https://developer.mozilla.org/docs/Web/JavaScript/Reference/Global_Objects/Array)
+- [ ] Készíts fotógaléria- vagy zenelejátszófelületet
+- [ ] Fedezd fel a funkcionális programozást a(z) `map`, `filter`és `reduce`
 
-### 🌟 **A hónapos átalakulásod**
+### 🌟 **Egy hónap alatt elért átalakulásod**
 - [ ] Sajátítsd el a haladó tömbműveleteket és a teljesítményoptimalizálást
-- [ ] Építs meg egy teljes adatvizualizációs irányítópultot
-- [ ] Vegyél részt nyílt forráskódú projektekben, amelyek adatfeldolgozással foglalkoznak
-- [ ] Taníts meg másokat a tömbökre és ciklusokra gyakorlati példákon keresztül
-- [ ] Készíts személyes könyvtárat újrahasznosítható adatfeldolgozó függvényekből
-- [ ] Fedezd fel az algoritmusokat és adatstruktúrákat, amelyek tömb alapúak
+- [ ] Készíts teljes adatvizualizációs irányítópultot
+- [ ] Járulj hozzá adatfeldolgozással foglalkozó nyílt forráskódú projektekhez
+- [ ] Taníts meg valaki mást a tömbök és ciklusok használatára gyakorlati példákon keresztül
+- [ ] Hozz létre újrafelhasználható adatfeldolgozó függvényekből álló személyes gyűjteményt
+- [ ] Ismerkedj meg a tömbökre épülő algoritmusokkal és adatstruktúrákkal
 
-### 🏆 **A végső adatfeldolgozás bajnoki ellenőrzése**
+### 🏆 **Végső adatfeldolgozó bajnokként való bejelentkezés**
 
-**Ünnepeld meg a tömbök és ciklusok elsajátítását:**
-- Melyik a leghasznosabb tömbművelet, amit a valós alkalmazásokhoz tanultál?
-- Melyik ciklustípus érzed a legtermészetesebbnek, és miért?
-- Hogyan változtatta meg a tömbök és ciklusok ismerete az adatkezeléshez való hozzáállásodat?
+**Ünnepeld meg, hogy mestere lettél a tömböknek és a ciklusoknak:**
+- Melyik megtanult tömbművelet bizonyult a leghasznosabbnak a valós alkalmazásokban?
+- Melyik ciklustípus használata tűnik a legtermészetesebbnek számodra, és miért?
+- Hogyan változtatta meg az adatok rendszerezését az, hogy megértetted a tömbök és ciklusok működését?
 - Milyen összetett adatfeldolgozási feladatot szeretnél legközelebb megoldani?
 
 ```mermaid
 journey
-    title Az adataid feldolgozásának evolúciója
-    section Ma
-      Tömbzavar: 3: Te
-      Ciklus alapok: 4: Te
-      Index megértése: 5: Te
-    section Ezen a héten
-      Módszer elsajátítása: 4: Te
-      Hatékony feldolgozás: 5: Te
-      Modern szintaxis: 5: Te
-    section Következő hónap
-      Bonyolult algoritmusok: 5: Te
-      Teljesítmény optimalizálás: 5: Te
-      Mások tanítása: 5: Te
+    title Your Data Processing Evolution
+    section Today
+      Array Confusion: 3: You
+      Loop Basics: 4: You
+      Index Understanding: 5: You
+    section This Week
+      Method Mastery: 4: You
+      Efficient Processing: 5: You
+      Modern Syntax: 5: You
+    section Next Month
+      Complex Algorithms: 5: You
+      Performance Optimization: 5: You
+      Teaching Others: 5: You
 ```
-> 📦 **Megnyitottad az adatszervezés és -feldolgozás erejét!** A tömbök és ciklusok majdnem minden általad valaha építendő alkalmazás alapját képezik. Az egyszerű listáktól a bonyolult adatelemzésig most már megvannak az eszközeid az adatok hatékony és elegáns kezeléséhez. Minden dinamikus weboldal, mobilalkalmazás és adatvezérelt alkalmazás ezekre az alapfogalmakra támaszkodik. Üdvözlünk a skálázható adatfeldolgozás világában! 🎉
+
+> 📦 **Feloldottad az adatok rendszerezésének és feldolgozásának erejét!** A tömbök és a ciklusok szinte minden alkalmazás alapját képezik, amelyet valaha készíteni fogsz. Az egyszerű listáktól az összetett adatelemzésig most már minden eszköz a rendelkezésedre áll az információk hatékony és elegáns kezeléséhez. Minden dinamikus weboldal, mobilalkalmazás és adatvezérelt alkalmazás ezekre az alapvető fogalmakra épül. Üdv az adatfeldolgozás skálázható világában! 🎉
 
 ---
 
 <!-- CO-OP TRANSLATOR DISCLAIMER START -->
-**Jogi nyilatkozat**:  
-Ez a dokumentum az AI fordítási szolgáltatás, a [Co-op Translator](https://github.com/Azure/co-op-translator) használatával készült. Bár a pontosságra törekszünk, kérjük, vegye figyelembe, hogy az automatikus fordítások tartalmazhatnak hibákat vagy pontatlanságokat. Az eredeti dokumentum anyanyelvén tekintendő hivatalos forrásnak. Fontos információk esetén professzionális emberi fordítást javaslunk. Nem vállalunk felelősséget a fordítás használatából eredő félreértésekért vagy félreértelmezésekért.
+**Jogi nyilatkozat**:
+Ez a dokumentum az AI fordítási szolgáltatás, a [Co-op Translator](https://github.com/Azure/co-op-translator) segítségével készült. Bár az pontosságra törekszünk, kérjük, vegye figyelembe, hogy az automatikus fordítások hibákat vagy pontatlanságokat tartalmazhatnak. Az eredeti dokumentum az anyanyelvén tekintendő hiteles forrásnak. Fontos információk esetén professzionális emberi fordítást javasolunk. Nem vállalunk felelősséget semmilyen félreértésért vagy téves értelmezésért, amely ebből a fordításból ered.
 <!-- CO-OP TRANSLATOR DISCLAIMER END -->

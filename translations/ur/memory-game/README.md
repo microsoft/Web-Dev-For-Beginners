@@ -1,41 +1,24 @@
-یہ ایک [Next.js](https://nextjs.org) پروجیکٹ ہے جو [`create-next-app`](https://github.com/vercel/next.js/tree/canary/packages/create-next-app) کے ذریعے بنایا گیا ہے۔
+# یادداشت کا کھیل
 
-## شروعات کریں
+ایک وقت میں دو کارڈ پلٹیں۔ اگر وہ ایک جیسے ہوں تو کھلے رہیں گے؛ ورنہ یاد رکھیں کہ آپ نے انہیں کہاں دیکھا تھا اور دوبارہ کوشش کریں۔ 2 × 2 کے بورڈ سے شروع کریں، پھر اس سے بڑا جفت خانوں والا گرڈ آزمائیں۔
 
-سب سے پہلے، ڈیولپمنٹ سرور چلائیں:
+## کھیل چلائیں
+
+انسٹال کریں [Node.js](https://nodejs.org/) 26۔ ریپوزٹری کے روٹ سے:
 
 ```bash
+cd memory-game
+npm ci
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-نتیجہ دیکھنے کے لیے اپنے براؤزر میں [http://localhost:3000](http://localhost:3000) کھولیں۔
+کھولیں `http://localhost:3000` (یا وہ پتہ جو آپ کے ٹرمینل میں دکھایا گیا ہے)۔ پروڈکشن ورژن آزمانے کے لیے، Ctrl+C دبا کر ڈیولپمنٹ سرور روکیں، چلائیں `npm run build`، پھر `npm start`.
 
-آپ `app/page.js` کو تبدیل کرکے صفحہ میں ترمیم شروع کر سکتے ہیں۔ جیسے ہی آپ فائل میں ترمیم کریں گے، صفحہ خود بخود اپ ڈیٹ ہو جائے گا۔
-
-یہ پروجیکٹ [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) استعمال کرتا ہے تاکہ [Geist](https://vercel.com/font)، جو Vercel کے لیے ایک نیا فونٹ فیملی ہے، کو خود بخود بہتر بنایا اور لوڈ کیا جا سکے۔
-
-## مزید سیکھیں
-
-Next.js کے بارے میں مزید جاننے کے لیے درج ذیل وسائل پر نظر ڈالیں:
-
-- [Next.js Documentation](https://nextjs.org/docs) - Next.js کی خصوصیات اور API کے بارے میں جانیں۔
-- [Learn Next.js](https://nextjs.org/learn) - ایک انٹرایکٹو Next.js ٹیوٹوریل۔
-
-آپ [Next.js GitHub repository](https://github.com/vercel/next.js) بھی دیکھ سکتے ہیں - آپ کی رائے اور تعاون کا خیر مقدم کیا جاتا ہے!
-
-## Vercel پر ڈیپلائی کریں
-
-Next.js ایپ کو ڈیپلائی کرنے کا سب سے آسان طریقہ [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) استعمال کرنا ہے، جو Next.js کے تخلیق کاروں کی طرف سے ہے۔
-
-مزید تفصیلات کے لیے ہمارے [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) کو دیکھیں۔
+یہ [گیم کا جزو](../../../memory-game/components/MemoryGame.jsx) arrays اور event handlers استعمال کرتا ہے، جنہیں متعارف کرایا گیا ہے [جاوا اسکرپٹ کی بنیادی باتوں میں](../2-js-basics/README.md)۔ دوسری بار کلک کرنے کے بعد پلٹائے گئے کارڈز کی صف کے ساتھ کیا ہوتا ہے، اسے دیکھنے کی کوشش کریں۔ [کورس کی ٹیسٹ گائیڈ](../tests/README.md) بتاتی ہے کہ میچ اور دوبارہ کھیلنے کی جانچیں کیسے چلائیں۔
 
 ---
 
-**ڈسکلیمر**:  
-یہ دستاویز AI ترجمہ سروس [Co-op Translator](https://github.com/Azure/co-op-translator) کا استعمال کرتے ہوئے ترجمہ کی گئی ہے۔ ہم درستگی کے لیے کوشش کرتے ہیں، لیکن براہ کرم آگاہ رہیں کہ خودکار ترجمے میں غلطیاں یا غیر درستیاں ہو سکتی ہیں۔ اصل دستاویز کو اس کی اصل زبان میں مستند ذریعہ سمجھا جانا چاہیے۔ اہم معلومات کے لیے، پیشہ ور انسانی ترجمہ کی سفارش کی جاتی ہے۔ ہم اس ترجمے کے استعمال سے پیدا ہونے والی کسی بھی غلط فہمی یا غلط تشریح کے ذمہ دار نہیں ہیں۔
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**ڈس کلیمر**:
+یہ دستاویز AI ترجمہ سروس [Co-op Translator](https://github.com/Azure/co-op-translator) کے ذریعے ترجمہ کی گئی ہے۔ جبکہ ہم درستگی کے لیے کوشاں ہیں، براہ کرم اس بات سے آگاہ رہیں کہ خودکار ترجمے میں غلطیاں یا عدم درستیاں ہو سکتی ہیں۔ اصل دستاویز اپنے مادری زبان میں مستند ماخذ سمجھی جائے گی۔ حساس معلومات کے لیے پیشہ ور انسانی ترجمہ کی سفارش کی جاتی ہے۔ اس ترجمے کے استعمال سے پیدا ہونے والی کسی بھی غلط فہمی یا غلط تشریح کی ذمہ داری ہم قبول نہیں کرتے۔
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

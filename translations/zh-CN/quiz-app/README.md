@@ -1,14 +1,14 @@
-# 测验应用程序
+# 测验应用
 
-这些测验是数据科学课程（https://aka.ms/webdev-beginners）中的课前和课后测验。
+这些测验是 https://aka.ms/webdev-beginners
 
-## 添加翻译后的测验集
+## 添加测验翻译
 
-通过在 `assets/translations` 文件夹中创建匹配的测验结构来添加测验翻译。原始测验位于 `assets/translations/en` 文件夹中。测验被分为几个部分。请确保编号与正确的测验部分对齐。整个课程共有 40 个测验，编号从 0 开始。
+在 `src/assets/locales` 文件夹中创建结构相同的测验，即可添加测验翻译。标准测验位于 `src/assets/locales/en.json`。测验分为几个组。请确保编号与相应的测验部分一致。本课程共有 48 个测验，从 1 开始编号，每个测验恰好有 3 道题，且每题只有一个正确答案。
 
   
 <details>
-<summary>以下是翻译文件的结构示例：</summary>
+<summary>翻译文件的格式如下：</summary>
 
 ```
 [
@@ -26,11 +26,11 @@
                         "answerOptions": [
                             {
                                 "answerText": "Option 1 title",
-                                "isCorrect": true
+                                "isCorrect": "true"
                             },
                             {
                                 "answerText": "Option 2 title",
-                                "isCorrect": false
+                                "isCorrect": "false"
                             }
                         ]
                     }
@@ -42,54 +42,31 @@
 ```
 </details>
 
-编辑翻译文件后，修改翻译文件夹中的 `index.js` 文件，按照 `en` 文件夹中的约定导入所有文件。
+> 将 `isCorrect` 写成字符串 `"true"` 或 `"false"`，例如 `en.json`。应用会将其与字符串 `"true"`.
 
-编辑 `assets/translations` 文件夹中的 `index.js` 文件以导入新的翻译文件。
+根据浏览器语言为文件命名 (例如 `fr.json` 或 `pt-BR.json`)。 [区域设置加载器](../../../quiz-app/src/assets/locales/index.js) 会在构建时发现 JSON 文件。它只会下载匹配的文件，依次查找完整语言标签、语言，最后回退到英语。波斯语测验文本采用从右到左的阅读方向；英文导航则保持其自身的方向。
 
-例如，如果你的翻译 JSON 文件是 `ex.json`，将 'ex' 作为本地化键，然后按照以下方式导入：
+## 在本地运行测验应用
 
-<details>
-<summary>index.js</summary>
+### 先决条件
 
-```
-import ex from "./ex.json";
-
-// if 'ex' is localization key then enter it like so in `messages` to expose it 
-
-const messages = {
-  ex: ex[0],
-};
-
-export default messages;
-```
-
-</details>
-
-## 本地运行测验应用程序
-
-### 前置条件
-
-- 一个 GitHub 账户
-- [Node.js 和 Git](https://nodejs.org/)
+- [Node.js](https://nodejs.org/) 26 (当前 Active LTS 版本) 或更高版本，以及 [Git](https://git-scm.com/)
 
 ### 安装与设置
 
-1. 从这个 [模板](https://github.com/new?template_name=Web-Dev-For-Beginners&template_owner=microsoft) 创建一个代码库
-
-1. 克隆你的新代码库，并导航到 quiz-app 文件夹
+1. 在课程代码库的根目录中，进入测验应用目录：
 
    ```bash
-   git clone https://github.com/your-github-organization/repo-name
-   cd repo-name/quiz-app
+   cd quiz-app
    ```
 
 1. 安装 npm 包和依赖项
 
    ```bash
-   npm install
+   npm ci
    ```
 
-### 构建应用程序
+### 构建应用
 
 1. 要构建解决方案，请运行：
 
@@ -97,7 +74,7 @@ export default messages;
    npm run build
    ```
 
-### 启动应用程序
+### 启动应用
 
 1. 要运行解决方案，请运行：
 
@@ -105,76 +82,82 @@ export default messages;
     npm run dev
     ```
 
-### [可选] 代码检查
+### [Optional] 代码检查
 
-1. 要确保代码通过检查，请运行：
+1. 要确保代码通过代码检查，请运行：
 
     ```bash
     npm run lint
     ```
 
-## 将测验应用程序部署到 Azure 
+## 将测验应用部署到 Azure 
 
-### 前置条件
-- 一个 Azure 订阅。你可以在 [这里](https://aka.ms/azure-free) 免费注册。
+### 先决条件
+- Azure 订阅。可在此免费注册 [此处](https://aka.ms/azure-free).
 
-    _部署此测验应用程序的费用估算：免费_
+    _部署此测验应用的费用估算：免费_
 
-[![Deploy to Azure](https://aka.ms/deploytoazurebutton)](https://portal.azure.com/#create/Microsoft.StaticApp)
+[![部署到 Azure](https://aka.ms/deploytoazurebutton)](https://portal.azure.com/#create/Microsoft.StaticApp)
 
-登录 Azure 后，选择一个订阅和资源组，然后：
+通过上方链接登录 Azure 后，选择订阅和资源组，然后：
 
-- 静态 Web 应用详情：提供一个名称并选择一个托管计划
+- 静态 Web 应用详情：提供名称并选择托管计划
 - GitHub 登录：将部署源设置为 GitHub，然后登录并填写表单中的必填字段：
-    - *组织* – 选择你的组织。
-    - *代码库* – 选择 Web Dev for Beginners 课程代码库。
-    - *分支* - 选择一个分支（main）
-- 构建预设：Azure Static Web Apps 使用检测算法来识别应用程序中使用的框架。
-    - *应用位置* - ./quiz-app
+    - <em>组织</em> – 选择你的组织。
+    - <em>代码库</em> – 选择 Web Dev for Beginners 课程代码库。 
+    - <em>分支</em> – 选择一个分支 (main) 
+- 构建预设：Azure Static Web Apps 使用检测算法来识别应用所用的框架。 
+    - <em>应用位置</em> - ./quiz-app
     - *API 位置* -
-    - *输出位置* - dist
+    - <em>输出位置</em> - dist
 - 部署：点击“Review + Create”，然后点击“Create”
 
-    部署完成后，一个工作流文件将被创建在代码库的 *.github* 目录中。这个工作流文件包含触发应用程序重新部署到 Azure 的事件指令，例如，_在分支 **main** 上的 **push**_ 等。
+    部署完成后，系统会在代码库的 *.github* 目录中创建一个工作流文件。该工作流文件包含会触发应用重新部署到 Azure 的事件说明，例如 _在 **push** 到分支 **main**_ 等。
 
     <details>
     <summary>工作流文件示例</summary>
-    以下是 GitHub Actions 工作流文件的示例：
+
+    以下是 GitHub Actions 工作流文件的示例。Azure 会生成实际文件，因此名称和版本可能有所不同。
+
+    ```yaml
     name: Azure Static Web Apps CI/CD
 
-    ```
     on:
-    push:
+      push:
         branches:
-        - main
-    pull_request:
+          - main
+      pull_request:
         types: [opened, synchronize, reopened, closed]
         branches:
-        - main
+          - main
 
     jobs:
-    build_and_deploy_job:
+      build_and_deploy_job:
         runs-on: ubuntu-latest
         name: Build and Deploy Job
         steps:
-        - uses: actions/checkout@v2
-        - name: Build And Deploy
+          - uses: actions/checkout@v7
+          - name: Build And Deploy
             id: builddeploy
             uses: Azure/static-web-apps-deploy@v1
             with:
-            azure_static_web_apps_api_token: ${{ secrets.AZURE_STATIC_WEB_APPS_API_TOKEN }}
-            repo_token: ${{ secrets.GITHUB_TOKEN }}
-            action: "upload"
-            app_location: "quiz-app" # App source code path
-            api_location: ""API source code path optional
-            output_location: "dist" #Built app content directory - optional
+              azure_static_web_apps_api_token: ${{ secrets.AZURE_STATIC_WEB_APPS_API_TOKEN }}
+              repo_token: ${{ secrets.GITHUB_TOKEN }}
+              action: "upload"
+              app_location: "quiz-app" # App source code path
+              api_location: "" # API source code path - optional
+              output_location: "dist" # Built app content directory - optional
     ```
 
     </details>
 
 - 部署后：部署完成后，点击“Go to Deployment”，然后点击“View app in browser”。
 
-当你的 GitHub Action（工作流）成功执行后，刷新页面即可查看你的应用程序。
+当你的 GitHub Action (工作流) 成功执行后，刷新在线页面即可查看你的应用。
 
-**免责声明**：  
-本文档使用AI翻译服务[Co-op Translator](https://github.com/Azure/co-op-translator)进行翻译。尽管我们努力确保翻译的准确性，但请注意，自动翻译可能包含错误或不准确之处。原始语言的文档应被视为权威来源。对于重要信息，建议使用专业人工翻译。我们对因使用此翻译而产生的任何误解或误读不承担责任。
+---
+
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**免责声明**：
+本文件由 AI 翻译服务 [Co-op Translator](https://github.com/Azure/co-op-translator) 翻译完成。尽管我们力求准确，但请注意，自动翻译可能包含错误或不准确之处。原始语言版文件应视为权威来源。对于重要信息，建议使用专业人工翻译。我们对因使用本翻译而产生的任何误解或误释不承担责任。
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

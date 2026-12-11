@@ -1,132 +1,134 @@
-# Terrarium Project 2. rész: Bemutatás a CSS-hez
+# Terráriumprojekt, 2. rész: Bevezetés a CSS-be
 
 ```mermaid
 journey
-    title Az Ön CSS Stílusútja
-    section Alapok
-      Link CSS fájl: 3: Student
-      Értsd meg a kaszkádot: 4: Student
-      Tanuld meg az öröklődést: 4: Student
-    section Szelektorok
-      Elem célozás: 4: Student
-      Osztály minták: 5: Student
-      ID specifikusság: 5: Student
-    section Elrendezés
-      Elek elhelyezése: 4: Student
-      Konténerek létrehozása: 5: Student
-      Terrárium építése: 5: Student
-    section Csiszolás
-      Vizuális effektek hozzáadása: 5: Student
-      Reszponzív tervezés: 5: Student
-      Üveg visszatükröződés: 5: Student
+    title Your CSS Styling Journey
+    section Foundation
+      Link CSS file: 3: Student
+      Understand cascade: 4: Student
+      Learn inheritance: 4: Student
+    section Selectors
+      Element targeting: 4: Student
+      Class patterns: 5: Student
+      ID specificity: 5: Student
+    section Layout
+      Position elements: 4: Student
+      Create containers: 5: Student
+      Build terrarium: 5: Student
+    section Polish
+      Add visual effects: 5: Student
+      Responsive design: 5: Student
+      Glass reflections: 5: Student
 ```
-![Bemutatás a CSS-hez](../../../../translated_images/hu/webdev101-css.3f7af5991bf53a20.webp)
-> Sketchnote szerzője: [Tomomi Imura](https://twitter.com/girlie_mac)
 
-Emlékszel, hogy a HTML terráriumod meglehetősen egyszerűnek tűnt? A CSS az, ahol azt az egyszerű szerkezetet vizuálisan vonzóvá alakítjuk.
+![Bevezetés a CSS-be](../../../../translated_images/hu/webdev101-css.3f7af5991bf53a20.webp)
+> A vázlatot készítette: [Tomomi Imura](https://twitter.com/girlie_mac)
 
-Ha a HTML olyan, mint egy ház keretének megépítése, akkor a CSS mindaz, ami otthonossá teszi – a festék színei, a bútorok elrendezése, a világítás és a helyiségek közötti áramlás. Gondoljunk arra, hogy a Versailles-i Palota egyszerű vadászházként kezdődött, de a gondos dekoráció és elrendezés a világ egyik leglenyűgözőbb épületévé tette.
+Emlékszel, milyen egyszerűen nézett ki a HTML-terráriumod? A CSS segítségével ezt az egyszerű szerkezetet látványos megjelenéssé alakítjuk.
 
-Ma a terráriumodat a funkcionálistól a kifinomultig alakítjuk át. Megtanulod, hogyan helyezd el az elemeket pontosan, hogyan reagáljanak a különböző képernyőméretekhez az elrendezések, és hogyan teremtsd meg a vizuális vonzerőt, amely leköti a webhelyek látogatóit.
+Ha a HTML egy ház vázának felépítéséhez hasonlítható, akkor a CSS minden, amitől az otthonná válik: a falak színe, a bútorok elrendezése, a világítás és a helyiségek kapcsolata. Gondolj arra, hogy a versailles-i palota is egyszerű vadászkastélyként indult, de a gondos díszítés és elrendezés a világ egyik legpompásabb épületévé változtatta.
 
-A lecke végére meglátod, hogyan javíthatja drámaian a projektedet a stratégiai CSS-stílusadás. Adjunk stílust a terráriumodnak.
+Ma a terráriumodat működőképesből igényesen kidolgozottá alakítjuk. Megtanulod, hogyan helyezd el pontosan az elemeket, hogyan igazítsd az elrendezést a különböző képernyőméretekhez, és hogyan teremts vonzó megjelenést, amely érdekessé teszi a weboldalakat.
+
+A lecke végére látni fogod, mennyit javíthat a projekteden a tudatos CSS-formázás. Adjunk stílust a terráriumodnak!
 
 ```mermaid
 mindmap
-  root((CSS Alapok))
+  root((CSS Fundamentals))
     Cascade
-      Specificity szabályok
-      Öröklődés
-      Prioritási sorrend
-      Konfliktus feloldás
+      Specificity Rules
+      Inheritance
+      Priority Order
+      Conflict Resolution
     Selectors
-      Elemcímkék
-      Osztályok (.class)
-      Azonosítók (#id)
-      Kombinátorok
+      Element Tags
+      Classes (.class)
+      IDs (#id)
+      Combinators
     Box Model
-      Margó
-      Szegély
-      Kitöltés
-      Tartalom
+      Margin
+      Border
+      Padding
+      Content
     Layout
-      Pozicionálás
-      Megjelenítési típusok
+      Positioning
+      Display Types
       Flexbox
       Grid
     Visual Effects
-      Színek
-      Árnyékok
-      Átmenetek
-      Animációk
+      Colors
+      Shadows
+      Transitions
+      Animations
     Responsive Design
-      Média lekérdezések
-      Rugalmas egységek
-      Nézetport meta
-      Mobil első
+      Media Queries
+      Flexible Units
+      Viewport Meta
+      Mobile First
 ```
-## Előzetes kvíz
 
-[Előzetes kvíz](https://ff-quizzes.netlify.app/web/quiz/17)
+## Lecke előtti kvíz
 
-## Kezdés a CSS-sel
+[Lecke előtti kvíz](https://ff-quizzes.netlify.app/web/quiz/17)
 
-A CSS-t gyakran csak „szépítésnek” gondolják, de sokkal szélesebb célt szolgál. A CSS olyan, mintha film rendezője lennél – nem csak azt szabályozod, hogy minden hogyan néz ki, hanem azt is, hogy mozog, hogyan reagál az interakciókra, és hogyan alkalmazkodik különböző helyzetekhez.
+## Ismerkedés a CSS-sel
 
-A modern CSS rendkívül sokoldalú. Írhatsz olyan kódot, ami automatikusan igazítja az elrendezéseket telefonokhoz, tabletekhez és asztali gépekhez. Létrehozhatsz sima animációkat, amelyek irányítják a felhasználók figyelmét, ahol éppen szükséges. Az eredmények lenyűgözőek lehetnek, ha minden együtt működik.
+A CSS-t gyakran csak a „dolgok szépítésének” tartják, pedig ennél sokkal szélesebb körű szerepe van. A CSS használata olyan, mintha egy film rendezője lennél: nemcsak azt irányítod, hogyan néznek ki a dolgok, hanem azt is, hogyan mozognak, reagálnak az interakciókra és alkalmazkodnak a különböző helyzetekhez.
 
-> 💡 **Pro Tipp**: A CSS folyamatosan fejlődik új funkciókkal és képességekkel. Mindig ellenőrizd a [CanIUse.com](https://caniuse.com) oldalt, hogy meggyőződj a böngészők támogatásáról az új CSS-funkciók használata előtt.
+A modern CSS rendkívül sokoldalú. Írhatsz olyan kódot, amely automatikusan telefonokhoz, táblagépekhez és asztali számítógépekhez igazítja az elrendezést. Készíthetsz gördülékeny animációkat, amelyek a megfelelő helyre irányítják a felhasználók figyelmét. Ha minden együttműködik, az eredmény igen látványos lehet.
 
-**Amit ebben a leckében elérünk:**
-- **Készítünk** egy teljes vizuális tervezést a terráriumodhoz modern CSS technikákkal
-- **Felfedezünk** alapfogalmakat, mint a kaskád, öröklődés és CSS szelektorok
-- **Megvalósítunk** reszponzív pozicionálást és elrendezési stratégiákat
-- **Megépítjük** a terrárium konténert CSS alakzatokkal és stílusokkal
+> 💡 **Profi tipp**: A CSS folyamatosan fejlődik, és új funkciókkal, lehetőségekkel bővül. Mindig ellenőrizd a [CanIUse.com](https://caniuse.com) oldalon az újabb CSS-funkciók böngészőtámogatását, mielőtt éles projektekben használnád őket.
+
+**Ezt fogjuk megvalósítani ebben a leckében:**
+- **Elkészítjük** a terrárium teljes vizuális kialakítását modern CSS-technikákkal
+- **Megismerjük** az olyan alapfogalmakat, mint a kaszkád, az öröklődés és a CSS-szelektorok
+- **Megvalósítjuk** a reszponzív pozicionálási és elrendezési stratégiákat
+- **Felépítjük** a terrárium tárolóját CSS-alakzatokkal és formázással
 
 ### Előfeltétel
 
-El kell készülnöd a terráriumod HTML szerkezetével az előző leckéből, hogy készen álljon a stílusozásra.
+A korábbi leckében el kellett készítened a terrárium HTML-szerkezetét, hogy készen álljon a formázásra.
 
-> 📺 **Videó forrás**: Nézd meg ezt a hasznos videós áttekintőt
+> 📺 **Videós forrás**: Nézd meg ezt a hasznos oktatóvideót
 >
-> [![CSS alapok oktatóvideó](https://img.youtube.com/vi/6yIdOIV9p1I/0.jpg)](https://www.youtube.com/watch?v=6yIdOIV9p1I)
+> [![CSS-alapok oktatóvideó](https://img.youtube.com/vi/6yIdOIV9p1I/0.jpg)](https://www.youtube.com/watch?v=6yIdOIV9p1I)
 
-### A CSS fájl beállítása
+### A CSS-fájl beállítása
 
-Mielőtt megkezdhetnénk a stílusozást, csatlakoztatnunk kell a CSS-t a HTML-hez. Ez a kapcsolat mondja meg a böngészőnek, hol találhatók a terrárium stílusai.
+Mielőtt elkezdhetnénk a formázást, össze kell kapcsolnunk a CSS-t a HTML-lel. Ez a kapcsolat megmondja a böngészőnek, hol találja a terrárium formázási utasításait.
 
-A terrárium mappádban hozz létre egy új fájlt `style.css` néven, majd linkeld be a HTML dokumentumod `<head>` részében:
+A terrárium mappájában hozz létre egy új fájlt ezen a néven: `style.css`, majd hivatkozz rá a HTML-dokumentum `<head>` szakaszában:
 
 ```html
 <link rel="stylesheet" href="./style.css" />
 ```
 
-**Ezt a funkciót látja el ez a kód:**
-- **Kapcsolatot teremt** a HTML és CSS fájlok között
-- **Mondja meg** a böngészőnek, hogy töltse be és alkalmazza a `style.css` stílusokat
-- **Használja** a `rel="stylesheet"` attribútumot, jelezve, hogy CSS fájlról van szó
-- **Hivatkozik** a fájl elérési útjára a `href="./style.css"`-sel
+**Ezt teszi a kód:**
+- **Kapcsolatot hoz létre** a HTML- és a CSS-fájlod között
+- **Utasítja** a böngészőt, hogy töltse be és alkalmazza az ebből a fájlból származó stílusokat: `style.css`
+- **Használja** ezt az attribútumot: `rel="stylesheet"` annak megadására, hogy ez egy CSS-fájl
+- **Hivatkozik** a fájl elérési útjára ezzel: `href="./style.css"`
 
-## A CSS kaskád megértése
+## A CSS-kaszkád megértése
 
-Gondolkodtál már rajta, hogy miért hívják a CSS-t Kaskád Stíluslapoknak? A stílusok olyanok, mint egy vízesés, lefelé folynak, és néha ütköznek egymással.
+Gondolkodtál már azon, miért nevezik a CSS-t „kaszkádoló” stíluslapoknak? A stílusok vízesésszerűen érvényesülnek, és néha ütköznek egymással.
 
-Vegyük például a katonai parancsrendszert – egy tábornoki parancs mondhatja, hogy „minden katona zöldet viseljen,” de az adott egységednek kiadott külön parancs „viseljék az ünnepi kék egyenruhát.” A specifikusabb utasítás élvez elsőbbséget. A CSS hasonló logikát követ, és ennek a hierarchiának megértése sokkal könnyebbé teszi a hibakeresést.
+Gondolj a katonai parancsnoki struktúrákra: egy általános parancs előírhatja, hogy „minden katona zöldet viseljen”, de az egységednek szóló konkrét parancs szerint „az ünnepségen kék díszegyenruhát kell viselni”. A pontosabb utasítás élvez elsőbbséget. A CSS hasonló logikát követ, és ennek a hierarchiának a megértése sokkal könnyebbé teszi a hibakeresést.
 
-### Kísérlet a kaskád prioritásával
+### Kísérletezés a kaszkád prioritásával
 
-Nézzük meg a kaskádot akcióban, egy stílusütközés létrehozásával. Először adj egy inline stílust a `<h1>` címkéhez:
+Nézzük meg működés közben a kaszkádot egy stílusütközés létrehozásával. Először adj hozzá egy inline stílust ehhez a címkéhez: `<h1>` a következőképpen:
 
 ```html
 <h1 style="color: red">My Terrarium</h1>
 ```
 
 **Mit tesz ez a kód:**
-- **Közvetlenül alkalmaz** piros színt a `<h1>` elemre inline stílus segítségével
-- **Használja** a `style` attribútumot, hogy CSS-t közvetlenül a HTML-ben ágyazzon be
-- **Létrehoz** ezzel a legmagasabb prioritású stílus szabályt erre az adott elemre
+- **Alkalmazza** a piros színt közvetlenül ezen az elemen: `<h1>` inline formázás használatával
+- **Használja** ezt az attribútumot: `style` a CSS közvetlen HTML-be ágyazására
+- **Létrehozza** a legmagasabb prioritású stílusszabályt ehhez az elemhez
 
-Ezután add hozzá ezt a szabályt a `style.css` fájlodhoz:
+Ezután add hozzá ezt a szabályt a következő fájlhoz: `style.css` a következőképpen:
 
 ```css
 h1 {
@@ -134,50 +136,51 @@ h1 {
 }
 ```
 
-**Ebben a részben:**
-- **Meghatározunk** egy CSS szabályt, amely az összes `<h1>` elemet célozza
-- **Beállítjuk** a szöveg színét kékre egy külső stíluslap segítségével
-- **Alacsonyabb prioritású szabályt hoztunk létre** az inline stílusokhoz képest
+**A fentiekben a következőket tettük:**
+- **Meghatároztunk** egy CSS-szabályt, amely az összes ilyen elemet célozza: `<h1>` az oldalon
+- **Beállítottuk** a szöveg színét kékre egy külső stíluslap segítségével
+- **Létrehoztunk** egy, az inline stílusoknál alacsonyabb prioritású szabályt
 
-✅ **Tudásellenőrzés**: Milyen szín jelenik meg a webalkalmazásodban? Miért ez a szín győz? Tudsz olyan helyzeteket elképzelni, amikor felül szeretnéd írni a stílusokat?
+✅ **Tudásellenőrzés**: Melyik szín jelenik meg a webalkalmazásodban? Miért ez a szín érvényesül? Tudsz olyan helyzeteket elképzelni, amikor felül szeretnéd írni a stílusokat?
 
 ```mermaid
 flowchart TD
-    A["A böngésző találkozik egy h1 elemmel"] --> B{"Ellenőrizze az inline stílusokat"}
-    B -->|Talált| C["style='color: red'"] 
-    B -->|Nincs| D{"Ellenőrizze az ID szabályokat"}
-    C --> E["Alkalmazza a piros színt (1000 pont)"]
-    D -->|Talált| F["#heading { color: green }"]
-    D -->|Nincs| G{"Ellenőrizze az osztályszabályokat"}
-    F --> H["Alkalmazza a zöld színt (100 pont)"]
-    G -->|Talált| I[".title { color: blue }"]
-    G -->|Nincs| J{"Ellenőrizze az elem szabályokat"}
-    I --> K["Alkalmazza a kék színt (10 pont)"]
-    J -->|Talált| L["h1 { color: purple }"]
-    J -->|Nincs| M["Használja a böngésző alapértelmezettjét"]
-    L --> N["Alkalmazza az ibolyaszínt (1 pont)"]
+    A["Browser encounters h1 element"] --> B{"Check for inline styles"}
+    B -->|Found| C["style='color: red'"] 
+    B -->|None| D{"Check for ID rules"}
+    C --> E["Apply red color (1000 points)"]
+    D -->|Found| F["#heading { color: green }"]
+    D -->|None| G{"Check for class rules"}
+    F --> H["Apply green color (100 points)"]
+    G -->|Found| I[".title { color: blue }"]
+    G -->|None| J{"Check element rules"}
+    I --> K["Apply blue color (10 points)"]
+    J -->|Found| L["h1 { color: purple }"]
+    J -->|None| M["Use browser default"]
+    L --> N["Apply purple color (1 point)"]
     
     style C fill:#ff6b6b
     style F fill:#51cf66
     style I fill:#339af0
     style L fill:#9775fa
 ```
-> 💡 **CSS prioritási sorrend (legmagasabbtól legalacsonyabbig):**
+
+> 💡 **CSS-prioritási sorrend (a legmagasabbtól a legalacsonyabbig):**
 > 1. **Inline stílusok** (style attribútum)
 > 2. **ID-k** (#myId)
 > 3. **Osztályok** (.myClass) és attribútumok
-> 4. **Elem szelektorok** (h1, div, p)
-> 5. **Böngésző alapértelmezettek**
+> 4. **Elemszelektorok** (h1, div, p)
+> 5. **Böngésző alapértelmezései**
 
-## CSS öröklődés működés közben
+## A CSS-öröklődés működés közben
 
-A CSS öröklődés olyan, mint a genetika – az elemek bizonyos tulajdonságokat örökölnek a szülőelemeiktől. Ha a `body` elemre beállítod a betűtípust, az összes benne lévő szöveg automatikusan azt a betűtípust használja. Ez hasonló ahhoz, amikor a Habsburg család jellegzetes álla generációkon keresztül jelent meg, anélkül hogy minden egyedinek külön meg kellett volna mondani.
+A CSS-öröklődés a genetikához hasonlóan működik: az elemek bizonyos tulajdonságokat örökölnek a szülőelemüktől. Ha beállítod a betűcsaládot a body elemen, a benne lévő összes szöveg automatikusan ugyanazt a betűtípust használja. Ez hasonló ahhoz, ahogyan a Habsburg család jellegzetes állvonala nemzedékeken át megjelent anélkül, hogy minden egyes személynél külön meg kellett volna határozni.
 
-Azonban nem minden öröklődik. A betűtípusokhoz és színekhez hasonló szövegstílusok öröklődnek, de az elrendezés tulajdonságai, mint a margók és határok nem. Ahogy a gyerekek örökölhetnek fizikai jegyeket, de nem feltétlenül ruházati ízlést a szüleiktől.
+Nem minden öröklődik azonban. A szövegstílusok, például a betűtípusok és a színek öröklődnek, de az elrendezési tulajdonságok, például a margók és a szegélyek nem. Ahogyan a gyerekek is örökölhetnek fizikai vonásokat, de a szüleik öltözködési ízlését nem feltétlenül.
 
 ### A betűtípus öröklődésének megfigyelése
 
-Nézzük meg az öröklődést azzal, hogy beállítunk egy betűtípust a `<body>` elemre:
+Nézzük meg az öröklődést működés közben: állítsunk be egy betűcsaládot ezen az elemen: `<body>` a következőképpen:
 
 ```css
 body {
@@ -185,46 +188,46 @@ body {
 }
 ```
 
-**Mit történik itt:**
-- **Beállítjuk** az egész oldal betűtípusát a `<body>` elem célzásával
-- **Használunk** betűhalmazt (font stack) tartalék opciókkal a jobb böngésző-kompatibilitásért
-- **Alkalmazunk** modern rendszerbetűket, amelyek jól néznek ki több operációs rendszeren is
-- **Biztosítjuk**, hogy minden gyermekelem örökölje ezt a betűtípust, kivéve, ha máshogy van kijelölve
+**Nézzük meg részletesen, mi történik:**
+- **Beállítja** az egész oldal betűcsaládját ennek az elemnek a célzásával: `<body>` az oldalon
+- **Használ** egy tartalék lehetőségeket is tartalmazó betűtípuslistát a jobb böngészőkompatibilitás érdekében
+- **Alkalmaz** modern rendszerbetűtípusokat, amelyek különböző operációs rendszereken is jól néznek ki
+- **Biztosítja** hogy minden gyermekelem örökölje ezt a betűtípust, hacsak azt külön felül nem írjuk
 
-Nyisd meg a böngésződ fejlesztői eszközeit (F12), menj az Elements fülre, és nézd meg a `<h1>` elemedet. Láthatod, hogy a betűtípust a `body`-tól örökli:
+Nyisd meg a böngésző fejlesztői eszközeit (F12), lépj az Elements fülre, és vizsgáld meg ezt az elemet: `<h1>` Látni fogod, hogy a betűcsaládot a body elemtől örökli:
 
 ![örökölt betűtípus](../../../../translated_images/hu/1.cc07a5cbe114ad1d.webp)
 
-✅ **Kísérlet**: Próbálj meg más öröklődő tulajdonságokat is beállítani a `<body>`-n, mint a `color`, `line-height` vagy `text-align`. Mi történik a címmel és más elemekkel?
+✅ **Kísérletezz**: Próbálj meg más örökölhető tulajdonságokat is beállítani ezen az elemen: `<body>` például ezeket: `color`, `line-height`, vagy `text-align`. Mi történik a címsorral és a többi elemmel?
 
-> 📝 **Öröklődő tulajdonságok**: `color`, `font-family`, `font-size`, `line-height`, `text-align`, `visibility`
+> 📝 **Örökölhető tulajdonságok többek között**: `color`, `font-family`, `font-size`, `line-height`, `text-align`, `visibility`
 >
-> **Nem öröklődő tulajdonságok**: `margin`, `padding`, `border`, `width`, `height`, `position`
+> **Nem örökölhető tulajdonságok többek között**: `margin`, `padding`, `border`, `width`, `height`, `position`
 
-### 🔄 **Pedagógiai ellenőrzőpont**
-**CSS alapok megértése**: Mielőtt a szelektorokra lépnél, győződj meg, hogy:
-- ✅ Képes vagy elmagyarázni a kaskád és öröklődés közötti különbséget
-- ✅ Meg tudod jósolni, melyik stílus nyer túlzott specifikusság esetén
-- ✅ Ismered, mely tulajdonságok öröklődnek a szülőelemtől
-- ✅ Helyesen tudod a CSS fájlokat csatolni a HTML-hez
+### 🔄 **Tanulási ellenőrzőpont**
+**A CSS-alapok megértése**: Mielőtt a szelektorokra térnél, győződj meg róla, hogy képes vagy:
+- ✅ Elmagyarázni a kaszkád és az öröklődés közötti különbséget
+- ✅ Megjósolni, melyik stílus érvényesül specificitási ütközés esetén
+- ✅ Azonosítani, mely tulajdonságok öröklődnek a szülőelemektől
+- ✅ Megfelelően összekapcsolni a CSS-fájlokat a HTML-lel
 
-**Gyors teszt**: Ha ezek a stílusok léteznek, milyen színű lesz egy `<h1>` egy `<div class="special">`-en belül?
+**Gyors teszt**: Ha ezekkel a stílusokkal rendelkezel, milyen színű lesz egy `<h1>` elem, amely ebben található: `<div class="special">` ?
 ```css
 div { color: blue; }
 .special { color: green; }
 h1 { color: red; }
 ```
-*Válasz: Piros (elem szelektor közvetlenül célozza a h1-et)*
+*Válasz: piros (az elemszelektor közvetlenül a h1 elemet célozza)*
 
-## A CSS szelektorok mestersége
+## A CSS-szelektorok elsajátítása
 
-A CSS szelektorok segítségével célzottan választhatsz ki konkrét elemeket stílusozásra. Olyanok, mint a pontos instrukciók – ahelyett, hogy azt mondanád „az a ház,” mondhatod azt, hogy „a kék ház, aminek piros ajtaja van a Maple utcában.”
+A CSS-szelektorokkal meghatározott elemeket célozhatsz meg formázás céljából. Úgy működnek, mint a pontos útbaigazítás: ahelyett, hogy azt mondanád, „a ház”, mondhatod azt, hogy „a kék ház a piros ajtóval a Maple Streeten”.
 
-A CSS többféle módot kínál a részletességre, és a megfelelő szelekció kiválasztása olyan, mintha a munkához való eszközt választanád ki. Néha minden ajtót meg kell stílusoznod a környéken, máskor csak egy konkrét ajtót.
+A CSS többféle lehetőséget kínál a pontos célzásra, és a megfelelő szelektor kiválasztása olyan, mint a feladathoz illő eszköz kiválasztása. Néha a környék minden ajtaját formázni kell, máskor csak egyetlen konkrét ajtót.
 
-### Elem szelektorok (címkék)
+### Elemszelektorok (Címkék)
 
-Az elem szelektorok az HTML-elemeket a címkéjük neve alapján célozzák meg. Tökéletesek az alapstílusok beállítására, amelyek széles körben alkalmazhatók az oldalon:
+Az elemszelektorok a címkenevük alapján célozzák meg a HTML-elemeket. Tökéletesek az oldal széles körében érvényes alapstílusok beállításához:
 
 ```css
 body {
@@ -241,19 +244,19 @@ h1 {
 }
 ```
 
-**Ezeknek a stílusoknak a magyarázata:**
-- **Egységes tipográfiát állít be** az oldalon a `body` szelektorral
-- **Eltávolítja** az alap böngészői margókat és paddingokat jobb vezérlésért
-- **Stílusozza** az összes címsort színnel, igazítással és távolsággal
-- **`rem` egységeket használ** méretezhető, akadálymentes betűméretezéshez
+**A stílusok értelmezése:**
+- **Beállít** egységes tipográfiát az egész oldalon ezzel a szelektorral: `body` az oldal egészére
+- **Eltávolítja** az alapértelmezett böngészőmargókat és belső térközöket a jobb szabályozhatóság érdekében
+- **Formázza** az összes címsorelemet színnel, igazítással és térközökkel
+- **Használ** `rem` mértékegységeket a méretezhető és akadálymentes betűméretezéshez
 
-Bár az elem szelektorok jól működnek az általános stílusokhoz, szükséged lesz konkrétabb szelektorokra az egyes terráriumi növényekhez.
+Bár az elemszelektorok jól használhatók általános formázásra, az egyes komponensek, például a terrárium növényeinek formázásához pontosabb szelektorokra lesz szükséged.
 
-### ID szelektorok egyedi elemekhez
+### ID-szelektorok egyedi elemekhez
 
-Az ID szelektorok a `#` jellel kezdődnek, és az `id` attribútummal rendelkező egyedi elemeket célozzák. Az ID-k egy oldalon egyediek kell legyenek, ezért tökéletesek egyedi, különleges elemek, például a bal és jobb növénytartók stílusozására.
+Az ID-szelektorok ezt a jelet használják: `#` és azokat az elemeket célozzák, amelyek meghatározott `id` attribútumokkal rendelkeznek. Mivel az ID-knek egyedinek kell lenniük az oldalon, tökéletesek az egyedi, különleges elemek, például a bal és jobb oldali növénytárolók formázásához.
 
-Készítsük el a terrárium oldal konténereinek stílusát, ahol a növények laknak:
+Készítsük el a terrárium oldalsó tárolóinak formázását, amelyekbe a növények kerülnek:
 
 ```css
 #left-container {
@@ -279,16 +282,16 @@ Készítsük el a terrárium oldal konténereinek stílusát, ahol a növények 
 }
 ```
 
-**Mit tesz ez a kód:**
-- **Az abszolút pozicionálás segítségével** a konténereket a bal és jobb szélekre helyezi
-- **A `vh` (viewport magasság) egységet használja**, hogy az elemek magassága reagáljon a képernyő méretére
-- **Alkalmazza a `box-sizing: border-box`-ot**, hogy a padding is beletartozzon a teljes szélességbe
-- **Eltávolítja a szükségtelen `px` egységeket nullánál** a tisztább kódért
-- **Beállít egy finom háttérszínt**, amely kevésbé zavaró, mint az élénk szürke
+**Ezt valósítja meg a kód:**
+- **Elhelyezi** a tárolókat a bal és jobb szélen ezzel a pozicionálással: `absolute` az elrendezésben
+- **Használ** `vh` (a nézetablak magassága) mértékegységeket a képernyőmérethez igazodó reszponzív magassághoz
+- **Alkalmazza** `box-sizing: border-box` hogy a belső térköz beleszámítson a teljes szélességbe
+- **Eltávolítja** a szükségtelen `px` mértékegységeket a nulla értékek mellől a tisztább kód érdekében
+- **Beállít** egy visszafogott háttérszínt, amely kellemesebb a szemnek, mint a rideg szürke
 
-✅ **Kódminőség kihívás**: Figyeld meg, hogy ez a CSS megsérti a DRY (Don't Repeat Yourself) elvet. Tudod úgy átalakítani, hogy ID és osztály kombinációját használod?
+✅ **Kódminőségi kihívás**: Figyeld meg, hogy ez a CSS megsérti a DRY (ne ismételd magad) elvet. Át tudod alakítani úgy, hogy ID-t és osztályt is használjon?
 
-**Javított megoldás:**
+**Továbbfejlesztett megközelítés:**
 ```html
 <div id="left-container" class="container"></div>
 <div id="right-container" class="container"></div>
@@ -314,26 +317,26 @@ Készítsük el a terrárium oldal konténereinek stílusát, ahol a növények 
 }
 ```
 
-### Osztály szelektorok újrafelhasználható stílusokhoz
+### Osztályszelektorok újrafelhasználható stílusokhoz
 
-Az osztály szelektorok a `.` jellel kezdődnek, és akkor használatosak, ha ugyanazt a stílust több elemhez akarod alkalmazni. Az ID-kkel ellentétben az osztályok ismételhetőek a HTML-ben, ezért ideálisak egységes stílusmintákhoz.
+Az osztályszelektorok ezt a jelet használják: `.` és tökéletesek, ha ugyanazokat a stílusokat több elemre szeretnéd alkalmazni. Az ID-kkel ellentétben az osztályok többször is felhasználhatók a HTML-ben, így ideálisak egységes formázási mintákhoz.
 
-A terráriumunkban minden növény hasonló stílust igényel, de egyedi elhelyezést is. Osztályokat használunk az általános stílushoz, és ID-ket az egyedi pozicionáláshoz.
+A terráriumunkban minden növény hasonló formázást igényel, de egyedi pozicionálásra is szüksége van. Osztályokat használunk a közös stílusokhoz, és ID-ket az egyedi pozicionáláshoz.
 
-**Az egyes növények HTML szerkezete:**
+**Íme az egyes növények HTML-szerkezete:**
 ```html
 <div class="plant-holder">
-  <img class="plant" alt="Decorative plant for terrarium" id="plant1" src="../../../../translated_images/hu/plant1.d18b18ffe73da18f.png" />
+  <img class="plant" alt="Decorative plant for terrarium" id="plant1" src="./images/plant1.png" />
 </div>
 ```
 
-**Fontos elemek magyarázata:**
-- **`class="plant-holder"`**: egységes konténer stílus minden növény számára
-- **`class="plant"`**: közös kép-stílus és viselkedés
-- **`id="plant1"`**: egyedi pozíció és JavaScript interakció
-- **Leíró alternatív szöveg** a képernyőolvasók számára
+**A legfontosabb elemek magyarázata:**
+- **Használja** `class="plant-holder"` az összes növény tárolójának egységes formázásához
+- **Alkalmazza** `class="plant"` a képek közös formázásához és viselkedéséhez
+- **Tartalmaz** egyedi `id="plant1"` értéket az egyéni pozicionáláshoz és a JavaScript-interakcióhoz
+- **Biztosít** leíró alt szöveget a képernyőolvasókat használók számára
 
-Most add hozzá ezt a stílust a `style.css` fájlodhoz:
+Most add hozzá ezeket a stílusokat a következő fájlhoz: `style.css` a következőképpen:
 
 ```css
 .plant-holder {
@@ -355,35 +358,35 @@ Most add hozzá ezt a stílust a `style.css` fájlodhoz:
 }
 ```
 
-**Stílusok magyarázata:**
-- **Relatív pozicionálást állít be** a növénytartóra, hogy pozíciós kontextust biztosítson
-- **Minden növénytartót 13% magasságúra állít**, hogy a növények függőlegesen elférjenek görgetés nélkül
-- **Kicsit balra tolja el a tartókat**, hogy jobban középre kerüljenek a növények
-- **Engedi, hogy a növények arányosan méreteződjenek** a `max-width` és `max-height` tulajdonságokkal
-- **`z-index` használatával** a növényeket más elemek fölé helyezi a terráriumban
-- **Finom lebegési effektet ad** CSS átmenetekkel jobb felhasználói élményért
+**A stílusok részletesen:**
+- **Létrehoz** egy relatív pozicionálást a növénytartóhoz, hogy pozicionálási kontextust biztosítson
+- **Beállítja** minden növénytartó magasságát 13%-ra, így az összes növény függőlegesen, görgetés nélkül elfér
+- **Eltolja** a tartókat kissé balra, hogy a növények jobban középre kerüljenek a tárolóikban
+- **Lehetővé teszi** a növények reszponzív méretezését ezekkel a tulajdonságokkal: `max-width` és `max-height` a formázás során
+- **Használja** `z-index` a növények terrárium többi eleme fölé rétegezéséhez
+- **Hozzáad** egy visszafogott rámutatási effektust CSS-átmenetekkel a jobb felhasználói interakció érdekében
 
-✅ **Kritikus gondolkodás**: Miért van szükségünk mind a `.plant-holder`, mind a `.plant` szelektorokra? Mi történne, ha csak egyet használnánk?
+✅ **Kritikus gondolkodás**: Miért van szükségünk erre: `.plant-holder` és erre: `.plant` szelektorként? Mi történne, ha csak az egyiket próbálnánk használni?
 
-> 💡 **Tervezési minta**: A konténer (`.plant-holder`) kezeli az elrendezést és pozíciót, míg a tartalom (`.plant`) az megjelenést és méretezést. Ez a szétválasztás fenntarthatóbbá és rugalmasabbá teszi a kódot.
+> 💡 **Tervezési minta**: A tároló (`.plant-holder`) szabályozza az elrendezést és a pozicionálást, míg a tartalom (`.plant`) a megjelenést és a méretezést szabályozza. Ez a szétválasztás karbantarthatóbbá és rugalmasabbá teszi a kódot.
 
-## A CSS pozicionálás megértése
+## A CSS-pozicionálás megértése
 
-A CSS pozicionálás olyan, mint egy színdarab rendezője – megmondod, hol álljanak a szereplők és hogyan mozogjanak a színpadon. Egyes szereplők követik az alapelrendezést, míg másoknak speciális pozicionálás kell a drámai hatáshoz.
+A CSS-pozicionálás olyan, mint egy színdarab színpadi rendezése: te határozod meg, hol állnak a szereplők és hogyan mozognak a színpadon. Egyes szereplők a szokásos rendet követik, míg másoknak a drámai hatás érdekében meghatározott helyre kell állniuk.
 
-Ha megérted a pozicionálást, sok elrendezési kihívás kezelhetővé válik. Szükséged van egy navigációs sávra, amely a tetején marad görgetés közben? Ezt a pozicionálás megoldja. Egy tooltipet szeretnél egy adott helyen megjeleníteni? Ez is pozicionálás.
+Ha megérted a pozicionálást, sok elrendezési feladat kezelhetővé válik. Olyan navigációs sávra van szükséged, amely görgetés közben is fent marad? Ezt a pozicionálás kezeli. Egy adott helyen megjelenő buboréksúgót szeretnél? Ez is pozicionálás.
 
-### Az öt pozíció érték
+### Az öt pozícióérték
 
 ```mermaid
 quadrantChart
-    title CSS Elhelyezkedési Stratégia
-    x-axis Dokumentumfolyam --> Eltávolítva a folyamból
-    y-axis Statikus Pozíció --> Precíz Irányítás
-    quadrant-1 Abszolút
-    quadrant-2 Rögzített
-    quadrant-3 Statikus
-    quadrant-4 Tapadó
+    title CSS Positioning Strategy
+    x-axis Document Flow --> Removed from Flow
+    y-axis Static Position --> Precise Control
+    quadrant-1 Absolute
+    quadrant-2 Fixed
+    quadrant-3 Static
+    quadrant-4 Sticky
     
     Static: [0.2, 0.2]
     Relative: [0.3, 0.6]
@@ -391,17 +394,18 @@ quadrantChart
     Fixed: [0.9, 0.7]
     Sticky: [0.5, 0.9]
 ```
-| Pozíció érték | Viselkedés | Használati eset |
-|----------------|------------|-----------------|
-| `static` | Alapértelmezett áramlás, figyelmen kívül hagyja a top/left/right/bottom értékeket | Normál dokumentum elrendezés |
-| `relative` | Az eredeti helyéhez képest pozíciózott | Kis módosítások, pozícionálási kontextus létrehozása |
-| `absolute` | A legközelebbi pozícionált őstől függő pozíció | Pontos elhelyezés, rétegezés |
-| `fixed` | A viewporthoz képest rögzített pozíció | Navigációs sávok, lebegő elemek |
-| `sticky` | Görgetés alapján vált `relative` és `fixed` érték között | Fejlécek, melyek ragadnak görgetéskor |
+
+| Pozícióérték | Viselkedés | Felhasználási eset |
+|----------------|----------|----------|
+| `static` | Alapértelmezett folyam, figyelmen kívül hagyja: top/left/right/bottom | Normál dokumentumelrendezés |
+| `relative` | A normál helyzetéhez képest pozicionált | Kisebb igazítások, pozicionálási kontextus létrehozása |
+| `absolute` | A legközelebbi pozicionált őselemhez képest pozicionált | Pontos elhelyezés, átfedések |
+| `fixed` | A nézetablakhoz képest pozicionált | Navigációs sávok, lebegő elemek |
+| `sticky` | Görgetéstől függően vált a relatív és a rögzített pozicionálás között | Görgetéskor megtapadó fejlécek |
 
 ### Pozicionálás a terráriumunkban
 
-A terráriumunk tudatosan használja a pozíciótípusok kombinációját az elrendezés megvalósításához:
+A terráriumunk a pozicionálási típusok tudatos kombinációjával hozza létre a kívánt elrendezést:
 
 ```css
 /* Container positioning */
@@ -423,51 +427,51 @@ A terráriumunk tudatosan használja a pozíciótípusok kombinációját az elr
 }
 ```
 
-**A pozicionálási stratégiát megértve:**
-- **Az abszolút konténerek** elkerülnek a normál dokumentum áramlásából és a képernyő szélére kerülnek
-- **A relatív növénytartók** pozíciós kontextust biztosítanak, miközben a dokumentum részei maradnak
-- **Az abszolút növények** pontosan pozícionálhatóak relatív tartóikon belül
-- **Ez a kombináció** lehetővé teszi, hogy a növények egymás fölé kerüljenek és egyénileg is pozícionálhatóak legyenek
+**A pozicionálási stratégia megértése:**
+- **Abszolút pozicionált tárolók** kikerülnek a dokumentum normál folyamából, és a képernyő széleihez rögzülnek
+- **Relatívan pozicionált növénytartók** pozicionálási kontextust hoznak létre, miközben a dokumentum folyamában maradnak
+- **Az abszolút pozicionálású növények** pontosan elhelyezhetők a relatív konténereiken belül
+- **Ez a kombináció** lehetővé teszi, hogy a növények függőlegesen egymásra kerüljenek, miközben külön-külön pozicionálhatók
 
-> 🎯 **Miért fontos ez?** A növény elemeknek abszolút pozíciós érték kell a következő leckében történő húzhatósághoz. Az abszolút pozicionálás kivonja őket a normál elrendezési áramlásból, lehetővé téve a drag-and-drop interakciókat.
+> 🎯 **Miért fontos ez?**: Az `plant` elemeket abszolút pozicionálással kell elhelyezni ahhoz, hogy a következő leckében húzhatóvá váljanak. Az abszolút pozicionálás kiveszi őket a normál elrendezési folyamból, így lehetővé teszi a fogd és vidd műveleteket.
 
-✅ **Kísérlet**: Próbáld meg megváltoztatni a pozíciós értékeket, és figyeld meg az eredményt:
-- Mi történik, ha a `.container` pozícióját átállítod `absolute`-ról `relative`-re?
-- Hogyan változik a elrendezés, ha a `.plant-holder` `relative` helyett `absolute`-ot használ?
-- Mi történik, ha a `.plant` pozícionálását `relative`-re állítod?
+✅ **Kísérletezés**: Próbáld megváltoztatni a pozicionálási értékeket, és figyeld meg az eredményt:
+- Mi történik, ha megváltoztatod `.container` erről `absolute` erre `relative`?
+- Hogyan változik az elrendezés, ha `.plant-holder` az `absolute` helyett használja `relative`?
+- Mi történik, ha átváltasz `.plant` a `relative` pozicionálásra?
 
-### 🔄 **Pedagógiai állapotfelmérés**
-**CSS pozícionálás mesterfokon**: Állj meg egy pillanatra és ellenőrizd a megértésedet:
-- ✅ El tudod magyarázni, miért szükséges a növényeknek az abszolút pozícionálás a drag-and-drop funkcióhoz?
-- ✅ Érted, hogyan hoznak létre a relatív konténerek pozíciós kontextust?
-- ✅ Miért használnak oldal konténerek abszolút pozícionálást?
-- ✅ Mi történne, ha teljesen eltávolítanád a pozíció deklarációkat?
+### 🔄 **Pedagógiai ellenőrzőpont**
+**A CSS-pozicionálás elsajátítása**: Állj meg egy pillanatra, és ellenőrizd, hogy érted-e a tanultakat:
+- ✅ El tudod magyarázni, miért van szükségük a növényeknek abszolút pozicionálásra a fogd és vidd műveletekhez?
+- ✅ Érted, hogyan teremtenek a relatív konténerek pozicionálási kontextust?
+- ✅ Miért abszolút pozicionálásúak az oldalsó konténerek?
+- ✅ Mi történne, ha teljesen eltávolítanád a position deklarációkat?
 
-**Valós kapcsolat**: Gondolkodj el rajta, hogyan tükrözi a CSS pozícionálás a valós világ elrendezését:
+**Kapcsolat a való világgal**: Gondolj arra, hogyan tükrözi a CSS-pozicionálás a való világ elrendezéseit:
 - **Statikus**: Könyvek a polcon (természetes sorrend)
-- **Relatív**: Egy könyv kis elmozgatása, de a helyének megtartása
-- **Abszolút**: Könyvjelző elhelyezése pontos oldalszámnál
-- **Fix**: Egy ragacsos jegyzet, ami látható marad, miközben lapozol
+- **Relatív**: Egy könyv kicsit arrébb tolása, miközben a helye megmarad
+- **Abszolút**: Könyvjelző elhelyezése egy pontos oldalszámnál
+- **Rögzített**: Egy öntapadós jegyzet, amely lapozás közben is látható marad
 
-## Üvegpohár (terrárium) építése CSS-sel
+## A terrárium felépítése CSS-sel
 
-Most építsünk fel egy üvegedényt csak CSS segítségével – nem kell képek vagy grafikai szoftver.
+Most egy üvegedényt készítünk kizárólag CSS-sel – nincs szükség képekre vagy grafikai szoftverre.
 
-Az üveg, árnyékok és mélységrealizmus létrehozása pozícionálással és áttetszőséggel demonstrálja a CSS vizuális képességeit. Ez a megközelítés hasonló, mint ahogy a Bauhaus mozgalom építészei egyszerű geometriai formákkal hoztak létre bonyolult, szép szerkezeteket. Ha megérted ezeket az alapelveket, felismered a CSS technikákat számos webdesign mögött.
+A valósághű üveg, árnyékok és mélységhatások létrehozása pozicionálással és átlátszósággal jól szemlélteti a CSS vizuális lehetőségeit. Ez a technika arra emlékeztet, ahogyan a Bauhaus mozgalom építészei egyszerű geometriai formákkal hoztak létre összetett, gyönyörű építményeket. Ha megérted ezeket az alapelveket, számos webdizájn mögött felismered majd a CSS-es technikákat.
 
 ```mermaid
 flowchart LR
-    A[Üveg teteje] --> E[Teljes terrárium]
-    B[Üveg falai] --> E
-    C[Földréteg] --> E
-    D[Üveg alja] --> E
-    F[Üveg hatások] --> E
+    A[Jar Top] --> E[Complete Terrarium]
+    B[Jar Walls] --> E
+    C[Dirt Layer] --> E
+    D[Jar Bottom] --> E
+    F[Glass Effects] --> E
     
-    A1["50% szélesség<br/>5% magasság<br/>Felső pozíció"] --> A
-    B1["60% szélesség<br/>80% magasság<br/>Lekerekített sarkok<br/>0.5 átlátszóság"] --> B
-    C1["60% szélesség<br/>5% magasság<br/>Sötétbarna<br/>Alsó réteg"] --> C
-    D1["50% szélesség<br/>1% magasság<br/>Alsó pozíció"] --> D
-    F1["Finom árnyékok<br/>Átlátszóság<br/>Z-index rétegezés"] --> F
+    A1["50% width<br/>5% height<br/>Top position"] --> A
+    B1["60% width<br/>80% height<br/>Rounded corners<br/>0.5 opacity"] --> B
+    C1["60% width<br/>5% height<br/>Dark brown<br/>Bottom layer"] --> C
+    D1["50% width<br/>1% height<br/>Bottom position"] --> D
+    F1["Subtle shadows<br/>Transparency<br/>Z-index layering"] --> F
     
     style E fill:#d1e1df,stroke:#3a241d
     style A fill:#e8f5e8
@@ -475,9 +479,10 @@ flowchart LR
     style C fill:#8B4513
     style D fill:#e8f5e8
 ```
-### Az Üvegpohár Alkatrészeinek Létrehozása
 
-Építsük fel a terrárium üveget darabonként. Minden rész abszolút pozícionálást és százalékos méretezést használ a responsív dizájn érdekében:
+### Az üvegedény elemeinek létrehozása
+
+Építsük fel a terráriumot darabról darabra. Minden rész abszolút pozicionálást és százalékos méretezést használ az adaptív megjelenítéshez:
 
 ```css
 .jar-walls {
@@ -529,198 +534,199 @@ flowchart LR
 }
 ```
 
-**A terrárium építésének megértése:**
-- **Százalék alapú** méreteket használ a minden képernyőméreten való adaptív méretezéshez
-- **Abszolút pozícionálással** helyezi el az elemeket, hogy pontosan egymásra kerüljenek és helyezkedjenek el
-- **Különböző átlátszóságokat** alkalmaz az üveghatás létrehozásához
-- **`z-index` rétegzést** valósít meg, hogy a növények a poháron belül jelenjenek meg
-- **Finom dobozárnyékot** és lekerekített széleket ad a valószerűbb megjelenésért
+**A terrárium felépítésének megértése:**
+- **Százalékos** méreteket használ, hogy minden képernyőmérethez alkalmazkodva méreteződjön
+- **Abszolút módon pozicionálja** az elemeket, hogy pontosan egymásra rétegezze és igazítsa őket
+- **Alkalmaz** különböző átlátszatlansági értékeket az üveg átlátszóságának hatásához
+- **Megvalósítja** `z-index` a rétegzést, így a növények az üvegben jelennek meg
+- **Hozzáad** finom box-shadow árnyékot és kifinomult border-radius értéket a valósághűbb megjelenésért
 
-### Responsív tervezés százalékszámítással
+### Adaptív dizájn százalékokkal
 
-Vedd észre, hogy minden méret százalékos, nem fix pixel érték:
+Figyeld meg, hogy minden méretezés százalékokat használ rögzített pixelértékek helyett:
 
-**Miért fontos ez:**
-- **Biztosítja**, hogy a terrárium arányosan méreteződik bármilyen képernyőméreten
-- **Megőrzi** a vizuális kapcsolatokat az üveg alkatrészei között
-- **Konzisztens élményt** nyújt mobiltelefontól a nagy asztali monitorokig
-- **Lehetővé teszi**, hogy a dizájn alkalmazkodjon anélkül, hogy összetörné a vizuális elrendezést
+**Miért fontos ez?:**
+- **Biztosítja,** hogy a terrárium bármilyen képernyőméreten arányosan méreteződjön
+- **Megőrzi** az edény elemei közötti vizuális arányokat
+- **Lehetővé teszi** az egységes felhasználói élményt a mobiltelefonoktól a nagy asztali monitorokig
+- **Lehetővé teszi,** hogy a dizájn a vizuális elrendezés felborulása nélkül alkalmazkodjon
 
-### CSS egységek használatban
+### CSS-mértékegységek a gyakorlatban
 
-A `border-radius`-hoz `rem` mértékegységet használunk, ami a gyökér betűmérethez viszonyítva skálázódik. Ez hozzáférhetőbb tervezéseket eredményez, amelyek tiszteletben tartják a felhasználói betűméret beállítást. Tudj meg többet a [CSS relációs egységekről](https://www.w3.org/TR/css-values-3/#font-relative-lengths) a hivatalos specifikációban.
+A `rem` mértékegységeket a border-radius értékéhez használjuk, amelyek a gyökér betűméretéhez viszonyítva skálázódnak. Így akadálymentesebb dizájnokat készíthetünk, amelyek figyelembe veszik a felhasználók betűméret-beállításait. További információ: [relatív CSS-mértékegységek](https://www.w3.org/TR/css-values-3/#font-relative-lengths) a hivatalos specifikációban.
 
-✅ **Vizuális kísérletezés**: Próbáld meg módosítani ezeket az értékeket, és figyeld meg a hatásokat:
-- Módosítsd a pohár átlátszóságát 0.5-ről 0.8-ra – hogyan változik az üveg megjelenése?
-- Állítsd át a föld színét `#3a241d`-ről `#8B4513`-ra – milyen vizuális hatás érvényesül?
-- Változtasd meg a föld `z-index` értékét 2-re – mi történik a rétegzéssel?
+✅ **Vizuális kísérletezés**: Próbáld módosítani ezeket az értékeket, és figyeld meg a hatásukat:
+- Módosítsd az edény átlátszatlanságát 0.5-ről 0.8-ra – hogyan változik ettől az üveg megjelenése?
+- Módosítsd a föld színét erről `#3a241d` erre `#8B4513` – milyen vizuális hatása van ennek?
+- Módosítsd a föld `z-index` értékét 2-re – mi történik a rétegzéssel?
 
-### 🔄 **Pedagógiai állapotfelmérés**
-**CSS vizuális tervezés megértése**: Ellenőrizd a CSS látványtervezési ismereteidet:
-- ✅ Hogyan hoznak létre a százalékos méretek responsív dizájnt?
-- ✅ Miért hoz létre az átlátszóság üveghatást?
-- ✅ Milyen szerepe van a `z-index`-nek az elemek rétegzésében?
-- ✅ Hogyan formálják a `border-radius` értékek a pohár alakját?
+### 🔄 **Pedagógiai ellenőrzőpont**
+**A CSS vizuális kialakításának megértése**: Ellenőrizd, mennyire érted a CSS vizuális lehetőségeit:
+- ✅ Hogyan teszik lehetővé a százalékos méretek az adaptív dizájnt?
+- ✅ Miért hoz létre az átlátszatlanság üveghatást?
+- ✅ Milyen szerepe van a z-indexnek az elemek rétegzésében?
+- ✅ Hogyan alakítják ki a border-radius értékek az edény formáját?
 
-**Tervezési elv**: Vedd észre, hogy bonyolult képi elemeket egyszerű formákból építünk fel:
-1. **Téglalapok** → **Lekerekített téglalapok** → **Pohár alkatrészek**
-2. **Egyszínű felületek** → **Átlátszóság** → **Üveghatás**
-3. **Egyedi elemek** → **Rétegezett kompozíció** → **3D megjelenés**
+**Tervezési alapelv**: Figyeld meg, hogyan építünk összetett látványelemeket egyszerű formákból:
+1. **Téglalapok** → **Lekerekített téglalapok** → **Az edény elemei**
+2. **Egyszínű felületek** → **Átlátszatlanság** → **Üveghatás**
+3. **Önálló elemek** → **Réteges kompozíció** → **Térhatású megjelenés**
 
 ---
 
-## GitHub Copilot Agent kihívás 🚀
+## GitHub Copilot Agent-kihívás 🚀
 
-Használd az Agent módot a következő kihívás teljesítéséhez:
+Az alábbi kihívás teljesítéséhez használd az Agent módot:
 
-**Leírás:** Készíts egy CSS animációt, amely lágyan ringatja a terrárium növényeit, mintha enyhe szél fújna. Ez segít gyakorolni a CSS animációkat, transzformációkat és kulcskockákat, miközben növeli a terrárium vizuális vonzerejét.
+**Leírás:** Készíts CSS-animációt, amely finoman előre-hátra ringatja a terrárium növényeit, a természetes szellőt utánozva. Ezzel gyakorolhatod a CSS-animációkat, a transzformációkat és a keyframe-eket, miközben látványosabbá teszed a terráriumot.
 
-**Feladat:** Adj CSS kulcskocka animációkat, hogy a terrárium növényei enyhén jobbra-balra ringjanak. Készíts egy ringató animációt, amely mindegyik növényt kicsit (2-3 fokkal) jobbra-balra forgat 3-4 másodperces időtartammal, majd alkalmazd a `.plant` osztályra. Gondoskodj róla, hogy az animáció végtelenül fusson és legyen egy sima, természetes mozgást utánzó easing funkciója.
+**Utasítás:** Adj hozzá CSS keyframe-animációkat, hogy a terrárium növényei finoman jobbra-balra ringatózzanak. Készíts olyan ringatózó animációt, amely kissé elforgatja az egyes növényeket (2-3 fokkal) jobbra és balra, 3-4 másodperces időtartammal, majd alkalmazd a `.plant` osztályra. Ügyelj rá, hogy az animáció végtelen ciklusban ismétlődjön, és természetes mozgást eredményező easing függvényt használjon.
 
-Tudj meg többet az [agent módról](https://code.visualstudio.com/blogs/2025/02/24/introducing-copilot-agent-mode).
+Tudj meg többet az [Agent módról](https://code.visualstudio.com/blogs/2025/02/24/introducing-copilot-agent-mode) itt.
 
-## 🚀 Kihívás: Üveg fényvisszaverődések hozzáadása
+## 🚀 Kihívás: Üvegtükröződések hozzáadása
 
-Készen állsz élethű üveg fényvisszaverődésekkel gazdagítani a terráriumot? Ez a technika mélységet és realizmust ad a tervhez.
+Készen állsz arra, hogy valósághű üvegtükröződésekkel dobd fel a terráriumot? Ezzel a technikával mélységet és élethűséget adhatsz a dizájnnak.
 
-Finom fénypontokat készítesz, amelyek szimulálják, hogyan tükröződik a fény az üvegfelületen. Ez hasonló ahhoz, ahogy a reneszánsz festők, például Jan van Eyck fénnyel és visszatükröződéssel teszik térhatásúvá az üvegvázlatokat. Itt egy cél, amit meg akarsz valósítani:
+Finom csillanásokat készítesz, amelyek azt utánozzák, ahogyan a fény visszaverődik az üvegfelületekről. Ez a megközelítés ahhoz hasonlít, ahogyan a reneszánsz festők, például Jan van Eyck, a fény és a tükröződés segítségével háromdimenziósnak ábrázolták az üveget. Íme, milyen eredményre törekszünk:
 
-![finished terrarium](../../../../translated_images/hu/terrarium-final.2f07047ffc597d0a.webp)
+![elkészült terrárium](../../../../translated_images/hu/terrarium-final.2f07047ffc597d0a.webp)
 
-**A kihívásod:**
-- **Hozz létre** finom, fehér vagy világos ovális alakzatokat az üveg fényvisszaverődéséhez
-- **Helyezd el** őket stratégiailag a pohár bal oldalán
-- **Alkalmazz** megfelelő áttetszőséget és elmosódást az élethű fénytükröződéshez
-- **Használj** `border-radius`-t az organikus, buborékszerű formák létrehozásához
-- **Kísérletezz** átmenetekkel vagy dobozárnyékokkal a nagyobb realizmus érdekében
+**A kihívás:**
+- **Hozz létre** finom, fehér vagy világos színű ovális formákat az üvegtükröződésekhez
+- **Helyezd el** őket stratégiai pontokon az edény bal oldalán
+- **Alkalmazz** megfelelő átlátszatlanságot és elmosási effektusokat a valósághű fényvisszaverődésért
+- **Használj** `border-radius` eszközt, hogy organikus, buborékszerű formákat hozz létre
+- **Kísérletezz** színátmenetekkel vagy box-shadow árnyékokkal a még valósághűbb hatásért
 
-## Előadás utáni kvíz
+## Lecke utáni kvíz
 
-[Előadás utáni kvíz](https://ff-quizzes.netlify.app/web/quiz/18)
+[Lecke utáni kvíz](https://ff-quizzes.netlify.app/web/quiz/18)
 
-## Bővítsd CSS tudásod
+## Bővítsd CSS-ismereteidet
 
-A CSS elsőre bonyolultnak tűnhet, de ezeknek az alapelveknek a megértése szilárd alapot ad fejlettebb technikákhoz.
+A CSS elsőre bonyolultnak tűnhet, de ezeknek az alapfogalmaknak a megértése szilárd alapot ad a haladóbb technikák elsajátításához.
 
-**Következő CSS tanulási területek:**
+**A következő CSS-témák, amelyeket érdemes megtanulnod:**
 - **Flexbox** – leegyszerűsíti az elemek igazítását és elosztását
-- **CSS Grid** – hatékony eszközök a komplex elrendezésekhez
-- **CSS változók** – csökkenti az ismétlést, javítja a karbantartást
-- **Reszponzív tervezés** – biztosítja, hogy az oldalak különböző képernyőkön jól működjenek
+- **CSS Grid** – hatékony eszközöket kínál összetett elrendezések létrehozásához
+- **CSS-változók** – csökkentik az ismétlődést és megkönnyítik a karbantartást
+- **Adaptív dizájn** – biztosítja, hogy a webhelyek különböző képernyőméreteken is jól működjenek
 
 ### Interaktív tanulási források
 
-Gyakorold ezeket a fogalmakat ezekkel az élvezetes, gyakorlati játékokkal:
-- 🐸 [Flexbox Froggy](https://flexboxfroggy.com/) – Tanuld meg a Flexboxot szórakoztató kihívásokon keresztül
-- 🌱 [Grid Garden](https://codepip.com/games/grid-garden/) – Tanulj CSS Gridet virtuális sárgarépa termesztése közben
-- 🎯 [CSS Battle](https://cssbattle.dev/) – Teszteld CSS tudásod kódolási kihívásokon
+Gyakorold ezeket a fogalmakat szórakoztató, gyakorlatias játékokkal:
+- 🐸 [Flexbox Froggy](https://flexboxfroggy.com/) – Sajátítsd el a Flexboxot szórakoztató kihívásokkal
+- 🌱 [Grid Garden](https://codepip.com/games/grid-garden/) – Tanuld meg a CSS Grid használatát virtuális répák termesztésével
+- 🎯 [CSS Battle](https://cssbattle.dev/) – Tedd próbára CSS-tudásodat programozási kihívásokkal
 
-### További tanulás
+### További tanulási lehetőségek
 
-Átfogó CSS alapokért végezd el ezt a Microsoft Learn modult: [Stilizáld HTML alkalmazásod CSS-sel](https://docs.microsoft.com/learn/modules/build-simple-website/4-css-basics/?WT.mc_id=academic-77807-sagibbon)
+A CSS alapjainak átfogó elsajátításához végezd el ezt a Microsoft Learn-modult: [HTML-alkalmazásod stílusozása CSS-sel](https://learn.microsoft.com/training/modules/build-simple-website/4-css-basics/?WT.mc_id=academic-77807-sagibbon)
 
-### ⚡ **Mit tehetsz az elkövetkező 5 percben**
-- [ ] Nyisd meg az DevTools-t, és vizsgáld meg bármely weboldal CSS stílusait az Elements panelen
-- [ ] Készíts egy egyszerű CSS fájlt és csatold egy HTML oldalhoz
-- [ ] Próbálj ki különböző színváltoztatási módokat: hex, RGB és név szerinti színek
-- [ ] Gyakorold a dobozmodellt padding és margin hozzáadásával egy div-hez
+### ⚡ **Amit a következő 5 percben megtehetsz**
+- [ ] Nyisd meg a DevTools eszközt, és vizsgáld meg bármelyik webhely CSS-stílusait az Elements panelen
+- [ ] Hozz létre egy egyszerű CSS-fájlt, és csatold egy HTML-oldalhoz
+- [ ] Próbáld meg többféleképpen módosítani a színeket: hexadecimális, RGB- és névvel megadott értékekkel
+- [ ] Gyakorold a dobozmodellt úgy, hogy paddinget és margót adsz egy div elemhez
 
-### 🎯 **Mit érhetsz el ebben az órában**
-- [ ] Fejezd be az előadás utáni kvízt és ismételd át a CSS alapokat
-- [ ] Stílusozd HTML oldalad betűtípusokkal, színekkel és távolságokkal
-- [ ] Készíts egyszerű elrendezést flexbox vagy grid segítségével
-- [ ] Kísérletezz CSS átmenetekkel a sima hatásokért
-- [ ] Gyakorold a responsív tervezést médiakérdésekkel
+### 🎯 **Amit egy óra alatt elérhetsz**
+- [ ] Töltsd ki a lecke utáni kvízt, és ismételd át a CSS alapjait
+- [ ] Stílusozd HTML-oldaladat betűtípusokkal, színekkel és térközökkel
+- [ ] Készíts egyszerű elrendezést Flexbox vagy Grid használatával
+- [ ] Kísérletezz CSS-átmenetekkel, hogy sima animációs hatásokat érj el
+- [ ] Gyakorold az adaptív dizájnt médiakifejezésekkel
 
-### 📅 **Hét napos CSS kalandod**
-- [ ] Fejezd be a terrárium stílusozási feladatot kreatív megoldásokkal
-- [ ] Sajátítsd el a CSS Gridet képgaléria elrendezésének megépítésével
-- [ ] Tanuld meg a CSS animációkat, hogy életre keltsd tervezéseidet
-- [ ] Fedezd fel a CSS preprocessorokat, mint a Sass vagy Less
-- [ ] Tanulmányozd a tervezési elveket és alkalmazd a CSS-ben
-- [ ] Elemezd és másold le az érdekes online terveket
+### 📅 **Egyhetes CSS-kalandod**
+- [ ] Készítsd el kreatívan a terrárium stílusozási feladatát
+- [ ] Sajátítsd el a CSS Gridet egy fotógaléria-elrendezés létrehozásával
+- [ ] Tanuld meg a CSS-animációkat, hogy életre keltsd a terveidet
+- [ ] Ismerkedj meg a CSS-előfeldolgozókkal, például a Sass-szal vagy a Less-szel
+- [ ] Tanulmányozd a tervezési alapelveket, és alkalmazd őket a CSS-ben
+- [ ] Elemezd és készítsd el újra az interneten talált érdekes dizájnokat
 
-### 🌟 **Hónapra szóló tervezési mesterkedésed**
-- [ ] Építs teljes reszponzív webdesign rendszert
-- [ ] Tanuld meg a CSS-in-JS vagy utility-first keretrendszereket, például Tailwind-et
-- [ ] Vegyél részt nyílt forráskódú projektekben CSS fejlesztésekkel
-- [ ] Sajátítsd el a haladó CSS koncepciókat, mint az egyéni tulajdonságok és konténment
-- [ ] Alkoss újrahasznosítható komponenskönyvtárakat moduláris CSS-sel
-- [ ] Mentoráld CSS-t tanulókat és osszd meg tervezési tudásod
+### 🌟 **Egy hónapos út a dizájn mesterszintű elsajátításához**
+- [ ] Készíts egy teljes, adaptív webhelyhez használható dizájnrendszert
+- [ ] Tanulj CSS-in-JS-t vagy utility-first keretrendszereket, például a Tailwindet
+- [ ] Járulj hozzá nyílt forráskódú projektekhez CSS-fejlesztésekkel
+- [ ] Sajátítsd el a haladó CSS-fogalmakat, például az egyéni CSS-tulajdonságokat és a containmentet
+- [ ] Hozz létre újrafelhasználható komponenskönyvtárakat moduláris CSS-sel
+- [ ] Segíts másoknak megtanulni a CSS-t, és oszd meg velük a dizájnnal kapcsolatos ismereteidet
 
-## 🎯 CSS mesteri ütemterved
+## 🎯 A CSS elsajátításának ütemterve
 
 ```mermaid
 timeline
-    title CSS tanulási folyamat
+    title CSS Learning Progression
     
-    section Alapok (10 perc)
-        Fájlkapcsolat: CSS összekapcsolása HTML-lel
-                       : Kaszkád szabályok megértése
-                       : Öröklődés alapjainak elsajátítása
+    section Foundation (10 minutes)
+        File Connection: Link CSS to HTML
+                       : Understand cascade rules
+                       : Learn inheritance basics
         
-    section Szelektorok (15 perc)
-        Elem célozás: Elem szelektorok
-                     : Osztály minták
-                     : ID specifikusság
-                     : Kombinátorok
+    section Selectors (15 minutes)
+        Targeting Elements: Element selectors
+                          : Class patterns
+                          : ID specificity
+                          : Combinators
         
-    section Dobozmodell (20 perc)
-        Elrendezés alapjai: Margó és belső margó
-                          : Szegély tulajdonságok
-                          : Tartalom méretezése
-                          : Box-sizing viselkedés
+    section Box Model (20 minutes)
+        Layout Fundamentals: Margin and padding
+                           : Border properties
+                           : Content sizing
+                           : Box-sizing behavior
         
-    section Pozícionálás (25 perc)
-        Elem elhelyezés: Statikus vs relatív
-                       : Abszolút pozícionálás
-                       : Z-index rétegzés
-                       : Reszponzív egységek
+    section Positioning (25 minutes)
+        Element Placement: Static vs relative
+                         : Absolute positioning
+                         : Z-index layering
+                         : Responsive units
         
-    section Látványterv (30 perc)
-        Stílus mesterség: Színek és átlátszóság
-                        : Árnyékok és effektusok
-                        : Átmenetek
-                        : Transzform tulajdonságok
+    section Visual Design (30 minutes)
+        Styling Mastery: Colors and opacity
+                       : Shadows and effects
+                       : Transitions
+                       : Transform properties
         
-    section Reszponzív tervezés (45 perc)
-        Több eszköz támogatás: Média lekérdezések
-                            : Rugalmas elrendezések
-                            : Mobil első megközelítés
-                            : Nézetablak optimalizálás
+    section Responsive Design (45 minutes)
+        Multi-Device Support: Media queries
+                            : Flexible layouts
+                            : Mobile-first approach
+                            : Viewport optimization
         
-    section Fejlett technikák (1 hét)
-        Modern CSS: Flexbox elrendezések
-                   : CSS Grid rendszerek
-                   : Egyedi tulajdonságok
-                   : Animáció kulcskockák
+    section Advanced Techniques (1 week)
+        Modern CSS: Flexbox layouts
+                  : CSS Grid systems
+                  : Custom properties
+                  : Animation keyframes
         
-    section Professzionális készségek (1 hónap)
-        CSS architektúra: Komponens minták
-                        : Fenntartható kód
-                        : Teljesítmény optimalizálás
-                        : Böngészők közötti kompatibilitás
+    section Professional Skills (1 month)
+        CSS Architecture: Component patterns
+                        : Maintainable code
+                        : Performance optimization
+                        : Cross-browser compatibility
 ```
-### 🛠️ CSS szerszámosládád összefoglalója
 
-Az óra elvégzése után már rendelkezel:
-- **Kaszkád megértéssel**: Hogyan öröklődnek és írhatók felül a stílusok egymást
-- **Szelektorok mesterfogásával**: Precíz célzás elemekre, osztályokra és ID-kre
-- **Pozícionálási képességekkel**: Stratégiai elem elhelyezés és rétegzés
-- **Vizuális tervezéssel**: Üveg effektusok, árnyékok és áttetszőség létrehozása
-- **Reszponzív technikákkal**: Százalékos elrendezések, amelyek alkalmazkodnak bármilyen képernyőhöz
-- **Kód szervezéssel**: Tiszta, karbantartható CSS struktúra
-- **Modern gyakorlatokkal**: Relatív egységek és hozzáférhető tervezési minták használata
+### 🛠️ A CSS-eszköztárad összefoglalója
 
-**Következő lépések**: A terráriumod most már rendelkezik struktúrával (HTML) és stílussal (CSS). Az utolsó óra interaktivitást ad hozzá JavaScripttel!
+A lecke elvégzése után már rendelkezel az alábbi ismeretekkel:
+- **A kaszkád megértése**: A stílusok öröklődése és felülírása
+- **A szelektorok mesteri használata**: Pontos célzás elemekkel, osztályokkal és azonosítókkal
+- **Pozicionálási készségek**: Az elemek átgondolt elhelyezése és rétegzése
+- **Vizuális tervezés**: Üveghatások, árnyékok és átlátszóság létrehozása
+- **Adaptív technikák**: Bármilyen képernyőhöz alkalmazkodó, százalékos alapú elrendezések
+- **Kódszervezés**: Tiszta, könnyen karbantartható CSS-struktúra
+- **Modern gyakorlatok**: Relatív mértékegységek és akadálymentes tervezési minták használata
+
+**Következő lépések**: A terráriumodnak most már van szerkezete (HTML) és stílusa (CSS). Az utolsó lecke JavaScript segítségével interaktivitást ad hozzá!
 
 ## Feladat
 
-[CSS refaktorálás](assignment.md)
+[CSS-refaktorálás](assignment.md)
 
 ---
 
 <!-- CO-OP TRANSLATOR DISCLAIMER START -->
-**Jogi nyilatkozat**:  
-Ezt a dokumentumot az AI fordító szolgáltatás, a [Co-op Translator](https://github.com/Azure/co-op-translator) használatával fordítottuk. Bár a pontosságra törekszünk, kérjük, vegye figyelembe, hogy az automatikus fordítások tartalmazhatnak hibákat vagy pontatlanságokat. Az eredeti dokumentum az eredeti nyelven tekintendő hivatalos forrásnak. Kritikus információk esetén professzionális emberi fordítást javasolunk. Nem vállalunk felelősséget az ebből a fordításból eredő félreértésekért vagy félreértelmezésekért.
+**Jogi nyilatkozat**:
+Ez a dokumentum az AI fordítási szolgáltatás, a [Co-op Translator](https://github.com/Azure/co-op-translator) segítségével készült. Bár az pontosságra törekszünk, kérjük, vegye figyelembe, hogy az automatikus fordítások hibákat vagy pontatlanságokat tartalmazhatnak. Az eredeti dokumentum az anyanyelvén tekintendő hiteles forrásnak. Fontos információk esetén professzionális emberi fordítást javasolunk. Nem vállalunk felelősséget semmilyen félreértésért vagy téves értelmezésért, amely ebből a fordításból ered.
 <!-- CO-OP TRANSLATOR DISCLAIMER END -->

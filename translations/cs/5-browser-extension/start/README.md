@@ -1,32 +1,34 @@
-# Rozšíření prohlížeče Carbon Trigger: Výchozí kód
+# Rozšíření prohlížeče Carbon Trigger: výchozí kód
 
-Pomocí API CO2 Signal od tmrow pro sledování spotřeby elektřiny vytvořte rozšíření prohlížeče, které vám přímo v prohlížeči připomene, jak náročná je spotřeba elektřiny ve vaší oblasti. Používání tohoto rozšíření vám pomůže lépe se rozhodovat o vašich aktivitách na základě těchto informací.
+Vytvořte vyskakovací okno, které vyhledá předpověď uhlíkové intenzity elektřiny v oblasti poštovního směrovacího čísla ve Velké Británii. Bezplatné [rozhraní Carbon Intensity API](https://carbon-intensity.github.io/api-definitions/) uvádí gramy CO₂ na kilowatthodinu, nikoli množství elektřiny, které vaše domácnost spotřebovává.
 
-![snímek obrazovky rozšíření](../../../../translated_images/cs/extension-screenshot.0e7f5bfa110e92e3.webp)
+![dokončené rozšíření zobrazující údaje o uhlíkové intenzitě pro Londýn (SW1A)](../../../../translated_images/cs/2.1dae52ff08042246.webp)
 
 ## Začínáme
 
-Budete potřebovat mít nainstalovaný [npm](https://npmjs.com). Stáhněte si kopii tohoto kódu do složky na vašem počítači.
+Nainstalujte [Node.js a npm](https://nodejs.org/en/download) a potom otevřete terminál v této složce.
 
-Nainstalujte všechny potřebné balíčky:
+Nainstalujte všechny požadované balíčky:
 
 ```
-npm install
+npm ci
 ```
 
-Sestavte rozšíření pomocí webpacku:
+Sestavte rozšíření pomocí webpacku
 
 ```
 npm run build
 ```
 
-Pro instalaci na Edge použijte nabídku „tři tečky“ v pravém horním rohu prohlížeče a najděte panel Rozšíření. Odtud vyberte „Načíst nebalené“ pro načtení nového rozšíření. Na výzvu otevřete složku „dist“ a rozšíření se načte. Pro jeho použití budete potřebovat API klíč pro API CO2 Signal ([získejte jej zde e-mailem](https://www.co2signal.com/) – zadejte svůj e-mail do pole na této stránce) a [kód pro vaši oblast](http://api.electricitymap.org/v3/zones) odpovídající [Electricity Map](https://www.electricitymap.org/map) (například v Bostonu používám „US-NEISO“).
+V Edge otevřete panel Rozšíření, zapněte **Režim pro vývojáře**, zvolte **Načíst rozbalené** a vyberte složku `dist`. Výchozí verze zobrazí vyskakovací okno, ale po odeslání formuláře zatím nevyhledá údaje. Přidejte tuto funkci podle [lekce o formulářích a místním úložišti](../2-forms-browsers-local-storage/README.md).
 
 ![instalace](../../../../translated_images/cs/install-on-edge.78634f02842c4828.webp)
 
-Jakmile zadáte API klíč a region do rozhraní rozšíření, barevná tečka na liště rozšíření prohlížeče by se měla změnit tak, aby odrážela spotřebu energie ve vaší oblasti, a poskytne vám doporučení, jaké energeticky náročné aktivity by pro vás byly vhodné. Koncept tohoto systému „teček“ jsem převzal z rozšíření [Energy Lollipop](https://energylollipop.com/) pro emise v Kalifornii.
+Chcete-li porovnat svou práci s funkční ukázkou, vyzkoušejte [dokončené rozšíření](../solution/README.md) pro oblast poštovního směrovacího čísla `SW1A`. Nepotřebujete klíč API ani místní adresu.
 
 ---
 
-**Prohlášení**:  
-Tento dokument byl přeložen pomocí služby pro automatický překlad [Co-op Translator](https://github.com/Azure/co-op-translator). Ačkoli se snažíme o přesnost, mějte prosím na paměti, že automatické překlady mohou obsahovat chyby nebo nepřesnosti. Původní dokument v jeho původním jazyce by měl být považován za autoritativní zdroj. Pro důležité informace doporučujeme profesionální lidský překlad. Neodpovídáme za žádná nedorozumění nebo nesprávné interpretace vyplývající z použití tohoto překladu.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Prohlášení o omezení odpovědnosti**:
+Tento dokument byl přeložen pomocí AI překladatelské služby [Co-op Translator](https://github.com/Azure/co-op-translator). Přestože usilujeme o co největší přesnost, mějte prosím na paměti, že automatizované překlady mohou obsahovat chyby nebo nepřesnosti. Originální dokument v jeho mateřském jazyce by měl být považován za autoritativní zdroj. Pro kritické informace se doporučuje profesionální lidský překlad. Nejsme odpovědní za jakékoli nedorozumění nebo nesprávné interpretace vzniklé použitím tohoto překladu.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

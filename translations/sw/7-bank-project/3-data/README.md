@@ -1,139 +1,142 @@
-# Tengeneza Programu ya Benki Sehemu ya 3: Njia za Kupata na Kutumia Data
+# Tengeneza Programu ya Benki Sehemu ya 3: Mbinu za Kupata na Kutumia Data
 
-Fikiria kuhusu kompyuta ya Enterprise katika Star Trek - wakati Kapteni Picard anauliza kuhusu hali ya meli, taarifa zinaonekana mara moja bila kuzuia kiolesura kizima kusimamika na kujijenga upya. Mtiririko wa taarifa usio na mshono ni hasa kile tunachojenga hapa kwa kupata data kwa mabadiliko ya wakati halisi.
+Fikiria kompyuta ya Enterprise katika Star Trek - Kapteni Picard anapouliza hali ya meli, taarifa huonekana papo hapo bila kiolesura kizima kuzimika na kujengwa upya. Mtiririko huu usiokatizwa wa taarifa ndio hasa tunaounda hapa kwa kutumia upatikanaji wa data unaobadilika.
 
-Hivi sasa, programu yako ya benki ni kama gazeti lililochapishwa - lina habari lakini ni iliyokauka. Tutalibadilisha kuwa kitu kama kituo cha mawasiliano cha NASA, ambako data inatembea mara kwa mara na kusasishwa kwa wakati halisi bila kuingilia kazi ya mtumiaji.
+Kwa sasa, programu yako ya benki ni kama gazeti lililochapishwa - lina taarifa lakini halibadiliki. Tutaibadilisha iwe kama kituo cha udhibiti wa misheni cha NASA, ambapo data hutiririka mfululizo na kusasishwa kwa wakati halisi bila kukatiza utendaji wa mtumiaji.
 
-Utafundishwa jinsi ya kuwasiliana na seva kwa njia isiyo ya uwazi (asynchronous), kushughulikia data inayokuja kwa nyakati tofauti, na kubadilisha taarifa ghafi kuwa kitu chenye maana kwa watumiaji wako. Hii ndiyo tofauti kati ya maonyesho na programu inayotengenezwa kwa ajili ya uzalishaji.
+Utajifunza jinsi ya kuwasiliana na seva bila kusubiri, kushughulikia data inayowasili kwa nyakati tofauti, na kubadilisha taarifa ghafi kuwa kitu chenye maana kwa watumiaji wako. Hii ndiyo tofauti kati ya onyesho na programu iliyo tayari kutumiwa katika uzalishaji.
 
 ## ⚡ Unachoweza Kufanya Katika Dakika 5 Zijazo
 
-**Njia ya Kuanzisha Haraka kwa Watengenezaji Wenye Muda Mfupi**
+**Mwongozo wa Kuanza Haraka kwa Wasanidi Programu Wenye Shughuli Nyingi**
 
 ```mermaid
 flowchart LR
-    A[⚡ Dakika 5] --> B[Sanidi seva ya API]
-    B --> C[Jaribu kupokea kwa curl]
-    C --> D[Tengeneza kazi ya kuingia]
-    D --> E[Tazama data ikifanya kazi]
+    A[⚡ 5 minutes] --> B[Set up API server]
+    B --> C[Test fetch with curl]
+    C --> D[Create login function]
+    D --> E[See data in action]
 ```
-- **Dakika 1-2**: Anzisha seva yako ya API (`cd api && npm start`) na jaribu muunganisho
-- **Dakika 3**: Unda kazi ya msingi `getAccount()` ukitumia fetch
-- **Dakika 4**: Unganisha fomu ya kuingia na `action="javascript:login()"`
-- **Dakika 5**: Jaribu kuingia na angalia data ya akaunti inaonekana kwenye konsole
 
-**Amri za Kujaribu Haraka**:
+- **Dakika 1-2**: Anzisha seva yako ya API (`cd api && npm start`) na ujaribu muunganisho
+- **Dakika 3**: Unda chaguo za kukokotoa la msingi la `getAccount()` kwa kutumia fetch
+- **Dakika 4**: Unganisha fomu ya kuingia kwa kutumia `action="javascript:login()"`
+- **Dakika 5**: Jaribu kuingia na uangalie data ya akaunti ikionekana kwenye dashibodi
+
+**Amri za Majaribio ya Haraka**:
 ```bash
-# Thibitisha API inaendesha
+# Verify API is running
 curl http://localhost:5000/api
 
-# Jaribu upokeaji data za akaunti
+# Test account data fetch
 curl http://localhost:5000/api/accounts/test
 ```
 
-**Kwa Nini Hii ni Muhimu**: Ndani ya dakika 5, utaona uchawi wa kupata data kwa njia isiyo ya uwazi (asynchronous) unaoiendesha kila programu ya wavuti ya kisasa. Hii ni msingi unaofanya programu kuwa na mwitikio na hisia za kuishi.
+**Kwa Nini Hili Ni Muhimu**: Katika dakika 5, utaona ubora wa ajabu wa upatikanaji wa data bila kusubiri, unaowezesha kila programu ya kisasa ya wavuti. Huu ndio msingi unaofanya programu zijibu haraka na kuonekana hai.
 
-## 🗺️ Safari Yako ya Kujifunza Kupitia Programu za Wavuti Zinazotumia Data
+## 🗺️ Safari Yako ya Kujifunza Programu za Wavuti Zinazoendeshwa na Data
 
 ```mermaid
 journey
-    title Kutoka Kurasa Tulivu hadi Programu Zinazobadilika
-    section Kuelewa Mageuzi
-      Upakiaji wa kurasa za jadi: 3: You
-      Kugundua faida za AJAX/SPA: 5: You
-      Kufuata mifumo ya Fetch API: 7: You
-    section Kujenga Uthibitishaji
-      Tengeneza kazi za kuingia: 4: You
-      Shimamia operesheni zisizo za mara moja: 6: You
-      Dhibiti vikao vya mtumiaji: 8: You
-    section Mabadiliko ya Kiolesura Bora
-      Jifunze udhibiti wa DOM: 5: You
-      Tengeneza maonyesho ya miamala: 7: You
-      Tengeneza dashibodi zinazojibika: 9: You
-    section Mifumo ya Kitaalamu
-      Uwasilishaji wa mfano wa template: 6: You
-      Mikakati ya kushughulikia makosa: 7: You
-      Uboreshaji wa utendaji: 8: You
+    title From Static Pages to Dynamic Applications
+    section Understanding the Evolution
+      Traditional page reloads: 3: You
+      Discover AJAX/SPA benefits: 5: You
+      Master Fetch API patterns: 7: You
+    section Building Authentication
+      Create login functions: 4: You
+      Handle async operations: 6: You
+      Manage user sessions: 8: You
+    section Dynamic UI Updates
+      Learn DOM manipulation: 5: You
+      Build transaction displays: 7: You
+      Create responsive dashboards: 9: You
+    section Professional Patterns
+      Template-based rendering: 6: You
+      Error handling strategies: 7: You
+      Performance optimization: 8: You
 ```
-**Lengo la Safari Yako**: Mwisho wa somo hili, utaelewa jinsi programu za wavuti za kisasa zinavyopata, kushughulikia, na kuonyesha data kwa mabadiliko ya wakati halisi, zikitengeneza uzoefu wa mtumiaji usio na mshono tunao matarajia kutoka kwa programu za kitaalamu.
 
-## Mtihani wa Kabla ya Mafunzo
+**Unakoelekea Katika Safari Yako**: Kufikia mwisho wa somo hili, utaelewa jinsi programu za kisasa za wavuti zinavyopata, kuchakata na kuonyesha data kwa njia inayobadilika, na hivyo kuunda hali nzuri ya utumiaji tunayotarajia kutoka kwa programu za kitaalamu.
 
-[Mtihani wa kabla ya somo](https://ff-quizzes.netlify.app/web/quiz/45)
+## Jaribio la Kabla ya Somo
+
+[Jaribio la kabla ya somo](https://ff-quizzes.netlify.app/web/quiz/45)
 
 ### Mahitaji ya Awali
 
-Kabla ya kuingia kwenye kupata data, hakikisha una vipengele hivi tayari:
+Kabla ya kuanza kujifunza kuhusu upatikanaji wa data, hakikisha una vipengele hivi tayari:
 
-- **Somo la Awali**: Kamilisha [Fomu ya Kuingia na Usajili](../2-forms/README.md) - tutajenga juu ya msingi huu
-- **Seva ya Ndani**: Sakinisha [Node.js](https://nodejs.org) na [endesha seva ya API](../api/README.md) ili kutoa data za akaunti
+- **Somo Lililotangulia**: Kamilisha [Fomu ya Kuingia na Usajili](../2-forms/README.md) - tutajenga juu ya msingi huu
+- **Seva ya Ndani**: Sakinisha [Node.js](https://nodejs.org) na [endesha API ya seva](../api/README.md) ili kutoa data ya akaunti
 - **Muunganisho wa API**: Jaribu muunganisho wa seva yako kwa amri hii:
 
 ```bash
 curl http://localhost:5000/api
-# Jibu lililotarajiwa: "API ya Benki v1.0.0"
+# Expected response: "Bank API v1.0.0"
 ```
 
-Jaribio hili la haraka linahakikisha vipengele vyote vinaendesha vizuri:
-- Inathibitisha kwamba Node.js inaendeshwa ipasavyo kwenye mfumo wako
-- Inathibitisha seva yako ya API iko hai na inajibu
-- Inathibitisha programu yako inaweza kufikia seva (kama kuangalia mawasiliano ya redio kabla ya misheni)
+Jaribio hili la haraka huhakikisha kuwa vipengele vyote vinawasiliana ipasavyo:
+- Huthibitisha kuwa Node.js inafanya kazi ipasavyo kwenye mfumo wako
+- Huthibitisha kuwa seva yako ya API inafanya kazi na inajibu
+- Huthibitisha kuwa programu yako inaweza kufikia seva (kama kuangalia mawasiliano ya redio kabla ya misheni)
 
-## 🧠 Muhtasari wa Mfumo wa Usimamizi wa Data
+## 🧠 Muhtasari wa Mfumo Ikolojia wa Usimamizi wa Data
 
 ```mermaid
 mindmap
-  root((Usimamizi wa Takwimu))
+  root((Data Management))
     Authentication Flow
       Login Process
         Form Validation
         Credential Verification
         Session Management
       User State
-        Kifaa cha Akaunti ya Ulimwengu
-        Vizuizi vya Urambazaji
-        Ushughulikiaji wa Makosa
+        Global Account Object
+        Navigation Guards
+        Error Handling
     API Communication
       Fetch Patterns
-        Maombi ya GET
-        Maombi ya POST
-        Majibu ya Makosa
+        GET Requests
+        POST Requests
+        Error Responses
       Data Formats
-        Usindikaji wa JSON
-        Uandishi wa URL
-        Uchambuzi wa Majibu
+        JSON Processing
+        URL Encoding
+        Response Parsing
     Dynamic UI Updates
       DOM Manipulation
-        Maboresho Salama ya Maandishi
-        Uundaji wa Vitu
-        Nakala ya Mifano
+        Safe Text Updates
+        Element Creation
+        Template Cloning
       User Experience
-        Maboresho ya Muda Halisi
-        Ujumbe wa Makosa
-        Hali za Kupakia
+        Real-time Updates
+        Error Messages
+        Loading States
     Security Considerations
       XSS Prevention
-        Matumizi ya textContent
-        Usafishaji wa Kuingiza Data
-        Uundaji Salama wa HTML
+        textContent Usage
+        Input Sanitization
+        Safe HTML Creation
       CORS Handling
-        Maombi ya Asili Mbalimbali
-        Usanidi wa Vichwa
-        Usanidi wa Maendeleo
+        Cross-Origin Requests
+        Header Configuration
+        Development Setup
 ```
-**Kanuni Muhimu**: Programu za wavuti za kisasa ni mifumo ya kuratibu data - zinapanga kati ya violesura vya mtumiaji, seva za API, na mifano ya usalama ya kivinjari ili kuunda uzoefu usio na mshono, wenye mwitikio.
+
+**Kanuni ya Msingi**: Programu za kisasa za wavuti ni mifumo ya kuratibu data - huratibu kati ya violesura vya watumiaji, API za seva na mifumo ya usalama ya vivinjari ili kuunda hali nzuri ya utumiaji inayojibu haraka.
 
 ---
 
-## Kuelewa Kupata Data Katika Programu za Wavuti za Kisasa
+## Kuelewa Upatikanaji wa Data Katika Programu za Kisasa za Wavuti
 
-Jinsi programu za wavuti zinavyoshughulikia data imebadilika sana katika miongo miwili iliyopita. Kuelewa mabadiliko haya kutakusaidia kufahamu kwa nini mbinu za kisasa kama AJAX na Fetch API ni zenye nguvu na kwa nini zimekuwa zana muhimu kwa watengenezaji wa wavuti.
+Jinsi programu za wavuti zinavyoshughulikia data imebadilika sana katika miongo miwili iliyopita. Kuelewa mabadiliko haya kutakusaidia kufahamu kwa nini mbinu za kisasa kama AJAX na Fetch API zina nguvu sana na kwa nini zimekuwa zana muhimu kwa wasanidi programu wa wavuti.
 
-Tuchunguze jinsi tovuti za zamani zilivyofanya kazi ikilinganishwa na programu za kisasa, zenye mwitikio, tunazojenga leo.
+Hebu tuchunguze jinsi tovuti za kawaida zilivyofanya kazi ikilinganishwa na programu zinazobadilika na kujibu haraka tunazounda leo.
 
-### Programu za Wavuti za Kurasa Nyingi za Kiasili (MPA)
+### Programu za Kawaida za Kurasa Nyingi (MPA)
 
-Katika siku za mwanzo za wavuti, kila bonyeza lilikuwa kama kubadilisha chaneli kwenye televisheni ya zamani - skrini ingekuwa tupu, kisha polepole ikaanza kuonyesha yaliyomo mapya. Hii ilikuwa halisi ya programu za wavuti za zamani, ambapo kila ushirikiano ulimaanisha kujenga upya ukurasa mzima kutoka mwanzoni.
+Katika siku za mwanzo za wavuti, kila kubofya kulikuwa kama kubadilisha chaneli kwenye televisheni ya zamani - skrini ilififia, kisha ikachukua muda kuonyesha maudhui mapya. Huu ndio ulikuwa uhalisia wa programu za mwanzo za wavuti, ambapo kila kitendo kilimaanisha kujenga upya ukurasa mzima kuanzia mwanzo.
 
 ```mermaid
 sequenceDiagram
@@ -141,23 +144,24 @@ sequenceDiagram
     participant Browser
     participant Server
     
-    User->>Browser: Bonyeza kiungo au tuma fomu
-    Browser->>Server: Inaomba ukurasa mpya wa HTML
-    Note over Browser: Ukurasa unakuwa tupu
-    Server->>Browser: Inarudisha ukurasa kamili wa HTML
-    Browser->>User: Inaonyesha ukurasa mpya (mwanga/upya)
+    User->>Browser: Clicks link or submits form
+    Browser->>Server: Requests new HTML page
+    Note over Browser: Page goes blank
+    Server->>Browser: Returns complete HTML page
+    Browser->>User: Displays new page (flash/reload)
 ```
-![Mtiririko wa sasisho katika programu ya kurasa nyingi](../../../../translated_images/sw/mpa.7f7375a1a2d4aa77.webp)
 
-**Kwa nini njia hii ilihisi polepole:**
-- Kila bonyeza lilimaanisha kujenga ukurasa mzima upya kutoka mwanzoni
-- Watumiaji walikatizwa katikati ya mawazo na miale hiyo ya kurasa
-- Muunganisho wako wa intaneti ulifanya kazi nguvu kupakua tena kichwa na futi za ukurasa mara kwa mara
-- Programu zilihisi zaidi kama kubonyeza faili milingoti badala ya kutumia programu
+![Mtiririko wa usasishaji katika programu ya kurasa nyingi](../../../../translated_images/sw/mpa.7f7375a1a2d4aa77.webp)
 
-### Programu za Sasa za Kurasa Moja (SPA)
+**Kwa nini mbinu hii ilionekana kutokuwa rahisi:**
+- Kila kubofya kulimaanisha kujenga upya ukurasa mzima kuanzia mwanzo
+- Watumiaji walikatizwa katikati ya mawazo yao na miale hiyo ya kuudhi ya kurasa
+- Muunganisho wako wa intaneti ulifanya kazi ya ziada kupakua kichwa na kijachini kilekile mara kwa mara
+- Programu zilionekana zaidi kama kuchunguza kabati la mafaili kuliko kutumia programu
 
-AJAX (Asynchronous JavaScript and XML) ilibadilisha sura hii kabisa. Kama muundo wa moduli wa Kituo cha Anga cha Kimataifa, ambapo wanaanga wanaweza kubadilisha vipengele binafsi bila kujenga tena miundo yote, AJAX inaruhusu sisi kusasisha sehemu maalum ya ukurasa wa wavuti bila kupakia kila kitu upya. Licha ya jina kutaja XML, sisi mara nyingi tunatumia JSON leo, lakini kanuni kuu inabaki: sasisha tu kile kinachohitaji kubadilika.
+### Programu za Kisasa za Ukurasa Mmoja (SPA)
+
+AJAX (JavaScript na XML Isiyosubiri) ilibadilisha kabisa mtazamo huu. Kama muundo wa moduli wa Kituo cha Kimataifa cha Anga za Juu, ambapo wanaanga wanaweza kubadilisha vipengele mahususi bila kujenga upya muundo mzima, AJAX huturuhusu kusasisha sehemu mahususi za ukurasa wa wavuti bila kupakia upya kila kitu. Ingawa jina linataja XML, siku hizi tunatumia zaidi JSON, lakini kanuni ya msingi bado ni ileile: sasisha tu kile kinachohitaji kubadilika.
 
 ```mermaid
 sequenceDiagram
@@ -166,48 +170,49 @@ sequenceDiagram
     participant JavaScript
     participant Server
     
-    User->>Browser: Huingiliana na ukurasa
-    Browser->>JavaScript: Huchochea mshughulikiaji wa tukio
-    JavaScript->>Server: Huchukua data inayohitajika tu
-    Server->>JavaScript: Inarejea data ya JSON
-    JavaScript->>Browser: Husaidia vipengele maalum vya ukurasa
-    Browser->>User: Inaonyesha yaliyosasishwa (hakuna upyaaji)
+    User->>Browser: Interacts with page
+    Browser->>JavaScript: Triggers event handler
+    JavaScript->>Server: Fetches only needed data
+    Server->>JavaScript: Returns JSON data
+    JavaScript->>Browser: Updates specific page elements
+    Browser->>User: Shows updated content (no reload)
 ```
-![Mtiririko wa sasisho katika programu ya ukurasa mmoja](../../../../translated_images/sw/spa.268ec73b41f992c2.webp)
 
-**Kwa nini SPA zinahisi bora zaidi:**
-- Sehemu tu zilizobadilika ndizo zinazosasishwa (tajiri, sivyo?)
-- Hakuna tena katizo la ghafla - watumiaji wako wanaendelea bila kufikia
-- Data kidogo kusafirishwa kwenye waya inamaanisha kupakia haraka
-- Kila kitu kinahisi chapchap na kwa mwitikio, kama programu kwenye simu yako
+![Mtiririko wa usasishaji katika programu ya ukurasa mmoja](../../../../translated_images/sw/spa.268ec73b41f992c2.webp)
 
-### Maendeleo ya API ya Fetch ya Kisasa
+**Kwa nini SPA zinavutia zaidi:**
+- Sehemu zilizobadilika tu ndizo husasishwa (ni busara, sivyo?)
+- Hakuna tena ukatizaji wa ghafla - watumiaji wako wanaendelea na shughuli zao bila kukatizwa
+- Data kidogo inayosafirishwa kupitia mtandao humaanisha upakiaji wa haraka zaidi
+- Kila kitu huhisi cha haraka na kinachojibu vizuri, kama programu za kwenye simu yako
 
-Vivinjari vya kisasa vinatoa [`Fetch` API](https://developer.mozilla.org/docs/Web/API/Fetch_API), inayobadilisha [`XMLHttpRequest`](https://developer.mozilla.org/docs/Web/API/XMLHttpRequest/Using_XMLHttpRequest) ya zamani. Kama tofauti kati ya kutumia telegrafu na barua pepe, Fetch API hutumia ahadi (promises) kwa msimbo safi wa asynchronous na hushughulikia JSON kwa asili.
+### Mageuzi ya Kisasa ya Fetch API
+
+Vivinjari vya kisasa hutoa [API ya `Fetch`](https://developer.mozilla.org/docs/Web/API/Fetch_API), ambayo huchukua nafasi ya [`XMLHttpRequest`](https://developer.mozilla.org/docs/Web/API/XMLHttpRequest/Using_XMLHttpRequest) ya zamani. Kama tofauti kati ya kutumia telegrafu na kutumia barua pepe, Fetch API hutumia promises kwa msimbo safi zaidi usiosubiri na hushughulikia JSON kwa urahisi.
 
 | Kipengele | XMLHttpRequest | Fetch API |
 |---------|----------------|----------|
-| **Sintaksia** | Callback ngumu | Ahadi safi |
-| **Usindikaji wa JSON** | Inahitaji parsing ya mwongozo | Njia ya kijenzi `.json()` |
-| **Usimamizi wa makosa** | Maelezo machache ya makosa | Maelezo kamili ya makosa |
-| **Msaada wa Kisasa** | Ulinganishaji wa zamani | Ahadi na async/await ya ES6+ |
+| **Sintaksia** | Changamano, hutegemea callback | Safi, hutegemea promise |
+| **Ushughulikiaji wa JSON** | Inahitaji uchanganuzi wa mkono | Mbinu ya `.json()` iliyojengewa ndani |
+| **Ushughulikiaji wa Hitilafu** | Taarifa chache za hitilafu | Maelezo kamili ya hitilafu |
+| **Usaidizi wa Kisasa** | Upatanifu na mifumo ya zamani | Promises za ES6+ na async/await |
 
-> 💡 **Ulinganishaji wa Vivinjari**: Habari njema - Fetch API inafanya kazi katika vivinjari vyote vya kisasa! Ikiwa unavutiwa na matoleo maalum, [caniuse.com](https://caniuse.com/fetch) ina habari kamili kuhusu ulinganishaji.
+> 💡 **Upatanifu wa Vivinjari**: Habari njema - Fetch API hufanya kazi katika vivinjari vyote vya kisasa! Ukitaka kujua matoleo mahususi, [caniuse.com](https://caniuse.com/fetch) ina maelezo kamili kuhusu upatanifu.
 > 
-**Hitimisho:**
-- Inafanya kazi vizuri Chrome, Firefox, Safari, na Edge (sehemu yote mtumiaji wako yuko)
-- Internet Explorer tu ndilo linahitaji msaada wa ziada (na ukweli, ni wakati wa kuachana na IE)
-- Inakupa msingi mzuri kwa mifumo sugu ya async/await tutakayotumia baadaye
+**Jambo kuu:**
+- Hufanya kazi vizuri katika Chrome, Firefox, Safari na Edge (kwa hakika kila mahali watumiaji wako walipo)
+- Internet Explorer pekee ndiyo inayohitaji msaada wa ziada (na kusema kweli, ni wakati wa kuachana na IE)
+- Hukuweka tayari kabisa kwa mifumo maridadi ya async/await tutakayotumia baadaye
 
-### Kutekeleza Kuingia kwa Mtumiaji na Kupata Data
+### Kutekeleza Kuingia kwa Mtumiaji na Upatikanaji wa Data
 
-Sasa tutawekeza mfumo wa kuingia ambao unabadilisha programu yako ya benki kutoka kuonyesha kimya kimya hadi kuwa programu inayofanya kazi. Kama itifaki za uthibitishaji zinazotumika katika maeneo salama ya kijeshi, tutajiridhisha sifa za mtumiaji kisha tutoa ufikiaji kwa data zao maalum.
+Sasa tutekeleze mfumo wa kuingia unaobadilisha programu yako ya benki kutoka onyesho tuli hadi programu inayofanya kazi. Kama itifaki za uthibitishaji zinazotumiwa katika vituo vya kijeshi vilivyo salama, tutathibitisha vitambulisho vya mtumiaji kisha kutoa ufikiaji wa data yake mahususi.
 
-Tutajenga hatua baada ya hatua, kuanzia na uthibitishaji wa msingi kisha kuongeza uwezo wa kupata data.
+Tutaunda mfumo huu hatua kwa hatua, tukianza na uthibitishaji wa msingi kisha kuongeza uwezo wa kupata data.
 
-#### Hatua ya 1: Tengeneza Msingi wa Kazi ya Kuingia
+#### Hatua ya 1: Unda Msingi wa Chaguo za Kukokotoa la Kuingia
 
-Fungua faili yako `app.js` na ongeza kazi mpya ya `login`. Hii itashughulikia mchakato wa uthibitishaji wa mtumiaji:
+Fungua faili yako ya `app.js` na uongeze chaguo jipya la kukokotoa la `login`. Hili litashughulikia mchakato wa uthibitishaji wa mtumiaji:
 
 ```javascript
 async function login() {
@@ -216,17 +221,17 @@ async function login() {
 }
 ```
 
-**Hebu tuchambue hii:**
-- Neno `async`? Inasema JavaScript "hebu, kazi hii inaweza kuhitaji kusubiri mambo"
-- Tunavua fomu yetu kutoka ukurasa (bila mambo ya ziada, tunaitafuta kwa ID yake)
-- Halafu tunachukua kitu chochote mtumiaji aliandika kama jina la mtumiaji
-- Hii ni mbinu nzuri: unaweza kufikia input ya fomu yoyote kwa jina lake `name` - hakuna haja ya getElementById ziada!
+**Hebu tuchanganue sehemu hii:**
+- Neno kuu hilo la `async`? Linaambia JavaScript "hebu, huenda chaguo hili la kukokotoa likahitaji kusubiri mambo"
+- Tunapata fomu yetu kutoka kwenye ukurasa (hakuna mambo magumu, tunaitafuta tu kwa kutumia kitambulisho chake)
+- Kisha tunachukua jina la mtumiaji aliloandika
+- Huu hapa ujanja mzuri: unaweza kufikia ingizo lolote la fomu kwa kutumia sifa yake ya `name` - hakuna haja ya kuita getElementById ya ziada!
 
-> 💡 **Mfumo wa Kufikia Fomu**: Kila udhibiti wa fomu unaweza kufikiwa kwa jina lake (lilowekwa kwenye HTML kwa kutumia sifa ya `name`) kama mali ya kipengele cha fomu. Hii inatoa njia safi, inayosomeka ya kupata data za fomu.
+> 💡 **Muundo wa Kufikia Fomu**: Kila kidhibiti cha fomu kinaweza kufikiwa kwa jina lake (lililowekwa katika HTML kwa kutumia sifa ya `name`) kama sifa ya kipengele cha fomu. Hii hutoa njia safi na rahisi kusoma ya kupata data ya fomu.
 
-#### Hatua ya 2: Tengeneza Kazi ya Kupata Data za Akaunti
+#### Hatua ya 2: Unda Chaguo la Kukokotoa la Kupata Data ya Akaunti
 
-Ifuatayo, tutaunda kazi maalum ya kupata data za akaunti kutoka seva. Hii inafuata mfano ule ule wa kazi yako ya usajili lakini inazingatia kupata data:
+Kisha, tutaunda chaguo maalumu la kukokotoa ili kupata data ya akaunti kutoka kwenye seva. Hii inafuata muundo uleule wa chaguo lako la kukokotoa la usajili, lakini inalenga kupata data:
 
 ```javascript
 async function getAccount(user) {
@@ -239,54 +244,55 @@ async function getAccount(user) {
 }
 ```
 
-**Hii msimbo unafanikisha:**
-- **Inatumia** API ya kisasa ya `fetch` kupata data kwa njia isiyo ya wazi
-- **Inajenga** ombi la GET na parameter ya jina la mtumiaji
-- **Inatumia** `encodeURIComponent()` kushughulikia usalama wa herufi maalum kwenye URLs
-- **Inageuza** jibu kuwa fomati ya JSON kwa urahisi wa kusindika data
-- **Inashughulikia** makosa kwa upole kwa kurudisha kitu cha kosa badala ya kusababisha hitilafu
+**Hivi ndivyo msimbo huu unavyofanya:**
+- **Hutumia** API ya kisasa ya `fetch` kuomba data bila kusubiri
+- **Huunda** URL ya ombi la GET iliyo na kigezo cha jina la mtumiaji
+- **Hutumia** `encodeURIComponent()` kushughulikia kwa usalama herufi maalumu katika URL
+- **Hubadilisha** jibu kuwa umbizo la JSON ili kurahisisha udanganyifu wa data
+- **Hushughulikia** hitilafu kwa njia nzuri kwa kurejesha kifaa cha hitilafu badala ya kuacha kufanya kazi
 
-> ⚠️ **Kumbuka Usalama**: Kazi ya `encodeURIComponent()` hushughulikia herufi maalum kwenye URLs. Kama mifumo ya usimbaji inayotumika katika mawasiliano ya majini, huhakikisha ujumbe wako unafika kama ulivyokusudishwa, kuzuia herufi kama "#" au "&" kutafsiriwa vibaya.
+> ⚠️ **Dokezo la Usalama**: Chaguo la kukokotoa la `encodeURIComponent()` hushughulikia herufi maalumu katika URL. Kama mifumo ya usimbaji inayotumiwa katika mawasiliano ya wanamaji, huhakikisha ujumbe wako unafika jinsi ulivyokusudiwa, na kuzuia herufi kama "#" au "&" zisieleweke vibaya.
 > 
-**Kwa nini hii ni muhimu:**
-- Inazuia herufi maalum kuvunja URLs
-- Inalinda dhidi ya mashambulizi ya uchezaji URLs
-- Inahakikisha seva yako inapata data iliyo kusudiwa
-- Inafuata mbinu salama za kuandika msimbo
+**Kwa nini hili ni muhimu:**
+- Huzuia herufi maalumu zisiharibu URL
+- Hulinda dhidi ya mashambulizi ya kuchezea URL
+- Huhakikisha seva yako inapokea data iliyokusudiwa
+- Hufuata mbinu salama za uandishi wa msimbo
 
 #### Kuelewa Maombi ya HTTP GET
 
-Hapa kuna kitu ambacho kinaweza kukushangaza: wakati unatumia `fetch` bila chaguzi zozote, inajenga moja kwa moja ombi la [`GET`](https://developer.mozilla.org/docs/Web/HTTP/Methods/GET). Hii ni kamili kwa tunachofanya - kuomba seva "hebu, naweza kuona data za akaunti ya mtumiaji huyu?"
+Hili linaweza kukushangaza: unapotumia `fetch` bila chaguo zozote za ziada, huunda ombi la [`GET`](https://developer.mozilla.org/docs/Web/HTTP/Methods/GET) kiotomatiki. Hili linafaa kabisa kwa tunachofanya - kuuliza seva, "hebu, naweza kuona data ya akaunti ya mtumiaji huyu?"
 
-Fikiria maombi ya GET kama kuuliza kwa heshima kukopa kitabu maktaba - unatoa ombi la kuona kitu ambacho tayari kipo. Maombi ya POST (tulitumia kwa usajili) ni zaidi kama kuwasilisha kitabu kipya ili kuongezwa kwenye maktaba.
+Fikiria maombi ya GET kama kuomba kitabu kutoka maktaba kwa adabu - unaomba kuona kitu ambacho tayari kipo. Maombi ya POST (tuliyotumia kwa usajili) yanafanana zaidi na kuwasilisha kitabu kipya ili kiongezwe kwenye mkusanyiko.
 
-| OMBI LA GET | OMBI LA POST |
-|-------------|-------------|
-| **Madhumuni** | Kupata data iliyopo | Kutuma data mpya kwa seva |
-| **Vigezo** | Katika URL/kiungo cha uchunguzi | Katika mwili wa ombi |
-| **Kuhifadhi Cache** | Inaweza kuhifadhiwa na vivinjari | Huu siyo kawaida kuhifadhiwa |
-| **Usalama** | Inaonekana katika URL/rekodi | Imefichwa mwilini mwa ombi |
+| Kipengele | Ombi la GET | Ombi la POST |
+|--------|-------------|-------------|
+| **Lengo** | Kupata data iliyopo | Kutuma data mpya kwenye seva |
+| **Vigezo** | Katika njia/mfuatano wa hoja wa URL | Katika mwili wa ombi |
+| **Uwekaji kwenye akiba** | Vivinjari vinaweza kuiweka kwenye akiba | Kwa kawaida haiwekwi kwenye akiba |
+| **Usalama** | Huonekana katika URL/rekodi | Hufichwa katika mwili wa ombi |
 
 ```mermaid
 sequenceDiagram
     participant B as Browser
     participant S as Server
     
-    Note over B,S: Ombi la GET (Kupata Data)
+    Note over B,S: GET Request (Data Retrieval)
     B->>S: GET /api/accounts/test
-    S-->>B: 200 OK + Data ya Akaunti
+    S-->>B: 200 OK + Account Data
     
-    Note over B,S: Ombi la POST (Kuwasilisha Data)
-    B->>S: POST /api/accounts + Data Mpya ya Akaunti
-    S-->>B: 201 Created + Thibitisho
+    Note over B,S: POST Request (Data Submission)
+    B->>S: POST /api/accounts + New Account Data
+    S-->>B: 201 Created + Confirmation
     
-    Note over B,S: Usimamizi wa Makosa
+    Note over B,S: Error Handling
     B->>S: GET /api/accounts/nonexistent
-    S-->>B: 404 Not Found + Ujumbe wa Hitilafu
+    S-->>B: 404 Not Found + Error Message
 ```
-#### Hatua ya 3: Kuleta Kila Kitu Pamoja
 
-Sasa sehemu ya kuridhisha - tuchanganye kazi yako ya kupata akaunti na mchakato wa kuingia. Hapa ndipo kila kitu kinapoungana:
+#### Hatua ya 3: Kuunganisha Kila Kitu
+
+Sasa tufanye sehemu ya kufurahisha - tuunganishe chaguo lako la kukokotoa la kupata akaunti na mchakato wa kuingia. Hapa ndipo kila kitu kinapoungana:
 
 ```javascript
 async function login() {
@@ -303,32 +309,32 @@ async function login() {
 }
 ```
 
-Kazi hii inafuata mfuatano wazi:
-- Tolea jina la mtumiaji kutoka kwenye fomu
-- Ombwa data ya akaunti ya mtumiaji kutoka seva
-- Shughulikia makosa yoyote yanayotokea wakati wa mchakato
-- Hifadhi data za akaunti na uelekezwe kwenye dashibodi baada ya mafanikio
+Chaguo hili la kukokotoa hufuata mfuatano ulio wazi:
+- Hutoa jina la mtumiaji kutoka kwenye ingizo la fomu
+- Huomba data ya akaunti ya mtumiaji kutoka kwenye seva
+- Hushughulikia hitilafu zozote zinazotokea wakati wa mchakato
+- Huhifadhi data ya akaunti na kuelekeza kwenye dashibodi inapofanikiwa
 
-> 🎯 **Mfumo wa Async/Await**: Kwa kuwa `getAccount` ni kazi isiyo ya mara moja (asynchronous), tunatumia neno `await` kusimamisha utekelezaji hadi seva itakapojibu. Hii inazuia msimbo kuendelea na data isiyo wazi.
+> 🎯 **Muundo wa Async/Await**: Kwa kuwa `getAccount` ni chaguo la kukokotoa lisilosubiri, tunatumia neno kuu la `await` kusitisha utekelezaji hadi seva ijibu. Hii huzuia msimbo kuendelea na data isiyofafanuliwa.
 
-#### Hatua ya 4: Tengeneza Mahali pa Kuhifadhi Data Yako
+#### Hatua ya 4: Kuunda Mahali pa Kuhifadhi Data Yako
 
-Programu yako inahitaji mahali pa kukumbuka taarifa za akaunti mara baada ya kupakiwa. Fikiria hii kama kumbukumbu ya muda mfupi ya programu yako - mahali pa kuweka data za mtumiaji wa sasa uwezo. Ongeza mstari huu juu ya faili yako `app.js`:
+Programu yako inahitaji mahali pa kukumbuka taarifa za akaunti mara zinapopakiwa. Fikiria hili kama kumbukumbu ya muda mfupi ya programu yako - mahali pa kuweka data ya mtumiaji wa sasa karibu. Ongeza mstari huu juu ya faili yako ya `app.js`:
 
 ```javascript
-// Hii ina data za akaunti za mtumiaji wa sasa
+// This holds the current user's account data
 let account = null;
 ```
 
 **Kwa nini tunahitaji hili:**
-- Hufanya data za akaunti zipatikane kutoka sehemu yoyote ya programu yako
-- Kuanzia na `null` inamaanisha "hakuna aliyelogin bado"
-- Inasasishwa mtu anapofanikisha kuingia au kusajiliwa
-- Inatumika kama chanzo kimoja cha ukweli - hakuna mkanganyiko kuhusu nani ameingia
+- Hufanya data ya akaunti ipatikane kutoka sehemu yoyote ya programu yako
+- Kuanza na `null` kunamaanisha "bado hakuna mtu aliyeingia"
+- Husasishwa mtu anapoingia au kujisajili kwa mafanikio
+- Hufanya kazi kama chanzo kimoja cha ukweli - hakuna mkanganyiko kuhusu aliyeingia
 
 #### Hatua ya 5: Unganisha Fomu Yako
 
-Sasa tuunganishie kazi yako mpya ya kuingia kwenye fomu ya HTML. Sasisha lebo la fomu kama hii:
+Sasa tuunganishe chaguo lako jipya la kukokotoa la kuingia na fomu yako ya HTML. Sasisha lebo ya fomu yako hivi:
 
 ```html
 <form id="loginForm" action="javascript:login()">
@@ -336,99 +342,101 @@ Sasa tuunganishie kazi yako mpya ya kuingia kwenye fomu ya HTML. Sasisha lebo la
 </form>
 ```
 
-**Mabadiliko haya madogo hufanya:**
-- Kusimamisha fomu kufanya tabia yake ya kawaida ya kupakia ukurasa mzima upya
-- Kupigia simu kazi yako ya JavaScript badala yake
-- Kuacha kila kitu kiende vizuri kama programu ya ukurasa mmoja
-- Kukupa ushawishi kamili juu ya kinachotokea mtumiaji anakabidhi "Login"
+**Mabadiliko haya madogo hufanya hivi:**
+- Huzuia fomu kutumia tabia yake ya kawaida ya "kupakia upya ukurasa mzima"
+- Huita chaguo lako maalumu la kukokotoa la JavaScript badala yake
+- Hufanya kila kitu kiende vizuri kama programu ya ukurasa mmoja
+- Hukupa udhibiti kamili wa kinachotokea watumiaji wanapobofya "Ingia"
 
-#### Hatua ya 6: Boresheni Kazi Yako ya Usajili
+#### Hatua ya 6: Kuboresha Chaguo Lako la Kukokotoa la Usajili
 
-Kwa usawa, sasisha kazi yako ya `register` kuhifadhi data za akaunti na kupeleka dashibodi pia:
+Ili kudumisha mwendelezo, sasisha chaguo lako la kukokotoa la `register` ili lihifadhi pia data ya akaunti na kuelekeza kwenye dashibodi:
 
 ```javascript
-// Ongeza mistari hii mwishoni mwa kazi yako ya kusajili
+// Add these lines at the end of your register function
 account = result;
 navigate('/dashboard');
 ```
 
-**Uboreshaji huu unatoa:**
-- **Mabadiliko yasiyo na mshono** kutoka usajili hadi dashibodi
-- **Uzoefu thabiti** wa mtumiaji kati ya mchakato wa kuingia na usajili
-- **Ufikiaji wa papo hapo** wa data za akaunti baada ya usajili kufanikiwa
+**Uboreshaji huu hutoa:**
+- Mpito **usiokatizwa** kutoka usajili hadi dashibodi
+- Hali ya utumiaji **inayolingana** kati ya michakato ya kuingia na usajili
+- Ufikiaji **wa papo hapo** wa data ya akaunti baada ya usajili kufanikiwa
 
-#### Jaribu Utekelezaji Wako
+#### Kujaribu Utekelezaji Wako
 
 ```mermaid
 flowchart TD
-    A[Mtumiaji aingize nywila] --> B[Kifanyi kazi cha Kuingia kimeitwa]
-    B --> C[Pata data ya akaunti kutoka seva]
-    C --> D{Data imepokelewa kwa mafanikio?}
-    D -->|Ndiyo| E[Hifadhi data ya akaunti ulimwenguni]
-    D -->|Hapana| F[Onyesha ujumbe wa kosa]
-    E --> G[Elekea kwenye dashibodi]
-    F --> H[Mtumiaji abaki kwenye ukurasa wa kuingia]
+    A[User enters credentials] --> B[Login function called]
+    B --> C[Fetch account data from server]
+    C --> D{Data received successfully?}
+    D -->|Yes| E[Store account data globally]
+    D -->|No| F[Display error message]
+    E --> G[Navigate to dashboard]
+    F --> H[User stays on login page]
 ```
-**Ni wakati wa kujaribu:**
-1. Unda akaunti mpya kuhakikisha kila kitu kinafanya kazi
-2. Jaribu kuingia kwa kutumia taarifa hizo za akaunti
-3. Angalia konsole ya kivinjari chako (F12) kama kuna kitu kinachoonekana tofauti
-4. Hakikisha unafika kwenye dashibodi baada ya kuingia kwa mafanikio
 
-Kama kitu hakifanyi kazi, usijali! Flaws nyingi ni marekebisho rahisi kama makosa ya tahajia au kusahau kuanzisha seva ya API.
+**Wakati wa kuijaribu:**
+1. Fungua akaunti mpya ili kuhakikisha kuwa kila kitu kinafanya kazi
+2. Jaribu kuingia kwa kutumia vitambulisho hivyo hivyo
+3. Kagua dashibodi ya kivinjari chako (F12) ikiwa kuna kitu kinachoonekana kuwa si sawa
+4. Hakikisha unaelekezwa kwenye dashibodi baada ya kuingia kwa mafanikio
 
-#### Neno Fupi Kuhusu Uchawi wa Cross-Origin
+Ikiwa kitu hakifanyi kazi, usiwe na wasiwasi! Matatizo mengi hurekebishika kwa urahisi, kama makosa ya kuandika au kusahau kuanzisha seva ya API.
 
-Unaweza kujiuliza: "Je, programu yangu ya wavuti inazungumzaje na seva hii ya API wakati zinaendesha kwenye port tofauti?" Swali zuri! Hii inahusiana na jambo ambalo kila mtengenezaji wa wavuti hukumbana nalo hatimaye.
+#### Maelezo Mafupi Kuhusu Uchawi wa Mawasiliano ya Asili Tofauti
 
-> 🔒 **Usalama wa Cross-Origin**: Vivinjari hutekeleza sera ya "asili sawa" kuzuia mawasiliano yasiyoruhusiwa kati ya maeneo tofauti. Kama mfumo wa mizingatio katika Pentagon, huhakikisha mawasiliano yanaruhusiwa kabla ya kuruhusu usafirishaji wa data.
+Huenda unajiuliza: "Programu yangu ya wavuti inawasilianaje na seva hii ya API ilhali zinaendeshwa kwenye milango tofauti?" Swali zuri! Hili linahusu jambo ambalo kila msanidi programu wa wavuti hukutana nalo hatimaye.
+
+> 🔒 **Usalama wa Asili Tofauti**: Vivinjari hutekeleza "sera ya asili ileile" ili kuzuia mawasiliano yasiyoidhinishwa kati ya vikoa tofauti. Kama mfumo wa ukaguzi wa usalama katika Pentagon, huthibitisha kuwa mawasiliano yameidhinishwa kabla ya kuruhusu uhamishaji wa data.
 > 
 **Katika usanidi wetu:**
-- Programu yako ya wavuti inaendesha kwenye `localhost:3000` (seva ya maendeleo)
-- Seva yako ya API inaendesha kwenye `localhost:5000` (seva ya backend)
-- Seva ya API inaongeza [vichwa vya CORS](https://developer.mozilla.org/docs/Web/HTTP/CORS) vinavyoelezea moja kwa moja mawasiliano kutoka programu yako ya wavuti
+- Programu yako ya wavuti inaendeshwa kwenye `localhost:3000` (seva ya usanidi)
+- Seva yako ya API inaendeshwa kwenye `localhost:5000` (seva ya nyuma)
+- Seva ya API ina [vichwa vya CORS](https://developer.mozilla.org/docs/Web/HTTP/CORS) vinavyoidhinisha wazi mawasiliano kutoka kwenye programu yako ya wavuti
 
-Usanidi huu unaendana na maendeleo halisi ambapo programu za mbele na nyuma kawaida huendesha kwenye seva tofauti.
+Usanidi huu unaakisi uundaji wa programu katika ulimwengu halisi, ambapo programu za mbele na za nyuma kwa kawaida huendeshwa kwenye seva tofauti.
 
-> 📚 **Jifunze Zaidi**: Jiingize zaidi katika APIs na kupata data kwa kutumia somo hili kamili la [Microsoft Learn kuhusu APIs](https://docs.microsoft.com/learn/modules/use-apis-discover-museum-art/?WT.mc_id=academic-77807-sagibbon).
+> 📚 **Jifunze Zaidi**: Jifunze kwa undani zaidi kuhusu API na upatikanaji wa data kupitia [moduli hii pana ya Microsoft Learn kuhusu API](https://learn.microsoft.com/training/modules/use-apis-discover-museum-art/?WT.mc_id=academic-77807-sagibbon).
 
-## Kuleta Data Yako Kuwa Hai Katika HTML
+## Kuifanya Data Yako Ionekane Katika HTML
 
-Sasa tutafanya data tuliyopata ionekane kwa watumiaji kupitia usimamizi wa DOM. Kama mchakato wa kukuza picha katika chumba cha giza, tunachukua data isiyoonekana na kuitengeneza kuwa kitu watumiaji wanaweza kuona na kuingiliana nacho.
-Manipuli ya DOM ni mbinu inayobadilisha kurasa za wavuti zisizobadilika kuwa programu zinazobadilika zinazosasisha yaliyomo yao kulingana na mwingiliano wa mtumiaji na majibu ya seva.
+Sasa tutaifanya data iliyopatikana ionekane kwa watumiaji kwa kutumia uchezeshaji wa DOM. Kama mchakato wa kutoa picha kwenye chumba cha giza, tunachukua data isiyoonekana na kuibadilisha kuwa kitu ambacho watumiaji wanaweza kuona na kutumia.
 
-### Kuchagua Chombo Sahihi kwa Kazi
+Udanganyifu wa DOM ni mbinu inayobadilisha kurasa tuli za wavuti kuwa programu zinazobadilika ambazo husasisha maudhui yake kulingana na mwingiliano wa watumiaji na majibu ya seva.
 
-Linapokuja suala la kusasisha HTML yako kwa JavaScript, una chaguzi kadhaa. Fikiria hizi kama zana tofauti kwenye sanduku la zana - kila moja ni nzuri kwa kazi maalum:
+### Kuchagua Zana Inayofaa kwa Kazi
 
-| Njia | Inafaa kwa ajili ya nini | Lini uitumie | Kiwango cha usalama |
+Linapokuja suala la kusasisha HTML yako kwa JavaScript, una chaguo kadhaa. Zifikirie kama zana tofauti katika kisanduku cha zana - kila moja inafaa kabisa kwa kazi maalum:
+
+| Mbinu | Inafaa zaidi kwa nini | Itumie wakati gani | Kiwango cha usalama |
 |--------|---------------------|----------------|--------------|
-| `textContent` | Kuonyesha data ya mtumiaji kwa usalama | Wakati wowote unapoweka maandishi | ✅ Imara kabisa |
-| `createElement()` + `append()` | Kujenga mipangilio tata | Kuunda sehemu/mpangilio mpya | ✅ Salama kabisa |
-| `innerHTML` | Kuweka yaliyomo ya HTML | ⚠️ Jitahidi kuepuka hii | ❌ Kazi yenye hatari |
+| `textContent` | Kuonyesha data ya mtumiaji kwa usalama | Wakati wowote unapoonyesha maandishi | ✅ Imara kabisa |
+| `createElement()` + `append()` | Kujenga miundo changamano | Kuunda sehemu/orodha mpya | ✅ Salama kabisa |
+| `innerHTML` | Kuweka maudhui ya HTML | ⚠️ Jaribu kuepuka hii | ❌ Hatari |
 
-#### Njia Salama ya Kuweka Maandishi: textContent
+#### Njia Salama ya Kuonyesha Maandishi: textContent
 
-Mali ya [`textContent`](https://developer.mozilla.org/docs/Web/API/Node/textContent) ni rafiki yako mkubwa unapoonyesha data ya mtumiaji. Ni kama kuwa na mlinda lango kwa ukurasa wako wa wavuti - hakuna kitu kibaya kinachopitishwa:
+Sifa ya [`textContent`](https://developer.mozilla.org/docs/Web/API/Node/textContent) ndiyo rafiki yako mkubwa unapokuwa unaonyesha data ya mtumiaji. Ni kama kuwa na mlinzi wa tovuti yako - hakuna kitu hatari kinachopita:
 
 ```javascript
-// Njia salama, ya kuaminika ya kusasisha maandishi
+// The safe, reliable way to update text
 const balanceElement = document.getElementById('balance');
 balanceElement.textContent = account.balance;
 ```
 
-**Manufaa ya textContent:**
-- Huhandle kila kitu kama maandishi ya kawaida (hutazuia utekelezaji wa skiripti)
-- Hufuta yaliyokuwepo awali kwa moja kwa moja
-- Inafaa kwa masasisho ya maandishi rahisi
-- Hutoa usalama wa ndani dhidi ya yaliyomo yenye madhara
+**Faida za textContent:**
+- Huchukulia kila kitu kama maandishi ya kawaida (huzuia utekelezaji wa hati)
+- Hufuta kiotomatiki maudhui yaliyopo
+- Ni bora kwa masasisho rahisi ya maandishi
+- Hutoa usalama uliojengewa ndani dhidi ya maudhui hasidi
 
 #### Kuunda Vipengele vya HTML Vinavyobadilika
 
-Kwa yaliyomo tata zaidi, ungana [`document.createElement()`](https://developer.mozilla.org/docs/Web/API/Document/createElement) na njia ya [`append()`](https://developer.mozilla.org/docs/Web/API/ParentNode/append):
+Kwa maudhui changamano zaidi, changanya [`document.createElement()`](https://developer.mozilla.org/docs/Web/API/Document/createElement) na mbinu ya [`append()`](https://developer.mozilla.org/docs/Web/API/ParentNode/append):
 
 ```javascript
-// Njia salama ya kuunda vipengele vipya
+// Safe way to create new elements
 const transactionItem = document.createElement('div');
 transactionItem.className = 'transaction-item';
 transactionItem.textContent = `${transaction.date}: ${transaction.description}`;
@@ -436,28 +444,28 @@ container.append(transactionItem);
 ```
 
 **Kuelewa mbinu hii:**
-- **Hundi** vipengele vipya vya DOM kwa programu
-- **Inadumisha** udhibiti kamili wa sifa za kipengele na yaliyomo
-- **Inaruhusu** muundo tata wa vipengele vilivyo ndani ya vingine
-- **Inahifadhi** usalama kwa kutenganisha muundo na yaliyomo
+- **Huunda** vipengele vipya vya DOM kwa programu
+- **Hudumisha** udhibiti kamili juu ya sifa na maudhui ya vipengele
+- **Huruhusu** miundo changamano ya vipengele vilivyopachikwa
+- **Huhifadhi** usalama kwa kutenganisha muundo na maudhui
 
-> ⚠️ **Kuzingatia Usalama**: Ingawa [`innerHTML`](https://developer.mozilla.org/docs/Web/API/Element/innerHTML) huonekana katika mafunzo mengi, inaweza kuendesha skiripti zenye nyongeza ndani. Kama taratibu za usalama CERN zinazozuia utekelezaji wa msimbo usioruhusiwa, kutumia `textContent` na `createElement` ni mbadala salama zaidi.
+> ⚠️ **Jambo la Kuzingatia Kuhusu Usalama**: Ingawa [`innerHTML`](https://developer.mozilla.org/docs/Web/API/Element/innerHTML) huonekana katika mafunzo mengi, inaweza kutekeleza hati zilizopachikwa. Kama itifaki za usalama za CERN zinazozuia utekelezaji wa msimbo usioidhinishwa, kutumia `textContent` na `createElement` hutoa njia mbadala salama zaidi.
 > 
 **Hatari za innerHTML:**
-- Huitekeleza yoyote `<script>` katika data ya mtumiaji
-- Inaacha mlango kwa mashambulizi ya sindano ya msimbo
-- Inasababisha hatari za usalama
-- Mbali na mbadala salama tunayotumia: una utendaji sawa
+- Hutekeleza tagi zozote za `<script>` katika data ya mtumiaji
+- Huweza kushambuliwa kwa urahisi kupitia mashambulizi ya kuingiza msimbo
+- Husababisha uwezekano wa kuibuka kwa udhaifu wa kiusalama
+- Njia mbadala salama zaidi tunazotumia hutoa utendaji sawa
 
-### Kufanya Makosa Kuwa Rahisi kwa Watumiaji
+### Kufanya Ujumbe wa Hitilafu Ueleweke kwa Watumiaji
 
-Kwa sasa, makosa ya kuingia hutokea tu kwenye consola ya kivinjari, ambayo mtumiaji haioni. Kama tofauti kati ya uchambuzi wa ndani wa rubani na mfumo wa habari kwa abiria, tunahitaji kuwasilisha taarifa muhimu kupitia njia inayofaa.
+Kwa sasa, hitilafu za kuingia huonekana tu kwenye dashibodi ya kivinjari, ambayo watumiaji hawawezi kuiona. Kama tofauti kati ya uchunguzi wa ndani wa rubani na mfumo wa taarifa kwa abiria, tunahitaji kuwasilisha taarifa muhimu kupitia njia inayofaa.
 
-Kuweka ujumbe wa kosa unaoonekana huwapa watumiaji mrejesho wa papo hapo juu ya kilichotekea na jinsi ya kuendelea.
+Kuonyesha ujumbe wa hitilafu huwapa watumiaji maoni ya papo hapo kuhusu kilichoharibika na jinsi ya kuendelea.
 
-#### Hatua ya 1: Ongeza Sehemu kwa Ujumbe wa Makosa
+#### Hatua ya 1: Ongeza Sehemu ya Ujumbe wa Hitilafu
 
-Kwanza, tupatie ujumbe wa kosa makazi katika HTML yako. Ongeza hii kabla ya kitufe chako cha kuingia ili watumiaji waione kwa asili:
+Kwanza, tuweke ujumbe wa hitilafu mahali pake katika HTML yako. Ongeza hili kabla tu ya kitufe chako cha kuingia ili watumiaji walione kwa urahisi:
 
 ```html
 <!-- This is where error messages will appear -->
@@ -465,15 +473,15 @@ Kwanza, tupatie ujumbe wa kosa makazi katika HTML yako. Ongeza hii kabla ya kitu
 <button>Login</button>
 ```
 
-**Kinachotokea hapa:**
-- Tunaunda chombo tupu ambalo hukaa kisichoonekana hadi litakapohitajika
-- Kimewekwa mahali watumiaji wanaangalia kawaida baada ya kubofya "Login"
-- Hiyo `role="alert"` ni msaada mzuri kwa wasikilizaji wa skrini - inawaambia teknolojia ya kusaidia "he, hili ni muhimu!"
-- `id` ya kipekee huwapa JavaScript yetu lengo rahisi
+**Kinachoendelea hapa:**
+- Tunaunda kontena tupu ambalo hubaki lisiloonekana hadi lihitajike
+- Limewekwa mahali ambapo watumiaji hutazama kwa kawaida baada ya kubofya "Ingia"
+- Hiyo `role="alert"` ni nyongeza nzuri kwa visomaji vya skrini - huviambia teknolojia saidizi "haya, hili ni muhimu!"
+- `id` ya kipekee huipa JavaScript yetu lengwa rahisi
 
-#### Hatua ya 2: Unda Kazi Ndogo ya Msaidizi
+#### Hatua ya 2: Unda Kazi Saidizi Inayofaa
 
-Tufanye kazi ndogo ya huduma inayoweza kusasisha maandishi ya kipengele yoyote. Hii ni kazi ya "andika mara moja, tumia kila mahali" itakayokuokoa muda:
+Tuunde kazi ndogo ya zana inayoweza kusasisha maandishi ya kipengele chochote. Hii ni mojawapo ya zile kazi za "andika mara moja, tumia kila mahali" zitakazokuokoa muda:
 
 ```javascript
 function updateElement(id, text) {
@@ -482,93 +490,93 @@ function updateElement(id, text) {
 }
 ```
 
-**Manufaa ya kazi:**
-- Mwonekano rahisi unaohitaji tu kitambulisho cha kipengele na maandishi
-- Huitambua na kusasisha vipengele vya DOM kwa usalama
-- Mtindo wa matumizi tena unaopunguza rudufu ya msimbo
-- Huhifadhi tabia ya usasishaji imara katika programu nzima
+**Faida za kazi:**
+- Kiolesura rahisi kinachohitaji tu kitambulisho cha kipengele na maudhui ya maandishi
+- Hutafuta na kusasisha vipengele vya DOM kwa usalama
+- Muundo unaoweza kutumika tena na kupunguza urudufu wa msimbo
+- Hudumisha tabia thabiti ya kusasisha katika programu nzima
 
-#### Hatua ya 3: Onyesha Makosa Mahali Watumiaji Wanaweza Kuaona
+#### Hatua ya 3: Onyesha Hitilafu Mahali Watumiaji Wanapoweza Kuziona
 
-Sasa tubadilishe ujumbe wa consola uliofichwa na kitu watumiaji wanaweza kuiona kweli. Sasisha kazi yako ya kuingia:
+Sasa tubadilishe ujumbe ule uliofichwa kwenye dashibodi kwa kitu ambacho watumiaji wanaweza kukiona. Sasisha kazi yako ya kuingia:
 
 ```javascript
-// Badala ya kuandika tu kwenye console, muuoneshe mtumiaji kinachoenda vibaya
+// Instead of just logging to console, show the user what's wrong
 if (data.error) {
   return updateElement('loginError', data.error);
 }
 ```
 
-**Mabadiliko haya madogo yanafanya tofauti kubwa:**
-- Ujumbe wa makosa unaonekana pale watumiaji wanapoangalia
-- Hakuna tena kushindwa kimya kisichoeleweka
-- Watumiaji wanapata mrejesho wa haraka, unaoweza kuchukua hatua
-- Programu yako inaanza kuonekana ya kitaalamu na yenye kufikiria
+**Mabadiliko haya madogo yana matokeo makubwa:**
+- Ujumbe wa hitilafu huonekana mahali ambapo watumiaji wanaangalia
+- Hakuna tena hitilafu za kimya zisizoeleweka
+- Watumiaji hupata maoni ya papo hapo wanayoweza kuchukua hatua kuyafanyia kazi
+- Programu yako huanza kuonekana ya kitaalamu na makini
 
-Sasa unapojaribu na akaunti isiyo halali, utaona ujumbe wa kosa unaosaidia moja kwa moja kwenye ukurasa!
+Sasa unapojaribu kutumia akaunti isiyo sahihi, utaona ujumbe muhimu wa hitilafu moja kwa moja kwenye ukurasa!
 
-![Screenshot showing the error message displayed during login](../../../../translated_images/sw/login-error.416fe019b36a6327.webp)
+![Picha ya skrini inayoonyesha ujumbe wa hitilafu unaoonekana wakati wa kuingia](../../../../translated_images/sw/login-error.416fe019b36a6327.webp)
 
-#### Hatua ya 4: Kuwajumuisha kwa Upatikanaji
+#### Hatua ya 4: Kujumuisha Ufikiaji
 
-Hili ni jambo zuri kuhusu `role="alert"` tuliloiongeza awali - si tu mapambo! Kiadili hiki huunda kinachoitwa [Live Region](https://developer.mozilla.org/docs/Web/Accessibility/ARIA/ARIA_Live_Regions) kinachotangaza mabadiliko moja kwa moja kwa wasomaji wa skrini:
+Hiki hapa kitu kizuri kuhusu ile `role="alert"` tuliyoongeza awali - si mapambo tu! Sifa hii ndogo huunda kinachoitwa [Eneo Hai](https://developer.mozilla.org/docs/Web/Accessibility/ARIA/ARIA_Live_Regions) ambacho hutangaza mabadiliko mara moja kwa visomaji vya skrini:
 
 ```html
 <div id="loginError" role="alert"></div>
 ```
 
 **Kwa nini hili ni muhimu:**
-- Watumiaji wa wasomaji wa skrini husikia ujumbe wa kosa mara unapoonekana
-- Kila mtu anapata habari muhimu sawa, bila kujali wanaelekeza vipi
-- Ni njia rahisi ya kufanya app yako ifanye kazi kwa watu wengi zaidi
-- Inaonyesha unajali kuhusu kuunda uzoefu jumuishi
+- Watumiaji wa visomaji vya skrini husikia ujumbe wa hitilafu mara tu unapoonekana
+- Kila mtu hupata taarifa zilezile muhimu, bila kujali jinsi anavyovinjari
+- Ni njia rahisi ya kufanya programu yako iwafae watu wengi zaidi
+- Huonyesha kuwa unajali kuunda uzoefu unaojumuisha kila mtu
 
-Mambo madogo kama haya huwatofautisha waendelezaji wazuri na wakubwa!
+Mambo madogo kama haya ndiyo yanayotofautisha watengenezaji wazuri na bora kabisa!
 
-### 🎯 Ukaguzi wa Kitaalamu: Mifumo ya Uhakiki
+### 🎯 Tathmini ya Kifundishaji: Miundo ya Uthibitishaji
 
-**Simama na Fikiria**: Umefanya hatua kamili ya mchakato wa uthibitishaji. Hii ni muundo wa msingi katika maendeleo ya wavuti.
+**Tulia na Tafakari**: Umetekeleza mtiririko kamili wa uthibitishaji. Huu ni muundo msingi katika uundaji wa wavuti.
 
-**Tathmini ya Haraka:**
-- Unaeleza kwa nini tunatumia async/await kwa miito ya API?
-- Nini kingetokea kama tungesahau `encodeURIComponent()`?
-- Je, usimamizi wetu wa makosa unaboresha vipi uzoefu wa mtumiaji?
+**Tathmini Fupi ya Kujipima**:
+- Je, unaweza kueleza kwa nini tunatumia async/await kwa miito ya API?
+- Nini kingetokea kama tungesahau kazi ya `encodeURIComponent()`?
+- Ushughulikiaji wetu wa hitilafu unaboresha vipi uzoefu wa mtumiaji?
 
-**Muunganisho wa Dunia Halisi**: Mifumo uliyojifunza hapa (uvutaji data wa async, usimamizi wa makosa, mrejesho wa mtumiaji) hutumika katika kila programu kuu ya wavuti kuanzia majukwaa ya mitandao ya kijamii hadi maduka ya mtandaoni. Unajenga ujuzi wa kiwango cha uzalishaji!
+**Uhusiano na Ulimwengu Halisi**: Miundo uliyojifunza hapa (uchukuaji wa data usiolandanishwa, ushughulikiaji wa hitilafu, maoni kwa mtumiaji) hutumika katika kila programu kuu ya wavuti, kuanzia majukwaa ya mitandao ya kijamii hadi tovuti za biashara mtandaoni. Unajenga ujuzi wa kiwango cha uzalishaji!
 
-**Swali la Changamoto**: Unawezaje kubadilisha mfumo huu wa uthibitishaji kushughulikia majukumu mengi ya watumiaji (mteja, msimamizi, muhesabu)? Fikiria muundo wa data na mabadiliko ya UI yanayohitajika.
+**Swali la Changamoto**: Unawezaje kurekebisha mfumo huu wa uthibitishaji ili ushughulikie majukumu mengi ya watumiaji (mteja, msimamizi, teller)? Fikiria kuhusu muundo wa data na mabadiliko ya kiolesura yanayohitajika.
 
-#### Hatua ya 5: Tumia Mifumo Ile Ile kwa Usajili
+#### Hatua ya 5: Tumia Muundo Huohuo kwa Usajili
 
-Kwa muendelezo, tekeleza usimamizi sawa wa makosa fomu yako ya usajili:
+Ili kudumisha uthabiti, tekeleza ushughulikiaji uleule wa hitilafu katika fomu yako ya usajili:
 
-1. **Ongeza** kipengele cha kuonyesha makosa kwenye HTML ya usajili wako:
+1. **Ongeza** kipengele cha kuonyesha hitilafu kwenye HTML ya usajili wako:
 ```html
 <div id="registerError" role="alert"></div>
 ```
 
-2. **Sasisha** kazi yako ya kusajili kutumia mfumo huo huo wa kuonyesha makosa:
+2. **Sasisha** kazi yako ya usajili itumie muundo huohuo wa kuonyesha hitilafu:
 ```javascript
 if (data.error) {
   return updateElement('registerError', data.error);
 }
 ```
 
-**Manufaa ya usimamizi sawa wa makosa:**
-- **Hutoa** uzoefu wa mtumiaji unaolingana katika fomu zote
-- **Kupunguza** mzigo wa akili kwa kutumia mifano inayojulikana
-- **Kurasimisha** matengenezo kwa msimbo unaotumika tena
-- **Kuhakikisha** viwango vya upatikanaji vinafuatwa katika programu nzima
+**Faida za ushughulikiaji thabiti wa hitilafu:**
+- **Hutoa** uzoefu unaofanana kwa mtumiaji katika fomu zote
+- **Hupunguza** mzigo wa kufikiri kwa kutumia miundo inayojulikana
+- **Hurahisisha** matengenezo kwa kutumia msimbo unaoweza kutumika tena
+- **Huhakikisha** viwango vya ufikiaji vinazingatiwa katika programu nzima
 
 ## Kuunda Dashibodi Yako Inayobadilika
 
-Sasa tutabadilisha dashibodi yako isiyobadilika kuwa kiolesura kinachobadilika kinachoonyesha data halisi ya akaunti. Kama tofauti kati ya ratiba ya ndege iliyochapishwa na meza za kuondoka za moja kwa moja uwanja wa ndege, tunahamia kutoka kwenye taarifa zisizobadilika kwenda kwenye maonyesho ya wakati halisi.
+Sasa tutabadilisha dashibodi yako tuli kuwa kiolesura kinachobadilika kinachoonyesha data halisi ya akaunti. Kama tofauti kati ya ratiba ya safari za ndege iliyochapishwa na mbao za moja kwa moja za safari za ndege katika viwanja vya ndege, tunahama kutoka taarifa tuli hadi maonyesho yanayosasishwa kwa wakati halisi na kuitikia mabadiliko.
 
-Kwa kutumia mbinu za manipulil DOM ulizojifunza, tutaunda dashibodi inayosasisha moja kwa moja na taarifa za akaunti za sasa.
+Kwa kutumia mbinu za udanganyifu wa DOM ulizojifunza, tutaunda dashibodi inayosasishwa kiotomatiki kwa taarifa za sasa za akaunti.
 
 ### Kufahamu Data Yako
 
-Kabla ya kuanza kujenga, tuangalie aina gani ya data seva yako inatuma. Mtu anapoingia akaunti kwa mafanikio, hii ni hazina ya taarifa unazopata:
+Kabla hatujaanza kujenga, tuangalie kwa ufupi aina ya data ambayo seva yako hutuma. Mtu anapoingia kwa mafanikio, hizi ndizo taarifa nyingi utakazoweza kutumia:
 
 ```json
 {
@@ -584,45 +592,46 @@ Kabla ya kuanza kujenga, tuangalie aina gani ya data seva yako inatuma. Mtu anap
 }
 ```
 
-**Muundo huu wa data unatoa:**
-- **`user`**: Inafaa kwa kubinafsisha uzoefu ("Karibu tena, Sarah!")
-- **`currency`**: Inahakikisha tunaonyesha kiasi cha pesa kwa usahihi
-- **`description`**: Jina rafiki kwa akaunti
-- **`balance`**: Salio la sasa muhimu kabisa
-- **`transactions`**: Historia kamili ya miamala yenye maelezo yote
+**Muundo huu wa data hutoa:**
+- **`user`**: Bora kwa kubinafsisha uzoefu ("Karibu tena, Sarah!")
+- **`currency`**: Huhakikisha tunaonyesha kiasi cha pesa kwa usahihi
+- **`description`**: Jina rafiki la akaunti
+- **`balance`**: Salio la sasa lililo muhimu sana
+- **`transactions`**: Historia kamili ya miamala pamoja na maelezo yote
 
-Kila unachohitaji kujenga dashibodi ya benki ya kitaalamu!
+Kila kitu unachohitaji ili kujenga dashibodi ya benki inayoonekana ya kitaalamu!
 
 ```mermaid
 flowchart TD
-    A[Ingia Mtumiaji] --> B[Pata Data ya Akaunti]
-    B --> C{Data Sahihi?}
-    C -->|Ndiyo| D[Hifadhi katika Kigezo cha Dunia]
-    C -->|Hapana| E[Onyesha Ujumbe wa Hitilafu]
-    D --> F[Naviga kwenda Dashibodi]
-    F --> G[Sasisha Vipengele vya UI]
-    G --> H[Onyesha Salio]
-    G --> I[Onyesha Maelezo]
-    G --> J[Onyesha Miamala]
-    J --> K[Tengeneza Mistari ya Jedwali]
-    K --> L[Panga Sarafu]
-    L --> M[Mtumiaji Anaona Data ya Moja kwa Moja]
+    A[User Login] --> B[Fetch Account Data]
+    B --> C{Data Valid?}
+    C -->|Yes| D[Store in Global Variable]
+    C -->|No| E[Show Error Message]
+    D --> F[Navigate to Dashboard]
+    F --> G[Update UI Elements]
+    G --> H[Display Balance]
+    G --> I[Show Description]
+    G --> J[Render Transactions]
+    J --> K[Create Table Rows]
+    K --> L[Format Currency]
+    L --> M[User Sees Live Data]
 ```
-> 💡 **Ujanja wa Mtaalam**: Unataka kuona dashibodi yako ikifanya kazi mara moja? Tumia jina la mtumiaji `test` unapoingia - inakuja na data za mfano tayari zilizoingizwa ili uone kila kitu kikifanya kazi bila kuunda miamala kwanza.
+
+> 💡 **Dokezo la Kitaalamu**: Unataka kuona dashibodi yako ikifanya kazi mara moja? Tumia jina la mtumiaji `test` unapoingia - lina data ya mfano iliyopakiwa tayari ili uweze kuona kila kitu kikifanya kazi bila kuhitaji kuunda miamala kwanza.
 > 
-**Kwa nini akaunti ya majaribio ni nzuri:**
-- Inakuja na data za mfano halisi tayari zilioingizwa
-- Inafaa kuona jinsi miamala inavyoonyeshwa
-- Nzuri kwa kupima vipengele vya dashibodi yako
-- Inakuokoa kuunda data bandia kwa mikono
+**Kwa nini akaunti ya majaribio ni muhimu:**
+- Ina data ya mfano halisi iliyopakiwa tayari
+- Inafaa kabisa kuona jinsi miamala inavyoonyeshwa
+- Ni nzuri kwa kujaribu vipengele vya dashibodi yako
+- Inakuokoa usihitaji kuunda data ya kubuni mwenyewe
 
 ### Kuunda Vipengele vya Maonyesho ya Dashibodi
 
-Tujenge kiolesura cha dashibodi hatua kwa hatua, kuanzia na taarifa muhtasari ya akaunti kisha kuendelea kwa vipengele tata kama orodha za miamala.
+Tujenge kiolesura cha dashibodi yako hatua kwa hatua, tukianzia na taarifa ya muhtasari wa akaunti kisha kuendelea na vipengele changamano zaidi kama orodha za miamala.
 
-#### Hatua ya 1: Sasisha Muundo wa HTML-Yako
+#### Hatua ya 1: Sasisha Muundo Wako wa HTML
 
-Kwanza, badilisha sehemu ya "Balance" isiyobadilika kuwa sehemu za nafasi zinazobadilika JavaScript yako inaweza kuzidisha:
+Kwanza, badilisha sehemu tuli ya "Salio" kwa vipengele vya muda vinavyobadilika ambavyo JavaScript yako inaweza kujaza:
 
 ```html
 <section>
@@ -630,23 +639,23 @@ Kwanza, badilisha sehemu ya "Balance" isiyobadilika kuwa sehemu za nafasi zinazo
 </section>
 ```
 
-Kisha, ongeza sehemu ya maelezo ya akaunti. Kwa kuwa hili linafanya kazi kama kichwa cha maudhui ya dashibodi, tumia HTML ya maana:
+Kisha, ongeza sehemu ya maelezo ya akaunti. Kwa kuwa hii hutumika kama kichwa cha maudhui ya dashibodi, tumia HTML ya kisemantiki:
 
 ```html
 <h2 id="description"></h2>
 ```
 
 **Kuelewa muundo wa HTML:**
-- **Inatumia** vipengele tofauti vya `<span>` kwa salio na sarafu kwa udhibiti binafsi
-- **Inatenga** vitambulisho vya kipekee kwa kila kipengele kwa ajili ya lengo la JavaScript
-- **Inafuata** HTML yenye maana kwa kutumia `<h2>` kwa maelezo ya akaunti
-- **Inaweka** mpangilio wa mantiki kwa wasomaji wa skrini na SEO
+- **Hutumia** vipengele tofauti vya `<span>` kwa salio na sarafu ili kudhibiti kila kimoja kivyake
+- **Huweka** vitambulisho vya kipekee kwa kila kipengele ili JavaScript iweze kulenga
+- **Hufuata** HTML ya kisemantiki kwa kutumia `<h2>` kwa maelezo ya akaunti
+- **Huunda** mpangilio wa kimantiki kwa visomaji vya skrini na SEO
 
-> ✅ **Ufahamu wa Upatikanaji**: Maelezo ya akaunti hufanya kazi kama kichwa cha maudhui ya dashibodi, hivyo yameandikwa semantically kama kichwa. Jifunze zaidi kuhusu jinsi [muundo wa vichwa](https://www.nomensa.com/blog/2017/how-structure-headings-web-accessibility) unavyoathiri upatikanaji. Unaweza kutambua vipengele vingine kwenye ukurasa wako vinavyoweza kufaidika na vitambulisho vya kichwa?
+> ✅ **Dokezo kuhusu Ufikiaji**: Maelezo ya akaunti hufanya kazi kama kichwa cha maudhui ya dashibodi, kwa hivyo yamewekewa alama kisemantiki kama kichwa. Pata maelezo zaidi kuhusu jinsi [muundo wa vichwa](https://webaim.org/techniques/semanticstructure/) unavyoathiri ufikiaji. Je, unaweza kutambua vipengele vingine kwenye ukurasa wako vinavyoweza kufaidika kwa kuwekwa tagi za vichwa?
 
 #### Hatua ya 2: Unda Kazi ya Kusasisha Dashibodi
 
-Sasa unda kazi itakayojaza dashibodi yako na data halisi za akaunti:
+Sasa unda kazi inayojaza dashibodi yako kwa data halisi ya akaunti:
 
 ```javascript
 function updateDashboard() {
@@ -660,20 +669,20 @@ function updateDashboard() {
 }
 ```
 
-**Hatua kwa hatua, hii kazi hufanya:**
-- **Inathibitisha** kwamba data ya akaunti ipo kabla ya kuendelea
-- **Inarejesha** watumiaji wasiojulikana kurudi kwenye ukurasa wa kuingia
-- **Inasasisha** maelezo ya akaunti kwa kutumia kazi ya `updateElement` inayotumika tena
-- **Inaweka** salio kuonyesha daima desimali mbili
-- **Inaonyesha** alama sahihi ya sarafu
+**Hatua kwa hatua, hivi ndivyo kazi hii inavyofanya:**
+- **Huthibitisha** kuwa data ya akaunti ipo kabla ya kuendelea
+- **Huelekeza upya** watumiaji ambao hawajathibitishwa kurudi kwenye ukurasa wa kuingia
+- **Husasisha** maelezo ya akaunti kwa kutumia kazi inayoweza kutumika tena ya `updateElement`
+- **Hupanga** salio ili lionyeshe nafasi mbili za desimali kila wakati
+- **Huonyesha** alama ya sarafu inayofaa
 
-> 💰 **Uwekaji wa Pesa**: Njia hiyo ya [`toFixed(2)`](https://developer.mozilla.org/docs/Web/JavaScript/Reference/Global_Objects/Number/toFixed) ni msaada mkubwa! Inahakikisha salio lako linaonekana kama pesa halisi - "75.00" badala ya "75" tu. Watumiaji wako watathamini kuona muundo wa sarafu unaojulikana.
+> 💰 **Uumbizaji wa Pesa**: Mbinu hiyo ya [`toFixed(2)`](https://developer.mozilla.org/docs/Web/JavaScript/Reference/Global_Objects/Number/toFixed) ni msaada mkubwa! Huhakikisha salio lako linaonekana kama pesa halisi kila wakati - "75.00" badala ya "75" tu. Watumiaji wako watafurahia kuona uumbizaji wa sarafu wanaouzoea.
 
 #### Hatua ya 3: Kuhakikisha Dashibodi Yako Inasasishwa
 
-Ili kuhakikisha dashibodi yako inasasishwa kila mtu anapoitembelea, tunahitaji kushika mfumo wako wa urambazaji. Ikiwa ulimaliza [zoezi la somo la 1](../1-template-route/assignment.md), hili litakufaa. Kama sivyo, usijali - hapa ni unachohitaji:
+Ili kuhakikisha dashibodi yako inasasishwa kwa data ya sasa kila mtu anapoitembelea, tunahitaji kuiunganisha na mfumo wako wa urambazaji. Ikiwa ulikamilisha [kazi ya somo la 1](../1-template-route/assignment.md), hili litakufahamisha. Ikiwa sivyo, usijali - haya ndiyo unayohitaji:
 
-Ongeza hii mwishoni mwa kazi yako ya `updateRoute()`:
+Ongeza hili mwishoni mwa kazi yako ya `updateRoute()`:
 
 ```javascript
 if (typeof route.init === 'function') {
@@ -681,7 +690,7 @@ if (typeof route.init === 'function') {
 }
 ```
 
-Kisha sasisha njia zako za urambazaji kujumuisha kuanzishwa kwa dashibodi:
+Kisha sasisha njia zako zijumuishe uanzishaji wa dashibodi:
 
 ```javascript
 const routes = {
@@ -690,57 +699,59 @@ const routes = {
 };
 ```
 
-**Seti hii smart hufanya nini:**
-- Huhakiki kama njia ina nambari maalum ya kuanzisha
-- Inaendesha nambari hiyo moja kwa moja wakati njia inapopakia
-- Inahakikisha dashibodi yako inaonyesha data safi na za sasa kila wakati
-- Huhifadhi mantiki ya urambazaji yako safi na yenye mpangilio
+**Hivi ndivyo usanidi huu mahiri unavyofanya:**
+- Hukagua kama njia ina msimbo maalum wa uanzishaji
+- Huendesha msimbo huo kiotomatiki njia inapopakiwa
+- Huhakikisha dashibodi yako inaonyesha data mpya na ya sasa kila wakati
+- Huweka mantiki ya uelekezaji wako ikiwa safi na iliyopangwa
 
-#### Kupima Dashibodi Yako
+#### Kujaribu Dashibodi Yako
 
 Baada ya kutekeleza mabadiliko haya, jaribu dashibodi yako:
 
-1. **Ingia** kwa akaunti ya majaribio
-2. **Hakikisha** umeelekezwa kwenye dashibodi
-3. **Angalia** maelezo ya akaunti, salio, na sarafu zinaonyeshwa kwa usahihi
-4. **Jaribu kutoka na kuingia tena** kuhakikisha data inasasishwa ipasavyo
+1. **Ingia** kwa kutumia akaunti ya majaribio
+2. **Thibitisha** kuwa umeelekezwa upya kwenye dashibodi
+3. **Angalia** kuwa maelezo ya akaunti, salio na sarafu vimeonyeshwa kwa usahihi
+4. **Jaribu kutoka na kuingia tena** ili kuhakikisha data inasasishwa ipasavyo
 
-Dashibodi yako sasa inapaswa kuonyesha taarifa za akaunti zinazorudishwa kulingana na data ya mtumiaji aliyeingia!
+Dashibodi yako sasa inapaswa kuonyesha taarifa zinazobadilika za akaunti, zinazosasishwa kulingana na data ya mtumiaji aliyeingia!
 
-## Kujenga Orodha Mahiri za Miamala kwa Matunzio
+## Kujenga Orodha Mahiri za Miamala kwa Violezo
 
-Badala ya kuunda HTML kwa kila muamala kwa manual, tutatumia matunzio kuunda muundo unaolingana kwa moja kwa moja. Kama vipengele vilivyosanifishwa vinavyotumika katika utengenezaji wa anga za angani, matunzio huhakikisha kila safu ya muamala inafuata muundo na muonekano sawa.
+Badala ya kuunda HTML kwa kila muamala kwa mikono, tutatumia violezo kuzalisha uumbizaji thabiti kiotomatiki. Kama vipengele vilivyosanifishwa vinavyotumiwa katika utengenezaji wa vyombo vya angani, violezo huhakikisha kila safu ya muamala inafuata muundo na mwonekano uleule.
 
-Hii mbinu huwezesha upanuzi kwa ufanisi kutoka kwa miamala michache hadi maelfu, ikidumisha utendaji na uwasilishaji thabiti.
+Mbinu hii hupanuka kwa ufanisi kutoka miamala michache hadi maelfu, huku ikidumisha utendaji na uwasilishaji thabiti.
 
 ```mermaid
 graph LR
-    A[Kiolezo cha HTML] --> B[Nakili ya JavaScript]
-    B --> C[Jaza na Data]
-    C --> D[Ongeza kwenye Kipande]
-    D --> E[Weka Mfululizo kwenye DOM]
+    A[HTML Template] --> B[JavaScript Clone]
+    B --> C[Populate with Data]
+    C --> D[Add to Fragment]
+    D --> E[Batch Insert to DOM]
     
-    subgraph "Faida za Utendaji"
-        F[Uboreshaji wa DOM Mmoja]
-        G[Mfumo Thabiti]
-        H[Mfumo Unaoweza Kutumika Tena]
+    subgraph "Performance Benefits"
+        F[Single DOM Update]
+        G[Consistent Formatting]
+        H[Reusable Pattern]
     end
     
     E --> F
     E --> G
     E --> H
 ```
+
 ```mermaid
 flowchart LR
-    A[Takwimu za Muamala] --> B[Kiolezo cha HTML]
-    B --> C[Kubadili Kiolezo]
-    C --> D[Jaza na Takwimu]
-    D --> E[Ongeza kwenye DOM]
-    E --> F[Rudia kwa kila Muamala]
+    A[Transaction Data] --> B[HTML Template]
+    B --> C[Clone Template]
+    C --> D[Populate with Data]
+    D --> E[Add to DOM]
+    E --> F[Repeat for Each Transaction]
 ```
-### Hatua ya 1: Unda Kitembe cha Muamala
 
-Kwanza, ongeza kitembe kinachotumika tena kwa safu za muamala ndani ya `<body>` yako ya HTML:
+### Hatua ya 1: Unda Kiolezo cha Muamala
+
+Kwanza, ongeza kiolezo kinachoweza kutumika tena kwa safu za miamala katika `<body>` yako ya HTML:
 
 ```html
 <template id="transaction">
@@ -752,28 +763,28 @@ Kwanza, ongeza kitembe kinachotumika tena kwa safu za muamala ndani ya `<body>` 
 </template>
 ```
 
-**Kuelewa matunzio ya HTML:**
-- **Hutaja** muundo wa safu moja ya jedwali
-- **Huficha** mpaka ikatolewe na kujazwa na JavaScript
-- **Inajumuisha** seli tatu kwa tarehe, maelezo, na kiasi
-- **Hutoa** mtindo unaotumika tena kwa ulinganifu thabiti
+**Kuelewa violezo vya HTML:**
+- **Hufafanua** muundo wa safu moja ya jedwali
+- **Hubaki** kisionekane hadi kinaponakiliwa na kujazwa kwa JavaScript
+- **Hujumuisha** visanduku vitatu vya tarehe, maelezo na kiasi
+- **Hutoa** muundo unaoweza kutumika tena kwa uumbizaji thabiti
 
-### Hatua ya 2: Andaa Jedwali Lako kwa Yaliyomo Yanayobadilika
+### Hatua ya 2: Andaa Jedwali Lako kwa Maudhui Yanayobadilika
 
-Kisha, ongeza `id` kwa sehemu ya mwili wa jedwali ili JavaScript iweze kuilenga kwa urahisi:
+Kisha, ongeza `id` kwenye mwili wa jedwali lako ili JavaScript iweze kulenga kwa urahisi:
 
 ```html
 <tbody id="transactions"></tbody>
 ```
 
-**Hili hufanikisha:**
-- **Huunda** lengo wazi kwa kuingiza safu za miamala
-- **Hutenganisha** muundo wa jedwali na yaliyomo yanayobadilika
-- **Huwezesha** kufuta na kujaza upya miamala kwa urahisi
+**Kinachowezeshwa na hili:**
+- **Huunda** lengo wazi la kuingiza safu za miamala
+- **Hutenganisha** muundo wa jedwali na maudhui yanayobadilika
+- **Huwezesha** kufuta na kujaza upya data ya miamala kwa urahisi
 
-### Hatua ya 3: Jenga Kazi ya Kiwanda cha Safu za Miamala
+### Hatua ya 3: Jenga Kazi ya Kiwandani ya Safu za Miamala
 
-Sasa unda kazi inayobadilisha data ya miamala kuwa vipengele vya HTML:
+Sasa unda kazi inayobadilisha data ya muamala kuwa vipengele vya HTML:
 
 ```javascript
 function createTransactionRow(transaction) {
@@ -787,17 +798,17 @@ function createTransactionRow(transaction) {
 }
 ```
 
-**Kuvunja kazi ya kiwanda hii:**
-- **Huitafuta** kipengele cha kitembe kwa kitambulisho chake
-- **Hunakili** yaliyomo ya kitembe kwa usalama wa utendaji
-- **Huchagua** safu ya jedwali ndani ya yaliyomo yaliyokiliwa
-- **Huijaza** seli zote na data ya muamala
-- **Huinua** kiasi kuonyesha sehemu za desimali kwa usahihi
-- **Hurejesha** safu kamili tayari kwa kuingizwa
+**Kuchambua kazi hii ya kiwandani:**
+- **Hupata** kipengele cha kiolezo kwa kutumia kitambulisho chake
+- **Hutengeneza nakala** ya maudhui ya kiolezo kwa ajili ya kuyabadilisha kwa usalama
+- **Huteua** safu ya jedwali ndani ya maudhui yaliyonakiliwa
+- **Hujaza** kila kisanduku kwa data ya muamala
+- **Hupanga** kiasi ili kionyeshe nafasi sahihi za desimali
+- **Hurejesha** safu iliyokamilika tayari kwa kuingizwa
 
 ### Hatua ya 4: Tengeneza Safu Nyingi za Miamala kwa Ufanisi
 
-Ongeza msimbo huu kwenye kazi yako ya `updateDashboard()` kuonyesha miamala yote:
+Ongeza msimbo huu kwenye kazi yako ya `updateDashboard()` ili kuonyesha miamala yote:
 
 ```javascript
 const transactionsRows = document.createDocumentFragment();
@@ -808,156 +819,156 @@ for (const transaction of account.transactions) {
 updateElement('transactions', transactionsRows);
 ```
 
-**Kuelewa mbinu hii ya ufanisi:**
-- **Huunda** kipande cha hati cha kuunganisha operesheni za DOM
-- **Hupitia** miamala yote katika data ya akaunti
-- **Hutengeneza** safu kwa kila muamala kwa kutumia kazi ya kiwanda
-- **Hukusanya** safu zote kwenye kipande kabla ya kuziweka kwenye DOM
-- **Hufanya** sasisho moja la DOM badala ya kuongeza vipande kwa vipande vingi
+**Kuelewa mbinu hii yenye ufanisi:**
+- **Huunda** kipande cha hati ili kuunganisha shughuli za DOM pamoja
+- **Hupitia** miamala yote iliyo kwenye data ya akaunti
+- **Huzalisha** safu kwa kila muamala kwa kutumia kazi ya kiwandani
+- **Hukusanya** safu zote kwenye kipande hicho kabla ya kuziongeza kwenye DOM
+- **Hufanya** sasisho moja la DOM badala ya uwekaji mwingi mmoja mmoja
 
+> ⚡ **Uboreshaji wa Utendaji**: [`document.createDocumentFragment()`](https://developer.mozilla.org/docs/Web/API/Document/createDocumentFragment) hufanya kazi kama mchakato wa kuunganisha ndege katika Boeing - vipengele huandaliwa mbali na mstari mkuu, kisha huwekwa pamoja kama kitengo kamili. Mbinu hii ya kupanga pamoja hupunguza mabadiliko ya mpangilio upya wa DOM kwa kufanya uwekaji mmoja badala ya shughuli nyingi mmoja mmoja.
 
-> ⚡ **Uboreshaji wa Utendaji**: [`document.createDocumentFragment()`](https://developer.mozilla.org/docs/Web/API/Document/createDocumentFragment) hufanya kazi kama mchakato wa mkusanyiko katika Boeing - vipengele huandaliwa mbali na mstari mkuu, kisha vinasakinishwa kama kitengo kamili. Njia hii ya kukusanya hutumia upunguzaji wa DOM kwa kufanya uingizaji mmoja badala ya operesheni nyingi za kibinafsi.
+### Hatua ya 5: Boresha Kazi ya Usasishaji kwa Maudhui Mchanganyiko
 
-### Hatua ya 5: Boresha Kazi ya Kusasisha kwa Yaliyomo Mchanganyiko
-
-Kazi yako ya `updateElement()` kwa sasa inashughulikia tu maudhui ya maandishi. Isaidie ifanye kazi na maandishi na nodi za DOM:
+Kazi yako ya `updateElement()` kwa sasa hushughulikia maudhui ya maandishi pekee. Isasishe ili ifanye kazi na maandishi pamoja na nodi za DOM:
 
 ```javascript
 function updateElement(id, textOrNode) {
   const element = document.getElementById(id);
-  element.textContent = ''; // Inatoa watoto wote
+  element.textContent = ''; // Removes all children
   element.append(textOrNode);
 }
 ```
 
 **Maboresho muhimu katika sasisho hili:**
-- **Inatamka** maudhui yaliyopo kabla ya kuongeza maudhui mapya
-- **Inakubali** iwe mnyororo wa maandishi au nodi za DOM kama vigezo
-- **Inatumia** njia ya [`append()`](https://developer.mozilla.org/docs/Web/API/ParentNode/append) kwa ajili ya unayofanya kazi wepesi
-- **Inahifadhi** utangamano wa nyuma na matumizi ya maandishi yaliyokuwa yakiendelea
+- **Hufuta** maudhui yaliyopo kabla ya kuongeza maudhui mapya
+- **Hupokea** mifuatano ya maandishi au nodi za DOM kama vigezo
+- **Hutumia** mbinu ya [`append()`](https://developer.mozilla.org/docs/Web/API/ParentNode/append) kwa unyumbufu
+- **Hudumisha** uoanifu wa nyuma na matumizi yaliyopo yanayotegemea maandishi
 
-### Kuchukua Dashibodi Yako kwa Mtihani wa Kazi
+### Fanya Jaribio la Dashibodi Yako
 
-Wakati wa dakika ya ukweli umewadia! Tujaribu dashibodi yako inayobadilika kwa vitendo:
+Ni wakati wa kuona matokeo halisi! Hebu tuone dashibodi yako inayobadilika ikifanya kazi:
 
-1. Ingia kwa kutumia akaunti ya `test` (ina data ya mfano tayari)
-2. Elekea dashibodi yako
-3. Angalia kama safu za muamala zinaonekana na muundo sahihi
-4. Hakikisha tarehe, maelezo, na kiasi vyote vinaonekana sawa
+1. Ingia kwa kutumia akaunti ya `test` (ina data ya mfano iliyo tayari kutumika)
+2. Nenda kwenye dashibodi yako
+3. Hakikisha kuwa safu za miamala zinaonekana zikiwa na umbizo sahihi
+4. Hakikisha kuwa tarehe, maelezo na kiasi vyote vinaonekana vizuri
 
-Kama kila kitu kinavyoendelea vizuri, utapata orodha kamili ya miamala inayofanya kazi dashibodini mwako! 🎉
+Ikiwa kila kitu kinafanya kazi, unapaswa kuona orodha ya miamala inayofanya kazi kikamilifu kwenye dashibodi yako! 🎉
 
-**Umefanikisha yafuatayo:**
-- Kuunda dashibodi inayoweza kukua na kiasi chochote cha data
-- Kutengeneza templates zinazoweza kutumika tena kwa muundo unaoendelea
-- Kutekeleza mbinu madhubuti za uendeshaji wa DOM
-- Kuunda utendaji kama zile katika programu za benki za uzalishaji
+**Uliyofanikiwa kutimiza:**
+- Umeunda dashibodi inayoweza kupanuka kulingana na kiasi chochote cha data
+- Umeunda violezo vinavyoweza kutumika tena kwa ajili ya umbizo thabiti
+- Umetekeleza mbinu bora za kuchezea DOM
+- Umeunda utendaji unaolingana na programu za benki zinazotumika katika mazingira halisi
 
-Umebadilisha kwa mafanikio ukurasa wa wavuti usio na mabadiliko kuwa programu ya wavuti inayobadilika.
+Umefanikiwa kubadilisha ukurasa tuli wa wavuti kuwa programu ya wavuti inayobadilika.
 
-### 🎯 Ukaguzi wa Mafunzo: Uundaji wa Maudhui Yanayobadilika
+### 🎯 Tathmini ya Kimasomo: Uzalishaji wa Maudhui Yanayobadilika
 
-**Uelewa wa Mimarisha**: Umetekeleza njia changamano ya data-kwa-UI inayofanana na mifumo inayotumika katika mifumo kama React, Vue, na Angular.
+**Uelewa wa Usanifu**: Umetekeleza mchakato wa kisasa wa data hadi kiolesura cha mtumiaji unaofanana na mifumo inayotumiwa katika mifumo kama React, Vue na Angular.
 
-**Dhana Muhimu Uliyoshikilia**:
-- **Utambuzi wa template**: Kuunda vipengele vya UI vinavyoweza kutumika tena
-- **Vipande vya hati**: Kuboreshaji utendaji kazi wa DOM
-- **Uendeshaji salama wa DOM**: Kuzuia udhaifu wa usalama
-- **Mabadiliko ya data**: Kubadilisha data ya seva kwenda kwenye interfaces za watumiaji
+**Dhana Muhimu Ulizofahamu**:
+- **Uwasilishaji unaotegemea violezo**: Kuunda vipengele vya kiolesura cha mtumiaji vinavyoweza kutumika tena
+- **Vipande vya hati**: Kuboresha utendaji wa DOM
+- **Udanganyifu salama wa DOM**: Kuzuia udhaifu wa usalama
+- **Ubadilishaji wa data**: Kubadilisha data ya seva kuwa violesura vya mtumiaji
 
-**Uhusiano wa Sekta**: Mbinu hizi ni msingi wa mifumo ya kisasa ya frontend. DOM halisi ya React, mfumo wa template wa Vue, na usanifu wa vipengele wa Angular zote zinajengwa juu ya dhana hizi kuu.
+**Uhusiano na Sekta**: Mbinu hizi ndizo msingi wa mifumo ya kisasa ya frontend. DOM pepe ya React, mfumo wa violezo wa Vue na usanifu wa vipengele wa Angular vyote hujengwa juu ya dhana hizi za msingi.
 
-**Swali la Kutafakari**: Utapanuaje mfumo huu kushughulikia masasisho ya wakati halisi (kama miamala mipya kuonekana moja kwa moja)? Fikiria WebSockets au Matukio Yanayotumwa na Seva.
+**Swali la Tafakari**: Ungepanua vipi mfumo huu ili ushughulikie masasisho ya wakati halisi (kama vile miamala mipya kuonekana kiotomatiki)? Fikiria kutumia WebSockets au Server-Sent Events.
 
 ---
 
-## 📈 Muda Wako wa Ustadi wa Usimamizi wa Data
+## 📈 Ratiba Yako ya Umahiri wa Usimamizi wa Data
 
 ```mermaid
 timeline
-    title Safari ya Maendeleo Inayotegemea Data
+    title Data-Driven Development Journey
     
-    section Ujenzi wa Msingi
+    section Foundation Building
         API Setup & Testing
-            : Elewa mawasiliano kati ya mteja na seva
-            : Shuhudia mviringo wa maombi/jawabu za HTTP
-            : Jifunze mbinu za kubaini hitilafu
+            : Understand client-server communication
+            : Master HTTP request/response cycle
+            : Learn debugging techniques
     
-    section Utaalamu wa Uthibitishaji
+    section Authentication Mastery
         Async Function Patterns
-            : Andika msimbo safi wa async/await
-            : Shughulikia ahadi kwa ufanisi
-            : Tekeleza mipaka ya makosa
+            : Write clean async/await code
+            : Handle promises effectively
+            : Implement error boundaries
         User Session Management
-            : Unda mifumo ya hali ya jumla
-            : Jenga walinzi wa usafiri
-            : Tengeneza mifumo ya maoni ya mtumiaji
+            : Create global state patterns
+            : Build navigation guards
+            : Design user feedback systems
     
-    section Maendeleo ya UI Inayobadilika
+    section Dynamic UI Development
         Safe DOM Manipulation
-            : Zuia udhaifu wa XSS
-            : Tumia textContent badala ya innerHTML
-            : Unda interfaces zinazowezesha upatikanaji
+            : Prevent XSS vulnerabilities
+            : Use textContent over innerHTML
+            : Create accessibility-friendly interfaces
         Template Systems
-            : Jenga vipengele vya UI vinavyoweza kutumika tena
-            : Boresha ufanisi kwa kipande
-            : Panua kushughulikia seti kubwa za data
+            : Build reusable UI components
+            : Optimize performance with fragments
+            : Scale to handle large datasets
     
-    section Mifumo ya Kitaalamu
+    section Professional Patterns
         Production-Ready Code
-            : Tekeleza utunzaji wa makosa kwa kina
-            : Fuata mbinu bora za usalama
-            : Unda miundo inayoweza kudumishwa
+            : Implement comprehensive error handling
+            : Follow security best practices
+            : Create maintainable architectures
         Modern Web Standards
-            : Shuhudia mifumo ya API za Fetch
-            : Elewa mipangilio ya CORS
-            : Jenga UI zinazojibu, na zinazopatikana
+            : Master Fetch API patterns
+            : Understand CORS configurations
+            : Build responsive, accessible UIs
 ```
-**🎓 Hatua ya Kuingia**: Umefanikiwa kuunda programu kamili ya wavuti inayotegemea data kwa kutumia mifumo ya kisasa ya JavaScript. Ujuzi huu hutumika moja kwa moja kwenye mifumo kama React, Vue, au Angular.
 
-**🔄 Uwezo wa Ngazi Inayofuata**:
-- Tayari kuanza kuchunguza mifumo ya frontend inayojengwa juu ya dhana hizi
-- Tayari kutekeleza vipengele vya wakati halisi kwa kutumia WebSockets
-- Kuandaa kujenga Progressive Web Apps kuwa na uwezo wa kufanya kazi bila mtandao
-- Msingi umewekwa kwa kujifunza mifumo ya hali ya juu ya usimamizi wa data
+**🎓 Hatua Muhimu ya Kuhitimu**: Umefanikiwa kuunda programu kamili ya wavuti inayoendeshwa na data kwa kutumia mifumo ya kisasa ya JavaScript. Ujuzi huu unaweza kutumika moja kwa moja unapofanya kazi na mifumo kama React, Vue au Angular.
 
-## Changamoto ya Mwakala wa GitHub Copilot 🚀
+**🔄 Uwezo wa Kiwango Kinachofuata**:
+- Uko tayari kuchunguza mifumo ya frontend inayojengwa juu ya dhana hizi
+- Umejiandaa kutekeleza vipengele vya wakati halisi kwa kutumia WebSockets
+- Una uwezo wa kuunda Progressive Web Apps zenye utendaji wa kufanya kazi bila muunganisho
+- Msingi umewekwa kwa ajili ya kujifunza mifumo ya juu ya usimamizi wa hali
 
-Tumia hali ya Mwakala kukamilisha changamoto ifuatayo:
+## Changamoto ya GitHub Copilot Agent 🚀
 
-**Maelezo:** Boresha programu ya benki kwa kutekeleza kipengele cha utafutaji na kuchujwa kwa miamala kinachomruhusu mtumiaji kupata miamala maalum kwa kutumia anuwai ya tarehe, kiasi, au maelezo.
+Tumia hali ya Agent kutimiza changamoto ifuatayo:
 
-**Amani:** Tengeneza kipengele cha utafutaji kwa programu ya benki kinachojumuisha: 1) Fomu ya utafutaji yenye sehemu za kuingiza anuwai ya tarehe (kutoka/kwenda), kiasi cha chini/juu, na maneno ya maelezo ya muamala, 2) Kazi ya `filterTransactions()` inayochuja array ya account.transactions kulingana na vigezo vya utafutaji, 3) Sasisha kazi ya `updateDashboard()` kuonyesha matokeo yaliyopangwa, na 4) Ongeza kitufe cha "Futa Vichujio" kurudisha muonekano wa awali. Tumia mbinu za kisasa za array kama `filter()` na shughulikia hali za kivuli katika vigezo vya utafutaji.
+**Maelezo:** Boresha programu ya benki kwa kutekeleza kipengele cha kutafuta na kuchuja miamala kinachowaruhusu watumiaji kupata miamala mahususi kwa kipindi cha tarehe, kiasi au maelezo.
 
-Jifunze zaidi kuhusu [hali ya mwakAgent](https://code.visualstudio.com/blogs/2025/02/24/introducing-copilot-agent-mode) hapa.
+**Maelekezo:** Unda utendaji wa kutafuta kwa programu ya benki unaojumuisha: 1) Fomu ya kutafuta yenye sehemu za kuingiza kipindi cha tarehe (kuanzia/hadi), kiasi cha chini/cha juu na maneno muhimu ya maelezo ya muamala, 2) Kazi ya `filterTransactions()` inayochuja safu ya account.transactions kulingana na vigezo vya utafutaji, 3) Sasisha kazi ya `updateDashboard()` ili kuonyesha matokeo yaliyochujwa, na 4) Ongeza kitufe cha "Futa Vichujio" ili kuweka upya mwonekano. Tumia mbinu za kisasa za safu za JavaScript kama `filter()` na ushughulikie hali za pembezoni pale ambapo hakuna vigezo vya utafutaji vilivyoingizwa.
+
+Pata maelezo zaidi kuhusu [hali ya agent](https://code.visualstudio.com/blogs/2025/02/24/introducing-copilot-agent-mode) hapa.
 
 ## 🚀 Changamoto
 
-Uko tayari kupeleka programu yako ya benki kwa ngazi inayofuata? Tufanye ionekane na ihisi kama kitu unachotaka kweli kutumia. Hapa kuna mawazo kuamsha ubunifu wako:
+Uko tayari kupeleka programu yako ya benki katika kiwango kinachofuata? Hebu tuifanye ionekane na ihisi kama kitu ambacho ungependa kutumia kweli. Haya hapa mawazo ya kuchochea ubunifu wako:
 
-**Iifanye iwe nzuri**: Ongeza mitindo ya CSS kubadilisha dashibodi yako ya kazi kuwa kitu kinachovutia kuona. Fikiria mistari safi, nafasi nzuri, na labda hata michoro midogo midogo.
+**Ifanye iwe nzuri**: Ongeza mitindo ya CSS ili kubadilisha dashibodi yako inayofanya kazi kuwa kitu kinachovutia machoni. Fikiria mistari safi, nafasi nzuri, na labda hata uhuishaji hafifu.
 
-**Iifanye iwe ya kubadilika**: Jaribu kutumia [media queries](https://developer.mozilla.org/docs/Web/CSS/Media_Queries) kuunda [muundo wenye kibadiliko](https://developer.mozilla.org/docs/Web/Progressive_web_apps/Responsive/responsive_design_building_blocks) unaofanya kazi vizuri kwenye simu, vidonge, na kompyuta za mezani. Watumiaji wako watafurahi!
+**Ifanye ijirekebishe**: Jaribu kutumia [maswali ya midia](https://developer.mozilla.org/docs/Web/CSS/Media_Queries) ili kuunda [muundo unaojirekebisha](https://developer.mozilla.org/docs/Web/Progressive_web_apps/Responsive/responsive_design_building_blocks) unaofanya kazi vizuri kwenye simu, kompyuta kibao na kompyuta za mezani. Watumiaji wako watakushukuru!
 
-**Ongeza mvuto fulani**: Fikiria kuandaa miamala kwa rangi (kijani kwa mapato, nyekundu kwa matumizi), kuongeza icons, au kuunda athari za hover zinazofanya kiolesura kihisi cha mwingiliano.
+**Ongeza mvuto**: Fikiria kuweka rangi tofauti kwenye miamala (kijani kwa mapato, nyekundu kwa matumizi), kuongeza aikoni au kuunda athari za kuelekeza kielekezi zinazofanya kiolesura kihisi kuwa shirikishi.
 
-Huu hapa muonekano wa dashibodi iliyopambwa vizuri:
+Hivi ndivyo dashibodi iliyokamilishwa vizuri inavyoweza kuonekana:
 
-![Screenshot of an example result of the dashboard after styling](../../../../translated_images/sw/screen2.123c82a831a1d14a.webp)
+![Picha ya skrini ya mfano wa matokeo ya dashibodi baada ya kuweka mitindo](../../../../translated_images/sw/screen2.123c82a831a1d14a.webp)
 
-Usijisikie lazima ulingane nalo kwa usahihi - tumia kama msukumo na uibadilishe ipasavyo!
+Usihisi kwamba unapaswa kuiga hii kikamilifu - itumie kama msukumo na uifanye iwe yako!
 
-## Mtihani wa Baada ya Masomo
+## Jaribio la Baada ya Somo
 
-[Mtihani wa baada ya masomo](https://ff-quizzes.netlify.app/web/quiz/46)
+[Jaribio la baada ya somo](https://ff-quizzes.netlify.app/web/quiz/46)
 
 ## Kazi ya Nyumbani
 
-[Refactor na weka maelezo kwenye msimbo wako](assignment.md)
+[Panga upya na utoe maoni kwenye msimbo wako](assignment.md)
 
 ---
 
 <!-- CO-OP TRANSLATOR DISCLAIMER START -->
-**Kiarifa cha Kukataa**:
-Hati hii imetafsiriwa kwa kutumia huduma ya utafsiri wa AI [Co-op Translator](https://github.com/Azure/co-op-translator). Ingawa tunajitahidi kuhakikisha usahihi, tafadhali fahamu kwamba tafsiri za moja kwa moja zinaweza kuwa na makosa au kasoro. Hati ya asili kwenye lugha yake ya asili inapaswa kuchukuliwa kama chanzo cha mamlaka. Kwa taarifa muhimu, utafsiri wa kitaalamu wa binadamu unashauriwa. Hatubebei dhamana kwa kutoelewana au tafsiri potofu zinazotokana na matumizi ya tafsiri hii.
+**Kionyozo**:
+Hati hii imetafsiriwa kwa kutumia huduma ya tafsiri ya AI [Co-op Translator](https://github.com/Azure/co-op-translator). Ingawa tunajitahidi kupata usahihi, tafadhali fahamu kwamba tafsiri za kiotomatiki zinaweza kuwa na makosa au upungufu wa usahihi. Hati ya asili katika lugha yake halisi inapaswa kuchukuliwa kama chanzo cha mamlaka. Kwa taarifa muhimu, tafsiri ya kitaalamu inayofanywa na binadamu inapendekezwa. Hatutojibu kwa kuelewa vibaya au tafsiri potofu zinazotokea kutokana na matumizi ya tafsiri hii.
 <!-- CO-OP TRANSLATOR DISCLAIMER END -->

@@ -1,23 +1,28 @@
-- ترجمے  
-  - [English (United States)](../../../docs/README)  
-  - [বাংলা](../../../docs/README.bn)  
-  - [中文(中国)](../../../docs/README.zh-cn)  
-  - [中文(台湾)](../../../docs/README.zh-tw)  
-  - [Español](../../../docs/README.es)  
-  - [Français](../../../docs/README.fr)  
-  - [Ελληνικά](../../../docs/README.el)  
-  - [हिन्दी](../../../docs/README.hi)  
-  - [Bahasa Melayu](../../../docs/README.ms)  
-  - [മലയാളം](../../../docs/README.ml)  
-  - [தமிழ்](../../../docs/README.ta)  
-  - [తెలుగు](../../../docs/README.te)  
-  - [Bahasa Indonesia](../../../docs/README.id)  
-  - [Italiano](../../../docs/README.it)  
-  - [日本語](../../../docs/README.ja)  
-  - [Nederlands](../../../docs/README.nl)  
-  - [नेपाली](../../../docs/README.np)  
-  - [Português](../../../docs/README.pt)  
-  - [Русский](../../../docs/README.ru)  
+- ترجمے
+  - [انگریزی (ریاستہائے متحدہ)](/README.md)
+  - [بنگالی](../bn/README.md)
+  - [چینی (چین)](../zh-CN/README.md)
+  - [چینی (تائیوان)](../zh-TW/README.md)
+  - [ہسپانوی](../es/README.md)
+  - [فرانسیسی](../fr/README.md)
+  - [یونانی](../el/README.md)
+  - [ہندی](../hi/README.md)
+  - [ملائی](../ms/README.md)
+  - [ملیالم](../ml/README.md)
+  - [تمل](../ta/README.md)
+  - [تیلگو](../te/README.md)
+  - [انڈونیشی](../id/README.md)
+  - [اطالوی](../it/README.md)
+  - [جاپانی](../ja/README.md)
+  - [ڈچ](../nl/README.md)
+  - [نیپالی](../ne/README.md)
+  - [پرتگالی (برازیل)](../pt-BR/README.md)
+  - [پرتگالی (پرتگال)](../pt-PT/README.md)
+  - [روسی](../ru/README.md)
 
-**ڈسکلیمر**:  
-یہ دستاویز AI ترجمہ سروس [Co-op Translator](https://github.com/Azure/co-op-translator) کا استعمال کرتے ہوئے ترجمہ کی گئی ہے۔ ہم درستگی کے لیے کوشش کرتے ہیں، لیکن براہ کرم آگاہ رہیں کہ خودکار ترجمے میں غلطیاں یا غیر درستیاں ہو سکتی ہیں۔ اصل دستاویز کو اس کی اصل زبان میں مستند ذریعہ سمجھا جانا چاہیے۔ اہم معلومات کے لیے، پیشہ ور انسانی ترجمہ کی سفارش کی جاتی ہے۔ ہم اس ترجمے کے استعمال سے پیدا ہونے والی کسی بھی غلط فہمی یا غلط تشریح کے ذمہ دار نہیں ہیں۔
+---
+
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**ڈس کلیمر**:
+یہ دستاویز AI ترجمہ سروس [Co-op Translator](https://github.com/Azure/co-op-translator) کے ذریعے ترجمہ کی گئی ہے۔ جبکہ ہم درستگی کے لیے کوشاں ہیں، براہ کرم اس بات سے آگاہ رہیں کہ خودکار ترجمے میں غلطیاں یا عدم درستیاں ہو سکتی ہیں۔ اصل دستاویز اپنے مادری زبان میں مستند ماخذ سمجھی جائے گی۔ حساس معلومات کے لیے پیشہ ور انسانی ترجمہ کی سفارش کی جاتی ہے۔ اس ترجمے کے استعمال سے پیدا ہونے والی کسی بھی غلط فہمی یا غلط تشریح کی ذمہ داری ہم قبول نہیں کرتے۔
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

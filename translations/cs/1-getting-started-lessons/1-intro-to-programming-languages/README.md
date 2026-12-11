@@ -1,181 +1,184 @@
-# Úvod do programovacích jazyků a moderních vývojářských nástrojů
+# Úvod do programovacích jazyků a moderních nástrojů pro vývojáře
  
-Ahoj, budoucí vývojáři! 👋 Můžu ti říct něco, co mi dodnes dává husí kůži každý den? Připravuješ se na odhalení, že programování není jen o počítačích – je to o skutečných superhrdinských schopnostech, které ti pomohou uskutečnit ty nejdivočejší nápady!
+Ahoj, budoucí vývojáři! 👋 Můžu vám říct něco, z čeho mi každý den běhá mráz po zádech? Právě zjistíte, že programování není jen o počítačích – je to skutečná superschopnost, se kterou můžete přivést k životu i ty nejbláznivější nápady!
 
-Znáš ten okamžik, kdy používáš svou oblíbenou aplikaci a všechno najednou perfektně sedí? Když klikneš na tlačítko a stane se něco naprosto magického, co tě donutí říct „wow, jak to udělali?“ No, někdo úplně jako ty – pravděpodobně sedící ve své oblíbené kavárně ve 2 ráno s třetí espressem – napsal kód, který tu magii vytvořil. A teď přijde to, co ti převrátí svět: na konci této lekce nejen že pochopíš, jak to udělali, ale budeš chtít to sám vyzkoušet!
+Znáte ten okamžik, kdy používáte svou oblíbenou aplikaci a všechno do sebe dokonale zapadá? Když klepnete na tlačítko a stane se něco naprosto kouzelného, až si řeknete „páni, jak to DOKÁZALI?“ No, kód, který to kouzlo vytvořil, napsal někdo úplně jako vy – nejspíš seděl ve své oblíbené kavárně ve dvě ráno a popíjel už třetí espresso. A teď vás ohromí tohle: na konci této lekce nejen pochopíte, jak to dokázal, ale budete si to chtít sami vyzkoušet!
 
-Podívej, naprosto chápu, jestli se ti programování teď zdá zastrašující. Když jsem začínal, myslel jsem si upřímně, že musíš být nějaký génius matematiky nebo programovat už od pěti let. Ale co mi úplně změnilo pohled: programování je přesně jako učení se konverzovat v novém jazyce. Začneš „ahoj“ a „děkuju,“ pak si objednáš kafe a než se naděješ, vedeš hluboké filozofické debaty! Akorát v tomto případě mluvíš s počítači, a věř mi? Jsou to ti nejtrpělivější společníci – nikdy tě nesoudí za chyby a jsou vždy rádi, že to můžeš zkusit znovu!
+Podívejte, naprosto chápu, pokud vám programování teď připadá děsivé. Když jsem začínal, upřímně jsem si myslel, že musíte být nějaký matematický génius nebo programovat už od pěti let. Ale tohle mi úplně změnilo pohled: programování je přesně jako učení se vést rozhovory v novém jazyce. Začnete slovy „ahoj“ a „děkuji“, pak se naučíte objednat si kávu, a než se nadějete, vedete hluboké filozofické debaty! Jenže v tomto případě rozmlouváte s počítači, a upřímně? Jsou to ti nejtrpělivější partneři do rozhovoru, jaké kdy budete mít – nikdy vás neodsuzují za chyby a vždycky se těší, až to zkusí znovu!
 
-Dnes se podíváme na úžasné nástroje, které dělají moderní webový vývoj nejen možným, ale opravdu návykovým. Mluvím o těch samých editorech, prohlížečích a pracovních postupech, které vývojáři v Netflixu, Spotify nebo tvém oblíbeném indie studiu používají každý den. A teď ta část, kvůli které si zatancuješ radostní tanec: většina těchto profesionálních, průmyslových standardních nástrojů je úplně zdarma!
+Dnes prozkoumáme neuvěřitelné nástroje, díky kterým je moderní vývoj webu nejen možný, ale také neskutečně návykový. Mluvím o přesně těch samých editorech, prohlížečích a pracovních postupech, které každý den používají vývojáři v Netflixu, Spotify a vašem oblíbeném nezávislém vývojářském studiu. A teď přijde to, z čeho budete radostí tančit: většina těchto profesionálních nástrojů, které jsou standardem v oboru, je úplně zdarma!
 
-![Intro Programming](../../../../translated_images/cs/webdev101-programming.d6e3f98e61ac4bff.webp)
+![Úvod do programování](../../../../translated_images/cs/webdev101-programming.d6e3f98e61ac4bff.webp)
 > Sketchnote od [Tomomi Imura](https://twitter.com/girlie_mac)
 
 ```mermaid
 journey
-    title Vaše dnešní programovací cesta
-    section Objevte
-      Co je programování: 5: You
-      Programovací jazyky: 4: You
-      Přehled nástrojů: 5: You
-    section Prozkoumejte
-      Kódovací editory: 4: You
-      Prohlížeče a nástroje pro vývojáře: 5: You
-      Příkazový řádek: 3: You
-    section Procvičujte
-      Detektiv jazyků: 4: You
-      Průzkum nástrojů: 5: You
-      Spojení s komunitou: 5: You
+    title Your Programming Journey Today
+    section Discover
+      What is Programming: 5: You
+      Programming Languages: 4: You
+      Tools Overview: 5: You
+    section Explore
+      Code Editors: 4: You
+      Browsers & DevTools: 5: You
+      Command Line: 3: You
+    section Practice
+      Language Detective: 4: You
+      Tool Exploration: 5: You
+      Community Connection: 5: You
 ```
-## Podívejme se, co už umíš!
 
-Než se pustíme do zábavy, jsem zvědavý – co už o programování víš? A poslouchej, jestli na tyhle otázky koukáš a myslíš si „fakt o tom nic nevím,“ to je nejen v pořádku, ale skvělé! Znamená to, že jsi přesně tam, kde máš být. Považuj tenhle kvíz za rozcvičku před tréninkem – jen rozehříváme mozek!
+## Pojďme zjistit, co už víte!
 
-[Vyzkoušej předběžný kvíz](https://ff-quizzes.netlify.app/web/)
+Než se pustíme do těch zábavných věcí, zajímá mě – co už o světě programování víte? A pozor, pokud se na tyto otázky díváte a říkáte si „nemám o ničem z toho ani ponětí“, není to jen v pořádku, je to naprosto skvělé! Znamená to, že jste přesně tam, kde máte být. Berte tento kvíz jako protažení před cvičením – jen zahříváme mozkové svaly!
+
+[Vyplňte kvíz před lekcí](https://ff-quizzes.netlify.app/web/quiz/1)
 
 
-## Dobrodružství, na které se spolu vydáme
+## Dobrodružství, na které se společně vydáme
 
-Dobře, fakt jsem nadšený z toho, co dnes budeme zkoumat! Opravdu, rád bych viděl tvůj výraz, až ti některé z těchto konceptů budou dávat smysl. Tady je neuvěřitelná cesta, na kterou se spolu vydáme:
+Dobře, z toho, co dnes prozkoumáme, opravdu nadšením poskakuju! Vážně, kéž bych mohl vidět váš výraz, až vám některé z těchto pojmů dojdou. Čeká nás tato neuvěřitelná společná cesta:
 
-- **Co vlastně programování je (a proč je to nejúžasnější věc na světě!)** – Objevíme, jak je kód doslova neviditelnou magií pohánějící vše kolem tebe, od budíku, který nějak ví, že je pondělí ráno, až po algoritmus, který perfektně vybírá doporučení na Netflixu
-- **Programovací jazyky a jejich úžasné osobnosti** – Představ si párty, kde každý má úplně jiné super-schopnosti a způsoby řešení problémů. Takový je svět programovacích jazyků a ty je budeš milovat!
-- **Základní stavební kameny digitální magie** – Považuj je za ultimátní kreativní LEGO set. Jakmile pochopíš, jak tyto části fungují dohromady, uvědomíš si, že můžeš postavit cokoliv, co si jen představíš
-- **Profesionální nástroje, které ti dají pocit, že držíš kouzelnickou hůlku** – Nezveličuji – tyto nástroje ti fakt dají pocit superhrdiny a nejlepší na tom je? Používají je úplně ti samí profíci!
+- **Co programování vlastně je (a proč je to ta nejúžasnější věc vůbec!)** – Zjistíme, jak kód doslova představuje neviditelné kouzlo, které pohání všechno kolem vás – od budíku, který nějak ví, že je pondělní ráno, až po algoritmus, který vám dokonale vybírá doporučení na Netflixu
+- **Programovací jazyky a jejich úžasné osobnosti** – Představte si, že vejdete na večírek, kde má každý úplně jiné superschopnosti a způsoby řešení problémů. Takový je svět programovacích jazyků a jejich poznávání si zamilujete!
+- **Základní stavební kameny digitálních kouzel** – Představte si je jako tu nejlepší kreativní stavebnici LEGO. Jakmile pochopíte, jak tyto dílky do sebe zapadají, zjistíte, že můžete postavit doslova cokoli, co si vaše představivost vysní
+- **Profesionální nástroje, se kterými si budete připadat, jako byste právě dostali čarodějnickou hůlku** – Nepřeháním – díky těmto nástrojům si opravdu budete připadat, jako byste měli superschopnosti, a to nejlepší? Používají je i profesionálové!
 
-> 💡 **Tip**: Nezkoušej si dnes všechno pamatovat! Teď chci, abys cítil to nadšení z možností, které to přináší. Podrobnosti se ti přirozeně usadí, když si to spolu vyzkoušíme – takhle se skutečně učíme!
+> 💡 **Tohle je důležité**: Ani vás nenapadne snažit se dnes všechno zapamatovat! Teď chci jen, abyste pocítili to nadšení z toho, co všechno je možné. Podrobnosti vám přirozeně utkvějí, až budeme společně procvičovat – takhle se člověk doopravdy učí!
 
-> Tuto lekci najdeš také na [Microsoft Learn](https://learn.microsoft.com/en-us/learn/modules/web-development-101/introduction-programming/?WT.mc_id=academic-77807-sagibbon)!
+> Tuto lekci můžete absolvovat na [Microsoft Learn](https://learn.microsoft.com/en-us/learn/modules/web-development-101/introduction-programming/?WT.mc_id=academic-77807-sagibbon)!
 
-## Co přesně *je* programování?
+## Takže co přesně *je* programování?
 
-Dobře, pojďme se vrhnout na otázku za milion dolarů: co vlastně programování je?
+Dobře, pojďme se pustit do otázky za milion: co programování vlastně je?
 
-Dám ti příběh, který mi úplně změnil pohled na věc. Minulý týden jsem se snažil vysvětlit mámě, jak používat náš nový chytrý dálkový ovladač. Přistihl jsem se, jak říkám věci jako „Stiskni červené tlačítko, ale ne to velké červené, to malé vlevo... ne, tvá druhá levá... dobře, a teď to drž dvě vteřiny, ne jednu, ne tři...“ Zní to povědomě? 😅
+Povím vám příběh, který úplně změnil můj pohled na tuhle věc. Minulý týden jsem se snažil vysvětlit mámě, jak používat dálkový ovladač k naší nové chytré televizi. Přistihl jsem se, jak říkám věci jako „Stiskni červené tlačítko, ale ne to velké červené tlačítko, to malé červené vlevo... ne, tvoje druhé levé... dobře, teď ho podrž dvě sekundy, ne jednu, ne tři...“ Povídá vám to něco? 😅
 
-To je programování! Je to umění dávat velmi detailní a přesné pokyny něčemu, co je velmi silné, ale potřebuje všechno dokonale vysvětlit. Akorát místo toho, že to vysvětluješ mamce (která se může zeptat „které červené tlačítko?!“), to vysvětluješ počítači (který přesně dělá to, co mu řekneš, i když jsi to myslel jinak).
+Tohle je programování! Je to umění dávat neuvěřitelně podrobné pokyny krok za krokem něčemu, co je velmi výkonné, ale potřebuje mít všechno přesně vysvětlené. Jenže místo toho, abyste vysvětlovali něco mámě (která se může zeptat „které červené tlačítko?!“), vysvětlujete to počítači (který prostě udělá přesně to, co řeknete, i když jste tím mysleli něco trochu jiného).
 
-Co mě úplně ohromilo na začátku: počítače jsou ve své podstatě poměrně jednoduché. Rozumějí jen dvěma věcem – 1 a 0, což je vlastně „ano“ a „ne“ nebo „zapnuto“ a „vypnuto“. To je vše! Ale tady začíná ta magie – nemusíme mluvit v 1 a 0 jako v Matrixu. Přicházejí na pomoc **programovací jazyky**. Jsou jako nejlepší překladatel na světě, který vezme tvoje běžné lidské myšlenky a převede je do počítačového jazyka.
+Tohle mě při prvním setkání s programováním naprosto ohromilo: počítače jsou ve své podstatě vlastně docela jednoduché. Doslova rozumějí jen dvěma věcem – 1 a 0, což v podstatě znamená „ano“ a „ne“ nebo „zapnuto“ a „vypnuto“. A to je všechno! Ale tady začíná kouzlo – nemusíme mluvit v jedničkách a nulách jako v Matrixu. Na pomoc přicházejí **programovací jazyky**. Jsou jako ten nejlepší překladatel na světě, který vezme vaše naprosto běžné lidské myšlenky a převede je do jazyka počítače.
 
-A to, co mi stále dává husí kůži každé ráno, když se probudím: úplně *všechno* digitální ve tvém životě začalo někým úplně jako ty, pravděpodobně v pyžamu s šálkem kávy, jak píše kód na svém laptopu. Ten Instagram filtr, který tě dělá dokonalým? Někdo to zakódoval. Doporučení, které tě přivedlo k tvé nové oblíbené písni? Vývojář vytvořil ten algoritmus. Aplikace, která pomáhá rozdělit účet za večeři s přáteli? Jo, někdo si řekl „tohle otravuje, asi to opravím“ a pak... to udělal!
+A tohle mi každé ráno po probuzení pořád vhání mráz po zádech: doslova *všechno* digitální ve vašem životě začalo tím, že někdo úplně jako vy, nejspíš v pyžamu s hrnkem kávy, psal kód na svém notebooku. Ten instagramový filtr, díky kterému vypadáte bezchybně? Někdo ho naprogramoval. Doporučení, které vás přivedlo k vaší nové oblíbené písničce? Algoritmus vytvořil vývojář. Aplikace, která vám pomáhá rozdělit účet za večeři mezi přátele? Přesně tak, někdo si řekl: „Tohle je otravné, určitě bych to mohl vyřešit,“ a pak... to vyřešil!
 
-Když se naučíš programovat, neosvojuješ si jen novou dovednost – stáváš se součástí úžasné komunity řešitelů problémů, kteří tráví dny přemýšlením: „Co kdybych mohl vytvořit něco, co někomu vylepší den jen o kousek?“ Upřímně, existuje něco lepšího?
+Když se naučíte programovat, nezískáte jen novou dovednost – stanete se součástí této úžasné komunity lidí, kteří řeší problémy a tráví dny přemýšlením: „Co kdybych dokázal vytvořit něco, co někomu alespoň trochu zlepší den?“ Upřímně, může být něco úžasnějšího?
 
-✅ **Hledání zajímavosti**: Tady je super věc, kterou si můžeš vyhledat, až budeš mít chvilku – kdo podle tebe byl první počítačový programátor na světě? Dám ti nápovědu: možná to není ten, koho čekáš! Příběh této osoby je fascinující a ukazuje, že programování vždy bylo o kreativním řešení problémů a nepřemýšlení v zaběhnutých kolejích.
+✅ **Pátrání po zajímavostech**: Tady je něco opravdu zajímavého, co si můžete vyhledat, až budete mít chvilku – kdo podle vás byl první počítačový programátor na světě? Napovím vám: možná to není ten, koho čekáte! Příběh této osoby je naprosto fascinující a ukazuje, že programování vždycky spočívalo v kreativním řešení problémů a přemýšlení mimo zaběhnuté koleje.
 
-### 🧠 **Čas na kontrolu: Jak se cítíš?**
+### 🧠 **Čas na zamyšlení: Jak se cítíte?**
 
-**Chvilku se zamysli:**
-- Dává ti teď smysl představa „dávání pokynů počítačům“?
-- Dokážeš si představit každodenní úkol, který bys chtěl automatizovat pomocí programování?
-- Jaké otázky se ti honí hlavou ohledně celého toho programování?
+**Zamyslete se na chvíli:**
+- Dává vám teď smysl představa „dávat pokyny počítačům“?
+- Napadá vás nějaký každodenní úkol, který byste chtěli pomocí programování automatizovat?
+- Jaké otázky vám vyvstávají v hlavě, když přemýšlíte o tomhle programování?
 
-> **Pamatuj**: Je zcela normální, že některé koncepty jsou teď trochu nejasné. Učit se programovat je jako naučit se nový jazyk – mozek potřebuje čas na vybudování těch neuronových spojení. Děláš to skvěle!
+> **Pamatujte**: Je naprosto normální, pokud vám některé pojmy teď připadají nejasné. Učit se programovat je jako učit se nový jazyk – vašemu mozku chvíli trvá, než si vytvoří nová nervová spojení. Jde vám to skvěle!
 
-## Programovací jazyky jsou jako různé příchutě magie
+## Programovací jazyky jsou jako různé druhy kouzel
 
-Dobře, bude to znít divně, ale drž se mě – programovací jazyky jsou hodně jako různé druhy hudby. Představ si: jazz, který je hladký a improvizační, rock, který je silný a přímočarý, klasická hudba elegantní a strukturovaná a hip-hop kreativní a expresivní. Každý styl má svoji atmosféru, svoji komunitu vášnivých fanoušků a každý je perfektní pro jiné nálady a příležitosti.
+Dobře, bude to znít divně, ale vydržte se mnou – programovací jazyky se hodně podobají různým druhům hudby. Zamyslete se nad tím: máme jazz, který je plynulý a založený na improvizaci, rock, který je energický a přímočarý, klasickou hudbu, která je elegantní a strukturovaná, a hip-hop, který je kreativní a expresivní. Každý styl má svou vlastní atmosféru, svou komunitu nadšených fanoušků a každý se hodí pro jiné nálady a příležitosti.
 
-Programovací jazyky fungují úplně stejně! Nepoužil bys stejný jazyk pro tvorbu zábavné mobilní hry jako na zpracování obrovského množství klimatických dat, stejně jako bys nehrál death metal na hodině jógy (no, většinou ne! 😄).
+Programovací jazyky fungují úplně stejně! Nepoužili byste stejný jazyk k vytvoření zábavné mobilní hry jako ke zpracování obrovského množství klimatických dat, stejně jako byste nepouštěli na lekci jógy death metal (tedy alespoň na většině lekcí jógy! 😄).
 
-Ale co mi pokaždé vyrazí dech: tyto jazyky jsou jako mít vedle sebe toho nejtrpělivějšího, brilantního tlumočníka na světě. Můžeš vyjádřit své nápady způsobem, který je přirozený tvému lidskému mozku, a on uloží všechnu tu neuvěřitelně složitou práci překladu do 1 a 0, které počítače skutečně rozumí. Je to jako mít přítele, který plynule mluví oběma jazyky „lidská kreativita“ i „počítačová logika“ – nikdy se neunaví, nepotřebuje kávové pauzy a nikdy tě nesoudí, když se zeptáš na totéž dvakrát!
+Ale tohle mi pokaždé, když o tom přemýšlím, naprosto vyrazí dech: tyto jazyky jsou jako mít po boku toho nejtrpělivějšího a nejskvělejšího tlumočníka na světě. Můžete vyjádřit své nápady způsobem, který je vašemu lidskému mozku přirozený, a ony se postarají o všechnu nesmírně složitou práci s překladem do jedniček a nul, kterými počítače skutečně mluví. Je to jako mít kamaráda, který dokonale ovládá „lidskou tvořivost“ i „počítačovou logiku“ – nikdy se neunaví, nepotřebuje přestávku na kávu a nikdy vás neodsuzuje za to, že se dvakrát zeptáte na totéž!
 
-### Populární programovací jazyky a jejich použití
+### Oblíbené programovací jazyky a jejich využití
 
 ```mermaid
 mindmap
-  root((Programovací jazyky))
-    Webový vývoj
+  root((Programming Languages))
+    Web Development
       JavaScript
-        Frontendová magie
-        Interaktivní webové stránky
+        Frontend Magic
+        Interactive Websites
       TypeScript
-        JavaScript + typy
-        Podnikové aplikace
-    Data a AI
+        JavaScript + Types
+        Enterprise Apps
+    Data & AI
       Python
         Data Science
-        Strojové učení
-        Automatizace
+        Machine Learning
+        Automation
       R
-        Statistika
-        Výzkum
-    Mobilní aplikace
+        Statistics
+        Research
+    Mobile Apps
       Java
         Android
-        Podnikové
+        Enterprise
       Swift
         iOS
-        Ekosystém Applu
+        Apple Ecosystem
       Kotlin
-        Moderní Android
-        Víceplatformní
-    Systémy a výkon
+        Modern Android
+        Cross-platform
+    Systems & Performance
       C++
-        Hry
-        Kritické pro výkon
+        Games
+        Performance Critical
       Rust
-        Bezpečnost paměti
-        Systémové programování
+        Memory Safety
+        System Programming
       Go
-        Cloudové služby
-        Škálovatelný backend
+        Cloud Services
+        Scalable Backend
 ```
-| Jazyk | Vhodné pro | Proč je populární |
+
+| Jazyk | Nejvhodnější pro | Proč je oblíbený |
 |----------|----------|------------------|
-| **JavaScript** | Webový vývoj, uživatelská rozhraní | Běží v prohlížečích a pohání interaktivní weby |
-| **Python** | Data science, automatizace, AI | Snadné čtení a učení, silné knihovny |
-| **Java** | Podnikové aplikace, Android aplikace | Nezávislý na platformě, robustní pro velké systémy |
-| **C#** | Windows aplikace, vývoj her | Silná podpora Microsoft ekosystému |
-| **Go** | Cloudové služby, backend systémy | Rychlý, jednoduchý, navržený pro moderní výpočty |
+| **JavaScript** | Vývoj webu, uživatelská rozhraní | Běží v prohlížečích a pohání interaktivní webové stránky |
+| **Python** | Datová věda, automatizace, umělá inteligence | Snadno se čte a učí, výkonné knihovny |
+| **Java** | Podnikové aplikace, aplikace pro Android | Nezávislá na platformě, spolehlivá pro rozsáhlé systémy |
+| **C#** | Aplikace pro Windows, vývoj her | Silná podpora ekosystému Microsoftu |
+| **Go** | Cloudové služby, backendové systémy | Rychlý, jednoduchý, navržený pro moderní výpočetní techniku |
 
-### Jazyky vyšší a nižší úrovně
+### Jazyky vysoké a nízké úrovně
 
-Dobře, tahle myšlenka mi fakt rozbila mozek, když jsem začínal, takže ti předám přirovnání, které mi konečně všechno vysvětlilo – a doufám, že ti pomůže taky!
+Dobře, tohle byl upřímně ten pojem, ze kterého se mi při prvním učení málem zamotal mozek, a tak se s vámi podělím o přirovnání, díky kterému mi to konečně došlo – a opravdu doufám, že pomůže i vám!
 
-Představ si, že jsi v cizí zemi, kde neumíš jazyk, a zoufale potřebuješ najít nejbližší záchod (to jsme všichni zažili, že? 😅):
+Představte si, že jste v zemi, jejíž jazykem nemluvíte, a zoufale potřebujete najít nejbližší toaletu (všichni jsme to zažili, že? 😅):
 
-- **Programování nízké úrovně** je jako umět místní dialekt tak dobře, že můžeš mluvit s babičkou prodávající ovoce u rohu, používat kulturní odkazy, místní slang a vtipy, které rozumí jen ten, kdo tam vyrostl. Super působivé a neuvěřitelně efektivní... když jsi plynulý! Ale docela zmatek, když jen hledáš záchod.
+- **Programování na nízké úrovni** je jako naučit se místní nářečí tak dobře, že si můžete povídat s babičkou, která na rohu prodává ovoce, a používat při tom kulturní narážky, místní slang a interní vtípky, kterým rozumí jen někdo, kdo tam vyrostl. Je to působivé a nesmírně efektivní... pokud tím jazykem náhodou plynně mluvíte! Ale když se jen snažíte najít toaletu, může to být pěkně zdrcující.
 
-- **Programování vysoké úrovně** je jako mít toho skvělého místního kamaráda, který tě prostě chápe. Můžeš říct obyčejnou angličtinou „Opravdu potřebuji najít toaletu“ a on zařídí veškerý kulturní překlad a řekne ti to způsobem, kterému rozumí i tvůj ne-místní mozek.
+- **Programování na vysoké úrovni** je jako mít úžasného místního kamaráda, který vám prostě rozumí. Můžete jednoduše říct „Potřebuju najít toaletu“ a on se postará o všechny kulturní souvislosti a poradí vám tak, aby to vašemu mozku, který tu není doma, dávalo dokonalý smysl.
 
-V programovacích termínech:
-- **Jazyky nízké úrovně** (jako Assembly nebo C) ti umožňují vykonat opravdu detaily rozhovoru s fyzickým hardwarem počítače, ale musíš myslet jako stroj, což je... no, řekněme, že je to pořádná mentální změna!
-- **Jazyky vysoké úrovně** (jako JavaScript, Python nebo C#) ti dovolí myslet jako člověk, zatímco ony za scénou ovládají všechno „strojové“ řeči. Navíc mají neuvěřitelně vstřícné komunity plné lidí, kteří si pamatují, jaké to bylo být nováčkem a opravdu chtějí pomoci!
+V programování to znamená:
+- **Jazyky nízké úrovně** (jako Assembly nebo C) vám umožňují vést nesmírně podrobné rozhovory se skutečným hardwarem počítače, ale musíte přemýšlet jako stroj, což je... no, řekněme, že to vyžaduje dost velkou změnu způsobu uvažování!
+- **Jazyky vysoké úrovně** (jako JavaScript, Python nebo C#) vám umožňují přemýšlet jako člověk a zároveň na pozadí zajišťují veškerou komunikaci se strojem. Navíc mají neuvěřitelně vstřícné komunity plné lidí, kteří si pamatují, jaké to bylo, když byli nováčky, a opravdu vám chtějí pomoct!
 
-Uhodni, které ti doporučím začít? 😉 Jazyky vysoké úrovně jsou jako pomocná kolečka na kole, která vlastně nikdy nechceš sundat, protože dělají celý zážitek mnohem příjemnějším!
+Hádejte, které vám doporučím na začátek? 😉 Jazyky vysoké úrovně jsou jako pomocná kolečka, která vlastně nikdy nebudete chtít sundat, protože díky nim je celý zážitek mnohem příjemnější!
 
 ```mermaid
 flowchart TB
-    A["👤 Lidská myšlenka:<br/>'Chci spočítat Fibonacciho čísla'"] --> B{Vyber úroveň jazyka}
+    A["👤 Human Thought:<br/>'I want to calculate Fibonacci numbers'"] --> B{Choose Language Level}
     
-    B -->|Vysoká úroveň| C["🌟 JavaScript/Python<br/>Snadné čtení a psaní"]
-    B -->|Nízká úroveň| D["⚙️ Assembly/C<br/>Přímá kontrola hardwaru"]
+    B -->|High-Level| C["🌟 JavaScript/Python<br/>Easy to read and write"]
+    B -->|Low-Level| D["⚙️ Assembly/C<br/>Direct hardware control"]
     
-    C --> E["📝 Napiš: fibonacci(10)"]
-    D --> F["📝 Napiš: mov r0,#00<br/>sub r0,r0,#01"]
+    C --> E["📝 Write: fibonacci(10)"]
+    D --> F["📝 Write: mov r0,#00<br/>sub r0,r0,#01"]
     
-    E --> G["🤖 Porozumění počítače:<br/>Překladač řeší složitost"]
+    E --> G["🤖 Computer Understanding:<br/>Translator handles complexity"]
     F --> G
     
-    G --> H["💻 Stejný výsledek:<br/>0, 1, 1, 2, 3, 5, 8, 13..."]
+    G --> H["💻 Same Result:<br/>0, 1, 1, 2, 3, 5, 8, 13..."]
     
     style C fill:#e1f5fe
     style D fill:#fff3e0
     style H fill:#e8f5e8
 ```
-### Ukážu ti, proč jsou jazyky vyšší úrovně tak přátelské
 
-Dobře, ukážu ti něco, co dokonale ilustruje, proč jsem si zamiloval jazyky vyšší úrovně, ale nejdřív mi něco slíbij. Když uvidíš první ukázku kódu, nezpanikař! Má působit zastrašujícím dojmem. To je přesně to, co chci ukázat!
+### Ukážu vám, proč jsou jazyky vysoké úrovně mnohem přívětivější
 
-Podíváme se na stejný úkol napsaný ve dvou naprosto odlišných stylech. Oba vytvoří takzvanou Fibonacciho posloupnost – je to krásný matematický vzor, kde je každé číslo součtem dvou předchozích: 0, 1, 1, 2, 3, 5, 8, 13... (Zajímavost: tento vzor najdeš doslova všude v přírodě – spirály semen slunečnice, vzory šišek, dokonce i ve formování galaxií!)
+Dobře, teď vám ukážu něco, co dokonale vysvětluje, proč jsem si zamiloval jazyky vysoké úrovně, ale nejdřív – potřebuju, abyste mi něco slíbili. Až uvidíte první ukázku kódu, nepanikařte! Má vypadat děsivě. Právě o to mi jde!
 
-Připraven vidět rozdíl? Jdeme na to!
+Podíváme se na úplně stejný úkol zapsaný dvěma naprosto odlišnými způsoby. V obou případech vznikne takzvaná Fibonacciho posloupnost – krásný matematický vzorec, v němž je každé číslo součtem dvou předchozích: 0, 1, 1, 2, 3, 5, 8, 13... (Zajímavost: tento vzorec najdete doslova všude v přírodě – ve spirálách semínek slunečnice, vzorech šišek, a dokonce i ve způsobu, jakým vznikají galaxie!)
 
-**Jazyk vyšší úrovně (JavaScript) – přívětivý pro člověka:**
+Připraveni vidět ten rozdíl? Jdeme na to!
+
+**Jazyk vysoké úrovně (JavaScript) – srozumitelný pro lidi:**
 
 ```javascript
-// Krok 1: Základní nastavení Fibonacciho posloupnosti
+// Step 1: Basic Fibonacci setup
 const fibonacciCount = 10;
 let current = 0;
 let next = 1;
@@ -183,32 +186,32 @@ let next = 1;
 console.log('Fibonacci sequence:');
 ```
 
-**Co tenhle kód dělá:**
-- **Definuje** konstantu, která určuje, kolik Fibonacciho čísel chceme vygenerovat
-- **Inicializuje** dvě proměnné pro sledování aktuálního a následujícího čísla v posloupnosti
-- **Nastavuje** počáteční hodnoty (0 a 1), které definují Fibonacciho vzor
-- **Zobrazuje** hlavičkovou zprávu k identifikaci výstupu
+**Co tento kód dělá:**
+- **Deklaruje** konstantu určující, kolik Fibonacciho čísel chceme vygenerovat
+- **Inicializuje** dvě proměnné, které sledují aktuální a následující číslo v posloupnosti
+- **Nastaví** počáteční hodnoty (0 a 1), které určují Fibonacciho vzorec
+- **Zobrazí** záhlaví označující náš výstup
 
 ```javascript
-// Krok 2: Vygenerujte sekvenci pomocí smyčky
+// Step 2: Generate the sequence with a loop
 for (let i = 0; i < fibonacciCount; i++) {
   console.log(`Position ${i + 1}: ${current}`);
   
-  // Vypočítejte další číslo v sekvenci
+  // Calculate next number in sequence
   const sum = current + next;
   current = next;
   next = sum;
 }
 ```
 
-**Co se tu děje podrobně:**
-- **Prochází** každý index v posloupnosti pomocí cyklu `for`
-- **Zobrazuje** každé číslo s jeho pozicí pomocí formátování template literálu
-- **Vypočítává** další Fibonacciho číslo sečtením aktuálního a následujícího
-- **Aktualizuje** sledovací proměnné pro další iteraci
+**Co se tu děje:**
+- **Prochází** jednotlivé pozice v posloupnosti pomocí cyklu `for`
+- **Zobrazuje** každé číslo spolu s jeho pozicí pomocí formátování šablonového literálu
+- **Vypočítá** další Fibonacciho číslo sečtením aktuální a následující hodnoty
+- **Aktualizuje** sledované proměnné a přejde k další iteraci
 
 ```javascript
-// Krok 3: Moderní funkcionální přístup
+// Step 3: Modern functional approach
 const generateFibonacci = (count) => {
   const sequence = [0, 1];
   
@@ -219,18 +222,18 @@ const generateFibonacci = (count) => {
   return sequence;
 };
 
-// Příklad použití
+// Usage example
 const fibSequence = generateFibonacci(10);
 console.log(fibSequence);
 ```
 
-**Výše jsme:**
-- **Vytvořili** znovu použitelnou funkci pomocí moderní syntaxe arrow function
-- **Postavili** pole, které uchovává celou posloupnost místo postupného zobrazování
-- **Použili** indexování pole pro výpočet nového čísla z předchozích hodnot
-- **Vrátili** celou posloupnost pro flexibilní použití v programu
+**Ve výše uvedeném kódu jsme:**
+- **Vytvořili** znovupoužitelnou funkci pomocí moderní syntaxe šipkových funkcí
+- **Sestavili** pole, do kterého ukládáme celou posloupnost, místo abychom čísla zobrazovali jedno po druhém
+- **Použili** indexování pole k výpočtu každého nového čísla z předchozích hodnot
+- **Vrátili** celou posloupnost, abychom ji mohli flexibilně použít v dalších částech programu
 
-**Jazyk nižší úrovně (ARM Assembly) – přívětivý pro počítač:**
+**Jazyk nízké úrovně (ARM Assembly) – srozumitelný pro počítač:**
 
 ```assembly
  area ascen,code,readonly
@@ -257,77 +260,77 @@ back add r0,r1
  end
 ```
 
-Všimni si, jak verze v JavaScriptu čte téměř jako instrukce v angličtině, zatímco verze v Assembly používá kryptické příkazy, které přímo ovládají procesor počítače. Obě verze splní stejný úkol, ale jazyk vyšší úrovně je mnohem snazší na pochopení, psaní a údržbu pro lidi.
+Všimněte si, že verze v JavaScriptu se čte téměř jako pokyny v češtině, zatímco verze v Assembly používá záhadné příkazy, které přímo ovládají procesor počítače. Obě plní naprosto stejný úkol, ale jazyku vysoké úrovně lidé mnohem snáze rozumějí, píšou v něm i udržují ho.
 
-**Klíčové rozdíly, které si všimneš:**
-- **Čitelnost**: JavaScript používá popisné názvy jako `fibonacciCount`, zatímco Assembly používá kryptické štítky jako `r0`, `r1`
-- **Komentáře**: Vyšší programovací jazyky podporují vysvětlující komentáře, které činí kód samodokumentujícím
-- **Struktura**: Logický tok JavaScriptu odpovídá tomu, jak lidé krok za krokem uvažují o problémech
-- **Údržba**: Aktualizace verze JavaScriptu pro různé požadavky je jednoduchá a jasná
+**Klíčové rozdíly, kterých si všimnete:**
+- **Čitelnost**: JavaScript používá výstižné názvy jako `fibonacciCount`, zatímco Assembly používá záhadná označení jako `r0`, `r1`
+- **Komentáře**: Jazyky vysoké úrovně podporují vysvětlující komentáře, díky kterým je kód samopopisný
+- **Struktura**: Logický postup JavaScriptu odpovídá tomu, jak lidé přemýšlejí o problémech krok za krokem
+- **Údržba**: Úprava verze v JavaScriptu pro různé požadavky je přímočará a přehledná
 
-✅ **O Fibonacciho posloupnosti**: Tento naprosto nádherný číselný vzor (kde každé číslo je součtem dvou předešlých: 0, 1, 1, 2, 3, 5, 8...) se objevuje doslova *všude* v přírodě! Najdete ho ve spirálách slunečnic, vzorech šišek, v zakřivení mušlí nautilů a dokonce i na tom, jak rostou větve stromů. Je to opravdu ohromující, jak nám matematika a kód mohou pomoci pochopit a znovu vytvořit vzory, které příroda používá k tvorbě krásy!
+✅ **O Fibonacciho posloupnosti**: Tato naprosto úžasná číselná posloupnost (v níž se každé číslo rovná součtu dvou předchozích: 0, 1, 1, 2, 3, 5, 8...) se v přírodě objevuje doslova *všude* kolem nás! Najdete ji ve spirálách slunečnic, ve vzorech šišek, v zakřivení schránek loděnek, a dokonce i v růstu větví stromů. Je fascinující, jak nám matematika a kód pomáhají pochopit a napodobit vzory, kterými příroda vytváří krásu!
 
 
-## Stavební kameny, které vytvářejí kouzlo
+## Stavební kameny, které umožňují kouzlit
 
-Dobře, teď když už jste viděli, jak programovací jazyky vypadají v praxi, pojďme rozebrat základní části, které tvoří doslova každý napsaný program. Představte si je jako základní ingredience vašeho oblíbeného receptu – jakmile pochopíte, co každá dělá, budete schopni číst a psát kód téměř v libovolném jazyce!
+Teď, když jste viděli programovací jazyky v akci, rozeberme základní prvky, ze kterých se skládá doslova každý napsaný program. Berte je jako základní ingredience svého oblíbeného receptu – jakmile pochopíte, co jednotlivé prvky dělají, budete umět číst a psát kód téměř v jakémkoli jazyce!
 
-Je to něco jako naučit se gramatiku programování. Pamatujete si, jak jste se ve škole učili o podstatných jménech, slovesech a jak skládat věty? Programování má svoji vlastní gramatiku a upřímně, je mnohem logičtější a shovívavější než anglická gramatika! 😄
+Je to trochu jako učit se gramatiku programování. Vzpomenete si, jak jste se ve škole učili o podstatných jménech, slovesech a skládání vět? Programování má svou vlastní gramatiku a upřímně, je mnohem logičtější a shovívavější než gramatika angličtiny! 😄
 
-### Příkazy: Krok za krokem instrukce
+### Příkazy: Instrukce krok za krokem
 
-Začněme s **příkazy** – ty jsou jako jednotlivé věty v rozhovoru s počítačem. Každý příkaz říká počítači, aby udělal jednu konkrétní věc, něco jako dát pokyny: „Zahni tady doleva,“ „Stůj na červené,“ „Zaparkuj na tom místě.“
+Začněme **příkazy** – ty jsou jako jednotlivé věty v rozhovoru s počítačem. Každý příkaz říká počítači, aby udělal jednu konkrétní věc, podobně jako když někomu ukazujete cestu: „Tady zahněte doleva“, „Zastavte na červenou“, „Zaparkujte na tom místě.“
 
-Co mám na příkazech rád, je jejich čitelnost. Podívejte:
+Na příkazech se mi líbí, jak bývají čitelné. Podívejte se:
 
 ```javascript
-// Základní příkazy, které vykonávají jednotlivé akce
+// Basic statements that perform single actions
 const userName = "Alex";                    
 console.log("Hello, world!");              
 const sum = 5 + 3;                         
 ```
 
-**Tento kód dělá:**
-- **Deklaruje** konstantní proměnnou pro uložení jména uživatele
-- **Zobrazí** uvítací zprávu v konzoli
+**Co tento kód dělá:**
+- **Deklaruje** konstantu pro uložení jména uživatele
+- **Vypíše** pozdrav do konzole
 - **Vypočítá** a uloží výsledek matematické operace
 
 ```javascript
-// Příkazy, které komunikují s webovými stránkami
+// Statements that interact with web pages
 document.title = "My Awesome Website";      
 document.body.style.backgroundColor = "lightblue";
 ```
 
-**Krok za krokem se děje toto:**
-- **Upraví** název webové stránky, který se zobrazuje v záložce prohlížeče
+**Co se děje krok za krokem:**
+- **Upraví** titulek webové stránky zobrazený na kartě prohlížeče
 - **Změní** barvu pozadí celého těla stránky
 
 ### Proměnné: Paměťový systém vašeho programu
 
-Dobře, **proměnné** jsou upřímně jeden z mých nejoblíbenějších pojmů na výuku, protože jsou velmi podobné věcem, které každý den používáte!
+Dobře, **proměnné** jsou upřímně jedním z mých nejoblíbenějších témat, protože se tolik podobají věcem, které každý den používáte!
 
-Přemýšlejte o seznamu kontaktů ve vašem telefonu. Neznáte všechny telefonní čísla nazpaměť – místo toho uložíte „Mámu“, „Nejlepšího kamaráda“ nebo „Pizzerii, která rozváží do 2 ráno“ a telefon si pamatuje skutečná čísla. Proměnné fungují úplně stejně! Jsou to označené kontejnery, kde může program uložit informace a později je podle názvu, který dává smysl, vyvolat.
+Zamyslete se na chvíli nad seznamem kontaktů ve svém telefonu. Nepamatujete si telefonní čísla všech lidí – místo toho si uložíte „Máma“, „Nejlepší kamarád“ nebo „Pizzerie s rozvozem do dvou ráno“ a skutečná čísla necháte na telefonu. Proměnné fungují úplně stejně! Jsou jako označené schránky, do kterých si program může uložit informace a později je vyhledat pomocí smysluplného názvu.
 
-Co je na tom nejvíc cool: proměnné se mohou během běhu programu měnit (odtud název „proměnná“ – chápete, co tím chtěli říct?). Stejně jako můžete aktualizovat kontakt na pizzerii, když objevíte ještě lepší místo, mohou být proměnné aktualizovány během toho, co se program učí nové informace nebo když se mění situace!
+A to nejlepší: proměnné se mohou za běhu programu měnit (proto se jim říká „proměnné“). Stejně jako můžete změnit kontakt na pizzerii, když objevíte ještě lepší, lze proměnné aktualizovat, když program získá nové informace nebo se změní okolnosti!
 
-Ukážu vám, jak to může být krásně jednoduché:
+Ukážu vám, jak krásně jednoduché to může být:
 
 ```javascript
-// Krok 1: Vytváření základních proměnných
+// Step 1: Creating basic variables
 const siteName = "Weather Dashboard";        
 let currentWeather = "sunny";               
 let temperature = 75;                       
 let isRaining = false;                      
 ```
 
-**Co je potřeba pochopit:**
-- **Ukládat** neměnné hodnoty v `const` proměnných (např. název stránky)
-- **Používat** `let` pro hodnoty, které se mohou měnit během programu
-- **Přiřazovat** různé datové typy: řetězce (text), čísla, booleany (true/false)
-- **Volit** popisné názvy, které vysvětlují, co každá proměnná obsahuje
+**Jak těmto konceptům rozumět:**
+- **Ukládejte** neměnné hodnoty do `const` proměnných (například název webu)
+- **Používejte** `let` pro hodnoty, které se mohou během programu měnit
+- **Přiřazujte** různé datové typy: řetězce (text), čísla a logické hodnoty (pravda/nepravda)
+- **Volte** výstižné názvy, které vysvětlují, co jednotlivé proměnné obsahují
 
 ```javascript
-// Krok 2: Práce s objekty pro seskupení souvisejících dat
+// Step 2: Working with objects to group related data
 const weatherData = {                       
   location: "San Francisco",
   humidity: 65,
@@ -335,50 +338,50 @@ const weatherData = {
 };
 ```
 
-**V příkladu jsme:**
+**Ve výše uvedeném příkladu jsme:**
 - **Vytvořili** objekt pro seskupení souvisejících informací o počasí
-- **Uspořádali** více dat pod jedním názvem proměnné
-- **Použili** páry klíč-hodnota, aby bylo jasné, co každá informace znamená
+- **Uspořádali** několik údajů pod jeden název proměnné
+- **Použili** dvojice klíč–hodnota k přehlednému označení každého údaje
 
 ```javascript
-// Krok 3: Používání a aktualizace proměnných
+// Step 3: Using and updating variables
 console.log(`${siteName}: Today is ${currentWeather} and ${temperature}°F`);
 console.log(`Wind speed: ${weatherData.windSpeed} mph`);
 
-// Aktualizace proměnných, které se mohou měnit
+// Updating changeable variables
 currentWeather = "cloudy";                  
 temperature = 68;                          
 ```
 
-**Pojďme si rozebrat jednotlivé části:**
-- **Zobrazujeme** informace pomocí šablonových literálů se syntaxí `${}`
-- **Přistupujeme** k vlastnostem objektu pomocí tečkové notace (`weatherData.windSpeed`)
-- **Aktualizujeme** proměnné deklarované s `let` tak, aby odrážely měnící se podmínky
-- **Kombinujeme** více proměnných pro vytvoření smysluplných zpráv
+**Pojďme pochopit jednotlivé části:**
+- **Zobrazujte** informace pomocí šablonových řetězců se syntaxí `${}` pro vkládání hodnot
+- **Přistupujte** k vlastnostem objektu pomocí tečkové notace (`weatherData.windSpeed`)
+- **Aktualizujte** proměnné deklarované pomocí `let` podle měnících se podmínek
+- **Kombinujte** více proměnných a vytvářejte smysluplné zprávy
 
 ```javascript
-// Krok 4: Moderní destrukturalizace pro čistší kód
+// Step 4: Modern destructuring for cleaner code
 const { location, humidity } = weatherData; 
 console.log(`${location} humidity: ${humidity}%`);
 ```
 
-**Co je dobré vědět:**
-- **Vytahovat** specifické vlastnosti z objektů pomocí destrukturalizace
-- **Vytvářet** nové proměnné automaticky se stejnými názvy jako klíče objektu
-- **Zjednodušovat** kód vyhnutím se opakované tečkové notaci
+**Co potřebujete vědět:**
+- **Získávejte** konkrétní vlastnosti z objektů pomocí destrukturalizačního přiřazení
+- **Vytvářejte** automaticky nové proměnné se stejnými názvy, jaké mají klíče objektu
+- **Zjednodušujte** kód tím, že se vyhnete opakované tečkové notaci
 
-### Řízení toku: Učit váš program přemýšlet
+### Řízení toku programu: Naučte svůj program přemýšlet
 
-Dobře, teď to je místo, kde programování začíná být naprosto ohromující! **Řízení toku** je v podstatě učit program, jak dělat chytrá rozhodnutí, přesně jako děláte vy každý den bez přemýšlení.
+A tady začíná být programování opravdu fascinující! **Řízení toku programu** v podstatě znamená naučit program dělat chytrá rozhodnutí, přesně jako je každý den děláte vy, aniž byste o tom přemýšleli.
 
-Představte si to takto: dnes ráno jste pravděpodobně mysleli „Jestli prší, vezmu si deštník. Je-li zima, obleču si bundu. Pokud jdu pozdě, přeskočím snídani a vezmu si kafe cestou.“ Váš mozek automaticky následuje tuto logiku pokud-pak desítkykrát za den!
+Představte si tohle: dnes ráno vám možná hlavou proběhlo něco jako „Jestli prší, vezmu si deštník. Jestli je zima, obléknu si bundu. Jestli mám zpoždění, vynechám snídani a koupím si kávu cestou.“ Váš mozek se touto logikou typu pokud–pak přirozeně řídí mnohokrát denně!
 
-To je přesně to, co dělá programy chytřejšími a živějšími, místo aby jen bezmyšlenkovitě následovaly nudný předvídatelný skript. Mohou skutečně zhodnotit situaci, posoudit, co se děje, a adekvátně reagovat. Je to jako dát programu mozek, který se dokáže přizpůsobit a činit rozhodnutí!
+Právě díky tomu působí programy inteligentně a živě, místo aby jen následovaly nudný předvídatelný scénář. Dokážou se podívat na situaci, vyhodnotit, co se děje, a vhodně reagovat. Je to, jako byste programu dali mozek schopný přizpůsobovat se a rozhodovat!
 
-Chcete vidět, jak to skvěle funguje? Tady to máte:
+Chcete vidět, jak krásně to funguje? Ukážu vám to:
 
 ```javascript
-// Krok 1: Základní podmíněná logika
+// Step 1: Basic conditional logic
 const userAge = 17;
 
 if (userAge >= 18) {
@@ -389,14 +392,14 @@ if (userAge >= 18) {
 }
 ```
 
-**Tento kód dělá:**
-- **Kontroluje**, zda uživatel dosáhl věku potřebného pro hlasování
-- **Spustí** různé bloky kódu podle výsledku podmínky
-- **Vypočítá** a zobrazí, jak dlouho ještě do dosažení způsobilosti
-- **Dá** konkrétní, užitečnou zpětnou vazbu pro každý scénář
+**Co tento kód dělá:**
+- **Ověří** zda věk uživatele splňuje podmínku pro účast ve volbách
+- **Provede** různé bloky kódu podle výsledku podmínky
+- **Vypočítá** a zobrazí, jak dlouho zbývá do dosažení volebního věku, pokud je uživateli méně než 18 let
+- **Poskytne** konkrétní a užitečnou zprávu pro každou situaci
 
 ```javascript
-// Krok 2: Více podmínek s logickými operátory
+// Step 2: Multiple conditions with logical operators
 const userAge = 17;
 const hasPermission = true;
 
@@ -409,25 +412,25 @@ if (userAge >= 18 && hasPermission) {
 }
 ```
 
-**Co se tady děje:**
-- **Spojuje** více podmínek pomocí operátoru `&&` (a)
-- **Vytváří** hierarchii podmínek pomocí `else if` pro různé případy
-- **Obsluhuje** všechny možné případy pomocí finálního `else`
-- **Poskytuje** jasnou, použivatelsky přívětivou zpětnou vazbu v každé situaci
+**Co se zde děje:**
+- **Kombinuje** více podmínek pomocí operátoru `&&` (a zároveň) pro jejich spojení
+- **Vytváří** hierarchii podmínek pomocí `else if` pro různé situace
+- **Ošetřuje** všechny možné případy pomocí závěrečného `else` příkazu
+- **Poskytuje** jasné a praktické informace pro každou situaci
 
 ```javascript
-// Krok 3: Stručná podmínka s ternárním operátorem
+// Step 3: Concise conditional with ternary operator
 const votingStatus = userAge >= 18 ? "Can vote" : "Cannot vote yet";
 console.log(`Status: ${votingStatus}`);
 ```
 
-**Pamatujte si:**
-- **Používá** ternární operátor (`? :`) pro jednoduché dvoumožnosti
-- **Píše** podmínku nejdřív, pak `?`, pak výsledek pravdy, následovaný `:`, pak výsledek nepravdy
-- **Používá** tento vzor, když potřebujete přiřazovat hodnoty na základě podmínek
+**Co si zapamatovat:**
+- **Používejte** ternární operátor (`? :`) pro jednoduché podmínky se dvěma možnostmi
+- **Napište** nejprve podmínku, za ni `?`, potom výsledek pro pravdivou podmínku, dále `:`a nakonec výsledek pro nepravdivou podmínku
+- **Použijte** tento vzor, když potřebujete přiřazovat hodnoty podle podmínek
 
 ```javascript
-// Krok 4: Zpracování více specifických případů
+// Step 4: Handling multiple specific cases
 const dayOfWeek = "Tuesday";
 
 switch (dayOfWeek) {
@@ -447,56 +450,57 @@ switch (dayOfWeek) {
 }
 ```
 
-**Tento kód udělá toto:**
-- **Porovná** hodnotu proměnné s několika specifickými případy
-- **Seskupí** podobné případy dohromady (pracovní dny vs. víkendy)
-- **Spustí** příslušný blok kódu, když najde shodu
-- **Zahrne** `default` případ pro neočekávané hodnoty
-- **Použije** příkazy `break` aby zabránil pokračování do dalšího případu
+**Tento kód dělá následující:**
+- **Porovnává** hodnotu proměnné s několika konkrétními případy
+- **Seskupuje** podobné případy (všední dny a víkendy)
+- **Provede** příslušný blok kódu, když najde shodu
+- **Zahrnuje** větev `default` pro zpracování neočekávaných hodnot
+- **Používá** `break` příkazy, aby kód nepokračoval do další větve
 
-> 💡 **Analogicky ze života**: Řízení toku si představte jako nejtrpělivější GPS na světě, která vám dává instrukce. Může říct „Pokud je na Hlavní ulici zácpa, jeď raději po dálnici. Když je dálnice uzavřená kvůli opravám, zkus jet okružní cestou.“ Programy používají úplně stejnou podmíněnou logiku, aby chytře reagovaly na různé situace a vždy poskytly uživatelům ten nejlepší zážitek.
+> 💡 **Přirovnání ze života**: Představte si řízení toku programu jako tu nejtrpělivější navigaci na světě. Mohla by říct: „Pokud je na hlavní ulici zácpa, jeďte raději po dálnici. Pokud dálnici blokují stavební práce, zkuste vyhlídkovou trasu.“ Programy používají stejný druh podmínkové logiky, aby chytře reagovaly na různé situace a vždy uživatelům poskytly co nejlepší zážitek.
 
-### 🎯 **Kontrola znalostí: Ovládnutí základů**
+### 🎯 **Ověření znalostí: Zvládnutí základních stavebních kamenů**
 
-**Pojďme zjistit, jak na tom jste se základy:**
+**Podívejme se, jak vám jdou základy:**
 - Dokážete vlastními slovy vysvětlit rozdíl mezi proměnnou a příkazem?
-- Vymyslete skutečný příklad, kdy použijete rozhodnutí pokud-pak (jako náš příklad s hlasováním)
-- Co vás na logice programování nejvíce překvapilo?
+- Vymyslete situaci ze skutečného života, ve které byste použili rozhodování typu pokud–pak (jako v našem příkladu s volbami)
+- Co vás na programovací logice překvapilo?
 
-**Rychlý posilovač sebedůvěry:**
+**Malé povzbuzení:**
 ```mermaid
 flowchart LR
-    A["📝 Příkazy<br/>(Instrukce)"] --> B["📦 Proměnné<br/>(Uložení)"] --> C["🔀 Řízení toku<br/>(Rozhodnutí)"] --> D["🎉 Fungující program!"]
+    A["📝 Statements<br/>(Instructions)"] --> B["📦 Variables<br/>(Storage)"] --> C["🔀 Control Flow<br/>(Decisions)"] --> D["🎉 Working Program!"]
     
     style A fill:#ffeb3b
     style B fill:#4caf50
     style C fill:#2196f3
     style D fill:#ff4081
 ```
-✅ **Co bude dál**: Čeká nás naprosto úžasné dobrodružství, kde se do těchto pojmů ponoříme ještě hlouběji! Teď se jen soustřeďte na to vzrušení z nekonečných možností před vámi. Konkrétní dovednosti a techniky si osvojíte přirozeně, když budeme společně cvičit – slibuji, že to bude mnohem zábavnější, než jste možná čekali!
 
-## Nástroje řemesla
+✅ **Co nás čeká dál**: Při dalším společném putování se do těchto konceptů ponoříme ještě hlouběji a pořádně si to užijeme! Teď se soustřeďte hlavně na nadšení ze všech úžasných možností, které máte před sebou. Konkrétní dovednosti a postupy si při společném procvičování přirozeně osvojíte – slibuji, že to bude mnohem zábavnější, než možná čekáte!
 
-Dobře, tady už se opravdu nemohu ubránit nadšení! 🚀 Začneme mluvit o úžasných nástrojích, které vám dají pocit, jako byste právě dostali klíče od digitálního vesmírného plavidla.
+## Nástroje pro práci
 
-Víte, jak má kuchař ty perfektně vyvážené nože, které jsou prodloužením jeho rukou? Nebo jak má muzikant tu jednu kytaru, která skoro zpívá od okamžiku, kdy se jí dotkne? No, vývojáři mají svou vlastní verzi těchto magických nástrojů a tady je něco, co vám úplně vyrazí dech – většina z nich je naprosto zdarma!
+Tady už jsem upřímně tak nadšený, že se sotva dokážu ovládnout! 🚀 Budeme mluvit o úžasných nástrojích, díky kterým si budete připadat, jako byste právě dostali klíče od digitální vesmírné lodi.
 
-Doslova se nemohu v práci udržet na židli, když vám to chci ukázat, protože tyto nástroje zcela změnily způsob, jakým tvoříme software. Mluvíme tady o asistentech kódování poháněných AI, kteří vám pomáhají psát kód (to fakt nemám na háku!), cloudových prostředích, kde můžete stavět celou aplikaci doslova odkudkoliv s Wi-Fi, a ladicích nástrojích tak propracovaných, že to je jako mít rentgenové vidění vašeho programu.
+Víte, jak má šéfkuchař dokonale vyvážené nože, které působí jako prodloužení jeho rukou? Nebo jak má hudebník kytaru, která jako by začala zpívat, sotva se jí dotkne? My vývojáři máme vlastní verzi těchto kouzelných nástrojů a to nejlepší je, že většina z nich je úplně zdarma!
 
-A teď to, co mi dodnes zimnici dělá: nejsou to žádné „začátečnické nástroje“, které přerostete. Jsou to přesně ty samé profesionální nástroje, které právě teď používají vývojáři ve firmách jako Google, Netflix a v tom indie studiu aplikací, co máte rádi. Budete mít pocit, že jste opravdový profík!
+Při pomyšlení na to, že se o ně s vámi podělím, skoro poskakuji na židli, protože úplně změnily způsob, jakým vytváříme software. Mluvíme o programovacích asistentech s umělou inteligencí, kteří vám pomohou psát kód (opravdu si nedělám legraci!), cloudových prostředích, ve kterých můžete vytvářet celé aplikace odkudkoli, kde je Wi-Fi, a tak vyspělých ladicích nástrojích, jako byste své programy viděli rentgenem.
+
+A z tohohle mám dodnes husí kůži: nejsou to žádné „nástroje pro začátečníky“, ze kterých časem vyrostete. Jsou to přesně ty profesionální nástroje, které právě teď používají vývojáři v Google, Netflix i ve vašem oblíbeném nezávislém studiu. Při jejich používání si budete připadat jako skuteční profíci!
 
 ```mermaid
 graph TD
-    A["💡 Váš Nápad"] --> B["⌨️ Kódový Editor<br/>(VS Code)"] 
-    B --> C["🌐 Prohlížeč DevTools<br/>(Testování & Ladění)"]
-    C --> D["⚡ Příkazový Řádek<br/>(Automatizace & Nástroje)"]
-    D --> E["📚 Dokumentace<br/>(Učení & Reference)"]
-    E --> F["🚀 Úžasná Webová Aplikace!"]
+    A["💡 Your Idea"] --> B["⌨️ Code Editor<br/>(VS Code)"] 
+    B --> C["🌐 Browser DevTools<br/>(Testing & Debugging)"]
+    C --> D["⚡ Command Line<br/>(Automation & Tools)"]
+    D --> E["📚 Documentation<br/>(Learning & Reference)"]
+    E --> F["🚀 Amazing Web App!"]
     
-    B -.-> G["🤖 AI Asistent<br/>(GitHub Copilot)"]
-    C -.-> H["📱 Testování Zařízení<br/>(Responzivní Design)"]
-    D -.-> I["📦 Správci Balíčků<br/>(npm, yarn)"]
-    E -.-> J["👥 Komunita<br/>(Stack Overflow)"]
+    B -.-> G["🤖 AI Assistant<br/>(GitHub Copilot)"]
+    C -.-> H["📱 Device Testing<br/>(Responsive Design)"]
+    D -.-> I["📦 Package Managers<br/>(npm, yarn)"]
+    E -.-> J["👥 Community<br/>(Stack Overflow)"]
     
     style A fill:#fff59d
     style F fill:#c8e6c9
@@ -505,352 +509,357 @@ graph TD
     style I fill:#ffccbc
     style J fill:#e8eaf6
 ```
-### Editory kódu a IDE: Vaši noví digitální nejlepší přátelé
 
-Pojďme mluvit o editorech kódu – ty se vám brzy stanou oblíbeným místem k pobývání! Představte si je jako svůj osobní kódovací azyl, kde strávíte většinu času tvořením a vylepšováním digitálních výtvorů.
+### Editory kódu a IDE: Vaši noví nejlepší digitální přátelé
 
-A teď to magické u moderních editorů: nejsou to jen běžné textové editory. Jsou to jako mít po boku nejbystřejšího a nejpodporujícího mentora programování nonstop. Zachytí vaše překlepy dřív, než si jich všimnete, navrhují vylepšení, díky kterým vypadáte jako génius, pomáhají pochopit, co každý kus kódu dělá, a někteří dokonce předvídají, co se chystáte napsat a nabídnou vám dokončení myšlenky!
+Pojďme si promluvit o editorech kódu – brzy se stanou vašimi oblíbenými místy, kde budete trávit čas! Představte si je jako svou osobní programátorskou dílnu, kde budete většinu času vytvářet a zdokonalovat své digitální výtvory.
 
-Pamatuji si, když jsem poprvé objevil automatické dokončování – připadalo mi, jako bych žil v budoucnosti. Začnete něco psát a editor vám řekne: „Hele, nechtěl jsi použít tuto funkci, která dělá přesně to, co potřebuješ?“ Je to jako mít čtecův mysl za kamaráda na kódování!
+Na moderních editorech je úžasné to, že nejsou jen vylepšenými textovými editory. Jako by vedle vás 24 hodin denně/7 dní v týdnu seděl ten nejchytřejší a nejvstřícnější programátorský mentor. Zachytí překlepy, než si jich vůbec všimnete, navrhne vylepšení, díky kterým budete vypadat jako génius, pomůže vám pochopit, co jednotlivé části kódu dělají, a některé editory dokonce předvídají, co chcete napsat, a nabídnou dokončení!
 
-**Proč jsou tyto editory tak neuvěřitelné?**
+Vzpomínám si, jak jsem poprvé objevil automatické doplňování – doslova jsem měl pocit, že žiju v budoucnosti. Začnete něco psát a editor se zeptá: „Hej, neměli jste na mysli tuhle funkci, která dělá přesně to, co potřebujete?“ Je to jako mít při programování parťáka, který vám čte myšlenky!
 
-Moderní editory nabízejí působivou škálu funkcí navržených pro zvýšení produktivity:
+**Co dělá tyto editory tak úžasnými?**
+
+Moderní editory kódu nabízejí působivou řadu funkcí navržených pro zvýšení produktivity:
 
 | Funkce | Co dělá | Proč pomáhá |
 |---------|--------------|--------------|
-| **Zvýraznění syntaxe** | Barevně odlišuje části kódu | Usnadňuje čtení kódu a hledání chyb |
-| **Automatické dokončování** | Nabízí kód při psaní | Zrychluje psaní a snižuje překlepy |
-| **Nástroje pro ladění** | Pomáhá najít a opravit chyby | Šetří hodiny času při hledání chyb |
-| **Rozšíření** | Přidávají specializované funkce | Přizpůsobíte editor pro libovolné technologie |
-| **AI asistenti** | Navrhují kód a vysvětlení | Urychlují učení a produktivitu |
+| **Zvýrazňování syntaxe** | Barevně odlišuje části kódu | Usnadňuje čtení kódu a odhalování chyb |
+| **Automatické doplňování** | Při psaní navrhuje kód | Urychluje psaní kódu a omezuje překlepy |
+| **Ladicí nástroje** | Pomáhají hledat a opravovat chyby | Šetří hodiny hledání problémů |
+| **Rozšíření** | Přidávají specializované funkce | Umožňují přizpůsobit editor jakékoli technologii |
+| **AI asistenti** | Navrhují kód a vysvětlení | Urychlují učení a zvyšují produktivitu |
 
-> 🎥 **Video zdroj**: Chcete vidět tyto nástroje v akci? Podívejte se na toto [video Nástroje řemesla](https://youtube.com/watch?v=69WJeXGBdxg) pro komplexní přehled.
+> 🎥 **Video**: Chcete tyto nástroje vidět v akci? Podívejte se na [video o pracovních nástrojích](https://youtube.com/watch?v=69WJeXGBdxg) s uceleným přehledem.
 
-#### Doporučené editory pro webový vývoj
+#### Doporučené editory pro vývoj webu
 
-**[Visual Studio Code](https://code.visualstudio.com/?WT.mc_id=academic-77807-sagibbon)** (zdarma)
+**[Visual Studio Code](https://code.visualstudio.com/?WT.mc_id=academic-77807-sagibbon)** (Zdarma)
 - Nejoblíbenější mezi webovými vývojáři
-- Skvělý ekosystém rozšíření
-- Integrovaný terminál a podpora Git
-- **Must-have rozšíření**:
-  - [GitHub Copilot](https://marketplace.visualstudio.com/items?itemName=GitHub.copilot) - AI navrhuje kód
-  - [Live Share](https://marketplace.visualstudio.com/items?itemName=MS-vsliveshare.vsliveshare) - Spolupráce v reálném čase
-  - [Prettier](https://marketplace.visualstudio.com/items?itemName=esbenp.prettier-vscode) - Automatické formátování kódu
-  - [Code Spell Checker](https://marketplace.visualstudio.com/items?itemName=streetsidesoftware.code-spell-checker) - Opravuje překlepy v kódu
+- Vynikající ekosystém rozšíření
+- Integrovaný terminál a integrace Git
+- **Nepostradatelná rozšíření**:
+  - [GitHub Copilot Chat](https://marketplace.visualstudio.com/items?itemName=GitHub.copilot-chat) – návrhy kódu pomocí umělé inteligence
+  - [Live Share](https://marketplace.visualstudio.com/items?itemName=MS-vsliveshare.vsliveshare) – spolupráce v reálném čase
+  - [Prettier](https://marketplace.visualstudio.com/items?itemName=esbenp.prettier-vscode) – automatické formátování kódu
+  - [Code Spell Checker](https://marketplace.visualstudio.com/items?itemName=streetsidesoftware.code-spell-checker) – odhalování překlepů v kódu
 
-**[JetBrains WebStorm](https://www.jetbrains.com/webstorm/)** (placený, zdarma pro studenty)
+**[JetBrains WebStorm](https://www.jetbrains.com/webstorm/)** (Placený, pro studenty zdarma)
 - Pokročilé nástroje pro ladění a testování
-- Inteligentní dokončování kódu
+- Inteligentní doplňování kódu
 - Integrovaná správa verzí
 
-**Cloudová IDE** (různé ceny)
-- [GitHub Codespaces](https://github.com/features/codespaces) - Plné VS Code v prohlížeči
-- [Replit](https://replit.com/) - Skvělé pro učení a sdílení kódu
-- [StackBlitz](https://stackblitz.com/) - Okamžitý vývoj full-stack webu
+**Cloudová IDE** (Různé cenové varianty)
+- [GitHub Codespaces](https://github.com/features/codespaces) – plnohodnotný VS Code v prohlížeči
+- [Replit](https://replit.com/) – skvělý pro učení a sdílení kódu
+- [StackBlitz](https://stackblitz.com/) – okamžitý full-stack vývoj webových aplikací
 
-> 💡 **Tip na začátek**: Začněte s Visual Studio Code – je zdarma, široce používaný v oboru a má obrovskou komunitu tvořící užitečné návody a rozšíření.
+> 💡 **Tip do začátku**: Začněte s Visual Studio Code – je zdarma, v oboru se široce používá a má obrovskou komunitu, která vytváří užitečné návody a rozšíření.
 
 
 ### Webové prohlížeče: Vaše tajná vývojářská laboratoř
 
-Dobře, připravte se, že vám doslova spadne čelist! Víte, jak jste používali prohlížeče k brouzdání sociálních sítí a sledování videí? Ukazuje se, že celý ten čas skrývají neuvěřitelnou tajnou laboratoř pro vývojáře, jen čekající na to, až ji objevíte!
+Připravte se na něco opravdu úžasného! Víte, jak používáte prohlížeče k procházení sociálních sítí a sledování videí? Ukazuje se, že celou tu dobu skrývaly neuvěřitelnou tajnou vývojářskou laboratoř, která jen čekala, až ji objevíte!
 
-Pokaždé, když kliknete pravým tlačítkem na webovou stránku a vyberete „Prozkoumat prvek“, otevíráte skrytý svět nástrojů pro vývojáře, které jsou upřímně mocnější než některé drahé softwary, za které jsem kdysi platil stovky dolarů. Je to jako objevit, že vaše obyčejná kuchyně skrývá profesionální kuchařskou laboratoř za tajnou stěnou!
-Poprvé, když mi někdo ukázal DevTools v prohlížeči, strávil jsem asi tři hodiny jenom klikáním a říkáním „POČKEJ, TO TO UMÍ TŘEBA I TO?!” Doslova můžeš upravovat jakoukoli webovou stránku v reálném čase, přesně vidět, jak rychle se všechno načítá, testovat, jak tvůj web vypadá na různých zařízeních, a dokonce ladit JavaScript jako úplný profík. Je to naprosto ohromující!
+Pokaždé, když na webové stránce kliknete pravým tlačítkem a vyberete „Prozkoumat prvek“, otevřete skrytý svět vývojářských nástrojů, které jsou upřímně výkonnější než některý drahý software, za který jsem kdysi platil stovky dolarů. Je to, jako byste zjistili, že vaše obyčejná kuchyň za tajným panelem ukrývá laboratoř profesionálního šéfkuchaře!
 
-**Tady je důvod, proč jsou prohlížeče tvou tajnou zbraní:**
+Když mi někdo poprvé ukázal DevTools v prohlížeči, strávil jsem asi tři hodiny klikáním a opakováním „POČKAT, TO UMÍ I TOHLE?!“ Můžete upravovat libovolný web v reálném čase, přesně vidět, jak rychle se vše načítá, testovat vzhled webu na různých zařízeních, a dokonce ladit JavaScript jako naprostí profesionálové. Je to neuvěřitelné!
 
-Když vytváříš web nebo webovou aplikaci, potřebuješ vidět, jak vypadá a chová se v reálném světě. Prohlížeče nejenže zobrazují tvou práci, ale také poskytují podrobné informace o výkonu, přístupnosti a možných problémech.
+**Proč jsou prohlížeče vaší tajnou zbraní:**
 
-#### Nástroje pro vývojáře v prohlížeči (DevTools)
+Když vytváříte webové stránky nebo webovou aplikaci, potřebujete vidět, jak vypadají a jak se chovají v reálném světě. Prohlížeče vaši práci nejen zobrazují, ale také poskytují podrobnou zpětnou vazbu o výkonu, přístupnosti a možných problémech.
 
-Moderní prohlížeče obsahují komplexní vývojářské sady:
+#### Vývojářské nástroje prohlížeče (DevTools)
+
+Moderní prohlížeče obsahují rozsáhlé vývojářské nástroje:
 
 | Kategorie nástroje | Co dělá | Příklad použití |
 |---------------|--------------|------------------|
-| **Inspektor prvků** | Prohlížení a úprava HTML/CSS v reálném čase | Úprava stylů pro okamžité výsledky |
-| **Konzole** | Zobrazení chybových hlášení a testování JavaScriptu | Ladění problémů a experimentování s kódem |
-| **Monitorování sítě** | Sledování, jak se načítají zdroje | Optimalizace výkonu a doby načítání |
-| **Kontrola přístupnosti** | Testování inkluzivního designu | Zajištění, že váš web funguje pro všechny uživatele |
-| **Simulátor zařízení** | Náhled na různých velikostech obrazovky | Testování responzivního designu bez potřeby více zařízení |
+| **Inspektor prvků** | Zobrazení a úprava HTML/CSS v reálném čase | Úprava stylů a okamžité zobrazení výsledků |
+| **Konzole** | Zobrazení chybových zpráv a testování JavaScriptu | Ladění problémů a experimentování s kódem |
+| **Monitor sítě** | Sledování načítání zdrojů | Optimalizace výkonu a doby načítání |
+| **Kontrola přístupnosti** | Testování inkluzivního designu | Zajištění toho, aby váš web fungoval pro všechny uživatele |
+| **Simulátor zařízení** | Náhled na různých velikostech obrazovky | Testování responzivního designu bez několika různých zařízení |
 
 #### Doporučené prohlížeče pro vývoj
 
-- **[Chrome](https://developers.google.com/web/tools/chrome-devtools/)** – Průmyslový standard DevTools s rozsáhlou dokumentací
-- **[Firefox](https://developer.mozilla.org/docs/Tools)** – Skvělé nástroje pro CSS Grid a přístupnost
-- **[Edge](https://docs.microsoft.com/microsoft-edge/devtools-guide-chromium/?WT.mc_id=academic-77807-sagibbon)** – Postavený na Chromium s vývojářskými zdroji Microsoftu
+- **[Chrome](https://developers.google.com/web/tools/chrome-devtools/)** - Průmyslový standard mezi DevTools, s rozsáhlou dokumentací
+- **[Firefox](https://developer.mozilla.org/docs/Tools)** - Vynikající nástroje pro CSS Grid a přístupnost
+- **[Edge](https://learn.microsoft.com/microsoft-edge/devtools-guide-chromium/?WT.mc_id=academic-77807-sagibbon)** - Založený na Chromiu, s vývojářskými zdroji od Microsoftu
 
-> ⚠️ **Důležitá testovací rada**: Vždy testujte své weby v několika prohlížečích! To, co perfektně funguje v Chromu, může vypadat jinak v Safari nebo Firefoxu. Profesionální vývojáři testují ve všech hlavních prohlížečích, aby zajistili konzistentní uživatelský zážitek.
+> ⚠️ **Důležitý tip k testování**: Vždy testujte své webové stránky ve více prohlížečích! To, co v Chromu funguje perfektně, může v Safari nebo Firefoxu vypadat jinak. Profesionální vývojáři testují ve všech hlavních prohlížečích, aby zajistili konzistentní uživatelský zážitek.
 
 
-### Nástroje příkazové řádky: Brána k supermocím vývojáře
+### Nástroje příkazového řádku: vaše vstupní brána k vývojářským superschopnostem
 
-Dobře, pojďme být teď úplně upřímní ohledně příkazové řádky, protože chci, abys to slyšel od někoho, kdo jí opravdu rozumí. Když jsem ji poprvé viděl – jen černou obrazovku s blikajícím textem – doslova jsem si říkal: „Ne, tohle fakt ne! Vypadá to jako něco z hackerovského filmu z 80. let a rozhodně na to nemám dost chytrosti!“ 😅
+Tak jo, pojďme si o příkazovém řádku říct naprosto upřímně, protože chci, abyste to slyšeli od někoho, kdo tomu opravdu rozumí. Když jsem ho poprvé uviděl – jen tu děsivou černou obrazovku s blikajícím textem – doslova jsem si pomyslel: „Ne, v žádném případě! Vypadá to jako něco z hackerského filmu z 80. let a na tohle rozhodně nejsem dost chytrý!“ 😅
 
-Ale tady je to, co bych si přál, aby mi někdo tehdy řekl, a co ti říkám teď: příkazová řádka není děsivá – je to vlastně jako přímý rozhovor s tvým počítačem. Představ si to jako rozdíl mezi objednáním jídla přes luxusní aplikaci s obrázky a menu (což je snadné a pohodlné) versus vstoupením do své oblíbené místní restaurace, kde kuchař přesně ví, co máš rád, a udělá ti něco naprosto perfektního jen tím, že mu řekneš „překvap mě něčím skvělým“.
+Ale tady je něco, co bych si přál, aby mi tehdy někdo řekl, a co vám říkám právě teď: příkazový řádek není děsivý – je to vlastně jako přímý rozhovor s počítačem. Představte si to jako rozdíl mezi objednáním jídla přes vymazlenou aplikaci s obrázky a nabídkami (což je fajn a snadné) a návštěvou vaší oblíbené místní restaurace, kde kuchař přesně ví, co máte rádi, a dokáže připravit něco skvělého jen na základě toho, že řeknete „překvapte mě něčím úžasným“.
 
-Příkazová řádka je místo, kam chodí vývojáři cítit se jako opravdoví kouzelníci. Napíšeš pár zdánlivě magických slov (dobře, jsou to jen příkazy, ale vypadají jako kouzla!), stiskneš enter a BAM – vytvoříš celé struktury projektů, nainstaluješ výkonné nástroje z celého světa, nebo nasadíš svou aplikaci na internet, aby ji viděly miliony lidí. Jakmile ochutnáš tu moc, je to fakt návykové!
+Příkazový řádek je místo, kam vývojáři chodí, aby si připadali jako opravdoví čarodějové. Napíšete pár zdánlivě kouzelných slov (dobře, jsou to jen příkazy, ale působí magicky!), stisknete Enter a PRÁSK – vytvořili jste celou strukturu projektu, nainstalovali výkonné nástroje z celého světa nebo nasadili svou aplikaci na internet, kde ji uvidí miliony lidí. Jakmile tuhle sílu poprvé okusíte, upřímně vám říkám, že je docela návyková!
 
-**Proč se příkazová řádka stane tvým oblíbeným nástrojem:**
+**Proč se příkazový řádek stane vaším oblíbeným nástrojem:**
 
-Zatímco grafická rozhraní jsou skvělá pro mnoho úkolů, příkazová řádka exceluje v automatizaci, přesnosti a rychlosti. Mnoho vývojářských nástrojů funguje především přes příkazovou řádku a naučit se je efektivně používat může výrazně zvýšit tvoji produktivitu.
+Grafická rozhraní se sice hodí pro mnoho úkolů, ale příkazový řádek vyniká v automatizaci, přesnosti a rychlosti. Mnoho vývojářských nástrojů funguje především prostřednictvím rozhraní příkazového řádku a když se je naučíte efektivně používat, můžete výrazně zvýšit svou produktivitu.
 
 ```bash
-# Krok 1: Vytvořte a přejděte do adresáře projektu
+# Step 1: Create and navigate to project directory
 mkdir my-awesome-website
 cd my-awesome-website
 ```
 
 **Tento kód dělá následující:**
-- **Vytvoří** novou složku s názvem „my-awesome-website“ pro tvůj projekt
-- **Přejde** do nově vytvořené složky, abys mohl začít pracovat
+- **Vytvoří** nový adresář s názvem „my-awesome-website“ pro váš projekt
+- **Přejde** do nově vytvořeného adresáře, kde můžete začít pracovat
 
 ```bash
-# Krok 2: Inicializujte projekt s package.json
+# Step 2: Initialize project with package.json
 npm init -y
 
-# Nainstalujte moderní nástroje pro vývoj
+# Install modern development tools
 npm install --save-dev vite prettier eslint
 npm install --save-dev @eslint/js
 ```
 
-**Krok za krokem, co se děje:**
+**Krok za krokem se děje toto:**
 - **Inicializuje** nový projekt Node.js s výchozím nastavením pomocí `npm init -y`
-- **Nainstaluje** Vite jako moderní nástroj pro rychlý vývoj a produkční sestavení
-- **Přidá** Prettier pro automatické formátování kódu a ESLint pro kontrolu kvality kódu
-- **Použije** příznak `--save-dev` k označení těchto balíčků jako závislostí pouze pro vývoj
+- **Nainstaluje** Vite jako moderní nástroj pro sestavování, který urychluje vývoj i sestavování pro produkční prostředí
+- **Přidá** Prettier pro automatické formátování kódu a ESLint pro kontrolu jeho kvality
+- **Použije** příznak `--save-dev` k označení těchto balíčků jako závislostí určených pouze pro vývoj
 
 ```bash
-# Krok 3: Vytvoření struktury projektu a souborů
+# Step 3: Create project structure and files
 mkdir src assets
 echo '<!DOCTYPE html><html><head><title>My Site</title></head><body><h1>Hello World</h1></body></html>' > index.html
 
-# Spuštění vývojového serveru
+# Start development server
 npx vite
 ```
 
-**Výše uvedené zahrnuje:**
-- **Organizaci** projektu vytvořením samostatných složek pro zdrojový kód a assety
-- **Vygenerování** základního HTML souboru s řádnou strukturou dokumentu
-- **Spuštění** vývojového serveru Vite pro živé načítání a nahrazování modulů za běhu
+**Výše jsme:**
+- **Uspořádali** projekt vytvořením samostatných složek pro zdrojový kód a prostředky
+- **Vytvořili** základní soubor HTML se správnou strukturou dokumentu
+- **Spustili** vývojový server Vite pro živé obnovování a výměnu modulů za běhu
 
-#### Základní nástroje příkazové řádky pro webový vývoj
+#### Základní nástroje příkazového řádku pro vývoj webových stránek
 
-| Nástroj | Účel | Proč ho potřebuješ |
+| Nástroj | Účel | Proč ho potřebujete |
 |------|---------|-----------------|
-| **[Git](https://git-scm.com/)** | Správa verzí | Sledování změn, spolupráce, zálohování práce |
-| **[Node.js & npm](https://nodejs.org/)** | JavaScript runtime a správce balíčků | Spouštění JavaScriptu mimo prohlížeč, instalace moderních vývojářských nástrojů |
-| **[Vite](https://vitejs.dev/)** | Nástroj pro sestavení a vývojový server | Bleskurychlý vývoj s hot module replacement |
+| **[Git](https://git-scm.com/)** | Správa verzí | Sledování změn, spolupráce s ostatními a zálohování vaší práce |
+| **[Node.js & npm](https://nodejs.org/)** | Běhové prostředí JavaScriptu a správa balíčků | Spouštění JavaScriptu mimo prohlížeče, instalace moderních vývojářských nástrojů |
+| **[Vite](https://vitejs.dev/)** | Nástroj pro sestavování a vývojový server | Bleskurychlý vývoj s výměnou modulů za běhu |
 | **[ESLint](https://eslint.org/)** | Kvalita kódu | Automatické hledání a oprava problémů v JavaScriptu |
-| **[Prettier](https://prettier.io/)** | Formátování kódu | Udržuje kód konzistentně formátovaný a čitelný |
+| **[Prettier](https://prettier.io/)** | Formátování kódu | Udržení jednotného formátování a čitelnosti kódu |
 
-#### Platformně specifické možnosti
+#### Možnosti podle platformy
 
 **Windows:**
-- **[Windows Terminal](https://docs.microsoft.com/windows/terminal/?WT.mc_id=academic-77807-sagibbon)** – Moderní terminál s bohatými funkcemi
-- **[PowerShell](https://docs.microsoft.com/powershell/?WT.mc_id=academic-77807-sagibbon)** 💻 – Výkonné skriptovací prostředí
-- **[Command Prompt](https://learn.microsoft.com/windows-server/administration/windows-commands/windows-commands)** 💻 – Tradiční příkazová řádka Windows
+- **[Windows Terminal](https://learn.microsoft.com/windows/terminal/?WT.mc_id=academic-77807-sagibbon)** - Moderní terminál s bohatou nabídkou funkcí
+- **[PowerShell](https://learn.microsoft.com/powershell/?WT.mc_id=academic-77807-sagibbon)** 💻 - Výkonné prostředí pro skriptování
+- **[Command Prompt](https://learn.microsoft.com/windows-server/administration/windows-commands/windows-commands)** 💻 - Tradiční příkazový řádek Windows
 
 **macOS:**
-- **[Terminal](https://support.apple.com/guide/terminal/)** 💻 – Vestavěná terminálová aplikace
-- **[iTerm2](https://iterm2.com/)** – Vylepšený terminál s pokročilými funkcemi
+- **[Terminal](https://support.apple.com/guide/terminal/)** 💻 - Vestavěná terminálová aplikace
+- **[iTerm2](https://iterm2.com/)** - Vylepšený terminál s pokročilými funkcemi
 
 **Linux:**
-- **[Bash](https://www.gnu.org/software/bash/)** 💻 – Standardní linuxová shell
-- **[KDE Konsole](https://docs.kde.org/trunk5/en/konsole/konsole/index.html)** – Pokročilý emulátor terminálu
+- **[Bash](https://www.gnu.org/software/bash/)** 💻 - Standardní linuxový shell
+- **[KDE Konsole](https://docs.kde.org/stable_kf6/en/konsole/konsole/index.html)** - Pokročilý emulátor terminálu
 
 > 💻 = Předinstalováno v operačním systému
 
-> 🎯 **Výuková cesta**: Začni se základními příkazy jako `cd` (změna adresáře), `ls` nebo `dir` (výpis souborů) a `mkdir` (vytvoření složky). Procvičuj moderní příkazy pracovního postupu, jako jsou `npm install`, `git status` a `code .` (otevře aktuální složku ve VS Code). Jakmile se s nimi osmělíš, přirozeně se naučíš i pokročilejší příkazy a automatizační techniky.
+> 🎯 **Cesta k učení**: Začněte se základními příkazy, jako jsou `cd` (změna adresáře), `ls` nebo `dir` (výpis souborů) a `mkdir` (vytvoření složky). Procvičte si příkazy pro moderní pracovní postupy, například `npm install`, `git status` a `code .` (otevře aktuální adresář ve VS Code). Jakmile získáte větší jistotu, přirozeně si osvojíte pokročilejší příkazy a techniky automatizace.
 
 
-### Dokumentace: Tvůj vždy dostupný učitelský mentor
+### Dokumentace: váš vždy dostupný mentor pro učení
 
-Dobře, podělím se o jedno malé tajemství, které ti rozhodně zlepší pocit z toho, že jsi začátečník: i ti nejzkušenější vývojáři tráví velkou část svého času čtením dokumentace. A to není proto, že by nevěděli, co dělají – je to vlastně známka moudrosti!
+Dobře, prozradím vám malé tajemství, díky kterému se jako začátečníci budete cítit mnohem lépe: i ti nejzkušenější vývojáři tráví čtením dokumentace velkou část času. A není to proto, že by nevěděli, co dělají – je to ve skutečnosti známka moudrosti!
 
-Představ si dokumentaci jako přístup ke světu nejtrpělivějších a nejznalejších učitelů, kteří jsou k dispozici 24/7. Máš problém ve dvě ráno? Dokumentace je tu s virtuálním teplým objetím a přesně tou odpovědí, kterou potřebuješ. Chceš se naučit nějakou novou super funkci, o které všichni mluví? Dokumentace tě podpoří s krok za krokem příklady. Snažíš se pochopit, proč něco funguje tak, jak to funguje? Hádej co – dokumentace to dokáže vysvětlit tak, že ti to konečně dá smysl!
+Představte si dokumentaci jako přístup k nejtrpělivějším a nejznalejším učitelům na světě, kteří jsou k dispozici 24 hodin denně, 7 dní v týdnu. Zasekli jste se na problému ve dvě ráno? Dokumentace vás obejme virtuálním objetím a nabídne přesně tu odpověď, kterou potřebujete. Chcete se dozvědět o nějaké skvělé nové funkci, o které všichni mluví? Dokumentace vám pomůže pomocí příkladů krok za krokem. Snažíte se pochopit, proč něco funguje tak, jak funguje? Uhodli jste – dokumentace je připravena vám to vysvětlit tak, abyste to konečně pochopili!
 
-Něco, co mi úplně změnilo pohled: svět webového vývoje se neuvěřitelně rychle mění a nikdo (myslím, že opravdu nikdo!) nemá všechno z hlavy. Viděl jsem senior vývojáře s více než 15 lety zkušeností, jak hledají základní syntaxi, a víš co? Není to trapné – je to chytré! Nejde o perfektní paměť; jde o to vědět, kde rychle najít spolehlivé odpovědi a jak je použít.
+Tohle mi úplně změnilo pohled na věc: svět webového vývoje se neuvěřitelně rychle mění a nikdo (opravdu vůbec nikdo!) si nepamatuje všechno. Viděl jsem zkušené vývojáře s více než 15 lety praxe, jak si hledají základní syntaxi, a víte co? Není to ostuda – je to chytré! Nejde o to mít dokonalou paměť; jde o to vědět, kde rychle najít spolehlivé odpovědi a jak je použít.
 
-**Právě zde se děje skutečná magie:**
+**Tady se dějí opravdová kouzla:**
 
-Profesionální vývojáři tráví významnou část času čtením dokumentace – ne proto, že by nevěděli, co dělají, ale protože oblast webového vývoje se vyvíjí tak rychle, že udržet krok vyžaduje neustálé učení. Skvělá dokumentace ti pomůže pochopit nejen *jak* něco použít, ale i *proč* a *kdy* to použít.
+Profesionální vývojáři tráví čtením dokumentace značnou část svého času – ne proto, že by nevěděli, co dělají, ale protože se prostředí webového vývoje vyvíjí tak rychle, že je třeba se průběžně učit, aby člověk udržel krok. Kvalitní dokumentace vám pomůže pochopit nejen *jak* něco používat, ale také *proč* a *kdy* to používat.
 
 #### Základní zdroje dokumentace
 
 **[Mozilla Developer Network (MDN)](https://developer.mozilla.org/docs/Web)**
 - Zlatý standard dokumentace webových technologií
-- Komplexní průvodce HTML, CSS a JavaScriptem
-- Obsahuje informace o kompatibilitě prohlížečů
+- Komplexní průvodci HTML, CSS a JavaScriptem
+- Obsahuje informace o kompatibilitě s prohlížeči
 - Nabízí praktické příklady a interaktivní ukázky
 
-**[Web.dev](https://web.dev)** (od Google)
-- Moderní osvědčené postupy webového vývoje
-- Průvodce optimalizací výkonu
-- Principy přístupnosti a inkluzivního designu
-- Případové studie z reálných projektů
+**[Web.dev](https://web.dev)** (od Googlu)
+- Nejlepší postupy pro moderní vývoj webových stránek
+- Průvodci optimalizací výkonu
+- Zásady přístupnosti a inkluzivního designu
+- Případové studie z projektů z reálného světa
 
-**[Microsoft Developer Documentation](https://docs.microsoft.com/microsoft-edge/#microsoft-edge-for-developers)**
-- Zdroje pro vývoj prohlížeče Edge
-- Průvodce Progressive Web App
-- Pohledy na multiplatformní vývoj
+**[Dokumentace pro vývojáře Microsoftu](https://learn.microsoft.com/microsoft-edge/)**
+- Zdroje pro vývoj v prohlížeči Edge
+- Průvodci progresivními webovými aplikacemi
+- Poznatky o vývoji napříč platformami
 
-**[Frontend Masters Learning Paths](https://frontendmasters.com/learn/)**
-- Strukturované vzdělávací kurzy
+**[Vzdělávací cesty Frontend Masters](https://frontendmasters.com/learn/)**
+- Strukturované učební osnovy
 - Videokurzy od odborníků z oboru
-- Praktická cvičení s kódováním
+- Praktická cvičení v programování
 
-> 📚 **Studijní strategie**: Nesnaž se dokumentaci celou naučit nazpaměť – raději se nauč s ní efektivně pracovat. Přidej si oblíbené odkazy do záložek a trénuj vyhledávání konkrétních informací.
+> 📚 **Strategie studia**: Nesnažte se dokumentaci memorovat – místo toho se naučte, jak se v ní efektivně orientovat. Uložte si do záložek často používané příručky a procvičujte používání vyhledávání, abyste rychle našli konkrétní informace.
 
-### 🔧 **Kontrola zvládnutí nástrojů: Co na tebe nejvíc zapůsobilo?**
+### 🔧 **Ověření znalostí nástrojů: Co vás zaujalo?**
 
-**Zamysli se na chvíli:**
-- Který nástroj tě nejvíc láká vyzkoušet jako první? (Neexistuje špatná odpověď!)
-- Stále se ti příkazová řádka zdá zastrašující, nebo tě už zajímá?
-- Dokážeš si představit, že bys použil DevTools v prohlížeči k nahlédnutí za oponu svých oblíbených webů?
+**Zamyslete se:**
+- Který nástroj byste chtěli vyzkoušet nejvíc jako první? (Žádná odpověď není špatná!)
+- Připadá vám příkazový řádek stále zastrašující, nebo vás zajímá?
+- Dokážete si představit, že pomocí DevTools v prohlížeči nahlédnete pod pokličku svých oblíbených webových stránek?
 
 ```mermaid
-pie title "Čas vývojáře strávený s nástroji"
-    "Editor kódu" : 40
-    "Testování v prohlížeči" : 25
-    "Příkazový řádek" : 15
-    "Čtení dokumentace" : 15
-    "Ladění" : 5
+pie title "Developer Time Spent With Tools"
+    "Code Editor" : 40
+    "Browser Testing" : 25
+    "Command Line" : 15
+    "Reading Docs" : 15
+    "Debugging" : 5
 ```
-> **Zajímavost**: Většina vývojářů tráví asi 40 % svého času v editoru kódu, ale všimni si, kolik času jde na testování, učení a řešení problémů. Programování není jen psaní kódu – je to tvorba zážitků!
 
-✅ **K zamyšlení**: Tady je něco zajímavého, nad čím můžeš přemýšlet – jak myslíš, že se nástroje pro tvorbu webů (vývoj) liší od nástrojů pro návrh jejich vzhledu (design)? Je to jako rozdíl mezi architektem, který navrhuje krásný dům, a stavebním dodavatelem, který ho skutečně postaví. Oba jsou klíčoví, ale potřebují jiné nářadí! Tento pohled ti opravdu pomůže vidět větší obrázek, jak weby vznikají.
+> **Zajímavost**: Většina vývojářů tráví v editoru kódu asi 40 % času, ale všimněte si, kolik času věnují testování, učení a řešení problémů. Programování není jen o psaní kódu – jde o vytváření zážitků!
 
-## Výzva GitHub Copilot Agenta 🚀
+✅ **K zamyšlení**: Tady je zajímavá otázka – jak se podle vás mohou nástroje pro tvorbu webových stránek (vývoj) lišit od nástrojů pro navrhování jejich vzhledu (design)? Je to jako rozdíl mezi architektem, který navrhne krásný dům, a stavitelem, který ho skutečně postaví. Oba jsou zásadní, ale potřebují odlišné sady nástrojů! Takové uvažování vám opravdu pomůže pochopit širší souvislosti toho, jak webové stránky vznikají.
 
-Použij režim Agenta k dokončení následující výzvy:
+## Výzva GitHub Copilot Agent 🚀
 
-**Popis:** Prozkoumej funkce moderního editoru kódu nebo IDE a ukaž, jak může zlepšit tvůj pracovní postup jako webový vývojář.
+K dokončení následující výzvy použijte režim Agent:
 
-**Zadání:** Vyber si editor kódu nebo IDE (například Visual Studio Code, WebStorm nebo cloudové IDE). Uveď tři funkce nebo rozšíření, které ti pomáhají psát, ladit nebo udržovat kód efektivněji. U každé uveď krátké vysvětlení, jak ti zlepší pracovní postup.
+**Popis:** Prozkoumejte funkce moderního editoru kódu nebo IDE a ukažte, jak může zlepšit váš pracovní postup při vývoji webových stránek.
+
+**Zadání:** Vyberte si editor kódu nebo IDE (například Visual Studio Code, WebStorm nebo cloudové IDE). Uveďte tři funkce nebo rozšíření, které vám pomáhají efektivněji psát, ladit nebo udržovat kód. U každé stručně vysvětlete, jak zlepšuje váš pracovní postup.
 
 ---
 
 ## 🚀 Výzva
 
-**Dobře, detektive, jsi připraven na svůj první případ?**
+**Tak jo, detektive, jste připraveni na svůj první případ?**
 
-Teď, když máš tento skvělý základ, mám pro tebe dobrodružství, které ti pomůže vidět, jak neuvěřitelně rozmanitý a fascinující svět programování skutečně je. A pozor – zatím nepůjde o psaní kódu, takže žádný stres! Představ si, že jsi detektiv programovacích jazyků na svém úplně prvním vzrušujícím případu!
+Teď, když máte skvělý základ, čeká vás dobrodružství, které vám ukáže, jak neuvěřitelně rozmanitý a fascinující svět programování doopravdy je. A pozor – zatím nejde o psaní kódu, takže žádný tlak! Představte si, že jste detektivem programovacích jazyků a čeká vás váš první napínavý případ!
 
-**Tvoje mise, pokud se rozhodneš ji přijmout:**
-1. **Staň se průzkumníkem jazyků**: Vyber tři programovací jazyky z úplně odlišných světů – třeba jeden, který staví weby, druhý, co tvoří mobilní aplikace, a třetí, co zpracovává data pro vědce. Najdi příklady téže jednoduché úlohy napsané v každém jazyce. Slibuji, že tě ohromí, jak moc se můžou lišit, přestože dělají přesně tutéž věc!
+**Vaše mise, pokud se rozhodnete ji přijmout:**
+1. **Staňte se průzkumníkem jazyků**: Vyberte si tři programovací jazyky ze zcela odlišných světů – třeba jeden pro tvorbu webových stránek, jeden pro vývoj mobilních aplikací a jeden pro zpracování dat ve vědeckém výzkumu. Najděte příklady stejného jednoduchého úkolu napsané v každém z nich. Slibuji, že budete naprosto ohromeni tím, jak odlišně mohou vypadat, přestože dělají přesně to samé!
 
-2. **Objev jejich příběhy vzniku**: Co dělá každý jazyk jedinečným? Tady je zajímavý fakt – každý programovací jazyk vznikl proto, že někdo řekl: „Víš co? Musí existovat lepší způsob, jak vyřešit tenhle konkrétní problém.“ Dokážeš zjistit, jaké to byly problémy? Některé příběhy jsou fakt fascinující!
+2. **Odhalte jejich příběhy zrození**: Čím je každý jazyk výjimečný? Tady je zajímavost – každý programovací jazyk vznikl proto, že si někdo řekl: „Víte co? Určitě existuje lepší způsob, jak vyřešit tento konkrétní problém.“ Dokážete zjistit, o jaké problémy šlo? Některé z těchto příběhů jsou opravdu fascinující!
 
-3. **Poznej komunity**: Podívej se, jak přátelská a vášnivá je komunita každého jazyka. Některé mají miliony vývojářů, kteří sdílejí znalosti a pomáhají si navzájem, jiné jsou menší, ale neuvěřitelně soudržné a podporující. Určitě oceníš osobnosti, které tyto komunity mají!
+3. **Poznejte jejich komunity**: Podívejte se, jak jsou komunity jednotlivých jazyků přátelské a zapálené. Některé sdružují miliony vývojářů, kteří sdílejí znalosti a pomáhají si, jiné jsou menší, ale neuvěřitelně soudržné a podporující. Určitě se vám budou líbit různé povahy těchto komunit!
 
-4. **Poslouchej svůj instinkt**: Který jazyk ti teď přijde nejpřístupnější? Nezáleží na „dokonalém“ výběru – prostě naslouchej svému pocitu! Opravdu neexistuje špatná odpověď a později můžeš prozkoumat i jiné.
+4. **Dejte na svůj pocit**: Který jazyk vám právě teď připadá nejsnazší na osvojení? Nestresujte se tím, že musíte zvolit „dokonalou“ možnost – prostě důvěřujte svému instinktu! Opravdu tu neexistuje špatná volba a později můžete vždycky prozkoumat i další možnosti.
 
-**Bonusová detektivní práce**: Zjisti, které významné weby nebo aplikace jsou postavené s každým jazykem. Zaručuji ti, že budeš překvapený, co pohání Instagram, Netflix nebo tu mobilní hru, kterou nemůžeš přestat hrát!
+**Bonusový detektivní úkol**: Zjistěte, jaké významné webové stránky nebo aplikace jsou vytvořeny v jednotlivých jazycích. Zaručuji vám, že budete v šoku, když zjistíte, co pohání Instagram, Netflix nebo tu mobilní hru, kterou nemůžete přestat hrát!
 
-> 💡 **Pamatuj**: Nezískáváš dnes titul experta na žádný z těchto jazyků. Jen poznáváš okolí, než se rozhodneš, kde chceš „založit své působiště“. Dej si čas, bav se a nech se vést svou zvědavostí!
+> 💡 **Pamatujte**: Dnes se nemusíte stát odborníky na žádný z těchto jazyků. Jen se seznamujete s okolím, než se rozhodnete, kde se usadíte. Nespěchejte, užijte si to a nechte se vést svou zvědavostí!
 
-## Oslavme, co jsi objevil!
+## Pojďme oslavit, co jste objevili!
 
-Děs běs, dnes jsi vstřebal tolik úžasných informací! Jsem opravdu nadšený, kolik z této úžasné cesty si zapamatoval. A pamatuj – není to zkouška, kde musíš být perfektní. Je to spíš oslava všeho toho skvělého, co ses o tomto fascinujícím světě naučil!
+Páni, dnes jste vstřebali tolik úžasných informací! Opravdu se těším, až uvidím, kolik z této neuvěřitelné cesty vám utkvělo v paměti. A pamatujte – nejde o test, ve kterém musíte mít všechno správně. Je to spíš oslava všech skvělých věcí, které jste se dozvěděli o tomto fascinujícím světě, do něhož se právě chystáte ponořit!
 
-[Vyzkoušej kvíz po lekci](https://ff-quizzes.netlify.app/web/)
+[Vyplňte závěrečný kvíz po lekci](https://ff-quizzes.netlify.app/web/quiz/2)
 
-## Přehled & Samostudium
+## Opakování a samostatné studium
 
-**Věnuj čas průzkumu a užij si to!**
-Za dnešek jste toho zvládli hodně a to je důvod být na sebe hrdý! Teď přichází ta zábavná část – prozkoumávání témat, která probudila vaši zvědavost. Pamatujte, toto není domácí úkol – je to dobrodružství!
+**Dopřejte si čas na objevování a užijte si to!**
 
-**Ponořte se hlouběji do toho, co vás baví:**
+Dnes jste urazili pořádný kus cesty a můžete na sebe být hrdí! Teď přichází ta zábavná část – prozkoumávat témata, která probudila vaši zvědavost. Pamatujte, tohle není domácí úkol – je to dobrodružství!
 
-**Pusťte se do programovacích jazyků:**
-- Navštivte oficiální webové stránky 2-3 jazyků, které vás zaujaly. Každý z nich má svou osobnost a příběh!
-- Vyzkoušejte online kódovací hřiště jako [CodePen](https://codepen.io/), [JSFiddle](https://jsfiddle.net/) nebo [Replit](https://replit.com/). Nebojte se experimentovat – ničeho nepokazíte!
-- Přečtěte si, jak váš oblíbený jazyk vznikl. Některé z těchto příběhů jsou fakt fascinující a pomohou vám pochopit, proč jazyky fungují tak, jak fungují.
+**Ponořte se hlouběji do toho, co vás zajímá:**
 
-**Zvládněte své nové nástroje:**
-- Stáhněte si Visual Studio Code, pokud ho ještě nemáte – je zdarma a určitě si ho zamilujete!
-- Strávte pár minut prohlížením tržiště rozšíření. Je to jako obchod s aplikacemi pro váš kódovací editor!
-- Otevřete nástroje pro vývojáře ve vašem prohlížeči a jen tak si proklikejte. Nemusíte rozumět všemu – prostě si zvyknete, co tam je.
+**Vyzkoušejte programovací jazyky v praxi:**
+- Navštivte oficiální webové stránky 2–3 jazyků, které vás zaujaly. Každý z nich má svou vlastní povahu a příběh!
+- Vyzkoušejte některá online prostředí pro hraní s kódem, například [CodePen](https://codepen.io/), [JSFiddle](https://jsfiddle.net/) nebo [Replit](https://replit.com/). Nebojte se experimentovat – nic nemůžete pokazit!
+- Přečtěte si, jak vznikl váš oblíbený programovací jazyk. Vážně, některé příběhy o jejich vzniku jsou fascinující a pomohou vám pochopit, proč jazyky fungují tak, jak fungují.
 
-**Připojte se ke komunitě:**
-- Sledujte vývojářské komunity na [Dev.to](https://dev.to/), [Stack Overflow](https://stackoverflow.com/) nebo [GitHub](https://github.com/). Programátorská komunita je nesmírně vstřícná k nováčkům!
-- Podívejte se na začátečnická videa o kódování na YouTube. Je tam spousta skvělých tvůrců, kteří si pamatují, jaké to bylo začínat.
-- Zvažte účast na místních setkáních nebo online komunitách. Věřte mi, programátoři rádi pomáhají nováčkům!
+**Seznamte se se svými novými nástroji:**
+- Stáhněte si Visual Studio Code, pokud ho ještě nemáte – je zdarma a určitě si ho oblíbíte!
+- Věnujte pár minut prohlížení tržiště rozšíření. Je to jako obchod s aplikacemi pro váš editor kódu!
+- Otevřete vývojářské nástroje ve svém prohlížeči a jen tak v nich klikejte. Nedělejte si starosti s tím, že všemu nerozumíte – jen se seznamte s tím, co tam je.
 
-> 🎯 **Poslouchejte, toto si chci, abyste si zapamatovali**: Nečeká se od vás, že se přes noc stanete mistrem kódování! Teď si jen zvykáte na ten úžasný nový svět, do kterého patříte. Nechte si na to čas, užijte si cestu a pamatujte – každý programátor, kterého obdivujete, kdysi seděl přesně tam, kde jste teď vy, vzrušený a možná trochu zahlcený. To je naprosto normální a znamená to, že to děláte správně!
+**Přidejte se ke komunitě:**
+- Sledujte některé vývojářské komunity na [Dev.to](https://dev.to/), [Stack Overflow](https://stackoverflow.com/) nebo [GitHubu](https://github.com/). Programátorská komunita je k nováčkům neuvěřitelně vstřícná!
+- Podívejte se na YouTube na videa o programování vhodná pro začátečníky. Je tam tolik skvělých tvůrců, kteří si pamatují, jaké to je teprve začínat.
+- Zvažte účast na místních setkáních nebo v online komunitách. Věřte mi, vývojáři rádi pomáhají nováčkům!
+
+> 🎯 **Poslyšte, tohle bych chtěl, abyste si zapamatovali**: Neočekává se od vás, že se přes noc stanete programátorským mágem! Zatím se jen seznamujete s tímto úžasným novým světem, jehož součástí se brzy stanete. Nespěchejte, užívejte si tu cestu a pamatujte – každý vývojář, kterého obdivujete, seděl kdysi přesně tam, kde jste teď vy, cítil nadšení a možná i trochu nejistoty. To je naprosto normální a znamená to, že na to jdete správně!
 
 
 
-## Úkol
+## Zadání
 
-[Reading the Docs](assignment.md)
+[Čtení dokumentace](assignment.md)
 
-> 💡 **Malé popostrčení k vašemu úkolu**: Rád bych, kdybyste zkoumali nějaké nástroje, o kterých jsme ještě nemluvili! Přeskočte editory, prohlížeče a příkazové řádky, o kterých jsme už hovořili – existuje celý neuvěřitelný svět úžasných vývojářských nástrojů, které čekají, až je objevíte. Hledejte takové, které jsou aktivně udržované a mají živé, vstřícné komunity (ty mají obvykle nejlepší tutoriály a nejpomáhající lidi, když se zaseknete a budete potřebovat pomocnou ruku).
+> 💡 **Malé popostrčení k vašemu zadání**: Moc rád bych viděl, jak prozkoumáte některé nástroje, o kterých jsme ještě nemluvili! Vynechte editory, prohlížeče a nástroje příkazového řádku, o kterých už byla řeč – venku na vás čeká celý úžasný vesmír skvělých vývojářských nástrojů, které teprve objevíte. Hledejte ty, které jsou aktivně udržované a mají živé, nápomocné komunity (ty mívají nejlepší návody a nejvstřícnější lidi, kteří vám podají pomocnou ruku, až se nevyhnutelně zaseknete).
 
 ---
 
-## 🚀 Váš časový plán programování
+## 🚀 Časová osa vaší programátorské cesty
 
-### ⚡ **Co můžete udělat během dalších 5 minut**
-- [ ] Přidejte si do záložek 2-3 webové stránky programovacích jazyků, které vás zaujaly
+### ⚡ **Co můžete udělat během příštích 5 minut**
+- [ ] Přidejte si do záložek 2–3 weby o programovacích jazycích, které vás zaujaly
 - [ ] Stáhněte si Visual Studio Code, pokud ho ještě nemáte
-- [ ] Otevřete nástroje pro vývojáře ve svém prohlížeči (F12) a proklikněte si jakoukoli stránku
-- [ ] Připojte se do jedné programátorské komunity (Dev.to, Reddit r/webdev nebo Stack Overflow)
+- [ ] Otevřete DevTools svého prohlížeče (F12) a klikněte si na libovolném webu
+- [ ] Přidejte se k jedné programátorské komunitě (Dev.to, Reddit r/webdev nebo Stack Overflow)
 
 ### ⏰ **Co můžete stihnout během této hodiny**
-- [ ] Dokončit kvíz po lekci a zamyslet se nad odpověďmi
-- [ ] Nastavit VS Code s rozšířením GitHub Copilot
-- [ ] Vyzkoušet příklad „Hello World“ v 2 různých programovacích jazycích online
-- [ ] Podívat se na video „Den v životě vývojáře“ na YouTube
-- [ ] Zahájit své detektivní pátrání po programovacím jazyce (z výzvy)
+- [ ] Vyplňte kvíz po lekci a zamyslete se nad svými odpověďmi
+- [ ] Nastavte VS Code s rozšířením GitHub Copilot
+- [ ] Vyzkoušejte online příklad „Hello World“ ve 2 různých programovacích jazycích
+- [ ] Podívejte se na YouTube na video „Den v životě vývojáře“
+- [ ] Začněte pátrat po svém programovacím jazyce (podle výzvy)
 
 ### 📅 **Vaše týdenní dobrodružství**
-- [ ] Dokončit úkol a prozkoumat 3 nové vývojářské nástroje
-- [ ] Sledujte 5 vývojářů nebo programátorských účtů na sociálních sítích
-- [ ] Zkuste vytvořit něco malého v CodePen nebo Replit (i jen „Hello, [Vaše Jméno]!“)
-- [ ] Přečíst si jeden blogový příspěvek vývojáře o jeho cestě kódováním
-- [ ] Připojit se k virtuálnímu setkání nebo shlédnout programátorský přednášku
-- [ ] Začněte se učit vybraný jazyk pomocí online tutoriálů
+- [ ] Dokončete zadání a prozkoumejte 3 nové vývojářské nástroje
+- [ ] Začněte na sociálních sítích sledovat 5 vývojářů nebo programátorských účtů
+- [ ] Zkuste vytvořit něco drobného v CodePenu nebo Replitu (třeba jen „Hello, [Vaše jméno]!“)
+- [ ] Přečtěte si jeden příspěvek na blogu vývojáře o jeho programátorské cestě
+- [ ] Připojte se k online setkání nebo se podívejte na přednášku o programování
+- [ ] Začněte se učit zvolený jazyk pomocí online návodů
 
 ### 🗓️ **Vaše měsíční proměna**
-- [ ] Postavte svůj první malý projekt (i jednoduchá webová stránka se počítá!)
-- [ ] Přispět do open-source projektu (začněte opravami dokumentace)
-- [ ] Mentorovat někoho, kdo právě začíná s programováním
-- [ ] Vytvořit si svůj web s portfoliem vývojáře
-- [ ] Spojit se s místními vývojářskými komunitami nebo studijními skupinami
-- [ ] Začít plánovat další milník ve svém vzdělávání
+- [ ] Vytvořte svůj první malý projekt (počítá se i jednoduchá webová stránka!)
+- [ ] Přispějte do projektu s otevřeným zdrojovým kódem (začněte opravami dokumentace)
+- [ ] Buďte mentorem někomu, kdo s programováním právě začíná
+- [ ] Vytvořte si webové portfolio vývojáře
+- [ ] Navažte kontakt s místními vývojářskými komunitami nebo studijními skupinami
+- [ ] Začněte plánovat svůj další studijní cíl
 
 ### 🎯 **Závěrečné zamyšlení**
 
-**Než budete pokračovat, na chvíli si připomeňte:**
-- Co vás dnes na programování nejvíce nadchlo?
+**Než budete pokračovat, na chvíli se zastavte a oslavte svůj pokrok:**
+- Co vás dnes na programování nejvíc nadchlo?
 - Který nástroj nebo koncept chcete prozkoumat jako první?
-- Jak se cítíte ohledně zahájení této programátorské cesty?
-- Jakou otázku byste chtěli právě teď položit nějakému vývojáři?
+- Jak se cítíte, když začínáte tuto programátorskou cestu?
+- Na co byste se právě teď chtěli zeptat nějakého vývojáře?
 
 ```mermaid
 journey
-    title Vaše cesta budování sebedůvěry
-    section Dnes
+    title Your Confidence Building Journey
+    section Today
       Curious: 3: You
       Overwhelmed: 4: You
       Excited: 5: You
-    section Tento týden
+    section This Week
       Exploring: 4: You
       Learning: 5: You
       Connecting: 4: You
-    section Příští měsíc
+    section Next Month
       Building: 5: You
       Confident: 5: You
       Helping Others: 5: You
 ```
-> 🌟 **Pamatujte**: Každý expert byl jednou začátečníkem. Každý zkušený vývojář se někdy cítil přesně tak jako vy právě teď – nadšený, možná trochu zahlcený a rozhodně zvědavý, co všechno je možné. Jste v úžasné společnosti a tato cesta bude neuvěřitelná. Vítejte v nádherném světě programování! 🎉
+
+> 🌟 **Pamatujte**: Každý odborník byl kdysi začátečníkem. Každý zkušený vývojář se kdysi cítil přesně jako vy teď – nadšený, možná trochu zahlcený a rozhodně zvědavý, co všechno je možné. Jste ve skvělé společnosti a tahle cesta bude úžasná. Vítejte v nádherném světě programování! 🎉
 
 ---
 
 <!-- CO-OP TRANSLATOR DISCLAIMER START -->
-**Upozornění**:  
-Tento dokument byl přeložen pomocí AI překladatelské služby [Co-op Translator](https://github.com/Azure/co-op-translator). Přestože usilujeme o přesnost, mějte prosím na paměti, že automatizované překlady mohou obsahovat chyby nebo nepřesnosti. Originální dokument v jeho rodném jazyce by měl být považován za autoritativní zdroj. Pro kritické informace se doporučuje využít profesionální lidský překlad. Neschvalujeme žádnou odpovědnost za případné nedorozumění nebo nesprávné výklady vyplývající z použití tohoto překladu.
+**Prohlášení o omezení odpovědnosti**:
+Tento dokument byl přeložen pomocí AI překladatelské služby [Co-op Translator](https://github.com/Azure/co-op-translator). Přestože usilujeme o co největší přesnost, mějte prosím na paměti, že automatizované překlady mohou obsahovat chyby nebo nepřesnosti. Originální dokument v jeho mateřském jazyce by měl být považován za autoritativní zdroj. Pro kritické informace se doporučuje profesionální lidský překlad. Nejsme odpovědní za jakékoli nedorozumění nebo nesprávné interpretace vzniklé použitím tohoto překladu.
 <!-- CO-OP TRANSLATOR DISCLAIMER END -->

@@ -1,105 +1,104 @@
-# Böngészőbővítmény Projekt 2. rész: API hívás, helyi tárolás használata
+# Böngészőbővítmény-projekt, 2. rész: API-hívás és a helyi tárhely használata
 
 ```mermaid
 journey
-    title Az API integrációs és tárolási utad
-    section Alapok
-      Állítsd be a DOM hivatkozásokat: 3: Student
-      Adj hozzá eseményfigyelőket: 4: Student
-      Kezeld az űrlap beküldését: 4: Student
-    section Adatkezelés
-      Valósítsd meg a helyi tárolást: 4: Student
-      Építs API hívásokat: 5: Student
-      Kezeld az aszinkron műveleteket: 5: Student
-    section Felhasználói élmény
-      Adj hozzá hiba kezelést: 5: Student
-      Hozz létre betöltési állapotokat: 4: Student
-      Csiszold az interakciókat: 5: Student
+    title Your API Integration & Storage Journey
+    section Foundation
+      Setup DOM references: 3: Student
+      Add event listeners: 4: Student
+      Handle form submission: 4: Student
+    section Data Management
+      Implement local storage: 4: Student
+      Build API calls: 5: Student
+      Handle async operations: 5: Student
+    section User Experience
+      Add error handling: 5: Student
+      Create loading states: 4: Student
+      Polish interactions: 5: Student
 ```
+
 ## Előadás előtti kvíz
 
 [Előadás előtti kvíz](https://ff-quizzes.netlify.app/web/quiz/25)
 
 ## Bevezetés
 
-Emlékszel arra a böngészőbővítményre, amit elkezdtél építeni? Jelenleg egy szép kinézetű űrlapod van, de alapvetően statikus. Ma életre keltjük azzal, hogy összekapcsoljuk valós adatokkal és memóriát adunk neki.
+Emlékszel arra a böngészőbővítményre, amelynek az építésébe belekezdtél? Jelenleg van egy mutatós űrlapod, de lényegében még statikus. Ma életre keltjük: valódi adatokhoz kapcsoljuk, és memóriát adunk neki.
 
-Gondolj az Apollo küldetés irányító számítógépeire – nemcsak rögzített információkat jelenítettek meg. Folyamatosan kommunikáltak az űrhajóval, frissítették a telemetriai adatokat, és megjegyezték a kritikus küldetésparamétereket. Ez a fajta dinamikus viselkedés lesz a mi célunk ma. A kiegészítőd eléri az internetet, valós környezeti adatokat szerez be, és megjegyzi a beállításaidat a következő alkalomra.
+Gondolj az Apollo-küldetés irányítóközpontjának számítógépeire – nem csupán rögzített információkat jelenítettek meg. Folyamatosan kommunikáltak az űrhajókkal, telemetriai adatokkal frissültek, és megjegyezték a küldetés kritikus paramétereit. Ma ilyen dinamikus működést építünk. A bővítményed csatlakozik az internethez, valódi környezeti adatokat kér le, és legközelebbre is megjegyzi a beállításaidat.
 
-Az API integráció bonyolultnak hangozhat, de igazából csak azt tanítja meg a kódodnak, hogy kommunikáljon más szolgáltatásokkal. Akár időjárási adatokat, közösségi média híreket, vagy szénlábnyom-információkat kérsz le, mint mi ma, mindez a digitális kapcsolatok létrehozásáról szól. Megvizsgáljuk azt is, hogyan őrizhetik meg a böngészők az információkat – hasonlóan ahhoz, ahogy a könyvtárak használják a kartotékokat, hogy emlékezzenek, hová tartoznak a könyvek.
+Az API-integráció bonyolultnak hangozhat, de valójában csak azt tanítjuk meg a kódodnak, hogyan kommunikáljon más szolgáltatásokkal. Akár időjárási adatokat, közösségimédia-hírfolyamokat vagy – ahogy ma tesszük – szénlábnyommal kapcsolatos információkat kérsz le, a lényeg minden esetben digitális kapcsolatok létrehozása. Azt is megvizsgáljuk, hogyan őrizhetnek meg információkat a böngészők – hasonlóan ahhoz, ahogy a könyvtárak katalóguscédulákkal tartották számon, melyik könyv hová tartozik.
 
-A lecke végére egy olyan böngészőbővítményed lesz, amely valós adatokat szerez be, tárolja a felhasználói beállításokat, és gördülékeny élményt nyújt. Kezdjük!
+A lecke végére olyan böngészőbővítményed lesz, amely valódi adatokat kér le, tárolja a felhasználói beállításokat, és zökkenőmentes élményt nyújt. Vágjunk bele!
 
 ```mermaid
 mindmap
-  root((Dinamikus Kiterjesztések))
-    DOM Manipuláció
-      Elem Kiválasztás
-      Esemény Kezelés
-      Állapot Kezelés
-      Felhasználói Felület Frissítések
-    Helyi Tárolás
-      Adat Tartósság
-      Kulcs-Érték Párok
-      Munkamenet Kezelés
-      Felhasználói Beállítások
-    API Integráció
-      HTTP Kérések
-      Hitelesítés
-      Adat Elemzés
-      Hibakezelés
-    Aszinkron Programozás
-      Ígéretek
+  root((Dynamic Extensions))
+    DOM Manipulation
+      Element Selection
+      Event Handling
+      State Management
+      UI Updates
+    Local Storage
+      Data Persistence
+      Key-Value Pairs
+      Session Management
+      User Preferences
+    API Integration
+      HTTP Requests
+      URL Building
+      Data Parsing
+      Error Handling
+    Async Programming
+      Promises
       Async/Await
-      Hibák Elfogása
-      Nem Blokkoló Kód
-    Felhasználói Élmény
-      Betöltési Állapotok
-      Hiba Üzenetek
-      Sima Átmenetek
-      Adat Érvényesítés
+      Error Catching
+      Non-blocking Code
+    User Experience
+      Loading States
+      Error Messages
+      Smooth Transitions
+      Data Validation
 ```
-✅ Kövesd a megfelelő fájlokban található sorszámozott szegmenseket, hogy tudd, hová helyezd a kódodat
 
-## Az elemek beállítása a bővítményben való manipulációhoz
+✅ Kövesd a megfelelő fájlokban a számozott részeket, hogy tudd, hová kell elhelyezned a kódot
 
-Mielőtt a JavaScripted manipulálhatná a felületet, szüksége van hivatkozásokra bizonyos HTML elemekre. Gondolj rá úgy, mint egy távcsőre, amelyet bizonyos csillagokra kell irányítani – mielőtt Galileo tanulmányozhatta volna a Jupiter holdjait, először meg kellett találnia és fókuszálnia kellett magára a Jupiterre.
+## A bővítményben kezelendő elemek beállítása
 
-Az `index.js` fájlodban `const` változókat hozunk létre, amelyek megőrzik a fontos űrlapelemek referenciáit. Ez hasonló ahhoz, ahogy a tudósok megjelölik a felszerelésüket – ahelyett, hogy minden alkalommal át kellene kutatniuk a laboratóriumot, közvetlenül elérhetik, amire szükségük van.
+Mielőtt a JavaScripted kezelni tudná a felületet, hivatkozásokat kell kapnia a megfelelő HTML-elemekre. Képzeld el úgy, mintha egy távcsövet meghatározott csillagokra kellene irányítani – mielőtt Galileo megvizsgálhatta volna a Jupiter holdjait, előbb meg kellett találnia és fókuszba kellett állítania magát a Jupitert.
+
+A `index.js` fájlban létrehozunk `const` változókat, amelyek hivatkozásokat tárolnak az összes fontos űrlapelemre. Ez ahhoz hasonlít, ahogy a tudósok felcímkézik a felszerelésüket: nem kell minden alkalommal az egész laboratóriumban keresgélniük, közvetlenül elérhetik, amire szükségük van.
 
 ```mermaid
 flowchart LR
-    A[JavaScript Kód] --> B[document.querySelector]
-    B --> C[CSS Szelektorok]
-    C --> D[HTML Elemei]
+    A[JavaScript Code] --> B[document.querySelector]
+    B --> C[CSS Selectors]
+    C --> D[HTML Elements]
     
     D --> E[".form-data"]
     D --> F[".region-name"]
-    D --> G[".api-key"]
     D --> H[".loading"]
     D --> I[".errors"]
     D --> J[".result-container"]
     
-    E --> K[Űrlap Elem]
-    F --> L[Bemeneti Mező]
-    G --> M[Bemeneti Mező]
-    H --> N[Felhasználói Felület Elem]
-    I --> O[Felhasználói Felület Elem]
-    J --> P[Felhasználói Felület Elem]
+    E --> K[Form Element]
+    F --> L[Input Field]
+    H --> N[UI Element]
+    I --> O[UI Element]
+    J --> P[UI Element]
     
     style A fill:#e1f5fe
     style D fill:#e8f5e8
     style K fill:#fff3e0
     style L fill:#fff3e0
-    style M fill:#fff3e0
 ```
+
 ```javascript
-// űrlapmezők
+// form fields
 const form = document.querySelector('.form-data');
 const region = document.querySelector('.region-name');
-const apiKey = document.querySelector('.api-key');
 
-// eredmények
+// results
 const errors = document.querySelector('.errors');
 const loading = document.querySelector('.loading');
 const results = document.querySelector('.result-container');
@@ -109,16 +108,16 @@ const myregion = document.querySelector('.my-region');
 const clearBtn = document.querySelector('.clear-btn');
 ```
 
-**Ez a kód a következőket teszi:**
-- **Megfogja** az űrlapelemeket `document.querySelector()` használatával CSS osztályválasztókkal
-- **Létrehoz** hivatkozásokat a régió név és API kulcs input mezőkhöz
-- **Csatlakozik** az eredmény megjelenítő elemekhez a szén-dioxid használati adatok számára
-- **Beállítja** a hozzáférést olyan UI elemekhez, mint a betöltési jelzők és hibák üzenetei
-- **Tárolja** az egyes elemek referenciait `const` változókban az egyszerű újrafelhasználásért a kódod egészében
+**A kód a következőket végzi:**
+- **Rögzíti az** űrlapelemeket a `document.querySelector()` CSS-osztálykijelölők használatával
+- **Létrehoz** egy hivatkozást az irányítószámkörzet mezőjére
+- **Kapcsolatot létesít** a szén-dioxid-kibocsátási adatok eredményét megjelenítő elemekkel
+- **Beállítja** a felületi elemek – például a betöltésjelzők és hibaüzenetek – elérését
+- **Eltárolja** az egyes elemekre mutató hivatkozásokat egy `const` változóban, hogy a kódodban könnyen újra felhasználhasd őket
 
 ## Eseményfigyelők hozzáadása
 
-Most megadjuk a bővítményednek, hogy reagáljon a felhasználói műveletekre. Az eseményfigyelők a kódod módjai arra, hogy figyelje a felhasználói interakciókat. Gondolj rájuk úgy, mint a korai telefonközpontok kezelőire – ők hallgatták a bejövő hívásokat, és összekapcsolták a megfelelő áramköröket, amikor valaki kapcsolatot akart létesíteni.
+Most elérjük, hogy a bővítményed reagáljon a felhasználói műveletekre. Az eseményfigyelők segítségével követi a kódod a felhasználói interakciókat. Gondolj rájuk úgy, mint a régi telefonközpontok kezelőire: figyelték a bejövő hívásokat, és összekapcsolták a megfelelő áramköröket, amikor valaki kapcsolatot akart létesíteni.
 
 ```mermaid
 sequenceDiagram
@@ -128,20 +127,21 @@ sequenceDiagram
     participant API
     participant Storage
     
-    User->>Form: Kitölti a régió/API kulcsot
-    User->>Form: Rákattint a küldésre
-    Form->>JavaScript: Elküldi a submit eseményt
+    User->>Form: Fills out postcode area
+    User->>Form: Clicks submit
+    Form->>JavaScript: Triggers submit event
     JavaScript->>JavaScript: handleSubmit(e)
-    JavaScript->>Storage: Felhasználói beállítások mentése
-    JavaScript->>API: Karbon adatok lekérése
-    API->>JavaScript: Adatok visszaadása
-    JavaScript->>Form: UI frissítése az eredményekkel
+    JavaScript->>Storage: Save user preferences
+    JavaScript->>API: Fetch carbon data
+    API->>JavaScript: Returns data
+    JavaScript->>Form: Update UI with results
     
-    User->>Form: Rákattint a törlés gombra
-    Form->>JavaScript: Elküldi a kattintás eseményt
-    JavaScript->>Storage: Mentett adatok törlése
-    JavaScript->>Form: Visszaállítás kezdeti állapotra
+    User->>Form: Clicks clear button
+    Form->>JavaScript: Triggers click event
+    JavaScript->>Storage: Clear saved data
+    JavaScript->>Form: Reset to initial state
 ```
+
 ```javascript
 form.addEventListener('submit', (e) => handleSubmit(e));
 clearBtn.addEventListener('click', (e) => reset(e));
@@ -149,48 +149,47 @@ init();
 ```
 
 **Ezeknek a fogalmaknak a megértése:**
-- **Csatol** egy beküldés figyelőt az űrlaphoz, amely akkor aktiválódik, amikor a felhasználók Entert nyomnak vagy beküldik az űrlapot
-- **Kapcsol** kattintás figyelőt a törlés gombhoz az űrlap visszaállítására
-- **Átadja** az esemény objektumot `(e)` a kezelő funkcióknak további vezérlésért
-- **Azonnal meghívja** az `init()` függvényt a bővítmény kezdeti állapotának beállításához
+- **Egy** beküldési eseményfigyelőt kapcsol az űrlaphoz, amely akkor aktiválódik, amikor a felhasználók megnyomják az Entert vagy a beküldés gombra kattintanak
+- **Egy** kattintási eseményfigyelőt kapcsol a törlés gombhoz, amellyel visszaállítható az űrlap
+- **Továbbadja** az eseményobjektumot `(e)` a kezelőfüggvényeknek a további vezérlés érdekében
+- **Meghívja** a `init()` függvényt, hogy azonnal beállítsa a bővítmény kezdeti állapotát
 
-✅ Észre fogod venni a rövidített nyílfüggvény-szintaxist (arrow function), amit itt használnak. Ez a modern JavaScript megközelítés tisztább, mint a hagyományos függvény kifejezések, de mindkettő jól működik!
+✅ Figyeld meg az itt használt rövidített nyílfüggvény-szintaxist. Ez a modern JavaScript-megoldás letisztultabb a hagyományos függvénykifejezéseknél, de mindkettő ugyanúgy működik!
 
-### 🔄 **Pedagógiai ellenőrzés**
-**Eseménykezelés megértése**: Mielőtt az inicializációra lépnénk, győződj meg róla, hogy képes vagy:
-- ✅ Elmagyarázni, hogyan köti össze az `addEventListener` a felhasználói műveleteket JavaScript függvényekkel
-- ✅ Megérteni, miért adjuk át az esemény objektumot `(e)` a kezelő függvényeknek
-- ✅ Felismerni a különbséget a `submit` és a `click` események között
-- ✅ Leírni, mikor fut az `init()` függvény és miért
+### 🔄 **Tanulási ellenőrzőpont**
+**Az eseménykezelés megértése**: Az inicializálás előtt győződj meg róla, hogy tudod:
+- ✅ El tudod magyarázni, hogyan `addEventListener` kapcsolja össze a felhasználói műveleteket a JavaScript-függvényekkel
+- ✅ Megérted, miért adjuk át az eseményobjektumot `(e)` a kezelőfüggvényeknek
+- ✅ Felismered a különbséget a `submit` és a `click` események között
+- ✅ El tudod mondani, mikor fut le a `init()` függvény, és miért
 
-**Gyors önellenőrzés**: Mi történik, ha elfelejted az `e.preventDefault()` -et egy űrlap beküldésénél?
-*Válasz: Az oldal újratöltődik, elvesznek a JavaScript állapotok és megszakad a felhasználói élmény*
+**Gyors önellenőrzés**: Mi történne, ha elfelejtenéd a `e.preventDefault()` űrlapbeküldéskor?
+*Válasz: Az oldal újratöltődne, elveszne az összes JavaScript-állapot, és megszakadna a felhasználói élmény*
 
-## Az inicializáló és visszaállító függvények létrehozása
+## Az inicializáló és a visszaállító függvények létrehozása
 
-Hozzuk létre a bővítmény inicializáló logikáját. Az `init()` függvény olyan, mint egy hajó navigációs rendszere, ami ellenőrzi a műszereit – meghatározza a jelenlegi állapotot és ennek megfelelően állítja be a felületet. Ellenőrzi, hogy valaki használta-e már a bővítményedet, és betölti az előző beállításokat.
+Hozzuk létre a bővítményed inicializálási logikáját. A `init()` függvény olyan, mint egy hajó navigációs rendszere, amely ellenőrzi a műszereit: meghatározza az aktuális állapotot, és ennek megfelelően módosítja a felületet. Megnézi, hogy valaki használta-e már a bővítményt, és betölti a korábbi beállításokat.
 
-A `reset()` függvény friss kezdést ad a felhasználóknak – hasonlóan, ahogy a tudósok visszaállítják a műszereiket kísérletek között, hogy tiszta adatokat kapjanak.
+A `reset()` függvény újrakezdési lehetőséget ad a felhasználóknak – ahhoz hasonlóan, ahogy a tudósok két kísérlet között visszaállítják a műszereiket, hogy tiszta adatokkal dolgozhassanak.
 
 ```javascript
 function init() {
-	// Ellenőrizze, hogy a felhasználó korábban elmentette-e az API hitelesítő adatokat
-	const storedApiKey = localStorage.getItem('apiKey');
+	// Check if the user has already saved a postcode area
 	const storedRegion = localStorage.getItem('regionName');
 
-	// Állítsa be a bővítmény ikonját általános zöldre (helyőrző a következő lecke számára)
-	// TODO: Az ikon frissítésének megvalósítása a következő leckében
+	// Set extension icon to generic green (placeholder for future lesson)
+	// TODO: Implement icon update in next lesson
 
-	if (storedApiKey === null || storedRegion === null) {
-		// Első alkalommal használó: jelenítse meg a beállító űrlapot
+	if (storedRegion === null) {
+		// First-time user: show the setup form
 		form.style.display = 'block';
 		results.style.display = 'none';
 		loading.style.display = 'none';
 		clearBtn.style.display = 'none';
 		errors.textContent = '';
 	} else {
-		// Visszatérő felhasználó: automatikusan töltse be az elmentett adatokat
-		displayCarbonUsage(storedApiKey, storedRegion);
+		// Returning user: load their saved data automatically
+		displayCarbonUsage(storedRegion);
 		results.style.display = 'none';
 		form.style.display = 'none';
 		clearBtn.style.display = 'block';
@@ -199,287 +198,329 @@ function init() {
 
 function reset(e) {
 	e.preventDefault();
-	// Törölje a tárolt régiót, hogy a felhasználó új helyszínt választhasson
+	// Clear stored region to allow user to choose a new location
 	localStorage.removeItem('regionName');
-	// Indítsa újra az inicializációs folyamatot
+	// Restart the initialization process
 	init();
 }
 ```
 
-**Mit csinálunk itt lépésről lépésre:**
-- **Lekéri** a tárolt API kulcsot és régiót a böngésző helyi tárolójából
-- **Ellenőrzi**, hogy ez-e az első használat (nincsenek mentett adatok) vagy visszatérő felhasználó
-- **Megjeleníti** a beállító űrlapot az új felhasználók számára, és elrejti a többi felületelemet
-- **Betölti** automatikusan a korábban mentett adatokat a visszatérő felhasználók számára, és megjeleníti a visszaállítási lehetőséget
+**A történtek részletesen:**
+- **Lekéri** a böngésző helyi tárhelyén tárolt irányítószámkörzetet
+- **Ellenőrzi** hogy először használja-e valaki a bővítményt (még nincs tárolva semmi) vagy visszatérő felhasználóról van-e szó
+- **Megjeleníti** az új felhasználóknak a beállítási űrlapot, és elrejti a többi felületi elemet
+- **Betölti** a visszatérő felhasználók mentett adatait, és megjeleníti a visszaállítási lehetőséget
 - **Kezeli** a felhasználói felület állapotát az elérhető adatok alapján
 
-**A helyi tárolás (Local Storage) kulcsfogalmai:**
-- **Megőrzi** az adatokat a böngésző munkamenetek között (ellentétben a munkamenet-tárolással)
-- **Tárol** adatokat kulcs-érték párokként a `getItem()` és `setItem()` segítségével
-- **Visszaad** `null` értéket, ha nincs adat a megadott kulcshoz
-- **Egyszerű módot nyújt** a felhasználói beállítások és preferenciák megőrzésére
+**Fontos tudnivalók a Local Storage-ról:**
+- **Megőrzi** az adatokat a böngésző-munkamenetek között (a munkamenet-tárolótól eltérően)
+- **Az adatokat** kulcs-érték párokként tárolja, a `getItem()` és a `setItem()`
+- **Értékkel tér vissza** `null` ha az adott kulcshoz nem tartozik adat
+- **Egyszerű módot kínál** a felhasználói beállítások és preferenciák megjegyzésére
 
-> 💡 **Böngésző tárolás megértése**: A [LocalStorage](https://developer.mozilla.org/docs/Web/API/Window/localStorage) olyan, mintha a bővítményednek tartós memóriát adnál. Gondolj az ókori Alexandriai Könyvtárra, amely tekercseket tárolt – az információ még akkor is elérhető maradt, amikor a tudósok elmentek és visszatértek.
+> 💡 **A böngésző tárhelyének megértése**: [A LocalStorage](https://developer.mozilla.org/docs/Web/API/Window/localStorage) olyan, mintha tartós memóriát adnál a bővítményednek. Gondolj arra, hogyan tárolta az ókori alexandriai könyvtár a tekercseket: az információ akkor is elérhető maradt, amikor a tudósok távoztak, majd visszatértek.
 >
-> **Fontos jellemzők:**
-> - **Megőrzi** az adatokat még akkor is, ha bezárod a böngészőt
-> - **Túléli** a számítógép újraindítását és böngésző összeomlásokat
-> - **Nagy tárolókapacitást** biztosít a felhasználói beállításoknak
-> - **Azonnali hozzáférést** kínál hálózati késedelem nélkül
+> **Fő jellemzők:**
+> - **Megőrzi** az adatokat még a böngésző bezárása után is
+> - **Túléli** a számítógép újraindítását és a böngésző összeomlását
+> - **Jelentős tárhelyet biztosít** a felhasználói beállítások számára
+> - **Azonnali hozzáférést kínál** hálózati késleltetés nélkül
 
-> **Fontos megjegyzés**: A böngészőbővítményed saját elkülönített helyi tárolót használ, amely különválik a weboldalakétól. Ez biztonságot nyújt és megakadályozza az ütközéseket más webhelyekkel.
+> **Fontos megjegyzés**: A böngészőbővítményed saját, elkülönített helyi tárhellyel rendelkezik, amely különálló a hagyományos weboldalakétól. Ez biztonságot nyújt, és megelőzi a más webhelyekkel való ütközéseket.
 
-Megtekintheted a tárolt adataidat, ha megnyitod a böngésző Fejlesztői Eszközeit (F12), az **Alkalmazás** (Application) fülre navigálsz és kibontod a **Local Storage** szekciót.
+A tárolt adatokat a böngésző fejlesztői eszközeinek megnyitásával tekintheted meg (F12), majd lépj az **Alkalmazás** lapra, és nyisd le a **Local Storage** szakaszt.
 
 ```mermaid
 stateDiagram-v2
-    [*] --> CheckStorage: A kiterjesztés elindul
-    CheckStorage --> FirstTime: Nincs tárolt adat
-    CheckStorage --> Returning: Talált adat
+    [*] --> CheckStorage: Extension starts
+    CheckStorage --> FirstTime: No stored data
+    CheckStorage --> Returning: Data found
     
-    FirstTime --> ShowForm: Beállítási űrlap megjelenítése
-    ShowForm --> UserInput: A felhasználó adatot ad meg
-    UserInput --> SaveData: Tárolás a localStorage-ben
-    SaveData --> FetchAPI: Szénadat lekérése
+    FirstTime --> ShowForm: Display setup form
+    ShowForm --> UserInput: User enters data
+    UserInput --> SaveData: Store in localStorage
+    SaveData --> FetchAPI: Get carbon data
     
-    Returning --> LoadData: Beolvasás a localStorage-ből
-    LoadData --> FetchAPI: Szénadat lekérése
+    Returning --> LoadData: Read from localStorage
+    LoadData --> FetchAPI: Get carbon data
     
-    FetchAPI --> ShowResults: Adatok megjelenítése
-    ShowResults --> UserAction: A felhasználó interakciója
+    FetchAPI --> ShowResults: Display data
+    ShowResults --> UserAction: User interacts
     
-    UserAction --> Reset: Törlés gomb megnyomva
-    UserAction --> ShowResults: Adatok megtekintése
+    UserAction --> Reset: Clear button clicked
+    UserAction --> ShowResults: View data
     
-    Reset --> ClearStorage: Mentett adatok törlése
-    ClearStorage --> FirstTime: Vissza a beállításhoz
+    Reset --> ClearStorage: Remove saved data
+    ClearStorage --> FirstTime: Back to setup
 ```
-![Local storage panel](../../../../translated_images/hu/localstorage.472f8147b6a3f8d1.webp)
 
-> ⚠️ **Biztonsági megfontolás**: Termelési alkalmazásokban az API kulcsok LocalStorage-ben történő tárolása biztonsági kockázatokat rejt, mivel JavaScript hozzáférhet ezekhez az adatokhoz. Tanulási céllal ez az eljárás elfogadható, de éles alkalmazások esetén biztonságos szerveroldali tárolás javasolt.
+A beküldés után `SW1A`a **Local Storage** szakaszban egy bejegyzés jelenik meg a bővítményedhez:
 
-## Űrlap beküldésének kezelése
+| Kulcs | Érték |
+|---|---|
+| `regionName` | `SW1A` |
 
-Most kezeljük, mi történik, amikor valaki beküldi az űrlapot. Alapértelmezés szerint a böngészők újratöltik az oldalt űrlap beküldésekor, de ezt a viselkedést megakasztjuk, hogy gördülékenyebb legyen az élmény.
+> ⚠️ **Biztonsági megfontolás**: Az irányítószámkörzet nem titkos adat, ezért a LocalStorage megfelelő hely a tárolására. Sok API-nak viszont API-kulcsra van szüksége, a weboldalon futó JavaScript pedig bármikor kiolvashatja a LocalStorage tartalmát. A valódi alkalmazások a kulcsokat és más hitelesítő adatokat biztonságos, szerveroldali tárhelyen tárolják.
 
-Ez a megközelítés hasonló ahhoz, ahogy az irányítóközpont kezeli az űrhajóval való kommunikációt – ahelyett, hogy minden átvitelnél nullázna az egész rendszert, folyamatos működést tart fenn miközben feldolgozza az új információkat.
+## Űrlapbeküldés kezelése
 
-Hozz létre egy függvényt, amely elfogja az űrlap beküldési eseményét és kivonja a felhasználó adatát:
+Most azt kezeljük, mi történjen az űrlap beküldésekor. Alapértelmezés szerint a böngészők újratöltik az oldalt az űrlap beküldésekor, de ezt a működést felülbíráljuk, hogy gördülékenyebb élményt nyújtsunk.
+
+Ez a megközelítés ahhoz hasonlít, ahogyan az irányítóközpont kezeli az űrhajókkal folytatott kommunikációt: minden egyes üzenetváltásnál a teljes rendszer újraindítása helyett folyamatosan működnek, miközben feldolgozzák az új információkat.
+
+Hozz létre egy függvényt, amely elkapja az űrlapbeküldési eseményt, és kinyeri a felhasználó által megadott értéket:
 
 ```javascript
 function handleSubmit(e) {
 	e.preventDefault();
-	setUpUser(apiKey.value, region.value);
+	// Tidy the input: " sw1a " becomes "SW1A"
+	const postcodeArea = region.value.trim().toUpperCase();
+	setUpUser(postcodeArea);
 }
 ```
 
-**Ebben a kódrészletben:**
-- **Megakadályozza** az alapértelmezett űrlapbeküldési viselkedést, mely az oldal frissítését eredményezné
-- **Kinyeri** a felhasználói adatokat az API kulcs és régió mezőkből
-- **Átadja** az űrlapadatokat a `setUpUser()` függvénynek feldolgozásra
-- **Fenntartja** az egyoldalas alkalmazás viselkedést az oldal újratöltése nélkül
+**A fenti kódban:**
+- **Megakadályozza** az alapértelmezett űrlapbeküldési működést, amely frissítené az oldalt
+- **Megtisztítja** az irányítószámkörzet mezőjének értékét: `trim()` eltávolítja a fölösleges szóközöket, és `toUpperCase()` nagybetűssé alakítja a betűket
+- **Továbbadja** az űrlap adatait a `setUpUser()` feldolgozó függvénynek
+- **Megőrzi** az egyoldalas alkalmazás működését az oldal újratöltésének elkerülésével
 
-✅ Emlékezz, hogy az űrlap HTML mezői tartalmazzák a `required` attribútumot, így a böngésző automatikusan ellenőrzi, hogy mind az API kulcs, mind a régió megadásra került mielőtt ez a függvény lefutna.
+✅ Ne feledd, hogy a HTML-űrlap mezői tartalmazzák a `required` attribútumot, így a böngésző automatikusan ellenőrzi, hogy a felhasználó beírta-e az irányítószámkörzetet, mielőtt ez a függvény lefut.
 
-## Felhasználói beállítások konfigurálása
+## Felhasználói beállítások megadása
 
-A `setUpUser` függvény felelős a felhasználói hitelesítés mentéséért és az első API hívás elindításáért. Ez egy zökkenőmentes átmenetet teremt a beállítás és az eredmények megjelenítése között.
+A `setUpUser` függvény feladata a felhasználó irányítószámkörzetének mentése és az első API-hívás kezdeményezése. Ez zökkenőmentes átmenetet teremt a beállítások megadása és az eredmények megjelenítése között.
 
 ```javascript
-function setUpUser(apiKey, regionName) {
-	// Mentse el a felhasználói hitelesítő adatokat a jövőbeni munkamenetekhez
-	localStorage.setItem('apiKey', apiKey);
+function setUpUser(regionName) {
+	// Save the postcode area for future sessions
 	localStorage.setItem('regionName', regionName);
 	
-	// Frissítse a felhasználói felületet a betöltési állapot megjelenítéséhez
+	// Update UI to show loading state
 	loading.style.display = 'block';
 	errors.textContent = '';
 	clearBtn.style.display = 'block';
 	
-	// Szerezze be a szén-dioxid-kibocsátási adatokat a felhasználó hitelesítő adataival
-	displayCarbonUsage(apiKey, regionName);
+	// Fetch carbon usage data for that area
+	displayCarbonUsage(regionName);
 }
 ```
 
-**Lépésenként ez történik:**
-- **Mentésre kerül** az API kulcs és a régió neve a helyi tárolóban a későbbi használathoz
-- **Mutat** egy betöltési jelet, jelezve, hogy az adatok lekérése folyamatban van
-- **Törli** az előző hibák üzeneteit a megjelenítésről
-- **Megjeleníti** a tisztító gombot, hogy a felhasználók később visszaállíthassák a beállításaikat
-- **Elindítja** az API hívást a valós szén-dioxid használati adatok lekéréséhez
+**Lépésről lépésre a következő történik:**
+- **Elmenti** az irányítószámkörzetet a helyi tárhelyre későbbi felhasználásra
+- **Megjelenít** egy betöltésjelzőt, hogy tájékoztassa a felhasználókat az adatok lekéréséről
+- **Töröl** minden korábbi hibaüzenetet a megjelenítőről
+- **Láthatóvá teszi** a törlés gombot, amellyel a felhasználók később visszaállíthatják a beállításaikat
+- **Kezdeményezi** a valódi szén-dioxid-kibocsátási adatok lekérésére szolgáló API-hívást
 
-Ez a függvény zökkenőmentes felhasználói élményt nyújt az adatmegtartás és a felületfrissítések együttes kezelésével.
+Ez a függvény gördülékeny felhasználói élményt teremt azáltal, hogy egyetlen összehangolt műveletben kezeli az adatok megőrzését és a felhasználói felület frissítését.
 
-## Szén-dioxid fogyasztási adatok megjelenítése
+## A szén-dioxid-kibocsátási adatok megjelenítése
 
-Most összekapcsoljuk a kiegészítődet külső adatforrásokkal API-kon keresztül. Ez a bővítményt egy önálló eszközből olyan eszközzé alakítja, amely valós idejű információkat kérhet le az internetről.
+Most API-kon keresztül külső adatforrásokhoz kapcsoljuk a bővítményedet. Így az önálló eszközből olyanná válik, amely valós idejű információkat érhet el az internet minden részéről.
 
-**API-k megértése**
+**Az API-k megértése**
 
-Az [API-k](https://www.webopedia.com/TERM/A/API.html) teszik lehetővé az alkalmazások közötti kommunikációt. Gondolj rájuk úgy, mint a 19. századi távíró rendszerre, amely összekötötte a távoli városokat – az üzemeltetők kéréseket küldtek távoli állomásokra, és választ kaptak a kért információval. Amikor közösségi médiát nézel, hangasszisztenshez beszélsz, vagy futár appot használsz, mindig API-k segítik az adatcserét.
+[Az API-k](https://developer.mozilla.org/en-US/docs/Glossary/API) teszik lehetővé a különböző alkalmazások közötti kommunikációt. Gondolj rájuk úgy, mint a 19. században távoli városokat összekötő távíróhálózatra: a kezelők kéréseket küldtek távoli állomásoknak, majd választ kaptak a kért információkkal. Valahányszor megnézed a közösségi médiát, kérdést teszel fel egy hangasszisztensnek vagy ételkiszállító alkalmazást használsz, az API-k segítik ezeket az adatcseréket.
 
 ```mermaid
 flowchart TD
-    A[A bővítményed] --> B[HTTP kérés]
-    B --> C[CO2 Signal API]
-    C --> D{Érvényes kérés?}
-    D -->|Igen| E[Adatbázis lekérdezése]
-    D -->|Nem| F[Hiba visszaadása]
-    E --> G[Szén-dioxid adatok]
-    G --> H[JSON válasz]
-    H --> I[A bővítményed]
+    A[Your Extension] --> B[HTTP Request]
+    B --> C[Carbon Intensity API]
+    C --> D{Valid Request?}
+    D -->|Yes| E[Query Database]
+    D -->|No| F[Return Error]
+    E --> G[Carbon Data]
+    G --> H[JSON Response]
+    H --> I[Your Extension]
     F --> I
-    I --> J[Felhasználói felület frissítése]
+    I --> J[Update UI]
     
-    subgraph "API kérés"
-        K[Fejlécek: auth-token]
-        L[Paraméterek: countryCode]
-        M[Módszer: GET]
+    subgraph "API Request"
+        K["Path: /regional/postcode/SW1A"]
+        L["Header: Accept: application/json"]
+        M[Method: GET]
     end
     
-    subgraph "API válasz"
-        N[Szén-intenzitás]
-        O[Fosszilis üzemanyag %]
-        P[Időbélyeg]
+    subgraph "API Response"
+        N[Carbon Intensity]
+        O[Generation Mix]
+        P[Time Period]
     end
     
     style C fill:#e8f5e8
     style G fill:#fff3e0
     style I fill:#e1f5fe
 ```
-**Kulcsfontosságú fogalmak a REST API-król:**
-- **REST** az angol 'Representational State Transfer' (Állapotábrázolás-alapú Átvitel) kifejezés rövidítése
-- **Használ** szabványos HTTP módszereket (GET, POST, PUT, DELETE) az adatokkal való interakcióhoz
-- **Ad vissza** adatokat előre látható formátumban, általában JSON-ben
-- **Biztosít** konzisztens, URL-alapú végpontokat különféle lekérdezésekhez
 
-✅ A [CO2 Signal API](https://www.co2signal.com/) valós idejű szén-dioxid intenzitási adatokat szolgáltat villamos hálózatokról világszerte. Segít a felhasználóknak megérteni, milyen környezeti hatással jár az áramfogyasztásuk!
+**Fontos tudnivalók a REST API-król:**
+- **A REST** a „Representational State Transfer” (reprezentációs állapotátvitel) rövidítése
+- **Szabványos HTTP-metódusokat használ** szabványos HTTP-metódusokat (GET, POST, PUT, DELETE) az adatokkal való műveletekhez
+- **Kiszámítható formátumú adatokat ad vissza** jellemzően JSON formátumban
+- **Egységes, URL-alapú végpontokat biztosít** a különböző típusú kérésekhez
 
-> 💡 **Az aszinkron JavaScript megértése**: Az [`async` kulcsszó](https://developer.mozilla.org/docs/Web/JavaScript/Reference/Statements/async_function) lehetővé teszi, hogy a kód megfelelően kezelje a párhuzamos műveleteket. Amikor adatot kérsz egy szervertől, nem akarod, hogy a bővítményed teljesen megfagyjon – olyan lenne, mintha a légiforgalmi irányítás minden műveletet leállítana, amíg egy gép nem válaszol.
+✅ Az általunk használt [Carbon Intensity API-t](https://carbon-intensity.github.io/api-definitions/) Nagy-Britannia Nemzeti Energiarendszer-üzemeltetője működteti (NESO). Ingyenesen használható, nem igényel API-kulcsot, és megadja Nagy-Britannia egyes régióinak szén-dioxid-intenzitását, valamint az elektromos áram előállításához használt energiahordozók összetételét; az adatokat félóránként frissítik. Ez segít a felhasználóknak megérteni az áramfogyasztásuk környezeti hatását!
+
+> 💡 **Az aszinkron JavaScript megértése**: Az [`async` kulcsszó](https://developer.mozilla.org/docs/Web/JavaScript/Reference/Statements/async_function) lehetővé teszi, hogy a kódod egyszerre több műveletet kezeljen. Amikor adatot kérsz egy szervertől, nem szeretnéd, hogy az egész bővítmény lefagyjon – ez olyan lenne, mintha a légiforgalmi irányítás minden tevékenységet leállítana, amíg választ vár egy repülőgéptől.
 >
-> **Főbb előnyök:**
-> - **Fenntartja** a bővítmény válaszkészségét az adatok betöltése közben
-> - **Lehetővé teszi**, hogy más kód futjon a hálózati kérés alatt
-> - **Javítja** a kód olvashatóságát a hagyományos callback-ekhez képest
-> - **Lehetővé teszi** a hálózati hibák szép kezelését
+> **Fő előnyök:**
+> - **Működőképesen tartja** a bővítményt az adatok betöltése közben
+> - **Lehetővé teszi** hogy hálózati kérések alatt is futhasson a többi kód
+> - **Javítja** a kód olvashatóságát a hagyományos visszahívási mintákhoz képest
+> - **Lehetővé teszi** a hálózati problémák elegáns kezelését
 
-Nézd meg ezt a rövid videót az `async`-ról:
+Íme egy rövid videó erről: `async`:
 
-[![Async és Await a Promise-ok kezeléséhez](https://img.youtube.com/vi/YwmlRkrxvkk/0.jpg)](https://youtube.com/watch?v=YwmlRkrxvkk "Async és Await a Promise-ok kezeléséhez")
+[![Async és Await az ígéretek kezeléséhez](https://img.youtube.com/vi/YwmlRkrxvkk/0.jpg)](https://youtube.com/watch?v=YwmlRkrxvkk "Async and Await for managing promises")
 
-> 🎥 Kattints a fenti képre egy videóért az async/await témában.
+> 🎥 Kattints a fenti képre az async és az/await használatáról szóló videóért.
 
-### 🔄 **Pedagógiai ellenőrzés**
-**Aszinkron programozás megértése**: Mielőtt az API függvényre ugrunk, győződj meg róla, hogy érted:
-- ✅ Miért használjuk az `async/await`-et a bővítmény blokkosítása helyett
-- ✅ Hogyan kezelik a `try/catch` blokkok a hálózati hibákat elegánsan
-- ✅ Mi a különbség a szinkron és aszinkron műveletek között
-- ✅ Miért hibázhat egy API hívás, és hogyan kezeljük ezeket a hibákat
+### 🔄 **Tanulási ellenőrzőpont**
+**Az aszinkron programozás megértése**: Az API-függvény részletes vizsgálata előtt ellenőrizd, hogy érted-e a következőket:
+- ✅ Miért használjuk a `async/await` megoldást a teljes bővítmény blokkolása helyett
+- ✅ Hogyan kezelik a `try/catch` blokkok a hálózati hibákat
+- ✅ A szinkron és az aszinkron műveletek közötti különbség
+- ✅ Miért hiúsulhatnak meg az API-hívások, és hogyan kezeljük ezeket a hibákat
 
-**Valós példák az aszinkron működésre:**
-- **Ételrendelés**: Nem vársz a konyhánál – kapsz egy bizonylatot és közben mást csinálsz
-- **E-mailek küldése**: Az e-mail alkalmazásod nem fagy le küldés közben – további leveleket írhatsz
-- **Weboldalak betöltése**: Képek fokozatosan töltődnek be, miközben már olvashatod a szöveget
+**Kapcsolat a való világgal**: Gondolj a mindennapokban előforduló aszinkron példákra:
+- **Ételrendelés**: Nem várakozol a konyha mellett – kapsz egy nyugtát, és közben más teendőiddel foglalkozol
+- **E-mailek küldése**: Az e-mail-alkalmazásod nem fagy le küldés közben – további leveleket is megírhatsz
+- **Weboldalak betöltése**: A képek fokozatosan töltődnek be, miközben te már olvashatod a szöveget
 
-**API hitelesítési folyamat:**
+**Az API-kérés folyamata**:
 ```mermaid
 sequenceDiagram
     participant Ext as Extension
-    participant API as CO2 Signal API
-    participant DB as Adatbázis
+    participant API as Carbon Intensity API
+    participant DB as Database
     
-    Ext->>API: Kérés auth-token-nal
-    API->>API: Token érvényesítése
-    API->>DB: Szén-dioxid adatok lekérdezése
-    DB->>API: Adatok visszaadása
-    API->>Ext: JSON válasz
-    Ext->>Ext: Felhasználói felület frissítése
+    Ext->>API: GET /regional/postcode/SW1A
+    API->>API: Look up the region for SW1A
+    API->>DB: Query carbon data
+    DB->>API: Return data
+    API->>Ext: JSON response
+    Ext->>Ext: Update UI
 ```
-Hozd létre a függvényt, amely lekéri és megjeleníti a szén-dioxid fogyasztási adatokat:
+
+Hozd létre a szén-dioxid-kibocsátási adatok lekérésére és megjelenítésére szolgáló függvényt:
 
 ```javascript
-// Modern fetch API megközelítés (nem szükséges külső függőség)
-async function displayCarbonUsage(apiKey, region) {
+// Modern fetch API approach (no external dependencies needed)
+async function displayCarbonUsage(regionName) {
 	try {
-		// Szén-dioxid intenzitási adatok lekérése a CO2 Signal API-ról
-		const response = await fetch('https://api.co2signal.com/v1/latest', {
-			method: 'GET',
-			headers: {
-				'auth-token': apiKey,
-				'Content-Type': 'application/json'
-			},
-			// Adjon hozzá lekérdezési paramétereket a konkrét régióhoz
-			...new URLSearchParams({ countryCode: region }) && {
-				url: `https://api.co2signal.com/v1/latest?countryCode=${region}`
-			}
-		});
+		// Fetch carbon intensity data for the postcode area (no API key needed)
+		const response = await fetch(
+			`https://api.carbonintensity.org.uk/regional/postcode/${encodeURIComponent(regionName)}`,
+			{ headers: { Accept: 'application/json' } }
+		);
 
-		// Ellenőrizze, hogy az API kérés sikeres volt-e
+		// Check if the API request was successful
 		if (!response.ok) {
 			throw new Error(`API request failed: ${response.status}`);
 		}
 
 		const data = await response.json();
-		const carbonData = data.data;
+		// The region and its latest reading are the first items in two arrays
+		const regionData = data.data[0];
+		const reading = regionData.data[0];
 
-		// Számolja ki a kerekített szén-dioxid intenzitási értéket
-		const carbonIntensity = Math.round(carbonData.carbonIntensity);
+		const carbonIntensity = reading.intensity.forecast;
+		// Add up the share of electricity made from gas and coal
+		const fossilFuelPercentage = reading.generationmix
+			.filter((source) => source.fuel === 'gas' || source.fuel === 'coal')
+			.reduce((total, source) => total + source.perc, 0);
 
-		// Frissítse a felhasználói felületet a lekért adatokkal
+		// Update the user interface with fetched data
 		loading.style.display = 'none';
 		form.style.display = 'none';
-		myregion.textContent = region.toUpperCase();
+		myregion.textContent = `${regionData.shortname} (${regionName})`;
 		usage.textContent = `${carbonIntensity} grams (grams CO₂ emitted per kilowatt hour)`;
-		fossilfuel.textContent = `${carbonData.fossilFuelPercentage.toFixed(2)}% (percentage of fossil fuels used to generate electricity)`;
+		fossilfuel.textContent = `${fossilFuelPercentage.toFixed(2)}% (percentage of electricity made from gas and coal)`;
 		results.style.display = 'block';
 
-		// TODO: calculateColor(carbonIntensity) - valósítsa meg a következő leckében
+		// TODO: calculateColor(carbonIntensity) - implement in next lesson
 
 	} catch (error) {
 		console.error('Error fetching carbon data:', error);
 		
-		// Mutasson felhasználóbarát hibaüzenetet
+		// Show user-friendly error message
 		loading.style.display = 'none';
 		results.style.display = 'none';
-		errors.textContent = 'Sorry, we couldn\'t fetch data for that region. Please check your API key and region code.';
+		errors.textContent = 'Sorry, we couldn\'t fetch data for that area. Please check the postcode area, for example SW1A.';
 	}
 }
 ```
 
-**Lépések részletesen:**
-- **Használja** a modern `fetch()` API-t, külső könyvtárak (pl. Axios) helyett, hogy tiszta, függőségmentes kódot kapjunk
-- **Megvalósítja** a helyes hibakezelést a `response.ok` ellenőrzéssel, hogy korán észlelje az API hibákat
-- **Kezeli** az aszinkron műveleteket `async/await` segítségével az olvashatóbb kódért
-- **Hitelesíti** magát a CO2 Signal API-val az `auth-token` fejléccel
-- **Feldolgozza** a JSON válaszadatot és kinyeri a szén-intenzitási információkat
-- **Frissíti** több UI elemet formázott környezeti adatokkal
-- **Nyújt** felhasználóbarát hibajelzéseket API hibák esetén
+Íme egy példa arra a JSON-adatra, amelyet az API küldött vissza `SW1A` 2026. december 9-én. Az értékek félóránként változnak:
 
-**Fontos modern JavaScript fogalmak:**
-- **Sablon literálok** `${}` szintaxissal a tiszta string formázáshoz
-- **Hibakezelés** try/catch blokkokkal a robosztus alkalmazáshoz
-- **Async/await** minta a hálózati kérések elegáns kezeléséhez
-- **Objektum destrukturálás** az API válaszok adatainak kivonásához
-- **Metódus láncolás** több DOM művelethez
+```json
+{
+  "data": [
+    {
+      "regionid": 13,
+      "dnoregion": "UKPN London",
+      "shortname": "London",
+      "postcode": "SW1A",
+      "data": [
+        {
+          "from": "2026-12-09T13:00Z",
+          "to": "2026-12-09T13:30Z",
+          "intensity": { "forecast": 224, "index": "high" },
+          "generationmix": [
+            { "fuel": "biomass", "perc": 4.4 },
+            { "fuel": "coal", "perc": 0 },
+            { "fuel": "imports", "perc": 6.2 },
+            { "fuel": "gas", "perc": 48.1 },
+            { "fuel": "nuclear", "perc": 8.7 },
+            { "fuel": "other", "perc": 0 },
+            { "fuel": "hydro", "perc": 0.1 },
+            { "fuel": "solar", "perc": 4.3 },
+            { "fuel": "wind", "perc": 28.2 }
+          ]
+        }
+      ]
+    }
+  ]
+}
+```
 
-✅ Ez a függvény számos fontos webfejlesztési koncepciót mutat be – külső szerverekkel kommunikál, hitelesít, feldolgoz adatokat, frissíti a felületet, és hiba esetén szépen kezeli a helyzetet. Ezek alapvető készségek a profi fejlesztők számára.
+A földgáz és a szén együtt 48,1%-ot tesz ki, ezért a bővítmény 48,10% fosszilis tüzelőanyagot jelez London esetében. A `index` az API saját értékelése, a „nagyon alacsony” és a „nagyon magas” közötti skálán.
+
+**A történtek részletesen:**
+- **A modern** használja `fetch()` API-t, külső könyvtárak – például az Axios – helyett, így a kód letisztultabb, és nem igényel függőségeket
+- **Megvalósítja** a megfelelő hibavizsgálatot a `response.ok` segítségével, hogy korán felismerje az API-hibákat
+- **Kezeli** az aszinkron műveleteket a `async/await` használatával, így a kód folyamata olvashatóbb
+- **Összeállítja** az irányítószámkörzetből a kérés URL-jét egy sablonsztring segítségével, a `encodeURIComponent()` használatával, hogy az érték biztonságosan szerepelhessen az URL-ben
+- **Feldolgozza** a JSON-választ, és kinyeri belőle a szén-dioxid-intenzitásra vonatkozó adatokat
+- **Összeadja** a földgáz és a szén arányát az energiatermelési összetételben a `filter()` és a `reduce()`
+- **Frissít** több felületi elemet formázott környezeti adatokkal
+- **Felhasználóbarát hibaüzeneteket jelenít meg** ha az API-hívások meghiúsulnak
+
+**A bemutatott modern JavaScript fontos fogalmai:**
+- **Sablonsztringek** a `${}` szintaxissal a karakterláncok egyszerű formázásához
+- **Hibakezelés** try és/catch blokkokkal a robusztus alkalmazásokért
+- **Az async/await** minta a hálózati kérések gördülékeny kezelésére
+- **Tömbmetódusok** például a `filter()` és a `reduce()` adatlisták kezeléséhez
+- **Metódusláncolás** több DOM-módosításhoz
+
+✅ Ez a függvény számos fontos webfejlesztési fogalmat mutat be: kommunikációt külső szerverekkel, adatfeldolgozást, felületek frissítését és a hibák megfelelő kezelését. Ezek olyan alapvető készségek, amelyeket a profi fejlesztők rendszeresen használnak.
 
 ```mermaid
 flowchart TD
-    A[API hívás indítása] --> B[Kérés lekérése]
-    B --> C{Hálózat sikeres?}
-    C -->|Nem| D[Hálózati hiba]
-    C -->|Igen| E{Válasz rendben?}
-    E -->|Nem| F[API hiba]
-    E -->|Igen| G[JSON feldolgozása]
-    G --> H{Érvényes adatok?}
-    H -->|Nem| I[Adathiba]
-    H -->|Igen| J[Felület frissítése]
+    A[Start API Call] --> B[Fetch Request]
+    B --> C{Network Success?}
+    C -->|No| D[Network Error]
+    C -->|Yes| E{Response OK?}
+    E -->|No| F[API Error]
+    E -->|Yes| G[Parse JSON]
+    G --> H{Valid Data?}
+    H -->|No| I[Data Error]
+    H -->|Yes| J[Update UI]
     
-    D --> K[Hibás üzenet megjelenítése]
+    D --> K[Show Error Message]
     F --> K
     I --> K
-    J --> L[Betöltés elrejtése]
+    J --> L[Hide Loading]
     K --> L
     
     style A fill:#e1f5fe
@@ -487,168 +528,171 @@ flowchart TD
     style K fill:#ffebee
     style L fill:#f3e5f5
 ```
-### 🔄 **Pedagógiai ellenőrzés**
-**Teljes rendszer áttekintése**: Győződj meg a folyamat mesteri ismeretéről:
-- ✅ Hogyan teszik lehetővé a DOM referenciák a JavaScript számára a felület vezérlését
-- ✅ Miért teremt a helyi tárolás állandóságot a böngésző munkamenetek között
-- ✅ Hogyan biztosítja az async/await, hogy az API hívások ne fagyasszák le a bővítményt
-- ✅ Mi történik API hibák esetén és hogyan kezeljük a hibákat
-- ✅ Miért része a felhasználói élménynek a betöltési állapot és a hibaüzenetek mutatása
 
-🎉 **Amit elértél:** Készítettél egy böngészőbővítményt, amely:
-- **Csatlakozik** az internethez és valós környezeti adatokat szerez be
-- **Megőrzi** a felhasználói beállításokat munkamenetek között
-- **Kezeli** a hibákat szépen, nem omlik össze
-- **Zökkenőmentes, professzionális** felhasználói élményt biztosít
+### 🔄 **Pedagógiai ellenőrzőpont**
+**A teljes rendszer megértése**: Ellenőrizd, hogy átlátod-e a teljes folyamatot:
+- ✅ Hogyan teszik lehetővé a DOM-hivatkozások, hogy a JavaScript vezérelje a felületet
+- ✅ Miért biztosít állandóságot a local storage a böngésző-munkamenetek között
+- ✅ Hogyan teszi lehetővé az async/await az API-hívásokat anélkül, hogy lefagyna a bővítmény
+- ✅ Mi történik, ha az API-hívások sikertelenek, és hogyan kezeljük a hibákat
+- ✅ Miért része a felhasználói élménynek a betöltési állapotok és hibaüzenetek megjelenítése
 
-Teszteld le a munkádat az `npm run build` futtatásával, majd frissítsd a bővítményt a böngésződben. Most már egy működő szénlábnyom-követőd van. A következő lecke dinamikus ikon funkciókat fog hozzáadni, hogy teljes legyen a bővítmény.
+🎉 **Amit elértél:** Létrehoztál egy böngészőbővítményt, amely:
+- **Kapcsolódik** az internethez, és valós környezeti adatokat kér le
+- **Megőrzi** a felhasználói beállításokat a munkamenetek között
+- **Kezeli** a hibákat, ahelyett hogy összeomlana
+- **Biztosít** zökkenőmentes, professzionális felhasználói élményt
+
+Teszteld a munkádat a futtatásával `npm run build` majd frissítsd a böngészőben a bővítményt. Most már van egy működő karbonlábnyom-követőd. A következő leckében dinamikus ikonfunkciót adunk hozzá a bővítmény teljessé tételéhez.
 
 ---
 
 ## GitHub Copilot Agent kihívás 🚀
 
-Használd az Agent módot a következő kihívás teljesítéséhez:
-**Leírás:** Fejleszd tovább a böngészőbővítményt hibakezelési fejlesztésekkel és felhasználói élményt javító funkciókkal. Ez a kihívás segít az API-k, a helyi tároló és a DOM manipuláció gyakorlásában modern JavaScript minták használatával.
+Az Agent mód használatával oldd meg a következő kihívást:
 
-**Feladat:** Hozz létre egy továbbfejlesztett változatot a displayCarbonUsage függvényből, amely tartalmazza: 1) egy újrapróbálkozási mechanizmust sikertelen API hívásokra exponenciális visszalépéssel, 2) bemeneti érvényesítést a régiókódra az API hívás előtt, 3) betöltési animációt előrehaladási jelzőkkel, 4) az API válaszok tárolását localStorage-ban lejárati időbélyeggel (30 percig cache-elve), valamint 5) egy funkciót a korábbi API hívások történeti adatainak megjelenítésére. Emellett adj megfelelő TypeScript-stílusú JSDoc kommenteket az összes függvényparaméter és visszatérési típus dokumentálásához.
+**Leírás:** Bővítsd a böngészőbővítményt a hibakezelés továbbfejlesztésével és a felhasználói élmény javításával. Ezzel a kihívással gyakorolhatod az API-k, a helyi tárhely és a DOM-manipuláció használatát modern JavaScript-mintákkal.
 
-További információ az [agent mode](https://code.visualstudio.com/blogs/2025/02/24/introducing-copilot-agent-mode) funkcióról.
+**Utasítás:** Készítsd el a displayCarbonUsage függvény továbbfejlesztett változatát, amely tartalmazza a következőket: 1) újrapróbálkozási mechanizmus sikertelen API-hívásokhoz, exponenciális várakozással, 2) a régiókód ellenőrzése az API-hívás előtt, 3) betöltési animáció folyamatjelzőkkel, 4) az API-válaszok gyorsítótárazása localStorage-ban lejárati időbélyegekkel (30 perces gyorsítótár), valamint 5) egy funkció, amely megjeleníti a korábbi API-hívások előzményeit. Egészítsd ki megfelelő, TypeScript-stílusú JSDoc-megjegyzésekkel, amelyek dokumentálják az összes függvényparamétert és visszatérési típust.
+
+Tudj meg többet az [Agent módról](https://code.visualstudio.com/blogs/2025/02/24/introducing-copilot-agent-mode) itt.
 
 ## 🚀 Kihívás
 
-Bővítsd az API-kkal kapcsolatos ismereteidet azzal, hogy felfedezed a böngésző-alapú API-k gazdagságát a webfejlesztéshez. Válassz az alábbi böngésző API-k közül, és készíts egy kis bemutatót:
+Bővítsd az API-kkal kapcsolatos ismereteidet a webfejlesztéshez elérhető, böngészőalapú API-k széles választékának felfedezésével. Válassz egyet ezek közül a böngésző-API-k közül, és készíts egy kis bemutatót:
 
-- [Geolocation API](https://developer.mozilla.org/docs/Web/API/Geolocation_API) - Szerezd meg a felhasználó aktuális helyzetét
-- [Notification API](https://developer.mozilla.org/docs/Web/API/Notifications_API) - Küldj asztali értesítéseket
-- [HTML Drag and Drop API](https://developer.mozilla.org/docs/Web/API/HTML_Drag_and_Drop_API) - Hozz létre interaktív drag felületeket
-- [Web Storage API](https://developer.mozilla.org/docs/Web/API/Web_Storage_API) - Haladó helyi tárolási technikák
-- [Fetch API](https://developer.mozilla.org/docs/Web/API/Fetch_API) - Modern alternatíva az XMLHttpRequest helyett
+- [Geolocation API](https://developer.mozilla.org/docs/Web/API/Geolocation_API) - A felhasználó aktuális helyzetének lekérése
+- [Notification API](https://developer.mozilla.org/docs/Web/API/Notifications_API) - Asztali értesítések küldése
+- [HTML Drag and Drop API](https://developer.mozilla.org/docs/Web/API/HTML_Drag_and_Drop_API) - Interaktív, húzással kezelhető felületek létrehozása
+- [Web Storage API](https://developer.mozilla.org/docs/Web/API/Web_Storage_API) - Fejlett helyi tárolási technikák
+- [Fetch API](https://developer.mozilla.org/docs/Web/API/Fetch_API) - Az XMLHttpRequest modern alternatívája
 
-**Kutatási kérdések, amiket érdemes átgondolni:**
+**Megfontolandó kutatási kérdések:**
 - Milyen valós problémákat old meg ez az API?
-- Hogyan kezeli az API a hibákat és szélsőséges eseteket?
-- Milyen biztonsági megfontolások vannak az API használatakor?
-- Mennyire támogatott ez az API különböző böngészőkben?
+- Hogyan kezeli az API a hibákat és a szélsőséges eseteket?
+- Milyen biztonsági szempontokat kell figyelembe venni az API használatakor?
+- Milyen széles körben támogatják ezt az API-t a különböző böngészők?
 
-Kutatásod után határozd meg, milyen jellemzők tesznek egy API-t fejlesztőbaráttá és megbízhatóvá.
+A kutatás után határozd meg, milyen jellemzőktől lesz egy API fejlesztőbarát és megbízható.
 
-## Előadás Utáni Kvíz
+## Lecke utáni kvíz
 
-[Előadás utáni kvíz](https://ff-quizzes.netlify.app/web/quiz/26)
+[Lecke utáni kvíz](https://ff-quizzes.netlify.app/web/quiz/26)
 
-## Áttekintés & Önálló Tanulás
+## Áttekintés és önálló tanulás
 
-Ebben a leckében megismerted a LocalStorage és az API-k működését, amelyek mind nagyon hasznosak a profi webfejlesztők számára. Gondolkodj el, hogyan működnek ezek ketten együtt! Gondold végig, hogyan terveznél meg egy weboldalt, amely elemeket tárol az API használatához.
+Ebben a leckében a LocalStorage-ról és az API-król tanultál, amelyek mindkettő nagyon hasznosak a professzionális webfejlesztők számára. El tudod képzelni, hogyan működik együtt ez a két dolog? Gondold át, hogyan építenél fel egy olyan webhelyet, amely olyan elemeket tárol, amelyeket egy API használ majd fel.
 
-### ⚡ **Mit Tehetsz a Következő 5 Percben**
-- [ ] Nyisd meg a DevTools Alkalmazás fület és fedezd fel a localStorage-t bármely weboldalon
-- [ ] Készíts egy egyszerű HTML űrlapot és teszteld az űrlap érvényesítést a böngészőben
-- [ ] Próbálj meg adatokat tárolni és lekérni a localStorage segítségével a böngésző konzoljában
-- [ ] Vizsgáld meg az elküldött űrlapadatokat a Hálózat fülön keresztül
+### ⚡ **Amit a következő 5 percben megtehetsz**
+- [ ] Nyisd meg a DevTools Application lapját, és fedezd fel bármely webhely localStorage-tárhelyét
+- [ ] Készíts egy egyszerű HTML-űrlapot, és teszteld a böngészőben az űrlapellenőrzést
+- [ ] Próbálj adatokat tárolni és lekérni a böngésző konzoljában a localStorage használatával
+- [ ] Vizsgáld meg a Network lap használatával az elküldött űrlapadatokat
 
-### 🎯 **Mit Érhetsz El Most Órán Belül**
-- [ ] Fejezd be az előadás utáni kvízt és értsd meg az űrlapkezelés koncepcióit
-- [ ] Építs egy böngészőbővítményt, amely űrlap segítségével menti a felhasználói beállításokat
-- [ ] Valósíts meg kliensoldali űrlapévvényesítést hasznos hibajelzésekkel
-- [ ] Gyakorold a chrome.storage API használatát a bővítmény adatainak megőrzéséhez
-- [ ] Készíts felhasználói felületet, amely reagál a mentett felhasználói beállításokra
+### 🎯 **Amit ezen az órán elérhetsz**
+- [ ] Töltsd ki a lecke utáni kvízt, és értsd meg az űrlapkezelés alapelveit
+- [ ] Készíts olyan böngészőbővítmény-űrlapot, amely menti a felhasználói beállításokat
+- [ ] Valósíts meg kliensoldali űrlapellenőrzést hasznos hibaüzenetekkel
+- [ ] Gyakorold a chrome.storage API használatát a bővítményadatok megőrzésére
+- [ ] Készíts olyan felhasználói felületet, amely reagál a mentett felhasználói beállításokra
 
-### 📅 **Hétköznapi Bővítményfejlesztés**
-- [ ] Készíts egy teljes funkcionalitású böngészőbővítményt űrlapfunkcióval
-- [ ] Sajátítsd el a különféle tárolási opciókat: helyi, szinkronizált és munkamenet tárolás
-- [ ] Valósíts meg haladó űrlapfunkciókat, mint az automatikus kiegészítés és érvényesítés
-- [ ] Adj hozzá import/export funkciókat a felhasználói adatokhoz
-- [ ] Teszteld bővítményedet különböző böngészőkön alaposan
-- [ ] Finomhangold a felhasználói élményt és hibakezelést
+### 📅 **Egyhetes bővítményfejlesztési terved**
+- [ ] Készíts teljes funkcionalitású böngészőbővítményt űrlapfunkciókkal
+- [ ] Sajátítsd el a különböző tárolási lehetőségeket: local, sync és session storage
+- [ ] Valósíts meg fejlett űrlapfunkciókat, például automatikus kiegészítést és ellenőrzést
+- [ ] Adj hozzá importálási/és exportálási funkciókat a felhasználói adatokhoz
+- [ ] Alaposan teszteld a bővítményt különböző böngészőkben
+- [ ] Finomítsd a bővítmény felhasználói élményét és hibakezelését
 
-### 🌟 **Hónapok Alatti Web API Mesterség**
-- [ ] Készíts bonyolult alkalmazásokat különféle böngésző-tároló API-k felhasználásával
-- [ ] Tanuld meg az offline-first fejlesztési mintákat
-- [ ] Vegyél részt nyílt forráskódú projektekben adatmegőrzés témakörben
-- [ ] Válj szakértővé az adatvédelmi fejlesztésben és a GDPR betartásában
-- [ ] Készíts újrahasznosítható könyvtárakat űrlapkezeléshez és adatmenedzsmenthez
-- [ ] Oszd meg tudásod a web API-k és bővítményfejlesztés területén
+### 🌟 **Egy hónapos terv a webes API-k mesteri elsajátításához**
+- [ ] Készíts összetett alkalmazásokat különféle böngészőtárolási API-k használatával
+- [ ] Ismerd meg az offline működést előtérbe helyező fejlesztési mintákat
+- [ ] Járulj hozzá az adatmegőrzéssel foglalkozó nyílt forráskódú projektekhez
+- [ ] Sajátítsd el az adatvédelem-központú fejlesztést és a GDPR-megfelelést
+- [ ] Készíts újrafelhasználható könyvtárakat az űrlapkezeléshez és az adatkezeléshez
+- [ ] Oszd meg a webes API-kkal és a bővítményfejlesztéssel kapcsolatos tudásodat
 
-## 🎯 A Te Bővítményfejlesztési Mesterré Válás Idővonala
+## 🎯 A bővítményfejlesztési készségeid fejlődésének ütemterve
 
 ```mermaid
 timeline
-    title API Integráció & Tárolási Tanulási Folyamat
+    title API Integration & Storage Learning Progression
     
-    section DOM Alapok (15 perc)
-        Elem Referenciák: querySelector elsajátítása
-                          : Eseményfigyelő beállítása
-                          : Állapotkezelés alapjai
+    section DOM Fundamentals (15 minutes)
+        Element References: querySelector mastery
+                          : Event listener setup
+                          : State management basics
         
-    section Helyi Tároló (20 perc)
-        Adatmegőrzés: Kulcs-érték tárolás
-                        : Munkamenet kezelés
-                        : Felhasználói preferencia kezelése
-                        : Tároló ellenőrző eszközök
+    section Local Storage (20 minutes)
+        Data Persistence: Key-value storage
+                        : Session management
+                        : User preference handling
+                        : Storage inspection tools
         
-    section Űrlap Kezelés (25 perc)
-        Felhasználói Bevitel: Űrlap ellenőrzés
-                  : Esemény megelőzés
-                  : Adatkinyerés
-                  : Felhasználói felület állapotváltások
+    section Form Handling (25 minutes)
+        User Input: Form validation
+                  : Event prevention
+                  : Data extraction
+                  : UI state transitions
         
-    section API Integráció (35 perc)
-        Külső Kommunikáció: HTTP kérések
-                              : Hitelesítési minták
-                              : JSON adat elemzés
-                              : Válasz kezelése
+    section API Integration (35 minutes)
+        External Communication: HTTP requests
+                              : Building request URLs
+                              : JSON data parsing
+                              : Response handling
         
-    section Aszinkron Programozás (40 perc)
-        Modern JavaScript: Promise kezelés
-                         : Async/await minták
-                         : Hibakezelés
-                         : Nem blokkoló műveletek
+    section Async Programming (40 minutes)
+        Modern JavaScript: Promise handling
+                         : Async/await patterns
+                         : Error management
+                         : Non-blocking operations
         
-    section Hibakezelés (30 perc)
-        Robusztus Alkalmazások: Try/catch blokkok
-                           : Felhasználóbarát üzenetek
-                           : Zseniális leépítés
-                           : Hibakeresési technikák
+    section Error Handling (30 minutes)
+        Robust Applications: Try/catch blocks
+                           : User-friendly messages
+                           : Graceful degradation
+                           : Debugging techniques
         
-    section Haladó Minták (1 hét)
-        Szakmai Fejlődés: Gyorsítótár stratégiák
-                                : Korlátozás szabályozás
-                                : Újrapróbálkozási mechanizmusok
-                                : Teljesítmény optimalizálás
+    section Advanced Patterns (1 week)
+        Professional Development: Caching strategies
+                                : Rate limiting
+                                : Retry mechanisms
+                                : Performance optimization
         
-    section Termelési Készségek (1 hónap)
-        Vállalati Funkciók: Biztonsági legjobb gyakorlatok
-                           : API verziózás
-                           : Megfigyelés és naplózás
-                           : Skálázható architektúra
+    section Production Skills (1 month)
+        Enterprise Features: Security best practices
+                           : API versioning
+                           : Monitoring & logging
+                           : Scalable architecture
 ```
-### 🛠️ A Teljes Stack Fejlesztői Eszköztárad Összefoglalója
 
-A lecke elvégzése után most már rendelkezel a következőkkel:
-- **DOM Mesterség**: Pontos elemkiválasztás és manipuláció
-- **Tárolási Szakértelem**: Tartós adatkezelés localStorage segítségével
-- **API Integráció**: Valós idejű adatlekérés és hitelesítés
-- **Aszinkron Programozás**: Nem blokkoló műveletek modern JavaScript-tel
-- **Hibakezelés**: Robosztus alkalmazások, amelyek szépen kezelik a hibákat
-- **Felhasználói Élmény**: Betöltési állapotok, érvényesítés, gördülékeny interakciók
-- **Modern Minták**: fetch API, async/await és ES6+ funkciók
+### 🛠️ A teljes körű fejlesztői eszköztárad összefoglalója
 
-**Szakmai Készségek:** Olyan mintákat valósítottál meg, amiket használnak:
-- **Webalkalmazásokban**: Egylapos appok külső adatforrásokkal
-- **Mobilfejlesztésben**: API-alapú appok offline képességekkel
-- **Asztali szoftverekben**: Electron appok tartós tárolással
-- **Vállalati rendszerekben**: Hitelesítés, cache-elés és hibakezelés
-- **Modern keretrendszerekben**: React/Vue/Angular adatkezelési minták
+A lecke elvégzése után már rendelkezel a következőkkel:
+- **DOM-ismeretek**: Elemek pontos megkeresése és módosítása
+- **Tárolási szakértelem**: Tartós adatkezelés localStorage használatával
+- **API-integráció**: Valós idejű adatlekérés és JSON-elemzés
+- **Aszinkron programozás**: Nem blokkoló műveletek modern JavaScripttel
+- **Hibakezelés**: Robusztus alkalmazások, amelyek megfelelően kezelik a hibákat
+- **Felhasználói élmény**: Betöltési állapotok, ellenőrzés és gördülékeny interakciók
+- **Modern minták**: fetch API, async/await és ES6+-funkciók
 
-**Következő szint:** Készen állsz fejlettebb témák felfedezésére, mint cache stratégiák, valós idejű WebSocket kapcsolat vagy összetett állapotkezelés!
+**Megszerzett szakmai készségek**: Az alábbi területeken használt mintákat valósítottál meg:
+- **Webalkalmazások**: Egyoldalas alkalmazások külső adatforrásokkal
+- **Mobilfejlesztés**: API-vezérelt alkalmazások offline képességekkel
+- **Asztali szoftverek**: Electron-alkalmazások tartós tárhellyel
+- **Vállalati rendszerek**: Hitelesítés, gyorsítótárazás és hibakezelés
+- **Modern keretrendszerek**: React/Vue/Angular adatkezelési minták
+
+**Következő lépés**: Készen állsz a fejlettebb témák felfedezésére, például a gyorsítótárazási stratégiákra, a valós idejű WebSocket-kapcsolatokra vagy az összetett állapotkezelésre!
 
 ## Feladat
 
-[API átvétele](assignment.md)
+[Használj egy API-t](assignment.md)
 
 ---
 
 <!-- CO-OP TRANSLATOR DISCLAIMER START -->
-**Felelősségkizárás**:  
-Ezt a dokumentumot az AI fordítási szolgáltatás, a [Co-op Translator](https://github.com/Azure/co-op-translator) segítségével fordítottuk le. Bár pontos fordításra törekszünk, kérjük, vegye figyelembe, hogy az automatikus fordítások hibákat vagy pontatlanságokat tartalmazhatnak. Az eredeti, anyanyelvi dokumentum tekintendő hiteles forrásnak. Fontos információk esetén javasolt szakember által végzett emberi fordítás igénybevétele. Nem vállalunk felelősséget a fordítás használatából eredő félreértésekért vagy téves értelmezésekért.
+**Jogi nyilatkozat**:
+Ez a dokumentum az AI fordítási szolgáltatás, a [Co-op Translator](https://github.com/Azure/co-op-translator) segítségével készült. Bár az pontosságra törekszünk, kérjük, vegye figyelembe, hogy az automatikus fordítások hibákat vagy pontatlanságokat tartalmazhatnak. Az eredeti dokumentum az anyanyelvén tekintendő hiteles forrásnak. Fontos információk esetén professzionális emberi fordítást javasolunk. Nem vállalunk felelősséget semmilyen félreértésért vagy téves értelmezésért, amely ebből a fordításból ered.
 <!-- CO-OP TRANSLATOR DISCLAIMER END -->

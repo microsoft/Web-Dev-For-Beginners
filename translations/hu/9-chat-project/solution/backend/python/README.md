@@ -2,17 +2,39 @@
 
 ## Beállítás
 
-Hozz létre egy virtuális környezetet
+Használjon Python 3.12-es vagy újabb verziót. Nyisson meg egy terminált ebben a mappában, és hozzon létre egy virtuális környezetet. macOS vagy Linux rendszeren:
 
 ```sh
-python -m venv venv
+python3 -m venv venv
 source ./venv/bin/activate
 ```
+
+Windows rendszeren futtassa a `py -3 -m venv venv` parancsot, majd a `.\venv\Scripts\Activate.ps1` parancsot a PowerShellben, vagy a `venv\Scripts\activate.bat` parancsot a Parancssorban.
 
 ## Függőségek telepítése
 
 ```sh
-pip install openai fastapi uvicorn python-dotenv
+python -m pip install openai fastapi uvicorn python-dotenv
+```
+
+## Válasszon AI-modellszolgáltatót
+
+Hozzon létre egy `.env` fájlt ebben a mappában a szolgáltatójához tartozó beállításokkal. A beszerzésükről a [AI-modellszolgáltató kiválasztása](../../../README.md#choosing-an-ai-model-provider) oldalon olvashat. Ha előfizetés vagy modell letöltése nélkül szeretné kipróbálni a frontend és a backend működését, végezze el a [helyi visszhanggyakorlatot](../../../../10-ai-framework-project/solution/README.md#practice-without-a-model), és használja helyette a három gyakorlóértéket.
+
+Microsoft Foundry:
+
+```sh
+LLM_BASE_URL=https://<your-resource-name>.services.ai.azure.com/openai/v1/
+LLM_API_KEY=<your-foundry-api-key>
+LLM_MODEL=gpt-5-mini
+```
+
+Ollama (ingyenes, a számítógépén fut):
+
+```sh
+LLM_BASE_URL=http://localhost:11434/v1/
+LLM_API_KEY=ollama
+LLM_MODEL=gemma4:e4b
 ```
 
 ## API futtatása
@@ -27,27 +49,15 @@ uvicorn api:app --host 0.0.0.0 --port 5000 --reload
 
 ## API tesztelése
 
-Látogasd meg az interaktív API dokumentációt itt: `http://localhost:5000/docs`
+Az interaktív API-dokumentációt itt tekintheti meg: `http://localhost:5000/docs`
 
 ## Frontend futtatása
 
-Győződj meg róla, hogy a frontend mappában állsz
-
-Keresd meg az *app.js*-t, változtasd meg a `BASE_URL` értékét a backend URL-edre
-
-Futtasd
-
-```
-npx http-server -p 8000
-```
-
-Próbálj meg egy üzenetet beírni a chatbe, választ kell kapnod (feltéve, hogy Codespace-ben futtatod, vagy beállítottál egy hozzáférési tokent).
-
-## Hozzáférési token beállítása (ha nem Codespace-ben futtatod)
-
-Lásd [Hozzáférési token beállítása](https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/managing-your-personal-access-tokens)
+Hagyja futni a backendet, és kövesse a [frontendre vonatkozó utasításokat](../../frontend/README.md) egy második terminálban. Az alapértelmezett helyi portok használatakor nem kell módosítania a JavaScriptet.
 
 ---
 
-**Felelősség kizárása**:  
-Ez a dokumentum az AI fordítási szolgáltatás [Co-op Translator](https://github.com/Azure/co-op-translator) segítségével lett lefordítva. Bár törekszünk a pontosságra, kérjük, vegye figyelembe, hogy az automatikus fordítások hibákat vagy pontatlanságokat tartalmazhatnak. Az eredeti dokumentum az eredeti nyelvén tekintendő hiteles forrásnak. Kritikus információk esetén javasolt professzionális emberi fordítást igénybe venni. Nem vállalunk felelősséget semmilyen félreértésért vagy téves értelmezésért, amely a fordítás használatából eredhet.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Jogi nyilatkozat**:
+Ez a dokumentum az AI fordítási szolgáltatás, a [Co-op Translator](https://github.com/Azure/co-op-translator) segítségével készült. Bár az pontosságra törekszünk, kérjük, vegye figyelembe, hogy az automatikus fordítások hibákat vagy pontatlanságokat tartalmazhatnak. Az eredeti dokumentum az anyanyelvén tekintendő hiteles forrásnak. Fontos információk esetén professzionális emberi fordítást javasolunk. Nem vállalunk felelősséget semmilyen félreértésért vagy téves értelmezésért, amely ebből a fordításból ered.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

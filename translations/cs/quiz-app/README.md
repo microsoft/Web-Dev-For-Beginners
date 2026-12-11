@@ -1,14 +1,14 @@
 # Kvízová aplikace
 
-Tyto kvízy slouží jako přednáškové a popřednáškové kvízy pro kurikulum datové vědy na https://aka.ms/webdev-beginners
+Tyto kvízy jsou kvízy před přednáškou a po přednášce pro osnovy webového vývoje na https://aka.ms/webdev-beginners
 
 ## Přidání přeložené sady kvízů
 
-Přidejte překlad kvízu vytvořením odpovídajících struktur kvízů ve složkách `assets/translations`. Kanonické kvízy se nacházejí v `assets/translations/en`. Kvízy jsou rozděleny do několika skupin. Ujistěte se, že číslování odpovídá správné sekci kvízu. Celkem je v tomto kurikulu 40 kvízů, přičemž číslování začíná od 0.
+Přidejte překlad kvízů vytvořením odpovídajících struktur kvízů ve složce `src/assets/locales`. Kanonické kvízy jsou ve složce `src/assets/locales/en.json`. Kvízy jsou rozděleny do několika skupin. Dbejte na správné číslování podle příslušné části kvízu. V těchto osnovách je celkem 48 kvízů, číslovaných od 1, a každý kvíz obsahuje přesně 3 otázky, z nichž každá má jednu správnou odpověď.
 
   
 <details>
-<summary>Takto vypadá struktura souboru s překladem:</summary>
+<summary>Takhle vypadá soubor s překladem:</summary>
 
 ```
 [
@@ -26,11 +26,11 @@ Přidejte překlad kvízu vytvořením odpovídajících struktur kvízů ve slo
                         "answerOptions": [
                             {
                                 "answerText": "Option 1 title",
-                                "isCorrect": true
+                                "isCorrect": "true"
                             },
                             {
                                 "answerText": "Option 2 title",
-                                "isCorrect": false
+                                "isCorrect": "false"
                             }
                         ]
                     }
@@ -42,56 +42,33 @@ Přidejte překlad kvízu vytvořením odpovídajících struktur kvízů ve slo
 ```
 </details>
 
-Po úpravě překladů upravte soubor index.js ve složce s překlady, aby importoval všechny soubory podle konvencí v `en`.
+> Zadejte `isCorrect` jako řetězec `"true"` nebo `"false"`, jako v `en.json`. Aplikace jej porovnává s řetězcem `"true"`.
 
-Upravte soubor `index.js` v `assets/translations`, aby importoval nové přeložené soubory.
+Soubor pojmenujte podle jazyka prohlížeče (například `fr.json` nebo `pt-BR.json`). [Načítání lokalizací](../../../quiz-app/src/assets/locales/index.js) vyhledá soubory JSON při sestavení. Stáhne pouze odpovídající soubor: nejprve vyhledá úplný jazykový tag, pak jazyk a nakonec použije angličtinu jako výchozí. Perský text kvízů se čte zprava doleva; anglická navigace má vlastní směr.
 
-Například pokud je váš překlad JSON v `ex.json`, nastavte 'ex' jako lokalizační klíč a zadejte jej, jak je uvedeno níže, pro import:
-
-<details>
-<summary>index.js</summary>
-
-```
-import ex from "./ex.json";
-
-// if 'ex' is localization key then enter it like so in `messages` to expose it 
-
-const messages = {
-  ex: ex[0],
-};
-
-export default messages;
-```
-
-</details>
-
-## Spuštění kvízové aplikace lokálně
+## Spuštění kvízové aplikace místně
 
 ### Předpoklady
 
-- Účet na GitHubu
-- [Node.js a Git](https://nodejs.org/)
+- [Node.js](https://nodejs.org/) 26 (aktuální verze Active LTS) nebo novější a [Git](https://git-scm.com/)
 
 ### Instalace a nastavení
 
-1. Vytvořte repozitář z této [šablony](https://github.com/new?template_name=Web-Dev-For-Beginners&template_owner=microsoft) 
-
-1. Naklonujte svůj nový repozitář a přejděte do složky quiz-app
+1. V kořenové složce stažených souborů kurzu přejděte do aplikace kvízů:
 
    ```bash
-   git clone https://github.com/your-github-organization/repo-name
-   cd repo-name/quiz-app
+   cd quiz-app
    ```
 
-1. Nainstalujte balíčky npm a závislosti
+1. Nainstalujte balíčky a závislosti npm
 
    ```bash
-   npm install
+   npm ci
    ```
 
 ### Sestavení aplikace
 
-1. Pro sestavení řešení spusťte:
+1. Řešení sestavíte spuštěním příkazu:
 
    ```bash
    npm run build
@@ -99,84 +76,88 @@ export default messages;
 
 ### Spuštění aplikace
 
-1. Pro spuštění řešení spusťte:
+1. Řešení spustíte příkazem:
 
     ```bash
     npm run dev
     ```
 
-### [Volitelné] Lintování
+### [Volitelné] Kontrola stylu kódu
 
-1. Pro zajištění, že je kód lintován, spusťte:
+1. Kontrolu stylu kódu spustíte příkazem:
 
     ```bash
     npm run lint
     ```
 
-## Nasazení kvízové aplikace na Azure 
+## Nasazení kvízové aplikace do Azure 
 
 ### Předpoklady
-- Předplatné Azure. Zaregistrujte se zdarma [zde](https://aka.ms/azure-free).
+- Předplatné Azure. Zde si ho můžete zdarma [zaregistrovat](https://aka.ms/azure-free).
 
-    _Odhad nákladů na nasazení této kvízové aplikace: ZDARMA_
+    _Odhadované náklady na nasazení této kvízové aplikace: ZDARMA_
 
-[![Deploy to Azure](https://aka.ms/deploytoazurebutton)](https://portal.azure.com/#create/Microsoft.StaticApp)
+[![Nasadit do Azure](https://aka.ms/deploytoazurebutton)](https://portal.azure.com/#create/Microsoft.StaticApp)
 
-Jakmile se přihlásíte na Azure prostřednictvím výše uvedeného odkazu, vyberte předplatné a skupinu prostředků:
+Po přihlášení do Azure prostřednictvím výše uvedeného odkazu vyberte předplatné a skupinu prostředků a potom:
 
-- Detaily statické webové aplikace: Zadejte název a vyberte hostingový plán
-- Přihlášení na GitHub: Nastavte svůj zdroj nasazení jako GitHub, poté se přihlaste a vyplňte požadovaná pole ve formuláři:
+- Podrobnosti o Static Web App: Zadejte název a vyberte plán hostování
+- Přihlášení ke GitHubu: Jako zdroj nasazení nastavte GitHub, přihlaste se a vyplňte požadovaná pole ve formuláři:
     - *Organizace* – Vyberte svou organizaci.
-    - *Repozitář* – Vyberte repozitář kurikula Web Dev for Beginners. 
+    - *Úložiště* – Vyberte úložiště osnov Web Dev for Beginners. 
     - *Větev* - Vyberte větev (main) 
 - Předvolby sestavení: Azure Static Web Apps používá detekční algoritmus k určení frameworku použitého ve vaší aplikaci. 
     - *Umístění aplikace* - ./quiz-app
-    - *Umístění API* -
+    - *Umístění rozhraní API* -
     - *Umístění výstupu* - dist
-- Nasazení: Klikněte na 'Review + Create', poté na 'Create'
+- Nasazení: Klikněte na „Zkontrolovat a vytvořit“ a potom na „Vytvořit“
 
-    Po nasazení bude ve složce *.github* vašeho repozitáře vytvořen soubor workflow. Tento soubor workflow obsahuje instrukce o událostech, které spustí opětovné nasazení aplikace na Azure, například _**push** na větev **main**_ atd.
+    Po nasazení se v adresáři *.github* vašeho úložiště vytvoří soubor pracovního postupu. Tento soubor obsahuje pokyny k událostem, které spustí opětovné nasazení aplikace do Azure, například _**push** do větve **main**_ atd.
 
     <details>
-    <summary>Příklad souboru workflow</summary>
-    Zde je příklad, jak může vypadat soubor workflow GitHub Actions:
+    <summary>Ukázkový soubor pracovního postupu</summary>
+
+    Tady je příklad toho, jak může vypadat soubor pracovního postupu GitHub Actions. Azure vygeneruje skutečný soubor, takže názvy a verze se mohou lišit.
+
+    ```yaml
     name: Azure Static Web Apps CI/CD
 
-    ```
     on:
-    push:
+      push:
         branches:
-        - main
-    pull_request:
+          - main
+      pull_request:
         types: [opened, synchronize, reopened, closed]
         branches:
-        - main
+          - main
 
     jobs:
-    build_and_deploy_job:
+      build_and_deploy_job:
         runs-on: ubuntu-latest
         name: Build and Deploy Job
         steps:
-        - uses: actions/checkout@v2
-        - name: Build And Deploy
+          - uses: actions/checkout@v7
+          - name: Build And Deploy
             id: builddeploy
             uses: Azure/static-web-apps-deploy@v1
             with:
-            azure_static_web_apps_api_token: ${{ secrets.AZURE_STATIC_WEB_APPS_API_TOKEN }}
-            repo_token: ${{ secrets.GITHUB_TOKEN }}
-            action: "upload"
-            app_location: "quiz-app" # App source code path
-            api_location: ""API source code path optional
-            output_location: "dist" #Built app content directory - optional
+              azure_static_web_apps_api_token: ${{ secrets.AZURE_STATIC_WEB_APPS_API_TOKEN }}
+              repo_token: ${{ secrets.GITHUB_TOKEN }}
+              action: "upload"
+              app_location: "quiz-app" # App source code path
+              api_location: "" # API source code path - optional
+              output_location: "dist" # Built app content directory - optional
     ```
 
     </details>
 
-- Po nasazení: Po dokončení nasazení klikněte na 'Go to Deployment' a poté na 'View app in browser'.
+- Po nasazení: Po dokončení nasazení klikněte na „Přejít k nasazení“ a potom na „Zobrazit aplikaci v prohlížeči“.
 
-Jakmile bude GitHub Action (workflow) úspěšně proveden, obnovte živou stránku, abyste viděli svou aplikaci.
+Po úspěšném spuštění akce GitHub (pracovního postupu) obnovte živou stránku a zobrazte svou aplikaci.
 
 ---
 
-**Upozornění**:  
-Tento dokument byl přeložen pomocí služby pro automatický překlad [Co-op Translator](https://github.com/Azure/co-op-translator). I když se snažíme o přesnost, mějte prosím na paměti, že automatické překlady mohou obsahovat chyby nebo nepřesnosti. Původní dokument v jeho původním jazyce by měl být považován za závazný zdroj. Pro důležité informace se doporučuje profesionální lidský překlad. Nezodpovídáme za jakékoli nedorozumění nebo nesprávné interpretace vyplývající z použití tohoto překladu.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Prohlášení o omezení odpovědnosti**:
+Tento dokument byl přeložen pomocí AI překladatelské služby [Co-op Translator](https://github.com/Azure/co-op-translator). Přestože usilujeme o co největší přesnost, mějte prosím na paměti, že automatizované překlady mohou obsahovat chyby nebo nepřesnosti. Originální dokument v jeho mateřském jazyce by měl být považován za autoritativní zdroj. Pro kritické informace se doporučuje profesionální lidský překlad. Nejsme odpovědní za jakékoli nedorozumění nebo nesprávné interpretace vzniklé použitím tohoto překladu.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

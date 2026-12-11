@@ -1,200 +1,204 @@
 # Základy JavaScriptu: Rozhodování
 
-![JavaScript Basics - Making decisions](../../../../translated_images/cs/webdev101-js-decisions.69e1b20f272dd1f0.webp)
+![Základy JavaScriptu – Rozhodování](../../../../translated_images/cs/webdev101-js-decisions.69e1b20f272dd1f0.webp)
 
 > Sketchnote od [Tomomi Imura](https://twitter.com/girlie_mac)
 
 ```mermaid
 journey
-    title Vaše dobrodružství s rozhodováním v JavaScriptu
-    section Základy
-      Boolean hodnoty: 5: You
-      Porovnávací operátory: 4: You
-      Logické myšlení: 5: You
-    section Základní rozhodnutí
-      If příkazy: 4: You
-      If-Else logika: 5: You
-      Switch příkazy: 4: You
-    section Pokročilá logika
-      Logické operátory: 5: You
-      Složené podmínky: 4: You
-      Ternární výrazy: 5: You
+    title Your JavaScript Decision-Making Adventure
+    section Foundation
+      Boolean Values: 5: You
+      Comparison Operators: 4: You
+      Logical Thinking: 5: You
+    section Basic Decisions
+      If Statements: 4: You
+      If-Else Logic: 5: You
+      Switch Statements: 4: You
+    section Advanced Logic
+      Logical Operators: 5: You
+      Complex Conditions: 4: You
+      Ternary Expressions: 5: You
 ```
-Už jste někdy přemýšleli, jak aplikace dělají chytrá rozhodnutí? Třeba jak navigační systém vybírá nejrychlejší trasu, nebo jak termostat rozhoduje, kdy zapnout topení? To je základní koncept rozhodování v programování.
 
-Stejně jako byl analytický stroj Charlese Babbage navržen tak, aby prováděl různé sekvence operací na základě podmínek, moderní JavaScriptové programy potřebují dělat volby na základě proměnlivých okolností. Tato schopnost větvení a rozhodování proměňuje statický kód na reaktivní, inteligentní aplikace.
+Přemýšleli jste někdy, jak aplikace dělají chytrá rozhodnutí? Třeba jak navigační systém zvolí nejrychlejší trasu nebo jak termostat rozhodne, kdy zapnout topení? To je základní koncept rozhodování v programování.
 
-V této lekci se naučíte, jak implementovat podmíněnou logiku ve svých programech. Prozkoumáme podmíněné příkazy, porovnávací operátory a logické výrazy, které umožňují vašemu kódu vyhodnocovat situace a adekvátně reagovat.
+Stejně jako byl Analytický stroj Charlese Babbage navržen tak, aby na základě podmínek postupoval podle různých posloupností operací, i moderní programy v JavaScriptu musí volit podle měnících se okolností. Právě tato schopnost větvit a rozhodovat se proměňuje statický kód v responzivní a inteligentní aplikace.
+
+V této lekci se naučíte implementovat podmínkovou logiku ve svých programech. Prozkoumáme podmínkové příkazy, operátory porovnání a logické výrazy, které vašemu kódu umožní vyhodnocovat situace a vhodně na ně reagovat.
 
 ## Kvíz před lekcí
 
-[Pre-lecture quiz](https://ff-quizzes.netlify.app/web/quiz/11)
+[Kvíz před lekcí](https://ff-quizzes.netlify.app/web/quiz/11)
 
-Schopnost dělat rozhodnutí a řídit tok programu je základním aspektem programování. Tato sekce pokrývá, jak kontrolovat průběh spuštění vašich JavaScriptových programů pomocí Booleovských hodnot a podmíněné logiky.
+Schopnost rozhodovat se a řídit tok programu je základním aspektem programování. Tato část se věnuje tomu, jak pomocí booleovských hodnot a podmínkové logiky řídit cestu vykonávání vašich programů v JavaScriptu.
 
-[![Making Decisions](https://img.youtube.com/vi/SxTp8j-fMMY/0.jpg)](https://youtube.com/watch?v=SxTp8j-fMMY "Making Decisions")
+[![Rozhodování](https://img.youtube.com/vi/SxTp8j-fMMY/0.jpg)](https://youtube.com/watch?v=SxTp8j-fMMY "Rozhodování")
 
-> 🎥 Klikněte na obrázek výše pro video o rozhodování.
+> 🎥 Kliknutím na obrázek výše zobrazíte video o rozhodování.
 
-> Tuto lekci můžete absolvovat i na [Microsoft Learn](https://docs.microsoft.com/learn/modules/web-development-101-if-else/?WT.mc_id=academic-77807-sagibbon)!
+> Tuto lekci můžete absolvovat na [Microsoft Learn](https://learn.microsoft.com/training/modules/web-development-101-if-else/?WT.mc_id=academic-77807-sagibbon)!
 
 ```mermaid
 mindmap
-  root((Rozhodování))
+  root((Decision Making))
     Boolean Logic
-      pravda/nepravda
-      Výsledky porovnání
-      Logické výrazy
+      true/false
+      Comparison results
+      Logical expressions
     Conditional Statements
-      if prohlášení
-        Jediná podmínka
-        Spuštění kódu
+      if statements
+        Single condition
+        Code execution
       if-else
-        Dvě cesty
-        Alternativní akce
+        Two paths
+        Alternative actions
       switch
-        Více možností
-        Přehledná struktura
+        Multiple options
+        Clean structure
     Operators
-      Porovnání
+      Comparison
         === !== < > <= >=
-        Vztahy hodnot
-      Logické
+        Value relationships
+      Logical
         && || !
-        Kombinace podmínek
+        Combine conditions
     Advanced Patterns
-      Ternární
-        ? : syntaxe
-        In-line rozhodnutí
-      Složitá logika
-        Vnořené podmínky
-        Vícenásobná kritéria
+      Ternary
+        ? : syntax
+        Inline decisions
+      Complex Logic
+        Nested conditions
+        Multiple criteria
 ```
-## Stručné shrnutí Booleovských hodnot
 
-Než se pustíme do rozhodování, připomeňme si Booleovské hodnoty z naší předchozí lekce. Jsou pojmenované po matematikovi Georgi Boolovi a představují binární stavy – buď `true` nebo `false`. Žádná nejednoznačnost, žádná střední cesta.
+## Stručné zopakování booleovských hodnot
 
-Tyto binární hodnoty tvoří základ veškeré výpočetní logiky. Každé rozhodnutí, které váš program učiní, se nakonec redukuje na Booleovské vyhodnocení.
+Než se pustíme do rozhodování, zopakujme si booleovské hodnoty z předchozí lekce. Tyto hodnoty, pojmenované po matematikovi Georgei Booleovi, představují binární stavy – buď `true`, nebo `false`. Žádné nejasnosti ani něco mezi tím.
 
-Vytváření Booleovských proměnných je jednoduché:
+Tyto binární hodnoty tvoří základ veškeré výpočetní logiky. Každé rozhodnutí, které váš program učiní, se nakonec redukuje na booleovské vyhodnocení.
+
+Vytváření booleovských proměnných je jednoduché:
 
 ```javascript
 let myTrueBool = true;
 let myFalseBool = false;
 ```
 
-Tím se vytvoří dvě proměnné s explicitními Booleovskými hodnotami.
+Tím se vytvoří dvě proměnné s výslovně zadanými booleovskými hodnotami.
 
-✅ Booleovské hodnoty jsou pojmenovány po anglickém matematikovi, filozofovi a logikovi Georgi Boolovi (1815–1864).
+✅ Booleovské hodnoty jsou pojmenovány po anglickém matematikovi, filozofovi a logikovi Georgei Booleovi (1815–1864).
 
-## Porovnávací operátory a Booleovské hodnoty
+## Operátory porovnání a booleovské hodnoty
 
-V praxi zřídka nastavujete Booleovské hodnoty ručně. Místo toho je vytváříte vyhodnocením podmínek: „Je toto číslo větší než tamto?“ nebo „Jsou tyto hodnoty rovné?“
+V praxi budete booleovské hodnoty nastavovat ručně jen zřídka. Místo toho je vytvoříte vyhodnocováním podmínek: „Je toto číslo větší než tamto?“ nebo „Jsou tyto hodnoty stejné?“
 
-Porovnávací operátory umožňují tyto vyhodnocení. Porovnávají hodnoty a vrací Booleovský výsledek na základě vztahu mezi operandy.
+Operátory porovnání tato vyhodnocení umožňují. Porovnávají hodnoty a vracejí booleovské výsledky podle vztahu mezi operandy.
 
-| Symbol | Popis                                                                                                                                                      | Příklad            |
-| ------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------ |
-| `<`    | **Menší než**: Porovnává dvě hodnoty a vrací Booleovskou hodnotu `true` pokud je hodnota vlevo menší než vpravo                                           | `5 < 6 // true`    |
-| `<=`   | **Menší nebo rovno**: Porovnává dvě hodnoty a vrací `true` pokud je hodnota vlevo menší nebo rovna pravé hodnotě                                          | `5 <= 6 // true`   |
-| `>`    | **Větší než**: Porovnává dvě hodnoty a vrací `true` pokud je hodnota vlevo větší než hodnota vpravo                                                       | `5 > 6 // false`   |
-| `>=`   | **Větší nebo rovno**: Porovnává dvě hodnoty a vrací `true` pokud je hodnota vlevo větší nebo rovna pravé hodnotě                                          | `5 >= 6 // false`  |
-| `===`  | **Přísná shoda**: Porovnává dvě hodnoty a vrací `true` pokud jsou hodnoty vlevo i vpravo stejného typu a stejné hodnoty                                 | `5 === 6 // false` |
-| `!==`  | **Nerovnost**: Porovnává dvě hodnoty a vrací opačnou Booleovskou hodnotu než jakou by vrátila přísná shoda                                                | `5 !== 6 // true`  |
+| Symbol | Popis                                                                                                                                                   | Příklad            |
+| ------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------ |
+| `<`    | **Menší než**: Porovná dvě hodnoty a vrátí booleovský datový typ `true`, pokud je hodnota na levé straně menší než hodnota na pravé straně                              | `5 < 6 // true`    |
+| `<=`   | **Menší než nebo rovno**: Porovná dvě hodnoty a vrátí booleovský datový typ `true`, pokud je hodnota na levé straně menší než hodnota na pravé straně nebo se jí rovná      | `5 <= 6 // true`   |
+| `>`    | **Větší než**: Porovná dvě hodnoty a vrátí booleovský datový typ `true`, pokud je hodnota na levé straně větší než hodnota na pravé straně                         | `5 > 6 // false`   |
+| `>=`   | **Větší než nebo rovno**: Porovná dvě hodnoty a vrátí booleovský datový typ `true`, pokud je hodnota na levé straně větší než hodnota na pravé straně nebo se jí rovná | `5 >= 6 // false`  |
+| `===`  | **Striktní rovnost**: Porovná dvě hodnoty a vrátí booleovský datový typ `true`, pokud jsou hodnoty na pravé a levé straně stejné A zároveň mají stejný datový typ.       | `5 === 6 // false` |
+| `!==`  | **Nerovnost**: Porovná dvě hodnoty a vrátí opačnou booleovskou hodnotu, než jakou by vrátil operátor striktní rovnosti                                    | `5 !== 6 // true`  |
 
-✅ Ověřte si své znalosti napsáním několika porovnání v konzoli vašeho prohlížeče. Překvapí vás nějaký vrácený výsledek?
+✅ Ověřte si své znalosti zadáním několika porovnání do konzole prohlížeče. Překvapí vás některý z vrácených výsledků?
 
 ```mermaid
 flowchart LR
-    A["🔢 Hodnoty"] --> B["⚖️ Porovnání"]
-    B --> C["✅ Booleovský výsledek"]
+    A["🔢 Values"] --> B["⚖️ Comparison"]
+    B --> C["✅ Boolean Result"]
     
     D["5"] --> E["< 6"]
-    E --> F["pravda"]
+    E --> F["true"]
     
     G["10"] --> H["=== '10'"]
-    H --> I["nepravda"]
+    H --> I["false"]
     
-    J["'ahoj'"] --> K["!== 'svět'"]
-    K --> L["pravda"]
+    J["'hello'"] --> K["!== 'world'"]
+    K --> L["true"]
     
-    M["📋 Typy operátorů"] --> M1["Rovnost: === !=="]
-    M --> M2["Relace: < > <= >="]
-    M --> M3["Striktní vs Volné"]
+    M["📋 Operator Types"] --> M1["Equality: === !=="]
+    M --> M2["Relational: < > <= >="]
+    M --> M3["Strict vs Loose"]
     
     style A fill:#e3f2fd
     style C fill:#e8f5e8
     style M fill:#fff3e0
 ```
-### 🧠 **Kontrola zvládnutí porovnání: Pochopení Booleovské logiky**
 
-**Otestujte své porozumění porovnání:**
-- Proč si myslíte, že `===` (přísná shoda) je obecně preferováno před `==` (volná shoda)?
+### 🧠 **Ověření zvládnutí porovnávání: porozumění booleovské logice**
+
+**Ověřte si, jak rozumíte porovnávání:**
+- Proč si myslíte, že se `===` (striktní rovnost) obecně upřednostňuje před `==` (volná rovnost)?
 - Dokážete předpovědět, co vrátí `5 === '5'`? A co `5 == '5'`?
 - Jaký je rozdíl mezi `!==` a `!=`?
 
 ```mermaid
 stateDiagram-v2
-    [*] --> Comparison: Dvě hodnoty
-    Comparison --> StrictEqual: === nebo !==
+    [*] --> Comparison: Two values
+    Comparison --> StrictEqual: === or !==
     Comparison --> Relational: < > <= >=
     
-    StrictEqual --> TypeCheck: Kontrola typu A hodnoty
-    Relational --> NumberCompare: Převedení na čísla
+    StrictEqual --> TypeCheck: Check type AND value
+    Relational --> NumberCompare: Convert to numbers
     
-    TypeCheck --> BooleanResult: pravda nebo nepravda
+    TypeCheck --> BooleanResult: true or false
     NumberCompare --> BooleanResult
     
     note right of StrictEqual
-        Preferovaný přístup
-        Žádná konverze typu
+        Preferred approach
+        No type conversion
     end note
     
     note right of Relational
-        Užitečné pro rozsahy
-        Číselné porovnání
+        Useful for ranges
+        Numerical comparisons
     end note
 ```
-> **Profesionální tip**: Vždy používejte `===` a `!==` pro kontrolu rovnosti, pokud nepotřebujete specificky převod typů. Tím se vyhnete neočekávanému chování!
+
+> **Tip od profíka**: Pro kontrolu rovnosti vždy používejte `===` a `!==`, pokud výslovně nepotřebujete převod typů. Předejdete tak neočekávanému chování!
 
 ## Příkaz if
 
-Příkaz `if` je jako pokládat otázku ve vašem kódu. „Pokud je tato podmínka pravdivá, pak udělej toto.“ Je to pravděpodobně nejdůležitější nástroj, který při rozhodování v JavaScriptu použijete.
+Příkaz `if` je jako položit otázku v kódu. „Pokud je tato podmínka pravdivá, proveď tuto akci.“ Je to nejspíš nejdůležitější nástroj, který v JavaScriptu použijete při rozhodování.
 
-Takto funguje:
+Funguje to takto:
 
 ```javascript
 if (condition) {
-  // Podmínka je pravdivá. Kód v tomto bloku se spustí.
+  // Condition is true. Code in this block will run.
 }
 ```
 
-Podmínka jde do závorek a pokud je `true`, JavaScript spustí kód uvnitř složených závorek. Pokud je `false`, JavaScript celý blok přeskočí.
+Podmínka se zapisuje do závorek, a pokud je `true`, JavaScript spustí kód uvnitř složených závorek. Pokud je `false`, JavaScript celý blok jednoduše přeskočí.
 
-Často použijete porovnávací operátory k vytvoření těchto podmínek. Podívejme se na praktický příklad:
+K vytváření těchto podmínek budete často používat operátory porovnání. Podívejme se na praktický příklad:
 
 ```javascript
 let currentMoney = 1000;
 let laptopPrice = 800;
 
 if (currentMoney >= laptopPrice) {
-  // Podmínka je pravdivá. Kód v této části bude spuštěn.
+  // Condition is true. Code in this block will run.
   console.log("Getting a new laptop!");
 }
 ```
 
-Protože `1000 >= 800` se vyhodnotí jako `true`, kód uvnitř bloku se vykoná a v konzoli se objeví „Getting a new laptop!“.
+Protože se `1000 >= 800` vyhodnotí jako `true`, kód uvnitř bloku se spustí a v konzoli zobrazí „Getting a new laptop!“.
 
 ```mermaid
 flowchart TD
-    A["🚀 Start programu"] --> B{"💰 currentMoney >= laptopPrice?"}
-    B -->|true| C["🎉 'Kupování nového laptopu!'"]
-    B -->|false| D["⏭️ Přeskočit blok kódu"]
-    C --> E["📋 Pokračovat v programu"]
+    A["🚀 Program Start"] --> B{"💰 currentMoney >= laptopPrice?"}
+    B -->|true| C["🎉 'Getting a new laptop!'"]
+    B -->|false| D["⏭️ Skip code block"]
+    C --> E["📋 Continue program"]
     D --> E
     
-    F["📊 Struktura If příkazu"] --> F1["if (condition) {"]
-    F1 --> F2["  // kód, který se spustí pokud je pravda"]
+    F["📊 If Statement Structure"] --> F1["if (condition) {"]
+    F1 --> F2["  // code to run if true"]
     F2 --> F3["}"]
     
     style B fill:#fff3e0
@@ -202,85 +206,87 @@ flowchart TD
     style D fill:#ffebee
     style F fill:#e3f2fd
 ```
+
 ## Příkaz if..else
 
-Co když chcete, aby váš program udělal něco jiného, když podmínka není splněna? Tady přichází na řadu `else` – je to jako mít záložní plán.
+Co když ale chcete, aby váš program při nepravdivé podmínce udělal něco jiného? Právě k tomu slouží `else` – je to jako mít záložní plán.
 
-Příkaz `else` vám umožní říct: „pokud tato podmínka není pravdivá, udělej místo toho toto.“
+Příkaz `else` vám umožňuje říct: „Pokud tato podmínka neplatí, proveď místo toho něco jiného.“
 
 ```javascript
 let currentMoney = 500;
 let laptopPrice = 800;
 
 if (currentMoney >= laptopPrice) {
-  // Podmínka je pravdivá. Kód v tomto bloku se spustí.
+  // Condition is true. Code in this block will run.
   console.log("Getting a new laptop!");
 } else {
-  // Podmínka je nepravdivá. Kód v tomto bloku se spustí.
+  // Condition is false. Code in this block will run.
   console.log("Can't afford a new laptop, yet!");
 }
 ```
 
-Protože `500 >= 800` je `false`, JavaScript první blok přeskočí a vykoná blok v `else`. V konzoli uvidíte „Can't afford a new laptop, yet!“.
+Protože je nyní `500 >= 800` rovno `false`, JavaScript přeskočí první blok a místo něj spustí blok `else`. V konzoli se zobrazí „Can't afford a new laptop, yet!“.
 
-✅ Otestujte si porozumění tomuto kódu i následujícímu spuštěním v konzoli prohlížeče. Změňte hodnoty proměnných currentMoney a laptopPrice a sledujte, jak se mění výstup `console.log()`.
+✅ Ověřte si, jak rozumíte tomuto kódu i následujícímu kódu, spuštěním v konzoli prohlížeče. Změnou hodnot proměnných currentMoney a laptopPrice upravte vrácenou hodnotu `console.log()`.
 
-### 🎯 **Kontrola logiky if-else: Rozvětvené cesty**
+### 🎯 **Ověření logiky if-else: větvení**
 
-**Zhodnoťte své porozumění podmíněné logice:**
-- Co se stane, když `currentMoney` přesně odpovídá `laptopPrice`?
-- Můžete vymyslet reálný scénář, kde by logika if-else byla užitečná?
-- Jak byste to rozšířili tak, aby zpracovalo více cenových rozmezí?
+**Ověřte si, jak rozumíte podmínkové logice:**
+- Co se stane, když se `currentMoney` přesně rovná `laptopPrice`?
+- Napadá vás nějaká situace z reálného života, ve které by se hodila logika if-else?
+- Jak byste ji mohli rozšířit tak, aby pracovala s více cenovými rozpětími?
 
 ```mermaid
 flowchart TD
-    A["🔍 Vyhodnotit podmínku"] --> B{"Podmínka pravdivá?"}
-    B -->|Ano| C["📤 Proveď blok IF"]
-    B -->|Ne| D["📥 Proveď blok ELSE"]
+    A["🔍 Evaluate Condition"] --> B{"Condition True?"}
+    B -->|Yes| C["📤 Execute IF block"]
+    B -->|No| D["📥 Execute ELSE block"]
     
-    C --> E["✅ Zvolen jedna cesta"]
+    C --> E["✅ One path taken"]
     D --> E
     
-    F["🌐 Příklady ze skutečného světa"] --> F1["Stav přihlášení uživatele"]
-    F --> F2["Ověření věku"]
-    F --> F3["Validace formuláře"]
-    F --> F4["Změny stavu hry"]
+    F["🌐 Real-world Examples"] --> F1["User login status"]
+    F --> F2["Age verification"]
+    F --> F3["Form validation"]
+    F --> F4["Game state changes"]
     
     style B fill:#fff3e0
     style C fill:#e8f5e8
     style D fill:#e3f2fd
     style F fill:#f3e5f5
 ```
-> **Klíčový vhled**: If-else zajistí, že se vykoná právě jedna větev. To garantuje, že váš program vždy odpoví na jakoukoliv podmínku!
+
+> **Klíčový poznatek**: Příkaz if-else zajistí, že se provede právě jedna větev. Díky tomu váš program vždy zareaguje na každou podmínku!
 
 ## Příkaz switch
 
-Někdy potřebujete porovnat jednu hodnotu vůči více možnostem. Můžete sice spojit několik příkazů if..else, ale to se může stát nepřehledným. Příkaz `switch` poskytuje čistší strukturu pro práci s více specifickými hodnotami.
+Někdy potřebujete porovnat jednu hodnotu s několika možnostmi. Můžete sice řetězit několik příkazů `if..else`, ale tento přístup se stává nepřehledným. Příkaz `switch` nabízí přehlednější strukturu pro práci s několika konkrétními hodnotami.
 
-Koncept je podobný mechanickým přepínacím systémům používaným v raných telefonních ústřednách – jedna vstupní hodnota určí, kterou konkrétní cestou se vykonávání vydá.
+Tento koncept připomíná mechanické přepínací systémy používané v prvních telefonních ústřednách – jedna vstupní hodnota určuje, kterou konkrétní cestou bude vykonávání pokračovat.
 
 ```javascript
 switch (expression) {
   case x:
-    // blok kódu
+    // code block
     break;
   case y:
-    // blok kódu
+    // code block
     break;
   default:
-    // blok kódu
+    // code block
 }
 ```
 
-Takto je to strukturováno:
+Jeho struktura je následující:
 - JavaScript vyhodnotí výraz jednou
-- Prohledá každý `case` pro nalezení shody
-- Po nalezení shody vykoná kód v daném bloku
-- `break` říká JavaScriptu, aby přestal a ukončil switch
-- Pokud žádný případ neodpovídá, vykoná `default` blok (pokud ho máte)
+- Prohledá jednotlivé případy `case` a hledá shodu
+- Když najde shodu, spustí příslušný blok kódu
+- Příkaz `break` říká JavaScriptu, aby se zastavil a ukončil příkaz switch
+- Pokud se žádný případ neshoduje, spustí blok `default` (pokud jej máte)
 
 ```javascript
-// Program používající příkaz switch pro den v týdnu
+// Program using switch statement for day of week
 let dayNumber = 2;
 let dayName;
 
@@ -301,88 +307,90 @@ switch (dayNumber) {
 console.log(`Today is ${dayName}`);
 ```
 
-V tomto příkladu JavaScript vidí, že `dayNumber` je `2`, najde odpovídající `case 2`, nastaví `dayName` na „Tuesday“ a pak přeruší switch. Výsledek? V konzoli se vypíše „Today is Tuesday“.
+V tomto příkladu JavaScript zjistí, že `dayNumber` je `2`, najde odpovídající případ `case 2`, nastaví `dayName` na hodnotu „Tuesday“ a poté příkaz switch ukončí. Výsledek? Do konzole se zapíše „Today is Tuesday“.
 
 ```mermaid
 flowchart TD
-    A["📥 switch(výraz)"] --> B["🔍 Vyhodnotit jednou"]
-    B --> C{"Shoduje se případ 1?"}
-    C -->|Ano| D["📋 Proveď případ 1"]
-    C -->|Ne| E{"Shoduje se případ 2?"}
-    E -->|Ano| F["📋 Proveď případ 2"]
-    E -->|Ne| G{"Shoduje se případ 3?"}
-    G -->|Ano| H["📋 Proveď případ 3"]
-    G -->|Ne| I["📋 Proveď výchozí"]
-
-    D --> J["🛑 přerušit"]
-    F --> K["🛑 přerušit"]
-    H --> L["🛑 přerušit"]
-
-    J --> M["✅ Ukončit switch"]
+    A["📥 switch(expression)"] --> B["🔍 Evaluate once"]
+    B --> C{"Match case 1?"}
+    C -->|Yes| D["📋 Execute case 1"]
+    C -->|No| E{"Match case 2?"}
+    E -->|Yes| F["📋 Execute case 2"]
+    E -->|No| G{"Match case 3?"}
+    G -->|Yes| H["📋 Execute case 3"]
+    G -->|No| I["📋 Execute default"]
+    
+    D --> J["🛑 break"]
+    F --> K["🛑 break"]
+    H --> L["🛑 break"]
+    
+    J --> M["✅ Exit switch"]
     K --> M
     L --> M
     I --> M
-
+    
     style A fill:#e3f2fd
     style B fill:#fff3e0
     style M fill:#e8f5e8
 ```
-✅ Otestujte si porozumění tomuto kódu i následujícímu spuštěním v konzoli. Změňte hodnotu proměnné a a sledujte, jak se mění `console.log()`.
 
-### 🔄 **Mistrovství příkazu switch: Více možností**
+✅ Ověřte si, jak rozumíte tomuto kódu i následujícímu kódu, spuštěním v konzoli prohlížeče. Změnou hodnoty proměnné a upravte vrácenou hodnotu `console.log()`.
 
-**Otestujte své znalosti switch:**
-- Co se stane, když zapomenete na příkaz `break`?
-- Kdy byste použili `switch` místo více `if-else` větví?
-- Proč je užitečný `default` případ, i když si myslíte, že máte všechny možnosti pokryté?
+### 🔄 **Ověření zvládnutí příkazu switch: více možností**
+
+**Ověřte si, jak rozumíte příkazu switch:**
+- Co se stane, když zapomenete příkaz `break`?
+- Kdy byste použili `switch` místo několika příkazů `if-else`?
+- Proč je případ `default` užitečný, i když si myslíte, že jste zohlednili všechny možnosti?
 
 ```mermaid
-pie title "Kdy používat každou rozhodovací strukturu"
-    "Jednoduchý if-else" : 40
-    "Složené řetězce if-else" : 25
-    "Příkazy switch" : 20
-    "Ternární operátory" : 15
+pie title "When to Use Each Decision Structure"
+    "Simple if-else" : 40
+    "Complex if-else chains" : 25
+    "Switch statements" : 20
+    "Ternary operators" : 15
 ```
-> **Nejlepší praxe**: Používejte `switch` při porovnávání jedné proměnné vůči konkrétním hodnotám. Používejte `if-else` pro rozsahy nebo složité podmínky!
 
-## Logické operátory a Booleovské hodnoty
+> **Osvědčený postup**: Při porovnávání jedné proměnné s několika konkrétními hodnotami použijte `switch`. Pro kontroly rozsahů nebo složité podmínky použijte `if-else`!
 
-Komplexní rozhodnutí často vyžadují vyhodnocení více podmínek zároveň. Stejně jako Booleova algebra umožňuje matematikům kombinovat logické výrazy, programování poskytuje logické operátory k propojení několika Booleovských podmínek.
+## Logické operátory a booleovské hodnoty
 
-Tyto operátory umožňují sofistikovanou podmíněnou logiku spojením jednoduchých vyhodnocení pravda/nepravda.
+Složitá rozhodnutí často vyžadují současné vyhodnocení několika podmínek. Stejně jako booleovská algebra umožňuje matematikům kombinovat logické výrazy, nabízí programování logické operátory, kterými lze propojit více booleovských podmínek.
+
+Tyto operátory umožňují vytvářet propracovanou podmínkovou logiku kombinováním jednoduchých vyhodnocení pravdivosti či nepravdivosti.
 
 | Symbol | Popis                                                                                     | Příklad                                                                 |
-| ------ | ----------------------------------------------------------------------------------------- | ----------------------------------------------------------------------- |
-| `&&`   | **Logické A**: Porovnává dva Booleovské výrazy. Vrací `true` **pouze**, pokud jsou obě strany pravdivé | `(5 > 3) && (5 < 10) // Obě strany jsou pravdivé. Vrací true` |
-| `\|\|` | **Logické NEBO**: Porovnává dva Booleovské výrazy. Vrací `true`, pokud je alespoň jedna strana pravdivá | `(5 > 10) \|\| (5 < 10) // Jedna strana je nepravdivá, druhá pravdivá. Vrací true` |
-| `!`    | **Logické NEGACE**: Vrací opačnou hodnotu Booleovského výrazu                             | `!(5 > 10) // 5 není větší než 10, takže "!" změní na true`         |
+| ------ | ----------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------- |
+| `&&`   | **Logické AND**: Porovná dva booleovské výrazy. Vrátí hodnotu true **pouze**, pokud jsou obě strany pravdivé | `(5 > 3) && (5 < 10) // Both sides are true. Returns true` |
+| `\|\|` | **Logické OR**: Porovná dva booleovské výrazy. Vrátí hodnotu true, pokud je pravdivá alespoň jedna strana     | `(5 > 10) \|\| (5 < 10) // One side is false, other is true. Returns true` |
+| `!`    | **Logické NOT**: Vrátí opačnou hodnotu booleovského výrazu                             | `!(5 > 10) // 5 is not greater than 10, so "!" makes it true`         |
 
-Tyto operátory vám umožní kombinovat podmínky užitečnými způsoby:
-- A (`&&`) znamená, že obě podmínky musí být pravdivé
-- NEBO (`||`) znamená, že musí být pravdivá alespoň jedna podmínka  
-- NEGACE (`!`) převrací pravdu na nepravdu (a naopak)
+Tyto operátory umožňují užitečně kombinovat podmínky:
+- AND (`&&`) znamená, že musí platit obě podmínky
+- OR (`||`) znamená, že musí platit alespoň jedna podmínka  
+- NOT (`!`) obrátí true na false (a naopak)
 
 ```mermaid
 flowchart LR
-    A["🔗 Logičtí operátory"] --> B["&& A &&"]
-    A --> C["|| NEBO"]
-    A --> D["! NE"]
+    A["🔗 Logical Operators"] --> B["&& AND"]
+    A --> C["|| OR"]
+    A --> D["! NOT"]
     
-    B --> B1["Oba musí být pravda"]
-    B --> B2["pravda && pravda = pravda"]
-    B --> B3["pravda && nepravda = nepravda"]
+    B --> B1["Both must be true"]
+    B --> B2["true && true = true"]
+    B --> B3["true && false = false"]
     
-    C --> C1["Alespoň jedno pravda"]
-    C --> C2["pravda || nepravda = pravda"]
-    C --> C3["nepravda || nepravda = nepravda"]
+    C --> C1["At least one true"]
+    C --> C2["true || false = true"]
+    C --> C3["false || false = false"]
     
-    D --> D1["Převrací hodnotu"]
-    D --> D2["!pravda = nepravda"]
-    D --> D3["!nepravda = pravda"]
+    D --> D1["Flips the value"]
+    D --> D2["!true = false"]
+    D --> D3["!false = true"]
     
-    E["🌍 Skutečné příklady"] --> E1["Věk >= 18 && máŘidičák"]
-    E --> E2["jeVíkend || jeSvátek"]
-    E --> E3["!jePřihlášen"]
+    E["🌍 Real Examples"] --> E1["Age >= 18 && hasLicense"]
+    E --> E2["isWeekend || isHoliday"]
+    E --> E3["!isLoggedIn"]
     
     style A fill:#e3f2fd
     style B fill:#e8f5e8
@@ -390,79 +398,81 @@ flowchart LR
     style D fill:#f3e5f5
     style E fill:#e0f2f1
 ```
+
 ## Podmínky a rozhodování s logickými operátory
 
-Podívejme se na tyto logické operátory v akci s realističtějším příkladem:
+Podívejme se na tyto logické operátory v praxi na realističtějším příkladu:
 
 ```javascript
 let currentMoney = 600;
 let laptopPrice = 800;
-let laptopDiscountPrice = laptopPrice - (laptopPrice * 0.2); // Cena notebooku se slevou 20 procent
+let laptopDiscountPrice = laptopPrice - (laptopPrice * 0.2); // Laptop price at 20 percent off
 
 if (currentMoney >= laptopPrice || currentMoney >= laptopDiscountPrice) {
-  // Podmínka je pravdivá. Kód v tomto bloku se vykoná.
+  // Condition is true. Code in this block will run.
   console.log("Getting a new laptop!");
 } else {
-  // Podmínka je nepravdivá. Kód v tomto bloku se vykoná.
+  // Condition is false. Code in this block will run.
   console.log("Can't afford a new laptop, yet!");
 }
 ```
 
-V tomto příkladu: vypočítáme cenu s 20% slevou (640), pak vyhodnotíme, zda naše dostupné prostředky pokryjí buď plnou cenu NEBO cenu po slevě. Protože 600 je méně než zvýhodněná cena 640, podmínka vyhodnocuje na false.
+V tomto příkladu vypočítáme cenu po 20% slevě (640) a poté vyhodnotíme, zda naše dostupné prostředky pokrývají plnou cenu NEBO cenu po slevě. Protože 600 splňuje hranici zlevněné ceny 640, podmínka se vyhodnotí jako pravdivá.
 
-### 🧮 **Kontrola logických operátorů: Kombinování podmínek**
+### 🧮 **Ověření logických operátorů: kombinování podmínek**
 
-**Otestujte své znalosti logických operátorů:**
-- Ve výrazu `A && B`, co se stane, když je A false? Vyhodnocuje se vůbec B?
-- Umíte si představit situaci, kdy byste potřebovali všechny tři operátory (`&&`, `||`, `!`) dohromady?
+**Ověřte si, jak rozumíte logickým operátorům:**
+- Co se stane ve výrazu `A && B`, pokud je A nepravdivé? Vyhodnotí se vůbec B?
+- Napadá vás situace, ve které byste potřebovali použít všechny tři operátory (&&, ||, !) společně?
 - Jaký je rozdíl mezi `!user.isActive` a `user.isActive !== true`?
 
 ```mermaid
 stateDiagram-v2
     [*] --> EvaluateA: A && B
-    EvaluateA --> CheckB: A je pravda
-    EvaluateA --> ReturnFalse: A je nepravda
-    CheckB --> ReturnTrue: B je pravda
-    CheckB --> ReturnFalse: B je nepravda
+    EvaluateA --> CheckB: A is true
+    EvaluateA --> ReturnFalse: A is false
+    CheckB --> ReturnTrue: B is true
+    CheckB --> ReturnFalse: B is false
     
     [*] --> EvaluateC: A || B
-    EvaluateC --> ReturnTrue: A je pravda
-    EvaluateC --> CheckD: A je nepravda
-    CheckD --> ReturnTrue: B je pravda
-    CheckD --> ReturnFalse: B je nepravda
+    EvaluateC --> ReturnTrue: A is true
+    EvaluateC --> CheckD: A is false
+    CheckD --> ReturnTrue: B is true
+    CheckD --> ReturnFalse: B is false
     
     note right of EvaluateA
-        Vyhodnocení s krátkým obvodem:
-        Pokud je A nepravda, B se nikdy nekontroluje
+        Short-circuit evaluation:
+        If A is false, B is never checked
     end note
 ```
-> **Tip pro výkon**: JavaScript používá tzv. „short-circuit evaluation“ – v `A && B`, pokud je A false, B se vůbec nevyhodnocuje. Využijte toho!
+
+> **Tip pro výkon**: JavaScript používá „vyhodnocování se zkráceným obvodem“ – v `A && B` se B při nepravdivém A vůbec nevyhodnotí. Využijte toho!
 
 ### Operátor negace
 
-Někdy je snazší přemýšlet o tom, kdy něco NENÍ pravda. Místo otázky „Je uživatel přihlášen?“, můžete chtít vědět „Není uživatel přihlášen?“. Operátor vykřičníku (`!`) pro vás převrací logiku.
+Někdy je jednodušší zamyslet se nad tím, kdy něco NEPLATÍ. Místo otázky „Je uživatel přihlášen?“ se můžete například chtít zeptat „NENÍ uživatel přihlášen?“ Operátor vykřičníku (`!`) za vás logiku obrátí.
 
 ```javascript
 if (!condition) {
-  // spustí se, pokud je podmínka nepravdivá
+  // runs if condition is false
 } else {
-  // spustí se, pokud je podmínka pravdivá
+  // runs if condition is true
 }
 ```
 
-Operátor `!` je jako byste říkali „opposite of...“ – pokud je něco `true`, `!` změní na `false`, a naopak.
+Operátor `!` je jako říct „opak…“ – pokud je něco `true`, operátor `!` z toho udělá `false` a naopak.
 
-### Ternární výraz
+### Ternární výrazy
 
-Pro jednoduchá podmíněná přiřazení JavaScript poskytuje **ternární operátor**. Tato krátká syntaxe vám umožní zapsat podmíněný výraz na jednom řádku, což je užitečné, když chcete na základě podmínky přiřadit jednu ze dvou hodnot.
+Pro jednoduché podmíněné přiřazení nabízí JavaScript **ternární operátor**. Tato stručná syntaxe umožňuje zapsat podmínkový výraz na jednom řádku a hodí se, když potřebujete na základě podmínky přiřadit jednu ze dvou hodnot.
 
 ```javascript
 let variable = condition ? returnThisIfTrue : returnThisIfFalse;
 ```
 
-Čte se to jako otázka: „Je tato podmínka pravdivá? Pokud ano, použij tuto hodnotu. Pokud ne, použij tu druhou hodnotu.“
+Čte se jako otázka: „Je tato podmínka pravdivá? Pokud ano, použij tuto hodnotu. Pokud ne, použij tamtu.“
 
-Níže je konkrétnější příklad:
+Níže je názornější příklad:
 
 ```javascript
 let firstNumber = 20;
@@ -470,11 +480,11 @@ let secondNumber = 10;
 let biggestNumber = firstNumber > secondNumber ? firstNumber : secondNumber;
 ```
 
-✅ Věnujte minutu tomu, abyste si tento kód několikrát přečetli. Rozumíte, jak tyto operátory fungují?
+✅ Věnujte chvíli tomu, abyste si tento kód několikrát přečetli. Rozumíte tomu, jak tyto operátory fungují?
 
-Tato řádka říká: „Je `firstNumber` větší než `secondNumber`? Pokud ano, dej `firstNumber` do `biggestNumber`. Pokud ne, dej tam `secondNumber`.“
+Tento řádek říká: „Je `firstNumber` větší než `secondNumber`? Pokud ano, přiřaď `firstNumber` do `biggestNumber`. Pokud ne, přiřaď `secondNumber` do `biggestNumber`.“
 
-Ternární operátor je jen kratší způsob, jak napsat tradiční příkaz `if..else`:
+Ternární operátor je jen kratší způsob zápisu tradičního příkazu `if..else`:
 
 ```javascript
 let biggestNumber;
@@ -485,109 +495,110 @@ if (firstNumber > secondNumber) {
 }
 ```
 
-Obě varianty dávají stejné výsledky. Ternární operátor nabízí stručnost, zatímco tradiční if-else je možná čitelnější při složitějších podmínkách.
+Oba přístupy vedou ke stejným výsledkům. Ternární operátor nabízí stručnější zápis, zatímco tradiční struktura if-else může být u složitých podmínek čitelnější.
 
 ```mermaid
 flowchart LR
-    A["🤔 Ternární operátor"] --> B["podmínka ?"]
-    B --> C["hodnotaPokudPravda :"]
-    C --> D["hodnotaPokudNepravda"]
+    A["🤔 Ternary Operator"] --> B["condition ?"]
+    B --> C["valueIfTrue :"]
+    C --> D["valueIfFalse"]
     
-    E["📝 Tradiční If-Else"] --> F["if (podmínka) {"]
-    F --> G["  vrátit hodnotaPokudPravda"]
+    E["📝 Traditional If-Else"] --> F["if (condition) {"]
+    F --> G["  return valueIfTrue"]
     G --> H["} else {"]
-    H --> I["  vrátit hodnotaPokudNepravda"]
+    H --> I["  return valueIfFalse"]
     I --> J["}"]
     
-    K["⚡ Kdy použít"] --> K1["Jednoduchá přiřazení"]
-    K --> K2["Krátké podmínky"]
-    K --> K3["Inline rozhodnutí"]
-    K --> K4["Vrácení hodnoty"]
+    K["⚡ When to Use"] --> K1["Simple assignments"]
+    K --> K2["Short conditions"]
+    K --> K3["Inline decisions"]
+    K --> K4["Return statements"]
     
     style A fill:#e3f2fd
     style E fill:#fff3e0
     style K fill:#e8f5e8
 ```
+
 ---
 
 
 
 ## 🚀 Výzva
 
-Vytvořte program, který nejprve napíšete pomocí logických operátorů a pak přepište pomocí ternárního výrazu. Kterou syntaxi preferujete?
+Vytvořte program nejprve pomocí logických operátorů a potom jej přepište s použitím ternárního výrazu. Který zápis preferujete?
 
 ---
 
 ## Výzva GitHub Copilot Agent 🚀
 
-Použijte režim Agent, abyste dokončili následující výzvu:
+K dokončení následující výzvy použijte režim Agent:
 
-**Popis:** Vytvořte komplexní kalkulačku známek, která demonstruje různé koncepty rozhodování z této lekce, včetně příkazů if-else, switch příkazů, logických operátorů a ternárních výrazů.
+**Popis:** Vytvořte komplexní kalkulačku známek, která předvede několik konceptů rozhodování z této lekce, včetně příkazů if-else, příkazů switch, logických operátorů a ternárních výrazů.
 
-**Zadání:** Napište JavaScriptový program, který vezme číselné skóre studenta (0-100) a určí jeho hodnocení podle následujících kritérií:
-- A: 90–100
-- B: 80–89  
-- C: 70–79
-- D: 60–69
-- F: Pod 60
+**Zadání:** Napište program v JavaScriptu, který přijme číselné skóre studenta (0–100) a podle následujících kritérií určí jeho známku ve formě písmene:
+- A: 90-100
+- B: 80-89  
+- C: 70-79
+- D: 60-69
+- F: Méně než 60
 
 Požadavky:
-1. Použijte příkaz if-else pro určení hodnocení
-2. Použijte logické operátory pro kontrolu, jestli student splnil (známka >= 60) A má vyznamenání (známka >= 90)  
-3. Použijte příkaz switch pro poskytnutí specifické zpětné vazby pro každou písmenovou známku  
-4. Použijte ternární operátor k určení, zda je student způsobilý pro další kurz (známka >= 70)  
-5. Zahrňte ověření vstupu, aby bylo zajištěno, že skóre je mezi 0 a 100  
+1. Pomocí příkazu if-else určete písmennou známku
+2. Pomocí logických operátorů ověřte, zda student prospěl (grade >= 60) A ZÁROVEŇ má vyznamenání (grade >= 90)
+3. Pomocí příkazu switch poskytněte konkrétní zpětnou vazbu pro každou písmennou známku
+4. Pomocí ternárního operátoru určete, zda student může pokračovat do dalšího kurzu (grade >= 70)
+5. Zahrňte validaci vstupu, která zajistí, že skóre je mezi 0 a 100
 
-Otestujte svůj program s různými skóre včetně hraničních případů jako 59, 60, 89, 90 a neplatných vstupů.
+Otestujte program s různými skóre, včetně hraničních případů, jako jsou 59, 60, 89, 90, a neplatných vstupů.
 
-Více informací o [agent módu](https://code.visualstudio.com/blogs/2025/02/24/introducing-copilot-agent-mode) najdete zde.
+Více o [režimu agenta](https://code.visualstudio.com/blogs/2025/02/24/introducing-copilot-agent-mode) se dozvíte zde.
 
 
-## Post-Lecture Quiz
+## Kvíz po přednášce
 
-[Post-lecture quiz](https://ff-quizzes.netlify.app/web/quiz/12)
+[Kvíz po přednášce](https://ff-quizzes.netlify.app/web/quiz/12)
 
-## Review & Self Study
+## Opakování a samostudium
 
 Přečtěte si více o mnoha operátorech dostupných uživatelům [na MDN](https://developer.mozilla.org/docs/Web/JavaScript/Reference/Operators).
 
-Projďěte si skvělý [operator lookup](https://joshwcomeau.com/operator-lookup/) od Joshe Comeaua!
+Projděte si skvělý Joshův Comeauův [přehled operátorů](https://joshwcomeau.com/operator-lookup/)!
 
-## Assignment
+## Zadání
 
-[Operators](assignment.md)
+[Operátory](assignment.md)
 
 ---
 
-## 🧠 **Souhrn vašeho nástroje pro rozhodování**
+## 🧠 **Shrnutí vaší sady nástrojů pro rozhodování**
 
 ```mermaid
 graph TD
-    A["🎯 Rozhodnutí v JavaScriptu"] --> B["🔍 Booleovská logika"]
-    A --> C["📊 Podmíněné příkazy"]
-    A --> D["🔗 Logické operátory"]
-    A --> E["⚡ Pokročilé vzory"]
+    A["🎯 JavaScript Decisions"] --> B["🔍 Boolean Logic"]
+    A --> C["📊 Conditional Statements"]
+    A --> D["🔗 Logical Operators"]
+    A --> E["⚡ Advanced Patterns"]
     
-    B --> B1["true/false hodnoty"]
-    B --> B2["Operační porovnání"]
-    B --> B3["Koncept pravdivosti"]
+    B --> B1["true/false values"]
+    B --> B2["Comparison operators"]
+    B --> B3["Truthiness concepts"]
     
-    C --> C1["if příkazy"]
-    C --> C2["if-else řetězce"]
-    C --> C3["switch příkazy"]
+    C --> C1["if statements"]
+    C --> C2["if-else chains"]
+    C --> C3["switch statements"]
     
-    D --> D1["&& (A)"]
-    D --> D2["|| (NEBO)"]
-    D --> D3["! (NENÍ)"]
+    D --> D1["&& (AND)"]
+    D --> D2["|| (OR)"]
+    D --> D3["! (NOT)"]
     
-    E --> E1["Ternární operátor"]
-    E --> E2["Vyhodnocení s krátkým obvodem"]
-    E --> E3["Složité podmínky"]
+    E --> E1["Ternary operator"]
+    E --> E2["Short-circuit evaluation"]
+    E --> E3["Complex conditions"]
     
-    F["💡 Klíčové principy"] --> F1["Jasné a čitelné podmínky"]
-    F --> F2["Konzistentní styl porovnávání"]
-    F --> F3["Správné pořadí operátorů"]
-    F --> F4["Efektivní pořadí vyhodnocení"]
+    F["💡 Key Principles"] --> F1["Clear readable conditions"]
+    F --> F2["Consistent comparison style"]
+    F --> F3["Proper operator precedence"]
+    F --> F4["Efficient evaluation order"]
     
     style A fill:#e3f2fd
     style B fill:#e8f5e8
@@ -596,68 +607,70 @@ graph TD
     style E fill:#e0f2f1
     style F fill:#fce4ec
 ```
+
 ---
 
 ## 🚀 Časová osa vašeho mistrovství v rozhodování v JavaScriptu
 
-### ⚡ **Co můžete zvládnout během příštích 5 minut**
-- [ ] Procvičujte operátory porovnání ve vaší konzoli prohlížeče
-- [ ] Napište jednoduchý příkaz if-else, který kontroluje váš věk
-- [ ] Vyzkoušejte výzvu: přepište if-else pomocí ternárního operátoru
-- [ ] Otestujte, co se stane s různými hodnotami „truthy“ a „falsy“
+### ⚡ **Co zvládnete během příštích 5 minut**
+- [ ] Procvičte si porovnávací operátory v konzoli prohlížeče
+- [ ] Napište jednoduchý příkaz if-else, který ověří váš věk
+- [ ] Vyzkoušejte výzvu: přepište příkaz if-else pomocí ternárního operátoru
+- [ ] Otestujte, co se stane s různými pravdivými a nepravdivými hodnotami
 
 ### 🎯 **Co můžete zvládnout během této hodiny**
-- [ ] Dokončete kvíz po lekci a zopakujte si nejasné pojmy
-- [ ] Vytvořte komplexní kalkulačku známek z GitHub Copilot výzvy
-- [ ] Vytvořte jednoduchý rozhodovací strom pro reálný scénář (např. výběr oblečení)
-- [ ] Procvičujte kombinování více podmínek s logickými operátory
+- [ ] Vyplňte kvíz po lekci a zopakujte si všechny nejasné pojmy
+- [ ] Vytvořte komplexní kalkulačku známek z výzvy GitHub Copilot
+- [ ] Vytvořte jednoduchý rozhodovací strom pro situaci z reálného života (například výběr oblečení)
+- [ ] Procvičte si kombinování více podmínek pomocí logických operátorů
 - [ ] Experimentujte s příkazy switch pro různé případy použití
 
-### 📅 **Vaše týdenní mistrovství logiky**
-- [ ] Dokončete úkol s operátory s kreativními příklady
-- [ ] Vytvořte mini kvízovou aplikaci s různými podmíněnými strukturami
+### 📅 **Týdenní cesta k mistrovství v logice**
+- [ ] Vypracujte zadání o operátorech a doplňte kreativní příklady
+- [ ] Vytvořte malou kvízovou aplikaci s použitím různých podmíněných struktur
 - [ ] Vytvořte validátor formuláře, který kontroluje více vstupních podmínek
-- [ ] Procvičujte úkoly z Josh Comeau [operator lookup](https://joshwcomeau.com/operator-lookup/)
-- [ ] Refaktorujte existující kód, aby používal vhodnější podmíněné struktury
-- [ ] Studujte vyhodnocování zkrácených výrazů a jejich dopad na výkon
+- [ ] Procvičte si cvičení z [přehledu operátorů](https://joshwcomeau.com/operator-lookup/) od Joshe Comeaua
+- [ ] Refaktorujte stávající kód a použijte vhodnější podmíněné struktury
+- [ ] Prostudujte vyhodnocování zkráceným zápisem a jeho dopady na výkon
 
 ### 🌟 **Vaše měsíční proměna**
-- [ ] Ovládněte složité vnořené podmínky a udržujte čitelnost kódu
-- [ ] Vytvořte aplikaci s pokročilou logikou rozhodování
-- [ ] Přispějte do open source projektů zlepšením podmíněné logiky
-- [ ] Naučte někoho jiného o různých podmíněných strukturách a kdy je použít
-- [ ] Prozkoumejte funkcionální programovací přístupy k podmíněné logice
-- [ ] Vytvořte si osobní referenční příručku pro nejlepší praxe podmíněného kódu
+- [ ] Zvládněte složité vnořené podmínky a zachovejte čitelnost kódu
+- [ ] Vytvořte aplikaci se sofistikovanou rozhodovací logikou
+- [ ] Přispějte do open source projektů vylepšením podmíněné logiky ve stávajících projektech
+- [ ] Vysvětlete někomu jinému různé podmíněné struktury a kdy kterou použít
+- [ ] Prozkoumejte přístupy funkcionálního programování k podmíněné logice
+- [ ] Vytvořte si vlastní příručku osvědčených postupů pro podmínky
 
-### 🏆 **Kontrola mistrovství rozhodování**
+### 🏆 **Závěrečné ohlédnutí mistra rozhodování**
 
-**Oslavte své mistrovství v logickém myšlení:**
-- Jakou nejkomplexnější rozhodovací logiku jste úspěšně implementovali?
-- Která podmíněná struktura vám přijde nejpřirozenější a proč?
-- Jak vám znalost logických operátorů změnila přístup k řešení problémů?
-- Která reálná aplikace by těžila z pokročilé rozhodovací logiky?
+**Oslavte své mistrovství v logickém uvažování:**
+- Jakou nejsložitější rozhodovací logiku jste úspěšně implementovali?
+- Která podmíněná struktura vám připadá nejpřirozenější a proč?
+- Jak učení o logických operátorech změnilo váš přístup k řešení problémů?
+- Které aplikaci z reálného světa by prospěla sofistikovaná rozhodovací logika?
 
 ```mermaid
 journey
-    title Váš vývoj logického myšlení
-    section Dnes
-      Boolean zmatení: 3: You
-      Pochopení If-Else: 4: You
-      Rozpoznání operátorů: 5: You
-    section Tento týden
-      Složitá podmínky: 4: You
-      Mistrovství v Switch: 5: You
-      Logické kombinace: 5: You
-    section Příští měsíc
-      Pokročilé vzory: 5: You
-      Povědomí o výkonu: 5: You
-      Výuka ostatních: 5: You
+    title Your Logical Thinking Evolution
+    section Today
+      Boolean Confusion: 3: You
+      If-Else Understanding: 4: You
+      Operator Recognition: 5: You
+    section This Week
+      Complex Conditions: 4: You
+      Switch Mastery: 5: You
+      Logical Combinations: 5: You
+    section Next Month
+      Advanced Patterns: 5: You
+      Performance Awareness: 5: You
+      Teaching Others: 5: You
 ```
-> 🧠 **Ovládli jste umění digitálního rozhodování!** Každá interaktivní aplikace spoléhá na podmíněnou logiku, aby inteligentně reagovala na uživatelské akce a měnící se podmínky. Nyní rozumíte, jak nechat své programy myslet, hodnotit a volit vhodné reakce. Tento logický základ podpoří každou dynamickou aplikaci, kterou vytvoříte! 🎉
+
+> 🧠 **Ovládli jste umění digitálního rozhodování!** Každá interaktivní aplikace se spoléhá na podmíněnou logiku, aby inteligentně reagovala na akce uživatelů a měnící se podmínky. Nyní rozumíte tomu, jak nechat své programy přemýšlet, vyhodnocovat a volit vhodné reakce. Tento logický základ bude pohánět každou dynamickou aplikaci, kterou vytvoříte! 🎉
 
 ---
 
 <!-- CO-OP TRANSLATOR DISCLAIMER START -->
-**Prohlášení o vyloučení odpovědnosti**:
-Tento dokument byl přeložen pomocí AI překladatelské služby [Co-op Translator](https://github.com/Azure/co-op-translator). Přestože usilujeme o přesnost, mějte prosím na paměti, že automatizované překlady mohou obsahovat chyby nebo nepřesnosti. Originální dokument v jeho původním jazyce by měl být považován za závazný zdroj. Pro kritické informace se doporučuje profesionální lidský překlad. Nejsme odpovědni za jakékoli nedorozumění nebo nesprávné interpretace vyplývající z použití tohoto překladu.
+**Prohlášení o omezení odpovědnosti**:
+Tento dokument byl přeložen pomocí AI překladatelské služby [Co-op Translator](https://github.com/Azure/co-op-translator). Přestože usilujeme o co největší přesnost, mějte prosím na paměti, že automatizované překlady mohou obsahovat chyby nebo nepřesnosti. Originální dokument v jeho mateřském jazyce by měl být považován za autoritativní zdroj. Pro kritické informace se doporučuje profesionální lidský překlad. Nejsme odpovědní za jakékoli nedorozumění nebo nesprávné interpretace vzniklé použitím tohoto překladu.
 <!-- CO-OP TRANSLATOR DISCLAIMER END -->

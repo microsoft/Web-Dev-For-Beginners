@@ -1,38 +1,38 @@
-# Kazi ya Marekebisho ya CSS
+# Kazi ya Kuboresha Upya CSS
 
 ## Lengo
 
-Badilisha mradi wako wa terrarium ili utumie mbinu za kisasa za mpangilio wa CSS! Rekebisha mbinu ya sasa ya kuweka kwa nafasi kamili ili kutekeleza **Flexbox** au **CSS Grid** kwa muundo unaoweza kudumishwa na unaojibika zaidi. Kazi hii inakupa changamoto ya kutumia viwango vya kisasa vya CSS huku ukidumisha mvuto wa kuona wa terrarium yako.
+Badilisha mradi wako wa terrarium utumie mbinu za kisasa za mpangilio wa CSS! Rekebisha mbinu ya sasa ya kuweka vipengele katika nafasi kamili ili kutumia **Flexbox** au **CSS Grid** kwa muundo unaoweza kudumishwa na unaojirekebisha kwa ukubwa wa skrini. Kazi hii inakupa changamoto ya kutumia viwango vya kisasa vya CSS huku ukidumisha mvuto wa kuona wa terrarium yako.
 
-Kuelewa wakati na jinsi ya kutumia mbinu tofauti za mpangilio ni ujuzi muhimu kwa maendeleo ya wavuti ya kisasa. Zoezi hili linaunganisha mbinu za jadi za nafasi na mifumo ya kisasa ya mpangilio wa CSS.
+Kuelewa wakati na jinsi ya kutumia mbinu tofauti za mpangilio ni ujuzi muhimu kwa uundaji wa kisasa wa wavuti. Zoezi hili linaunganisha mbinu za jadi za uwekaji nafasi na mifumo ya kisasa ya mpangilio wa CSS.
 
 ## Maelekezo ya Kazi
 
-### Awamu ya 1: Uchambuzi na Mipango
-1. **Kagua msimbo wa terrarium yako ya sasa** - Tambua vipengele vinavyotumia nafasi kamili kwa sasa
-2. **Chagua mbinu yako ya mpangilio** - Amua ikiwa Flexbox au CSS Grid inafaa zaidi kwa malengo yako ya muundo
+### Awamu ya 1: Uchambuzi na Upangaji
+1. **Kagua msimbo wako wa sasa wa terrarium** - Tambua vipengele vinavyotumia uwekaji nafasi kamili kwa sasa
+2. **Chagua mbinu yako ya mpangilio** - Amua kama Flexbox au CSS Grid inafaa zaidi kwa malengo yako ya muundo
 3. **Chora muundo wako mpya wa mpangilio** - Panga jinsi vyombo na vipengele vya mimea vitakavyopangwa
 
 ### Awamu ya 2: Utekelezaji
 1. **Unda toleo jipya** la mradi wako wa terrarium katika folda tofauti
-2. **Sasisha muundo wa HTML** kama inavyohitajika ili kuunga mkono mbinu yako ya mpangilio uliyochagua
-3. **Rekebisha CSS** ili kutumia Flexbox au CSS Grid badala ya nafasi kamili
-4. **Dumisha uthabiti wa kuona** - Hakikisha mimea yako na chupa ya terrarium zinaonekana katika nafasi zile zile
-5. **Tekeleza tabia ya kujibika** - Mpangilio wako unapaswa kubadilika vizuri kwa ukubwa tofauti wa skrini
+2. **Sasisha muundo wa HTML** inavyohitajika ili kusaidia mbinu ya mpangilio uliyochagua
+3. **Rekebisha CSS** ili itumie Flexbox au CSS Grid badala ya uwekaji nafasi kamili
+4. **Dumisha mwonekano thabiti** - Hakikisha mimea yako na chupa ya terrarium vinaonekana katika nafasi zilezile
+5. **Tekeleza tabia ya kujirekebisha** - Mpangilio wako unapaswa kujirekebisha vizuri kwa ukubwa tofauti wa skrini
 
-### Awamu ya 3: Upimaji na Uandishi wa Nyaraka
-1. **Upimaji wa kivinjari tofauti** - Hakikisha muundo wako unafanya kazi katika Chrome, Firefox, Edge, na Safari
-2. **Upimaji wa kujibika** - Angalia mpangilio wako kwenye skrini za simu, kompyuta kibao, na kompyuta
-3. **Uandishi wa nyaraka** - Ongeza maoni kwenye CSS yako kuelezea chaguo zako za mpangilio
-4. **Picha za skrini** - Piga picha ya terrarium yako katika vivinjari na ukubwa tofauti wa skrini
+### Awamu ya 3: Majaribio na Nyaraka
+1. **Majaribio katika vivinjari mbalimbali** - Thibitisha kuwa muundo wako unafanya kazi katika Chrome, Firefox, Edge, na Safari
+2. **Majaribio ya kujirekebisha** - Kagua mpangilio wako kwenye skrini za simu, kompyuta kibao, na kompyuta za mezani
+3. **Nyaraka** - Ongeza maoni kwenye CSS yako yanayoeleza uchaguzi wako wa mpangilio
+4. **Picha za skrini** - Piga picha za terrarium yako katika vivinjari na ukubwa tofauti wa skrini
 
 ## Mahitaji ya Kiufundi
 
 ### Utekelezaji wa Mpangilio
-- **Chagua MOJA**: Tekeleza Flexbox AU CSS Grid (si zote kwa vipengele sawa)
-- **Muundo wa Kujibika**: Tumia vitengo vya jamaa (`rem`, `em`, `%`, `vw`, `vh`) badala ya pikseli za kudumu
-- **Ufikiaji**: Dumisha muundo sahihi wa HTML wa kisemantiki na maandishi ya alt
-- **Ubora wa Msimbo**: Tumia majina ya kawaida na panga CSS kwa mantiki
+- **Chagua MOJA**: Tekeleza Flexbox AU CSS Grid (si zote mbili kwa vipengele vilevile)
+- **Muundo unaojirekebisha**: Tumia vipimo vya uwiano (`rem`, `em`, `%`, `vw`, `vh`) badala ya pikseli zisizobadilika
+- **Ufikivu**: Dumisha muundo sahihi wa HTML wa kisemantiki na maandishi mbadala
+- **Ubora wa Msimbo**: Tumia kanuni thabiti za kutaja majina na panga CSS kwa mantiki
 
 ### Vipengele vya Kisasa vya CSS vya Kujumuisha
 ```css
@@ -62,64 +62,66 @@ Kuelewa wakati na jinsi ya kutumia mbinu tofauti za mpangilio ni ujuzi muhimu kw
 }
 ```
 
-### Mahitaji ya Msaada wa Kivinjari
-- **Chrome/Edge**: Toleo 2 za hivi karibuni
-- **Firefox**: Toleo 2 za hivi karibuni  
-- **Safari**: Toleo 2 za hivi karibuni
+### Mahitaji ya Usaidizi wa Vivinjari
+- **Chrome/Edge**: Matoleo 2 ya hivi karibuni
+- **Firefox**: Matoleo 2 ya hivi karibuni  
+- **Safari**: Matoleo 2 ya hivi karibuni
 - **Vivinjari vya simu**: iOS Safari, Chrome Mobile
 
 ## Vitu vya Kuwasilisha
 
 1. **Faili ya HTML iliyosasishwa** yenye muundo bora wa kisemantiki
-2. **Faili ya CSS iliyorekebishwa** ikitumia mbinu za kisasa za mpangilio
-3. **Mkusanyiko wa picha za skrini** unaoonyesha utangamano wa kivinjari tofauti:
-   - Muonekano wa kompyuta (1920x1080)
-   - Muonekano wa kompyuta kibao (768x1024) 
-   - Muonekano wa simu (375x667)
+2. **Faili ya CSS iliyorekebishwa** inayotumia mbinu za kisasa za mpangilio
+3. **Mkusanyiko wa picha za skrini** unaoonyesha uoanifu katika vivinjari mbalimbali:
+   - Mwonekano wa kompyuta ya mezani (1920x1080)
+   - Mwonekano wa kompyuta kibao (768x1024) 
+   - Mwonekano wa simu (375x667)
    - Angalau vivinjari 2 tofauti
-4. **Faili ya README.md** inayoelezea:
-   - Chaguo lako la mpangilio (Flexbox vs Grid) na sababu zake
-   - Changamoto ulizokutana nazo wakati wa kurekebisha
-   - Maelezo ya utangamano wa kivinjari
+4. **Faili ya README.md** inayoeleza:
+   - Chaguo lako la mpangilio (Flexbox dhidi ya Grid) na sababu zake
+   - Changamoto ulizokumbana nazo wakati wa kurekebisha upya
+   - Maelezo kuhusu uoanifu wa vivinjari
    - Maelekezo ya kuendesha msimbo wako
 
-## Rubric ya Tathmini
+## Rubriki ya Tathmini
 
-| Kigezo | Bora Zaidi (4) | Wastani (3) | Inayoendelea (2) | Mwanzo (1) |
+| Vigezo | Bora Sana (4) | Hodari (3) | Inakua (2) | Mwanzo (1) |
 |----------|---------------|----------------|---------------|---------------|
-| **Utekelezaji wa Mpangilio** | Matumizi bora ya Flexbox/Grid na vipengele vya hali ya juu; kujibika kikamilifu | Utekelezaji sahihi na tabia nzuri ya kujibika | Utekelezaji wa msingi na masuala madogo ya kujibika | Utekelezaji usio kamili au usio sahihi wa mpangilio |
-| **Ubora wa Msimbo** | CSS safi, iliyopangwa vizuri na maoni yenye maana na majina ya kawaida | Mpangilio mzuri na maoni kadhaa | Mpangilio wa kutosha na maoni machache | Mpangilio mbaya; vigumu kuelewa |
-| **Utangamano wa Kivinjari Tofauti** | Uthabiti kamili katika vivinjari vyote vinavyohitajika na picha za skrini | Utangamano mzuri na tofauti ndogo zilizorekodiwa | Masuala ya utangamano ambayo hayavunji utendaji | Matatizo makubwa ya utangamano au upimaji unaokosekana |
-| **Muundo wa Kujibika** | Mbinu bora ya kwanza ya simu na sehemu laini za kuvunjika | Tabia nzuri ya kujibika na sehemu zinazofaa za kuvunjika | Vipengele vya msingi vya kujibika na masuala ya mpangilio | Tabia ya kujibika iliyopunguzwa au iliyovunjika |
-| **Uandishi wa Nyaraka** | README kamili yenye maelezo ya kina na maarifa | Nyaraka nzuri zinazoshughulikia vipengele vyote vinavyohitajika | Nyaraka za msingi na maelezo machache | Nyaraka zisizo kamili au zinazokosekana |
+| **Utekelezaji wa Mpangilio** | Matumizi bora kabisa ya Flexbox/Grid pamoja na vipengele vya hali ya juu; hujirekebisha kikamilifu | Utekelezaji sahihi wenye tabia nzuri ya kujirekebisha | Utekelezaji wa msingi wenye matatizo madogo ya kujirekebisha | Utekelezaji wa mpangilio haujakamilika au si sahihi |
+| **Ubora wa Msimbo** | CSS safi, iliyopangwa vizuri, yenye maoni yenye maana na majina thabiti | Mpangilio mzuri wenye baadhi ya maoni | Mpangilio wa kutosha wenye maoni machache | Mpangilio mbaya; ni vigumu kuelewa |
+| **Uoanifu katika Vivinjari Mbalimbali** | Ulinganifu kamili katika vivinjari vyote vinavyohitajika, pamoja na picha za skrini | Uoanifu mzuri wenye tofauti ndogo zilizoandikwa | Baadhi ya matatizo ya uoanifu yasiyozuia utendaji | Matatizo makubwa ya uoanifu au hakuna majaribio |
+| **Muundo Unaorekebisha** | Mbinu bora kabisa inayoanza na simu, yenye sehemu za kuvunjia laini | Tabia nzuri ya kujirekebisha yenye sehemu zinazofaa za kuvunjia laini | Vipengele vya msingi vya kujirekebisha vyenye matatizo kadhaa ya mpangilio | Tabia ya kujirekebisha ni finyu au haifanyi kazi |
+| **Nyaraka** | README ya kina yenye maelezo na ufahamu wa kina | Nyaraka nzuri zinazojumuisha vipengele vyote vinavyohitajika | Nyaraka za msingi zenye maelezo machache | Nyaraka hazijakamilika au hazipo |
 
-## Rasilimali za Msaada
+## Nyenzo Muhimu
 
 ### Miongozo ya Mbinu za Mpangilio
 - 📖 [Mwongozo Kamili wa Flexbox](https://css-tricks.com/snippets/css/a-guide-to-flexbox/)
 - 📖 [Mwongozo Kamili wa CSS Grid](https://css-tricks.com/snippets/css/complete-guide-grid/)
-- 📖 [Flexbox vs Grid - Chagua Zana Sahihi](https://blog.webdevsimplified.com/2022-11/flexbox-vs-grid/)
+- 📖 [Uhusiano wa mpangilio wa grid na mbinu nyingine za mpangilio](https://developer.mozilla.org/en-US/docs/Web/CSS/CSS_grid_layout/Relationship_of_grid_layout_with_other_layout_methods)
 
-### Zana za Upimaji wa Kivinjari
-- 🛠️ [Njia ya Kujibika ya DevTools ya Kivinjari](https://developer.chrome.com/docs/devtools/device-mode/)
-- 🛠️ [Je, Naweza Kutumia - Msaada wa Kipengele](https://caniuse.com/)
-- 🛠️ [BrowserStack - Upimaji wa Kivinjari Tofauti](https://www.browserstack.com/)
+### Zana za Majaribio ya Vivinjari
+- 🛠️ [Hali ya Kujirekebisha ya Zana za Wasanidi wa Kivinjari](https://developer.chrome.com/docs/devtools/device-mode/)
+- 🛠️ [Can I Use - Usaidizi wa Vipengele](https://caniuse.com/)
+- 🛠️ [BrowserStack - Majaribio katika Vivinjari Mbalimbali](https://www.browserstack.com/)
 
 ### Zana za Ubora wa Msimbo
-- ✅ [Kithibitishaji cha CSS](https://jigsaw.w3.org/css-validator/)
-- ✅ [Kithibitishaji cha HTML](https://validator.w3.org/)
-- ✅ [Kikagua Ulinganifu wa WebAIM](https://webaim.org/resources/contrastchecker/)
+- ✅ [Kihakiki cha CSS](https://jigsaw.w3.org/css-validator/)
+- ✅ [Kihakiki cha HTML](https://validator.w3.org/)
+- ✅ [Kikagua Utofautishaji cha WebAIM](https://webaim.org/resources/contrastchecker/)
 
 ## Changamoto za Ziada
 
-🌟 **Mipangilio ya Juu**: Tekeleza Flexbox NA Grid katika sehemu tofauti za muundo wako  
-🌟 **Muunganiko wa Uhuishaji**: Ongeza mabadiliko ya CSS au uhuishaji unaofanya kazi na mpangilio wako mpya  
-🌟 **Hali ya Giza**: Tekeleza swichi ya mandhari inayotegemea mali maalum za CSS  
-🌟 **Maswali ya Kontena**: Tumia mbinu za kisasa za maswali ya kontena kwa kujibika kwa kiwango cha kipengele  
+🌟 **Mipangilio ya Hali ya Juu**: Tekeleza Flexbox NA Grid katika sehemu tofauti za muundo wako
+🌟 **Ujumuishaji wa Uhuishaji**: Ongeza mabadiliko au uhuishaji wa CSS unaofanya kazi na mpangilio wako mpya
+🌟 **Hali ya Giza**: Tekeleza kibadilishaji mandhari kinachotumia sifa maalum za CSS
+🌟 **Maswali ya Kontena**: Tumia mbinu za kisasa za maswali ya kontena ili vipengele vijirekebishe kulingana na mahitaji ya sehemu husika
 
-> 💡 **Kumbuka**: Lengo si tu kufanya kazi, bali kuelewa KWA NINI mbinu yako ya mpangilio uliyochagua ni suluhisho bora kwa changamoto hii ya muundo!
+> 💡 **Kumbuka**: Lengo si kuifanya tu ifanye kazi, bali kuelewa KWA NINI mbinu ya mpangilio uliyochagua ndiyo suluhisho bora zaidi kwa changamoto hii mahususi ya muundo!
 
 ---
 
-**Kanusho**:  
-Hati hii imetafsiriwa kwa kutumia huduma ya tafsiri ya AI [Co-op Translator](https://github.com/Azure/co-op-translator). Ingawa tunajitahidi kwa usahihi, tafadhali fahamu kuwa tafsiri za kiotomatiki zinaweza kuwa na makosa au kutokuwa sahihi. Hati ya asili katika lugha yake ya awali inapaswa kuzingatiwa kama chanzo cha mamlaka. Kwa taarifa muhimu, tafsiri ya kitaalamu ya binadamu inapendekezwa. Hatutawajibika kwa kutoelewana au tafsiri zisizo sahihi zinazotokana na matumizi ya tafsiri hii.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Kionyozo**:
+Hati hii imetafsiriwa kwa kutumia huduma ya tafsiri ya AI [Co-op Translator](https://github.com/Azure/co-op-translator). Ingawa tunajitahidi kupata usahihi, tafadhali fahamu kwamba tafsiri za kiotomatiki zinaweza kuwa na makosa au upungufu wa usahihi. Hati ya asili katika lugha yake halisi inapaswa kuchukuliwa kama chanzo cha mamlaka. Kwa taarifa muhimu, tafsiri ya kitaalamu inayofanywa na binadamu inapendekezwa. Hatutojibu kwa kuelewa vibaya au tafsiri potofu zinazotokea kutokana na matumizi ya tafsiri hii.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

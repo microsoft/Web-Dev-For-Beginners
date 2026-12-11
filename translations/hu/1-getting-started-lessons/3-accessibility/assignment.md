@@ -1,195 +1,252 @@
-# Átfogó webes akadálymentességi audit
+# Átfogó webhely-akadálymentességi audit
 
 ## Útmutató
 
-Ebben a feladatban egy professzionális szintű akadálymentességi auditot kell elvégezned egy valódi weboldalon, alkalmazva az eddig tanult elveket és technikákat. Ez a gyakorlati tapasztalat mélyíti az akadálymentességi problémák és megoldások megértését.
+Ebben a feladatban egy valódi webhely professzionális szintű akadálymentességi auditját végzed el, az elsajátított elvek és technikák alkalmazásával. Ez a gyakorlati tapasztalat elmélyíti az akadálymentességi korlátokról és megoldásokról szerzett ismereteidet.
 
-Válassz egy weboldalt, amely láthatóan akadálymentességi problémákkal küzd – ez több tanulási lehetőséget kínál, mint egy már tökéletes oldal elemzése. Jó jelöltek lehetnek régebbi weboldalak, összetett webalkalmazások vagy gazdag multimédiás tartalommal rendelkező oldalak.
+Válassz egy olyan webhelyet, amelyen valószínűleg akadálymentességi problémák vannak — így több lehetőséged nyílik a tanulásra, mint egy már tökéletes webhely elemzésével. Jó választás lehet egy régebbi webhely, egy összetett webalkalmazás vagy egy gazdag multimédiás tartalommal rendelkező webhely.
 
 ### 1. fázis: Stratégiai manuális értékelés
 
-Mielőtt automatikus eszközökhöz nyúlnál, végezz átfogó manuális értékelést. Ez az emberközpontú megközelítés gyakran olyan problémákat tár fel, amelyeket az eszközök nem vesznek észre, és segít megérteni a valódi felhasználói élményt.
+Mielőtt automatizált eszközökhöz nyúlnál, végezz átfogó manuális felmérést. Ez az emberközpontú megközelítés gyakran olyan problémákat is feltár, amelyeket az eszközök nem vesznek észre, és segít megérteni a valódi felhasználói élményt.
 
-**🔍 Alapvető értékelési kritériumok:**
+**🔍 Alapvető értékelési szempontok:**
 
 **Navigáció és struktúra:**
-- Az egész oldalon navigálni tudsz kizárólag billentyűzettel (Tab, Shift+Tab, Enter, Space, nyílbillentyűk)?
-- Láthatóak a fókuszjelzők minden interaktív elemen?
-- A címsorok (H1-H6) logikus tartalmi vázlatot alkotnak?
-- Vannak "ugrás a fő tartalomhoz" linkek?
+- Be tudod járni az egész webhelyet kizárólag billentyűzettel (Tab, Shift+Tab, Enter, Space, nyílbillentyűk)?
+- Minden interaktív elemen jól láthatók a fókuszjelzők?
+- A címsorok struktúrája (H1-H6) logikus tartalomvázlatot alkot?
+- Vannak ugróhivatkozások, amelyekkel a fő tartalomra lehet ugrani?
 
 **Vizuális akadálymentesség:**
-- Megfelelő a színkontraszt az oldalon (minimum 4.5:1 normál szöveg esetén)?
-- Az oldal kizárólag színre támaszkodik fontos információk közléséhez?
+- Megfelelő a színkontraszt a webhely egészén (normál szövegnél legalább 4.5:1)?
+- A webhely kizárólag színekkel közvetít fontos információkat?
 - Minden képhez tartozik megfelelő alternatív szöveg?
-- A layout funkcionális marad, ha 200%-ra nagyítod?
+- Az elrendezés 200%-os nagyítás mellett is működőképes marad?
 
 **Tartalom és kommunikáció:**
-- Vannak "kattints ide" vagy homályos link szövegek?
-- Érthető a tartalom és a funkcionalitás vizuális támpontok nélkül?
-- A űrlapmezők megfelelően vannak címkézve és csoportosítva?
-- Az hibaüzenetek egyértelműek és hasznosak?
+- Vannak „kattints ide” vagy nem egyértelmű hivatkozásszövegek?
+- Megérthető a tartalom és a működés vizuális jelzések nélkül?
+- Az űrlapmezők megfelelően vannak feliratozva és csoportosítva?
+- A hibaüzenetek egyértelműek és hasznosak?
 
 **Interaktív elemek:**
-- Minden gomb és űrlapvezérlő működik kizárólag billentyűzettel?
-- A dinamikus tartalomváltozások be vannak jelentve a képernyőolvasóknak?
-- A modális párbeszédablakok és összetett widgetek követik a megfelelő akadálymentességi mintákat?
+- Minden gomb és űrlapvezérlő használható kizárólag billentyűzettel?
+- A dinamikus tartalom változásait bejelentik a képernyőolvasók?
+- A modális párbeszédablakok és az összetett vezérlőelemek megfelelnek az akadálymentességi irányelveknek?
 
-📝 **Dokumentáld az eredményeidet** konkrét példákkal, képernyőképekkel és oldalak URL-jeivel. Jegyezd fel a problémákat és a jól megvalósított elemeket is.
+📝 **Dokumentáld a megállapításaidat** konkrét példákkal, képernyőképekkel és az oldalak URL-címeivel. Jegyezd fel a problémákat és a jól megvalósított megoldásokat is.
 
-### 2. fázis: Átfogó automatikus tesztelés
+### 2. fázis: Átfogó automatizált tesztelés
 
-Most validáld és bővítsd a manuális megállapításaidat iparági szabványú akadálymentességi tesztelő eszközök segítségével. Minden eszköznek megvannak a maga erősségei, így több eszköz használata teljes körű lefedettséget biztosít.
+Most ellenőrizd és egészítsd ki a manuális vizsgálat során tett megállapításaidat iparági szabványú akadálymentességi tesztelőeszközökkel. Minden eszköz másban erős, ezért több eszköz használatával teljesebb képet kaphatsz.
 
-**🛠️ Kötelező tesztelő eszközök:**
+**🛠️ Kötelező tesztelőeszközök:**
 
-1. **Lighthouse Accessibility Audit** (beépítve a Chrome/Edge DevTools-ba)
+1. **Lighthouse Accessibility Audit** (a Chrome/Edge DevTools beépített eszköze)
    - Futtass auditot több oldalon
-   - Koncentrálj a konkrét mutatókra és ajánlásokra
-   - Jegyezd fel az akadálymentességi pontszámot és a konkrét hibákat
+   - Összpontosíts az egyes mérőszámokra és javaslatokra
+   - Jegyezd fel az akadálymentességi pontszámot és a konkrét szabálysértéseket
 
-2. **axe DevTools** (böngészőbővítmény - iparági szabvány)
-   - Részletesebb hibadetektálás, mint a Lighthouse
-   - Konkrét kódpéldákat nyújt a javításokhoz
-   - WCAG 2.1 kritériumok szerint tesztel
+2. **axe DevTools** (böngészőbővítmény – iparági szabvány)
+   - Részletesebben tárja fel a problémákat, mint a Lighthouse
+   - Konkrét kódpéldákat ad a javításokhoz
+   - A WCAG 2.1 kritériumai szerint tesztel
 
 3. **WAVE Web Accessibility Evaluator** (böngészőbővítmény)
-   - Az akadálymentességi funkciók vizuális ábrázolása
-   - Hibák és pozitív jellemzők kiemelése
-   - Kiváló az oldalstruktúra megértéséhez
+   - Vizuálisan megjeleníti az akadálymentességi jellemzőket
+   - A hibákat és a pozitív jellemzőket egyaránt kiemeli
+   - Kiválóan alkalmas az oldalstruktúra megértésére
 
-4. **Színkontraszt elemzők**
-   - WebAIM Contrast Checker specifikus színpárokhoz
-   - Böngészőbővítmények az oldal teljes körű elemzéséhez
-   - Tesztelés WCAG AA és AAA szabványok szerint
+4. **Színkontraszt-elemzők**
+   - WebAIM Contrast Checker adott színpárok ellenőrzésére
+   - Böngészőbővítmények az egész oldal elemzésére
+   - Tesztelj a WCAG AA és AAA szintű szabványai szerint is
 
-**🎧 Valós segítő technológiai tesztelés:**
-- **Képernyőolvasó tesztelés**: Használj NVDA-t (Windows), VoiceOver-t (Mac) vagy TalkBack-et (Android)
-- **Csak billentyűzetes navigáció**: Húzd ki az egeret, és navigálj az egész oldalon
-- **Nagyítás tesztelése**: Teszteld a funkcionalitást 200% és 400% nagyítási szinteken
-- **Hangvezérlés tesztelése**: Ha elérhető, próbáld ki a hangvezérlési eszközöket
+**🎧 Tesztelés valódi kisegítő technológiákkal:**
+- **Képernyőolvasó-tesztelés**: Használd az NVDA-t (Windows), a VoiceOvert (Mac) vagy a TalkBacket (Android)
+- **Navigáció kizárólag billentyűzettel**: Húzd ki az egeret, és navigálj a teljes webhelyen
+- **Nagyítás tesztelése**: Teszteld a működést 200%-os és 400%-os nagyítás mellett
+- **Hangvezérlés tesztelése**: Ha elérhető, próbáld ki a hangvezérléses navigációs eszközöket
 
-**📊 Szervezd az eredményeidet** egy fő táblázatba:
-- Probléma leírása és helye
-- Súlyossági szint (Kritikus/Magas/Közepes/Alacsony)
-- Megsértett WCAG sikerkritérium
-- Az eszköz, amely észlelte a problémát
+**📊 Rendszerezd az eredményeidet** egy összesítő táblázatban, amely tartalmazza a következőket:
+- A probléma leírása és helye
+- Súlyossági szint (kritikus/magas/közepes/alacsony)
+- A megsértett WCAG sikerkritérium
+- A problémát észlelő eszköz
 - Képernyőképek és bizonyítékok
 
 ### 3. fázis: Átfogó megállapítások dokumentálása
 
-Készíts egy professzionális akadálymentességi audit jelentést, amely bemutatja a technikai problémák és azok emberi hatásának megértését.
+Készíts professzionális akadálymentességi auditjelentést, amely bemutatja a technikai problémák és azok emberi hatásának megértését.
 
-**📋 Kötelező jelentés szakaszok:**
+**📋 A jelentés kötelező részei:**
 
 1. **Vezetői összefoglaló** (1 oldal)
-   - Weboldal URL és rövid leírás
-   - Általános akadálymentességi érettségi szint
-   - 3 legkritikusabb probléma
-   - Becslés a fogyatékkal élő felhasználókra gyakorolt hatásról
+   - A webhely URL-címe és rövid leírása
+   - Az akadálymentesség általános érettségi szintje
+   - A 3 legsúlyosabb probléma
+   - A fogyatékossággal élő felhasználókra gyakorolt becsült hatás
 
 2. **Módszertan** (½ oldal)
-   - Tesztelési megközelítés és használt eszközök
-   - Értékelt oldalak és eszköz/böngésző kombinációk
-   - Értékelt szabványok (WCAG 2.1 AA)
+   - Az alkalmazott tesztelési megközelítés és eszközök
+   - A vizsgált oldalak, valamint az eszköz- és böngésző-kombinációk
+   - Az értékelés alapjául szolgáló szabványok (WCAG 2.1 AA)
 
 3. **Részletes megállapítások** (2-3 oldal)
-   - Problémák kategorizálása WCAG elvek szerint (Észlelhető, Működtethető, Érthető, Robusztus)
-   - Képernyőképek és konkrét példák
-   - Pozitív akadálymentességi jellemzők megjegyzése
-   - Automatikus eszközök eredményeinek keresztellenőrzése
+   - A problémák kategorizálása WCAG-alapelv szerint (Észlelhető, Működtethető, Érthető, Robusztus)
+   - Képernyőképek és konkrét példák mellékelése
+   - A talált pozitív akadálymentességi jellemzők feltüntetése
+   - Összevetés az automatizált eszközök eredményeivel
 
-4. **Felhasználói hatás értékelése** (1 oldal)
-   - Az azonosított problémák hatása különböző fogyatékossággal élő felhasználókra
-   - Szenáriók, amelyek leírják a valós felhasználói élményeket
-   - Üzleti hatás (jogi kockázat, SEO, felhasználói bázis bővítése)
+4. **A felhasználókra gyakorolt hatás értékelése** (1 oldal)
+   - Hogyan érintik a feltárt problémák a különböző fogyatékossággal élő felhasználókat
+   - Valós felhasználói élményeket bemutató helyzetleírások
+   - Üzleti hatás (jogi kockázat, SEO, a felhasználói bázis bővítése)
 
-**📸 Bizonyítékgyűjtés:**
-- Képernyőképek az akadálymentességi problémákról
-- Képernyőfelvételek problémás felhasználói folyamatokról
-- Eszközjelentések (PDF formátumban mentve)
-- Kódpéldák, amelyek bemutatják a problémákat
+**📸 Bizonyítékok gyűjtése:**
+- Képernyőképek az akadálymentességi szabálysértésekről
+- Képernyőfelvételek a problémás felhasználói folyamatokról
+- Eszközjelentések (PDF-ként mentve)
+- A problémákat bemutató kódpéldák
 
 ### 4. fázis: Professzionális javítási terv
 
-Készíts egy stratégiai, prioritásos tervet az akadálymentességi problémák megoldására. Ez bemutatja, hogy képes vagy úgy gondolkodni, mint egy professzionális webfejlesztő, aki valódi üzleti korlátokkal szembesül.
+Dolgozz ki stratégiai, fontossági sorrendbe állított tervet az akadálymentességi problémák kijavítására. Ezzel bizonyíthatod, hogy képes vagy webfejlesztőként gondolkodni, és figyelembe venni a valós üzleti korlátokat.
 
-**🎯 Készíts részletes javítási javaslatokat (minimum 10 probléma):**
+**🎯 Készíts részletes fejlesztési javaslatokat (legalább 10 problémára):**
 
-**Minden azonosított problémához adj meg:**
+**Minden feltárt probléma esetében add meg a következőket:**
 
-- **Probléma leírása**: Egyértelmű magyarázat arról, hogy mi a hiba, és miért problémás
-- **WCAG hivatkozás**: Megsértett sikerkritérium (pl. "2.4.4 Link Purpose (In Context) - A szint")
-- **Felhasználói hatás**: Hogyan érinti ez a különböző fogyatékossággal élő embereket
-- **Megoldás**: Konkrét kódváltoztatások, tervezési módosítások vagy folyamatjavítások
-- **Prioritási szint**: Kritikus (alapvető használatot blokkol) / Magas (jelentős akadály) / Közepes (használhatósági probléma) / Alacsony (fejlesztés)
-- **Megvalósítási erőfeszítés**: Idő/komplexitás becslés (Gyors megoldás / Közepes erőfeszítés / Jelentős átalakítás)
-- **Tesztelési ellenőrzés**: Hogyan ellenőrizhető, hogy a javítás működik
+- **A probléma leírása**: Világos magyarázat arról, mi a gond, és miért problémás
+- **WCAG-hivatkozás**: A megsértett konkrét sikerkritérium (pl. „2.4.4 Hivatkozás célja (összefüggésben) – A szint”)
+- **A felhasználókra gyakorolt hatás**: Hogyan érinti ez a különböző fogyatékossággal élő embereket
+- **Megoldás**: Konkrét kódmódosítások, tervmódosítások vagy folyamatfejlesztések
+- **Prioritási szint**: Kritikus (az alapvető használatot akadályozza) / Magas (jelentős akadály) / Közepes (használhatósági probléma) / Alacsony (fejlesztési lehetőség)
+- **Megvalósítási ráfordítás**: Idő- és összetettségbecslés (gyors eredmény / közepes ráfordítás / jelentős átalakítás)
+- **Ellenőrzés teszteléssel**: A javítás működésének ellenőrzési módja
 
-**📈 Stratégiai megvalósítási fázisok:**
+**Példa egy fejlesztési javaslatra:**
 
-- **1. fázis (0-2 hét)**: Kritikus problémák, amelyek blokkolják az alapvető funkcionalitást
-- **2. fázis (1-2 hónap)**: Magas prioritású fejlesztések a jobb felhasználói élmény érdekében
-- **3. fázis (3-6 hónap)**: Közepes prioritású fejlesztések és folyamatjavítások
-- **4. fázis (Folyamatos)**: Folyamatos monitorozás és fejlesztés
+```
+Issue: Generic "Read more" link text appears 8 times on homepage
+WCAG Reference: 2.4.4 Link Purpose (In Context) - Level A
+User Impact: Screen reader users cannot distinguish between links when viewed in link list
+Solution: Replace with descriptive text like "Read more about sustainability initiatives"
+Priority: High (major navigation barrier)
+Effort: Low (30 minutes to update content)
+Testing: Generate link list with screen reader - each link should be meaningful standalone
+```
+
+**📈 Stratégiai megvalósítási szakaszok:**
+
+- **1. szakasz (0-2 hét)**: Az alapvető működést akadályozó kritikus problémák
+- **2. szakasz (1-2 hónap)**: Kiemelt fontosságú fejlesztések a jobb felhasználói élményért
+- **3. szakasz (3-6 hónap)**: Közepes prioritású fejlesztések és folyamatjavítások
+- **4. szakasz (folyamatos)**: Folyamatos ellenőrzés és fejlesztés
 
 ## Értékelési szempontok
 
-Az akadálymentességi auditot technikai pontosság és professzionális prezentáció alapján értékeljük:
+Az akadálymentességi auditot a technikai pontosság és a professzionális megjelenítés alapján egyaránt értékeljük:
 
-| Kritérium | Kiváló (90-100%) | Jó (80-89%) | Megfelelő (70-79%) | Fejlesztésre szorul (<70%) |
+| Szempont | Kiváló (90-100%) | Jó (80-89%) | Megfelelő (70-79%) | Fejlesztendő (<70%) |
 |----------|-------------------|---------------|---------------------|------------------------|
-| **Manuális tesztelés mélysége** | Átfogó értékelés, amely lefedi az összes POUR elvet részletes megfigyelésekkel és felhasználói szcenáriókkal | Jó lefedettség a legtöbb akadálymentességi területen, világos megállapításokkal és némi felhasználói hatáselemzéssel | Alapvető értékelés, amely lefedi a kulcsfontosságú területeket, megfelelő megfigyelésekkel | Korlátozott tesztelés, felszínes megfigyelések és minimális felhasználói hatás figyelembevétele |
-| **Eszközhasználat és elemzés** | Minden szükséges eszköz hatékony használata, eredmények keresztellenőrzése, egyértelmű bizonyítékok és az eszközök korlátainak elemzése | A legtöbb eszköz használata jó dokumentációval, némi keresztellenőrzéssel és megfelelő bizonyítékokkal | Szükséges eszközök használata alapvető dokumentációval és némi bizonyítékkal | Minimális eszközhasználat, gyenge dokumentáció vagy hiányzó bizonyítékok |
-| **Probléma azonosítása és kategorizálása** | 15+ konkrét probléma azonosítása az összes WCAG elv mentén, pontos kategorizálás, mély megértés | 10-14 probléma azonosítása a legtöbb WCAG elv mentén, jó kategorizálás, szilárd megértés | 7-9 probléma azonosítása megfelelő WCAG lefedettséggel és alapvető kategorizálással | <7 probléma azonosítása korlátozott terjedelemmel vagy gyenge kategorizálással |
-| **Megoldások minősége és megvalósíthatósága** | 10+ részletes, cselekvésre alkalmas megoldás pontos WCAG hivatkozásokkal, reális megvalósítási időkerettel és ellenőrzési módszerekkel | 8-9 jól kidolgozott megoldás, többnyire pontos hivatkozásokkal és jó megvalósítási részletekkel | 6-7 alapvető megoldás némi részlettel és általában reális megközelítésekkel | <6 megoldás vagy elégtelen részletezés, irreális megvalósítások |
-| **Professzionális kommunikáció** | Kiválóan szervezett, világosan megírt jelentés, amely tartalmazza a vezetői összefoglalót, megfelelő technikai nyelvezetet használ, és követi az üzleti dokumentumok szabványait | Jól szervezett, jó írásminőség, tartalmazza a legtöbb szükséges szakaszt, megfelelő hangnem | Megfelelően szervezett, elfogadható írásminőség, tartalmazza az alapvető szükséges szakaszokat | Gyenge szervezés, nem egyértelmű írás, vagy hiányzó kulcsszakaszok |
-| **Valós alkalmazás** | Mély megértés az üzleti hatásokról, jogi szempontokról, felhasználói sokszínűségről és gyakorlati megvalósítási kihívásokról | Jó megértés a gyakorlati alkalmazásokról némi üzleti kontextussal | Alapvető megértés a valós alkalmazásokról | Korlátozott kapcsolat a gyakorlati alkalmazásokkal |
+| **A manuális tesztelés mélysége** | Átfogó értékelés, amely minden POUR-alapelvet lefed, részletes megfigyelésekkel és felhasználói helyzetleírásokkal | A legtöbb akadálymentességi terület jó lefedése, egyértelmű megállapításokkal és némi, a felhasználókra gyakorolt hatás elemzésével | Alapvető értékelés, amely a fő területeket megfelelő megfigyelésekkel fedi le | Korlátozott tesztelés felületes megfigyelésekkel és a felhasználókra gyakorolt hatás minimális figyelembevételével |
+| **Az eszközök használata és az elemzés** | Minden kötelező eszközt hatékonyan használ, összeveti az eredményeket, egyértelmű bizonyítékokat mellékel, és elemzi az eszközök korlátait | A legtöbb eszközt használja, megfelelő dokumentációval, némi összevetéssel és elegendő bizonyítékkal | Használja a kötelező eszközöket, alapvető dokumentációval és néhány bizonyítékkal | Minimális eszközhasználat, gyenge dokumentáció vagy hiányzó bizonyítékok |
+| **A problémák azonosítása és kategorizálása** | Több mint 15 konkrét problémát azonosít az összes WCAG-alapelv mentén, pontosan súlyosság szerint kategorizálja őket, és mélyreható ismeretekről tesz tanúbizonyságot | 10-14 problémát azonosít a legtöbb WCAG-alapelv mentén, megfelelően kategorizál, és alapos ismereteket mutat | 7-9 problémát azonosít, megfelelő WCAG-lefedettséggel és alapvető kategorizálással | 7-nél kevesebb problémát azonosít, korlátozott terjedelemben vagy gyenge kategorizálással |
+| **A megoldások minősége és megvalósíthatósága** | Több mint 10 részletes, megvalósítható megoldás pontos WCAG-hivatkozásokkal, reális megvalósítási ütemtervvel és ellenőrzési módszerekkel | 8-9 jól kidolgozott megoldás, többnyire pontos hivatkozásokkal és jó megvalósítási részletekkel | 6-7 alapvető megoldás némi részlettel és általában reális megközelítésekkel | 6-nál kevesebb megoldás, vagy nem kellően részletes, irreális megvalósítások |
+| **Professzionális kommunikáció** | A jelentés kiválóan rendszerezett, világosan megírt, vezetői összefoglalót tartalmaz, megfelelő szaknyelvet használ, és megfelel az üzleti dokumentumokkal szemben támasztott elvárásoknak | Jól rendszerezett, színvonalas írásmóddal, a legtöbb kötelező résszel és megfelelő hangvétellel | Megfelelően rendszerezett és elfogadhatóan megírt, tartalmazza az alapvető kötelező részeket | Gyenge szerkezet, nehezen érthető megfogalmazás vagy hiányzó kulcsfontosságú részek |
+| **Valós alkalmazási helyzetek** | Bemutatja az üzleti hatások, a jogi szempontok, a felhasználói sokféleség és a gyakorlati megvalósítási kihívások megértését | Jó megértést mutat a gyakorlati alkalmazásokról, némi üzleti összefüggéssel | A valós alkalmazási helyzetek alapvető ismerete | Korlátozott kapcsolat a gyakorlati alkalmazásokkal |
 
 ## Haladó kihívási lehetőségek
 
-**🚀 Haladó kihívást kereső diákok számára:**
+**🚀 További kihívást kereső diákoknak:**
 
-- **Összehasonlító elemzés**: Auditálj 2-3 versenytárs weboldalt, és hasonlítsd össze akadálymentességi érettségüket
-- **Mobil akadálymentességi fókusz**: Mélyebb elemzés mobil-specifikus akadálymentességi problémákról Android TalkBack vagy iOS VoiceOver használatával
-- **Nemzetközi perspektíva**: Kutass és alkalmazz különböző országok akadálymentességi szabványait (EN 301 549, Section 508, ADA)
-- **Akadálymentességi nyilatkozat értékelése**: Értékeld a weboldal meglévő akadálymentességi nyilatkozatát (ha van) az eredményeid alapján
+- **Összehasonlító elemzés**: Végezz auditot 2-3 versenytárs webhelyén, és hasonlítsd össze akadálymentességi érettségüket
+- **Fókusz a mobil akadálymentességen**: Mélyedj el a mobil eszközökre jellemző akadálymentességi problémákban az Android TalkBack vagy az iOS VoiceOver használatával
+- **Nemzetközi kitekintés**: Vizsgáld meg és alkalmazd különböző országok akadálymentességi szabványait (EN 301 549, Section 508, ADA)
+- **Akadálymentességi nyilatkozat áttekintése**: Értékeld a webhely meglévő akadálymentességi nyilatkozatát (ha van ilyen), és vesd össze a megállapításaiddal
 
 ## Leadandó anyagok
 
-Nyújts be egy átfogó akadálymentességi audit jelentést, amely professzionális szintű elemzést és gyakorlati megvalósítási tervet mutat be:
+Nyújts be átfogó akadálymentességi auditjelentést, amely professzionális szintű elemzést és gyakorlati megvalósítási tervezést mutat be:
 
-**📄 Végleges jelentés követelményei:**
+**📄 A végleges jelentés követelményei:**
 
 1. **Vezetői összefoglaló** (1 oldal)
-   - Weboldal áttekintése és akadálymentességi érettségi szint értékelése
-   - Kulcsfontosságú megállapítások összefoglalása üzleti hatással
-   - Ajánlott prioritási intézkedések
+   - A webhely áttekintése és az akadálymentességi érettség értékelése
+   - A főbb megállapítások összefoglalása az üzleti hatásokkal együtt
+   - Ajánlott prioritást élvező intézkedések
 
-2. **Módszertan és hatókör** (1 oldal)
-   - Tesztelési megközelítés, használt eszközök és értékelési kritériumok
-   - Értékelt oldalak/szakaszok és esetleges korlátozások
-   - Szabványok megfelelőségi keretrendszere (WCAG 2.1 AA)
+2. **Módszertan és terjedelem** (1 oldal)
+   - Az alkalmazott tesztelési megközelítés, eszközök és értékelési szempontok
+   - A vizsgált oldalak/szakaszok és az esetleges korlátozások
+   - A szabványoknak való megfelelés keretrendszere (WCAG 2.1 AA)
 
 3. **Részletes megállapítások jelentése** (3-4 oldal)
-   - Manuális tesztelési megfigyelések felhasználói szcenáriókkal
-   - Automatikus eszközök eredményei keresztellenőrzéssel
-   - Problémák WCAG elvek szerint szervezve, bizonyítékokkal
+   - A manuális tesztelés megfigyelései felhasználói helyzetleírásokkal
+   - Az automatizált eszközök eredményei, összevetésekkel
+   - A problémák rendszerezése WCAG-alapelvek szerint, bizonyítékokkal
    - Azonosított pozitív akadálymentességi jellemzők
 
 4. **Stratégiai javítási terv** (3-4 oldal)
-   - Prioritásos fejlesztési javaslatok (minimum 10)
-   - Megvalósítási idővonal erőfeszítés becslésekkel
-   - Sikerességi mutatók és ellenőrzési módszerek
-   - Hosszú távú akadálymentességi karbantartási stratégia
+   - Prioritás szerint rendezett fejlesztési javaslatok (legalább 10)
+   - Megvalósítási ütemterv ráfordításbecslésekkel
+   - Sikermérőszámok és ellenőrzési módszerek
+   - Hosszú távú akadálymentesség-fenntartási stratégia
 
-5. **Támogató bizonyítékok** (Mellékletek)
-   - Képernyőképek az akadálymentességi problémákról és tesztelő eszközökről
-   - Kódpéldák, amelyek bemutatják a problémákat és megoldásokat
-   - Eszközjelentések és audit összefoglalók
-  
+5. **Alátámasztó bizonyítékok** (mellékletek)
+   - Képernyőképek az akadálymentességi szabálysértésekről és a tesztelőeszközökről
+   - A problémákat és megoldásokat bemutató kódpéldák
+   - Eszközjelentések és audit-összefoglalók
+   - Képernyőolvasóval végzett tesztelés jegyzetei vagy felvételei
+
+**📊 Formai követelmények:**
+- **Dokumentumformátum**: PDF (professzionális megjelenés)
+- **Terjedelem**: 2,500-3,500 szó (a mellékletek és képernyőképek nélkül)
+- **Vizuális elemek**: A dokumentumban végig szerepeljenek képernyőképek, ábrák és példák
+- **Hivatkozások**: Hivatkozz megfelelően a WCAG-irányelvekre és az akadálymentességi forrásokra
+
+**💡 Tippek a kiváló munkához:**
+- Használj professzionális jelentésformázást, következetes címsorokkal és stílussal
+- Készíts tartalomjegyzéket a könnyebb navigáció érdekében
+- Törekedj a technikai pontosság és az érthető, üzleti környezetben megfelelő nyelvezet egyensúlyára
+- Mutasd be a technikai megvalósítás és a felhasználókra gyakorolt hatás megértését egyaránt
+
+## Tanulási eredmények
+
+Az átfogó akadálymentességi audit elvégzése után alapvető szakmai készségekre teszel szert:
+
+**🎯 Technikai kompetenciák:**
+- **Jártasság az akadálymentességi tesztelésben**: Az iparági szabványú manuális és automatizált tesztelési módszerek magabiztos használata
+- **A WCAG alkalmazása**: Gyakorlati tapasztalat a Web Content Accessibility Guidelines irányelveinek valós helyzetekben történő alkalmazásában
+- **A kisegítő technológiák ismerete**: Gyakorlati tapasztalat képernyőolvasókkal és billentyűzetes navigációval
+- **Problémák és megoldások összekapcsolása**: Képesség az akadálymentességi korlátok felismerésére és konkrét, megvalósítható javítási stratégiák kidolgozására
+
+**💼 Szakmai készségek:**
+- **Technikai kommunikáció**: Tapasztalat professzionális akadálymentességi jelentések írásában különböző érdekelt felek számára
+- **Stratégiai tervezés**: Képesség az akadálymentességi fejlesztések rangsorolására a felhasználókra gyakorolt hatás és a megvalósíthatóság alapján
+- **Minőségbiztosítás**: Az akadálymentességi tesztelés szerepének megértése a fejlesztési életciklusban
+- **Kockázatértékelés**: A jogi, üzleti és etikai következmények jelentőségének felismerése az akadálymentességi megfelelés kapcsán
+
+**🌍 Befogadó tervezési szemlélet:**
+- **Empátia a felhasználók iránt**: A sokféle felhasználói igény és a kisegítő technológiákkal való interakciók mélyreható megértése
+- **Univerzális tervezési alapelvek**: Annak felismerése, hogy az akadálymentes tervezés minden felhasználónak előnyös, nem csak a fogyatékossággal élőknek
+- **Folyamatos fejlesztés**: Keretrendszer az akadálymentesség rendszeres értékeléséhez és fejlesztéséhez
+- **Érdekérvényesítési készségek**: Magabiztos fellépés az akadálymentességi bevált gyakorlatok mellett a jövőbeli projektekben és csapatokban
+
+**🚀 Felkészülés a karrierre:**
+Ez a feladat a valós akadálymentességi tanácsadási projektek mintájára készült, és olyan, portfólióba illő tapasztalatot ad, amellyel bemutathatod:
+- A problémamegoldás rendszerszintű megközelítését
+- A technikai részletekre és az üzleti hatásra egyaránt kiterjedő figyelmet
+- Az összetett műszaki fogalmak világos kommunikálását
+- A webfejlesztés jogi és etikai felelősségeinek megértését
+
+A feladat elvégzése után képes leszel érdemben hozzájárulni bármely webfejlesztési munkakör akadálymentességi kezdeményezéseihez, és pályafutásod során kiállni a befogadó tervezési gyakorlatok mellett.
 
 ---
 
-**Felelősségi nyilatkozat**:  
-Ez a dokumentum az [Co-op Translator](https://github.com/Azure/co-op-translator) AI fordítási szolgáltatás segítségével lett lefordítva. Bár törekszünk a pontosságra, kérjük, vegye figyelembe, hogy az automatikus fordítások hibákat vagy pontatlanságokat tartalmazhatnak. Az eredeti dokumentum az eredeti nyelvén tekintendő hiteles forrásnak. Fontos információk esetén javasolt professzionális emberi fordítást igénybe venni. Nem vállalunk felelősséget semmilyen félreértésért vagy téves értelmezésért, amely a fordítás használatából eredhet.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Jogi nyilatkozat**:
+Ez a dokumentum az AI fordítási szolgáltatás, a [Co-op Translator](https://github.com/Azure/co-op-translator) segítségével készült. Bár az pontosságra törekszünk, kérjük, vegye figyelembe, hogy az automatikus fordítások hibákat vagy pontatlanságokat tartalmazhatnak. Az eredeti dokumentum az anyanyelvén tekintendő hiteles forrásnak. Fontos információk esetén professzionális emberi fordítást javasolunk. Nem vállalunk felelősséget semmilyen félreértésért vagy téves értelmezésért, amely ebből a fordításból ered.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

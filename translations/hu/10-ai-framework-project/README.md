@@ -1,37 +1,39 @@
-# AI keretrendszer
+# MI-keretrendszer
 
-Érezted már úgy, hogy elárasztanak az AI-alkalmazások fejlesztésével járó feladatok? Nem vagy egyedül! Az AI-keretrendszerek olyanok, mint egy svájci bicska az AI fejlesztéshez – erőteljes eszközök, amelyek időt és fejfájást spórolhatnak meg, amikor intelligens alkalmazásokat építesz. Gondolj egy AI-keretrendszerre úgy, mint egy jól szervezett könyvtárra: előre elkészített összetevőket, szabványosított API-kat és okos absztrakciókat kínál, így probléma megoldására koncentrálhatsz ahelyett, hogy az implementációs részletekkel küzdenél.
+Érezted már úgy, hogy túl nagy falat nulláról MI-alkalmazásokat építeni? Nem vagy egyedül! Az MI-keretrendszerek olyanok, mint egy svájci bicska az MI-fejlesztéshez: hatékony eszközök, amelyek időt és fejfájást spórolhatnak meg intelligens alkalmazások építésekor. Képzelj el egy MI-keretrendszert egy jól rendszerezett könyvtárként: előre elkészített komponenseket, szabványos API-kat és okos absztrakciókat kínál, így a megvalósítás részleteivel való bajlódás helyett a problémák megoldására összpontosíthatsz.
 
-Ebben a leckében felfedezzük, hogyan alakíthatnak olyan keretrendszerek, mint a LangChain, a korábban bonyolult AI integrációs feladatokat tiszta, olvasható kóddá. Megtanulod, hogyan kezeld a valós problémákat, mint a beszélgetések követése, eszközhívás megvalósítása és különböző AI modellek kezelése egy egységes felületen keresztül.
+Ebben a leckében azt vizsgáljuk meg, hogyan alakíthatják az olyan keretrendszerek, mint a LangChain, az egykor összetett MI-integrációs feladatokat átlátható, olvasható kóddá. Megtanulod, hogyan kezelj gyakorlati kihívásokat, például a beszélgetések nyomon követését, az eszközhívás megvalósítását és a különböző MI-modellek kezelését egy egységes felületen keresztül.
 
-A végére tudni fogod, mikor érdemes keretrendszert használni a nyers API-hívások helyett, hogyan használd hatékonyan az absztrakciókat, és hogyan építs valós használatra kész AI alkalmazásokat. Nézzük meg, mit tehetnek az AI-keretrendszerek a projektjeidért.
+A lecke végére tudni fogod, mikor érdemes nyers API-hívások helyett keretrendszert választani, hogyan használd hatékonyan az absztrakcióit, és hogyan építs valós használatra kész MI-alkalmazásokat. Nézzük meg, mire képesek az MI-keretrendszerek a projektjeidben.
 
-## ⚡ Amit az elkövetkezendő 5 percben megtehetsz
+## ⚡ Mit érhetsz el a következő 5 percben
 
-**Gyors indulási útvonal elfoglalt fejlesztőknek**
+**Gyors kezdési útvonal elfoglalt fejlesztőknek**
 
 ```mermaid
 flowchart LR
-    A[⚡ 5 perc] --> B[Telepítsd a LangChain-t]
-    B --> C[Hozd létre a ChatOpenAI klienst]
-    C --> D[Küldd el az első promptot]
-    D --> E[Lásd a keretrendszer erejét]
+    A[⚡ 5 minutes] --> B[Install LangChain]
+    B --> C[Create ChatOpenAI client]
+    C --> D[Send first prompt]
+    D --> E[See framework power]
 ```
-- **1. perc**: Telepítsd a LangChain-t: `pip install langchain langchain-openai`
-- **2. perc**: Állítsd be a GitHub tokened és importáld a ChatOpenAI klienst
-- **3. perc**: Hozz létre egy egyszerű beszélgetést rendszer- és emberi üzenetekkel
-- **4. perc**: Adj hozzá egy alapvető eszközt (például egy összeadó függvényt), és próbáld ki az AI eszközhívást
-- **5. perc**: Tapasztald meg a nyers API hívások és a keretrendszer absztrakció közti különbséget
+
+- **1. perc**: Telepítsd a LangChaint: `pip install langchain langchain-openai`
+- **2. perc**: Állítsd be `LLM_BASE_URL`, `LLM_API_KEY` és `LLM_MODEL` a modellszolgáltatónál (lásd: [Csatlakozás egy MI-modellhez](#connecting-to-an-ai-model)) és importáld a ChatOpenAI klienst
+- **3. perc**: Hozz létre egy egyszerű beszélgetést rendszer- és felhasználói üzenetekkel
+- **4. perc**: Adj hozzá egy egyszerű eszközt (például egy összeadó függvényt) és próbáld ki az MI-eszközhívást
+- **5. perc**: Tapasztald meg a különbséget a nyers API-hívások és a keretrendszer absztrakciója között
 
 **Gyors tesztkód**:
 ```python
+import os
 from langchain_openai import ChatOpenAI
 from langchain_core.messages import SystemMessage, HumanMessage
 
 llm = ChatOpenAI(
-    api_key=os.environ["GITHUB_TOKEN"],
-    base_url="https://models.github.ai/inference",
-    model="openai/gpt-4o-mini"
+    api_key=os.environ["LLM_API_KEY"],
+    base_url=os.environ["LLM_BASE_URL"],
+    model=os.environ["LLM_MODEL"]
 )
 
 response = llm.invoke([
@@ -41,201 +43,244 @@ response = llm.invoke([
 print(response.content)
 ```
 
-**Miért fontos ez?**: 5 perc alatt megtapasztalod, hogyan alakítják az AI-keretrendszerek a bonyolult AI integrációt egyszerű metódushívássá. Ez az alapja a produkciós AI alkalmazások működésének.
+**Miért fontos ez?**: 5 perc alatt megtapasztalhatod, hogyan alakítják át az MI-keretrendszerek az összetett MI-integrációt egyszerű metódushívásokká. Ez az alapja az éles környezetben használt MI-alkalmazásoknak.
 
 ## Miért válassz keretrendszert?
 
-Szóval készen állsz egy AI alkalmazás elkészítésére – szuper! De itt a helyzet: többféle út közül választhatsz, és mindegyiknek megvannak a maga előnyei és hátrányai. Olyan ez, mint ha gyalog, biciklivel vagy autóval mennél valahova – mindegyik eljuttat oda, de az élmény (és az erőfeszítés) teljesen más lesz.
+Szóval készen állsz egy MI-alkalmazás építésére – remek! De van itt valami: többféle út közül választhatsz, és mindegyiknek megvannak az előnyei és hátrányai. Olyasmi ez, mint eldönteni, hogy gyalog, biciklivel vagy autóval jutsz el valahová – mindegyikkel célba érsz, de az élmény (és a ráfordított munka) teljesen más lesz.
 
-Nézzük meg a három fő módját, ahogy AI-t integrálhatsz a projektjeidbe:
+Nézzük meg az MI projektekbe való integrálásának három fő módját:
 
-| Megközelítés | Előnyök | Leginkább alkalmas | Figyelembe veendők |
-|-------------|---------|--------------------|--------------------|
-| **Közvetlen HTTP kérések** | Teljes kontroll, nincs függőség | Egyszerű lekérdezések, alapok tanulása | Részletesebb kód, manuális hibakezelés |
-| **SDK integráció** | Kevesebb ismétlődő kód, modell-specifikus optimalizáció | Egymodell-es alkalmazások | Kizárólag adott szolgáltatókra korlátozva |
-| **AI keretrendszerek** | Egységes API, beépített absztrakciók | Többmodell-es appok, összetett munkafolyamatok | Tanulási görbe, esetleges túlszabályozás |
+| Megközelítés | Előnyök | Mire a legjobb? | Fontos szempontok |
+|----------|------------|----------|--------------|
+| **Közvetlen HTTP-kérések** | Teljes irányítás, nincsenek függőségek | Egyszerű lekérdezések, az alapok megtanulása | Több kód, kézi hibakezelés |
+| **SDK-integráció** | Kevesebb sablonkód, modellspecifikus optimalizálás | Egyetlen modellt használó alkalmazások | Egyes szolgáltatókra korlátozódik |
+| **MI-keretrendszerek** | Egységes API, beépített absztrakciók | Többmodelles alkalmazások, összetett munkafolyamatok | Tanulási görbe, a túlzott absztrakció veszélye |
 
 ### A keretrendszerek előnyei a gyakorlatban
 
 ```mermaid
 graph TD
-    A[Az alkalmazásod] --> B[AI Keretrendszer]
+    A[Your Application] --> B[AI Framework]
     B --> C[OpenAI GPT]
     B --> D[Anthropic Claude]
-    B --> E[GitHub Modellek]
-    B --> F[Helyi Modellek]
+    B --> E[Microsoft Foundry]
+    B --> F[Local Models]
     
-    B --> G[Beépített Eszközök]
-    G --> H[Emlékezetkezelés]
-    G --> I[Párbeszéd Előzmények]
-    G --> J[Függvényhívás]
-    G --> K[Hibakezelés]
+    B --> G[Built-in Tools]
+    G --> H[Memory Management]
+    G --> I[Conversation History]
+    G --> J[Function Calling]
+    G --> K[Error Handling]
 ```
-**Miért számítanak a keretrendszerek:**
-- **Egységesíti** több AI szolgáltató interfészét
-- **Automatikusan kezeli** a beszélgetés emlékezetét
-- **Kész eszközöket kínál** gyakori feladatokra, mint a beágyazások és függvényhívások
-- **Kezeli** a hibakezelést és ismétléseket
-- **Átalakítja** az összetett munkafolyamatokat olvasható metódushívásokká
 
-> 💡 **Pro Tipp**: Használj keretrendszert, amikor különböző AI modellek között váltasz, vagy összetett funkciókat, mint agentek, memória vagy eszközhívás építesz. API-t közvetlenül akkor használj, ha az alapokat tanulod vagy egyszerű, fókuszált alkalmazást építesz.
+**Miért fontosak a keretrendszerek?:**
+- **Egységesítik** a különböző MI-szolgáltatókat egyetlen felületen
+- **Automatikusan kezelik** a beszélgetések memóriáját
+- **Készen használható eszközöket biztosítanak** az olyan gyakori feladatokhoz, mint a beágyazások létrehozása és a függvényhívás
+- **Kezelik** a hibakezelést és az újrapróbálkozási logikát
+- **Olvasható metódushívásokká alakítják** az összetett munkafolyamatokat
 
-**Összefoglalva**: Mint amikor a mesterségbeli szerszámok vagy egy teljes műhely között döntesz, az eszközt a feladathoz kell igazítani. A keretrendszerek kiválóak összetett, funkciógazdag alkalmazásokhoz, míg a közvetlen API-k jól működnek egyszerű esetekben.
+> 💡 **Hasznos tipp**: Akkor használj keretrendszert, ha különböző MI-modellek között váltasz, vagy összetett funkciókat, például ágenseket, memóriát vagy eszközhívást építesz. Az alapok tanulásához vagy egyszerű, célzott alkalmazásokhoz maradj a közvetlen API-knál.
 
-## 🗺️ Tanulási utad az AI keretrendszer mesterségben
+**A lényeg**: Ahogy egy mesterember speciális eszközei és egy teljes műhely között választasz, itt is a feladathoz kell igazítani az eszközt. A keretrendszerek az összetett, sok funkciót kínáló alkalmazásoknál jeleskednek, míg a közvetlen API-k egyszerű feladatokra alkalmasak.
+
+## 🗺️ Tanulási út az MI-keretrendszerek mesteri használatához
 
 ```mermaid
 journey
-    title Nyers API-któl a termelési AI alkalmazásokig
-    section Keretrendszer alapok
-      Értsd meg az absztrakció előnyeit: 4: You
-      Sajátítsd el a LangChain alapjait: 6: You
-      Hasonlítsd össze a megközelítéseket: 7: You
-    section Beszélgetési rendszerek
-      Építs csevegőfelületeket: 5: You
-      Valósíts meg memória mintákat: 7: You
-      Kezeld a folyamatos válaszokat: 8: You
-    section Fejlett funkciók
-      Hozz létre egyedi eszközöket: 6: You
-      Sajátítsd el a strukturált kimenetet: 8: You
-      Építs dokumentum rendszereket: 8: You
-    section Termelési alkalmazások
-      Kombináld az összes funkciót: 7: You
-      Kezeld a hibakezelési eseteket: 8: You
-      Telepítsd a teljes rendszereket: 9: You
+    title From Raw APIs to Production AI Applications
+    section Framework Foundations
+      Understand abstraction benefits: 4: You
+      Master LangChain basics: 6: You
+      Compare approaches: 7: You
+    section Conversation Systems
+      Build chat interfaces: 5: You
+      Implement memory patterns: 7: You
+      Handle streaming responses: 8: You
+    section Advanced Features
+      Create custom tools: 6: You
+      Master structured output: 8: You
+      Build document systems: 8: You
+    section Production Applications
+      Combine all features: 7: You
+      Handle error scenarios: 8: You
+      Deploy complete systems: 9: You
 ```
-**Úticélod**: A lecke végére mesteri szinten fogod használni az AI keretrendszer fejlesztést, és képes leszel kifinomult, produkciós AI alkalmazásokat építeni, melyek felveszik a versenyt a kereskedelmi AI asszisztensekkel.
+
+**A tanulási út célja**: A lecke végére elsajátítod az MI-keretrendszerekkel való fejlesztést, és képes leszel kifinomult, éles használatra kész MI-alkalmazásokat építeni, amelyek felveszik a versenyt a kereskedelmi MI-asszisztensekkel.
 
 ## Bevezetés
 
-Ebben a leckében megtanuljuk:
+Ebben a leckében megtanuljuk, hogyan:
 
-- Hogyan használj egy általános AI keretrendszert.
-- Hogyan oldj meg gyakori problémákat, mint a chat beszélgetések, eszközhasználat, memória és kontextus.
-- Hogyan használd ezt AI alkalmazások építésére.
+- használjunk egy elterjedt MI-keretrendszert.
+- kezeljünk gyakori problémákat, például a csevegést, az eszközhasználatot, a memóriát és a kontextust.
+- használjuk mindezt MI-alkalmazások építéséhez.
 
-## 🧠 AI keretrendszer fejlesztési ökoszisztéma
+## 🧠 Az MI-keretrendszerekkel való fejlesztés ökoszisztémája
 
 ```mermaid
 mindmap
-  root((AI Keretrendszerek))
+  root((AI Frameworks))
     Abstraction Benefits
-      Kód Egyszerűsítés
-        Egységes API-k
-        Beépített Hibakezelés
-        Konzisztens Minták
-        Csökkentett Boilerplate
-      Többmodell Támogatás
-        Szolgáltatófüggetlen
-        Könnyű Váltás
-        Tartalék Opciók
-        Költségoptimalizálás
+      Code Simplification
+        Unified APIs
+        Built-in Error Handling
+        Consistent Patterns
+        Reduced Boilerplate
+      Multi-Model Support
+        Provider Agnostic
+        Easy Switching
+        Fallback Options
+        Cost Optimization
     Core Components
-      Beszélgetés Kezelés
-        Üzenettípusok
-        Memória Rendszerek
-        Kontextus Követés
-        Előzmények Megőrzése
-      Eszköz Integráció
-        Függvény Hívás
-        API Kapcsolatok
-        Egyedi Eszközök
-        Munkafolyamat Automatizálás
+      Conversation Management
+        Message Types
+        Memory Systems
+        Context Tracking
+        History Persistence
+      Tool Integration
+        Function Calling
+        API Connections
+        Custom Tools
+        Workflow Automation
     Advanced Features
-      Strukturált Kimenet
-        Pydantic Modellek
-        JSON Sémák
-        Típus Biztonság
-        Érvényesítési Szabályok
-      Dokumentum Feldolgozás
-        Beágyazások
-        Vektor Tárolók
-        Hasonlóság Keresés
-        RAG Rendszerek
+      Structured Output
+        Pydantic Models
+        JSON Schemas
+        Type Safety
+        Validation Rules
+      Document Processing
+        Embeddings
+        Vector Stores
+        Similarity Search
+        RAG Systems
     Production Patterns
-      Alkalmazás Architektúra
-        Moduláris Tervezés
-        Hibahatárok
-        Async Műveletek
-        Állapotkezelés
-      Telepítési Stratégiák
-        Skálázhatóság
-        Monitorozás
-        Teljesítmény
-        Biztonság
+      Application Architecture
+        Modular Design
+        Error Boundaries
+        Async Operations
+        State Management
+      Deployment Strategies
+        Scalability
+        Monitoring
+        Performance
+        Security
 ```
-**Alapelv**: Az AI keretrendszerek elvonatkoztatják a bonyolultságot, miközben erőteljes absztrakciókat nyújtanak beszélgetés-kezeléshez, eszköz-integrációhoz és dokumentumfeldolgozáshoz, lehetővé téve a fejlesztők számára, hogy kifinomult AI alkalmazásokat építsenek tiszta, könnyen karbantartható kóddal.
 
-## Az első AI promptod
+**Alapelv**: Az MI-keretrendszerek elrejtik a bonyolultságot, miközben hatékony absztrakciókat kínálnak a beszélgetések kezeléséhez, az eszközök integrálásához és a dokumentumfeldolgozáshoz, így a fejlesztők átlátható, könnyen karbantartható kóddal építhetnek kifinomult MI-alkalmazásokat.
 
-Kezdjük az alapokkal, hozz létre egy olyan AI alkalmazást, amely kérdést küld és választ kap vissza. Akárcsak Arkhimédész, aki felfedezte a vízkiszorítás törvényét a fürdőjében, néha a legegyszerűbb megfigyelések vezetnek a legerősebb felismerésekhez – a keretrendszerek pedig elérhetővé teszik ezeket az felismeréseket.
+## Az első MI-promptod
 
-### LangChain beállítása GitHub modellekhez
+Kezdjük az alapokkal: hozzuk létre az első MI-alkalmazásodat, amely elküld egy kérdést, és választ kap rá. Ahogy Arkhimédész is a fürdőjében fedezte fel a kiszorítás elvét, néha a legegyszerűbb megfigyelések vezetnek a leghatalmasabb felismerésekhez – a keretrendszerek pedig mindenki számára elérhetővé teszik ezeket.
 
-A LangChain segítségével csatlakozunk a GitHub modellekhez, ami nagyszerű, mert ingyenes hozzáférést ad különféle AI modellekhez. A legjobb az egészben, hogy csak néhány egyszerű konfigurációs paraméterre van szükséged a kezdéshez:
+### Csatlakozás egy MI-modellhez
+
+A LangChain `ChatOpenAI` osztálya bármely olyan szolgáltatással működik, amely támogatja az OpenAI API-t. Így te választhatod ki, hol fusson a modelled, majd három környezeti változóval megadhatod ezt a kódnak:
+
+| Változó | Mit tartalmaz? |
+|----------|---------------|
+| `LLM_BASE_URL` | A modellszolgáltatás címe |
+| `LLM_API_KEY` | A kulcs, amely igazolja, hogy használhatod a szolgáltatást |
+| `LLM_MODEL` | A modell, amellyel beszélgetsz |
+
+Használj Python 3.12-es vagy újabb verziót. Ha nincs előfizetésed, vagy nincs elég lemezterületed egy Ollama-modellhez, kezdd a [helyi visszhanggyakorlattal](./solution/README.md#practice-without-a-model). GPU vagy API-kulcs nélkül is kipróbálhatod a kéréseket és a beszélgetési előzményeket. Új válaszok generálásához, illetve ahhoz, hogy a modell válasszon egy eszközt, használd az alábbi szolgáltatók egyikét.
+
+> ℹ️ Ez a lecke korábban a GitHub Modelst használta. [A GitHub 2026. július 30-án megszüntette a GitHub Modelst](https://blog.github.com/changelog/2026-07-01-github-models-is-being-fully-retired-on-july-30-2026/) és helyette a Microsoft Foundryt ajánlja.
+
+**1. lehetőség: Microsoft Foundry (felhő).** Azure-előfizetésre van szükséged, és a modell használata díjköteles lehet, ezért ellenőrizd az általad üzembe helyezett modell árát és kvótáit.
+
+1. Látogass el a [Microsoft Foundryra](https://ai.azure.com/) és hozz létre (vagy nyiss meg) egy projektet.
+2. Nyisd meg a [modellkatalógust](https://ai.azure.com/catalog/models) és helyezz üzembe egy csevegőmodellt, például `gpt-5-mini`.
+3. A projekt **Áttekintés** oldalán másold ki a **végpontot** és az **API-kulcsot**.
+4. Állítsd be a változókat. Az URL-ben használd az erőforrás nevét, modellként pedig az üzembe helyezett modell nevét:
+
+   ```bash
+   export LLM_BASE_URL="https://<your-resource-name>.services.ai.azure.com/openai/v1/"
+   export LLM_API_KEY="<your-foundry-api-key>"
+   export LLM_MODEL="gpt-5-mini"
+   ```
+
+**2. lehetőség: Ollama (ingyenes, a számítógépeden fut).** Nincs szükség fiókra vagy kulcsra, de a számításokat a számítógéped végzi, így erős GPU nélküli gépeken lassabban érkeznek a válaszok.
+
+1. Telepítsd az [Ollamát](https://ollama.com/).
+2. Tölts le egy eszközhívást támogató modellt: `ollama pull gemma4:e4b`
+3. Állítsd be a változókat. Az Ollama figyelmen kívül hagyja a kulcsot, de a kliensnek akkor is szüksége van rá:
+
+   ```bash
+   export LLM_BASE_URL="http://localhost:11434/v1/"
+   export LLM_API_KEY="ollama"
+   export LLM_MODEL="gemma4:e4b"
+   ```
+
+Windows PowerShellben használd ezt: `$env:LLM_MODEL="gemma4:e4b"` (és így tovább) helyett ezt: `export`. A GitHub Codespacesben titkos változóként is elmentheted őket: [Codespaces titkai](https://docs.github.com/en/codespaces/managing-your-codespaces/managing-secrets-for-your-codespaces) , így minden alkalommal be lesznek állítva.
+
+Most, hogy beállítottad a változókat, már néhány sorral elindíthatod a csevegést:
 
 ```python
 from langchain_openai import ChatOpenAI
 import os
 
 llm = ChatOpenAI(
-    api_key=os.environ["GITHUB_TOKEN"],
-    base_url="https://models.github.ai/inference",
-    model="openai/gpt-4o-mini",
+    api_key=os.environ["LLM_API_KEY"],
+    base_url=os.environ["LLM_BASE_URL"],
+    model=os.environ["LLM_MODEL"],
 )
 
-# Küldj egy egyszerű utasítást
+# Send a simple prompt
 response = llm.invoke("What's the capital of France?")
 print(response.content)
 ```
 
 **Nézzük meg, mi történik itt:**
-- **Létrehozza** a LangChain klienst a `ChatOpenAI` osztállyal – ez az AI kapud!
-- **Beállítja** a GitHub Modellekhez való kapcsolatot az autentikációs tokeneddel
-- **Megadja**, hogy mely AI modellt használd (`gpt-4o-mini`) – mintha az AI asszisztensedet választanád ki
-- **Elküldi** a kérdésed az `invoke()` metódussal – itt történik a varázslat
-- **Kinyeri** és megjeleníti a választ – és voilà, beszélgetsz az AI-val!
+- **Létrehoz** egy LangChain-klienst a `ChatOpenAI` osztály használatával – ez az MI-hez vezető kapud!
+- **Beállítja** a kapcsolatot a modellszolgáltatóddal az API-kulcsod segítségével. A kulcsot környezeti változóból olvassa be, így soha nem kerül bele a kódba
+- **Meghatározza** a használandó MI-modellt (`LLM_MODEL`, például `gpt-5-mini`) – gondolj rá úgy, mint az MI-asszisztensed kiválasztására
+- **Elküldi** a kérdésedet a `invoke()` metódussal – itt történik a varázslat
+- **Kinyeri** és megjeleníti a választ – és íme, máris MI-vel csevegsz!
 
-> 🔧 **Beállítási megjegyzés**: Ha GitHub Codespaces-t használsz, szerencséd van – a `GITHUB_TOKEN` már be van állítva! Lokálisan dolgozol? Semmi gond, csak hozz létre egy személyes hozzáférési tokent a megfelelő jogosultságokkal.
+> 🔧 **Beállítási megjegyzés**: Ha ezt látod: `KeyError: 'LLM_API_KEY'` (vagy egy másik `LLM_` nevet), akkor ez a változó nincs beállítva az általad használt terminálban. Állítsd be újra a [Csatlakozás egy MI-modellhez](#connecting-to-an-ai-model).
 
-**Várt kimenet:**
+**részben leírtak szerint.:**
 ```text
 The capital of France is Paris.
 ```
 
 ```mermaid
 sequenceDiagram
-    participant App as A te Python alkalmazásod
+    participant App as Your Python App
     participant LC as LangChain
-    participant GM as GitHub modellek
-    participant AI as GPT-4o-mini
+    participant MP as Model provider
+    participant AI as AI model
     
-    App->>LC: llm.invoke("Mi Franciaország fővárosa?")
-    LC->>GM: HTTP kérés a bemenettel
-    GM->>AI: Bemenet feldolgozása
-    AI->>GM: Generált válasz
-    GM->>LC: Válasz visszaküldése
+    App->>LC: llm.invoke("What's the capital of France?")
+    LC->>MP: HTTP request with prompt
+    MP->>AI: Process prompt
+    AI->>MP: Generated response
+    MP->>LC: Return response
     LC->>App: response.content
 ```
-## Beszélgető AI építése
 
-Az első példa megmutatja az alapokat, de ez csak egyetlen váltás – kérdezel, választ kapsz, és kész. Valós alkalmazásokban szeretnéd, ha az AI emlékezne arra, miről beszéltetek, ahogy Watson és Holmes építették nyomozási beszélgetéseiket idővel.
+## Beszélgető MI építése
 
-Itt válik igazán hasznossá a LangChain. Különböző üzenettípusokat kínál, amelyek segítenek a beszélgetések struktúrázásában, és lehetőséget adnak az AI egyedi személyiségének megadására. Olyan chat élményeket építesz majd, amelyek fenntartják a kontextust és a karaktert.
+Az első példa bemutatja az alapokat, de csak egyetlen váltásból áll – felteszel egy kérdést, kapsz egy választ, és ennyi. A valódi alkalmazásokban azt szeretnéd, hogy az MI emlékezzen arra, amiről beszélgettetek, ahogy Watson és Holmes is idővel építették fel nyomozói beszélgetéseiket.
+
+Itt válik különösen hasznossá a LangChain. Különböző üzenettípusokat kínál, amelyek segítenek rendszerezni a beszélgetéseket, és személyiséget adni az MI-nek. Olyan csevegési élményeket fogsz építeni, amelyek megőrzik a kontextust és a karaktert.
 
 ### Az üzenettípusok megértése
 
-Gondolj ezekre az üzenettípusokra úgy, mint különböző "kalapokra", amelyeket a résztvevők viselnek egy beszélgetésben. A LangChain különböző üzenetosztályokat használ, hogy nyomon kövesse, ki mit mond:
+Gondolj ezekre az üzenettípusokra úgy, mint különböző „kalapokra”, amelyeket a beszélgetés résztvevői viselnek. A LangChain különböző üzenetosztályokat használ annak nyomon követésére, hogy ki mit mond:
 
-| Üzenettípus | Célja | Példahasználat |
-|-------------|--------|----------------|
-| `SystemMessage` | Meghatározza az AI személyiségét és viselkedését | "Te egy segítőkész kódoló asszisztens vagy" |
-| `HumanMessage` | Felhasználói bemenetet képvisel | "Magyarázd el, hogyan működnek a függvények" |
-| `AIMessage` | Tárolja az AI válaszokat | Korábbi AI válaszok a beszélgetésben |
+| Üzenettípus | Cél | Példa a használatára |
+|--------------|---------|------------------|
+| `SystemMessage` | Meghatározza az MI személyiségét és viselkedését | „Te egy segítőkész programozási asszisztens vagy” |
+| `HumanMessage` | A felhasználó bemenetét képviseli | „Magyarázd el, hogyan működnek a függvények” |
+| `AIMessage` | Az MI válaszait tárolja | Korábbi MI-válaszok a beszélgetésben |
 
-### Első beszélgetés létrehozása
+### Az első beszélgetés létrehozása
 
-Hozzunk létre egy beszélgetést, ahol az AI egy konkrét szerepet vesz fel. Most Captain Picardot alakítja majd – egy karaktert, aki híres diplomáciai bölcsességéről és vezetői képességeiről:
+Hozzunk létre egy beszélgetést, amelyben az MI egy meghatározott szerepet ölt magára. Legyen Picard kapitány, aki diplomáciai bölcsességéről és vezetői képességeiről ismert:
 
 ```python
 messages = [
@@ -244,12 +289,12 @@ messages = [
 ]
 ```
 
-**A beszélgetés beállításának elemzése:**
-- **Meghatározza** az AI szerepét és személyiségét a `SystemMessage` segítségével
-- **Megadja** az alap felhasználói kérdést `HumanMessage`-ben
-- **Alapot teremt** a többszörös fordulós beszélgetéshez
+**A beszélgetés beállításának részletei:**
+- **Meghatározza** az MI szerepét és személyiségét a következővel: `SystemMessage`
+- **Megadja** a kezdeti felhasználói kérdést a következőn keresztül: `HumanMessage`
+- **Létrehoz** egy többszöri üzenetváltásra alkalmas beszélgetésalapot
 
-A teljes kód ehhez az példához így néz ki:
+A példa teljes kódja így néz ki:
 
 ```python
 from langchain_core.messages import HumanMessage, SystemMessage
@@ -257,9 +302,9 @@ from langchain_openai import ChatOpenAI
 import os
 
 llm = ChatOpenAI(
-    api_key=os.environ["GITHUB_TOKEN"],
-    base_url="https://models.github.ai/inference",
-    model="openai/gpt-4o-mini",
+    api_key=os.environ["LLM_API_KEY"],
+    base_url=os.environ["LLM_BASE_URL"],
+    model=os.environ["LLM_MODEL"],
 )
 
 messages = [
@@ -268,12 +313,12 @@ messages = [
 ]
 
 
-# működik
+# works
 response  = llm.invoke(messages)
 print(response.content)
 ```
 
-Ilyen eredményt kellene látnod:
+A következőhöz hasonló eredményt kell látnod:
 
 ```text
 I am Captain Jean-Luc Picard, the commanding officer of the USS Enterprise (NCC-1701-D), a starship in the United Federation of Planets. My primary mission is to explore new worlds, seek out new life and new civilizations, and boldly go where no one has gone before. 
@@ -283,7 +328,7 @@ I believe in the importance of diplomacy, reason, and the pursuit of knowledge. 
 I hold the ideals of the Federation close to my heart, believing in the importance of cooperation, understanding, and respect for all sentient beings. My experiences have shaped my leadership style, and I strive to be a thoughtful and just captain. How may I assist you further?
 ```
 
-A beszélgetés folytonosságának megtartásához (a kontextus minden futtatáskor való törlése helyett) folyamatosan hozzá kell adnod a válaszokat az üzenetek listájához. Ahogy az orális hagyományok generációkon át őrizték a történeteket, ez az megközelítés tartós memóriát épít:
+A beszélgetés folytonosságának fenntartásához (a kontextus minden alkalommal történő visszaállítása helyett), folyamatosan hozzá kell fűznöd a válaszokat az üzenetlistához. Ahogy a szájhagyomány generációkon át őrizte meg a történeteket, ez a megközelítés is tartós memóriát épít:
 
 ```python
 from langchain_core.messages import HumanMessage, SystemMessage
@@ -291,9 +336,9 @@ from langchain_openai import ChatOpenAI
 import os
 
 llm = ChatOpenAI(
-    api_key=os.environ["GITHUB_TOKEN"],
-    base_url="https://models.github.ai/inference",
-    model="openai/gpt-4o-mini",
+    api_key=os.environ["LLM_API_KEY"],
+    base_url=os.environ["LLM_BASE_URL"],
+    model=os.environ["LLM_MODEL"],
 )
 
 messages = [
@@ -302,7 +347,7 @@ messages = [
 ]
 
 
-# működik
+# works
 response  = llm.invoke(messages)
 
 print(response.content)
@@ -318,9 +363,9 @@ print(response.content)
 
 ```
 
-Elég menő, igaz? Az történik, hogy az LLM-et kétszer hívjuk meg – először csak az első két üzenettel, majd a teljes beszélgetési előzménnyel. Olyan, mintha az AI tényleg követné a beszélgetést!
+Egészen jó, ugye? Kétszer hívjuk meg az LLM-et: először csak a kezdeti két üzenettel, aztán a teljes beszélgetési előzménnyel. Olyan, mintha az MI valóban követné a beszélgetésünket!
 
-Amikor futtatod ezt a kódot, egy második válasz fog érkezni, ami valahogy így hangzik:
+A kód futtatásakor egy ehhez hasonló második választ kapsz:
 
 ```text
 Welcome aboard, Chris! It's always a pleasure to meet those who share a passion for exploration and discovery. While I cannot formally offer you a position on the Enterprise right now, I encourage you to pursue your aspirations. We are always in need of talented individuals with diverse skills and backgrounds. 
@@ -335,83 +380,84 @@ sequenceDiagram
     participant LangChain
     participant AI
     
-    User->>App: "Mesélj magadról"
-    App->>LangChain: [Rendszerüzenet, Emberiüzenet]
-    LangChain->>AI: Formázott beszélgetés
-    AI->>LangChain: Captain Picard válasz
-    LangChain->>App: AIÜzenet objektum
-    App->>User: Válasz megjelenítése
+    User->>App: "Tell me about you"
+    App->>LangChain: [SystemMessage, HumanMessage]
+    LangChain->>AI: Formatted conversation
+    AI->>LangChain: Captain Picard response
+    LangChain->>App: AIMessage object
+    App->>User: Display response
     
-    Note over App: AIÜzenet hozzáadása a beszélgetéshez
+    Note over App: Add AIMessage to conversation
     
-    User->>App: "Csatlakozhatok a legénységedhez?"
-    App->>LangChain: [Rendszerüzenet, Emberiüzenet, AIÜzenet, Emberiüzenet]
-    LangChain->>AI: Teljes beszélgetési kontextus
-    AI->>LangChain: Kontextuális válasz
-    LangChain->>App: Új AIÜzenet
-    App->>User: Kontextuális válasz megjelenítése
+    User->>App: "Can I join your crew?"
+    App->>LangChain: [SystemMessage, HumanMessage, AIMessage, HumanMessage]
+    LangChain->>AI: Full conversation context
+    AI->>LangChain: Contextual response
+    LangChain->>App: New AIMessage
+    App->>User: Display contextual response
 ```
-Ezt biztosan "talán"-nak veszem ;)
 
-## Streaming válaszok
+Talánként értelmezem ezt ;)
 
-Tudtad, hogy a ChatGPT mintha "gépelné" a válaszait valós időben? Ez a streaming. Olyan, mintha egy ügyes kalligráfus munkáját figyelnéd – a karakterek vonalanként jelennek meg, nem egyszerre –, a streaming természetesebbé teszi az interakciót és azonnali visszajelzést ad.
+## Válaszok streamelése
 
-### Streaming megvalósítása LangChain-nel
+Észrevetted már, hogy a ChatGPT valós időben „gépelni” látszik a válaszait? Ez a streamelés működés közben. Olyan, mint egy ügyes kalligráfus munkáját figyelni: ahelyett, hogy a szöveg egy pillanat alatt megjelenne, vonásról vonásra bontakozik ki. Ettől természetesebbnek érződik a kommunikáció, és azonnali visszajelzést ad.
+
+### Streamelés megvalósítása a LangChainnel
 
 ```python
 from langchain_openai import ChatOpenAI
 import os
 
 llm = ChatOpenAI(
-    api_key=os.environ["GITHUB_TOKEN"],
-    base_url="https://models.github.ai/inference",
-    model="openai/gpt-4o-mini",
+    api_key=os.environ["LLM_API_KEY"],
+    base_url=os.environ["LLM_BASE_URL"],
+    model=os.environ["LLM_MODEL"],
     streaming=True
 )
 
-# A válasz folyamatos továbbítása
+# Stream the response
 for chunk in llm.stream("Write a short story about a robot learning to code"):
     print(chunk.content, end="", flush=True)
 ```
 
-**Miért nagyszerű a streaming:**
-- **Megjeleníti** a tartalmat amint létrejön – nincs több várakozás!
-- **Élőbbé teszi** a felhasználói élményt, érződik, hogy történik valami
-- **Gyorsabbnak tűnik**, még ha technikailag nem is az
-- **Lehetővé teszi**, hogy a felhasználók már olvassák, míg az AI "gondolkodik"
+**Miért nagyszerű a streamelés?:**
+- **Megjeleníti** a tartalmat, miközben az létrejön – nincs több kínos várakozás!
+- **Eléri** hogy a felhasználók úgy érezzék, történik valami
+- **Gyorsabbnak** érződik, még akkor is, ha technikailag nem az
+- **Lehetővé teszi** hogy a felhasználók már olvasni kezdjék a választ, miközben az MI még „gondolkodik”
 
-> 💡 **Felhasználói élmény tipp**: A streaming különösen hasznos hosszabb válaszoknál, mint kódmagyarázatok, kreatív írás vagy részletes oktatóanyagok. A felhasználóid imádni fogják, hogy látják az előrehaladást ahelyett, hogy egy üres képernyőt bámulnak!
+> 💡 **Felhasználói élmény tipp**: A streamelés különösen hosszabb válaszoknál hasznos, például kódmagyarázatoknál, kreatív írásnál vagy részletes oktatóanyagoknál. A felhasználók örülni fognak, hogy láthatják a folyamatot, ahelyett, hogy egy üres képernyőt bámulnának!
 
-### 🎯 Pedagógiai ellenőrzőpont: A keretrendszer absztrakció előnyei
+### 🎯 Tanulási ellenőrzőpont: a keretrendszer-absztrakció előnyei
 
-**Állj meg egy pillanatra és gondolkozz:** Most tapasztaltad meg az AI keretrendszerek absztrakcióinak erejét. Hasonlítsd össze, amit tanultál a korábbi leckék nyers API hívásaival.
+**Állj meg, és gondolkodj el**: Most tapasztaltad meg az MI-keretrendszerek absztrakcióinak erejét. Hasonlítsd össze az eddig tanultakat az előző leckék nyers API-hívásaival.
 
-**Gyors önértékelés**:
-- El tudod magyarázni, hogyan egyszerűsíti a LangChain a beszélgetés kezelését a manuális üzenetkövetéssel szemben?
-- Mi a különbség az `invoke()` és `stream()` metódusok között, és mikor használnád őket?
-- Hogyan javítja az üzenettípus rendszer a kód szervezettségét?
+**Gyors önellenőrzés**:
+- El tudod magyarázni, hogyan egyszerűsíti a LangChain a beszélgetések kezelését a manuális üzenetkövetéshez képest?
+- Mi a különbség a `invoke()` és a `stream()` metódusok között, és mikor használnád őket?
+- Hogyan javítja a kód rendszerezését a keretrendszer üzenettípusrendszere?
 
-**Valós kapcsolódás**: Az általad tanult absztrakciós mintákat (üzenettípusok, streaming interfészek, beszélgetés memória) minden jelentős AI alkalmazás használja – a ChatGPT felületétől a GitHub Copilot kódsegítéséig. Ugyanazokat az architekturális mintákat sajátítod el, mint a profi AI fejlesztő csapatok.
+**Kapcsolat a valós világgal**: Az általad megismert absztrakciós mintákat (üzenettípusokat, streamelési felületeket, beszélgetési memóriát) minden jelentős MI-alkalmazás használja – a ChatGPT felületétől a GitHub Copilot kódsegítségéig. Ugyanazokat az architekturális mintákat sajátítod el, amelyeket a professzionális MI-fejlesztőcsapatok is használnak.
 
-**Kihívó kérdés**: Hogyan terveznél egy keretrendszer absztrakciót az eltérő AI modell szolgáltatók (OpenAI, Anthropic, Google) egységes kezelésére? Gondold át az előnyöket és kompromisszumokat.
+**Gondolkodtató kérdés**: Hogyan terveznél egy keretrendszer-absztrakciót, amely egyetlen felületen kezeli a különböző MI-modellszolgáltatókat, például az (OpenAI-t, az Anthropicot és a Google-t?) Gondold végig az előnyöket és a kompromisszumokat.
 
-## Prompt sablonok
+## Prompt-sablonok
 
-A prompt sablonok olyanok, mint a klasszikus szónoki retorikai struktúrák – gondolj arra, hogyan alkalmazta Cicero beszédmintáit különböző közönségekhez miközben megtartotta a meggyőző keretet. Lehetővé teszik, hogy újrahasználható promptokat hozz létre, ahol különböző információ darabokat cserélhetsz anélkül, hogy mindent újraírnál. Ha egyszer beállítod a sablont, csak a változókat töltöd ki a szükséges értékekkel.
+A prompt-sablonok a klasszikus szónoklat retorikai szerkezeteihez hasonlítanak – gondolj arra, hogyan igazította Cicero a beszédstílusát a különböző közönségekhez, miközben megtartotta ugyanazt a meggyőző keretet. Újrafelhasználható promptokat hozhatsz létre velük, amelyekben az információ különböző részeit cserélheted ki anélkül, hogy mindent elölről kellene megírnod. Ha beállítottad a sablont, csak kitöltöd a változókat a szükséges értékekkel.
 
-### Újrahasználható promptok létrehozása
+### Újrafelhasználható promptok létrehozása
 
 ```python
 from langchain_core.prompts import ChatPromptTemplate
 
-# Definiálj egy sablont a kódmagyarázatokhoz
+# Define a template for code explanations
 template = ChatPromptTemplate.from_messages([
     ("system", "You are an expert programming instructor. Explain concepts clearly with examples."),
     ("human", "Explain {concept} in {language} with a practical example for {skill_level} developers")
 ])
 
-# Használd a sablont különböző értékekkel
+# Use the template with different values
 questions = [
     {"concept": "functions", "language": "JavaScript", "skill_level": "beginner"},
     {"concept": "classes", "language": "Python", "skill_level": "intermediate"},
@@ -424,17 +470,17 @@ for question in questions:
     print(f"Topic: {question['concept']}\n{response.content}\n---\n")
 ```
 
-**Miért fogod szeretni a sablonokat:**
-- **Konzisztenssé teszi** a promptokat az egész alkalmazásodban
-- **Nincs többé** kusza string összefűzés – csak tiszta, egyszerű változók
-- **Az AI** kiszámíthatóan viselkedik, mert a struktúra ugyanaz marad
-- **Frissítések** egyszerűek – egy helyen módosítod, és az mindenhova érvényes
+**Miért fogod szeretni a sablonokat?:**
+- **Egységesen tartják** a promptokat az egész alkalmazásodban
+- **Nincs többé** kusza karakterlánc-összefűzés – csak egyszerű, letisztult változók
+- **Az MI** kiszámíthatóan viselkedik, mert a szerkezet változatlan marad
+- **A módosítások** gyorsan elvégezhetők – változtass a sablonon egyszer, és mindenhol frissül
 
 ## Strukturált kimenet
 
-Előfordult már, hogy bosszantott, amikor az AI válaszai rendezetlen szövegként érkeztek? A strukturált kimenet olyan, mintha a Linnaeus által használt biológiai osztályozás rendszerszerű megközelítését tanítanád az AI-nak – rendezett, kiszámítható és könnyen kezelhető. JSON-t, specifikus adatszerkezeteket vagy bármilyen formát kérhetsz.
+Frusztrált már valaha, amikor strukturálatlan szövegként érkező AI-válaszokat próbáltál feldolgozni? A strukturált kimenet olyan, mintha megtanítanád az AI-t arra a rendszerezett megközelítésre, amelyet Linné alkalmazott a biológiai osztályozás során: rendezett, kiszámítható és könnyen használható. Kérhetsz JSON-t, konkrét adatstruktúrákat vagy bármilyen más formátumot.
 
-### Kimeneti sémák definiálása
+### Kimeneti sémák meghatározása
 
 ```python
 from langchain_core.prompts import ChatPromptTemplate
@@ -447,19 +493,19 @@ class CodeReview(BaseModel):
     improvements: list[str] = Field(description="List of suggested improvements")
     overall_feedback: str = Field(description="Summary feedback")
 
-# Állítsa be az elemzőt
+# Set up the parser
 parser = JsonOutputParser(pydantic_object=CodeReview)
 
-# Készítsen kérést formátum utasításokkal
+# Create prompt with format instructions
 prompt = ChatPromptTemplate.from_messages([
     ("system", "You are a code reviewer. {format_instructions}"),
     ("human", "Review this code: {code}")
 ])
 
-# Formázza meg a kérést utasításokkal
+# Format the prompt with instructions
 chain = prompt | llm | parser
 
-# Szerezze be a strukturált választ
+# Get structured response
 code_sample = """
 def calculate_average(numbers):
     return sum(numbers) / len(numbers)
@@ -474,19 +520,19 @@ print(f"Score: {result['score']}")
 print(f"Strengths: {', '.join(result['strengths'])}")
 ```
 
-**Miért játékváltó a strukturált kimenet:**
-- **Nem kell többé találgatni**, milyen formát kapsz vissza – mindig konzisztens
-- **Közvetlenül** csatlakozik az adatbázisokhoz és API-khoz extra munka nélkül
-- **Elkapja** a furcsa AI válaszokat, mielőtt tönkretennék az appot
+**Miért jelent áttörést a strukturált kimenet:**
+- **Nem kell többé** találgatnod, milyen formátumot kapsz vissza – minden alkalommal következetes
+- **Közvetlenül csatlakozik** az adatbázisaidhoz és API-jaidhoz, külön munka nélkül
+- **Kiszűri** a furcsa AI-válaszokat, mielőtt azok tönkretennék az alkalmazásodat
 - **Tisztábbá teszi** a kódodat, mert pontosan tudod, mivel dolgozol
 
 ## Eszközhívás
 
-Most elérkeztünk az egyik legerősebb funkcióhoz: az eszközökhöz. Ez az, ahogyan tényleges képességeket adsz az AI-nak a beszélgetésen túl. Ahogy a középkori céhek speciális eszközöket fejlesztettek adott mesterségekhez, te is felszerelheted az AI-t fókuszált eszközökkel. Leírod, milyen eszközök érhetők el, és ha valaki olyan kér valamit, ami megfelel, az AI cselekszik.
+Most elérkeztünk az egyik leghatékonyabb funkcióhoz: az eszközökhöz. Így adhatsz az AI-nak a beszélgetésen túlmutató, gyakorlati képességeket. Ahogy a középkori céhek speciális eszközöket fejlesztettek az egyes mesterségekhez, úgy az AI-t is felszerelheted célzott eszközökkel. Leírod, milyen eszközök állnak rendelkezésre, és ha valaki olyasmit kér, amire valamelyik alkalmas, az AI cselekedhet.
 
-### Használat Pythonban
+### Python használata
 
-Adjunk hozzá néhány eszközt így:
+Adjunk hozzá néhány eszközt az alábbiak szerint:
 
 ```python
 from typing_extensions import Annotated, TypedDict
@@ -494,7 +540,7 @@ from typing_extensions import Annotated, TypedDict
 class add(TypedDict):
     """Add two integers."""
 
-    # Az annotációknak rendelkezniük kell típussal, és opcionálisan tartalmazhatnak alapértelmezett értéket és leírást (ebben a sorrendben).
+    # Annotations must have the type and can optionally include a default value and description (in that order).
     a: Annotated[int, ..., "First integer"]
     b: Annotated[int, ..., "Second integer"]
 
@@ -505,23 +551,23 @@ functions = {
 }
 ```
 
-Mi történik itt? Egy `add` nevű eszköz tervrajzát készítjük el. A `TypedDict` örökléssel és a `a` és `b` paraméterekhez rendelt `Annotated` típusokkal világos képet adunk az LLM-nek, hogy mit csinál ez az eszköz és mire van szüksége. A `functions` szótár a szerszámosládánk – megmondja a kódnak pontosan, mit csináljon, ha az AI használni akar egy adott eszközt.
+Mi történik itt? Egy `add` nevű eszköz tervrajzát készítjük el. Az `TypedDict` osztályból való örökléssel és ezeknek a divatos `Annotated` típusoknak a használatával az `a` és az `b` esetében világos képet adunk az LLM-nek arról, mit csinál ez az eszköz, és mire van szüksége. Az `functions` szótár olyan, mint az eszköztárunk: pontosan megadja a kódunknak, mit tegyen, amikor az AI úgy dönt, hogy egy adott eszközt használ.
 
-Nézzük meg, hogyan hívjuk meg az LLM-et ezzel az eszközzel:
+Nézzük meg, hogyan hívjuk meg legközelebb az LLM-et ezzel az eszközzel:
 
 ```python
 llm = ChatOpenAI(
-    api_key=os.environ["GITHUB_TOKEN"],
-    base_url="https://models.github.ai/inference",
-    model="openai/gpt-4o-mini",
+    api_key=os.environ["LLM_API_KEY"],
+    base_url=os.environ["LLM_BASE_URL"],
+    model=os.environ["LLM_MODEL"],
 )
 
 llm_with_tools = llm.bind_tools(tools)
 ```
 
-Itt a `bind_tools`-t hívjuk meg a `tools` tömbbel, így az LLM `llm_with_tools` megtanulja ezt az eszközt.
+Itt meghívjuk az `bind_tools` elemet a `tools` tömbünkkel, így az LLM `llm_with_tools` már ismeri ezt az eszközt.
 
-Az új LLM használatát a következő kóddal csinálhatjuk:
+Az új LLM használatához a következő kódot írhatjuk be:
 
 ```python
 query = "What is 3 + 12?"
@@ -533,7 +579,7 @@ if(res.tool_calls):
 print("CONTENT: ",res.content)
 ```
 
-Most, hogy meghívjuk az `invoke`-t ezen az új, eszközökkel kibővített LLM-en, elképzelhető, hogy a `tool_calls` tulajdonság ki lesz töltve. Ha igen, a megtalált eszközöknek lesz `name` és `args` tulajdonsága, ami az eszköz nevét és a hívás argumentumait határozza meg. A teljes kód így néz ki:
+Most, hogy meghívjuk az `invoke` elemet ezen az új, eszközökkel rendelkező LLM-en, előfordulhat, hogy az `tool_calls` tulajdonság fel van töltve. Ha igen, minden azonosított eszköznek van egy `name` és egy `args` tulajdonsága, amelyek megadják, melyik eszközt kell meghívni és milyen argumentumokkal. A teljes kód így néz ki:
 
 ```python
 from langchain_core.messages import HumanMessage, SystemMessage
@@ -544,7 +590,7 @@ from typing_extensions import Annotated, TypedDict
 class add(TypedDict):
     """Add two integers."""
 
-    # Az annotációknak meg kell határozniuk a típust, és opcionálisan tartalmazhatnak alapértelmezett értéket és leírást (ebben a sorrendben).
+    # Annotations must have the type and can optionally include a default value and description (in that order).
     a: Annotated[int, ..., "First integer"]
     b: Annotated[int, ..., "Second integer"]
 
@@ -555,9 +601,9 @@ functions = {
 }
 
 llm = ChatOpenAI(
-    api_key=os.environ["GITHUB_TOKEN"],
-    base_url="https://models.github.ai/inference",
-    model="openai/gpt-4o-mini",
+    api_key=os.environ["LLM_API_KEY"],
+    base_url=os.environ["LLM_BASE_URL"],
+    model=os.environ["LLM_MODEL"],
 )
 
 llm_with_tools = llm.bind_tools(tools)
@@ -571,27 +617,28 @@ if(res.tool_calls):
 print("CONTENT: ",res.content)
 ```
 
-Ennek a kódnak a futtatásakor hasonló kimenetet kell látnod:
+A kód futtatásakor az alábbihoz hasonló kimenetet kell látnod:
 
 ```text
 TOOL CALL:  15
 CONTENT: 
 ```
 
-Az AI megvizsgálta, hogy „Mi az 3 + 12” és felismerte, hogy ez az `add` eszköz feladata. Ahogy egy képzett könyvtáros tudja, melyik referenciát kell használni a kérdés típusától függően, az eszköz neve, leírása és mezőspecifikációi alapján döntött. A 15 eredmény az általunk definiált `functions` szótárban lefuttatott eszköz eredménye:
+Az AI megvizsgálta a „What is 3 + 12” kérdést, és felismerte, hogy ezt az `add` eszközzel kell megoldani. Ahogy egy tapasztalt könyvtáros tudja, melyik forrásműhöz kell nyúlnia a feltett kérdés alapján, úgy jutott erre a következtetésre az eszköz neve, leírása és mezőspecifikációi alapján. A 15-ös eredmény abból származik, hogy az `functions` szótár végrehajtja az eszközt:
 
 ```python
 print("TOOL CALL: ", functions[tool["name"]](../../../10-ai-framework-project/**tool["args"]))
 ```
 
-### Egy érdekesebb eszköz, amely web API-t hív meg
-A számok hozzáadása bemutatja a koncepciót, de a valós eszközök általában összetettebb műveleteket végeznek, például webes API-k hívását. Bővítsük példánkat úgy, hogy az AI az internetről szerezzen tartalmat – hasonlóan ahhoz, ahogy a távírászok egykor távoli helyszíneket kötöttek össze:
+### Egy érdekesebb eszköz, amely webes API-t hív meg
+
+A számok összeadása bemutatja az alapelvet, de a valódi eszközök jellemzően összetettebb műveleteket hajtanak végre, például webes API-kat hívnak meg. Bővítsük ki a példánkat úgy, hogy az AI tartalmat kérjen le az internetről – ahogy egykor a távírókezelők távoli helyszíneket kapcsoltak össze:
 
 ```python
 class joke(TypedDict):
     """Tell a joke."""
 
-    # Az annotációknak rendelkezniük kell típussal, és opcionálisan tartalmazhatnak alapértelmezett értéket és leírást (ebben a sorrendben).
+    # Annotations must have the type and can optionally include a default value and description (in that order).
     category: Annotated[str, ..., "The joke category"]
 
 def get_joke(category: str) -> str:
@@ -607,10 +654,10 @@ functions = {
 
 query = "Tell me a joke about animals"
 
-# a kód többi része ugyanaz
+# the rest of the code is the same
 ```
 
-Ha most lefuttatod ezt a kódot, egy olyan választ kapsz, ami valami ilyesmit mond:
+Ha most futtatod ezt a kódot, valami ilyesmit tartalmazó választ kapsz:
 
 ```text
 TOOL CALL:  Chuck Norris once rode a nine foot grizzly bear through an automatic car wash, instead of taking a shower.
@@ -619,31 +666,32 @@ CONTENT:
 
 ```mermaid
 flowchart TD
-    A[Felhasználói kérés: "Mondj egy állatos viccet"] --> B[LangChain elemzés]
-    B --> C{Eszköz elérhető?}
-    C -->|Igen| D[Vicc eszköz kiválasztása]
-    C -->|Nem| E[Közvetlen válasz generálása]
+    A[User Query: "Tell me a joke about animals"] --> B[LangChain Analysis]
+    B --> C{Tool Available?}
+    C -->|Yes| D[Select joke tool]
+    C -->|No| E[Generate direct response]
     
-    D --> F[Paraméterek kinyerése]
-    F --> G[Vicc hívása(kategória="állatok")]
-    G --> H[API kérés a chucknorris.io-hoz]
-    H --> I[Vicc tartalmának visszaadása]
-    I --> J[Kijelzés a felhasználónak]
+    D --> F[Extract Parameters]
+    F --> G[Call joke(category="animals")]
+    G --> H[API Request to chucknorris.io]
+    H --> I[Return joke content]
+    I --> J[Display to user]
     
-    E --> K[AI által generált válasz]
+    E --> K[AI-generated response]
     K --> J
     
-    subgraph "Eszköz definíciós réteg"
-        L[TypedDict séma]
-        M[Függvény megvalósítása]
-        N[Paraméter ellenőrzés]
+    subgraph "Tool Definition Layer"
+        L[TypedDict Schema]
+        M[Function Implementation]
+        N[Parameter Validation]
     end
     
     D --> L
     F --> N
     G --> M
 ```
-Íme a kód teljes egészében:
+
+Íme a teljes kód:
 
 ```python
 from langchain_openai import ChatOpenAI
@@ -654,14 +702,14 @@ from typing_extensions import Annotated, TypedDict
 class add(TypedDict):
     """Add two integers."""
 
-    # Az annotációknak rendelkezniük kell típussal, és választhatóan tartalmazhatnak alapértelmezett értéket és leírást (ebben a sorrendben).
+    # Annotations must have the type and can optionally include a default value and description (in that order).
     a: Annotated[int, ..., "First integer"]
     b: Annotated[int, ..., "Second integer"]
 
 class joke(TypedDict):
     """Tell a joke."""
 
-    # Az annotációknak rendelkezniük kell típussal, és választhatóan tartalmazhatnak alapértelmezett értéket és leírást (ebben a sorrendben).
+    # Annotations must have the type and can optionally include a default value and description (in that order).
     category: Annotated[str, ..., "The joke category"]
 
 tools = [add, joke]
@@ -678,9 +726,9 @@ functions = {
 }
 
 llm = ChatOpenAI(
-    api_key=os.environ["GITHUB_TOKEN"],
-    base_url="https://models.github.ai/inference",
-    model="openai/gpt-4o-mini",
+    api_key=os.environ["LLM_API_KEY"],
+    base_url=os.environ["LLM_BASE_URL"],
+    model=os.environ["LLM_MODEL"],
 )
 
 llm_with_tools = llm.bind_tools(tools)
@@ -690,14 +738,14 @@ query = "Tell me a joke about animals"
 res = llm_with_tools.invoke(query)
 if(res.tool_calls):
     for tool in res.tool_calls:
-        # print("ESZKÖZHÍVÁS: ", tool)
+        # print("TOOL CALL: ", tool)
         print("TOOL CALL: ", functions[tool["name"]](../../../10-ai-framework-project/**tool["args"]))
 print("CONTENT: ",res.content)
 ```
 
 ## Beágyazások és dokumentumfeldolgozás
 
-A beágyazások a modern MI egyik legkifinomultabb megoldását képviselik. Képzeld el, hogy bármilyen szöveget képes lennél numerikus koordinátákra alakítani, amelyek megragadják annak értelmét. Pontosan ezt teszik a beágyazások – a szöveget pontokká alakítják egy többdimenziós térben, ahol a hasonló fogalmak összevándorolnak. Olyan ez, mintha lenne egy koordináta-rendszer az ötletek számára, hasonlóan ahhoz, ahogy Mendelejev rendezte az időszakos táblázatot az atomtulajdonságok alapján.
+A beágyazások a modern AI egyik legelegánsabb megoldását jelentik. Képzeld el, hogy bármilyen szöveget numerikus koordinátákká alakíthatsz, amelyek megragadják a jelentését. Pontosan ezt teszik a beágyazások: a szöveget többdimenziós tér pontjaivá alakítják, ahol a hasonló fogalmak csoportosulnak. Olyan ez, mintha lenne egy koordinátarendszered az eszmékhez, emlékeztetve arra, ahogyan Mengyelejev az atomtulajdonságok alapján rendezte a periódusos rendszert.
 
 ### Beágyazások létrehozása és használata
 
@@ -707,24 +755,24 @@ from langchain_community.vectorstores import FAISS
 from langchain_community.document_loaders import TextLoader
 from langchain.text_splitter import CharacterTextSplitter
 
-# Inicializálja az beágyazásokat
+# Initialize embeddings
 embeddings = OpenAIEmbeddings(
-    api_key=os.environ["GITHUB_TOKEN"],
-    base_url="https://models.github.ai/inference",
-    model="text-embedding-3-small"
+    api_key=os.environ["LLM_API_KEY"],
+    base_url=os.environ["LLM_BASE_URL"],
+    model="text-embedding-3-small"  # the name of an embedding model your provider serves
 )
 
-# Dokumentumok betöltése és felosztása
+# Load and split documents
 loader = TextLoader("documentation.txt")
 documents = loader.load()
 
 text_splitter = CharacterTextSplitter(chunk_size=1000, chunk_overlap=0)
 texts = text_splitter.split_documents(documents)
 
-# Vektor tároló létrehozása
+# Create vector store
 vectorstore = FAISS.from_documents(texts, embeddings)
 
-# Hasonlósági keresés végrehajtása
+# Perform similarity search
 query = "How do I handle user authentication?"
 similar_docs = vectorstore.similarity_search(query, k=3)
 
@@ -742,41 +790,41 @@ from langchain_community.document_loaders import (
     WebBaseLoader
 )
 
-# Különböző dokumentumtípusok betöltése
+# Load different document types
 pdf_loader = PyPDFLoader("manual.pdf")
 csv_loader = CSVLoader("data.csv")
 json_loader = JSONLoader("config.json")
 web_loader = WebBaseLoader("https://example.com/docs")
 
-# Minden dokumentum feldolgozása
+# Process all documents
 all_documents = []
 for loader in [pdf_loader, csv_loader, json_loader, web_loader]:
     docs = loader.load()
     all_documents.extend(docs)
 ```
 
-**Mit tehetsz beágyazásokkal:**
-- **Keresést építhetsz**, ami ténylegesen érti, mit szeretnél, nem csak kulcsszavas egyezést keres
-- **AI-t hozhatsz létre**, ami képes kérdésekre válaszolni a dokumentumaidról
-- **Ajánlórendszereket készíthetsz**, melyek valóban releváns tartalmat javasolnak
+**Mire használhatod a beágyazásokat:**
+- **Olyan keresést építhetsz**, amely valóban megérti, mire gondolsz, nem csupán kulcsszavakra illeszt
+- **Olyan AI-t hozhatsz létre**, amely képes válaszolni a dokumentumaiddal kapcsolatos kérdésekre
+- **Olyan ajánlórendszereket készíthetsz**, amelyek valóban releváns tartalmat javasolnak
 - **Automatikusan** rendszerezheted és kategorizálhatod a tartalmaidat
 
 ```mermaid
 flowchart LR
-    A[Dokumentumok] --> B[Szövegfelosztó]
-    B --> C[Beágyazások létrehozása]
-    C --> D[Vektortár]
+    A[Documents] --> B[Text Splitter]
+    B --> C[Create Embeddings]
+    C --> D[Vector Store]
     
-    E[Felhasználói lekérdezés] --> F[Lekérdezés beágyazása]
-    F --> G[Hasonlóság keresése]
+    E[User Query] --> F[Query Embedding]
+    F --> G[Similarity Search]
     G --> D
-    D --> H[Releváns dokumentumok]
-    H --> I[Mesterséges intelligencia válasza]
+    D --> H[Relevant Documents]
+    H --> I[AI Response]
     
-    subgraph "Vektortér"
-        J[Dokumentum A: [0.1, 0.8, 0.3...]]
-        K[Dokumentum B: [0.2, 0.7, 0.4...]]
-        L[Lekérdezés: [0.15, 0.75, 0.35...]]
+    subgraph "Vector Space"
+        J[Document A: [0.1, 0.8, 0.3...]]
+        K[Document B: [0.2, 0.7, 0.4...]]
+        L[Query: [0.15, 0.75, 0.35...]]
     end
     
     C --> J
@@ -785,11 +833,12 @@ flowchart LR
     G --> J
     G --> K
 ```
-## Teljes AI alkalmazás építése
 
-Most integráljuk mindazt, amit tanultál, egy átfogó alkalmazásba – egy kódolási asszisztensbe, amely kérdésekre válaszol, eszközöket használ, és megőrzi a beszélgetési memóriát. Ahogy a nyomtatás ötvözte a létező technológiákat (mozgatható betűtípust, tintát, papírt és nyomást) egy áttörő eszközben, úgy mi is egy gyakorlati és hasznos AI komponensekből álló rendszert hozunk létre.
+## Teljes AI-alkalmazás létrehozása
 
-### Teljes alkalmazás példa
+Most mindazt, amit megtanultál, egy átfogó alkalmazásba integráljuk: egy kódolási asszisztensbe, amely képes válaszolni a kérdésekre, eszközöket használni és megőrizni a beszélgetések emlékezetét. Ahogy a nyomdagép a meglévő technológiákat (mozgatható betűket, tintát, papírt és nyomást) valami átalakító erejűvé egyesítette, úgy mi is egyesítjük az AI-összetevőinket valami gyakorlati és hasznos megoldássá.
+
+### Teljes alkalmazáspélda
 
 ```python
 from langchain_openai import ChatOpenAI, OpenAIEmbeddings
@@ -803,9 +852,9 @@ import requests
 class CodingAssistant:
     def __init__(self):
         self.llm = ChatOpenAI(
-            api_key=os.environ["GITHUB_TOKEN"],
-            base_url="https://models.github.ai/inference",
-            model="openai/gpt-4o-mini"
+            api_key=os.environ["LLM_API_KEY"],
+            base_url=os.environ["LLM_BASE_URL"],
+            model=os.environ["LLM_MODEL"]
         )
         
         self.conversation_history = [
@@ -814,7 +863,7 @@ class CodingAssistant:
             Use tools when needed and maintain a helpful, encouraging tone.""")
         ]
         
-        # Eszközök definiálása
+        # Define tools
         self.setup_tools()
     
     def setup_tools(self):
@@ -831,20 +880,20 @@ class CodingAssistant:
         self.llm_with_tools = self.llm.bind_tools(self.tools)
     
     def chat(self, user_input: str):
-        # Felhasználói üzenet hozzáadása a beszélgetéshez
+        # Add user message to conversation
         self.conversation_history.append(HumanMessage(content=user_input))
         
-        # AI válasz lekérése
+        # Get AI response
         response = self.llm_with_tools.invoke(self.conversation_history)
         
-        # Eszközhívások kezelése, ha vannak
+        # Handle tool calls if any
         if response.tool_calls:
             for tool_call in response.tool_calls:
                 tool_result = self.execute_tool(tool_call)
                 print(f"🔧 Tool used: {tool_call['name']}")
                 print(f"📊 Result: {tool_result}")
         
-        # AI válasz hozzáadása a beszélgetéshez
+        # Add AI response to conversation
         self.conversation_history.append(response)
         
         return response.content
@@ -860,7 +909,7 @@ class CodingAssistant:
         
         return "Tool execution completed"
 
-# Használati példa
+# Usage example
 assistant = CodingAssistant()
 
 print("🤖 Coding Assistant Ready! Type 'quit' to exit.\n")
@@ -874,264 +923,269 @@ while True:
     print(f"🤖 Assistant: {response}\n")
 ```
 
-**Alkalmazás architektúra:**
+**Az alkalmazás felépítése:**
 
 ```mermaid
 graph TD
-    A[Felhasználói Bemenet] --> B[Kódolási Segéd]
-    B --> C[Párbeszéd Emlékezet]
-    B --> D[Eszköz Észlelése]
-    B --> E[LLM Feldolgozás]
+    A[User Input] --> B[Coding Assistant]
+    B --> C[Conversation Memory]
+    B --> D[Tool Detection]
+    B --> E[LLM Processing]
     
-    D --> F[Webes Kereső Eszköz]
-    D --> G[Kódformázó Eszköz]
+    D --> F[Web Search Tool]
+    D --> G[Code Formatter Tool]
     
-    E --> H[Válasz Generálás]
+    E --> H[Response Generation]
     F --> H
     G --> H
     
-    H --> I[Felhasználói Felület]
+    H --> I[User Interface]
     H --> C
 ```
-**Megvalósított kulcsjellemzők:**
-- **Emlékszik** az egész beszélgetésedre a kontextus megőrzéséhez
-- **Műveleteket hajt végre** eszközök hívásán keresztül, nem csak beszélget
-- **Követi** a kiszámítható interakciós mintákat
-- **Kezeli** automatikusan a hibákat és az összetett munkafolyamatokat
 
-### 🎯 Pedagógiai Ellenőrzőpont: Termelési szintű AI architektúra
+**A megvalósított főbb funkciók:**
+- **Emlékszik** a teljes beszélgetésedre, így megőrzi a kontextus folytonosságát
+- **Műveleteket hajt végre** eszközhívással, nem csupán beszélget
+- **Kiszámítható** interakciós mintákat követ
+- **Automatikusan kezeli** a hibákat és az összetett munkafolyamatokat
 
-**Az architektúra megértése**: Komplett AI alkalmazást építettél, amely ötvözi a beszélgetéskezelést, az eszközhívást és a strukturált munkafolyamatokat. Ez már termelési szintű AI alkalmazásfejlesztés.
+### 🎯 Pedagógiai ellenőrzőpont: Éles AI-architektúra
 
-**Elsajátított kulcsfogalmak**:
-- **Osztály-alapú architektúra**: szervezett, karbantartható AI alkalmazás felépítés
-- **Eszköz integráció**: egyedi funkciók a beszélgetésen túl
-- **Memóriakezelés**: tartós beszélgetési kontextus
-- **Hibakezelés**: megbízható alkalmazás viselkedés
+**Az architektúra megértése**: Egy teljes AI-alkalmazást építettél, amely egyesíti a beszélgetéskezelést, az eszközhívást és a strukturált munkafolyamatokat. Ez az éles alkalmazások fejlesztésének szintjét képviseli.
 
-**Iparági kapcsolat**: Az általad megvalósított architektúra minták (beszélgetési osztályok, eszközrendszerek, memóriakezelés) ugyanazok, amelyeket vállalati AI alkalmazásoknál használnak, mint például a Slack AI asszisztense, a GitHub Copilot vagy a Microsoft Copilot. Professzionális szintű architekturális gondolkodással dolgozol.
+**Elsajátított főbb fogalmak**:
+- **Osztályalapú architektúra**: Rendezett, karbantartható AI-alkalmazásstruktúra
+- **Eszközintegráció**: Egyedi funkciók a beszélgetésen túl
+- **Memóriakezelés**: Fennmaradó beszélgetési kontextus
+- **Hibakezelés**: Megbízható alkalmazásműködés
 
-**Elmélkedési kérdés**: Hogyan bővítenéd ezt az alkalmazást, hogy több felhasználót kezeljen, állandó tárhelyet biztosítson, vagy integráljon külső adatbázisokat? Gondolj a skálázhatóságra és az állapotkezelés kihívásaira.
+**Kapcsolódás az iparághoz**: Az általad megvalósított architektúraminták (beszélgetési osztályok, eszközrendszerek, memóriakezelés) ugyanazok, amelyeket olyan vállalati AI-alkalmazások használnak, mint a Slack AI-asszisztense, a GitHub Copilot és a Microsoft Copilot. Professzionális szintű architekturális gondolkodással építkezel.
 
-## Feladat: Építsd meg a saját AI-alapú tanulási asszisztensedet
+**Gondolatébresztő kérdés**: Hogyan bővítenéd ezt az alkalmazást több felhasználó, tartós adattárolás vagy külső adatbázisokkal való integráció kezelésére? Gondold át a skálázhatósággal és az állapotkezeléssel kapcsolatos kihívásokat.
 
-**Cél:** Készíts egy AI alkalmazást, amely segíti a diákokat a programozási fogalmak elsajátításában magyarázatokkal, kódpéldákkal és interaktív kvízekkel.
+## Feladat: Készíts saját, AI-alapú tanulási asszisztenst
+
+**Cél**: Készíts egy AI-alkalmazást, amely magyarázatokkal, kódpéldákkal és interaktív kvízekkel segíti a diákokat a programozási fogalmak elsajátításában.
 
 ### Követelmények
 
-**Alapvető jellemzők (kötelező):**
-1. **Beszélgetési felület**: Valósíts meg egy csevegőrendszert, amely megtartja a kontextust több kérdésen át
-2. **Oktató eszközök**: Hozz létre legalább két eszközt a tanulás támogatására:
+**Alapvető funkciók (kötelező):**
+1. **Beszélgetési felület**: Valósíts meg olyan csevegőrendszert, amely több kérdés során is megőrzi a kontextust
+2. **Oktatási eszközök**: Hozz létre legalább két, a tanulást segítő eszközt:
    - Kódmagyarázó eszköz
-   - Fogalmi kvíz generátor
-3. **Személyre szabott tanulás**: Rendszerüzenetekkel igazítsd a válaszokat különböző képességi szintekre
-4. **Válaszformázás**: Alakíts ki strukturált kimenetet a kvízkérdésekhez
+   - Fogalmi kvízgenerátor
+3. **Személyre szabott tanulás**: Rendszerüzenetekkel igazítsd a válaszokat a különböző tudásszintekhez
+4. **Válaszformázás**: Valósíts meg strukturált kimenetet a kvízkérdésekhez
 
-### Megvalósítás lépései
+### Megvalósítási lépések
 
-**1. lépés: Állítsd be a környezeted**
+**1. lépés: A környezet beállítása**
 ```bash
 pip install langchain langchain-openai
 ```
 
-**2. lépés: Alapvető csevegő funkció**
-- Készíts egy `StudyAssistant` osztályt
-- Valósítsd meg a beszélgetési memóriát
-- Adj hozzá személyiség konfigurációt az oktatási támogatáshoz
+Ezután állítsd be az `LLM_BASE_URL`, `LLM_API_KEY` és `LLM_MODEL` értékeket az [AI-modellhez való csatlakozás](#connecting-to-an-ai-model) című részben leírtak szerint.
 
-**3. lépés: Oktató eszközök hozzáadása**
-- **Kódmagyarázó**: Lebontja a kódot érthető részekre
-- **Kvízgenerátor**: Programozási fogalmakról készít kérdéseket
-- **Haladáskövető**: Nyomon követi a lefedett témákat
+**2. lépés: Alapvető csevegési funkciók**
+- Hozz létre egy `StudyAssistant` osztályt
+- Valósítsd meg a beszélgetési memória kezelését
+- Adj hozzá személyiségbeállításokat az oktatási támogatáshoz
 
-**4. lépés: Fejlett funkciók (opcionális)**
-- Valósíts meg streaming válaszokat jobb felhasználói élményért
-- Adj dokumentumbetöltést a tananyagok bevonásához
-- Készíts beágyazásokat hasonlóság alapú tartalomkereséshez
+**3. lépés: Oktatási eszközök hozzáadása**
+- **Kódmagyarázó**: Érthető részekre bontja a kódot
+- **Kvízgenerátor**: Kérdéseket készít a programozási fogalmakról
+- **Haladáskövető**: Nyomon követi a már feldolgozott témákat
 
-### Értékelési kritériumok
+**4. lépés: Továbbfejlesztett funkciók (nem kötelező)**
+- Valósíts meg folyamatos válaszközvetítést a jobb felhasználói élmény érdekében
+- Adj hozzá dokumentumbetöltést a tananyagok felhasználásához
+- Hozz létre beágyazásokat a hasonlóságon alapuló tartalomkereséshez
 
-| Jellemző | Kitűnő (4) | Jó (3) | Elfogadható (2) | Fejlesztendő (1) |
-|---------|--------------|--------|-----------------|------------------|
-| **Beszélgetési folyamat** | Természetes, kontextusérzékeny válaszok | Jó kontextusmegőrzés | Alap beszélgetés | Nincs memória az interakciók között |
-| **Eszköz integráció** | Több hasznos eszköz zavartalan működéssel | 2+ eszköz helyesen megvalósítva | 1-2 alap eszköz | Nem működő eszközök |
-| **Kódminőség** | Tiszta, jól dokumentált, hibakezeléssel | Jó szerkezet, némi dokumentáció | Alap működés | Gyenge szerkezet, hibakezelés nélkül |
-| **Oktatási érték** | Igazán hasznos a tanulásban, alkalmazkodó | Jó tanulástámogatás | Alapszintű magyarázatok | Korlátozott oktatási haszon |
+### Értékelési szempontok
 
-### Minta kódszerkezet
+| Funkció | Kiváló (4) | Jó (3) | Megfelelő (2) | Fejlesztendő (1) |
+|---------|---------------|----------|------------------|----------------|
+| **Beszélgetés menete** | Természetes, kontextust figyelembe vevő válaszok | Jó kontextusmegőrzés | Alapvető beszélgetés | Nincs memória az üzenetváltások között |
+| **Eszközintegráció** | Több hasznos, zökkenőmentesen működő eszköz | Legalább 2 helyesen megvalósított eszköz | 1–2 alapvető eszköz | Az eszközök nem működnek |
+| **Kódminőség** | Tiszta, jól dokumentált, hibakezeléssel ellátott | Jó struktúra, némi dokumentáció | Az alapvető funkciók működnek | Gyenge struktúra, nincs hibakezelés |
+| **Oktatási érték** | Valóban segíti a tanulást, alkalmazkodik a felhasználóhoz | Jó tanulási támogatás | Alapvető magyarázatok | Korlátozott oktatási érték |
+
+### Példakód-struktúra
 
 ```python
 class StudyAssistant:
     def __init__(self, skill_level="beginner"):
-        # Inicializálja az LLM-et, az eszközöket és a beszélgetés memóriáját
+        # Initialize LLM, tools, and conversation memory
         pass
     
     def explain_code(self, code, language):
-        # Eszköz: Magyarázza el, hogyan működik a kód
+        # Tool: Explain how code works
         pass
     
     def generate_quiz(self, topic, difficulty):
-        # Eszköz: Hozzon létre gyakorló kérdéseket
+        # Tool: Create practice questions
         pass
     
     def chat(self, user_input):
-        # Fő beszélgetési felület
+        # Main conversation interface
         pass
 
-# Példafelhasználás
+# Example usage
 assistant = StudyAssistant(skill_level="intermediate")
 response = assistant.chat("Explain how Python functions work")
 ```
 
-**Bónusz kihívások:**
-- Hangbemenet/kimenet képességek hozzáadása
-- Webes felület megvalósítása Streamlit vagy Flask segítségével
-- Tudásbázis létrehozása beágyazások használatával a tananyagokból
-- Haladáskövetés és személyre szabott tanulási utak
+**Bónuszfeladatok:**
+- Adj hozzá hangbemeneti és -kimeneti képességeket
+- Valósíts meg webes felületet Streamlit vagy Flask használatával
+- Hozz létre tudásbázist a tananyagokból beágyazások segítségével
+- Adj hozzá haladáskövetést és személyre szabott tanulási útvonalakat
 
-## 📈 Az AI keretrendszer fejlesztési mesterséged idővonala
+## 📈 Az AI-keretrendszerek fejlesztésében elért jártasságod mérföldkövei
 
 ```mermaid
 timeline
-    title Termelési AI Keretrendszer Fejlesztési Út
+    title Production AI Framework Development Journey
     
-    section Keretrendszer Alapjai
-        Abstrakciók Megértése
-            : Fő keretrendszer vs API döntések
-            : A LangChain alapfogalmainak elsajátítása
-            : Üzenettípus rendszerek megvalósítása
+    section Framework Foundations
+        Understanding Abstractions
+            : Master framework vs API decisions
+            : Learn LangChain core concepts
+            : Implement message type systems
         
-        Alap Integráció
-            : Csatlakozás AI szolgáltatókhoz
-            : Hitelesítés kezelése
-            : Konfiguráció kezelése
+        Basic Integration
+            : Connect to AI providers
+            : Handle authentication
+            : Manage configuration
     
-    section Beszélgetési Rendszerek
-        Memóriakezelés
-            : Beszélgetési előzmények építése
-            : Kontextus követés megvalósítása
-            : Munkamenet állandósítás kezelése
+    section Conversation Systems
+        Memory Management
+            : Build conversation history
+            : Implement context tracking
+            : Handle session persistence
         
-        Haladó Interakciók
-            : Streaming válaszok elsajátítása
-            : Prompt sablonok készítése
-            : Strukturált kimenet megvalósítása
+        Advanced Interactions
+            : Master streaming responses
+            : Create prompt templates
+            : Implement structured output
     
-    section Eszköz Integráció
-        Egyedi Eszköz Fejlesztés
-            : Eszköz sémák tervezése
-            : Funkcióhívás megvalósítása
-            : Külső API-k kezelése
+    section Tool Integration
+        Custom Tool Development
+            : Design tool schemas
+            : Implement function calling
+            : Handle external APIs
         
-        Munkafolyamat Automatizálás
-            : Több eszköz láncolása
-            : Döntési fák létrehozása
-            : Ügynök viselkedések építése
+        Workflow Automation
+            : Chain multiple tools
+            : Create decision trees
+            : Build agent behaviors
     
-    section Termelési Alkalmazások
-        Teljes Rendszer Architektúra
-            : Minden keretrendszer funkció egyesítése
-            : Hibahatárok megvalósítása
-            : Fenntartható kód készítése
+    section Production Applications
+        Complete System Architecture
+            : Combine all framework features
+            : Implement error boundaries
+            : Create maintainable code
         
-        Vállalati Készenlét
-            : Skálázhatósági kérdések kezelése
-            : Megfigyelés megvalósítása
-            : Telepítési stratégiák kidolgozása
+        Enterprise Readiness
+            : Handle scalability concerns
+            : Implement monitoring
+            : Build deployment strategies
 ```
-**🎓 Diploma mérföldkő**: Sikeresen elsajátítottad az AI keretrendszer fejlesztést ugyanazokkal az eszközökkel és mintákkal, amik a modern AI alkalmazásokat működtetik. Ezek a készségek az AI alkalmazásfejlesztés legmodernebb szintjét képviselik, és felkészítenek vállalati minőségű intelligens rendszerek építésére.
+
+**🎓 A képzés teljesítésének mérföldköve**: Sikeresen elsajátítottad az AI-keretrendszerek fejlesztését azokkal az eszközökkel és mintákkal, amelyek a modern AI-alkalmazásokat működtetik. Ezek a készségek az AI-alkalmazásfejlesztés élvonalát képviselik, és felkészítenek vállalati szintű intelligens rendszerek építésére.
 
 **🔄 Következő szintű képességek**:
-- Készen állsz fejlett AI architektúrák (ügynökök, többügynökös rendszerek) felfedezésére
-- Fel vagy készülve RAG rendszerek építésére vektor adatbázisokkal
-- Képes vagy többmodalitású AI alkalmazásokat létrehozni
-- Alapokat szereztél AI alkalmazás skálázáshoz és optimalizáláshoz
+- Készen állsz a fejlett AI-architektúrák (ügynökök, többügynökös rendszerek) felfedezésére
+- Felkészültél vektoradatbázisokkal működő RAG-rendszerek építésére
+- Felkészültél multimodális AI-alkalmazások létrehozására
+- Megalapoztad az AI-alkalmazások skálázását és optimalizálását
 
-## Összefoglaló
+## Összefoglalás
 
-🎉 Most már elsajátítottad az AI keretrendszer fejlesztés alapjait, és megtanultad, hogyan építs kifinomult AI alkalmazásokat LangChain segítségével. Olyan, mintha egy átfogó tanoncfeladatot teljesítettél volna, és egy széles körű képességkészlettel gazdagodtál. Nézzük, mit értél el.
+🎉 Mostanra elsajátítottad az AI-keretrendszerek fejlesztésének alapjait, és megtanultál kifinomult AI-alkalmazásokat építeni a LangChain használatával. Egy átfogó tanoncképzés teljesítéséhez hasonlóan jelentős készségtárra tettél szert. Tekintsük át, mit értél el.
 
-### Amit tanultál
+### Amit megtanultál
 
-**Alap framework fogalmak:**
-- **Keretrendszer előnyei**: Mikor érdemes keretrendszereket választani az API-hívások helyett
-- **LangChain alapok**: AI modell kapcsolatok beállítása és konfigurálása
-- **Üzenettípusok**: `SystemMessage`, `HumanMessage` és `AIMessage` használata strukturált beszélgetésekhez
+**A keretrendszerek alapfogalmai:**
+- **A keretrendszerek előnyei**: Annak megértése, mikor érdemes a keretrendszereket választani a közvetlen API-hívások helyett
+- **A LangChain alapjai**: Az AI-modellekhez való kapcsolódás beállítása és konfigurálása
+- **Üzenettípusok**: Az `SystemMessage`, `HumanMessage` és `AIMessage` használata strukturált beszélgetésekhez
 
-**Fejlett funkciók:**
-- **Eszköz hívás**: Egyedi eszközök létrehozása és integrálása bővített MI képességekhez
-- **Beszélgetési memória**: Kontextus megőrzése több beszélgetési körön át
-- **Streaming válaszok**: Valós idejű válaszszolgáltatás megvalósítása
-- **Prompt sablonok**: Újrahasznosítható, dinamikus promptok létrehozása
-- **Strukturált kimenet**: Konzekvens, feldolgozható MI válaszok biztosítása
-- **Beágyazások**: Szemantikus keresés és dokumentumfeldolgozás képességei
+**Speciális funkciók:**
+- **Eszközhívás**: Egyedi eszközök létrehozása és integrálása az AI képességeinek bővítéséhez
+- **Beszélgetési memória**: A kontextus megőrzése a beszélgetés több fordulóján keresztül
+- **Folyamatos válaszközvetítés**: Valós idejű válaszkézbesítés megvalósítása
+- **Prompt-sablonok**: Újrafelhasználható, dinamikus promptok készítése
+- **Strukturált kimenet**: Következetes, feldolgozható AI-válaszok biztosítása
+- **Beágyazások**: Szemantikus keresési és dokumentumfeldolgozási képességek létrehozása
 
 **Gyakorlati alkalmazások:**
-- **Teljes alkalmazások építése**: Több funkció kombinálása termelési kész alkalmazásokba
-- **Hibakezelés**: Robusztus hibakezelés és validáció megvalósítása
-- **Eszköz integráció**: Egyedi eszközök létrehozása, amelyek kiterjesztik az AI képességeit
+- **Teljes alkalmazások építése**: Több funkció egyesítése éles használatra kész alkalmazásokká
+- **Hibakezelés**: Robusztus hibakezelés és -ellenőrzés megvalósítása
+- **Eszközintegráció**: Egyedi eszközök létrehozása az AI képességeinek bővítésére
 
 ### Fő tanulságok
 
-> 🎯 **Emlékezz**: Az olyan AI keretrendszerek, mint a LangChain, tulajdonképpen a bonyolultságot elrejtő, funkciókban gazdag legjobb barátaid. Tökéletesek, ha szükséged van beszélgetési memóriára, eszközhívásra, vagy több AI modell együttes használatára anélkül, hogy az őrületbe kerülnél.
+> 🎯 **Ne feledd**: Az olyan AI-keretrendszerek, mint a LangChain, lényegében a bonyolultságot elrejtő, funkciókkal teli legjobb barátaid. Tökéletesek, ha beszélgetési memóriára vagy eszközhívásra van szükséged, illetve ha több AI-modellel szeretnél dolgozni anélkül, hogy beleőrülnél.
 
-**Döntési keretrendszer AI integrációhoz:**
+**Döntési keretrendszer az AI-integrációhoz:**
 
 ```mermaid
 flowchart TD
-    A[Mesterséges Intelligencia Integrációs Igény] --> B{Egyszerű egyedi lekérdezés?}
-    B -->|Igen| C[Közvetlen API hívások]
-    B -->|Nem| D{Szükséges beszélgetési memória?}
-    D -->|Nem| E[SDK integráció]
-    D -->|Igen| F{Szükséges eszközök vagy összetett funkciók?}
-    F -->|Nem| G[Keretrendszer alapbeállítással]
-    F -->|Igen| H[Teljes keretrendszer megvalósítás]
+    A[AI Integration Need] --> B{Simple single query?}
+    B -->|Yes| C[Direct API calls]
+    B -->|No| D{Need conversation memory?}
+    D -->|No| E[SDK Integration]
+    D -->|Yes| F{Need tools or complex features?}
+    F -->|No| G[Framework with basic setup]
+    F -->|Yes| H[Full framework implementation]
     
-    C --> I[HTTP kérések, minimális függőségek]
-    E --> J[Szolgáltató SDK, modell specifikus]
-    G --> K[LangChain alap chat]
-    H --> L[LangChain eszközökkel, memóriával, ügynökökkel]
+    C --> I[HTTP requests, minimal dependencies]
+    E --> J[Provider SDK, model-specific]
+    G --> K[LangChain basic chat]
+    H --> L[LangChain with tools, memory, agents]
 ```
-### Merre tovább innen?
 
-**Kezdj el építeni most rögtön:**
-- Vidd tovább ezeket a koncepciókat, és alkoss valami téged lelkesítőt!
-- Játssz különböző AI modellekkel a LangChain segítségével – olyan, mintha egy AI modellekből álló játszótéren lennél
-- Készíts eszközöket, amelyek valódi problémákat oldanak meg a munkádban vagy projektjeidben
+### Hogyan tovább?
+
+**Kezdj el építeni még ma:**
+- Használd fel ezeket az ismereteket, és építs valamit, ami TÉGED lelkesít!
+- Kísérletezz különböző AI-modellekkel a LangChain segítségével – olyan ez, mintha egy egész játszótered lenne AI-modellekből
+- Hozz létre eszközöket, amelyek megoldják a munkád vagy a projektjeid során felmerülő valódi problémákat
 
 **Készen állsz a következő szintre?**
-- **AI ügynökök**: Építs AI rendszereket, amelyek képesek önállóan megtervezni és végrehajtani összetett feladatokat
-- **RAG (Kivonatolt Tudás alapján Generáló)**: Kombináld az AI-t a saját tudásbázisaiddal szupererős alkalmazásokért
-- **Többmodalitású AI**: Dolgozz egyszerre szöveggel, képekkel és hanggal – a lehetőségek végtelenek!
-- **Termelési bevetés**: Tanuld meg, hogyan skálázd az AI alkalmazásokat és kövesd nyomon őket éles környezetben
+- **AI-ügynökök**: Építs olyan AI-rendszereket, amelyek önállóan képesek összetett feladatokat megtervezni és végrehajtani
+- **RAG (visszakereséssel kiegészített generálás)**: Egyesítsd az AI-t a saját tudásbázisaiddal, hogy szuperképességű alkalmazásokat hozz létre
+- **Multimodális AI**: Dolgozz együtt szöveggel, képekkel és hanggal – a lehetőségek végtelenek!
+- **Éles üzembe állítás**: Tanuld meg skálázni az AI-alkalmazásaidat, és valós környezetben figyelni őket
 
 **Csatlakozz a közösséghez:**
-- A LangChain közösség remek hely a naprakészségre és a legjobb gyakorlatok elsajátítására
-- A GitHub Models hozzáférést biztosít a legmodernebb AI képességekhez – tökéletes a kísérletezéshez
-- Gyakorolj különböző felhasználási esetekkel – minden projekt tanít valami újat
+- A LangChain közössége nagyszerű hely arra, hogy naprakész maradj és megismerd a bevált módszereket
+- A Microsoft Foundry modellkatalógusa hozzáférést biztosít a legmodernebb AI-modellekhez, az Ollamával pedig ingyen kísérletezhetsz helyben
+- Gyakorolj tovább különböző felhasználási esetekkel – minden projekt tanít majd valami újat
 
-Most már megvan a tudásod ahhoz, hogy intelligens, beszélgetős alkalmazásokat építs, amelyek embereknek segítenek valós problémákat megoldani. Ahogy a reneszánsz mesterek összekapcsolták a művészi látomást és a technikai tudást, most te is ötvözheted az AI képességeket a gyakorlati alkalmazásokkal. A kérdés: mit fogsz alkotni? 🚀
+Most már rendelkezel azzal a tudással, amellyel intelligens, társalgásra képes alkalmazásokat építhetsz, amelyek valódi problémák megoldásában segítenek az embereknek. Ahogy a reneszánsz mesterek a művészi látásmódot a technikai tudással ötvözték, úgy egyesítheted most az AI képességeit a gyakorlati alkalmazásokkal. A kérdés az, mit fogsz alkotni? 🚀
 
-## GitHub Copilot Ügynök kihívás 🚀
+## GitHub Copilot Agent-kihívás 🚀
 
-Használd az Ügynök módot a következő kihívás teljesítéséhez:
+Használd az Agent módot a következő kihívás teljesítéséhez:
 
-**Leírás:** Építs egy fejlett, AI-alapú kódellenőrző asszisztenst, amely ötvözi a LangChain több funkcióját, beleértve az eszközhívást, a strukturált kimenetet és a beszélgetési memóriát, hogy átfogó visszajelzést adjon a kódbeküldésekhez.
+**Leírás:** Készíts egy fejlett, AI-alapú kódellenőrző asszisztenst, amely több LangChain-funkciót – köztük az eszközhívást, a strukturált kimenetet és a beszélgetési memóriát – egyesít, hogy átfogó visszajelzést adjon a beküldött kódokról.
 
-**Prompt:** Készíts egy CodeReviewAssistant osztályt, amely megvalósítja:
-1. Egy eszközt a kód komplexitásának elemzésére és fejlesztési javaslatok nyújtására
-2. Egy eszközt a kód legjobb gyakorlatok szerinti ellenőrzésére
-3. Strukturált kimenetet Pydantic modellek használatával az egységes értékeléshez
-4. Beszélgetési memóriát a felülvizsgálati munkamenetek nyomon követésére
-5. Egy fő csevegőfelületet, amely kezeli a kódbeküldéseket és részletes, megvalósítható visszajelzést ad
+**Prompt:** Hozz létre egy CodeReviewAssistant osztályt, amely megvalósítja a következőket:
+1. Egy eszközt a kód összetettségének elemzésére és fejlesztési javaslatok megfogalmazására
+2. Egy eszközt, amely ellenőrzi, hogy a kód megfelel-e a bevált gyakorlatoknak
+3. Strukturált kimenetet Pydantic-modellekkel az egységes ellenőrzési formátumhoz
+4. Beszélgetési memóriát az ellenőrzési munkamenetek nyomon követéséhez
+5. Egy fő csevegőfelületet, amely képes kezelni a beküldött kódokat, és részletes, végrehajtható visszajelzést ad
 
-Az asszisztensnek képesnek kell lennie több programozási nyelv kódjának áttekintésére, a kontextus megőrzésére több kódbeküldésen át egy munkamenetben, valamint összegző pontszámokat és részletes fejlesztési javaslatokat nyújtania.
+Az asszisztensnek több programozási nyelven kell tudnia kódot ellenőrizni, meg kell őriznie a kontextust egy munkameneten belül több beküldött kód esetén, valamint összesített pontszámokat és részletes fejlesztési javaslatokat is kell adnia.
 
-Tudj meg többet az [ügynök módról](https://code.visualstudio.com/blogs/2025/02/24/introducing-copilot-agent-mode) itt.
+Tudj meg többet az [agent módról](https://code.visualstudio.com/blogs/2025/02/24/introducing-copilot-agent-mode) itt.
 
 ---
 
 <!-- CO-OP TRANSLATOR DISCLAIMER START -->
-**Nyilatkozat**:  
-Ezt a dokumentumot az AI fordító szolgáltatás, a [Co-op Translator](https://github.com/Azure/co-op-translator) használatával fordítottuk. Bár igyekszünk a pontosságra, kérjük, vegye figyelembe, hogy az automatikus fordítások hibákat vagy pontatlanságokat tartalmazhatnak. Az eredeti dokumentum, az anyanyelvén, tekintendő a hiteles forrásnak. Kritikus információk esetén szakmai emberi fordítást javaslunk. Nem vállalunk felelősséget az ebből eredő félreértésekért vagy téves értelmezésekért.
+**Jogi nyilatkozat**:
+Ez a dokumentum az AI fordítási szolgáltatás, a [Co-op Translator](https://github.com/Azure/co-op-translator) segítségével készült. Bár az pontosságra törekszünk, kérjük, vegye figyelembe, hogy az automatikus fordítások hibákat vagy pontatlanságokat tartalmazhatnak. Az eredeti dokumentum az anyanyelvén tekintendő hiteles forrásnak. Fontos információk esetén professzionális emberi fordítást javasolunk. Nem vállalunk felelősséget semmilyen félreértésért vagy téves értelmezésért, amely ebből a fordításból ered.
 <!-- CO-OP TRANSLATOR DISCLAIMER END -->

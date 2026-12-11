@@ -1,79 +1,81 @@
-# 浏览器扩展项目第一部分：关于浏览器的一切
+# 浏览器扩展项目第 1 部分：关于浏览器的一切
 
 ```mermaid
 journey
-    title 你的浏览器扩展开发之旅
-    section 基础
-      了解浏览器: 3: Student
-      学习扩展类型: 4: Student
-      设置开发环境: 4: Student
-    section 开发
-      构建界面: 4: Student
-      添加功能: 5: Student
-      处理数据: 5: Student
-    section 集成
-      浏览器测试: 5: Student
-      调试问题: 4: Student
-      优化体验: 5: Student
+    title Your Browser Extension Development Journey
+    section Foundation
+      Understand browsers: 3: Student
+      Learn extension types: 4: Student
+      Setup development: 4: Student
+    section Development
+      Build interface: 4: Student
+      Add functionality: 5: Student
+      Handle data: 5: Student
+    section Integration
+      Test in browser: 5: Student
+      Debug issues: 4: Student
+      Polish experience: 5: Student
 ```
-![浏览器手绘笔记](../../../../translated_images/zh-CN/browser.60317c9be8b7f84a.webp)
-> 手绘笔记作者：[Wassim Chegham](https://dev.to/wassimchegham/ever-wondered-what-happens-when-you-type-in-a-url-in-an-address-bar-in-a-browser-3dob)
+
+![浏览器主题速写](../../../../translated_images/zh-CN/browser.60317c9be8b7f84a.webp)
+> 主题速写作者： [Wassim Chegham](https://dev.to/wassimchegham/ever-wondered-what-happens-when-you-type-in-a-url-in-an-address-bar-in-a-browser-3dob)
 
 ## 课前测验
 
 [课前测验](https://ff-quizzes.netlify.app/web/quiz/23)
 
-### 介绍
+### 简介
 
-浏览器扩展是增强网页浏览体验的迷你应用程序。就像蒂姆·伯纳斯-李最初设想的互动网络一样，扩展将浏览器的功能从简单的文档查看扩展到了更多领域。从保持账户安全的密码管理器，到帮助设计师选择完美色调的拾色器，扩展解决了日常浏览中的各种挑战。
+浏览器扩展是增强网页浏览体验的小型应用。正如 Tim Berners-Lee 最初设想的交互式网络，扩展能让浏览器的功能超越简单的文档查看。从保护账户安全的密码管理器，到帮助设计师选取理想色彩的取色器，扩展能解决日常浏览中的各种难题。
 
-在构建你的第一个扩展之前，让我们先了解浏览器的工作原理。正如亚历山大·格雷厄姆·贝尔需要理解声音传输才能发明电话一样，掌握浏览器基础知识将帮助你创建无缝集成现有浏览器系统的扩展。
+在构建第一个扩展之前，我们先来了解浏览器的工作原理。正如 Alexander Graham Bell 在发明电话之前需要了解声音传输，了解浏览器基础知识也能帮助你创建可与现有浏览器系统无缝集成的扩展。
 
-本课结束时，你将理解浏览器架构，并开始构建你的第一个扩展。
+学完本课后，你将了解浏览器架构，并开始构建自己的第一个扩展。
 
 ```mermaid
 mindmap
-  root((浏览器架构))
+  root((Browser Architecture))
     Core Components
       Rendering Engine
       JavaScript Engine
       Network Stack
       Storage APIs
     User Interface
-      地址栏
-      标签管理
-      书签
-      扩展图标
+      Address Bar
+      Tab Management
+      Bookmarks
+      Extension Icons
     Extension System
       Manifest Files
       Content Scripts
       Background Pages
       Popup Windows
     Security Model
-      同源策略
+      Same-Origin Policy
       Permissions API
-      内容安全
-      隔离世界
+      Content Security
+      Isolated Worlds
     Development Tools
       DevTools Integration
-      调试控制台
-      性能监视
-      扩展检查器
+      Debug Console
+      Performance Monitor
+      Extension Inspector
 ```
-## 理解网页浏览器
 
-网页浏览器本质上是一个复杂的文档解析器。当你在地址栏输入“google.com”时，浏览器会执行一系列复杂操作——从全球服务器请求内容，然后解析并呈现成你所看到的交互式网页。
+## 了解 Web 浏览器
 
-这一过程与第一款网页浏览器 WorldWideWeb 的设计理念相符，该浏览器由蒂姆·伯纳斯-李在1990年开发，旨在让超链接文档人人可访问。
+Web 浏览器本质上是一种复杂的文档解释器。当你在地址栏中输入“google.com”时，浏览器会执行一系列复杂操作——从全球各地的服务器请求内容，然后解析并渲染代码，将其转换成你看到的交互式网页。
 
-✅ **一点历史**：第一款浏览器名为“WorldWideWeb”，由蒂姆·伯纳斯-李爵士于1990年创建。
+这一过程与 Tim Berners-Lee 于 1990 年设计首个 Web 浏览器 WorldWideWeb 的初衷相呼应：让每个人都能访问带有超链接的文档。
+
+✅ <strong>一点历史</strong>: 第一个浏览器名为“WorldWideWeb”，由 Sir Timothy Berners-Lee 于 1990 年创建。
 
 ![早期浏览器](../../../../translated_images/zh-CN/earlybrowsers.d984b711cdf3a42d.webp)
-> 一些早期浏览器，来源：[Karen McGrane](https://www.slideshare.net/KMcGrane/week-4-ixd-history-personal-computing)
+> 部分早期浏览器图片，来源： [Karen McGrane](https://www.slideshare.net/KMcGrane/week-4-ixd-history-personal-computing)
 
-### 浏览器如何处理网页内容
+### 浏览器如何处理 Web 内容
 
-从输入 URL 到看到网页，这一过程涉及几个协同步骤，几秒内完成：
+从输入 URL 到看到网页，这一过程涉及多个协同步骤，并在几秒钟内完成：
 
 ```mermaid
 sequenceDiagram
@@ -83,72 +85,73 @@ sequenceDiagram
     participant DNS
     participant Server
     
-    User->>Browser: 输入网址并按下回车
-    Browser->>Extension: 触发 beforeRequest 事件
-    Extension->>Extension: 检查网址是否需要修改
-    Browser->>DNS: 查询服务器 IP 地址
-    DNS->>Browser: 返回 IP 地址
-    Browser->>Server: 请求网页内容
-    Server->>Browser: 发送 HTML、CSS 和 JavaScript
-    Browser->>Extension: 触发 beforeResponse 事件
-    Extension->>Extension: 如有需要，修改内容
-    Browser->>User: 渲染完整网页
-    Extension->>User: 显示扩展界面更新
+    User->>Browser: Types URL and presses Enter
+    Browser->>Extension: Trigger beforeRequest event
+    Extension->>Extension: Check if URL needs modification
+    Browser->>DNS: Looks up server IP address
+    DNS->>Browser: Returns IP address
+    Browser->>Server: Requests web page content
+    Server->>Browser: Sends HTML, CSS, and JavaScript
+    Browser->>Extension: Trigger beforeResponse event
+    Extension->>Extension: Modify content if needed
+    Browser->>User: Renders complete web page
+    Extension->>User: Show extension UI updates
 ```
-**该过程实现的功能如下：**
-- **通过 DNS 查询** 将易读的 URL 转换为服务器 IP 地址
-- **使用 HTTP 或 HTTPS 协议** 与网页服务器建立安全连接
-- **请求** 服务器上的特定网页内容
-- **接收** 服务器发送的 HTML 标记、CSS 样式和 JavaScript 代码
-- **渲染** 所有内容，呈现为你看到的交互式网页
+
+**这个过程实现了以下功能:**
+- <strong>将</strong> 人类可读的 URL 通过 DNS 查询转换为服务器 IP 地址
+- <strong>与</strong> 使用 HTTP 或 HTTPS 协议与 Web 服务器建立安全连接
+- <strong>从</strong> 服务器请求特定网页内容
+- <strong>接收</strong> 服务器发送的 HTML 标记、CSS 样式和 JavaScript 代码
+- <strong>渲染</strong> 所有内容，并呈现为你看到的交互式网页
 
 ### 浏览器核心功能
 
-现代浏览器提供众多功能，扩展开发者可充分利用：
+现代浏览器提供了许多功能，扩展开发者可以利用这些功能：
 
-| 功能 | 目的 | 扩展的机会 |
+| 功能 | 用途 | 扩展应用机会 |
 |---------|---------|------------------------|
-| **渲染引擎** | 显示 HTML、CSS 和 JavaScript | 内容修改、注入样式 |
+| <strong>渲染引擎</strong> | 显示 HTML、CSS 和 JavaScript | 修改内容、注入样式 |
 | **JavaScript 引擎** | 执行 JavaScript 代码 | 自定义脚本、API 交互 |
-| **本地存储** | 本地保存数据 | 用户偏好、缓存数据 |
-| **网络栈** | 处理网络请求 | 请求监控、数据分析 |
-| **安全模型** | 保护用户免受恶意内容 | 内容过滤、安全增强 |
+| <strong>本地存储</strong> | 在本地保存数据 | 用户偏好设置、缓存数据 |
+| <strong>网络协议栈</strong> | 处理网络请求 | 请求监控、数据分析 |
+| <strong>安全模型</strong> | 保护用户免受恶意内容侵害 | 内容过滤、安全增强 |
 
-**了解这些功能可帮助你：**
-- **识别** 扩展可带来最多价值的位置
-- **选择** 适合扩展功能的浏览器 API
-- **设计** 与浏览器系统高效协作的扩展
-- **确保** 扩展遵循浏览器安全最佳实践
+**了解这些功能有助于你:**
+- <strong>确定</strong> 扩展在哪里能发挥最大价值
+- <strong>选择</strong> 适合扩展功能的浏览器 API
+- <strong>设计</strong> 能够高效使用浏览器系统的扩展
+- <strong>确保</strong> 你的扩展遵循浏览器安全最佳实践
 
-### 跨浏览器开发考虑
+### 跨浏览器开发注意事项
 
-不同浏览器对标准的实现有细微差别，就像不同编程语言对同一算法的处理方式不同一样。Chrome、Firefox 和 Safari 各有特色，开发者需要在扩展开发中考虑这些差异。
+不同浏览器对标准的实现略有差异，这就像不同编程语言可能会以不同方式处理同一算法。Chrome、Firefox 和 Safari 各有特点，开发扩展时必须将这些因素考虑在内。
 
-> 💡 **专业提示**：使用 [caniuse.com](https://www.caniuse.com) 检查不同浏览器对网页技术的支持，这在规划扩展功能时非常有用！
+> 💡 <strong>专家提示</strong>: 使用 [caniuse.com](https://www.caniuse.com) 查看不同浏览器支持哪些 Web 技术。在规划扩展功能时，这个网站非常有用!
 
-**扩展开发的关键考虑点：**
-- **在 Chrome、Firefox 和 Edge 上测试** 你的扩展
-- **适配不同浏览器扩展 API 和 manifest 格式**
-- **处理不同浏览器的性能特点和限制**
-- **为可能缺失的浏览器特定功能提供备用方案**
+**扩展开发的关键注意事项:**
+- <strong>在</strong> Chrome、Firefox 和 Edge 浏览器中测试扩展
+- <strong>适配</strong> 不同的浏览器扩展 API 和清单格式
+- <strong>处理</strong> 各不相同的性能特征和限制
+- <strong>为</strong> 可能不受支持的浏览器专属功能提供备用方案
 
-✅ **分析洞见**：通过在你的网页开发项目中安装分析包，可以了解用户偏好的浏览器，这有助于你优先支持特定浏览器。
+✅ <strong>分析见解</strong>: 在 Web 开发项目中安装分析软件包，即可了解用户偏好使用哪些浏览器。这些数据有助于你确定优先支持哪些浏览器。
 
-## 理解浏览器扩展
+## 了解浏览器扩展
 
-浏览器扩展通过直接向浏览器界面添加功能，解决了常见的网页浏览问题。扩展无需独立应用程序或复杂流程，提供立刻访问工具和功能的能力。
+浏览器扩展通过直接向浏览器界面添加功能，解决常见的网页浏览难题。扩展无需用户打开单独的应用或采用复杂的工作流程，即可让用户立即使用各种工具和功能。
 
-这一理念类似早期计算机先驱道格拉斯·恩格尔巴特设想的通过技术增强人类能力——扩展增强了浏览器的基础功能。
+这一理念与早期计算机先驱 Douglas Engelbart 的构想不谋而合：利用技术增强人的能力——扩展增强的正是浏览器的基本功能。
 
 ```mermaid
 quadrantChart
-    title 浏览器扩展类别
-    x-axis 简单 --> 复杂
-    y-axis 个人使用 --> 专业工具
-    quadrant-1 开发者工具
-    quadrant-2 企业解决方案
-    quadrant-3 个人实用工具
-    quadrant-4 生产力应用
+    title Browser Extension Categories
+    x-axis Simple --> Complex
+    y-axis Personal Use --> Professional Tools
+    quadrant-1 Developer Tools
+    quadrant-2 Enterprise Solutions
+    quadrant-3 Personal Utilities
+    quadrant-4 Productivity Apps
     
     Ad Blockers: [0.3, 0.2]
     Password Managers: [0.7, 0.3]
@@ -159,112 +162,114 @@ quadrantChart
     Time Trackers: [0.7, 0.6]
     Screenshot Tools: [0.4, 0.4]
 ```
-**流行扩展类别及其好处：**
-- **效率工具**：任务管理器、笔记应用、时间追踪器，帮助你保持条理
-- **安全增强**：密码管理器、广告屏蔽、隐私工具，保护你的数据
-- **开发者工具**：代码格式化器、颜色选取器、调试工具，简化开发流程
-- **内容增强**：阅读模式、视频下载器、截图工具，改善你的网页体验
 
-✅ **反思问题**：你最喜欢哪些浏览器扩展？它们执行哪些具体任务？如何提升你的浏览体验？
+**常见扩展类别及其优势:**
+- <strong>效率工具</strong>: 任务管理器、笔记应用和时间追踪器，帮助你保持条理
+- <strong>安全增强工具</strong>: 密码管理器、广告拦截器和隐私工具，保护你的数据
+- <strong>开发者工具</strong>: 代码格式化工具、取色器和调试工具，让开发更顺畅
+- <strong>内容增强工具</strong>: 阅读模式、视频下载器和截图工具，改善你的 Web 体验
 
-### 🔄 **教学回顾**
-**浏览器架构理解**：开始开发扩展前，请确保你能够：
-- ✅ 解释浏览器如何处理网络请求和渲染内容
+✅ <strong>思考题</strong>: 你最喜欢哪些浏览器扩展？它们能完成哪些具体任务，又是如何改善你的浏览体验的？
+
+### 🔄 <strong>学习进度检查</strong>
+<strong>浏览器架构理解</strong>: 开始开发扩展之前，请确认你能够：
+- ✅ 解释浏览器如何处理 Web 请求并渲染内容
 - ✅ 识别浏览器架构的主要组成部分
-- ✅ 理解扩展如何与浏览器功能集成
+- ✅ 了解扩展如何与浏览器功能集成
 - ✅ 认识保护用户的安全模型
 
-**快速自测**：能否串联起从输入 URL 到看到网页的整个流程？
+<strong>快速自测</strong>: 你能说出从输入 URL 到看到网页的整个过程吗？
 1. **DNS 查询** 将 URL 转换为 IP 地址
 2. **HTTP 请求** 从服务器获取内容
-3. **解析** 处理 HTML、CSS 和 JavaScript
-4. **渲染** 显示最终网页
-5. **扩展** 可在多个步骤修改内容
+3. <strong>解析</strong> 处理 HTML、CSS 和 JavaScript
+4. <strong>渲染</strong> 显示最终网页
+5. <strong>扩展</strong> 可以在多个步骤中修改内容
 
 ## 安装和管理扩展
 
-了解扩展安装过程，有助于你预见用户安装你扩展时的体验。现代浏览器的安装流程标准化，界面设计略有差异。
+了解扩展安装过程，有助于你预判用户安装扩展时的体验。现代浏览器的安装流程都遵循统一标准，界面设计上略有差异。
 
-![Edge 浏览器扩展页面打开及设置菜单截图](../../../../translated_images/zh-CN/install-on-edge.d68781acaf0b3d3d.webp)
+![Edge 浏览器截图，显示已打开的 edge://扩展页面和打开的设置菜单](../../../../translated_images/zh-CN/install-on-edge.d68781acaf0b3d3d.webp)
 
-> **重要提示**：测试自己的扩展时，务必开启开发者模式并允许来自其他商店的扩展。
+> <strong>重要提示</strong>: 测试自己的扩展时，请务必开启开发人员模式，并允许安装来自其他商店的扩展。
 
-### 开发阶段扩展安装流程
+### 开发版扩展的安装流程
 
-开发和测试自己的扩展时，遵循这个工作流程：
+开发和测试自己的扩展时，请按以下流程操作：
 
 ```mermaid
 flowchart TD
-    A[编写代码] --> B[构建扩展]
-    B --> C{首次安装？}
-    C -->|是| D[加载未打包的扩展]
-    C -->|否| E[重新加载扩展]
-    D --> F[测试功能]
+    A[Write Code] --> B[Build Extension]
+    B --> C{First Install?}
+    C -->|Yes| D[Load Unpacked]
+    C -->|No| E[Reload Extension]
+    D --> F[Test Functionality]
     E --> F
-    F --> G{工作正常？}
-    G -->|否| H[调试问题]
-    G -->|是| I[准备好给用户]
+    F --> G{Working Correctly?}
+    G -->|No| H[Debug Issues]
+    G -->|Yes| I[Ready for Users]
     H --> A
-    I --> J[发布到商店]
+    I --> J[Publish to Store]
     
     style A fill:#e1f5fe
     style F fill:#e8f5e8
     style I fill:#f3e5f5
     style J fill:#fff3e0
 ```
+
 ```bash
-# 第一步：构建您的扩展
+# Step 1: Build your extension
 npm run build
 ```
 
-**该命令完成的操作：**
-- **将源代码编译** 成浏览器可用文件
-- **打包** JavaScript 模块为优化的包
-- **生成** 最终扩展文件到 `/dist` 文件夹
-- **准备** 扩展供安装和测试
+**此命令的作用:**
+- <strong>编译</strong> 源代码，生成适用于浏览器的文件
+- <strong>打包</strong> JavaScript 模块，生成经过优化的软件包
+- <strong>生成</strong> 最终扩展文件，并将其放入 `/dist` 文件夹
+- <strong>准备好</strong> 你的扩展，以便安装和测试
 
-**步骤 2：进入浏览器扩展管理页面**
-1. **打开** 浏览器扩展管理页面
-2. **点击** 右上角“设置和更多”按钮（`...`图标）
-3. **选择** 下拉菜单中的“扩展”选项
+**步骤 2：前往浏览器扩展页面**
+1. <strong>打开</strong> 浏览器的扩展管理页面
+2. <strong>点击</strong> “设置及更多”按钮 (（即） `...` 图标) ，位于右上角
+3. <strong>从下拉菜单中选择</strong> “扩展”
 
 **步骤 3：加载扩展**
-- **新安装**：选择“加载已解压的扩展”，并选中 `/dist` 文件夹
-- **更新**：在已安装扩展旁点击“重新加载”
-- **测试**：启用“开发者模式”以访问额外调试功能
+- <strong>全新安装</strong>: 选择 `load unpacked` 并选中你的 `/dist` 文件夹
+- <strong>更新扩展</strong>: 点击 `reload` 已安装扩展旁边的按钮
+- <strong>进行测试</strong>: 启用“开发人员模式”以使用更多调试功能
 
-### 生产环境扩展安装
+### 安装正式版扩展
 
-> ✅ **注意**：以上开发说明针对你自己构建的扩展。若安装发布的扩展，请访问官方浏览器扩展商店，如 [Microsoft Edge 附加组件商店](https://microsoftedge.microsoft.com/addons/Microsoft-Edge-Extensions-Home)。
+> ✅ <strong>注意</strong>: 这些开发说明仅适用于你自己构建的扩展。要安装已发布的扩展，请访问官方浏览器扩展商店，例如 [Microsoft Edge 加载项商店](https://microsoftedge.microsoft.com/addons/Microsoft-Edge-Extensions-Home).
 
-**理解差异：**
-- **开发安装** 可测试未发布扩展
-- **商店安装** 提供经过验证的已发布扩展，且支持自动更新
-- **旁加载** 允许从非官方商店安装扩展（需开发者模式）
+**了解两者的区别:**
+- <strong>开发版安装</strong> 可让你在开发过程中测试尚未发布的扩展
+- <strong>商店安装</strong> 提供经过审核并已发布的扩展，且会自动更新
+- <strong>侧载</strong> 允许从官方商店以外的来源安装扩展 (需要启用开发人员模式)
 
 ## 构建你的碳足迹扩展
 
-我们将创建一个显示你的地区能源使用碳足迹的浏览器扩展。该项目演示了扩展开发的基本概念，同时打造一个环境意识的实用工具。
+我们将创建一个浏览器扩展，用于显示你所在地区能源使用产生的碳足迹。本项目展示了扩展开发中的基本概念，同时还能开发出一款有助于提升环保意识的实用工具。
 
-此方法遵循自约翰·杜威教育理论以来有效的“做中学”原则——结合技术技能与有意义的真实应用。
+这种方法遵循“在实践中学习”的原则。自 John Dewey 提出教育理论以来，这种方法便被证明行之有效——它将技术技能与有意义的现实应用相结合。
 
-### 项目需求
+### 项目要求
 
-开发前，收集所需资源和依赖：
+开始开发之前，我们先准备所需资源和依赖项：
 
-**必备 API 访问：**
-- **[CO2 Signal API 密钥](https://www.co2signal.com/)**：输入邮箱地址以免费获取 API 密钥
-- **[地区代码](http://api.electricitymap.org/v3/zones)**：通过[Electricity Map](https://www.electricitymap.org/map)查找你的地区代码（例如，波士顿区域代码为 'US-NEISO'）
+**数据来源 (免费，无需 API 密钥):**
+- **[Carbon Intensity API](https://carbon-intensity.github.io/api-definitions/)**: 由英国国家能源系统运营商运营 (NESO)。它报告英国各地区发电产生的 CO₂ 排放量，每半小时更新一次。无需注册。
+- <strong>英国邮编区域</strong>: 邮编的第一部分，例如 `SW1A`, `RG41` 或 `TF8`。该 API 仅覆盖大不列颠 (英格兰、苏格兰和威尔士，不包括北爱尔兰)；因此，如果你住在其他地方，请使用这些示例之一。
 
-**开发工具：**
-- **[Node.js 和 NPM](https://www.npmjs.com)**：用于安装项目依赖的包管理工具
-- **[起始代码](../../../../5-browser-extension/start)**：下载 `start` 文件夹开始开发
+**开发工具:**
+- **[Node.js 和 npm](https://nodejs.org/en/download)**: 安装 Node.js 即可获得 npm，它是用于安装本项目依赖项的工具。
+- **[起始代码](../../../../5-browser-extension/start)**: 下载 `start` 文件夹以开始开发
 
-✅ **了解更多**：提升你的包管理技能，请参考此[完整学习模块](https://docs.microsoft.com/learn/modules/create-nodejs-project-dependencies/?WT.mc_id=academic-77807-sagibbon)
+✅ <strong>了解更多</strong>: 通过此内容提升你的软件包管理技能： [全面的 Learn 模块](https://learn.microsoft.com/training/modules/create-nodejs-project-dependencies/?WT.mc_id=academic-77807-sagibbon)
 
-### 理解项目结构
+### 了解项目结构
 
-理解项目结构有助于高效组织开发工作。就像亚历山大图书馆为知识检索而布局，一个结构良好的代码库能极大提高开发效率：
+了解项目结构有助于高效组织开发工作。就像亚历山大图书馆通过合理编排，方便人们查找知识一样，结构良好的代码库能让开发工作更加高效：
 
 ```
 project-root/
@@ -279,34 +284,34 @@ project-root/
 └── webpack.config.js        # Build configuration
 ```
 
-**解释每个文件的功能：**
-- **`manifest.json`**：**定义** 扩展元数据、权限和入口
-- **`index.html`**：**创建** 用户点击扩展时呈现的界面
-- **`background.js`**：**处理** 后台任务和浏览器事件监听
-- **`main.js`**：**包含** 打包过程后的最终 JavaScript 代码
-- **`src/index.js`**：**存放** 你的主要开发代码，编译成 `main.js`
+**各个文件的作用:**
+- **`manifest.json`**: <strong>定义</strong> 扩展元数据、权限和入口点
+- **`index.html`**: <strong>创建</strong> 用户点击扩展时显示的用户界面
+- **`background.js`**: <strong>处理</strong> 后台任务和浏览器事件监听器
+- **`main.js`**: <strong>包含</strong> 构建完成后打包生成的最终 JavaScript
+- **`src/index.js`**: <strong>存放</strong> 编译为……的主要开发代码 `main.js`
 
-> 💡 **组织技巧**：将你的 API 密钥和地区代码存储在安全笔记中，便于开发时引用。你需要这些值测试扩展功能。
+> 💡 <strong>组织提示</strong>: 选定要测试的邮编区域，例如 `SW1A`，并记下来。你需要在扩展中输入该区域，以检查扩展是否正常运行。
 
-✅ **安全提示**：切勿将 API 密钥或敏感凭据提交至代码仓库。后续步骤会展示如何安全管理这些信息。
+✅ <strong>安全提示</strong>: 此 API 是开放的，因此无需密钥。许多 API 则需要密钥。遇到这种情况时，切勿将 API 密钥或其他凭据提交到代码仓库。
 
 ## 创建扩展界面
 
-现在构建用户界面组件。扩展采用两屏设计：配置屏用于初始设置，结果屏显示数据。
+现在，我们来构建用户界面组件。该扩展采用双屏设计：一个用于首次设置的配置界面，以及一个用于显示数据的结果界面。
 
-这遵循早期计算机界面设计的渐进披露原则——按逻辑顺序展示信息和选项，避免用户不堪重负。
+这遵循了计算机发展早期便开始应用于界面设计的渐进式呈现原则——按合乎逻辑的顺序展示信息和选项，避免让用户不知所措。
 
 ### 扩展视图概览
 
-**设置视图** - 首次用户配置：
-![扩展完整界面截图，显示包含地区名称和 API 密钥输入的表单](../../../../translated_images/zh-CN/1.b6da8c1394b07491.webp)
+<strong>设置视图</strong> - 首次使用时进行配置：
+![已完成的扩展截图，显示一个带有英国邮编区域输入框的表单。](../../../../translated_images/zh-CN/1.b6da8c1394b07491.webp)
 
-**结果视图** - 碳足迹数据显示：
-![扩展显示 US-NEISO 区域碳使用量和化石燃料百分比的截图](../../../../translated_images/zh-CN/2.1dae52ff08042246.webp)
+<strong>结果视图</strong> - 碳足迹数据显示：
+![已完成的扩展截图，显示伦敦 (SW1A) 区域的碳排放量和化石燃料占比。](../../../../translated_images/zh-CN/2.1dae52ff08042246.webp)
 
 ### 构建配置表单
 
-设置表单位于首次使用时收集用户配置信息。配置完成后，此信息会保存在浏览器存储以供后续使用。
+设置表单会在初次使用时收集用户配置信息。配置完成后，这些信息会保存到浏览器存储中，以供之后的会话使用。
 
 在 `/dist/index.html` 文件中添加以下表单结构：
 
@@ -316,27 +321,24 @@ project-root/
         <h2>New? Add your Information</h2>
     </div>
     <div>
-        <label for="region">Region Name</label>
-        <input type="text" id="region" required class="region-name" />
-    </div>
-    <div>
-        <label for="api">Your API Key from tmrow</label>
-        <input type="text" id="api" required class="api-key" />
+        <label for="region">UK postcode area</label>
+        <input type="text" id="region" required class="region-name" placeholder="SW1A" />
     </div>
     <button class="search-btn">Submit</button>
 </form>
 ```
 
-**表单所实现的功能：**
-- **创建** 语义化的表单结构，带有适当标签和输入关联
-- **启用** 浏览器自动完成功能，提升用户体验
-- **必填** 两个字段均需填写，使用 `required` 属性确保
-- **采用** 描述性类名组织输入，便于样式和 JS 选择
-- **为首次设置的用户** 提供清晰指引
+**此表单的作用:**
+- <strong>创建</strong> 语义化表单结构，并正确关联标签和输入项
+- <strong>启用</strong> 浏览器自动填充功能，改善用户体验
+- <strong>要求</strong> 提交之前必须填写字段，使用 `required` 属性
+- <strong>显示</strong> 示例值，使用 `placeholder` 属性
+- <strong>组织</strong> 输入项，设置描述性类名，方便样式设置和 JavaScript 定位
+- <strong>提供</strong> 清晰的说明，帮助首次设置扩展的用户
 
 ### 构建结果显示区
 
-接下来，创建显示碳足迹数据的结果区域。将以下 HTML 添加到表单下方：
+接下来，创建用于显示碳足迹数据的结果区域。在表单下方添加以下 HTML：
 
 ```html
 <div class="result">
@@ -352,195 +354,197 @@ project-root/
 </div>
 ```
 
-**此结构提供的功能包括：**
-- **`loading`**：**显示** 获取 API 数据时的加载信息
-- **`errors`**：**展示** API 调用失败或数据无效时的错误信息
-- **`data`**：**保存** 调试用的原始数据
-- **`result-container`**：**向用户呈现** 格式化的碳足迹信息
-- **`clear-btn`**：**允许** 用户更改地区并重新配置扩展
+**此结构的作用:**
+- **`loading`**: <strong>显示</strong> 正在获取 API 数据时的加载消息
+- **`errors`**: <strong>显示</strong> API 调用失败或数据无效时的错误消息
+- **`data`**: <strong>存放</strong> 原始数据，以便在开发过程中进行调试
+- **`result-container`**: <strong>向用户呈现</strong> 格式化后的碳足迹信息
+- **`clear-btn`**: <strong>允许</strong> 用户更改所在区域并重新配置扩展
 
 ### 设置构建流程
 
-现在安装项目依赖并测试构建流程：
+现在，我们来安装项目依赖项并测试构建流程：
 
 ```bash
 npm install
 ```
 
-**该安装步骤完成的操作：**
-- **下载** Webpack 及 `package.json` 中指定的其他开发依赖
-- **配置** 构建工具链，编译现代 JavaScript
-- **准备** 开发环境，为扩展构建与测试做好准备
-- **支持** 代码打包、优化及跨浏览器兼容功能
+**此安装流程的作用:**
+- <strong>下载</strong> Webpack 及其他开发依赖项，这些依赖项在……中指定 `package.json`
+- <strong>配置</strong> 用于编译现代 JavaScript 的构建工具链
+- <strong>准备好</strong> 用于构建和测试扩展的开发环境
+- <strong>启用</strong> 代码打包、优化和跨浏览器兼容性功能
 
-> 💡 **构建流程洞见**：Webpack 会将 `/src/index.js` 中的源码打包成 `/dist/main.js`。该过程优化代码以适应生产环境，并确保浏览器兼容性。
+> 💡 <strong>构建流程解析</strong>：Webpack 会将你的源代码从 `/src/index.js` 打包到 `/dist/main.js`。此过程会优化代码以用于生产环境，并确保浏览器兼容性。
 
-### 测试你的进展
+### 测试你的进度
 
-此时，你可以开始测试你的扩展了：
-1. **运行** 构建命令以编译代码  
-2. **加载** 扩展到浏览器中，使用开发者模式  
-3. **验证** 表单是否正确显示且外观专业  
-4. **检查** 所有表单元素是否正确对齐且功能正常  
+此时，你可以测试扩展程序：
 
-**你已完成：**  
-- **构建** 了扩展的基础 HTML 结构  
-- **创建** 了配置和结果界面，使用了正确的语义标记  
-- **搭建** 了使用行业标准工具的现代开发流程  
-- **准备** 了添加交互式 JavaScript 功能的基础  
+1. <strong>运行</strong>构建命令以编译代码
+2. 使用开发者模式将扩展程序<strong>加载</strong>到浏览器中
+3. <strong>验证</strong>表单是否正确显示且外观专业
+4. <strong>检查</strong>所有表单元素是否正确对齐且功能正常
 
-### 🔄 **教学核验**  
-**扩展开发进度**：继续前请确认理解：  
-- ✅ 你能解释项目结构中每个文件的目的吗？  
-- ✅ 你理解构建过程如何转换源代码吗？  
-- ✅ 为什么我们将配置和结果分到不同的用户界面部分？  
-- ✅ 表单结构如何支持可用性和可访问性？  
+**你已完成的内容：**
+- <strong>构建</strong>了扩展程序的基础 HTML 结构
+- <strong>创建</strong>了配置和结果两个界面，并使用了恰当的语义标记
+- <strong>设置</strong>了使用行业标准工具的现代开发工作流
+- <strong>为添加交互式 JavaScript 功能奠定</strong>了基础
 
-**开发工作流理解**：现在你应该能：  
-1. **修改** 扩展界面相关的 HTML 和 CSS  
-2. **运行** 构建命令编译更改  
-3. **重新加载** 浏览器中的扩展以测试更新  
-4. **使用**浏览器开发者工具调试问题  
+### 🔄 <strong>学习进度检查</strong>
+<strong>扩展程序开发进度</strong>：继续学习前，请确认你已理解以下内容：
+- ✅ 你能解释项目结构中每个文件的用途吗？
+- ✅ 你是否理解构建流程如何转换源代码？
+- ✅ 为什么要将配置和结果分别放在不同的 UI 区域中？
+- ✅ 表单结构如何兼顾易用性和可访问性？
 
-你已完成浏览器扩展开发的第一阶段。就像莱特兄弟在实现飞行前需要了解空气动力学一样，理解这些基础概念将助你构建下一课中更复杂的交互功能。  
+<strong>对开发工作流的理解</strong>：现在你应该能够：
+1. <strong>修改</strong>扩展程序界面的 HTML 和 CSS
+2. <strong>运行</strong>构建命令以编译所做的更改
+3. 在浏览器中<strong>重新加载</strong>扩展程序以测试更新
+4. 使用浏览器开发者工具<strong>调试</strong>问题
 
-## GitHub Copilot Agent 挑战 🚀  
+你已完成浏览器扩展程序开发的第一阶段。正如莱特兄弟在实现飞行之前首先需要了解空气动力学一样，理解这些基础概念将为你在下一课中构建更复杂的交互功能做好准备。
 
-使用 Agent 模式完成以下挑战：  
+## GitHub Copilot Agent 挑战 🚀
 
-**描述：** 通过添加表单验证和用户反馈功能来增强浏览器扩展，提升输入 API 密钥和地区代码时的用户体验。  
+使用 Agent 模式完成以下挑战：
 
-**提示：** 创建 JavaScript 验证函数，检查 API 密钥字段是否至少包含 20 个字符，以及地区代码是否符合正确格式（如 'US-NEISO'）。通过改变输入框边框颜色来提供视觉反馈，输入有效时为绿色，无效时为红色。还要添加切换功能以显示/隐藏 API 密钥以保证安全。  
+<strong>说明：</strong>通过添加表单验证和用户反馈功能来增强浏览器扩展程序，从而改善用户输入邮政编码区域时的体验。
 
-了解更多关于[agent 模式](https://code.visualstudio.com/blogs/2025/02/24/introducing-copilot-agent-mode)。  
+<strong>提示：</strong>创建一个 JavaScript 验证函数，检查邮政编码区域字段是否符合英国邮政编码第一部分的格式：一个或两个字母，后跟一个数字，再后跟一个可选的字母或数字（例如“SW1A”、“RG41”或“TF8”）。通过将有效输入的边框颜色改为绿色、无效输入的边框颜色改为红色，来提供视觉反馈。还要在字段下方显示简短提示，并附上邮政编码区域示例。
 
-## 🚀 挑战  
+在此了解有关 [Agent 模式](https://code.visualstudio.com/blogs/2025/02/24/introducing-copilot-agent-mode)的更多信息。
 
-查看浏览器扩展商店并安装一个扩展到浏览器。你可以用有趣的方式检查其文件。你发现了什么？  
+## 🚀 挑战
 
-## 课后测验  
+找一个浏览器扩展程序商店，并在浏览器中安装一个扩展程序。你可以用有趣的方式检查它的文件。你发现了什么？
 
-[课后测验](https://ff-quizzes.netlify.app/web/quiz/24)  
+## 课后测验
 
-## 复习与自学  
+[课后测验](https://ff-quizzes.netlify.app/web/quiz/24)
 
-本课中你了解了浏览器的一些历史；借此机会通过阅读更多有关万维网发明者的历史，了解他们对其使用的设想。一些有用网站包括：  
+## 复习与自学
 
-[浏览器历史](https://www.mozilla.org/firefox/browsers/browser-history/)  
+在本课中，你简单了解了网络浏览器的历史；不妨借此机会进一步了解万维网的发明者如何构想它的用途，阅读更多有关其历史的内容。以下是一些有用的网站：
 
-[万维网历史](https://webfoundation.org/about/vision/history-of-the-web/)  
+[网络浏览器的历史](https://www.mozilla.org/firefox/browsers/browser-history/)
 
-[蒂姆·伯纳斯-李访谈](https://www.theguardian.com/technology/2019/mar/12/tim-berners-lee-on-30-years-of-the-web-if-we-dream-a-little-we-can-get-the-web-we-want)  
+[万维网的起源及其工作原理](https://developer.mozilla.org/en-US/docs/Glossary/World_Wide_Web)
 
-### ⚡ **你接下来 5 分钟能做什么**  
-- [ ] 打开 Chrome/Edge 扩展页面 (chrome://extensions) 并浏览已安装扩展  
-- [ ] 在加载网页时查看浏览器开发者工具 Network 标签页  
-- [ ] 尝试查看页面源代码（Ctrl+U）以了解 HTML 结构  
-- [ ] 检查任意网页元素并在开发者工具中修改其 CSS  
+[蒂姆·伯纳斯-李访谈](https://www.theguardian.com/technology/2019/mar/12/tim-berners-lee-on-30-years-of-the-web-if-we-dream-a-little-we-can-get-the-web-we-want)
 
-### 🎯 **你这小时能完成什么**  
-- [ ] 完成课后测验，理解浏览器基础知识  
-- [ ] 创建基本的 manifest.json 文件用于浏览器扩展  
-- [ ] 构建显示弹出窗口的简单 “Hello World” 扩展  
-- [ ] 测试以开发者模式加载你的扩展  
-- [ ] 探索目标浏览器的扩展文档  
+### ⚡ **接下来 5 分钟内你可以做什么**
+- [ ] 打开 Chrome/Edge 扩展程序页面 (chrome://extensions)，查看已安装的扩展程序
+- [ ] 加载网页时，查看浏览器开发者工具中的 Network（网络）标签页
+- [ ] 尝试查看网页源代码 (Ctrl+U)，了解 HTML 结构
+- [ ] 检查任意网页元素，并在开发者工具中修改其 CSS
 
-### 📅 **你的为期一周的扩展之旅**  
-- [ ] 完成一个具备实际用途的功能性浏览器扩展  
-- [ ] 了解内容脚本、后台脚本和弹出交互  
-- [ ] 掌握浏览器 API 如存储、标签页和消息传递  
-- [ ] 设计对用户友好的扩展界面  
-- [ ] 在不同网站和场景测试你的扩展  
-- [ ] 将扩展发布到浏览器扩展商店  
+### 🎯 <strong>这一小时内你可以完成什么</strong>
+- [ ] 完成课后测验并理解浏览器基础知识
+- [ ] 为浏览器扩展程序创建一个基本的 manifest.json 文件
+- [ ] 构建一个显示弹出窗口的简单“Hello World”扩展程序
+- [ ] 尝试在开发者模式下加载扩展程序
+- [ ] 查阅适用于目标浏览器的扩展程序文档
 
-### 🌟 **你的为期一个月的浏览器开发规划**  
-- [ ] 构建多款解决不同用户问题的扩展  
-- [ ] 学习高级浏览器 API 和安全最佳实践  
-- [ ] 贡献开源浏览器扩展项目  
-- [ ] 精通跨浏览器兼容和渐进增强  
-- [ ] 为他人创建扩展开发工具和模板  
-- [ ] 成为帮助其他开发者的浏览器扩展专家  
+### 📅 <strong>你为期一周的扩展程序开发之旅</strong>
+- [ ] 完成一个具备实际用途的浏览器扩展程序
+- [ ] 了解内容脚本、后台脚本和弹出窗口交互
+- [ ] 掌握存储、标签页和消息传递等浏览器 API
+- [ ] 为扩展程序设计易用的界面
+- [ ] 在不同网站和场景中测试扩展程序
+- [ ] 将扩展程序发布到浏览器扩展程序商店
 
-## 🎯 你的浏览器扩展掌握时间表  
+### 🌟 <strong>你的一个月浏览器开发之旅</strong>
+- [ ] 构建多个扩展程序，解决不同的用户问题
+- [ ] 学习高级浏览器 API 和安全最佳实践
+- [ ] 为开源浏览器扩展程序项目做贡献
+- [ ] 掌握跨浏览器兼容性和渐进增强
+- [ ] 为他人创建扩展程序开发工具和模板
+- [ ] 成为能够帮助其他开发者的浏览器扩展程序专家
+
+## 🎯 浏览器扩展程序精通路线图
 
 ```mermaid
 timeline
-    title 浏览器扩展开发进度
+    title Browser Extension Development Progression
     
-    section 基础（15分钟）
-        浏览器理解: 核心架构
-                  : 渲染进程
-                  : 扩展集成点
+    section Foundation (15 minutes)
+        Browser Understanding: Core architecture
+                              : Rendering process
+                              : Extension integration points
         
-    section 环境搭建（20分钟）
-        开发环境: 项目结构
-                 : 构建工具配置
-                 : 浏览器开发者模式
-                 : 扩展加载流程
+    section Setup (20 minutes)
+        Development Environment: Project structure
+                               : Build tools configuration
+                               : Browser developer mode
+                               : Extension loading process
         
-    section 界面设计（25分钟）
-        用户体验: HTML结构
-                 : CSS样式
-                 : 表单验证
-                 : 响应式设计
+    section Interface Design (25 minutes)
+        User Experience: HTML structure
+                       : CSS styling
+                       : Form validation
+                       : Responsive design
         
-    section 核心功能（35分钟）
-        JavaScript集成: 事件处理
-                       : API交互
-                       : 数据存储
-                       : 错误处理
+    section Core Functionality (35 minutes)
+        JavaScript Integration: Event handling
+                              : API interactions
+                              : Data storage
+                              : Error handling
         
-    section 浏览器API（45分钟）
-        平台集成: 权限系统
-                 : 存储API
-                 : 标签管理
-                 : 上下文菜单
+    section Browser APIs (45 minutes)
+        Platform Integration: Permissions system
+                            : Storage APIs
+                            : Tab management
+                            : Context menus
         
-    section 高级功能（1周）
-        专业扩展: 后台脚本
-                 : 内容脚本
-                 : 跨浏览器兼容
-                 : 性能优化
+    section Advanced Features (1 week)
+        Professional Extensions: Background scripts
+                               : Content scripts
+                               : Cross-browser compatibility
+                               : Performance optimization
         
-    section 发布（2周）
-        分发: 商店提交
-           : 审核流程
-           : 用户反馈
-           : 更新管理
+    section Publishing (2 weeks)
+        Distribution: Store submission
+                   : Review process
+                   : User feedback
+                   : Update management
         
-    section 专家级别（1个月）
-        扩展生态系统: 高级API
-                     : 安全最佳实践
-                     : 企业功能
-                     : 框架集成
-```  
-### 🛠️ 你的扩展开发工具包总结  
+    section Expert Level (1 month)
+        Extension Ecosystem: Advanced APIs
+                           : Security best practices
+                           : Enterprise features
+                           : Framework integration
+```
 
-完成本课后，你现拥有：  
-- **浏览器架构知识**：理解渲染引擎、安全模型和扩展集成  
-- **开发环境**：现代工具链，包含 Webpack、NPM 和调试能力  
-- **UI/UX 基础**：语义 HTML 结构与渐进披露模式  
-- **安全意识**：了解浏览器权限和安全开发实践  
-- **跨浏览器概念**：兼容性考虑和测试方法  
-- **API 集成**：与外部数据源交互的基础  
-- **专业工作流程**：行业标准的开发和测试流程  
+### 🛠️ 扩展程序开发工具包总结
 
-**现实应用**：这些技能直接适用于：  
-- **网页开发**：单页应用和渐进式网页应用  
-- **桌面应用**：Electron 及基于网页的桌面软件  
-- **移动开发**：混合应用和基于网页的移动解决方案  
-- **企业工具**：内部生产力应用和工作流自动化  
-- **开源项目**：参与浏览器扩展项目和网络标准  
+完成本课后，你现在已经掌握：
+- <strong>浏览器架构知识</strong>：了解渲染引擎、安全模型和扩展程序集成
+- <strong>开发环境</strong>：使用 Webpack、NPM 和调试功能的现代工具链
+- **UI/UX 基础**：采用渐进式信息呈现模式的语义化 HTML 结构
+- <strong>安全意识</strong>：了解浏览器权限和安全开发实践
+- <strong>跨浏览器概念</strong>：了解兼容性注意事项和测试方法
+- **API 集成**：使用外部数据源的基础
+- <strong>专业工作流</strong>：符合行业标准的开发和测试流程
 
-**下一步**：你已准备好添加交互功能，使用浏览器 API，并创建解决真实用户问题的扩展！  
+<strong>实际应用</strong>：这些技能可直接应用于：
+- **Web 开发**：单页应用和渐进式 Web 应用
+- <strong>桌面应用程序</strong>：Electron 和基于 Web 的桌面软件
+- <strong>移动开发</strong>：混合应用和基于 Web 的移动解决方案
+- <strong>企业工具</strong>：内部效率应用和工作流自动化
+- <strong>开源</strong>：参与浏览器扩展程序项目和 Web 标准的开发
 
-## 作业  
+<strong>更进一步</strong>：你已经准备好添加交互功能、使用浏览器 API，并创建能够解决真实用户问题的扩展程序！
 
-[重新设计你的扩展](assignment.md)
+## 作业 
+
+[重新设计扩展程序的样式](assignment.md)
 
 ---
 
 <!-- CO-OP TRANSLATOR DISCLAIMER START -->
 **免责声明**：
-本文件使用AI翻译服务[Co-op Translator](https://github.com/Azure/co-op-translator)进行翻译。虽然我们力求准确，但请注意自动翻译可能存在错误或不准确之处。原始文件的母语版本应被视为权威版本。对于关键信息，建议采用专业人工翻译。对于因使用本翻译而产生的任何误解或误释，我们概不负责。
+本文件由 AI 翻译服务 [Co-op Translator](https://github.com/Azure/co-op-translator) 翻译完成。尽管我们力求准确，但请注意，自动翻译可能包含错误或不准确之处。原始语言版文件应视为权威来源。对于重要信息，建议使用专业人工翻译。我们对因使用本翻译而产生的任何误解或误释不承担责任。
 <!-- CO-OP TRANSLATOR DISCLAIMER END -->

@@ -1,14 +1,14 @@
-# اپلیکیشن آزمون
+# برنامهٔ آزمون
 
-این آزمون‌ها، آزمون‌های قبل و بعد از جلسات آموزشی برای برنامه درسی علوم داده در https://aka.ms/webdev-beginners هستند.
+این آزمون‌ها، آزمون‌های پیش و پس از درسِ برنامهٔ آموزشی توسعهٔ وب در https://aka.ms/webdev-beginners
 
-## اضافه کردن مجموعه آزمون ترجمه‌شده
+## افزودن مجموعهٔ آزمون ترجمه‌شده
 
-برای اضافه کردن ترجمه آزمون، ساختارهای آزمون مشابه را در پوشه‌های `assets/translations` ایجاد کنید. آزمون‌های اصلی در `assets/translations/en` قرار دارند. آزمون‌ها به چند گروه تقسیم شده‌اند. مطمئن شوید که شماره‌گذاری با بخش مناسب آزمون هماهنگ باشد. در این برنامه درسی، مجموعاً ۴۰ آزمون وجود دارد که شمارش از ۰ شروع می‌شود.
+برای افزودن ترجمهٔ آزمون، ساختارهای آزمونِ متناظر را در `src/assets/locales` پوشه ایجاد کنید. آزمون‌های مرجع در `src/assets/locales/en.json`قرار دارند. آزمون‌ها به چند گروه تقسیم شده‌اند. شماره‌گذاری را با بخش درست آزمون هماهنگ کنید. این برنامهٔ آموزشی در مجموع ۴۸ آزمون دارد که از ۱ شماره‌گذاری شده‌اند و هر آزمون دقیقاً ۳ پرسش دارد که یکی از آن‌ها پاسخ درست است.
 
   
 <details>
-<summary>شکل یک فایل ترجمه به این صورت است:</summary>
+<summary>ساختار فایل ترجمه به این شکل است:</summary>
 
 ```
 [
@@ -26,11 +26,11 @@
                         "answerOptions": [
                             {
                                 "answerText": "Option 1 title",
-                                "isCorrect": true
+                                "isCorrect": "true"
                             },
                             {
                                 "answerText": "Option 2 title",
-                                "isCorrect": false
+                                "isCorrect": "false"
                             }
                         ]
                     }
@@ -42,139 +42,122 @@
 ```
 </details>
 
-بعد از ویرایش ترجمه‌ها، فایل index.js در پوشه ترجمه را ویرایش کنید تا تمام فایل‌ها را مطابق با قواعد موجود در `en` وارد کنید.
+> بنویسید `isCorrect` به‌صورت رشته `"true"` یا `"false"`، مانند `en.json`. برنامه آن را با رشتهٔ `"true"`.
 
-فایل `index.js` در `assets/translations` را ویرایش کنید تا فایل‌های ترجمه‌شده جدید را وارد کنید.
+نام فایل را بر اساس زبان مرورگر انتخاب کنید (برای نمونه، `fr.json` یا `pt-BR.json`). [بارگذار زبان](../../../quiz-app/src/assets/locales/index.js) فایل‌های JSON را هنگام ساخت شناسایی می‌کند. فقط فایلِ منطبق را دریافت می‌کند؛ ابتدا برچسب کامل زبان، سپس خود زبان را بررسی می‌کند و در نهایت به انگلیسی برمی‌گردد. متن آزمون‌های فارسی راست‌به‌چپ است؛ جهت ناوبری انگلیسی مستقل از آن باقی می‌ماند.
 
-برای مثال، اگر JSON ترجمه شما در `ex.json` باشد، کلید محلی‌سازی را 'ex' قرار دهید و سپس به صورت زیر وارد کنید:
-
-<details>
-<summary>index.js</summary>
-
-```
-import ex from "./ex.json";
-
-// if 'ex' is localization key then enter it like so in `messages` to expose it 
-
-const messages = {
-  ex: ex[0],
-};
-
-export default messages;
-```
-
-</details>
-
-## اجرای اپلیکیشن آزمون به صورت محلی
+## اجرای محلی برنامهٔ آزمون
 
 ### پیش‌نیازها
 
-- یک حساب GitHub
-- [Node.js و Git](https://nodejs.org/)
+- [Node.js](https://nodejs.org/) 26 (نسخهٔ فعلی Active LTS) یا جدیدتر، و [Git](https://git-scm.com/)
 
 ### نصب و راه‌اندازی
 
-1. یک مخزن از این [قالب](https://github.com/new?template_name=Web-Dev-For-Beginners&template_owner=microsoft) ایجاد کنید.
-
-1. مخزن جدید خود را کلون کنید و به پوشه quiz-app بروید.
+1. از ریشهٔ نسخهٔ محلی دوره‌تان به پوشهٔ برنامهٔ آزمون بروید:
 
    ```bash
-   git clone https://github.com/your-github-organization/repo-name
-   cd repo-name/quiz-app
+   cd quiz-app
    ```
 
-1. بسته‌ها و وابستگی‌های npm را نصب کنید.
+1. بسته‌ها و وابستگی‌های npm را نصب کنید
 
    ```bash
-   npm install
+   npm ci
    ```
 
-### ساخت اپلیکیشن
+### ساخت برنامه
 
-1. برای ساختن راه‌حل، اجرا کنید:
+1. برای ساخت راهکار، اجرا کنید:
 
    ```bash
    npm run build
    ```
 
-### اجرای اپلیکیشن
+### اجرای برنامه
 
-1. برای اجرای راه‌حل، اجرا کنید:
+1. برای اجرای راهکار، اجرا کنید:
 
     ```bash
     npm run dev
     ```
 
-### [اختیاری] بررسی کد
+### [Optional] بررسی سبک کد
 
-1. برای اطمینان از بررسی کد، اجرا کنید:
+1. برای اطمینان از بررسی سبک کد، اجرا کنید:
 
     ```bash
     npm run lint
     ```
 
-## استقرار اپلیکیشن آزمون در Azure 
+## استقرار برنامهٔ آزمون در Azure 
 
 ### پیش‌نیازها
-- یک اشتراک Azure. برای ثبت‌نام رایگان [اینجا](https://aka.ms/azure-free) کلیک کنید.
+- اشتراک Azure. برای ثبت‌نام رایگان [اینجا](https://aka.ms/azure-free).
 
-    _برآورد هزینه برای استقرار این اپلیکیشن آزمون: رایگان_
+    _برآورد هزینهٔ استقرار این quiz-app: رایگان_
 
 [![استقرار در Azure](https://aka.ms/deploytoazurebutton)](https://portal.azure.com/#create/Microsoft.StaticApp)
 
-پس از ورود به Azure از طریق لینک بالا، یک اشتراک و گروه منابع انتخاب کنید سپس:
+پس از ورود به Azure از طریق پیوند بالا، یک اشتراک و گروه منابع انتخاب کنید و سپس:
 
-- جزئیات اپلیکیشن وب استاتیک: یک نام وارد کنید و یک طرح میزبانی انتخاب کنید.
-- ورود به GitHub: منبع استقرار خود را GitHub تنظیم کنید سپس وارد شوید و فیلدهای مورد نیاز فرم را پر کنید:
+- جزئیات Static Web App: نامی وارد کنید و یک طرح میزبانی انتخاب کنید
+- ورود به GitHub: منبع استقرار را GitHub انتخاب کنید، سپس وارد شوید و فیلدهای لازم فرم را پر کنید:
     - *سازمان* – سازمان خود را انتخاب کنید.
-    - *مخزن* – مخزن برنامه درسی Web Dev for Beginners را انتخاب کنید.
-    - *شاخه* - یک شاخه انتخاب کنید (main)
-- تنظیمات ساخت: اپلیکیشن‌های وب استاتیک Azure از یک الگوریتم تشخیص برای شناسایی فریم‌ورک استفاده‌شده در اپلیکیشن شما استفاده می‌کنند.
-    - *محل اپلیکیشن* - ./quiz-app
-    - *محل API* -
-    - *محل خروجی* - dist
-- استقرار: روی 'Review + Create' کلیک کنید، سپس 'Create' را بزنید.
+    - *مخزن* – مخزن برنامهٔ درسی Web Dev for Beginners را انتخاب کنید. 
+    - *شاخه* - یک شاخه انتخاب کنید (main) 
+- تنظیمات پیش‌فرض ساخت: Azure Static Web Apps از الگوریتمی برای تشخیص چارچوب استفاده‌شده در برنامهٔ شما بهره می‌برد. 
+    - *مکان برنامه* - ./quiz-app
+    - *مکان API* -
+    - *مکان خروجی* - dist
+- استقرار: روی «Review + Create» و سپس «Create» کلیک کنید
 
-    پس از استقرار، یک فایل workflow در دایرکتوری *.github* مخزن شما ایجاد خواهد شد. این فایل workflow شامل دستورالعمل‌هایی برای رویدادهایی است که باعث استقرار مجدد اپلیکیشن در Azure می‌شوند، برای مثال، _یک **push** در شاخه **main**_ و غیره.
+    پس از استقرار، یک فایل گردش‌کار در پوشهٔ *.github* مخزن شما ایجاد می‌شود. این فایل گردش‌کار شامل دستورالعمل‌هایی دربارهٔ رویدادهایی است که باعث استقرار دوبارهٔ برنامه در Azure می‌شوند؛ برای مثال، _یک **push** در شاخهٔ **main**_ و غیره.
 
     <details>
-    <summary>نمونه فایل Workflow</summary>
-    اینجا یک نمونه از فایل workflow GitHub Actions آورده شده است:
+    <summary>نمونهٔ فایل گردش‌کار</summary>
+
+    در اینجا نمونه‌ای از ظاهر احتمالی فایل گردش‌کار GitHub Actions آمده است. Azure فایل واقعی را تولید می‌کند، بنابراین نام‌ها و نسخه‌ها ممکن است متفاوت باشند.
+
+    ```yaml
     name: Azure Static Web Apps CI/CD
 
-    ```
     on:
-    push:
+      push:
         branches:
-        - main
-    pull_request:
+          - main
+      pull_request:
         types: [opened, synchronize, reopened, closed]
         branches:
-        - main
+          - main
 
     jobs:
-    build_and_deploy_job:
+      build_and_deploy_job:
         runs-on: ubuntu-latest
         name: Build and Deploy Job
         steps:
-        - uses: actions/checkout@v2
-        - name: Build And Deploy
+          - uses: actions/checkout@v7
+          - name: Build And Deploy
             id: builddeploy
             uses: Azure/static-web-apps-deploy@v1
             with:
-            azure_static_web_apps_api_token: ${{ secrets.AZURE_STATIC_WEB_APPS_API_TOKEN }}
-            repo_token: ${{ secrets.GITHUB_TOKEN }}
-            action: "upload"
-            app_location: "quiz-app" # App source code path
-            api_location: ""API source code path optional
-            output_location: "dist" #Built app content directory - optional
+              azure_static_web_apps_api_token: ${{ secrets.AZURE_STATIC_WEB_APPS_API_TOKEN }}
+              repo_token: ${{ secrets.GITHUB_TOKEN }}
+              action: "upload"
+              app_location: "quiz-app" # App source code path
+              api_location: "" # API source code path - optional
+              output_location: "dist" # Built app content directory - optional
     ```
 
     </details>
 
-- پس از استقرار: پس از تکمیل استقرار، روی 'Go to Deployment' کلیک کنید سپس 'View app in browser' را بزنید.
+- پس از استقرار: پس از تکمیل استقرار، روی «Go to Deployment» و سپس «View app in browser» کلیک کنید.
 
-پس از اجرای موفقیت‌آمیز GitHub Action (workflow)، صفحه زنده را تازه‌سازی کنید تا اپلیکیشن خود را مشاهده کنید.
+پس از آنکه گردش‌کار (workflow) GitHub Action شما با موفقیت اجرا شد، صفحهٔ زنده را تازه‌سازی کنید تا برنامه‌تان را ببینید.
 
-**سلب مسئولیت**:  
-این سند با استفاده از سرویس ترجمه هوش مصنوعی [Co-op Translator](https://github.com/Azure/co-op-translator) ترجمه شده است. در حالی که ما تلاش می‌کنیم دقت را حفظ کنیم، لطفاً توجه داشته باشید که ترجمه‌های خودکار ممکن است حاوی خطاها یا نادرستی‌هایی باشند. سند اصلی به زبان اصلی آن باید به عنوان منبع معتبر در نظر گرفته شود. برای اطلاعات حساس، ترجمه حرفه‌ای انسانی توصیه می‌شود. ما هیچ مسئولیتی در قبال سوءتفاهم‌ها یا تفسیرهای نادرست ناشی از استفاده از این ترجمه نداریم.
+---
+
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**سلب مسئولیت**:
+این سند با استفاده از سرویس ترجمه هوش مصنوعی [Co-op Translator](https://github.com/Azure/co-op-translator) ترجمه شده است. در حالی که ما در تلاش برای دقت هستیم، لطفاً توجه داشته باشید که ترجمه‌های خودکار ممکن است شامل خطاها یا نادرستی‌هایی باشند. سند اصلی به زبان مادری خود باید به عنوان منبع معتبر در نظر گرفته شود. برای اطلاعات حیاتی، ترجمه حرفه‌ای انسانی توصیه می‌شود. ما در قبال هرگونه سوء تفاهم یا برداشت نادرست ناشی از استفاده از این ترجمه مسئولیتی نداریم.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

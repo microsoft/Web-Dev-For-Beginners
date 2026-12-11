@@ -1,55 +1,55 @@
 # 使用 VSCode.dev 创建简历网站
 
-通过构建一个专业的简历网站，展示您的技能和经验，以交互式、现代化的形式提升您的职业前景。想象一下，您不再发送传统的 PDF，而是向招聘人员提供一个时尚、响应式的网站，既展示您的资格，也体现您的网页开发能力。
+通过创建一个展示技能和经验的专业简历网站，以交互式、现代化的形式提升职业前景。与其发送传统的 PDF，不如为招聘人员提供一个简洁、响应式的网站，同时展示你的资历和 Web 开发能力。
 
-此动手作业让您将所有 VSCode.dev 技能付诸实践，同时创建一个对您的职业生涯真正有用的东西。您将体验完整的网页开发工作流程——从仓库创建到部署——全部在浏览器内完成。
+这项实践作业将让你运用所有 VSCode.dev 技能，同时创建一个对职业发展真正有用的作品。你将在浏览器中体验完整的 Web 开发工作流程——从创建代码库到部署。
 
-完成本项目后，您将拥有一个专业的线上形象，能够轻松与潜在雇主分享，随着技能提升不断更新，并可根据个人品牌定制。这正是展示实际网页开发技能的实用项目。
+完成此项目后，你将拥有一个专业的线上形象，可以轻松分享给潜在雇主，随着技能增长而更新，也可以根据个人品牌进行定制。这正是能够展示实际 Web 开发技能的实用项目。
 
 ## 学习目标
 
-完成此作业后，您将能够：
+完成此作业后，你将能够：
 
-- **使用 VSCode.dev** 创建并管理完整的网页开发项目
-- **使用语义 HTML 元素** 构建专业网站结构
-- **利用现代 CSS 技术** 设计响应式布局
-- **使用基础网页技术** 实现交互功能
-- **部署** 可通过共享链接访问的实时网站
-- **展示** 开发过程中的版本控制最佳实践
+- <strong>创建</strong> 并使用 VSCode.dev 管理完整的 Web 开发项目
+- <strong>构建</strong> 使用语义化 HTML 元素搭建专业网站
+- <strong>设计</strong> 使用现代 CSS 技术创建响应式布局
+- <strong>实现</strong> 使用基础 Web 技术构建交互功能
+- <strong>部署</strong> 可通过可分享 URL 访问的在线网站
+- <strong>展示</strong> 在整个开发过程中践行版本控制最佳实践
 
-## 前提条件
+## 先决条件
 
-开始本作业之前，请确保您具备：
+开始此作业前，请确保你已具备：
 
-- 一个 GitHub 账号（如需请前往 [github.com](https://github.com/) 创建）
-- 已完成 VSCode.dev 课程中关于界面导航和基本操作的学习
-- 对 HTML 结构和 CSS 样式概念有基本理解
+- 一个 GitHub 账号 (如有需要，可在 [github.com](https://github.com/) 创建账号)
+- 已完成 VSCode.dev 课程，了解界面导航和基本操作
+- 了解 HTML 结构和 CSS 样式的基本概念
 
-## 项目设置与仓库创建
+## 项目设置与代码库创建
 
-让我们从搭建项目基础开始。此过程模拟实际开发流程，项目起步即有合适的仓库初始化和结构规划。
+首先设置项目基础。这个过程与现实世界的开发工作流程相似：项目从正确初始化代码库和规划结构开始。
 
-### 第 1 步：创建您的 GitHub 仓库
+### 步骤 1：创建 GitHub 代码库
 
-设置专用仓库，确保项目自始至终有良好组织和版本控制。
+设置专用代码库可确保从一开始就妥善组织项目并进行版本控制。
 
-1. **访问** [GitHub.com](https://github.com) 并登录您的账号
-2. **点击** 右上角绿色的“New”按钮或“+”图标
-3. **为仓库命名** 为 `my-resume`（或选择个性化名称如 `john-smith-resume`）
-4. **填写** 简短描述：“使用 HTML 和 CSS 构建的专业简历网站”
-5. **选择** “Public”，使您的简历对潜在雇主可见
-6. **勾选** “Add a README file” 以创建初始项目描述
-7. **点击** “Create repository” 完成设置
+1. <strong>前往</strong> 并 [GitHub.com](https://github.com) 登录你的账号
+2. <strong>点击</strong> 绿色的“New”按钮或右上角的“+”图标
+3. <strong>为你的代码库</strong> 命名 `my-resume` (，也可以选择一个个性化名称，例如 `john-smith-resume`)
+4. <strong>添加</strong> 简短描述：“使用 HTML 和 CSS 构建的专业简历网站”
+5. <strong>选择</strong> “Public”，让潜在雇主能够访问你的简历
+6. <strong>勾选</strong> “Add a README file”，创建初始项目说明
+7. <strong>点击</strong> “Create repository”完成设置
 
-> 💡 **仓库命名建议**：使用描述性、专业的名称，明确表明项目用途，有助于与雇主分享或作品集展示。
+> 💡 <strong>代码库命名提示</strong>: 使用能够清楚说明项目用途的描述性专业名称。与雇主分享或进行作品集评审时，这会很有帮助。
 
-### 第 2 步：初始化项目结构
+### 步骤 2：初始化项目结构
 
-由于 VSCode.dev 需要至少一个文件才能打开仓库，我们将在 GitHub 上直接创建主 HTML 文件，然后切换到网页编辑器。
+VSCode.dev 至少需要一个文件才能打开代码库，因此我们会先直接在 GitHub 上创建主 HTML 文件，然后再切换到 Web 编辑器。
 
-1. **点击** “creating a new file” 链接
-2. **输入** 文件名为 `index.html`
-3. **添加** 以下初始 HTML 结构：
+1. <strong>点击</strong> 新代码库中的“creating a new file”链接
+2. <strong>输入</strong> `index.html` 作为文件名
+3. <strong>添加</strong> 以下初始 HTML 结构：
 
 ```html
 <!DOCTYPE html>
@@ -66,50 +66,50 @@
 </html>
 ```
 
-
-4. **填写** 提交信息：“Add initial HTML structure”
-5. **点击** “Commit new file” 保存更改
+4. <strong>填写</strong> 提交说明：“Add initial HTML structure”
+5. <strong>点击</strong> “Commit new file”保存更改
 
 ![在 GitHub 上创建初始文件](../../../../translated_images/zh-CN/new-file-github.com.c886796d800e8056.webp)
 
-**此初始设置功效：**
-- **建立** 合适的 HTML5 文档结构及语义元素
-- **包含** 适用于响应式设计的视口元标签
-- **设置** 浏览器标签页上显示的描述性页面标题
-- **搭建** 专业内容组织的基础
+**以下是此初始设置的作用:**
+- <strong>建立</strong> 包含语义化元素的规范 HTML5 文档结构
+- <strong>包含</strong> 用于兼容响应式设计的 viewport 元标签
+- <strong>设置</strong> 会显示在浏览器标签页中的描述性页面标题
+- <strong>创建</strong> 专业内容组织的基础
+
 
 ## 在 VSCode.dev 中工作
 
-有了仓库基础后，让我们切换到 VSCode.dev 进行主要开发工作。这个基于网页的编辑器提供了专业网页开发所需的所有工具。
+现在代码库基础已经建立，让我们切换到 VSCode.dev 进行主要开发工作。这个基于 Web 的编辑器提供了专业 Web 开发所需的所有工具。
 
-### 第 3 步：在 VSCode.dev 中打开项目
+### 步骤 3：在 VSCode.dev 中打开项目
 
-1. **在新标签页中访问** [vscode.dev](https://vscode.dev)
-2. **点击** 欢迎屏幕上的“Open Remote Repository”
-3. **复制** 您在 GitHub 上仓库的 URL 并粘贴到输入框中
+1. <strong>前往</strong> 并打开 [vscode.dev](https://vscode.dev) 在新的浏览器标签页中
+2. <strong>点击</strong> 欢迎界面上的“Open Remote Repository”
+3. <strong>复制</strong> GitHub 上的代码库 URL，并粘贴到输入框中
 
-   格式示例：`https://github.com/your-username/my-resume`
+   格式： `https://github.com/your-username/my-resume`
    
-   *将 `your-username` 替换为您的实际 GitHub 用户名*
+   *将 `your-username` 替换为你实际的 GitHub 用户名*
 
-4. **按回车键** 加载项目
+4. <strong>按</strong> Enter 加载项目
 
-✅ **成功标志**：您将在资源管理器侧边栏看到项目文件，并可在主编辑区打开 `index.html` 进行编辑。
+✅ <strong>成功标志</strong>: 你应该能在资源管理器侧边栏中看到项目文件，并且 `index.html` 可在主编辑器区域中进行编辑。
 
-![VSCode.dev 中的项目加载界面](../../../../translated_images/zh-CN/project-on-vscode.dev.e79815a9a95ee7fe.webp)
+![已在 VSCode.dev 中加载项目](../../../../translated_images/zh-CN/project-on-vscode.dev.e79815a9a95ee7fe.webp)
 
-**界面包含内容：**
-- **资源管理器侧边栏**：显示仓库文件及目录结构
-- **编辑区**：展示选中文件内容供编辑
-- **活动栏**：访问版本控制、扩展等功能
-- **状态栏**：显示连接状态和当前分支信息
+**界面中将显示以下内容:**
+- <strong>资源管理器侧边栏</strong>: <strong>显示</strong> 你的代码库文件和文件夹结构
+- <strong>编辑器区域</strong>: <strong>显示</strong> 所选文件的内容，供你编辑
+- <strong>活动栏</strong>: <strong>提供</strong> 对源代码管理和扩展等功能的访问
+- <strong>状态栏</strong>: <strong>显示</strong> 连接状态和当前分支信息
 
-### 第 4 步：构建简历内容
+### 步骤 4：编写简历内容
 
-用完整的简历结构替换 `index.html` 中的占位内容。此 HTML 构成您资格专业展现的基础。
+替换 `index.html` 中的占位内容，构建完整的简历结构。这份 HTML 为专业展示你的资历奠定基础。
 
 <details>
-<summary><b>完整 HTML 简历结构</b></summary>
+<summary><b>完整的 HTML 简历结构</b></summary>
 
 ```html
 <!DOCTYPE html>
@@ -118,7 +118,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link href="style.css" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@7.3.1/css/all.min.css" integrity="sha512-QeR2VH+lsBE5LSAe1Q5EnTBbe7XTBubt8dG93Y7gidSgdMCr8nVqKcfKAMyN96SV8KDbZVTDXChatu5G2KQGzg==" crossorigin="anonymous" referrerpolicy="no-referrer">
     <title>Your Name - Professional Resume</title>
 </head>
 <body>
@@ -210,23 +210,23 @@
 ```
 </details>
 
-**定制指南：**
-- **将所有占位文本替换** 为您的真实信息
-- **根据经验和职业重点** 调整各版块
-- **按需添加或删除** 部分（如证书、志愿活动、语言能力）
-- **包含** 指向您的实际简历资料和项目的链接
+**自定义指南:**
+- <strong>替换</strong> 所有占位文本，填入你的实际信息
+- <strong>根据</strong> 你的经验水平和职业方向调整各个部分
+- <strong>按需</strong> 添加或删除部分 (例如：认证、志愿者经历、语言)
+- <strong>添加</strong> 指向你真实个人资料和项目的链接
 
-### 第 5 步：创建辅助文件
+### 步骤 5：创建辅助文件
 
-专业网站需要有条理的文件结构。创建 CSS 样式文件和配置文件，实现完整项目。
+专业网站需要井然有序的文件结构。请创建完整项目所需的 CSS 样式表和配置文件。
 
-1. **在资源管理器侧边栏** 将鼠标悬浮于项目文件夹名称上
-2. **点击** 出现的“新建文件”图标 (📄+)
-3. **依次创建** 以下文件：
-   - `style.css`（用于样式及布局）
-   - `codeswing.json`（预览扩展配置文件）
+1. <strong>将鼠标悬停</strong> 在资源管理器侧边栏中的项目文件夹名称上
+2. <strong>点击</strong> “New File”图标 (📄+) 该图标随即出现
+3. <strong>逐个创建</strong> 以下文件：
+   - `style.css` (用于样式和布局)
+   - `codeswing.json` (用于预览扩展配置)
 
-**创建 CSS 文件（`style.css`）：**
+**创建 CSS 文件 (`style.css`):**
 
 <details>
 <summary><b>专业 CSS 样式</b></summary>
@@ -402,7 +402,7 @@ li:before {
 ```
 </details>
 
-**创建配置文件（`codeswing.json`）：**
+**创建配置文件 (`codeswing.json`):**
 
 ```json
 {
@@ -411,175 +411,173 @@ li:before {
 }
 ```
 
+**了解 CSS 特性:**
+- <strong>使用</strong> CSS Grid 构建响应式、专业的布局结构
+- <strong>实现</strong> 带渐变页眉的现代配色方案
+- <strong>包含</strong> 悬停效果和平滑过渡，增强交互性
+- <strong>提供</strong> 适用于所有设备尺寸的响应式设计
+- <strong>添加</strong> 适合打印的样式，以便生成 PDF
 
-**CSS 功能解析：**
-- **使用** CSS Grid 实现响应式、专业布局结构
-- **采用** 渐变头部等现代配色方案
-- **加入** 悬停效果和平滑过渡增强交互性
-- **提供** 适用于各种设备尺寸的响应式设计
-- **支持** 打印友好样式，便于生成 PDF
 
-### 第 6 步：安装和配置扩展
+### 步骤 6：安装和配置扩展
 
-扩展提升开发体验，提供实时预览和改进工作流的工具。CodeSwing 扩展对网页开发尤为有用。
+扩展可提供实时预览功能和改进工作流程的工具，从而提升开发体验。CodeSwing 扩展对 Web 开发项目尤其有用。
 
-**安装 CodeSwing 扩展：**
+**安装 CodeSwing 扩展:**
 
-1. **点击** 活动栏的扩展图标 (🧩)
-2. **在市场搜索框** 输入“CodeSwing”
-3. **在搜索结果中** 选中 CodeSwing 扩展
-4. **点击** 蓝色“安装”按钮
+1. <strong>点击</strong> 扩展图标 (🧩) 它位于活动栏中
+2. <strong>搜索</strong> 在扩展市场搜索框中搜索“CodeSwing”
+3. <strong>选择</strong> 搜索结果中的 CodeSwing 扩展
+4. <strong>点击</strong> 蓝色的“Install”按钮
 
 ![安装 CodeSwing 扩展](../../../../8-code-editor/images/install-extension.gif)
 
-**CodeSwing 提供的功能：**
-- **允许** 编辑网页时实时预览
-- **无需手动刷新** 实时展示更改
-- **支持** HTML、CSS 和 JavaScript 等多种文件类型
-- **提供** 集成开发环境体验
+**CodeSwing 的功能:**
+- <strong>启用</strong> 编辑时实时预览网站
+- <strong>实时显示</strong> 更改，无需手动刷新
+- <strong>支持</strong> 多种文件类型，包括 HTML、CSS 和 JavaScript
+- <strong>提供</strong> 集成式开发环境体验
 
-**安装后即时效果：**
-安装完成后，编辑器内会显示简历网站的实时预览，方便您边编辑边查看网站实际效果。
+**安装后即可看到效果:**
+安装 CodeSwing 后，编辑器中会显示简历网站的实时预览。这样你就可以在修改时准确查看网站的呈现效果。
 
-![CodeSwing 扩展实时预览](../../../../translated_images/zh-CN/after-codeswing-extension-pb.0ebddddcf73b5509.webp)
+![显示实时预览的 CodeSwing 扩展](../../../../translated_images/zh-CN/after-codeswing-extension-pb.0ebddddcf73b5509.webp)
 
-**增强界面解析：**
-- **分屏视图**：左侧显示代码，右侧实时预览
-- **实时更新**：敲击代码立即反映更改
-- **交互式预览**：允许测试链接和交互行为
-- **移动端模拟**：支持响应式设计测试
+**了解增强后的界面:**
+- <strong>分屏视图</strong>: <strong>显示</strong> 一侧的代码和另一侧的实时预览
+- <strong>实时更新</strong>: <strong>会反映</strong> 你输入内容时所做的更改
+- <strong>交互式预览</strong>: <strong>允许</strong> 你测试链接和交互功能
+- <strong>移动设备模拟</strong>: <strong>提供</strong> 响应式设计测试功能
 
-### 第 7 步：版本控制与发布
+### 步骤 7：版本控制与发布
 
-简历网站完成后，使用 Git 保存工作并上线。
+现在简历网站已经完成，使用 Git 保存作品并将其发布到网上。
 
-**提交更改：**
+**提交更改:**
 
-1. **点击** 活动栏中的版本控制图标 (🌿)
-2. **在“Changes”区** 查看所有新建和更改文件
-3. **点击** 每个文件旁的“+”图标进行暂存
-4. **填写** 描述性提交信息，如：
-   - “添加完整响应式简历网站”
-   - “实现专业样式与内容结构”
-5. **点击** 勾号(✓)提交并推送改动
+1. <strong>点击</strong> 源代码管理图标 (🌿) 它位于活动栏中
+2. <strong>检查</strong> “Changes”部分中你创建和修改的所有文件
+3. <strong>暂存</strong> 点击每个文件旁边的“+”图标，将更改暂存
+4. <strong>填写</strong> 描述性提交说明，例如：
+   - “Add complete resume website with responsive design”
+   - “Implement professional styling and content structure”
+5. <strong>点击</strong> 勾选标记 (✓) 以提交并推送更改
 
-**有效提交信息示例：**
-- “添加专业简历内容及样式”
-- “实现移动设备兼容的响应式设计”
-- “更新联系方式和项目链接”
+**有效的提交说明示例:**
+- “Add professional resume content and styling”
+- “Implement responsive design for mobile compatibility”
+- “Update contact information and project links”
 
-> 💡 **职业建议**：规范的提交信息有助于跟踪项目演变，展现细致认真，是雇主看重的品质。
+> 💡 <strong>专业提示</strong>: 良好的提交说明有助于追踪项目的发展过程，也能展现雇主看重的细致态度。
 
-**访问已发布网站：**
-提交完成后，您可通过左上角汉堡菜单 (☰) 返回 GitHub 仓库。您的简历网站已进入版本管理，随时可部署或分享。
+**访问已发布的网站:**
+提交后，你可以使用汉堡菜单返回 GitHub 代码库 (☰) 它位于左上角。现在，你的简历网站已纳入版本控制，可进行部署或分享。
 
 ## 成果与后续步骤
 
-**恭喜！🎉** 您已成功使用 VSCode.dev 创建了专业简历网站。您的项目展示了：
+**恭喜! 🎉** 你已成功使用 VSCode.dev 创建专业简历网站。你的项目展示了以下能力：
+**展示的技术技能:**
+- <strong>代码库管理</strong>: 创建并组织完整的项目结构
+- **Web 开发**: 使用现代 HTML5 和 CSS3 构建响应式网站
+- <strong>版本控制</strong>: 采用规范的 Git 工作流程并编写有意义的提交说明
+- <strong>工具熟练度</strong>: 有效使用 VSCode.dev 界面和扩展系统
 
-**技术技能体现：**
-- **仓库管理**：创建并组织完整项目结构
-- **网页开发**：用现代 HTML5 和 CSS3 构建响应式网站
-- **版本控制**：结合有意义的提交实现 Git 工作流
-- **工具熟练度**：高效使用 VSCode.dev 界面及扩展系统
-
-**职业成效达成：**
-- **线上形象**：可分享链接，展示您的资历
-- **现代形式**：互动式替代传统 PDF 简历
-- **技能展示**：切实证明您的网页开发能力
-- **轻松更新**：可持续完善和自定义的基础
+**取得的专业成果:**
+- <strong>线上形象</strong>: 可分享的 URL，展示你的资历
+- <strong>现代形式</strong>: 传统 PDF 简历的交互式替代方案
+- <strong>可展示的技能</strong>: 证明你具备 Web 开发能力的具体成果
+- <strong>轻松更新</strong>: 可持续改进和自定义的基础
 
 ### 部署选项
 
-为让雇主访问您的简历，考虑这些托管方案：
+要让雇主访问你的简历，可以考虑以下托管选项：
 
-**GitHub Pages (推荐)：**
-1. 进入 GitHub 仓库的 Settings
-2. 滚动至 "Pages" 区域
-3. 选择“从分支部署”，选“main”
-4. 访问网址为 `https://your-username.github.io/my-resume`
+**GitHub Pages (推荐):**
+1. 前往 GitHub 上代码库的 Settings
+2. 向下滚动到“Pages”部分
+3. 选择“Deploy from a branch”，然后选择“main”
+4. 你的网站将可通过以下地址访问 `https://your-username.github.io/my-resume`
 
-**其他平台：**
-- **Netlify**：自动部署，支持自定义域名
-- **Vercel**：快速部署，现代托管功能
-- **GitHub Codespaces**：带内置预览的开发环境
+**其他平台:**
+- **Netlify**: 支持自定义域名的自动部署
+- **Vercel**: 提供现代托管功能的快速部署
+- **GitHub Codespaces**: 内置预览功能的开发环境
 
-### 增强建议
+### 改进建议
 
-继续提升技能，添加以下功能：
+添加以下功能，继续提升技能：
 
-**技术改进：**
-- **JavaScript 交互**：添加平滑滚动或互动元素
-- **暗/亮主题切换**：实现主题切换功能及平滑过渡
-- **联系表单**：支持潜在雇主直接联系
-- **SEO 优化**：加入元标签和结构化数据提升搜索可见度
+**技术改进:**
+- **JavaScript 交互功能**: 添加平滑滚动或交互元素
+- <strong>深色模式切换</strong>: 实现主题切换，满足用户偏好
+- <strong>联系表单</strong>: 让潜在雇主能够直接联系你
+- **SEO 优化**: 添加元标签和结构化数据，提高搜索可见度
 
-**内容升级：**
-- **项目作品集**：链接 GitHub 仓库和实时演示
-- **技能可视化**：制作进度条或技能评分系统
-- **推荐信部分**：展示同事或导师推荐
-- **博客集成**：添加博客，记录学习历程
+**内容增强:**
+- <strong>项目作品集</strong>: 链接到 GitHub 代码库和在线演示
+- <strong>技能可视化</strong>: 创建进度条或技能评级系统
+- <strong>推荐评价部分</strong>: 添加同事或导师的推荐评价
+- <strong>博客集成</strong>: 添加博客部分，展示你的学习历程
 
 ## GitHub Copilot Agent 挑战 🚀
 
 使用 Agent 模式完成以下挑战：
 
-**描述：** 通过高级功能增强您的简历网站，展示专业网页开发能力和现代设计理念。
+**描述:** 通过高级功能增强简历网站，展示专业 Web 开发能力和现代设计原则。
 
-**提示：** 在现有简历网站基础上，实现：
-
-1. 添加暗/亮主题切换，支持平滑过渡
-2. 创建带动画进度条的互动技能模块
+**提示词:** 基于现有的简历网站，实现以下高级功能：
+1. 添加深色和/浅色主题切换，并加入平滑过渡效果
+2. 创建带动画进度条的交互式技能部分
 3. 实现带表单验证的联系表单
-4. 添加带悬停效果和模态弹窗的项目作品集
-5. 包含至少 3 篇有关学习历程的博客文章
-6. 进行 SEO 优化，包含正确的元标签、结构化数据及性能优化
-7. 使用 GitHub Pages 或 Netlify 部署增强版网站
-8. 在 README.md 中使用截图记录所有新功能
+4. 添加带悬停效果和模态弹窗的项目作品集部分
+5. 添加博客部分，至少包含 3 篇关于学习历程的示例文章
+6. 通过恰当的元标签、结构化数据和性能优化提升 SEO
+7. 使用 GitHub Pages 或 Netlify 部署增强后的网站
+8. 在 README.md 中记录所有新功能并附上截图
 
-您增强的网站应展示现代网页开发实践精通，包括响应式设计、JavaScript 交互和专业部署流程。
+增强后的网站应展示你对现代 Web 开发实践的熟练掌握，包括响应式设计、JavaScript 交互功能和专业部署工作流程。
 
-## 挑战扩展
+## 拓展挑战
 
-准备好进一步提升技能？尝试这些高级挑战：
+准备好进一步提升技能了吗？试试以下高级挑战：
 
-**📱 移动优先重构：** 使用 CSS Grid 和 Flexbox 完全重建网站，采用移动优先策略
+**📱 移动优先重设计:** 使用 CSS Grid 和 Flexbox，完全按照移动优先的方法重新构建网站
 
-**🔍 SEO 优化：** 实现全面 SEO，包括元标签、结构化数据和性能优化
+**🔍 SEO 优化:** 实施全面的 SEO，包括元标签、结构化数据和性能优化
 
-**🌐 多语言支持：** 添加国际化功能支持多语言
+**🌐 多语言支持:** 添加国际化功能以支持多种语言
 
-**📊 分析集成：** 集成 Google Analytics，用于跟踪访客参与度并优化内容
+**📊 分析集成:** 添加 Google Analytics，追踪访客互动并优化内容
 
-**🚀 性能优化：** 在所有分类中达到完美 Lighthouse 分数
+**🚀 性能优化:** 在所有类别中达到完美的 Lighthouse 评分
 
-## 复习与自学
+## 复习与自主学习
 
-拓展知识，参考以下资源：
+通过以下资源拓展知识：
 
-**高级 VSCode.dev 功能：**
-- [VSCode.dev 文档](https://code.visualstudio.com/docs/editor/vscode-web?WT.mc_id=academic-0000-alfredodeza) - 网页编辑全指南
-- [GitHub Codespaces](https://docs.github.com/en/codespaces) - 云开发环境
+**VSCode.dev 高级功能:**
+- [VSCode.dev 文档](https://code.visualstudio.com/docs/editor/vscode-web?WT.mc_id=academic-0000-alfredodeza) - Web 编辑完整指南
+- [GitHub Codespaces](https://docs.github.com/en/codespaces) - 云端开发环境
 
-**网页开发最佳实践：**
-- **响应式设计**：深入学习 CSS Grid 和 Flexbox 用于现代布局
-- **无障碍性**：学习符合WCAG指南的包容性网页设计  
-- **性能**：探索如Lighthouse等优化工具  
-- **SEO**：了解搜索引擎优化基础  
+**Web 开发最佳实践:**
+- <strong>响应式设计</strong>: 学习使用 CSS Grid 和 Flexbox 构建现代布局
+- <strong>无障碍访问</strong>: 学习 WCAG 指南，打造包容性 Web 设计
+- <strong>性能</strong>: 了解 Lighthouse 等优化工具
+- **SEO**: 了解搜索引擎优化基础知识
 
-**职业发展：**  
-- **作品集建设**：创建更多项目以展示多样化技能  
-- **开源贡献**：参与现有项目以获得协作经验  
-- **社交网络**：在开发者社区分享你的简历网站以获得反馈  
-- **持续学习**：保持对网页开发趋势和技术的更新  
+**职业发展：**
+- <strong>作品集建设</strong>：创建更多项目，展示多样化的技能
+- <strong>开源项目</strong>：为现有项目做贡献，积累协作经验
+- <strong>拓展人脉</strong>：在开发者社区分享你的简历网站，征求反馈
+- <strong>持续学习</strong>：紧跟 Web 开发趋势和技术的发展
 
 ---
 
-**你的下一步：** 将你的简历网站分享给朋友、家人或导师，获取反馈。利用他们的建议不断迭代和改进你的设计。记住，这个项目不仅仅是简历——它展示了你作为网页开发者的成长！
+**下一步：** 将你的简历网站分享给朋友、家人或导师，征求反馈。根据他们的建议不断迭代并改进设计。请记住，这个项目不仅仅是一份简历——它还展示了你作为 Web 开发者的成长！
 
 ---
 
 <!-- CO-OP TRANSLATOR DISCLAIMER START -->
-**免责声明**：  
-本文件使用人工智能翻译服务 [Co-op Translator](https://github.com/Azure/co-op-translator) 进行翻译。虽然我们力求准确，但请注意，自动翻译可能包含错误或不准确之处。原始文档的母语版本应被视为权威来源。对于重要信息，建议进行专业人工翻译。对于因使用本翻译而引起的任何误解或误译，我们概不负责。
+**免责声明**：
+本文件由 AI 翻译服务 [Co-op Translator](https://github.com/Azure/co-op-translator) 翻译完成。尽管我们力求准确，但请注意，自动翻译可能包含错误或不准确之处。原始语言版文件应视为权威来源。对于重要信息，建议使用专业人工翻译。我们对因使用本翻译而产生的任何误解或误释不承担责任。
 <!-- CO-OP TRANSLATOR DISCLAIMER END -->

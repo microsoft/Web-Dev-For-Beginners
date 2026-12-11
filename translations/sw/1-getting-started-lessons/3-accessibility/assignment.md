@@ -1,132 +1,132 @@
-# Ukaguzi wa Kina wa Upatikanaji wa Tovuti
+# Ukaguzi Kamili wa Ufikiaji wa Tovuti
 
 ## Maelekezo
 
-Katika kazi hii, utafanya ukaguzi wa kitaalamu wa upatikanaji wa tovuti halisi, ukitumia kanuni na mbinu ulizojifunza. Uzoefu huu wa vitendo utakuza uelewa wako wa vikwazo vya upatikanaji na suluhisho zake.
+Katika kazi hii, utafanya ukaguzi wa kitaalamu wa ufikiaji wa tovuti halisi, ukitumia kanuni na mbinu ulizojifunza. Uzoefu huu wa vitendo utaongeza uelewa wako kuhusu vizuizi vya ufikiaji na suluhisho zake.
 
-Chagua tovuti ambayo inaonekana kuwa na changamoto za upatikanaji—hii itakupa fursa zaidi za kujifunza kuliko kuchambua tovuti ambayo tayari ni kamilifu. Wavuti nzuri za kuchagua ni zile za zamani, programu za wavuti zenye ugumu, au tovuti zilizo na maudhui mengi ya multimedia.
+Chagua tovuti inayoonekana kuwa na matatizo ya ufikiaji—hii itakupa fursa nyingi zaidi za kujifunza kuliko kuchanganua tovuti ambayo tayari haina dosari. Tovuti zinazofaa ni pamoja na tovuti za zamani, programu changamano za wavuti, au tovuti zenye maudhui mengi ya midia.
 
-### Awamu ya 1: Tathmini ya kimkakati ya mwongozo
+### Awamu ya 1: Tathmini ya kimkakati ya mikono
 
-Kabla ya kutumia zana za kiotomatiki, fanya tathmini ya kina ya mwongozo. Njia hii inayozingatia binadamu mara nyingi hufichua masuala ambayo zana haziwezi kugundua na husaidia kuelewa uzoefu halisi wa mtumiaji.
+Kabla ya kutumia zana za kiotomatiki, fanya tathmini kamili ya mikono. Mbinu hii inayomweka binadamu katikati mara nyingi hufichua matatizo ambayo zana hukosa na kukusaidia kuelewa uzoefu halisi wa mtumiaji.
 
 **🔍 Vigezo muhimu vya tathmini:**
 
 **Urambazaji na Muundo:**
-- Je, unaweza kuzunguka tovuti nzima kwa kutumia kibodi pekee (Tab, Shift+Tab, Enter, Space, funguo za mshale)?
-- Je, viashiria vya umakini vinaonekana wazi kwenye vipengele vyote vya mwingiliano?
-- Je, muundo wa vichwa (H1-H6) unaunda muhtasari wa maudhui wa kimantiki?
-- Je, kuna viungo vya kuruka kwenda kwenye maudhui kuu?
+- Je, unaweza kuvinjari tovuti nzima kwa kutumia kibodi pekee (Tab, Shift+Tab, Enter, Space, vitufe vya mishale)?
+- Je, viashirio vya kulenga vinaonekana wazi kwenye vipengele vyote shirikishi?
+- Je, muundo wa vichwa (H1-H6) unaunda muhtasari wa maudhui wenye mantiki?
+- Je, kuna viungo vya kuruka vinavyokupeleka moja kwa moja kwenye maudhui makuu?
 
-**Upatikanaji wa Kiona:**
-- Je, kuna utofauti wa rangi wa kutosha kwenye tovuti (angalau 4.5:1 kwa maandishi ya kawaida)?
+**Ufikiaji wa Kuona:**
+- Je, kuna utofauti wa kutosha wa rangi kwenye tovuti nzima (angalau 4.5:1 kwa maandishi ya kawaida)?
 - Je, tovuti inategemea rangi pekee kuwasilisha taarifa muhimu?
 - Je, picha zote zina maandishi mbadala yanayofaa?
-- Je, mpangilio unakaa sawa unapozoom hadi 200%?
+- Je, mpangilio unabaki kufanya kazi unapokuza hadi 200%?
 
 **Maudhui na Mawasiliano:**
-- Je, kuna "bonyeza hapa" au maandishi ya kiungo yasiyoeleweka?
-- Je, unaweza kuelewa maudhui na utendaji bila vihisishi vya kuona?
-- Je, sehemu za fomu zimewekwa alama na kuunganishwa ipasavyo?
-- Je, ujumbe wa makosa ni wazi na wa msaada?
+- Je, kuna maandishi ya viungo kama "bofya hapa" au yasiyoeleweka?
+- Je, unaweza kuelewa maudhui na utendaji bila vidokezo vya kuona?
+- Je, sehemu za fomu zimewekewa lebo na kuunganishwa katika vikundi ipasavyo?
+- Je, ujumbe wa hitilafu uko wazi na unasaidia?
 
-**Vipengele vya Mwingiliano:**
-- Je, vitufe vyote na vidhibiti vya fomu vinafanya kazi kwa kibodi pekee?
-- Je, mabadiliko ya maudhui ya nguvu yanatangazwa kwa wasomaji wa skrini?
-- Je, mazungumzo ya modali na vidhibiti tata vinafuata mifumo sahihi ya upatikanaji?
+**Vipengele Shirikishi:**
+- Je, vitufe na vidhibiti vyote vya fomu vinafanya kazi kwa kutumia kibodi pekee?
+- Je, mabadiliko ya maudhui yanayobadilika hutangazwa kwa visomaji vya skrini?
+- Je, visanduku vya mazungumzo vya modali na wijeti changamano hufuata mifumo sahihi ya ufikiaji?
 
-📝 **Andika matokeo yako** na mifano maalum, picha za skrini, na URL za kurasa. Eleza masuala na mambo yaliyofanywa vizuri.
+📝 **Andika matokeo yako** kwa mifano mahususi, picha za skrini na URL za kurasa. Rekodi matatizo na mambo yaliyotekelezwa vizuri.
 
-### Awamu ya 2: Upimaji wa kina wa kiotomatiki
+### Awamu ya 2: Upimaji kamili wa kiotomatiki
 
-Sasa thibitisha na panua matokeo yako ya mwongozo kwa kutumia zana za upimaji wa upatikanaji zinazotambulika katika sekta. Kila zana ina nguvu tofauti, kwa hivyo kutumia zana nyingi kunakupa uelewa kamili.
+Sasa thibitisha na kupanua matokeo ya tathmini yako ya mikono kwa kutumia zana za upimaji wa ufikiaji zinazotumika sana katika sekta. Kila zana ina uwezo tofauti, kwa hiyo kutumia zana nyingi kutakupa uhakiki kamili.
 
-**🛠️ Zana zinazohitajika:**
+**🛠️ Zana za upimaji zinazohitajika:**
 
-1. **Lighthouse Accessibility Audit** (iliyojengwa ndani ya Chrome/Edge DevTools)
+1. **Ukaguzi wa Ufikiaji wa Lighthouse** (umejumuishwa katika Chrome/Edge DevTools)
    - Fanya ukaguzi kwenye kurasa nyingi
-   - Zingatia vipimo maalum na mapendekezo
-   - Eleza alama yako ya upatikanaji na ukiukaji maalum
+   - Zingatia vipimo na mapendekezo mahususi
+   - Andika alama yako ya ufikiaji na ukiukaji mahususi
 
 2. **axe DevTools** (kiendelezi cha kivinjari - kiwango cha sekta)
-   - Kugundua masuala kwa undani zaidi kuliko Lighthouse
-   - Hutoa mifano maalum ya msimbo kwa marekebisho
-   - Inapima dhidi ya vigezo vya WCAG 2.1
+   - Hutambua matatizo kwa kina zaidi kuliko Lighthouse
+   - Hutoa mifano mahususi ya msimbo wa kurekebisha matatizo
+   - Hupima kwa kuzingatia vigezo vya WCAG 2.1
 
 3. **WAVE Web Accessibility Evaluator** (kiendelezi cha kivinjari)
-   - Uwakilishi wa kuona wa vipengele vya upatikanaji
-   - Inaonyesha makosa na vipengele vyema
-   - Nzuri kwa kuelewa muundo wa ukurasa
+   - Huonyesha vipengele vya ufikiaji kwa njia ya kuona
+   - Huangazia makosa na vipengele vyema
+   - Husaidia sana kuelewa muundo wa ukurasa
 
-4. **Vichambuzi vya Utofauti wa Rangi**
-   - WebAIM Contrast Checker kwa jozi maalum za rangi
-   - Viendelezi vya kivinjari kwa uchambuzi wa ukurasa mzima
-   - Jaribu dhidi ya viwango vya WCAG AA na AAA
+4. **Vichanganuzi vya Utofauti wa Rangi**
+   - WebAIM Contrast Checker kwa jozi mahususi za rangi
+   - Viendelezi vya kivinjari vya uchanganuzi wa ukurasa mzima
+   - Pima kwa kuzingatia viwango vya WCAG AA na AAA
 
-**🎧 Upimaji halisi wa teknolojia ya usaidizi:**
-- **Upimaji wa wasomaji wa skrini**: Tumia NVDA (Windows), VoiceOver (Mac), au TalkBack (Android)
-- **Urambazaji wa kibodi pekee**: Zima panya yako na zunguka tovuti nzima
-- **Upimaji wa zoom**: Jaribu utendaji kwa viwango vya zoom vya 200% na 400%
-- **Upimaji wa udhibiti wa sauti**: Ikiwa inapatikana, jaribu zana za urambazaji wa sauti
+**🎧 Upimaji kwa kutumia teknolojia saidizi halisi:**
+- **Upimaji wa kisomaji skrini**: Tumia NVDA (Windows), VoiceOver (Mac), au TalkBack (Android)
+- **Urambazaji kwa kibodi pekee**: Tenganisha kipanya chako na uvinjari tovuti nzima
+- **Upimaji wa ukuzaji**: Pima utendaji kwa viwango vya ukuzaji vya 200% na 400%
+- **Upimaji wa udhibiti wa sauti**: Ikiwa unapatikana, jaribu zana za urambazaji kwa sauti
 
 **📊 Panga matokeo yako** kwa kuunda lahajedwali kuu lenye:
-- Maelezo ya tatizo na eneo
-- Kiwango cha ukali (Kikubwa/Juu/Kati/Chini)
-- Vigezo vya mafanikio vya WCAG vilivyovunjwa
+- Maelezo ya tatizo na mahali lilipo
+- Kiwango cha ukali (Muhimu Sana/Juu/Wastani/Chini)
+- Vigezo vya mafanikio vya WCAG vilivyokiukwa
 - Zana iliyogundua tatizo
 - Picha za skrini na ushahidi
 
-### Awamu ya 3: Uwasilishaji wa matokeo ya kina
+### Awamu ya 3: Uandishi kamili wa matokeo
 
-Unda ripoti ya kitaalamu ya ukaguzi wa upatikanaji inayoonyesha uelewa wako wa masuala ya kiufundi na athari zake kwa binadamu.
+Andaa ripoti ya kitaalamu ya ukaguzi wa ufikiaji inayoonyesha uelewa wako wa matatizo ya kiufundi na athari zake kwa watu.
 
-**📋 Sehemu zinazohitajika kwenye ripoti:**
+**📋 Sehemu zinazohitajika za ripoti:**
 
 1. **Muhtasari wa Utendaji** (ukurasa 1)
    - URL ya tovuti na maelezo mafupi
-   - Kiwango cha jumla cha ukomavu wa upatikanaji
-   - Masuala 3 muhimu zaidi
+   - Kiwango cha jumla cha ukomavu wa ufikiaji
+   - Matatizo 3 makuu yenye ukali zaidi
    - Athari inayokadiriwa kwa watumiaji wenye ulemavu
 
-2. **Mbinu** (ukurasa ½)
-   - Njia ya upimaji na zana zilizotumika
-   - Kurasa zilizopimwa na mchanganyiko wa kifaa/kivinjari
-   - Viwango vilivyopimwa (WCAG 2.1 AA)
+2. **Mbinu** (½ ukurasa)
+   - Mbinu na zana zilizotumika kupima
+   - Kurasa zilizotathminiwa na michanganyiko ya vifaa/vivinjari
+   - Viwango vilivyotathminiwa (WCAG 2.1 AA)
 
 3. **Matokeo ya Kina** (kurasa 2-3)
-   - Masuala yaliyopangwa kulingana na kanuni za WCAG (Inayoonekana, Inayoweza Kufanya Kazi, Inayoeleweka, Imara)
-   - Jumuisha picha za skrini na mifano maalum
-   - Eleza vipengele vyema vya upatikanaji ulivyogundua
+   - Matatizo yaliyopangwa kwa kanuni za WCAG (Yanayotambulika, Yanayoweza Kuendeshwa, Yanayoeleweka, Imara)
+   - Jumuisha picha za skrini na mifano mahususi
+   - Rekodi vipengele vyema vya ufikiaji ulivyogundua
    - Linganisha na matokeo ya zana za kiotomatiki
 
-4. **Tathmini ya Athari kwa Mtumiaji** (ukurasa 1)
-   - Jinsi masuala yaliyotambuliwa yanavyoathiri watumiaji wenye ulemavu tofauti
-   - Matukio yanayoelezea uzoefu halisi wa mtumiaji
-   - Athari kwa biashara (hatari za kisheria, SEO, upanuzi wa msingi wa watumiaji)
+4. **Tathmini ya Athari kwa Watumiaji** (ukurasa 1)
+   - Jinsi matatizo yaliyotambuliwa yanavyoathiri watumiaji wenye ulemavu tofauti
+   - Matukio yanayoeleza uzoefu halisi wa watumiaji
+   - Athari za kibiashara (hatari za kisheria, SEO, upanuzi wa wigo wa watumiaji)
 
-**📸 Ukusanyaji wa Ushahidi:**
-- Picha za skrini za ukiukaji wa upatikanaji
-- Rekodi za skrini za mtiririko wa mtumiaji wenye matatizo
+**📸 Ukusanyaji wa ushahidi:**
+- Picha za skrini za ukiukaji wa ufikiaji
+- Rekodi za skrini za mtiririko wa matumizi wenye matatizo
 - Ripoti za zana (hifadhi kama PDF)
-- Mifano ya msimbo inayoonyesha masuala
+- Mifano ya msimbo inayoonyesha matatizo
 
-### Awamu ya 4: Mpango wa kitaalamu wa marekebisho
+### Awamu ya 4: Mpango wa kitaalamu wa urekebishaji
 
-Tengeneza mpango wa kimkakati, uliopangiliwa kwa kipaumbele wa kurekebisha masuala ya upatikanaji. Hii inaonyesha uwezo wako wa kufikiria kama msanidi wa wavuti wa kitaalamu anayeshughulikia vikwazo halisi vya biashara.
+Tengeneza mpango wa kimkakati, uliopangwa kwa vipaumbele, wa kurekebisha matatizo ya ufikiaji. Hii itaonyesha uwezo wako wa kufikiri kama mtengenezaji wa tovuti mtaalamu anayeshughulikia vikwazo halisi vya biashara.
 
-**🎯 Toa mapendekezo ya maboresho ya kina (masuala angalau 10):**
+**🎯 Toa mapendekezo ya kina ya maboresho (angalau matatizo 10):**
 
 **Kwa kila tatizo lililotambuliwa, toa:**
 
-- **Maelezo ya Tatizo**: Maelezo wazi ya tatizo na kwa nini ni tatizo
-- **Marejeleo ya WCAG**: Vigezo maalum vya mafanikio vilivyovunjwa (mfano, "2.4.4 Kusudi la Kiungo (Katika Muktadha) - Kiwango A")
-- **Athari kwa Mtumiaji**: Jinsi hili linavyoathiri watu wenye ulemavu tofauti
-- **Suluhisho**: Mabadiliko maalum ya msimbo, marekebisho ya muundo, au maboresho ya mchakato
-- **Kiwango cha Kipaumbele**: Kikubwa (kizuizi cha matumizi ya msingi) / Juu (kikwazo kikubwa) / Kati (tatizo la matumizi) / Chini (uimarishaji)
-- **Juhudi za Utekelezaji**: Makadirio ya muda/ugumu (Ushindi wa haraka / Juhudi ya wastani / Marekebisho makubwa)
-- **Uthibitisho wa Upimaji**: Jinsi ya kuthibitisha marekebisho yanavyofanya kazi
+- **Maelezo ya Tatizo**: Maelezo yaliyo wazi ya tatizo ni nini na kwa nini linasababisha matatizo
+- **Rejeleo la WCAG**: Vigezo mahususi vya mafanikio vilivyokiukwa (kwa mfano, "2.4.4 Madhumuni ya Kiungo (Katika Muktadha) - Kiwango A")
+- **Athari kwa Mtumiaji**: Jinsi tatizo hili linavyoathiri watu wenye ulemavu tofauti
+- **Suluhisho**: Mabadiliko mahususi ya msimbo, marekebisho ya muundo, au maboresho ya mchakato
+- **Kiwango cha Kipaumbele**: Muhimu Sana (huzuia matumizi ya msingi) / Juu (kikwazo kikubwa) / Wastani (tatizo la utumiaji) / Chini (boresho)
+- **Jitihada za Utekelezaji**: Makadirio ya muda/ugumu (Mafanikio ya haraka / Jitihada za wastani / Marekebisho makubwa ya usanifu)
+- **Uthibitishaji wa Upimaji**: Jinsi ya kuthibitisha kuwa marekebisho yanafanya kazi
 
-**Mfano wa maingizo ya maboresho:**
+**Mfano wa kipengele cha maboresho:**
 
 ```
 Issue: Generic "Read more" link text appears 8 times on homepage
@@ -138,91 +138,115 @@ Effort: Low (30 minutes to update content)
 Testing: Generate link list with screen reader - each link should be meaningful standalone
 ```
 
-**📈 Awamu za utekelezaji wa kimkakati:**
+**📈 Awamu za kimkakati za utekelezaji:**
 
-- **Awamu ya 1 (wiki 0-2)**: Masuala makubwa yanayozuia utendaji wa msingi
-- **Awamu ya 2 (mwezi 1-2)**: Maboresho ya kipaumbele cha juu kwa uzoefu bora wa mtumiaji
-- **Awamu ya 3 (miezi 3-6)**: Uimarishaji wa kipaumbele cha kati na maboresho ya mchakato
-- **Awamu ya 4 (Endelea)**: Ufuatiliaji wa mara kwa mara na uimarishaji
+- **Awamu ya 1 (wiki 0-2)**: Matatizo muhimu yanayozuia utendaji wa msingi
+- **Awamu ya 2 (miezi 1-2)**: Maboresho yenye kipaumbele cha juu kwa uzoefu bora wa mtumiaji
+- **Awamu ya 3 (miezi 3-6)**: Maboresho yenye kipaumbele cha wastani na uboreshaji wa michakato
+- **Awamu ya 4 (Inaendelea)**: Ufuatiliaji na maboresho endelevu
 
-## Rubric ya Tathmini
+## Rubriki ya Tathmini
 
-Ukaguzi wako wa upatikanaji utatathminiwa kwa usahihi wa kiufundi na uwasilishaji wa kitaalamu:
+Ukaguzi wako wa ufikiaji utatathminiwa kwa kuzingatia usahihi wa kiufundi na uwasilishaji wa kitaalamu:
 
-| Kigezo | Bora (90-100%) | Nzuri (80-89%) | Inaridhisha (70-79%) | Inahitaji Kuboresha (<70%) |
+| Vigezo | Bora Sana (90-100%) | Nzuri (80-89%) | Inaridhisha (70-79%) | Inahitaji Maboresho (<70%) |
 |----------|-------------------|---------------|---------------------|------------------------|
-| **Urefu wa Upimaji wa Mwongozo** | Tathmini ya kina inayofunika kanuni zote za POUR na uchunguzi wa kina na matukio ya mtumiaji | Ufunikaji mzuri wa maeneo mengi ya upatikanaji na matokeo wazi na uchambuzi wa athari kwa mtumiaji | Tathmini ya msingi inayofunika maeneo muhimu na uchunguzi wa kutosha | Upimaji mdogo na uchunguzi wa juujuu na uchambuzi mdogo wa athari kwa mtumiaji |
-| **Matumizi ya Zana na Uchambuzi** | Inatumia zana zote zinazohitajika kwa ufanisi, inalinganisha matokeo, inajumuisha ushahidi wazi, na kuchambua mapungufu ya zana | Inatumia zana nyingi na nyaraka nzuri, baadhi ya kulinganisha, na ushahidi wa kutosha | Inatumia zana zinazohitajika na nyaraka za msingi na ushahidi fulani | Matumizi madogo ya zana, nyaraka duni, au ushahidi unaokosekana |
-| **Utambuzi wa Masuala na Uainishaji** | Inatambua masuala 15+ maalum katika kanuni zote za WCAG, inauainisha kwa usahihi kwa ukali, inaonyesha uelewa wa kina | Inatambua masuala 10-14 katika kanuni nyingi za WCAG, uainishaji mzuri, inaonyesha uelewa mzuri | Inatambua masuala 7-9 na ufunikaji wa WCAG wa kutosha na uainishaji wa msingi | Inatambua masuala <7 na upeo mdogo au uainishaji duni |
-| **Ubora wa Suluhisho na Uwezekano** | Suluhisho 10+ za kina, zinazoweza kutekelezwa na marejeleo sahihi ya WCAG, ratiba za utekelezaji za kweli, na mbinu za uthibitisho | Suluhisho 8-9 zilizotengenezwa vizuri na marejeleo sahihi zaidi na maelezo mazuri ya utekelezaji | Suluhisho 6-7 za msingi na maelezo fulani na mbinu za kawaida za utekelezaji | Suluhisho <6 au maelezo yasiyotosha, utekelezaji usio wa kweli |
-| **Mawasiliano ya Kitaalamu** | Ripoti imepangwa vizuri, imeandikwa kwa uwazi, inajumuisha muhtasari wa utendaji, inatumia lugha sahihi ya kiufundi, na inafuata viwango vya nyaraka za biashara | Imeandaliwa vizuri na ubora mzuri wa uandishi, inajumuisha sehemu nyingi zinazohitajika, sauti inayofaa | Imeandaliwa kwa kutosha na uandishi unaokubalika, inajumuisha sehemu za msingi zinazohitajika | Mpangilio duni, uandishi usioeleweka, au sehemu muhimu zinazokosekana |
-| **Matumizi ya Ulimwengu Halisi** | Inaonyesha uelewa wa athari za biashara, masuala ya kisheria, utofauti wa watumiaji, na changamoto za utekelezaji wa vitendo | Inaonyesha uelewa mzuri wa matumizi ya vitendo na muktadha wa biashara fulani | Uelewa wa msingi wa matumizi ya ulimwengu halisi | Muunganisho mdogo na matumizi ya vitendo |
+| **Kina cha Upimaji wa Mikono** | Tathmini ya kina inayojumuisha kanuni zote za POUR, uchunguzi wa kina na hali za watumiaji | Inashughulikia vizuri maeneo mengi ya ufikiaji, ikiwa na matokeo yaliyo wazi na uchanganuzi fulani wa athari kwa watumiaji | Tathmini ya msingi inayoshughulikia maeneo muhimu na uchunguzi wa kutosha | Upimaji mdogo wenye uchunguzi wa juu juu na uzingatiaji mdogo wa athari kwa watumiaji |
+| **Matumizi na Uchambuzi wa Zana** | Hutumia zana zote zinazohitajika kwa ufanisi, hulinganisha matokeo, hujumuisha ushahidi ulio wazi na kuchanganua vikwazo vya zana | Hutumia zana nyingi kwa nyaraka nzuri, ulinganishaji fulani na ushahidi wa kutosha | Hutumia zana zinazohitajika ikiwa na nyaraka za msingi na ushahidi fulani | Matumizi machache ya zana, nyaraka duni au ushahidi unaokosekana |
+| **Utambuzi na Uainishaji wa Matatizo** | Hutambua matatizo mahususi 15+ katika kanuni zote za WCAG, huyapa viwango vya ukali kwa usahihi na kuonyesha uelewa wa kina | Hutambua matatizo 10-14 katika kanuni nyingi za WCAG, hufanya uainishaji mzuri na kuonyesha uelewa thabiti | Hutambua matatizo 7-9, hufunika WCAG kwa kiwango cha kutosha na kufanya uainishaji wa msingi | Hutambua matatizo <7, yenye wigo mdogo au uainishaji duni |
+| **Ubora na Uwezekano wa Suluhisho** | Suluhisho za kina 10+ zinazoweza kutekelezwa, zenye marejeleo sahihi ya WCAG, ratiba halisi za utekelezaji na mbinu za uthibitishaji | Suluhisho 8-9 yaliyobuniwa vizuri, marejeleo mengi yakiwa sahihi na maelezo mazuri ya utekelezaji | Suluhisho 6-7 za msingi zenye maelezo kiasi na mbinu zinazowezekana kwa ujumla | Suluhisho <6 au maelezo yasiyotosha, utekelezaji usiowezekana |
+| **Mawasiliano ya Kitaalamu** | Ripoti imepangwa vizuri sana, imeandikwa kwa uwazi, inajumuisha muhtasari wa utendaji, inatumia lugha ya kiufundi inayofaa na inafuata viwango vya nyaraka za biashara | Imeandaliwa vizuri na maandishi bora, inajumuisha sehemu nyingi zinazohitajika na ina toni inayofaa | Imepangwa vya kutosha, imeandikwa kwa kiwango kinachokubalika na inajumuisha sehemu za msingi zinazohitajika | Mpangilio duni, maandishi yasiyoeleweka au sehemu muhimu zinazokosekana |
+| **Matumizi katika Ulimwengu Halisi** | Huonyesha uelewa wa athari za biashara, masuala ya kisheria, utofauti wa watumiaji na changamoto za utekelezaji wa vitendo | Huonyesha uelewa mzuri wa matumizi ya vitendo pamoja na muktadha fulani wa biashara | Uelewa wa msingi wa matumizi katika ulimwengu halisi | Uhusiano mdogo na matumizi ya vitendo |
 
-## Chaguzi za Changamoto ya Juu
+## Chaguo za Changamoto za Juu
 
-**🚀 Kwa wanafunzi wanaotafuta changamoto ya ziada:**
+**🚀 Kwa wanafunzi wanaotaka changamoto zaidi:**
 
-- **Uchambuzi wa Kulinganisha**: Fanya ukaguzi wa tovuti 2-3 zinazoshindana na linganisha ukomavu wao wa upatikanaji
-- **Mtazamo wa Upatikanaji wa Simu**: Chunguza kwa kina masuala maalum ya upatikanaji wa simu kwa kutumia Android TalkBack au iOS VoiceOver
-- **Mtazamo wa Kimataifa**: Tafiti na tumia viwango vya upatikanaji kutoka nchi tofauti (EN 301 549, Section 508, ADA)
-- **Ukaguzi wa Taarifa ya Upatikanaji**: Tathmini taarifa ya upatikanaji ya tovuti (ikiwa ipo) dhidi ya matokeo yako
+- **Uchanganuzi Linganishi**: Kagua tovuti 2-3 zinazoshindana na ulinganishe ukomavu wao wa ufikiaji
+- **Kuzingatia Ufikiaji wa Simu**: Chunguza kwa kina matatizo ya ufikiaji mahususi kwa simu ukitumia Android TalkBack au iOS VoiceOver
+- **Mtazamo wa Kimataifa**: Chunguza na utumie viwango vya ufikiaji kutoka nchi tofauti (EN 301 549, Section 508, ADA)
+- **Mapitio ya Taarifa ya Ufikiaji**: Tathmini taarifa iliyopo ya ufikiaji ya tovuti (ikiwa ipo) kwa kuilinganisha na matokeo yako
 
-## Vitu vya Kuwasilisha
+## Kazi za Kuwasilisha
 
-Wasilisha ripoti ya kina ya ukaguzi wa upatikanaji inayoonyesha uchambuzi wa kitaalamu na mpango wa utekelezaji wa vitendo:
+Wasilisha ripoti kamili ya ukaguzi wa ufikiaji inayoonyesha uchanganuzi wa kitaalamu na mipango ya utekelezaji wa vitendo:
 
 **📄 Mahitaji ya Ripoti ya Mwisho:**
 
 1. **Muhtasari wa Utendaji** (ukurasa 1)
-   - Muhtasari wa tovuti na tathmini ya ukomavu wa upatikanaji
-   - Muhtasari wa matokeo muhimu na athari kwa biashara
+   - Muhtasari wa tovuti na tathmini ya ukomavu wa ufikiaji
+   - Muhtasari wa matokeo muhimu pamoja na athari za biashara
    - Hatua za kipaumbele zinazopendekezwa
 
-2. **Mbinu na Upeo** (ukurasa 1)
-   - Njia ya upimaji, zana zilizotumika, na vigezo vya tathmini
-   - Kurasa/sehemu zilizopimwa na mapungufu yoyote
-   - Mfumo wa kufuata viwango (WCAG 2.1 AA)
+2. **Mbinu na Wigo** (ukurasa 1)
+   - Mbinu ya upimaji, zana zilizotumika na vigezo vya tathmini
+   - Kurasa/sehemu zilizotathminiwa na vikwazo vyovyote
+   - Mfumo wa uzingatiaji wa viwango (WCAG 2.1 AA)
 
 3. **Ripoti ya Matokeo ya Kina** (kurasa 3-4)
-   - Uchunguzi wa upimaji wa mwongozo na matukio ya mtumiaji
-   - Matokeo ya zana za kiotomatiki na kulinganisha
-   - Masuala yaliyopangwa kulingana na kanuni za WCAG na ushahidi
-   - Vipengele vyema vya upatikanaji vilivyotambuliwa
+   - Uchunguzi wa upimaji wa mikono pamoja na hali za watumiaji
+   - Matokeo ya zana za kiotomatiki pamoja na ulinganishaji
+   - Matatizo yaliyopangwa kwa kanuni za WCAG pamoja na ushahidi
+   - Vipengele vyema vya ufikiaji vilivyotambuliwa
 
-4. **Mpango wa Marekebisho wa Kimkakati** (kurasa 3-4)
-   - Mapendekezo ya maboresho yaliyopewa kipaumbele (angalau 10)
-   - Ratiba ya utekelezaji na makadirio ya juhudi
-   - Vipimo vya mafanikio na mbinu za uthibitisho
-   - Mkakati wa muda mrefu wa matengenezo ya upatikanaji
+4. **Mpango wa Kimkakati wa Urekebishaji** (kurasa 3-4)
+   - Mapendekezo ya maboresho yaliyopangwa kwa kipaumbele (angalau 10)
+   - Ratiba ya utekelezaji pamoja na makadirio ya jitihada
+   - Vipimo vya mafanikio na mbinu za uthibitishaji
+   - Mkakati wa muda mrefu wa kudumisha ufikiaji
 
-5. **Ushahidi wa Msaada** (Viambatisho)
-   - Picha za skrini za ukiukaji wa upatikanaji na zana za upimaji
-   - Mifano ya msimbo inayoonyesha masuala na suluhisho
+5. **Ushahidi Saidizi** (Viambatisho)
+   - Picha za skrini za ukiukaji wa ufikiaji na zana za upimaji
+   - Mifano ya msimbo inayoonyesha matatizo na suluhisho
    - Ripoti za zana na muhtasari wa ukaguzi
-   - Maelezo au rekodi za upimaji wa wasomaji wa skrini
+   - Maelezo au rekodi za upimaji wa kisomaji skrini
 
 **📊 Mahitaji ya Muundo:**
 - **Muundo wa hati**: PDF (uwasilishaji wa kitaalamu)
-- **Idadi ya maneno**: 2,500-3,500 maneno (bila kujumuisha viambatisho na picha za skrini)
-- **Vipengele vya kuona**: Jumuisha picha za skrini, michoro, na mifano kote
-- **Marejeleo**: Rejelea miongozo ya WCAG na rasilimali za upatikanaji ipasavyo
+- **Idadi ya maneno**: maneno 2,500-3,500 (bila kujumuisha viambatisho na picha za skrini)
+- **Vipengele vya kuona**: Jumuisha picha za skrini, michoro na mifano katika ripoti nzima
+- **Marejeleo**: Rejelea miongozo ya WCAG na nyenzo za ufikiaji ipasavyo
 
-**💡 Vidokezo vya Ubora:**
-- Tumia muundo wa ripoti ya kitaalamu na vichwa na mitindo thabiti
-- Jumuisha jedwali la maudhui kwa urahisi wa urambazaji
-- Linganisha usahihi wa kiufundi na lugha wazi inayofaa kwa biashara
-- Onyesha uelewa wa utekelezaji wa kiufundi na athari kwa mtumiaji
+**💡 Vidokezo vya Ubora wa Juu:**
+- Tumia muundo wa kitaalamu wa ripoti wenye vichwa na mitindo inayolingana
+- Jumuisha jedwali la yaliyomo ili kurahisisha urambazaji
+- Sawazisha usahihi wa kiufundi na lugha iliyo wazi na inayofaa kwa biashara
+- Onyesha uelewa wa utekelezaji wa kiufundi na athari kwa watumiaji
 
 ## Matokeo ya Kujifunza
 
-Baada ya kukamilisha ukaguzi huu wa kina wa upatikanaji, utakuwa umeendeleza ujuzi muhimu wa kitaalamu:
+Baada ya kukamilisha ukaguzi huu kamili wa ufikiaji, utakuwa umepata stadi muhimu za kitaalamu:
 
 **🎯 Uwezo wa Kiufundi:**
-- **Ustadi wa Upimaji wa Upatikanaji**: Ujuzi wa mbinu za upimaji wa mwongozo na kiotomatiki zinazotambulika katika sekta
-- **Matumizi ya WCAG**: Uzoefu wa vitendo wa kutumia Miongozo ya Maudhui ya Wavuti kwa hali halisi
--
+- **Ustadi wa Upimaji wa Ufikiaji**: Uwezo wa kutumia mbinu za upimaji za mikono na kiotomatiki zinazotumika katika sekta
+- **Matumizi ya WCAG**: Uzoefu wa vitendo wa kutumia Miongozo ya Ufikiaji wa Maudhui ya Wavuti katika hali halisi
+- **Uelewa wa Teknolojia Saidizi**: Uzoefu wa vitendo wa kutumia visomaji vya skrini na urambazaji wa kibodi
+- **Uhusishaji wa Tatizo na Suluhisho**: Uwezo wa kutambua vizuizi vya ufikiaji na kubuni mikakati mahususi ya urekebishaji inayoweza kutekelezwa
+
+**💼 Stadi za Kitaalamu:**
+- **Mawasiliano ya Kiufundi**: Uzoefu wa kuandika ripoti za kitaalamu za ufikiaji kwa wadau mbalimbali
+- **Mipango ya Kimkakati**: Uwezo wa kupanga maboresho ya ufikiaji kwa kuzingatia athari kwa watumiaji na uwezekano wa utekelezaji
+- **Uhakikisho wa Ubora**: Uelewa wa upimaji wa ufikiaji kama sehemu ya mzunguko wa maisha ya uendelezaji
+- **Tathmini ya Hatari**: Uelewa wa athari za kisheria, kibiashara na kimaadili za uzingatiaji wa ufikiaji
+
+**🌍 Mtazamo wa Usanifu Jumuishi:**
+- **Uelewa wa Mtumiaji**: Uelewa wa kina wa mahitaji mbalimbali ya watumiaji na mwingiliano na teknolojia saidizi
+- **Kanuni za Usanifu wa Jumla**: Kutambua kuwa usanifu unaofikika huwanufaisha watumiaji wote, si wale wenye ulemavu pekee
+- **Uboreshaji Endelevu**: Mfumo wa tathmini na uboreshaji endelevu wa ufikiaji
+- **Stadi za Utetezi**: Kujiamini katika kukuza mbinu bora za ufikiaji katika miradi na timu za baadaye
+
+**🚀 Maandalizi ya Kazi:**
+Kazi hii inaakisi miradi halisi ya ushauri kuhusu ufikiaji, na kukupa uzoefu unaofaa kujumuishwa kwenye jalada la kazi yako na unaoonyesha:
+- Mbinu ya kimfumo ya kutatua matatizo
+- Kuzingatia maelezo ya kiufundi na athari za biashara
+- Mawasiliano yaliyo wazi ya dhana changamano za kiufundi
+- Uelewa wa wajibu wa kisheria na kimaadili katika uendelezaji wa wavuti
+
+Baada ya kukamilisha, utakuwa tayari kuchangia kwa maana katika mipango ya ufikiaji katika jukumu lolote la uendelezaji wa wavuti na kutetea mbinu za usanifu jumuishi katika taaluma yako yote.
 
 ---
 
-**Kanusho**:  
-Hati hii imetafsiriwa kwa kutumia huduma ya kutafsiri ya AI [Co-op Translator](https://github.com/Azure/co-op-translator). Ingawa tunajitahidi kwa usahihi, tafadhali fahamu kuwa tafsiri za kiotomatiki zinaweza kuwa na makosa au kutokuwa sahihi. Hati ya asili katika lugha yake ya awali inapaswa kuzingatiwa kama chanzo cha mamlaka. Kwa taarifa muhimu, tafsiri ya kitaalamu ya binadamu inapendekezwa. Hatutawajibika kwa kutoelewana au tafsiri zisizo sahihi zinazotokana na matumizi ya tafsiri hii.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Kionyozo**:
+Hati hii imetafsiriwa kwa kutumia huduma ya tafsiri ya AI [Co-op Translator](https://github.com/Azure/co-op-translator). Ingawa tunajitahidi kupata usahihi, tafadhali fahamu kwamba tafsiri za kiotomatiki zinaweza kuwa na makosa au upungufu wa usahihi. Hati ya asili katika lugha yake halisi inapaswa kuchukuliwa kama chanzo cha mamlaka. Kwa taarifa muhimu, tafsiri ya kitaalamu inayofanywa na binadamu inapendekezwa. Hatutojibu kwa kuelewa vibaya au tafsiri potofu zinazotokea kutokana na matumizi ya tafsiri hii.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

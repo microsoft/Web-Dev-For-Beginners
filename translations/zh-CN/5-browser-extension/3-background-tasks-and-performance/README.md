@@ -1,161 +1,164 @@
-# 浏览器扩展项目 第3部分：了解后台任务与性能
+# 浏览器扩展项目第 3 部分：了解后台任务和性能
 
 ```mermaid
 journey
-    title 你的性能优化之旅
-    section 基础
-      学习浏览器工具: 3: Student
-      理解性能分析: 4: Student
-      识别瓶颈: 4: Student
-    section 扩展功能
-      构建配色系统: 4: Student
-      创建后台任务: 5: Student
-      动态更新图标: 5: Student
-    section 优化
-      监控性能: 5: Student
-      调试问题: 4: Student
-      精细体验: 5: Student
+    title Your Performance Optimization Journey
+    section Foundation
+      Learn browser tools: 3: Student
+      Understand profiling: 4: Student
+      Identify bottlenecks: 4: Student
+    section Extension Features
+      Build color system: 4: Student
+      Create background tasks: 5: Student
+      Update icons dynamically: 5: Student
+    section Optimization
+      Monitor performance: 5: Student
+      Debug issues: 4: Student
+      Polish experience: 5: Student
 ```
-有没有想过为什么有些浏览器扩展感觉响应迅速而灵敏，而另一些则显得迟缓？秘诀就在幕后。在用户点击扩展界面时，后台有一系列进程静静管理数据获取、图标更新和系统资源。
 
-这是浏览器扩展系列的最后一课，我们将让你的碳足迹追踪器流畅运行。你将添加动态图标更新，并学习如何在性能问题出现前发现它们。这就像调校赛车——小优化能大幅提升整体运行表现。
+有没有想过，为什么有些浏览器扩展用起来敏捷流畅，而另一些却显得迟钝？秘密就在于幕后发生的事情。当用户在扩展界面中点击操作时，后台还有一整套流程在悄悄管理数据获取、图标更新和系统资源。
 
-完成后，你将拥有一个打磨完善的扩展，并理解区分优秀及卓越 web 应用的性能原则。让我们探索浏览器优化的世界吧。
+这是浏览器扩展系列的最后一课，我们要让你的碳足迹跟踪器运行得更流畅。你将添加动态更新图标的功能，并学习如何在性能问题演变成麻烦之前发现它们。这就像调校赛车——小小的优化也能极大改善整体运行效果。
+
+完成后，你将拥有一个精致完善的扩展，并了解区分优秀 Web 应用和卓越 Web 应用的性能原则。让我们一起深入了解浏览器优化。
 
 ## 课前测验
 
 [课前测验](https://ff-quizzes.netlify.app/web/quiz/27)
 
-### 介绍
+### 简介
 
-在之前的课程中，你已搭建了表单，连接 API，并处理异步数据获取。你的扩展已初具雏形。
+在之前的课程中，你构建了一个表单，将它连接到 API，并处理了异步数据获取。你的扩展已经初具雏形。
 
-现在我们需要添加最后的润色 —— 比如让扩展图标根据碳数据变换颜色。这让我想起 NASA 优化阿波罗飞船每个系统时的状态。它们必须最大化利用每个周期和内存，因为性能关乎生命。虽然我们的浏览器扩展没那么关键，但同样原则适用——高效代码带来更佳用户体验。
+现在，我们需要为它做最后的完善——比如根据碳数据改变扩展图标的颜色。这让我想起 NASA 当年必须优化阿波罗飞船上的每个系统。由于性能关系到生命安全，他们不能浪费任何处理周期或内存。虽然我们的浏览器扩展没那么关键，但同样的原则也适用——高效的代码能带来更好的用户体验。
 
 ```mermaid
 mindmap
-  root((性能与后台任务))
+  root((Performance & Background Tasks))
     Browser Performance
-      渲染管线
-      资源优化
-      DOM 操作
-      JavaScript 执行
+      Rendering Pipeline
+      Asset Optimization
+      DOM Manipulation
+      JavaScript Execution
     Profiling Tools
-      开发者工具
-      性能标签页
-      时间线分析
-      瓶颈检测
+      Developer Tools
+      Performance Tab
+      Timeline Analysis
+      Bottleneck Detection
     Extension Architecture
-      后台脚本
-      内容脚本
-      消息传递
-      图标管理
+      Background Scripts
+      Content Scripts
+      Message Passing
+      Icon Management
     Optimization Strategies
-      代码拆分
-      延迟加载
-      缓存
-      资源压缩
+      Code Splitting
+      Lazy Loading
+      Caching
+      Resource Compression
     Visual Feedback
-      动态图标
-      颜色编码
-      实时更新
-      用户体验
+      Dynamic Icons
+      Color Coding
+      Real-time Updates
+      User Experience
 ```
+
 ## Web 性能基础
 
-当代码高效运行时，人们真的能*感受到*区别。你知道页面瞬间加载或者动画流畅时的那种感觉吗？这就是良好性能的体现。
+当你的代码高效运行时，人们确实能 <em>感受到</em> 其中的差异。你知道那种网页瞬间加载完成或动画流畅播放的感觉吗？这就是良好性能发挥作用的表现。
 
-性能不仅是速度，而是打造自然流畅而非笨拙挫败的网页体验。在计算机早期，Grace Hopper 著名地将一根约一英尺长的细线放在桌上，演示光在十亿分之一秒内的传播距离，用以说明每一微秒在计算中的重要性。让我们探索帮助你找出性能瓶颈的侦查工具吧。
+性能不只是速度——它关乎打造自然流畅、而非笨拙令人沮丧的 Web 体验。在计算机发展的早期，格蕾丝·霍珀曾把一纳秒 (一段约一英尺长的电线) 放在桌上，用来展示光在十亿分之一秒内传播的距离。这是她解释计算中每一微秒为何都至关重要的方法。让我们来了解一些侦查工具，看看是什么拖慢了运行速度。
 
-> “网站性能关乎两个方面：页面加载的速度，以及代码运行的速度。” —— [Zack Grossbart](https://www.smashingmagazine.com/2012/06/javascript-profiling-chrome-developer-tools/)
+> “网站性能关乎两件事：页面加载有多快，以及页面上的代码运行有多快。”—— [Zack Grossbart](https://www.smashingmagazine.com/2012/06/javascript-profiling-chrome-developer-tools/)
 
-让网站在各种设备、各种用户、各种情况下极速运行的话题自然非常庞杂。以下是你构建普通网页项目或浏览器扩展时需牢记的要点。
+如何让网站在各种设备、面向各种用户、应对各种情境时都快如闪电，这个话题的范围之广并不令人意外。无论你构建的是普通 Web 项目还是浏览器扩展，以下几点都值得牢记。
 
-优化网站的第一步是理解底层的实际运作。幸运的是，浏览器内置了强大的侦查工具。
+优化网站的第一步，是了解底层实际发生了什么。幸运的是，浏览器内置了强大的侦查工具。
 
 ```mermaid
 flowchart LR
-    A[HTML] --> B[解析]
-    B --> C[DOM树]
-    D[CSS] --> E[解析]
+    A[HTML] --> B[Parse]
+    B --> C[DOM Tree]
+    D[CSS] --> E[Parse]
     E --> F[CSSOM]
-    G[JavaScript] --> H[执行]
+    G[JavaScript] --> H[Execute]
     
-    C --> I[渲染树]
+    C --> I[Render Tree]
     F --> I
     H --> I
     
-    I --> J[布局]
-    J --> K[绘制]
-    K --> L[合成]
-    L --> M[显示]
+    I --> J[Layout]
+    J --> K[Paint]
+    K --> L[Composite]
+    L --> M[Display]
     
-    subgraph "关键渲染路径"
-        N["1. 解析HTML"]
-        O["2. 解析CSS"]
-        P["3. 执行JS"]
-        Q["4. 构建渲染树"]
-        R["5. 布局元素"]
-        S["6. 绘制像素"]
-        T["7. 合成图层"]
+    subgraph "Critical Rendering Path"
+        N["1. Parse HTML"]
+        O["2. Parse CSS"]
+        P["3. Execute JS"]
+        Q["4. Build Render Tree"]
+        R["5. Layout Elements"]
+        S["6. Paint Pixels"]
+        T["7. Composite Layers"]
     end
     
     style M fill:#e8f5e8
     style I fill:#fff3e0
     style H fill:#ffebee
 ```
-在 Edge 中打开开发者工具，点击右上角的三点菜单，选择 更多工具 > 开发者工具。或者使用快捷键：Windows 上为 `Ctrl` + `Shift` + `I`，Mac 上为 `Option` + `Command` + `I`。进入后点击 Performance（性能）标签页 —— 这里是你的调查现场。
 
-**这是你的性能侦查工具箱：**
-- **打开** 开发者工具（开发者必备！）
-- **切换** 到 Performance 标签页，想象它是你的网页健康追踪器
-- **点击** 录制按钮，然后观察页面动作
-- **分析** 结果以发现性能瓶颈
+要在 Edge 中打开开发者工具，请点击右上角的三个点，然后依次选择“更多工具” > “开发者工具”。也可以使用键盘快捷键： `Ctrl` + `Shift` + `I` 在 Windows 上，或 `Option` + `Command` + `I` 在 Mac 上。打开后，点击“性能”选项卡——你将在这里进行调查。
 
-试试吧。打开一个网站（例如 Microsoft.com），点击“录制”然后刷新页面，查看性能分析器捕捉的一切。当停止录制，你会看到浏览器如何“脚本执行”（scripts）、“渲染”（renders）和“绘制”（paints）的详细分解。这让我想起火箭发射时指挥中心监控所有系统——你获取实时且详细的操作数据。
+**你的性能侦查工具包如下:**
+- <strong>打开</strong> 开发者工具 (作为开发者，你会经常用到这些工具!)
+- <strong>前往</strong> “性能”选项卡——把它想成 Web 应用的健身追踪器
+- <strong>点击</strong> “录制”按钮，观察页面运行情况
+- <strong>查看</strong> 结果，找出拖慢速度的因素
 
-![Edge profiler](../../../../translated_images/zh-CN/profiler.5a4a62479c5df01c.webp)
+我们来试试看。打开一个网站 (Microsoft.com 就很合适) 然后点击“录制”按钮。现在刷新页面，观察性能分析器捕获发生的一切。停止录制后，你会看到浏览器如何“执行脚本”“渲染”和“绘制”网站的详细分析。这让我想起任务控制中心如何在火箭发射期间监控每个系统——你能实时看到具体发生了什么，以及何时发生。
 
-✅ 若想深入了解，请查阅 [微软文档](https://docs.microsoft.com/microsoft-edge/devtools-guide/performance/?WT.mc_id=academic-77807-sagibbon)
+![Edge 性能分析器](../../../../translated_images/zh-CN/profiler.5a4a62479c5df01c.webp)
 
-> 专业提示：测试前请清理浏览器缓存，查看首次访问者的页面性能——通常与重复访问完全不同！
+✅ [Microsoft 文档](https://learn.microsoft.com/microsoft-edge/devtools-guide-chromium/performance/?WT.mc_id=academic-77807-sagibbon) 中有大量详细信息，想要深入了解的话可以去看看
 
-选取时间线上的部分，放大查看加载时发生的事件。
+> 专业提示：测试前清除浏览器缓存，看看网站对首次访问者的表现如何——这通常与重复访问时大不相同!
 
-通过选取时间线片段，查看摘要面板，获得页面性能快照：
+选择性能分析时间线中的片段，放大查看页面加载期间发生的事件。
 
-![Edge profiler snapshot](../../../../translated_images/zh-CN/snapshot.97750180ebcad737.webp)
+选择性能分析时间线的一部分并查看摘要窗格，即可获取页面性能快照：
 
-查看事件日志面板是否有事件耗时超过15毫秒：
+![Edge 性能分析器快照](../../../../translated_images/zh-CN/snapshot.97750180ebcad737.webp)
 
-![Edge event log](../../../../translated_images/zh-CN/log.804026979f3707e0.webp)
+查看事件日志窗格，检查是否有事件耗时超过 15 毫秒：
 
-✅ 熟悉你的分析器！在本站打开开发者工具，看看是否存在瓶颈。加载最慢和最快的资源分别是什么？
+![Edge 事件日志](../../../../translated_images/zh-CN/log.804026979f3707e0.webp)
+
+✅ 熟悉你的性能分析器! 在这个网站上打开开发者工具，看看是否存在瓶颈。加载最慢的资源是什么？最快的呢？
 
 ```mermaid
 flowchart TD
-    A[打开开发者工具] --> B[导航到性能标签]
-    B --> C[点击录制按钮]
-    C --> D[执行操作]
-    D --> E[停止录制]
-    E --> F{分析结果}
+    A[Open DevTools] --> B[Navigate to Performance Tab]
+    B --> C[Click Record Button]
+    C --> D[Perform Actions]
+    D --> E[Stop Recording]
+    E --> F{Analyze Results}
     
-    F --> G[检查时间线]
-    F --> H[审核网络]
-    F --> I[检查脚本]
-    F --> J[识别绘制事件]
+    F --> G[Check Timeline]
+    F --> H[Review Network]
+    F --> I[Examine Scripts]
+    F --> J[Identify Paint Events]
     
-    G --> K{长任务？}
-    H --> L{大型资源？}
-    I --> M{渲染阻塞？}
-    J --> N{昂贵的绘制？}
+    G --> K{Long Tasks?}
+    H --> L{Large Assets?}
+    I --> M{Render Blocking?}
+    J --> N{Expensive Paints?}
     
-    K -->|是| O[优化JavaScript]
-    L -->|是| P[压缩资源]
-    M -->|是| Q[添加异步/延迟]
-    N -->|是| R[简化样式]
+    K -->|Yes| O[Optimize JavaScript]
+    L -->|Yes| P[Compress Assets]
+    M -->|Yes| Q[Add Async/Defer]
+    N -->|Yes| R[Simplify Styles]
     
-    O --> S[重新测试]
+    O --> S[Test Again]
     P --> S
     Q --> S
     R --> S
@@ -164,143 +167,145 @@ flowchart TD
     style F fill:#fff3e0
     style S fill:#e8f5e8
 ```
-## 分析时要注意什么
 
-运行分析器只是第一步——真正的技能是理解这些彩色图表告诉你的信息。不用怕，你会学会解读它们。经验丰富的开发者已能提前发现警示信号，防止问题加剧。
+## 性能分析时要关注什么
 
-让我们聊聊常见的嫌疑犯——那种经常潜入网页项目的性能杀手。正如玛丽·居里在实验室细致监测辐射水平，我们也须警惕表明潜在麻烦的模式。及早发现会省去你和用户大量麻烦。
+运行性能分析器只是开始——真正的本领在于看懂那些彩色图表究竟在告诉你什么。别担心，你会逐渐掌握读图技巧。经验丰富的开发者学会了在警告信号演变成严重问题之前发现它们。
 
-**资源大小**：随着时间推移，网站变得“越来越重”，大部分增长来自图片。就像我们在数码行李箱里塞了越来越多东西。
+我们来聊聊常见的罪魁祸首——那些总会悄悄混入 Web 项目的性能捣乱分子。就像居里夫人必须仔细监测实验室的辐射水平一样，我们也需要留意某些预示问题的模式。及早发现这些问题，就能让 (你和你的用户) 少很多烦恼。
 
-✅ 请浏览 [Internet Archive](https://httparchive.org/reports/page-weight) 看看页面大小的历史增长——颇有启发。
+<strong>资源大小</strong>: 多年来，网站变得越来越“重”，而增加的负担很大一部分来自图片。这就像我们往数字行李箱里塞进了越来越多的东西。
 
-**保持资源优化的小窍门：**
-- **压缩** 图片！现代格式如 WebP 会大幅减小文件体积
-- **根据设备** 提供合适尺寸的图片——不必给手机发送庞大的桌面图片
-- **压缩** CSS 和 JavaScript——每个字节都重要
-- **使用** 延迟加载，让图片只有在用户滚动到时才下载
+✅ 查看 [互联网档案馆](https://httparchive.org/reports/page-weight) ，了解网页大小如何随时间增长——这很能说明问题。
 
-**DOM 遍历**：浏览器基于你写的代码构建文档对象模型（DOM），为了良好的页面性能，应保持标签最少，仅使用和样式化必须的元素。过多的 CSS 也能优化；例如，只在某页使用的样式无需包含在主样式表中。
+**以下是优化资源的方法:**
+- <strong>压缩</strong> 图片! WebP 等现代格式可以大幅缩小文件体积
+- <strong>为</strong> 每种设备提供合适尺寸的图片——没必要把巨大的桌面版图片发送到手机上
+- <strong>压缩</strong> CSS 和 JavaScript——每个字节都很重要
+- <strong>使用</strong> 延迟加载，让图片只在用户滚动到它们所在位置时才下载
 
-**DOM 优化关键策略：**
-- **减少** HTML 元素和嵌套层级数量
-- **移除** 未使用的 CSS 规则并高效合并样式表
-- **组织** CSS 只加载每页所需样式
-- **语义化** HTML 结构以协助浏览器解析
+**DOM 遍历**: 浏览器必须根据你编写的代码构建文档对象模型，因此，为了获得良好的页面性能，最好尽量减少标签，只使用并设置页面所需的内容样式。与此相关的是，可以优化页面中多余的 CSS；例如，只需在一个页面中使用的样式就不必放进主样式表。
 
-**JavaScript**：每位 JS 开发者需警惕“阻塞渲染”的脚本——须在 DOM 遍历与绘制前加载完毕。可以考虑用 `defer` 属性延迟内联脚本加载（如 Terrarium 模块所用）。
+**DOM 优化的关键策略:**
+- <strong>尽量减少</strong> HTML 元素的数量和嵌套层级
+- <strong>移除</strong> 未使用的 CSS 规则，并高效整合样式表
+- <strong>组织</strong> CSS，使每个页面只加载所需的样式
+- <strong>按照语义结构编写</strong> HTML，以便浏览器更好地解析
 
-**现代 JavaScript 优化技巧：**
-- **使用** `defer` 属性让脚本在 DOM 解析后加载
-- **实现** 代码拆分，只加载必要的 JS
-- **应用** 延迟加载非关键功能
-- **尽量减少** 依赖重量级库与框架
+**JavaScript**: 每位 JavaScript 开发者都应该留意“阻塞渲染”的脚本：这些脚本必须在 DOM 的其余部分被遍历并绘制到浏览器之前加载。可以考虑在内联脚本中使用 `defer` ，就像 Terrarium 模块中所做的那样 (与 Terrarium 模块中的做法一样).
 
-✅ 可通过 [Site Speed Test 网站](https://www.webpagetest.org/) 试测一些站点，了解常规的性能检测点。
+**现代 JavaScript 优化技术:**
+- <strong>使用</strong> 该 `defer` 属性，在 DOM 解析完成后再加载脚本
+- <strong>采用</strong> 代码拆分，只加载必要的 JavaScript
+- <strong>对</strong> 非关键功能应用延迟加载
+- <strong>尽可能减少</strong> 对大型库和框架的使用
 
-### 🔄 **教学回顾**
-**性能理解**：在构建扩展功能前，确保你能：
-- ✅ 解释从HTML到像素的关键渲染路径
-- ✅ 识别网页应用常见性能瓶颈
-- ✅ 使用浏览器开发工具分析页面性能
+✅ 在 [网站速度测试网站](https://www.webpagetest.org/) 上试试一些网站，进一步了解常见的网站性能检查项目。
+
+### 🔄 <strong>教学检查</strong>
+<strong>性能理解</strong>: 在构建扩展功能之前，请确保你能够：
+- ✅ 解释从 HTML 到像素的关键渲染路径
+- ✅ 找出 Web 应用中常见的性能瓶颈
+- ✅ 使用浏览器开发者工具分析页面性能
 - ✅ 理解资源大小和 DOM 复杂度如何影响速度
 
-**快速自测**：遇到阻塞渲染的 JavaScript 会发生什么？
-*答：浏览器必须先下载并执行脚本，才能继续解析 HTML 并渲染页面。*
+<strong>快速自测</strong>: 当 JavaScript 阻塞渲染时会发生什么？
+*答案：浏览器必须先下载并执行脚本，然后才能继续解析 HTML 并渲染页面*
 
-**现实世界性能影响**：
-- **100毫秒延迟**：用户能感知到缓慢
-- **1秒延迟**：用户开始失去注意力
-- **3秒以上**：40% 用户离开页面
-- **移动网络**：性能更为重要
+<strong>现实中的性能影响</strong>:
+- **延迟 100 毫秒**: 用户会注意到速度变慢
+- **延迟 1 秒**: 用户开始分心
+- **超过 3 秒**: 40% 的用户会离开页面
+- <strong>移动网络</strong>: 性能更加重要
 
-了解浏览器如何渲染你发送的资源后，来看完成扩展还需做的几件事：
+现在你已经了解浏览器如何渲染你提供的资源，接下来看看完成扩展还需要做的最后几件事：
 
-### 创建颜色计算函数
+### 创建一个计算颜色的函数
 
-现在我们创建一个函数，将数值数据转成有意义的颜色。就像交通灯系统——绿色表示清洁能源，红色代表高碳强度。
+现在，我们要创建一个函数，将数值数据转换成有意义的颜色。把它想象成交通信号灯系统——绿色代表清洁能源，红色代表高碳强度。
 
-该函数将以 API 返回的 CO2 数据为基础，确定最能反映环境影响的颜色。这类似科学家使用色彩编码的热力图，可视化复杂数据模式——从海洋温度到恒星形成。把这个函数加到 `/src/index.js`，紧跟前面声明的 `const` 变量之后：
+这个函数会接收 API 中的 CO2 数据，并判断哪种颜色最能代表其环境影响。这类似于科学家在热图中使用颜色编码来可视化复杂的数据模式——从海洋温度到恒星形成。我们将把它添加到 `/src/index.js`中，紧接在这些 `const` 之前设置的变量之后：
 
 ```mermaid
 flowchart LR
-    A[二氧化碳值] --> B[找到最近的刻度点]
-    B --> C[获取刻度索引]
-    C --> D[映射到颜色]
-    D --> E[发送到后台]
+    A[CO2 Value] --> B[Find Closest Scale Point]
+    B --> C[Get Scale Index]
+    C --> D[Map to Color]
+    D --> E[Send to Background]
     
-    subgraph "颜色刻度"
-        F["0-150: 绿色（清洁）"]
-        G["150-600: 黄色（中等）"]
-        H["600-750: 橙色（高）"]
-        I["750+: 棕色（非常高）"]
+    subgraph "Color Scale"
+        F["0-150: Green (Clean)"]
+        G["150-600: Yellow (Moderate)"]
+        H["600-750: Orange (High)"]
+        I["750+: Brown (Very High)"]
     end
     
-    subgraph "消息传递"
-        J[内容脚本]
+    subgraph "Message Passing"
+        J[Content Script]
         K[chrome.runtime.sendMessage]
-        L[后台脚本]
-        M[图标更新]
+        L[Background Script]
+        M[Icon Update]
     end
     
     style A fill:#e1f5fe
     style D fill:#e8f5e8
     style E fill:#fff3e0
 ```
+
 ```javascript
 function calculateColor(value) {
-	// 定义二氧化碳强度尺度（克/千瓦时）
+	// Define CO2 intensity scale (grams per kWh)
 	const co2Scale = [0, 150, 600, 750, 800];
-	// 对应颜色从绿色（清洁）到深棕色（高碳）
+	// Corresponding colors from green (clean) to dark brown (high carbon)
 	const colors = ['#2AA364', '#F5EB4D', '#9E4229', '#381D02', '#381D02'];
 
-	// 找到与输入值最接近的尺度值
+	// Find the closest scale value to our input
 	const closestNum = co2Scale.sort((a, b) => {
 		return Math.abs(a - value) - Math.abs(b - value);
 	})[0];
 	
 	console.log(`${value} is closest to ${closestNum}`);
 	
-	// 查找颜色映射的索引
+	// Find the index for color mapping
 	const num = (element) => element > closestNum;
 	const scaleIndex = co2Scale.findIndex(num);
 
 	const closestColor = colors[scaleIndex];
 	console.log(scaleIndex, closestColor);
 
-	// 向后台脚本发送颜色更新消息
+	// Send color update message to background script
 	chrome.runtime.sendMessage({ action: 'updateIcon', value: { color: closestColor } });
 }
 ```
 
-**解析这巧妙函数：**
-- **初始化了** 两个数组——一个存 CO2 级别，另一个存颜色（绿代表清洁，棕色代表污染）
-- **通过数组排序** 找到最接近实际 CO2 值的匹配
-- **用 findIndex() 方法** 获取对应的颜色索引
-- **向 Chrome 后台脚本发送** 选定颜色的消息
-- **借助模板字符串** （反引号）简化字符串格式化
-- **用 const** 保持代码整洁有序
+**我们来分解一下这个巧妙的小函数:**
+- <strong>设置</strong> 两个数组——一个用于 CO2 水平，另一个用于颜色 (绿色 = 清洁，棕色 = 污染!)
+- <strong>查找</strong> 与实际 CO2 值最接近的匹配项，使用了一些巧妙的数组排序
+- <strong>获取</strong> 与之匹配的颜色，使用 findIndex() 方法
+- <strong>发送</strong> 一条消息给 Chrome 的后台脚本，传递我们选定的颜色
+- <strong>使用</strong> 模板字符串 (那些反引号) 让字符串格式更简洁
+- <strong>保持</strong> 所有内容井然有序，并使用 const 声明
 
-`chrome.runtime` [API](https://developer.chrome.com/extensions/runtime) 就像扩展的神经系统——负责幕后通信和任务处理：
+这个 `chrome.runtime` [API](https://developer.chrome.com/extensions/runtime) 就像扩展的神经系统——它负责处理所有幕后通信和任务：
 
-> “使用 chrome.runtime API 可以访问后台页面，获取清单详情，监听并响应应用或扩展生命周期中的事件。此 API 还可将 URL 相对路径转换为完整 URL。”
+> “使用 chrome.runtime API 获取后台页面、返回清单的详细信息，并监听和响应应用或扩展生命周期中的事件。你还可以使用此 API 将 URL 的相对路径转换为完全限定的 URL。”
 
-**Chrome Runtime API 的便捷之处：**
-- **让** 扩展各部分相互通信
-- **处理** 后台工作，避免冻结用户界面
-- **管理** 扩展生命周期事件
-- **简化** 脚本间消息传递
+**Chrome Runtime API 如此实用的原因:**
+- <strong>让</strong> 扩展的不同部分能够彼此通信
+- <strong>处理</strong> 后台工作，而不会冻结用户界面
+- <strong>管理</strong> 扩展的生命周期事件
+- <strong>让</strong> 脚本之间的消息传递变得非常简单
 
-✅ 如果你在 Edge 浏览器上开发此扩展，可能会惊讶于使用的是 chrome API。新版 Edge 基于 Chromium 引擎，因此能利用这些工具。
+✅ 如果你正在为 Edge 开发这个浏览器扩展，可能会惊讶于自己使用的是 Chrome API。较新版本的 Edge 浏览器采用 Chromium 浏览器引擎，因此你可以利用这些工具。
 
 ```mermaid
 architecture-beta
-    group browser(logos:chrome)[浏览器]
+    group browser(logos:chrome)[Browser]
     
-    service popup(logos:html5)[弹出界面] in browser
-    service content(logos:javascript)[内容脚本] in browser
-    service background(database)[后台脚本] in browser
-    service api(logos:api)[外部API] in browser
+    service popup(logos:html5)[Popup UI] in browser
+    service content(logos:javascript)[Content Script] in browser
+    service background(database)[Background Script] in browser
+    service api(logos:api)[External API] in browser
     
     popup:R -- L:content
     content:R -- L:background
@@ -311,13 +316,14 @@ architecture-beta
     popup:R -- L:junctionCenter
     junctionCenter:R -- L:background
 ```
-> **专业提示**：要分析浏览器扩展性能，从扩展自身启动开发者工具。因为它是独立的浏览器实例，可查看扩展特定性能指标。
+
+> <strong>专业提示</strong>: 如果要分析浏览器扩展的性能，请从扩展内部启动开发者工具，因为扩展本身是一个独立的浏览器实例。这样你就能查看扩展专属的性能指标。
 
 ### 设置默认图标颜色
 
-在开始获取真实数据前，给扩展一个初始状态。没人喜欢看空白或损坏的图标。我们先用绿色，保证安装即可见扩展正常工作。
+在开始获取真实数据之前，先为扩展设置一个初始状态。没人喜欢看到空白或看起来坏掉的图标。我们先用绿色，这样用户从安装扩展的那一刻起就能知道它正在运行。
 
-在你的 `init()` 函数里，配置默认的绿色图标：
+在你的 `init()` 函数中，我们来设置默认的绿色图标：
 
 ```javascript
 chrome.runtime.sendMessage({
@@ -328,253 +334,253 @@ chrome.runtime.sendMessage({
 });
 ```
 
-**此初始化实现了：**
-- **设为** 中性绿色作为默认状态
-- **加载时** 立即提供视觉反馈
-- **建立** 与后台脚本的通信模式
-- **确保** 数据加载前用户见到的是正常的扩展图标
+**这段初始化代码完成的工作:**
+- <strong>将</strong> 中性的绿色设为默认状态
+- <strong>在扩展加载时提供</strong> 即时的视觉反馈
+- <strong>建立</strong> 与后台脚本的通信模式
+- <strong>确保</strong> 用户在数据加载前就能看到扩展正常运行
+### 调用该函数并执行调用
 
-### 调用函数，执行更新
+现在，让我们把所有内容连接起来，这样每当收到新的 CO2 数据时，图标就会自动更新为相应的颜色。这就像连接电子设备中的最后一条电路——突然之间，所有独立组件都作为一个系统协同工作。
 
-现在将各部分连线，等到有最新 CO2 数据时，图标能自动变色。就像装置电路接通，组件齐心协力。
-
-在拿到 API 返回的 CO2 数据后，加上这条调用语句：
+在 `displayCarbonUsage()`中，将 `// TODO: calculateColor(carbonIntensity)` 注释替换为这一行，紧接着放在你从 API 读取 CO2 数据之后：
 
 ```javascript
-// 从API获取CO2数据后
-// 让CO2 = data.data[0].intensity.actual;
-calculateColor(CO2);
+// carbonIntensity comes from reading.intensity.forecast
+calculateColor(carbonIntensity);
 ```
 
-**该整合实现了：**
-- **连接** API 数据流和视觉指示器系统
-- **当新数据到来时** 触发图标自动更新
-- **保证** 依据当前碳强度实时反馈视觉效果
-- **保持** 数据获取与显示逻辑分离
+**这项集成实现的功能:**
+- <strong>将</strong> API 数据流与视觉指示系统连接起来
+- <strong>在新数据到达时</strong> 自动触发图标更新
+- <strong>确保</strong> 根据当前碳强度提供实时视觉反馈
+- <strong>保持</strong> 数据获取与显示逻辑之间的职责分离
 
-最后，在 `/dist/background.js` 里添加监听这些后台操作的监听器：
+最后，在 `/dist/background.js`中，为这些后台操作调用添加监听器：
 
 ```javascript
-// 监听来自内容脚本的消息
+// Listen for messages from the content script
 chrome.runtime.onMessage.addListener(function (msg, sender, sendResponse) {
 	if (msg.action === 'updateIcon') {
 		chrome.action.setIcon({ imageData: drawIcon(msg.value) });
 	}
 });
 
-// 使用 Canvas API 绘制动态图标
-// 借鉴自 energy lollipop 扩展 - 很棒的功能！
+// Draw dynamic icon using Canvas API
+// Borrowed from energy lollipop extension - nice feature!
 function drawIcon(value) {
-	// 创建一个离屏画布以获得更好的性能
+	// Create an offscreen canvas for better performance
 	const canvas = new OffscreenCanvas(200, 200);
 	const context = canvas.getContext('2d');
 
-	// 绘制一个代表碳强度的彩色圆圈
+	// Draw a colored circle representing carbon intensity
 	context.beginPath();
 	context.fillStyle = value.color;
 	context.arc(100, 100, 50, 0, 2 * Math.PI);
 	context.fill();
 
-	// 返回浏览器图标的图像数据
+	// Return the image data for the browser icon
 	return context.getImageData(50, 50, 100, 100);
 }
 ```
 
-**这个后台脚本功能是：**
-- **监听** 来自主脚本的消息（像前台接听电话）
-- **处理** “updateIcon” 请求，更新工具栏图标
-- **用 Canvas API** 动态创建图标
-- **绘制** 一个位彩色圆，展示当前碳强度
-- **更新** 浏览器工具栏图标
-- **利用 OffscreenCanvas** 保持流畅性能（无界面阻塞）
+**这个后台脚本的作用如下:**
+- <strong>监听</strong> 来自主脚本的消息 (就像接听电话的接待员)
+- <strong>处理</strong> 这些“updateIcon”请求，以更改工具栏图标
+- **使用 Canvas API** 动态创建新图标
+- <strong>绘制</strong> 一个简单的彩色圆圈，用来显示当前碳强度
+- <strong>更新</strong> 浏览器工具栏中的图标
+- <strong>使用</strong> OffscreenCanvas，以实现流畅的性能 (不会阻塞界面)
 
-✅ 你将在 [太空游戏课程](../../6-space-game/2-drawing-to-canvas/README.md) 中学到更多 Canvas API 知识。
+✅ 你将在 [太空游戏课程](../../6-space-game/2-drawing-to-canvas/README.md).
 
 ```mermaid
 sequenceDiagram
-    participant CS as 内容脚本
-    participant BG as 后台脚本
-    participant Canvas as 离屏画布
-    participant Browser as 浏览器图标
+    participant CS as Content Script
+    participant BG as Background Script
+    participant Canvas as OffscreenCanvas
+    participant Browser as Browser Icon
     
     CS->>BG: sendMessage({action: 'updateIcon', color})
     BG->>Canvas: new OffscreenCanvas(200, 200)
     Canvas->>Canvas: getContext('2d')
     Canvas->>Canvas: beginPath() + fillStyle + arc()
     Canvas->>Canvas: fill() + getImageData()
-    Canvas->>BG: 返回图像数据
+    Canvas->>BG: Return image data
     BG->>Browser: chrome.action.setIcon(imageData)
-    Browser->>Browser: 更新工具栏图标
+    Browser->>Browser: Update toolbar icon
 ```
-### 🔄 **教学回顾**
-**完整扩展理解**：确认你已掌握整个系统：
-- ✅ 不同扩展脚本间怎样进行消息传递？
-- ✅ 为什么为性能考虑使用 OffscreenCanvas 而不是普通 Canvas？
-- ✅ Chrome Runtime API 在扩展架构中扮演什么角色？
-- ✅ 颜色计算算法如何将数据映射到视觉反馈？
 
-**性能考虑**：您的扩展现在展示了：
-- **高效消息传递**：脚本上下文间清晰通信
-- **优化渲染**：OffscreenCanvas 防止界面阻塞
-- **实时更新**：基于实时数据的动态图标变化
-- **内存管理**：适当的清理和资源处理
+### 🔄 <strong>教学检查</strong>
+<strong>全面理解扩展</strong>: 确认你已掌握整个系统：
+- ✅ 不同扩展脚本之间的消息传递是如何工作的？
+- ✅ 为什么我们使用 OffscreenCanvas，而不使用普通 Canvas 来提升性能？
+- ✅ Chrome Runtime API 在扩展架构中发挥什么作用？
+- ✅ 颜色计算算法如何将数据映射为视觉反馈？
 
-**是时候测试您的扩展了：**
-- **通过** `npm run build` 构建所有内容
-- **重新加载** 浏览器中的扩展（别忘了这一步）
-- **打开** 您的扩展，观察图标的颜色变化
-- **检查** 它如何响应来自全球的实时碳数据
+<strong>性能注意事项</strong>: 你的扩展现在展示了以下特点：
+- <strong>高效消息传递</strong>: 脚本上下文之间的通信清晰顺畅
+- <strong>渲染优化</strong>: OffscreenCanvas 可防止阻塞 UI
+- <strong>实时更新</strong>: 根据实时数据动态更改图标
+- <strong>内存管理</strong>: 妥善清理并管理资源
 
-现在您可以一目了然地知道，洗这批衣服是否合适，或者是否应该等待更清洁的能源。您刚刚构建了一个真正有用的东西，并在过程中学习了浏览器性能。
+**现在来测试你的扩展:**
+- <strong>构建</strong> 使用 `npm run build`
+- <strong>重新加载</strong> 在浏览器中重新加载你的扩展 (别忘了这一步)
+- <strong>打开</strong> 打开你的扩展，看看图标如何变换颜色
+- <strong>检查</strong> 将地区更改为其他邮政编码区域（例如）来检查它如何响应真实碳排放数据 `RG41` 或 `TF8`
+
+现在，你只需看一眼，就能知道此刻是否适合洗一堆衣服，还是应该等到能源更清洁时再洗。你刚刚构建了一个真正实用的工具，也在这个过程中了解了浏览器性能。
 
 ## GitHub Copilot Agent 挑战 🚀
 
 使用 Agent 模式完成以下挑战：
 
-**描述：** 通过添加跟踪并显示扩展不同组件加载时间的功能，增强浏览器扩展的性能监控能力。
+**描述:** 增强浏览器扩展的性能监控能力，添加一项跟踪并显示扩展不同组件加载时间的功能。
 
-**提示：** 创建一个性能监控系统，用于测量和记录从 API 获取 CO2 数据、计算颜色和更新图标所需的时间。添加一个名为 `performanceTracker` 的函数，使用 Performance API 测量这些操作，并在浏览器控制台以时间戳和持续时间指标的形式显示结果。
+**提示:** 为浏览器扩展创建一个性能监控系统，用于测量并记录从 API 获取 CO2 数据、计算颜色和更新图标所花费的时间。添加一个名为 `performanceTracker` 的函数，使用 Performance API 测量这些操作，并在浏览器控制台中显示带有时间戳和持续时间指标的结果。
 
-了解更多关于[agent 模式](https://code.visualstudio.com/blogs/2025/02/24/introducing-copilot-agent-mode)的信息。
+详细了解 [Agent 模式](https://code.visualstudio.com/blogs/2025/02/24/introducing-copilot-agent-mode) 请点击此处。
 
 ## 🚀 挑战
 
-这是一个有趣的侦探任务：挑选一些存在多年的开源网站（如 Wikipedia、GitHub 或 Stack Overflow），深入研究它们的提交历史。你能发现它们在哪里做出了性能改进吗？反复出现了哪些问题？
+来执行一项有趣的侦探任务：挑选几个已经运营多年的开源网站 (比如维基百科、GitHub 或 Stack Overflow) 并深入查看它们的提交历史。你能找出它们在哪些地方提升了性能吗？哪些问题反复出现？
 
-**你的调查方法：**
-- **搜索** 包含“优化”、“性能”或“更快”等关键词的提交信息
-- **观察** 有无模式 —— 它们是否持续修复相同类型的问题？
-- **识别** 影响网站性能的常见元凶
-- **分享** 你的发现 —— 让其他开发者从真实案例中学习
+**调查方法:**
+- <strong>搜索</strong> 提交消息中是否包含“优化”“性能”或“更快”等词语
+- <strong>寻找</strong> 规律——它们是否反复修复同一类问题？
+- <strong>找出</strong> 导致网站变慢的常见元凶
+- <strong>分享</strong> 你的发现——其他开发者可以从真实案例中学习
 
 ## 课后测验
 
 [课后测验](https://ff-quizzes.netlify.app/web/quiz/28)
 
-## 复习与自学
+## 复习与自主学习
 
-考虑订阅一个[性能通讯](https://perf.email/)
+可以考虑订阅一份 [性能简报](https://perf.email/)
 
-通过浏览器开发工具中的性能标签页，调查浏览器衡量网页性能的一些方法。你发现了哪些主要差异？
+查看浏览器开发者工具中的性能面板，调查浏览器衡量 Web 性能的一些方法。你发现了哪些显著差异吗？
 
-### ⚡ **接下来 5 分钟你可以做什么**
-- [ ] 打开浏览器任务管理器（Chrome 中按 Shift+Esc）查看扩展资源使用情况
-- [ ] 使用 DevTools 的性能标签页录制并分析网页性能
-- [ ] 检查浏览器的扩展页，查看哪些扩展影响启动时间
-- [ ] 尝试暂时禁用扩展，观察性能变化
+### ⚡ **接下来 5 分钟可以做什么**
+- [ ] 打开浏览器任务管理器 (在 Chrome 中按 Shift+Esc) 查看扩展的资源使用情况
+- [ ] 使用 DevTools 的 Performance 面板录制并分析网页性能
+- [ ] 查看浏览器的扩展程序页面，了解哪些扩展会影响启动时间
+- [ ] 尝试暂时停用扩展，看看性能有何变化
 
-### 🎯 **本小时你可以完成什么**
-- [ ] 完成课后测验，理解性能概念
-- [ ] 为你的浏览器扩展实现一个后台脚本
-- [ ] 学习使用 browser.alarms 进行高效后台任务
-- [ ] 练习内容脚本与后台脚本之间的消息传递
-- [ ] 测量并优化扩展的资源使用
+### 🎯 <strong>本小时内可以完成的事</strong>
+- [ ] 完成课后测验并理解性能概念
+- [ ] 为浏览器扩展实现后台脚本
+- [ ] 学习使用 browser.alarms 高效执行后台任务
+- [ ] 练习在内容脚本和后台脚本之间传递消息
+- [ ] 测量并优化扩展的资源使用情况
 
-### 📅 **你的为期一周的性能之旅**
+### 📅 <strong>为期一周的性能提升之旅</strong>
 - [ ] 完成一个具有后台功能的高性能浏览器扩展
-- [ ] 精通 service workers 和现代扩展架构
+- [ ] 掌握 Service Worker 和现代扩展架构
 - [ ] 实现高效的数据同步与缓存策略
-- [ ] 学习扩展性能的高级调试技术
-- [ ] 优化扩展的功能与资源效率
-- [ ] 创建全面的扩展性能测试方案
+- [ ] 学习扩展性能的高级调试技巧
+- [ ] 优化扩展，在功能性和资源效率之间取得平衡
+- [ ] 为扩展性能场景创建全面的测试
 
-### 🌟 **你为期一个月的优化精通**
-- [ ] 构建企业级高性能浏览器扩展
-- [ ] 学习 Web Workers、Service Workers 和现代网页性能
-- [ ] 参与性能优化相关的开源项目
-- [ ] 掌握浏览器内部原理和高级调试技术
+### 🌟 <strong>为期一个月的优化精进之旅</strong>
+- [ ] 构建性能出色的企业级浏览器扩展
+- [ ] 了解 Web Workers、Service Workers 和现代 Web 性能
+- [ ] 为专注于性能优化的开源项目做贡献
+- [ ] 掌握浏览器内部机制和高级调试技巧
 - [ ] 创建性能监控工具和最佳实践指南
-- [ ] 成为帮助优化网页应用的性能专家
+- [ ] 成为性能专家，帮助优化 Web 应用
 
-## 🎯 你的浏览器扩展精通时间线
+## 🎯 浏览器扩展精通之路
 
 ```mermaid
 timeline
-    title 完整扩展开发进度
+    title Complete Extension Development Progression
     
-    section 性能基础（20分钟）
-        浏览器分析: DevTools 掌握
-                         : 时间线分析
-                         : 瓶颈识别
-                         : 关键渲染路径
+    section Performance Fundamentals (20 minutes)
+        Browser Profiling: DevTools mastery
+                         : Timeline analysis
+                         : Bottleneck identification
+                         : Critical rendering path
         
-    section 后台任务（25分钟）
-        扩展架构: 消息传递
-                              : 后台脚本
-                              : 运行时API使用
-                              : 跨上下文通信
+    section Background Tasks (25 minutes)
+        Extension Architecture: Message passing
+                              : Background scripts
+                              : Runtime API usage
+                              : Cross-context communication
         
-    section 视觉反馈（30分钟）
-        动态UI: 颜色计算算法
-                  : Canvas API集成
-                  : 图标生成
-                  : 实时更新
+    section Visual Feedback (30 minutes)
+        Dynamic UI: Color calculation algorithms
+                  : Canvas API integration
+                  : Icon generation
+                  : Real-time updates
         
-    section 性能优化（35分钟）
-        高效代码: 异步操作
-                      : 内存管理
-                      : 资源清理
-                      : 性能监控
+    section Performance Optimization (35 minutes)
+        Efficient Code: Async operations
+                      : Memory management
+                      : Resource cleanup
+                      : Performance monitoring
         
-    section 生产准备（45分钟）
-        打磨与测试: 跨浏览器兼容性
-                        : 错误处理
-                        : 用户体验
-                        : 性能验证
+    section Production Ready (45 minutes)
+        Polish & Testing: Cross-browser compatibility
+                        : Error handling
+                        : User experience
+                        : Performance validation
         
-    section 高级功能（1周）
-        扩展生态系统: Chrome 网上应用店
-                           : 用户反馈
-                           : 分析集成
-                           : 更新管理
+    section Advanced Features (1 week)
+        Extension Ecosystem: Chrome Web Store
+                           : User feedback
+                           : Analytics integration
+                           : Update management
         
-    section 职业发展（2周）
-        企业扩展: 团队协作
-                             : 代码审查
-                             : CI/CD 流水线
-                             : 安全审计
+    section Professional Development (2 weeks)
+        Enterprise Extensions: Team collaboration
+                             : Code reviews
+                             : CI/CD pipelines
+                             : Security audits
         
-    section 专家精通（1个月）
-        平台专长: 高级 Chrome API
-                          : 性能优化
-                          : 架构模式
-                          : 开源贡献
+    section Expert Mastery (1 month)
+        Platform Expertise: Advanced Chrome APIs
+                          : Performance optimization
+                          : Architecture patterns
+                          : Open source contribution
 ```
-### 🛠️ 你的完整扩展开发工具包
 
-完成本三部曲后，你已经掌握：
-- **浏览器架构**：深入理解扩展如何与浏览器系统集成
-- **性能分析**：使用开发者工具识别并修复瓶颈
-- **异步编程**：现代 JavaScript 模式实现响应式、非阻塞操作
-- **API 集成**：带认证和错误处理的外部数据获取
-- **视觉设计**：动态 UI 更新和基于 Canvas 的图形生成
-- **消息传递**：扩展架构中脚本间通信
-- **用户体验**：加载状态、错误处理与直观交互
-- **生产技能**：面向真实场景的测试、调试与优化
+### 🛠️ 完整的扩展开发工具箱
 
-**真实应用场景**：你的扩展开发技能直接应用于：
-- **渐进式网页应用**：相似的架构与性能模式
-- **Electron 桌面应用**：使用网页技术的跨平台应用
-- **移动混合应用**：基于 Cordova/PhoneGap 的网页 API 应用
-- **企业网页应用**：复杂的仪表盘和生产力工具
-- **Chrome DevTools 扩展**：高级开发者工具与调试
-- **网页 API 集成**：与外部服务通信的任何应用
+完成这三部曲后，你现在已经掌握了：
+- <strong>浏览器架构</strong>: 深入理解扩展如何与浏览器系统集成
+- <strong>性能分析</strong>: 能够使用开发者工具识别并修复性能瓶颈
+- <strong>异步编程</strong>: 用于实现响应迅速、不会阻塞的操作的现代 JavaScript 模式
+- **API 集成**: 外部数据获取与错误处理
+- <strong>视觉设计</strong>: 动态 UI 更新和基于 Canvas 的图形生成
+- <strong>消息传递</strong>: 扩展架构中的脚本间通信
+- <strong>用户体验</strong>: 加载状态、错误处理和直观的交互
+- <strong>生产实践技能</strong>: 面向真实部署的测试、调试和优化
 
-**职业影响力**：你现在可以：
-- **构建** 从概念到部署的生产级浏览器扩展
-- **优化** 使用行业标准分析工具提升网页性能
-- **设计** 可扩展且关注点分离良好的系统架构
-- **调试** 复杂的异步操作和跨上下文通信
-- **贡献** 于开源扩展项目和浏览器标准
+<strong>实际应用</strong>: 你的扩展开发技能可以直接应用于：
+- **渐进式 Web 应用**: 类似的架构和性能模式
+- **Electron 桌面应用**: 使用 Web 技术构建的跨平台应用
+- <strong>移动混合应用</strong>: Cordova/使用 Web API 进行 PhoneGap 开发
+- **企业 Web 应用**: 复杂的仪表板和生产力工具
+- **Chrome DevTools 扩展**: 高级开发者工具和调试
+- **Web API 集成**: 任何与外部服务通信的应用
 
-**升级机会**：
-- **Chrome 网上应用店开发者**：发布面向数百万用户的扩展
-- **网页性能工程师**：专注优化和用户体验
-- **浏览器平台开发者**：参与浏览器引擎开发
-- **扩展框架创建者**：构建辅助开发者的工具
-- **开发者关系**：通过教学和内容创作分享知识
+<strong>职业影响力</strong>: 现在你可以：
+- <strong>构建</strong> 从构思到部署，打造可投入生产的浏览器扩展
+- <strong>优化</strong> 使用业界标准的性能分析工具提升 Web 应用性能
+- <strong>设计架构</strong> 采用恰当的关注点分离，构建可扩展的系统
+- <strong>调试</strong> 复杂的异步操作和跨上下文通信
+- <strong>参与</strong> 开源扩展项目和浏览器标准的开发
 
-🌟 **成就解锁**：你已经构建了一个完整、功能齐全的浏览器扩展，展示了专业开发实践和现代网页标准！
+<strong>更进一步的机会</strong>:
+- **Chrome Web Store 开发者**: 发布供数百万用户使用的扩展
+- **Web 性能工程师**: 专注于优化和用户体验
+- <strong>浏览器平台开发者</strong>: 为浏览器引擎开发做贡献
+- <strong>扩展框架创作者</strong>: 构建帮助其他开发者的工具
+- <strong>开发者关系</strong>: 通过教学和内容创作分享知识
+
+🌟 <strong>成就解锁</strong>: 你已经构建了一个完整、可用的浏览器扩展，展示了专业开发实践和现代 Web 标准!
 
 ## 作业
 
@@ -583,6 +589,6 @@ timeline
 ---
 
 <!-- CO-OP TRANSLATOR DISCLAIMER START -->
-**免责声明**：  
-本文件由人工智能翻译服务[Co-op Translator](https://github.com/Azure/co-op-translator)翻译而成。尽管我们努力确保翻译的准确性，但请注意，自动翻译可能存在错误或不准确之处。原始语言的文件应视为权威来源。对于重要信息，建议采用专业人工翻译。对于因使用本翻译而产生的任何误解或误释，我们不承担任何责任。
+**免责声明**：
+本文件由 AI 翻译服务 [Co-op Translator](https://github.com/Azure/co-op-translator) 翻译完成。尽管我们力求准确，但请注意，自动翻译可能包含错误或不准确之处。原始语言版文件应视为权威来源。对于重要信息，建议使用专业人工翻译。我们对因使用本翻译而产生的任何误解或误释不承担责任。
 <!-- CO-OP TRANSLATOR DISCLAIMER END -->

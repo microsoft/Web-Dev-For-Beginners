@@ -1,55 +1,55 @@
-# Készíts egy önéletrajz weboldalt a VSCode.dev segítségével
+# Önéletrajzi weboldal készítése VSCode.dev használatával
 
-Fejleszd karrierlehetőségeidet egy professzionális önéletrajz weboldal létrehozásával, amely interaktív, modern formátumban mutatja be készségeidet és tapasztalataidat. A hagyományos PDF-ek küldése helyett képzeld el, hogy egy elegáns, reszponzív weboldalt biztosítasz a toborzóknak, amely nemcsak a képesítéseidet, hanem a webfejlesztési képességeidet is bemutatja.
+Javítsd karrierkilátásaidat egy professzionális önéletrajzi weboldal készítésével, amely interaktív, modern formátumban mutatja be készségeidet és tapasztalataidat. A hagyományos PDF-ek küldése helyett képzeld el, hogy egy letisztult, reszponzív weboldalt adsz meg a toborzóknak, amely egyszerre mutatja be a képesítéseidet és webfejlesztési képességeidet.
 
-Ez a gyakorlati feladat lehetőséget ad arra, hogy minden VSCode.dev készségedet gyakorold, miközben valami igazán hasznosat hozol létre a karriered számára. Megtapasztalhatod a teljes webfejlesztési munkafolyamatot – a repozitórium létrehozásától a telepítésig – mindezt a böngésződben.
+Ez a gyakorlati feladat során a VSCode.dev összes készségét alkalmazod, miközben valami igazán hasznosat alkotsz a karrieredhez. Megismered a teljes webfejlesztési munkafolyamatot – a repository létrehozásától az üzembe helyezésig –, mindezt a böngésződben.
 
-A projekt befejezésével egy professzionális online jelenlétet hozol létre, amely könnyen megosztható a potenciális munkaadókkal, frissíthető, ahogy a készségeid fejlődnek, és testreszabható, hogy illeszkedjen a személyes márkádhoz. Ez pontosan az a gyakorlati projekt, amely valódi webfejlesztési készségeket mutat be.
+A projekt elvégzésével olyan professzionális online jelenlétre teszel szert, amelyet könnyedén megoszthatsz a lehetséges munkáltatókkal, frissíthetsz a készségeid fejlődésével, és a személyes márkádhoz igazíthatsz. Pontosan az ilyen gyakorlati projektek bizonyítják a valós webfejlesztési készségeket.
 
 ## Tanulási célok
 
 A feladat elvégzése után képes leszel:
 
-- **Létrehozni** és kezelni egy teljes webfejlesztési projektet a VSCode.dev segítségével
-- **Felépíteni** egy professzionális weboldalt szemantikus HTML elemekkel
-- **Stílusozni** reszponzív elrendezéseket modern CSS technikákkal
-- **Megvalósítani** interaktív funkciókat alapvető webtechnológiák használatával
-- **Telepíteni** egy élő weboldalt, amely megosztható URL-en keresztül elérhető
-- **Bemutatni** verziókezelési legjobb gyakorlatokat a fejlesztési folyamat során
+- **Létrehozni** és kezelni egy teljes webfejlesztési projektet a VSCode.dev használatával
+- **Felépíteni** egy professzionális weboldalt szemantikus HTML-elemekkel
+- **Stílusozni** reszponzív elrendezéseket modern CSS-technológiákkal
+- **Megvalósítani** interaktív funkciókat alapvető webes technológiákkal
+- **Közzétenni** egy élő weboldalt megosztható URL-címen
+- **Bemutatni** a verziókezelés bevált gyakorlatait a fejlesztési folyamat során
 
 ## Előfeltételek
 
-A feladat megkezdése előtt győződj meg róla, hogy rendelkezel:
+A feladat megkezdése előtt győződj meg róla, hogy rendelkezel a következőkkel:
 
-- GitHub fiókkal (hozz létre egyet a [github.com](https://github.com/) oldalon, ha szükséges)
-- A VSCode.dev leckéjének elvégzésével, amely az interfész navigációját és alapvető műveleteit ismerteti
-- Alapvető HTML struktúra és CSS stílus fogalmak megértésével
+- GitHub-fiók (hozz létre egyet itt: [github.com](https://github.com/) ha szükséges)
+- A VSCode.dev-lecke elvégzése, amely az interfész használatát és az alapműveleteket ismerteti
+- A HTML-struktúra és a CSS-stílusok alapvető ismerete
 
-## Projekt előkészítése és repozitórium létrehozása
+## Projektbeállítás és repository létrehozása
 
-Kezdjük a projekt alapjainak előkészítésével. Ez a folyamat tükrözi a valós fejlesztési munkafolyamatokat, ahol a projektek megfelelő repozitórium inicializálással és struktúra tervezéssel kezdődnek.
+Kezdjük a projekt alapjainak lefektetésével. Ez a folyamat a valós fejlesztési munkafolyamatokat követi, ahol a projektek a repository megfelelő inicializálásával és a struktúra megtervezésével indulnak.
 
-### 1. lépés: Hozd létre a GitHub repozitóriumodat
+### 1. lépés: GitHub-repository létrehozása
 
-Egy dedikált repozitórium létrehozása biztosítja, hogy a projekted már a kezdetektől megfelelően szervezett és verziókezeléssel ellátott legyen.
+A dedikált repository gondoskodik róla, hogy a projekt már a kezdetektől megfelelően rendszerezett és verziókezelt legyen.
 
-1. **Navigálj** a [GitHub.com](https://github.com) oldalra, és jelentkezz be a fiókodba
-2. **Kattints** a zöld "New" gombra vagy a jobb felső sarokban található "+" ikonra
-3. **Nevezd el** a repozitóriumodat `my-resume` néven (vagy válassz egy személyre szabott nevet, például `john-smith-resume`)
-4. **Adj hozzá** egy rövid leírást: "Professzionális önéletrajz weboldal HTML és CSS segítségével"
-5. **Válaszd** a "Public" opciót, hogy az önéletrajzod elérhető legyen a potenciális munkaadók számára
-6. **Jelöld be** az "Add a README file" opciót, hogy létrehozz egy kezdeti projektleírást
-7. **Kattints** a "Create repository" gombra a beállítások véglegesítéséhez
+1. **Lépj** a következő oldalra: [GitHub.com](https://github.com) és jelentkezz be a fiókodba
+2. **Kattints** a zöld „New” gombra vagy a jobb felső sarokban található „+” ikonra
+3. **Nevezd el** a repository-dat `my-resume` (vagy válassz egy személyre szabott nevet, például `john-smith-resume`)
+4. **Adj hozzá** egy rövid leírást: „Professzionális önéletrajzi weboldal HTML-lel és CSS-sel”
+5. **Válaszd** a „Public” beállítást, hogy a lehetséges munkáltatók is elérhessék az önéletrajzodat
+6. **Jelöld be** az „Add a README file” lehetőséget a kezdeti projektleírás létrehozásához
+7. **Kattints** a „Create repository” gombra a beállítás befejezéséhez
 
-> 💡 **Repozitórium elnevezési tipp**: Használj leíró, professzionális neveket, amelyek egyértelműen jelzik a projekt célját. Ez segít a megosztásnál vagy portfólió bemutatók során.
+> 💡 **Tipp a repository elnevezéséhez**: Használj leíró, professzionális neveket, amelyek egyértelműen jelzik a projekt célját. Ez hasznos, amikor megosztod a projektet a munkáltatókkal, vagy portfólió-áttekintéseken mutatod be.
 
-### 2. lépés: Projekt struktúra inicializálása
+### 2. lépés: A projektstruktúra inicializálása
 
-Mivel a VSCode.dev legalább egy fájlt igényel a repozitórium megnyitásához, létrehozzuk a fő HTML fájlunkat közvetlenül a GitHubon, mielőtt átváltanánk a webes szerkesztőre.
+Mivel a VSCode.dev megnyitásához legalább egy fájlra van szükség a repository-ban, a webes szerkesztőre váltás előtt közvetlenül a GitHubon létrehozzuk a fő HTML-fájlt.
 
-1. **Kattints** az "új fájl létrehozása" linkre az új repozitóriumodban
-2. **Írd be** az `index.html` fájlnevet
-3. **Add hozzá** ezt a kezdeti HTML struktúrát:
+1. **Kattints** az új repository-ban a „creating a new file” hivatkozásra
+2. **Írd be** `index.html` fájlnévként
+3. **Add hozzá** ezt a kezdeti HTML-struktúrát:
 
 ```html
 <!DOCTYPE html>
@@ -66,49 +66,50 @@ Mivel a VSCode.dev legalább egy fájlt igényel a repozitórium megnyitásához
 </html>
 ```
 
-4. **Írj** egy commit üzenetet: "Kezdeti HTML struktúra hozzáadása"
-5. **Kattints** a "Commit new file" gombra a változtatások mentéséhez
+4. **Írj** egy commitüzenetet: „Kezdeti HTML-struktúra hozzáadása”
+5. **Kattints** a „Commit new file” gombra a módosítások mentéséhez
 
 ![Kezdeti fájl létrehozása a GitHubon](../../../../translated_images/hu/new-file-github.com.c886796d800e8056.webp)
 
-**Ez a kezdeti beállítás a következőket valósítja meg:**
-- **Létrehozza** a megfelelő HTML5 dokumentum struktúrát szemantikus elemekkel
-- **Tartalmazza** a viewport meta tag-et a reszponzív design kompatibilitás érdekében
-- **Beállítja** a leíró oldal címet, amely megjelenik a böngésző fülekben
-- **Megteremti** a professzionális tartalom szervezésének alapját
+**A kezdeti beállítás eredményei:**
+- **Létrehozza** a megfelelő HTML5-dokumentumstruktúrát szemantikus elemekkel
+- **Tartalmazza** a reszponzív megjelenítéshez szükséges viewport metacímkét
+- **Beállít** egy leíró oldalcímet, amely a böngészőfüleken jelenik meg
+- **Lefekteti** a professzionális tartalomrendszerezés alapjait
 
-## Munka a VSCode.dev-ben
 
-Most, hogy a repozitórium alapja létrejött, váltsunk át a VSCode.dev-re a fő fejlesztési munkához. Ez a webalapú szerkesztő minden szükséges eszközt biztosít a professzionális webfejlesztéshez.
+## Munka a VSCode.dev környezetben
 
-### 3. lépés: Nyisd meg a projektedet a VSCode.dev-ben
+Most, hogy lefektettük a repository alapjait, térjünk át a VSCode.dev-re a fejlesztési munka elvégzéséhez. Ez a webalapú szerkesztő minden eszközt biztosít a professzionális webfejlesztéshez.
 
-1. **Navigálj** a [vscode.dev](https://vscode.dev) oldalra egy új böngészőfülben
-2. **Kattints** az "Open Remote Repository" gombra a kezdőképernyőn
-3. **Másold** a repozitórium URL-jét a GitHubról, és illeszd be a mezőbe
+### 3. lépés: A projekt megnyitása a VSCode.dev-ben
+
+1. **Lépj** a következő oldalra: [vscode.dev](https://vscode.dev) egy új böngészőlapon
+2. **Kattints** a kezdőképernyő „Open Remote Repository” lehetőségére
+3. **Másold ki** a repository URL-címét a GitHubról, és illeszd be a beviteli mezőbe
 
    Formátum: `https://github.com/your-username/my-resume`
    
-   *Cseréld ki a `your-username` részt a tényleges GitHub felhasználónevedre*
+   *Cseréld le `your-username` a saját GitHub-felhasználónevedre*
 
-4. **Nyomd meg** az Entert a projekt betöltéséhez
+4. **Nyomd meg** az Enter billentyűt a projekt betöltéséhez
 
-✅ **Sikerjelző**: A projekt fájljait az Explorer oldalsávban kell látnod, az `index.html` pedig szerkesztésre elérhető a fő szerkesztő területen.
+✅ **A sikeres betöltés jele**: A projekt fájljainak meg kell jelenniük az Explorer oldalsávon, és `index.html` szerkeszthetőnek kell lenniük a fő szerkesztőterületen.
 
-![Projekt betöltve a VSCode.dev-ben](../../../../translated_images/hu/project-on-vscode.dev.e79815a9a95ee7fe.webp)
+![A projekt betöltve a VSCode.dev-be](../../../../translated_images/hu/project-on-vscode.dev.e79815a9a95ee7fe.webp)
 
-**Amit az interfészen látsz:**
-- **Explorer oldalsáv**: **Megjeleníti** a repozitórium fájljait és mappastruktúráját
-- **Szerkesztő terület**: **Mutatja** a kiválasztott fájlok tartalmát szerkesztésre
-- **Tevékenység sáv**: **Hozzáférést biztosít** olyan funkciókhoz, mint a Source Control és Extensions
-- **Állapotsáv**: **Jelzi** a kapcsolat állapotát és az aktuális branch információit
+**A felület elemei:**
+- **Explorer oldalsáv**: **Megjeleníti** a repository fájljait és mappaszerkezetét
+- **Szerkesztőterület**: **Megjeleníti** a kiválasztott fájlok szerkeszthető tartalmát
+- **Tevékenységsáv**: **Hozzáférést biztosít** az olyan funkciókhoz, mint a Source Control és az Extensions
+- **Állapotsor**: **Jelzi** a kapcsolódás állapotát és az aktuális ág adatait
 
-### 4. lépés: Építsd fel az önéletrajz tartalmát
+### 4. lépés: Az önéletrajz tartalmának elkészítése
 
-Cseréld le az `index.html` helyőrző tartalmát egy átfogó önéletrajz struktúrára. Ez a HTML biztosítja a professzionális bemutatás alapját.
+Cseréld le a helyőrző tartalmat ebben a fájlban: `index.html` egy átfogó önéletrajz-struktúrára. Ez a HTML professzionális alapot ad a képesítéseid bemutatásához.
 
 <details>
-<summary><b>Teljes HTML önéletrajz struktúra</b></summary>
+<summary><b>Teljes HTML-önéletrajz-struktúra</b></summary>
 
 ```html
 <!DOCTYPE html>
@@ -117,7 +118,7 @@ Cseréld le az `index.html` helyőrző tartalmát egy átfogó önéletrajz stru
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link href="style.css" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@7.3.1/css/all.min.css" integrity="sha512-QeR2VH+lsBE5LSAe1Q5EnTBbe7XTBubt8dG93Y7gidSgdMCr8nVqKcfKAMyN96SV8KDbZVTDXChatu5G2KQGzg==" crossorigin="anonymous" referrerpolicy="no-referrer">
     <title>Your Name - Professional Resume</title>
 </head>
 <body>
@@ -209,26 +210,26 @@ Cseréld le az `index.html` helyőrző tartalmát egy átfogó önéletrajz stru
 ```
 </details>
 
-**Testreszabási irányelvek:**
-- **Cseréld le** az összes helyőrző szöveget a tényleges információiddal
-- **Igazítsd** a szekciókat a tapasztalati szintedhez és karrier fókuszodhoz
-- **Adj hozzá** vagy távolíts el szekciókat szükség szerint (pl. Tanúsítványok, Önkéntes munka, Nyelvek)
-- **Tartalmazz** linkeket a tényleges profiljaidhoz és projektjeidhez
+**Testreszabási útmutató:**
+- **Cserélj le** minden helyőrző szöveget a saját adataidra
+- **Módosítsd** a szakaszokat a tapasztalati szintedhez és a karrieredhez igazítva
+- **Adj hozzá** vagy távolíts el szakaszokat szükség szerint (például: Tanúsítványok, Önkéntes munka, Nyelvek)
+- **Tegyél bele** hivatkozásokat a saját profiljaidhoz és projektjeidhez
 
-### 5. lépés: Támogató fájlok létrehozása
+### 5. lépés: Kiegészítő fájlok létrehozása
 
-A professzionális weboldalak szervezett fájlstruktúrát igényelnek. Hozd létre a CSS stíluslapot és a konfigurációs fájlokat, amelyek szükségesek a teljes projekthez.
+A professzionális weboldalak rendezett fájlstruktúrát igényelnek. Hozd létre a CSS-stíluslapot és a konfigurációs fájlokat, amelyek a teljes projekthez szükségesek.
 
-1. **Vidd az egeret** a projekt mappa neve fölé az Explorer oldalsávban
-2. **Kattints** az "Új fájl" ikonra (📄+), amely megjelenik
+1. **Vidd az egérmutatót** az Explorer oldalsávon a projektmappa neve fölé
+2. **Kattints** a „New File” ikonra (📄+) amely megjelenik
 3. **Hozd létre** ezeket a fájlokat egyenként:
-   - `style.css` (stílus és elrendezés)
-   - `codeswing.json` (a preview bővítmény konfigurációjához)
+   - `style.css` (a stílusokhoz és az elrendezéshez)
+   - `codeswing.json` (az előnézeti bővítmény konfigurációjához)
 
-**CSS fájl létrehozása (`style.css`):**
+**A CSS-fájl létrehozása (`style.css`):**
 
 <details>
-<summary><b>Professzionális CSS stílus</b></summary>
+<summary><b>Professzionális CSS-stílusok</b></summary>
 
 ```css
 /* Modern Resume Styling */
@@ -401,7 +402,7 @@ li:before {
 ```
 </details>
 
-**Konfigurációs fájl létrehozása (`codeswing.json`):**
+**A konfigurációs fájl létrehozása (`codeswing.json`):**
 
 ```json
 {
@@ -410,115 +411,173 @@ li:before {
 }
 ```
 
-**CSS funkciók megértése:**
-- **Használja** a CSS Grid-et a reszponzív, professzionális elrendezéshez
-- **Megvalósítja** a modern színsémákat gradiens fejlécekkel
-- **Tartalmazza** a hover effektusokat és sima átmeneteket az interaktivitás érdekében
-- **Biztosítja** a reszponzív dizájnt, amely minden eszközméreten működik
-- **Hozzáadja** a nyomtatásbarát stílusokat PDF generáláshoz
+**A CSS-funkciók ismertetése:**
+- **Használ** CSS Gridet a reszponzív, professzionális elrendezéshez
+- **Alkalmaz** modern színsémákat színátmenetes fejlécekkel
+- **Tartalmaz** interaktív egér fölé húzási effektusokat és finom átmeneteket
+- **Biztosít** minden eszközméreten működő reszponzív megjelenítést
+- **Hozzáad** PDF-készítéshez alkalmas nyomtatási stílusokat
 
-### 6. lépés: Bővítmények telepítése és konfigurálása
 
-A bővítmények javítják a fejlesztési élményt élő előnézeti képességekkel és fejlesztett munkafolyamat eszközökkel. A CodeSwing bővítmény különösen hasznos webfejlesztési projektekhez.
+### 6. lépés: Bővítmények telepítése és beállítása
 
-**CodeSwing bővítmény telepítése:**
+A bővítmények élő előnézeti lehetőségekkel és továbbfejlesztett munkafolyamat-eszközökkel teszik hatékonyabbá a fejlesztést. A CodeSwing bővítmény különösen hasznos webfejlesztési projektekhez.
 
-1. **Kattints** a Bővítmények ikonra (🧩) a Tevékenység sávban
-2. **Keress** rá a "CodeSwing" kifejezésre a piactér keresőmezőjében
-3. **Válaszd ki** a CodeSwing bővítményt a keresési eredmények közül
-4. **Kattints** a kék "Install" gombra
+**A CodeSwing bővítmény telepítése:**
 
-![CodeSwing bővítmény telepítése](../../../../8-code-editor/images/install-extension.gif)
+1. **Kattints** a Bővítmények ikonra (🧩) a Tevékenységsávon
+2. **Keress rá** a „CodeSwing” kifejezésre a piactéri keresőmezőben
+3. **Válaszd ki** a CodeSwing bővítményt a keresési találatok közül
+4. **Kattints** a kék „Install” gombra
 
-**Mit biztosít a CodeSwing:**
-- **Lehetővé teszi** a weboldal élő előnézetét szerkesztés közben
-- **Valós időben megjeleníti** a változtatásokat manuális frissítés nélkül
-- **Támogatja** több fájltípust, beleértve a HTML-t, CSS-t és JavaScriptet
-- **Biztosítja** az integrált fejlesztési környezet élményt
+![A CodeSwing bővítmény telepítése](../../../../8-code-editor/images/install-extension.gif)
 
-**Azonnali eredmények telepítés után:**
-Amint a CodeSwing telepítve van, az önéletrajz weboldalad élő előnézete megjelenik a szerkesztőben. Ez lehetővé teszi, hogy pontosan lásd, hogyan néz ki az oldal, miközben változtatásokat végzel.
+**A CodeSwing funkciói:**
+- **Lehetővé teszi** a weboldal élő előnézetének megtekintését szerkesztés közben
+- **Megjeleníti** a módosításokat valós időben, manuális frissítés nélkül
+- **Támogatja** a többféle fájltípust, köztük a HTML-t, a CSS-t és a JavaScriptet
+- **Biztosít** integrált fejlesztőkörnyezetet
 
-![CodeSwing bővítmény élő előnézetet mutat](../../../../translated_images/hu/after-codeswing-extension-pb.0ebddddcf73b5509.webp)
+**Azonnali eredmény a telepítés után:**
+A CodeSwing telepítését követően az önéletrajzi weboldalad élő előnézete megjelenik a szerkesztőben. Így a módosítások közben pontosan láthatod, hogyan néz ki az oldalad.
 
-**Az interfész fejlesztett megértése:**
-- **Megosztott nézet**: **Mutatja** a kódot az egyik oldalon és az élő előnézetet a másikon
-- **Valós idejű frissítések**: **Azonnal tükrözi** a változtatásokat gépelés közben
-- **Interaktív előnézet**: **Lehetővé teszi** a linkek és interakciók tesztelését
-- **Mobil szimuláció**: **Biztosítja** a reszponzív dizájn tesztelési képességeit
+![A CodeSwing bővítmény élő előnézettel](../../../../translated_images/hu/after-codeswing-extension-pb.0ebddddcf73b5509.webp)
+
+**A továbbfejlesztett felület elemei:**
+- **Osztott nézet**: **Megjeleníti** a kódodat az egyik oldalon, az élő előnézetet pedig a másikon
+- **Valós idejű frissítések**: **Azonnal tükrözik** a gépelés közben végzett módosításokat
+- **Interaktív előnézet**: **Lehetővé teszi** a hivatkozások és interakciók tesztelését
+- **Mobilnézet-szimuláció**: **Biztosít** reszponzív megjelenítési tesztelési lehetőségeket
 
 ### 7. lépés: Verziókezelés és közzététel
 
-Most, hogy az önéletrajz weboldalad elkészült, használd a Git-et a munkád mentésére és online elérhetővé tételére.
+Most, hogy elkészült az önéletrajzi weboldalad, használd a Git-et a munka mentéséhez és online közzétételéhez.
 
-**Változtatások elkötelezése:**
+**A módosítások commitolása:**
 
-1. **Kattints** a Verziókezelés ikonra (🌿) a Tevékenység sávban
-2. **Tekintsd át** az összes létrehozott és módosított fájlt a "Changes" szekcióban
-3. **Stage-eld** a változtatásokat a "+" ikonra kattintva minden fájl mellett
-4. **Írj** egy leíró commit üzenetet, például:
-   - "Teljes önéletrajz weboldal hozzáadása reszponzív dizájnnal"
-   - "Professzionális stílus és tartalom struktúra megvalósítása"
-5. **Kattints** a pipa (✓) ikonra a commit és push végrehajtásához
+1. **Kattints** a Source Control ikonra (🌿) a Tevékenységsávon
+2. **Ellenőrizd** a „Changes” szakaszban az összes létrehozott és módosított fájlt
+3. **Állítsd elő** a módosításokat az egyes fájlok melletti „+” ikonra kattintva
+4. **Írj** egy leíró commitüzenetet, például:
+   - „Teljes önéletrajzi weboldal hozzáadása reszponzív megjelenítéssel”
+   - „Professzionális stílusok és tartalomstruktúra megvalósítása”
+5. **Kattints** a pipára (✓) a módosítások commitolásához és pusholásához
 
-**Hatékony commit üzenet példák:**
-- "Professzionális önéletrajz tartalom és stílus hozzáadása"
-- "Reszponzív dizájn megvalósítása mobil kompatibilitáshoz"
-- "Kapcsolati információk és projekt linkek frissítése"
+**Példák hatékony commitüzenetekre:**
+- „Professzionális önéletrajzi tartalom és stílusok hozzáadása”
+- „Reszponzív megjelenítés megvalósítása mobileszközökhöz”
+- „Kapcsolattartási adatok és projekthivatkozások frissítése”
 
-> 💡 **Professzionális tipp**: A jó commit üzenetek segítenek nyomon követni a projekt fejlődését és bemutatják a részletekre való odafigyelést – olyan tulajdonságokat, amelyeket a munkaadók értékelnek.
+> 💡 **Professzionális tipp**: A jó commitüzenetek segítenek követni a projekt fejlődését, és bizonyítják a részletekre fordított figyelmet – ezt a munkáltatók nagyra értékelik.
 
-**A közzétett oldal elérése:**
-Miután elkötelezted a változtatásokat, visszatérhetsz a GitHub repozitóriumodhoz a bal felső sarokban található hamburger menü (☰) segítségével. Az önéletrajz weboldalad most már verziókezelve van, és készen áll a telepítésre vagy megosztásra.
+**A közzétett webhely elérése:**
+A commitolás után a hamburger menüvel visszatérhetsz a GitHub-repository-dhoz (☰) a bal felső sarokban. Az önéletrajzi weboldalad most már verziókezelt, és készen áll az üzembe helyezésre vagy a megosztásra.
 
 ## Eredmények és következő lépések
 
-**Gratulálunk! 🎉** Sikeresen létrehoztál egy professzionális önéletrajz weboldalt a VSCode.dev segítségével. A projekted bemutatja:
+**Gratulálunk! 🎉** Sikeresen elkészítettél egy professzionális önéletrajzi weboldalt a VSCode.dev használatával. A projekted a következőket mutatja be:
 **Bemutatott technikai készségek:**
-- **Repozitórium kezelés**: Teljes projekt struktúra létrehozása és szervezése
-- **Webfejlesztés**: Reszponzív weboldal építése modern HTML5 és CSS3 használatával
-- **Verziókezelés**: Megfelelő Git munkafolyamat megvalósítása értelmes commitokkal
-- **Eszközhasználat**: Hatékonyan használta a VSCode.dev interfészét és bővítményrendszerét
+- **Repository-kezelés**: Létrehoztál és rendszereztél egy teljes projektstruktúrát
+- **Webfejlesztés**: Modern HTML5 és CSS3 használatával reszponzív weboldalt készítettél
+- **Verziókezelés**: Jelentéssel bíró commitokkal megfelelő Git-munkafolyamatot valósítottál meg
+- **Eszközismeret**: Hatékonyan használtad a VSCode.dev felületét és bővítményrendszerét
 
-**Elért professzionális eredmények:**
-- **Online jelenlét**: Egy megosztható URL, amely bemutatja a képesítéseidet
-- **Modern formátum**: Egy interaktív alternatíva a hagyományos PDF önéletrajzokhoz
-- **Bemutatható készségek**: Konkrét bizonyíték a webfejlesztési képességeidre
-- **Könnyű frissítések**: Egy alap, amelyet folyamatosan fejleszthetsz és testreszabhatsz
+**Elért szakmai eredmények:**
+- **Online jelenlét**: Megosztható URL-cím, amely bemutatja a képesítéseidet
+- **Modern formátum**: Interaktív alternatíva a hagyományos PDF-önéletrajzok helyett
+- **Bemutatható készségek**: Kézzelfogható bizonyíték a webfejlesztési képességeidre
+- **Könnyen frissíthető**: Olyan alap, amelyet folyamatosan továbbfejleszthetsz és személyre szabhatsz
 
-### Telepítési lehetőségek
+### Üzembe helyezési lehetőségek
 
-Hogy az önéletrajzod elérhető legyen a munkaadók számára, fontold meg ezeket a hosting opciókat:
+Ha szeretnéd, hogy a munkáltatók elérjék az önéletrajzodat, fontold meg az alábbi tárhelyszolgáltatási lehetőségeket:
 
 **GitHub Pages (Ajánlott):**
-1. Menj a repozitóriumod Beállítások részéhez a GitHubon
-2. Görgess le a "Pages" szekcióhoz
-3. Válaszd a "Deploy from a branch" opciót, és válaszd a "main" ágat
-4. Az oldalad elérhető lesz a `https://your-username.github.io/my-resume` címen
+1. Nyisd meg a repository Settings oldalát a GitHubon
+2. Görgess a „Pages” szakaszig
+3. Válaszd a „Deploy from a branch” lehetőséget, majd a „main” ágat
+4. Az oldalad ezen a címen lesz elérhető: `https://your-username.github.io/my-resume`
 
 **Alternatív platformok:**
-- **Netlify**: Automatikus telepítés egyedi domainekkel
-- **Vercel**: Gyors telepítés modern hosting funkciókkal
-- **GitHub Codespaces**: Fejlesztési környezet beépített előnézettel
+- **Netlify**: Automatikus üzembe helyezés egyéni domainekkel
+- **Vercel**: Gyors üzembe helyezés korszerű tárhelyszolgáltatási funkciókkal
+- **GitHub Codespaces**: Fejlesztőkörnyezet beépített előnézettel
 
-### Fejlesztési javaslatok
+### Továbbfejlesztési javaslatok
 
-Fejleszd tovább kész
-- **Hozzáférhetőség**: Ismerd meg a WCAG irányelveket az inkluzív webdesign érdekében  
-- **Teljesítmény**: Fedezd fel az optimalizálási eszközöket, mint például a Lighthouse  
-- **SEO**: Értsd meg a keresőoptimalizálás alapjait  
+A következő funkciók hozzáadásával továbbfejlesztheted készségeidet:
 
-**Szakmai fejlődés:**  
-- **Portfólió építése**: Készíts további projekteket, hogy bemutathasd sokoldalú képességeidet  
-- **Nyílt forráskód**: Vegyél részt meglévő projektekben, hogy tapasztalatot szerezz az együttműködésben  
-- **Kapcsolatépítés**: Oszd meg az önéletrajz weboldaladat fejlesztői közösségekben visszajelzésért  
-- **Folyamatos tanulás**: Kövesd a webfejlesztési trendeket és technológiákat  
+**Technikai fejlesztések:**
+- **JavaScript-interaktivitás**: Adj hozzá finom görgetést vagy interaktív elemeket
+- **Sötét mód kapcsoló**: Valósítsd meg a téma váltását a felhasználó igényei szerint
+- **Kapcsolatfelvételi űrlap**: Tedd lehetővé, hogy a lehetséges munkáltatók közvetlenül kapcsolatba léphessenek veled
+- **SEO-optimalizálás**: Adj hozzá metacímkéket és strukturált adatokat, hogy jobb legyen a keresési láthatóság
+
+**Tartalmi bővítések:**
+- **Projektportfólió**: Hivatkozz GitHub-repository-kra és élő bemutatókra
+- **Készségek vizualizálása**: Készíts folyamatjelzőket vagy készségértékelő rendszereket
+- **Ajánlások szakasz**: Tegyél bele kollégáktól vagy oktatóktól származó ajánlásokat
+- **Blogintegráció**: Adj hozzá blogszakaszt, amely bemutatja a tanulási utadat
+
+## GitHub Copilot Agent-kihívás 🚀
+
+Az Agent mód segítségével teljesítsd a következő kihívást:
+
+**Leírás:** Bővítsd önéletrajzi weboldaladat olyan fejlett funkciókkal, amelyek bemutatják a professzionális webfejlesztési képességeidet és a modern tervezési alapelvek ismeretét.
+
+**Utasítás:** A meglévő önéletrajzi weboldaladra építve valósítsd meg a következő fejlett funkciókat:
+1. Adj hozzá sötét/és világos témaváltót finom átmenetekkel
+2. Készíts interaktív készségszakaszt animált folyamatjelzőkkel
+3. Valósíts meg egy űrlapellenőrzéssel ellátott kapcsolatfelvételi űrlapot
+4. Adj hozzá projektekből álló portfóliószakaszt egér fölé húzási effektusokkal és modális felugró ablakokkal
+5. Tegyél bele egy blogszakaszt legalább 3 mintabejegyzéssel a tanulási utadról
+6. Optimalizáld az oldalt SEO-ra megfelelő metacímkékkel, strukturált adatokkal és teljesítményjavítással
+7. Helyezd üzembe a továbbfejlesztett webhelyet GitHub Pages vagy Netlify használatával
+8. Dokumentáld az összes új funkciót a README.md fájlban képernyőképekkel együtt
+
+A továbbfejlesztett weboldalad mutassa be a modern webfejlesztési gyakorlatok ismeretét, beleértve a reszponzív megjelenítést, a JavaScript-interaktivitást és a professzionális üzembehelyezési munkafolyamatokat.
+
+## Kihívás kibővítése
+
+Szeretnéd továbbfejleszteni a készségeidet? Próbáld ki ezeket a haladó kihívásokat:
+
+**📱 Mobilközpontú újratervezés:** Építsd újra teljesen az oldaladat mobilközpontú megközelítéssel, CSS Grid és Flexbox használatával
+
+**🔍 SEO-optimalizálás:** Valósíts meg átfogó SEO-t metacímkékkel, strukturált adatokkal és teljesítményoptimalizálással
+
+**🌐 Többnyelvű támogatás:** Adj hozzá nemzetköziesítési funkciókat több nyelv támogatásához
+
+**📊 Analitikai integráció:** Adj hozzá Google Analytics szolgáltatást a látogatói aktivitás követéséhez és a tartalom optimalizálásához
+
+**🚀 Teljesítményoptimalizálás:** Érj el tökéletes Lighthouse-pontszámot minden kategóriában
+
+## Áttekintés és önálló tanulás
+
+Bővítsd ismereteidet az alábbi forrásokkal:
+
+**A VSCode.dev haladó funkciói:**
+- [VSCode.dev-dokumentáció](https://code.visualstudio.com/docs/editor/vscode-web?WT.mc_id=academic-0000-alfredodeza) - Teljes útmutató a webalapú szerkesztéshez
+- [GitHub Codespaces](https://docs.github.com/en/codespaces) - Felhőalapú fejlesztőkörnyezetek
+
+**Webfejlesztési bevált gyakorlatok:**
+- **Reszponzív megjelenítés**: Ismerkedj meg a CSS Grid és a Flexbox használatával a modern elrendezésekhez
+- **Akadálymentesség**: Ismerd meg a WCAG irányelveit a befogadó webdizájnhoz
+- **Teljesítmény**: Ismerkedj meg az optimalizálásra szolgáló eszközökkel, például a Lighthouse-zal
+- **SEO**: Ismerd meg a keresőoptimalizálás alapjait
+
+**Szakmai fejlődés:**
+- **Portfólióépítés**: Készíts további projekteket, hogy bemutasd sokoldalú készségeidet
+- **Nyílt forráskód**: Járulj hozzá meglévő projektekhez, hogy együttműködési tapasztalatot szerezz
+- **Kapcsolatépítés**: Oszd meg önéletrajzi weboldaladat a fejlesztői közösségekben, és kérj visszajelzést
+- **Folyamatos tanulás**: Kövesd nyomon a webfejlesztési trendeket és technológiákat
 
 ---
 
-**Következő lépések:** Oszd meg az önéletrajz weboldaladat barátokkal, családtagokkal vagy mentorokkal visszajelzésért. Használd az ő javaslataikat, hogy finomítsd és fejleszd a dizájnt. Ne feledd, ez a projekt nem csupán egy önéletrajz – ez a webfejlesztőként való fejlődésed bemutatása!
+**Következő lépések:** Oszd meg önéletrajzi weboldaladat barátaiddal, családtagjaiddal vagy mentoraiddal, és kérj visszajelzést. Használd fel a javaslataikat a terv továbbfejlesztéséhez és tökéletesítéséhez. Ne feledd, ez a projekt nem csupán egy önéletrajz – hanem annak bemutatása, hogyan fejlődtél webfejlesztőként!
 
 ---
 
-**Felelősség kizárása**:  
-Ez a dokumentum az AI fordítási szolgáltatás [Co-op Translator](https://github.com/Azure/co-op-translator) segítségével lett lefordítva. Bár törekszünk a pontosságra, kérjük, vegye figyelembe, hogy az automatikus fordítások hibákat vagy pontatlanságokat tartalmazhatnak. Az eredeti dokumentum az eredeti nyelvén tekintendő hiteles forrásnak. Fontos információk esetén javasolt professzionális emberi fordítást igénybe venni. Nem vállalunk felelősséget semmilyen félreértésért vagy téves értelmezésért, amely a fordítás használatából eredhet.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Jogi nyilatkozat**:
+Ez a dokumentum az AI fordítási szolgáltatás, a [Co-op Translator](https://github.com/Azure/co-op-translator) segítségével készült. Bár az pontosságra törekszünk, kérjük, vegye figyelembe, hogy az automatikus fordítások hibákat vagy pontatlanságokat tartalmazhatnak. Az eredeti dokumentum az anyanyelvén tekintendő hiteles forrásnak. Fontos információk esetén professzionális emberi fordítást javasolunk. Nem vállalunk felelősséget semmilyen félreértésért vagy téves értelmezésért, amely ebből a fordításból ered.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

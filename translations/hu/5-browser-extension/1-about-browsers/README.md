@@ -1,79 +1,81 @@
-# Böngésző bővítmény projekt 1. rész: Minden a böngészőkről
+# Böngészőbővítmény-projekt, 1. rész: minden a böngészőkről
 
 ```mermaid
 journey
-    title A böngészőbővítmény-fejlesztési utad
-    section Alapok
+    title Your Browser Extension Development Journey
+    section Foundation
       Understand browsers: 3: Student
       Learn extension types: 4: Student
       Setup development: 4: Student
-    section Fejlesztés
+    section Development
       Build interface: 4: Student
       Add functionality: 5: Student
       Handle data: 5: Student
-    section Integráció
+    section Integration
       Test in browser: 5: Student
       Debug issues: 4: Student
       Polish experience: 5: Student
 ```
-![Böngésző vázlatjegyzet](../../../../translated_images/hu/browser.60317c9be8b7f84a.webp)
-> Vázlatjegyzet készítője: [Wassim Chegham](https://dev.to/wassimchegham/ever-wondered-what-happens-when-you-type-in-a-url-in-an-address-bar-in-a-browser-3dob)
 
-## Előadás előtti kvíz
+![Böngészőkről készült sketchnote](../../../../translated_images/hu/browser.60317c9be8b7f84a.webp)
+> A sketchnote készítője: [Wassim Chegham](https://dev.to/wassimchegham/ever-wondered-what-happens-when-you-type-in-a-url-in-an-address-bar-in-a-browser-3dob)
 
-[Előadás előtti kvíz](https://ff-quizzes.netlify.app/web/quiz/23)
+## Kvíz az előadás előtt
+
+[Kvíz az előadás előtt](https://ff-quizzes.netlify.app/web/quiz/23)
 
 ### Bevezetés
 
-A böngészőbővítmények mini alkalmazások, amelyek fokozzák a webes böngészési élményt. Ahogy Tim Berners-Lee eredeti interaktív webes víziója is hangsúlyozta, a bővítmények a böngésző képességeit egyszerű dokumentummegjelenítésen túl bővítik. A jelszókezelőktől, amelyek védenek fiókjaidat, a színválasztókig, amelyek segítik a tervezőket tökéletes árnyalatok kiválasztásában, a bővítmények a mindennapi böngészési kihívásokra adnak megoldást.
+A böngészőbővítmények olyan mini alkalmazások, amelyek jobbá teszik a webböngészés élményét. Ahogy Tim Berners-Lee eredeti elképzelése szerint az internet interaktív, a bővítmények is kibővítik a böngésző képességeit az egyszerű dokumentummegjelenítésen túl. A fiókjaidat biztonságban tartó jelszókezelőktől a tervezőknek tökéletes árnyalatokat kereső színválasztókig a bővítmények a mindennapi böngészés kihívásaira kínálnak megoldást.
 
-Mielőtt elkészítenénk az első bővítményedet, ismerjük meg, hogyan működnek a böngészők. Ahogyan Alexander Graham Bellnek is értenie kellett a hangátvitelt a telefon feltalálása előtt, a böngészők alapjainak ismerete segít abban, hogy olyan bővítményeket hozz létre, amelyek zökkenőmentesen integrálódnak a meglévő böngészőrendszerekhez.
+Mielőtt elkészítjük az első bővítményedet, nézzük meg, hogyan működnek a böngészők. Ahogy Alexander Graham Bellnek is meg kellett értenie a hangátvitelt a telefon feltalálása előtt, úgy a böngészők működésének ismerete segít olyan bővítményeket készíteni, amelyek zökkenőmentesen illeszkednek a meglévő böngészőrendszerekhez.
 
-A lecke végére megérted a böngészőarchitektúrát, és elkezded megépíteni első bővítményedet.
+A lecke végére megérted a böngészők felépítését, és megkezded az első bővítményed elkészítését.
 
 ```mermaid
 mindmap
-  root((Böngésző felépítése))
+  root((Browser Architecture))
     Core Components
       Rendering Engine
       JavaScript Engine
       Network Stack
       Storage APIs
     User Interface
-      Cím sáv
-      Fülekezelés
-      Könyvjelzők
-      Bővítmény ikonok
+      Address Bar
+      Tab Management
+      Bookmarks
+      Extension Icons
     Extension System
-      Manifest fájlok
-      Tartalom szkriptek
-      Háttéroldalak
-      Felugró ablakok
+      Manifest Files
+      Content Scripts
+      Background Pages
+      Popup Windows
     Security Model
-      Ugyanazon eredet politikája
-      Jogosultságok API
-      Tartalombiztonság
-      Izolált világok
+      Same-Origin Policy
+      Permissions API
+      Content Security
+      Isolated Worlds
     Development Tools
-      DevTools integráció
-      Hibakereső konzol
-      Teljesítményfigyelő
-      Bővítmény vizsgáló
+      DevTools Integration
+      Debug Console
+      Performance Monitor
+      Extension Inspector
 ```
-## A webes böngészők megértése
 
-Egy webes böngésző lényegében egy kifinomult dokumentumértelmező. Amikor beírod, hogy "google.com" a címsorba, a böngésző bonyolult műveletsorozatot hajt végre – a világ minden táján lévő szerverekről tartalmat kér le, majd azt elemzi és megjeleníti az általa látott interaktív weboldalakká.
+## A webböngészők megismerése
 
-Ez a folyamat tükrözi azt, ahogyan az első webes böngészőt, a WorldWideWeb-et Tim Berners-Lee 1990-ben megtervezte, hogy a hiperhivatkozott dokumentumok mindenki számára elérhetőek legyenek.
+A webböngésző lényegében egy kifinomult dokumentumértelmező. Amikor beírod a „google.com” címet a címsorba, a böngésző összetett műveletsort hajt végre: világszerte szerverektől kér le tartalmat, majd feldolgozza és megjeleníti a kódot, így jönnek létre az interaktív weboldalak, amelyeket látsz.
 
-✅ **Egy kis történelem**: Az első böngészőt 'WorldWideWeb'-nek hívták, és Sir Timothy Berners-Lee készítette 1990-ben.
+Ez a folyamat az első webböngésző, a WorldWideWeb működését idézi, amelyet Tim Berners-Lee tervezett 1990-ben azért, hogy a hivatkozásokkal összekapcsolt dokumentumok mindenki számára elérhetők legyenek.
+
+✅ **Egy kis történelem**: Az első böngésző neve „WorldWideWeb” volt, és Sir Timothy Berners-Lee készítette 1990-ben.
 
 ![korai böngészők](../../../../translated_images/hu/earlybrowsers.d984b711cdf3a42d.webp)
 > Néhány korai böngésző, forrás: [Karen McGrane](https://www.slideshare.net/KMcGrane/week-4-ixd-history-personal-computing)
 
-### Hogyan dolgozza fel a böngésző a webes tartalmat
+### Hogyan dolgozzák fel a böngészők a webes tartalmakat?
 
-A URL beírása és a weboldal megjelenése között több összehangolt lépés zajlik le pár másodperc alatt:
+Az URL beírása és a weboldal megjelenése közötti folyamat több, másodpercek alatt végbemenő, összehangolt lépésből áll:
 
 ```mermaid
 sequenceDiagram
@@ -83,72 +85,73 @@ sequenceDiagram
     participant DNS
     participant Server
     
-    User->>Browser: Beírja az URL-t és megnyomja az Entert
-    Browser->>Extension: beforeRequest esemény kiváltása
-    Extension->>Extension: Ellenőrizze, szükséges-e az URL módosítása
-    Browser->>DNS: Kiszámolja a szerver IP-címét
-    DNS->>Browser: Visszaadja az IP-címet
-    Browser->>Server: Kéri a weboldal tartalmát
-    Server->>Browser: HTML, CSS és JavaScript küldése
-    Browser->>Extension: beforeResponse esemény kiváltása
-    Extension->>Extension: Szöveg módosítása, ha szükséges
-    Browser->>User: Megjeleníti a teljes weboldalt
-    Extension->>User: Kiterjesztés UI frissítéseinek megjelenítése
+    User->>Browser: Types URL and presses Enter
+    Browser->>Extension: Trigger beforeRequest event
+    Extension->>Extension: Check if URL needs modification
+    Browser->>DNS: Looks up server IP address
+    DNS->>Browser: Returns IP address
+    Browser->>Server: Requests web page content
+    Server->>Browser: Sends HTML, CSS, and JavaScript
+    Browser->>Extension: Trigger beforeResponse event
+    Extension->>Extension: Modify content if needed
+    Browser->>User: Renders complete web page
+    Extension->>User: Show extension UI updates
 ```
-**Ez a folyamat a következőket hajtja végre:**
-- **Lefordítja** az ember által olvasható URL-t szerver IP címre DNS lekérdezéssel
-- **Létrehoz** biztonságos kapcsolatot a webkiszolgálóval HTTP vagy HTTPS protokollon keresztül
-- **Kéri** az adott weboldal tartalmát a szervertől
-- **Fogadja** az HTML jelölést, CSS stílusokat és JavaScript kódot a szervertől
-- **Megjeleníti** az összes tartalmat az interaktív weboldalon, amit látsz
 
-### Böngésző alapvető funkciói
+**A folyamat eredménye:**
+- **Lefordítja** az ember által olvasható URL-t a szerver IP-címére egy DNS-lekérdezéssel
+- **Létrehoz** biztonságos kapcsolatot a webszerverrel HTTP- vagy HTTPS-protokoll használatával
+- **Lekéri** a szervertől a kívánt weboldal tartalmát
+- **Fogadja** a HTML-jelölést, a CSS-stílusokat és a JavaScript-kódot a szervertől
+- **Megjeleníti** az összes tartalmat interaktív weboldalként
 
-A modern böngészők sok funkciót kínálnak, amelyeket a bővítményfejlesztők kihasználhatnak:
+### A böngészők alapvető funkciói
 
-| Funkció | Cél | Lehetőségek a bővítmények számára |
+A modern böngészők számos olyan funkcióval rendelkeznek, amelyeket a bővítményfejlesztők hasznosíthatnak:
+
+| Funkció | Feladat | Bővítmények lehetőségei |
 |---------|---------|------------------------|
-| **Megjelenítő motor** | HTML, CSS és JavaScript megjelenítése | Tartalom módosítás, stílusinjekció |
-| **JavaScript motor** | JavaScript kód végrehajtása | Egyedi szkriptek, API interakciók |
-| **Helyi tároló** | Adatok helyi mentése | Felhasználói beállítások, gyorsítótárazott adatok |
-| **Hálózati réteg** | Webes lekérések kezelése | Lekérés figyelés, adat elemzés |
-| **Biztonsági modell** | Felhasználók védelme rosszindulatú tartalom ellen | Tartalomszűrés, biztonsági fejlesztések |
+| **Megjelenítőmotor** | Megjeleníti a HTML-t, a CSS-t és a JavaScriptet | Tartalom módosítása, stílusok beillesztése |
+| **JavaScript-motor** | Végrehajtja a JavaScript-kódot | Egyéni szkriptek, API-interakciók |
+| **Helyi tárhely** | Helyben menti az adatokat | Felhasználói beállítások, gyorsítótárazott adatok |
+| **Hálózati réteg** | Kezeli a webes kéréseket | Kérések figyelése, adatelemzés |
+| **Biztonsági modell** | Védi a felhasználókat a rosszindulatú tartalmaktól | Tartalomszűrés, biztonsági fejlesztések |
 
-**E funkciók ismerete segít abban, hogy:**
-- **Beazonosítsd**, hol adhat hozzá leginkább értéket a bővítményed
-- **Megválaszd** a megfelelő böngésző API-kat a bővítmény funkcióihoz
-- **Tervezd** azokat a bővítményeket, amelyek hatékonyan működnek a böngésző rendszereivel
-- **Biztosítsd**, hogy bővítményed megfeleljen a böngésző biztonsági legjobb gyakorlatainak
+**Ezeknek a funkcióknak az ismerete segít:**
+- **Felismerni** hol teremthet a legtöbb értéket a bővítményed
+- **Kiválasztani** a bővítményed funkcióihoz megfelelő böngésző-API-kat
+- **Megtervezni** a böngészőrendszerekkel hatékonyan együttműködő bővítményeket
+- **Biztosítani** hogy a bővítményed betartsa a böngészők biztonsági ajánlásait
 
-### Több böngészőt támogató fejlesztési szempontok
+### A több böngészőre történő fejlesztés szempontjai
 
-A különböző böngészők kissé eltérő módon valósítják meg a szabványokat, hasonlóan ahhoz, ahogy különböző programozási nyelvek is eltérően kezelhetnek egy algoritmust. A Chrome, Firefox és Safari mind egyedi jellemzőkkel bír, amelyeket a fejlesztőknek figyelembe kell venniük bővítményfejlesztés során.
+A különböző böngészők kisebb eltérésekkel valósítják meg a szabványokat, ahogy a különböző programozási nyelvek is eltérően kezelhetik ugyanazt az algoritmust. A Chrome, a Firefox és a Safari egyedi jellemzőkkel rendelkezik, amelyeket a fejlesztőknek figyelembe kell venniük a bővítmények fejlesztésekor.
 
-> 💡 **Pro Tipp**: Használd a [caniuse.com](https://www.caniuse.com) oldalt, hogy ellenőrizd, mely webes technológiák támogatottak a különböző böngészőkben. Ez felbecsülhetetlen segítség a bővítmény funkcióinak tervezésekor!
+> 💡 **Profi tipp**: Használd a [caniuse.com](https://www.caniuse.com) webhelyet annak ellenőrzésére, hogy az egyes webes technológiákat mely böngészők támogatják. Ez felbecsülhetetlen segítség a bővítmény funkcióinak megtervezésekor!
 
-**Fontos szempontok a bővítményfejlesztéshez:**
-- **Teszteld** bővítményedet Chrome, Firefox és Edge böngészőkön
-- **Alkalmazkodj** a különböző böngésző bővítmény API-khoz és manifest formátumokhoz
-- **Kezeld** a különböző teljesítményjellemzőket és korlátokat
-- **Biztosíts** tartalék megoldásokat azokra a böngészőspecifikus funkciókra, amelyek esetleg nem elérhetőek minden böngészőben
+**A bővítményfejlesztés fontos szempontjai:**
+- **Teszteld** a bővítményedet Chrome, Firefox és Edge böngészőben
+- **Alkalmazkodj** a különböző böngészőbővítmény-API-khoz és manifest-formátumokhoz
+- **Kezeld** az eltérő teljesítményjellemzőket és korlátozásokat
+- **Biztosíts** alternatív megoldásokat azokhoz a böngészőspecifikus funkciókhoz, amelyek esetleg nem érhetők el
 
-✅ **Elemzési betekintés**: Megtudhatod, hogy mely böngészőket preferálják a felhasználóid, ha a webfejlesztési projektjeidbe analytics csomagokat telepítesz. Ezek az adatok segítenek, hogy a támogatott böngészőket fontossági sorrendbe állítsd.
+✅ **Elemzési betekintés**: Megtudhatod, mely böngészőket részesítik előnyben a felhasználóid, ha elemzőcsomagokat telepítesz a webfejlesztési projektjeidbe. Ezek az adatok segítenek eldönteni, mely böngészőket támogasd először.
 
-## A böngészőbővítmények megértése
+## A böngészőbővítmények megismerése
 
-A böngészőbővítmények megoldják a gyakori webes böngészési problémákat azáltal, hogy funkciókat adnak hozzá közvetlenül a böngésző felületéhez. Nem igényelnek külön alkalmazásokat vagy bonyolult munkafolyamatokat, a bővítmények azonnali hozzáférést biztosítanak eszközökhöz és funkciókhoz.
+A böngészőbővítmények úgy oldják meg a gyakori böngészési problémákat, hogy közvetlenül a böngésző felületéhez adnak funkciókat. Külön alkalmazások vagy bonyolult munkafolyamatok helyett a bővítmények azonnali hozzáférést biztosítanak eszközökhöz és funkciókhoz.
 
-Ez a koncepció tükrözi azt, ahogyan a korai számítástechnikai úttörők, például Douglas Engelbart elképzelték az emberi képességek technológiával való kiterjesztését – a bővítmények kiterjesztik a böngésződ alapfunkcionalitását.
+Ez az elképzelés arra emlékeztet, ahogyan a számítástechnika úttörői, például Douglas Engelbart, a technológiával kibővített emberi képességekről gondolkodtak: a bővítmények a böngésző alapfunkcióit egészítik ki.
 
 ```mermaid
 quadrantChart
-    title Böngésző Bővítmény Kategóriák
-    x-axis Egyszerű --> Összetett
-    y-axis Személyes Használat --> Professzionális Eszközök
-    quadrant-1 Fejlesztői Eszközök
-    quadrant-2 Vállalati Megoldások
-    quadrant-3 Személyes Segédeszközök
-    quadrant-4 Termelékenységi Alkalmazások
+    title Browser Extension Categories
+    x-axis Simple --> Complex
+    y-axis Personal Use --> Professional Tools
+    quadrant-1 Developer Tools
+    quadrant-2 Enterprise Solutions
+    quadrant-3 Personal Utilities
+    quadrant-4 Productivity Apps
     
     Ad Blockers: [0.3, 0.2]
     Password Managers: [0.7, 0.3]
@@ -159,112 +162,114 @@ quadrantChart
     Time Trackers: [0.7, 0.6]
     Screenshot Tools: [0.4, 0.4]
 ```
+
 **Népszerű bővítménykategóriák és előnyeik:**
-- **Hatékonyságot növelő eszközök**: Feladatkezelők, jegyzetelő appok és időmérők, amelyek segítenek szervezettebbnek maradni
+- **Produktivitási eszközök**: Feladatkezelők, jegyzetelőalkalmazások és időmérők, amelyek segítenek rendszerezettnek maradni
 - **Biztonsági fejlesztések**: Jelszókezelők, reklámblokkolók és adatvédelmi eszközök, amelyek védik az adataidat
-- **Fejlesztői eszközök**: Kódfomázók, színválasztók és hibakereső segédprogramok, amelyek gyorsítják a fejlesztést
-- **Tartalomfejlesztés**: Olvasási módok, videóletöltők és képernyőkép eszközök, amelyek javítják a webböngészési élményt
+- **Fejlesztői eszközök**: Kódformázók, színválasztók és hibakereső eszközök, amelyek egyszerűbbé teszik a fejlesztést
+- **Tartalomfejlesztő eszközök**: Olvasási módok, videóletöltők és képernyőkép-készítők, amelyek jobbá teszik a webes élményedet
 
-✅ **Reflektáló kérdés**: Mik a kedvenc böngészőbővítményeid? Milyen konkrét feladatokat látnak el, és hogyan javítják a böngészési élményt?
+✅ **Gondolkodtató kérdés**: Melyek a kedvenc böngészőbővítményeid? Milyen konkrét feladatokat látnak el, és hogyan teszik jobbá a böngészési élményedet?
 
-### 🔄 **Pedagógiai átnézés**
-**Böngésző architektúra megértése**: Mielőtt a bővítményfejlesztésre térnénk, győződj meg róla, hogy:
-- ✅ El tudod magyarázni, hogyan dolgozzák fel a böngészők a webes kéréseket és jelenítenek meg tartalmat
-- ✅ Fel tudod sorolni a böngészőarchitektúra fő összetevőit
-- ✅ Érted, hogyan integrálódnak a bővítmények a böngésző funkcióiba
-- ✅ Felismered a felhasználókat védő biztonsági modellt
+### 🔄 **Tanulási ellenőrzőpont**
+**A böngésző felépítésének megértése**: Mielőtt továbblépnél a bővítményfejlesztésre, győződj meg róla, hogy tudod:
+- ✅ Elmagyarázni, hogyan dolgozzák fel a böngészők a webes kéréseket és jelenítik meg a tartalmat
+- ✅ Azonosítani a böngésző felépítésének fő összetevőit
+- ✅ Megérteni, hogyan illeszkednek a bővítmények a böngésző funkcióihoz
+- ✅ Felismerni a felhasználókat védő biztonsági modellt
 
-**Gyors önellenőrzés**: Ki tudod követni a folyamatot az URL beírásától a weboldal megjelenéséig?
-1. **DNS lekérdezés** az URL IP-címmé alakításához
-2. **HTTP kérés** tartalom lekérésére a szervertől
-3. **Elemzés** HTML, CSS és JavaScript feldolgozásával
-4. **Megjelenítés** a végső weboldal megmutatása
-5. **Bővítmények** több ponton módosíthatják a tartalmat
+**Gyors önellenőrzés**: Végig tudod követni az utat az URL beírásától a weboldal megjelenéséig?
+1. **DNS-lekérdezés** az URL-t IP-címre alakítja
+2. **HTTP-kérés** lekéri a tartalmat a szervertől
+3. **Feldolgozás** feldolgozza a HTML-t, a CSS-t és a JavaScriptet
+4. **Megjelenítés** megjeleníti a kész weboldalt
+5. **A bővítmények** több lépésben is módosíthatják a tartalmat
 
 ## Bővítmények telepítése és kezelése
 
-A bővítmény telepítési folyamatának ismerete segít előre látni a felhasználói élményt, amikor a felhasználók telepítik a bővítményedet. A telepítési folyamat egységes a modern böngészőkben, kisebb felületbeli különbségekkel.
+A bővítmények telepítési folyamatának ismerete segít előre látni a felhasználói élményt, amikor mások telepítik a bővítményedet. A telepítés menete a modern böngészőkben szabványos, a felület kialakításában csak kisebb eltérések vannak.
 
-![képernyőkép az Edge böngészőről, megnyitott edge://extensions oldal és beállítási menü](../../../../translated_images/hu/install-on-edge.d68781acaf0b3d3d.webp)
+![képernyőkép az Edge böngészőről, megnyitva az edge://bővítmények oldalt és a megnyitott beállítási menüt](../../../../translated_images/hu/install-on-edge.d68781acaf0b3d3d.webp)
 
-> **Fontos**: Győződj meg róla, hogy bekapcsoltad a fejlesztői módot és engedélyezted a más áruházból származó bővítményeket, amikor saját bővítményeidet teszteled.
+> **Fontos**: A saját bővítményeid tesztelésekor kapcsold be a fejlesztői módot, és engedélyezd a más áruházakból származó bővítményeket.
 
-### Bővítmény fejlesztés és telepítés lépései
+### Fejlesztői bővítmény telepítési folyamata
 
-Amikor saját bővítményeket fejlesztesz és tesztelsz, kövesd ezt a munkafolyamatot:
+A saját bővítményeid fejlesztésekor és tesztelésekor kövesd ezt a munkafolyamatot:
 
 ```mermaid
 flowchart TD
-    A[Kód írása] --> B[Bővítmény építése]
-    B --> C{Első telepítés?}
-    C -->|Igen| D[Csomagolatlan betöltése]
-    C -->|Nem| E[Bővítmény újratöltése]
-    D --> F[Funkcionalitás tesztelése]
+    A[Write Code] --> B[Build Extension]
+    B --> C{First Install?}
+    C -->|Yes| D[Load Unpacked]
+    C -->|No| E[Reload Extension]
+    D --> F[Test Functionality]
     E --> F
-    F --> G{Helyesen működik?}
-    G -->|Nem| H[Hibakeresés]
-    G -->|Igen| I[Felhasználók számára kész]
+    F --> G{Working Correctly?}
+    G -->|No| H[Debug Issues]
+    G -->|Yes| I[Ready for Users]
     H --> A
-    I --> J[Publikálás a boltba]
+    I --> J[Publish to Store]
     
     style A fill:#e1f5fe
     style F fill:#e8f5e8
     style I fill:#f3e5f5
     style J fill:#fff3e0
 ```
+
 ```bash
-# 1. lépés: Építse meg a bővítményét
+# Step 1: Build your extension
 npm run build
 ```
 
-**Mit hajt végre ez a parancs:**
-- **Lefordítja** a forráskódot böngésző számára kész fájlokká
-- **Csomagolja** a JavaScript modulokat optimalizált csomagokká
-- **Előállítja** a végső bővítményfájlokat a `/dist` mappában
-- **Előkészíti** bővítményed telepítésre és tesztelésre
+**Mit végez el ez a parancs?:**
+- **Lefordítja** a forráskódodat böngészőben használható fájlokká
+- **Csomagolja** a JavaScript-modulokat optimalizált csomagokba
+- **Létrehozza** a végleges bővítményfájlokat a(z) `/dist` mappában
+- **Előkészíti** a bővítményedet telepítésre és tesztelésre
 
-**2. lépés: Nyisd meg a böngésző bővítménykezelő oldalát**
+**2. lépés: Nyisd meg a böngésző bővítményeit**
 1. **Nyisd meg** a böngésződ bővítménykezelő oldalát
-2. **Kattints** a jobb felső sarokban a „Beállítások és egyéb” (a `...` ikonra)
-3. **Válaszd** ki a „Bővítmények” menüpontot
+2. **Kattints** a „Beállítások és egyéb lehetőségek” gombra (a `...` ikonra) a jobb felső sarokban
+3. **Válaszd ki** a „Bővítmények” lehetőséget a legördülő menüből
 
-**3. lépés: Töltsd be a bővítményedet**
-- **Új telepítéshez**: Válaszd a `csomagolatlan betöltése` lehetőséget, majd válaszd ki a `/dist` mappát
-- **Frissítéshez**: Kattints a `újratöltés` gombra a már telepített kiegészítő mellett
-- **Teszteléshez**: Kapcsold be a „Fejlesztői mód”-ot, hogy hozzáférj további hibakeresési funkciókhoz
+**3. lépés: Töltsd be a bővítményt**
+- **Új telepítés esetén**: Válaszd ki `load unpacked` a(z) `/dist` mappát
+- **Frissítés esetén**: Kattints `reload` a már telepített bővítményed melletti gombra
+- **Teszteléshez**: Kapcsold be a „Fejlesztői módot” a további hibakeresési funkciók eléréséhez
 
-### Bővítmény telepítése éles környezetben
+### Bővítmény telepítése éles használatra
 
-> ✅ **Megjegyzés**: Ezek a fejlesztői utasítások kizárólag az általad készített bővítményekre vonatkoznak. A közzétett bővítmények telepítéséhez látogass el az olyan hivatalos bővítményáruházakba, mint a [Microsoft Edge bővítmény áruház](https://microsoftedge.microsoft.com/addons/Microsoft-Edge-Extensions-Home).
+> ✅ **Megjegyzés**: Ezek a fejlesztési útmutatások kifejezetten a saját készítésű bővítményekre vonatkoznak. Közzétett bővítmény telepítéséhez látogass el a hivatalos böngészőbővítmény-áruházak valamelyikébe, például a [Microsoft Edge-bővítmények áruházába](https://microsoftedge.microsoft.com/addons/Microsoft-Edge-Extensions-Home).
 
-**A különbségek megértése:**
-- **Fejlesztői telepítések** lehetővé teszik, hogy a fejlesztés alatt álló, még nem közzétett bővítményeket teszteld
-- **Áruházi telepítések** jóváhagyott, publikált bővítményeket biztosítanak automatikus frissítésekkel
-- **Oldalról való telepítés** lehetővé teszi bővítmények telepítését az áruházakon kívülről (fejlesztői mód szükséges)
+**A különbség megértése:**
+- **A fejlesztői telepítések** lehetővé teszik a nem közzétett bővítmények tesztelését fejlesztés közben
+- **Az áruházból történő telepítések** ellenőrzött, közzétett bővítményeket biztosítanak automatikus frissítésekkel
+- **A külső forrásból történő telepítés** lehetővé teszi a hivatalos áruházakon kívüli bővítmények telepítését (ehhez fejlesztői mód szükséges)
 
-## Szénlábnyom bővítmény készítése
+## A szén-dioxid-lábnyomot megjelenítő bővítmény elkészítése
 
-Egy böngészőbővítményt készítünk, amely megmutatja az adott régió energiafelhasználásának szénlábnyomát. Ez a projekt alapvető bővítményfejlesztési fogalmakat szemléltet, miközben egy gyakorlati környezeti tudatosságot segítő eszközt hoz létre.
+Készítünk egy böngészőbővítményt, amely megjeleníti a régiód energiafelhasználásának szén-dioxid-lábnyomát. A projekt bemutatja a bővítményfejlesztés alapvető fogalmait, miközben egy, a környezettudatosságot segítő, gyakorlatban is hasznos eszközt hoz létre.
 
-Ez az „elsajátítás a gyakorlatban” elv szerint halad, amely John Dewey neveléselméleti elvei óta bizonyítottan hatékony – a technikai készségek és a valódi életből vett hasznos alkalmazások kombinációját alkalmazza.
+Ez a megközelítés a „cselekvés általi tanulás” elvét követi, amely John Dewey oktatási elméletei óta bizonyult hatékonynak: a technikai készségeket érdemi, valós alkalmazásokkal kapcsolja össze.
 
-### Projekt követelmények
+### A projekt követelményei
 
 A fejlesztés megkezdése előtt gyűjtsük össze a szükséges erőforrásokat és függőségeket:
 
-**Szükséges API hozzáférés:**
-- **[CO2 Signal API kulcs](https://www.co2signal.com/)**: Add meg az email címed a ingyenes API kulcsért
-- **[Régiókód](http://api.electricitymap.org/v3/zones)**: Keresd meg a régiókódod az [Electricity Map](https://www.electricitymap.org/map) segítségével (például Bostonhoz az 'US-NEISO' tartozik)
+**Adatforrás (ingyenes, nincs szükség API-kulcsra):**
+- **[Carbon Intensity API](https://carbon-intensity.github.io/api-definitions/)**: Nagy-Britannia Nemzeti Energiahálózat-üzemeltetője működteti (NESO). Félóránként frissülő adatokat közöl arról, hogy az egyes régiókban mennyi CO₂-kibocsátással jár az áramtermelés. Nem kell regisztrálnod.
+- **Egy brit irányítószám-körzet**: Az irányítószám első része, például `SW1A`, `RG41` vagy `TF8`. Az API csak Nagy-Britanniát fedi le (Angliát, Skóciát és Walest, Észak-Írországot nem), ezért ha máshol élsz, használj egyet ezek közül a példák közül.
 
-**Fejlesztői eszközök:**
-- **[Node.js és NPM](https://www.npmjs.com)**: Csomagkezelő eszköz a projektfüggőségek telepítéséhez
-- **[Kezdőkód](../../../../5-browser-extension/start)**: Töltsd le a `start` mappát a fejlesztés megkezdéséhez
+**Fejlesztőeszközök:**
+- **[Node.js és npm](https://nodejs.org/en/download)**: Telepítsd a Node.js-t, hogy megkapd az npm-et, az eszközt, amellyel telepítheted a projekt függőségeit.
+- **[Kezdőkód](../../../../5-browser-extension/start)**: A fejlesztés megkezdéséhez töltsd le a `start` mappát
 
-✅ **Tanulj többet**: Fejleszd csomagkezelési készségeidet ezzel a [átfogó Learn modullal](https://docs.microsoft.com/learn/modules/create-nodejs-project-dependencies/?WT.mc_id=academic-77807-sagibbon)
+✅ **Tudj meg többet**: Fejleszd csomagkezelési készségeidet ezzel a [átfogó Learn-modullal](https://learn.microsoft.com/training/modules/create-nodejs-project-dependencies/?WT.mc_id=academic-77807-sagibbon)
 
-### A projekt struktúrájának megértése
+### A projekt felépítésének megértése
 
-A projekt struktúrájának ismerete segít a fejlesztési munka hatékony szervezésében. Ahogy az alexandriai könyvtárat rendezték az egyszerű tudáskeresés érdekében, úgy egy jól strukturált kódbázis is gyorsítja a fejlesztést:
+A projekt felépítésének ismerete segít hatékonyan rendszerezni a fejlesztési munkát. Ahogy az Alexandriai Könyvtárat is a könnyű tudáskeresés érdekében rendezték be, a jól felépített kódbázis hatékonyabbá teszi a fejlesztést:
 
 ```
 project-root/
@@ -279,36 +284,36 @@ project-root/
 └── webpack.config.js        # Build configuration
 ```
 
-**Mit tesz lehetővé az egyes fájl:**
-- **`manifest.json`**: Meghatározza a bővítmény metaadatait, engedélyeit és belépési pontjait
-- **`index.html`**: Létrehozza a felhasználói felületet, amely akkor jelenik meg, amikor a felhasználó a bővítményre kattint
-- **`background.js`**: Kezeli a háttérfeladatokat és a böngésző eseményfigyelőit
-- **`main.js`**: Tartalmazza az építési folyamat után létrejövő végső JavaScript kódot
-- **`src/index.js`**: Tartalmazza a fő fejlesztői kódot, amelyből a `main.js` készül
+**Az egyes fájlok feladata:**
+- **`manifest.json`**: **Meghatározza** a bővítmény metaadatait, engedélyeit és belépési pontjait
+- **`index.html`**: **Létrehozza** a felhasználói felületet, amely akkor jelenik meg, amikor a felhasználók a bővítményre kattintanak
+- **`background.js`**: **Kezeli** a háttérfeladatokat és a böngésző eseményfigyelőit
+- **`main.js`**: **Tartalmazza** a végleges, összeállított JavaScriptet a buildfolyamat után
+- **`src/index.js`**: **Tartalmazza** a fő fejlesztői kódodat, amelyből a(z) `main.js`
 
-> 💡 **Szervezési tipp**: Tárold biztonságos jegyzetben az API kulcsodat és a régiókódodat, hogy könnyen elérhető legyen a fejlesztés során. Ezekre az értékekre szükséged lesz a bővítmény funkcióinak teszteléséhez.
+> 💡 **Rendszerezési tipp**: Válaszd ki a teszteléshez használt irányítószám-körzetet, például a `SW1A`-t, és tartsd kéznél. Beírod majd a bővítménybe, hogy ellenőrizd a működését.
 
-✅ **Biztonsági megjegyzés**: Soha ne töltsd fel API kulcsaidat vagy érzékeny hitelesítő adatokat a kódtáradba. A következő lépésekben megmutatjuk, hogyan kezeld ezeket biztonságosan.
+✅ **Biztonsági megjegyzés**: Ez az API nyílt, ezért nincs szükséged kulcsra. Sok API-hoz viszont szükség van rá. Ilyenkor soha ne tölts fel API-kulcsokat vagy más hitelesítő adatokat a kódtárolódba.
 
 ## A bővítmény felületének létrehozása
 
-Most építsük meg a felhasználói felület komponenseit. A bővítmény két képernyős megközelítést használ: egy konfigurációs képernyőt az alapbeállításokhoz és egy eredményképernyőt az adatok megjelenítéséhez.
+Most elkészítjük a felhasználói felület elemeit. A bővítmény két képernyőt használ: egy beállítási képernyőt a kezdeti konfigurációhoz, valamint egy eredményképernyőt az adatok megjelenítéséhez.
 
-Ez a fokozatos információfeltárás elve, amit az interfésztervezés már a számítástechnika korai napjaiban is alkalmaztak – az információkat logikus sorrendben mutatja, hogy ne terhelje túl a felhasználókat.
+Ez a felülettervezésben a számítástechnika korai napjai óta alkalmazott fokozatos feltárás elvét követi: az információkat és lehetőségeket logikus sorrendben tárja fel, hogy ne terhelje túl a felhasználókat.
 
-### Bővítmény nézetek áttekintése
+### A bővítmény nézeteinek áttekintése
 
-**Beállítási nézet** – Első alkalommal használók konfigurációja:
-![képernyőkép a kész bővítményről böngészőben, egy űrlappal a régió név és API kulcs megadására.](../../../../translated_images/hu/1.b6da8c1394b07491.webp)
+**Beállítási nézet** - Első használatkor megadandó beállítások:
+![képernyőkép a kész bővítményről, amelyen egy brit irányítószám-körzet megadására szolgáló űrlap látható.](../../../../translated_images/hu/1.b6da8c1394b07491.webp)
 
-**Eredmény nézet** – Szénlábnyom adat megjelenítése:
-![képernyőkép a kész bővítményről, amely szénlábnyom és fosszilis üzemanyag százalék értékeket mutat az US-NEISO régióra.](../../../../translated_images/hu/2.1dae52ff08042246.webp)
+**Eredménynézet** - A szén-dioxid-lábnyom adatainak megjelenítése:
+![képernyőkép a kész bővítményről, amely a szén-dioxid-kibocsátás és a fosszilis tüzelőanyagok arányának értékeit jeleníti meg a londoni (SW1A) körzethez.](../../../../translated_images/hu/2.1dae52ff08042246.webp)
 
-### A konfigurációs űrlap építése
+### A beállítási űrlap elkészítése
 
-Az űrlap begyűjti a felhasználó konfigurációs adatait az első használatkor. A beállítások a böngésző tárolójában megmaradnak a későbbi használatra.
+A beállítási űrlap első használatkor begyűjti a felhasználói konfigurációs adatokat. A beállítás elvégzése után az adatok a böngésző tárhelyén maradnak a későbbi munkamenetekhez.
 
-A `/dist/index.html` fájlban add hozzá ezt az űrlapszerkezetet:
+A(z) `/dist/index.html` fájlban add hozzá ezt az űrlapstruktúrát:
 
 ```html
 <form class="form-data" autocomplete="on">
@@ -316,27 +321,24 @@ A `/dist/index.html` fájlban add hozzá ezt az űrlapszerkezetet:
         <h2>New? Add your Information</h2>
     </div>
     <div>
-        <label for="region">Region Name</label>
-        <input type="text" id="region" required class="region-name" />
-    </div>
-    <div>
-        <label for="api">Your API Key from tmrow</label>
-        <input type="text" id="api" required class="api-key" />
+        <label for="region">UK postcode area</label>
+        <input type="text" id="region" required class="region-name" placeholder="SW1A" />
     </div>
     <button class="search-btn">Submit</button>
 </form>
 ```
 
-**Ez az űrlap a következőket teszi lehetővé:**
-- **Létrehoz** egy szemantikus űrlapszerkezetet megfelelő feliratokkal és bemeneti kapcsolódásokkal
-- **Lehetővé teszi** a böngésző automatikus kitöltési funkcióját a jobb felhasználói élményért
-- **Követeli**, hogy mindkét mező ki legyen töltve a `required` attribútum használatával
-- **Rendszerezi** a mezőket leíró osztálynevekkel a könnyebb stílusozás és JavaScript célozhatóság érdekében
-- **Egyértelmű utasításokat** ad azoknak a felhasználóknak, akik először állítják be a bővítményt
+**Az űrlap feladatai:**
+- **Létrehoz** szemantikus űrlapszerkezetet megfelelő címkékkel és beviteli mezőkhöz rendelt címkékkel
+- **Lehetővé teszi** a böngésző automatikus kitöltési funkcióját a jobb felhasználói élmény érdekében
+- **Megköveteli** hogy a mezőt beküldés előtt kitöltsék az `required` attribútum használatával
+- **Megjelenít** egy példaértéket az `placeholder` attribútum használatával
+- **Rendszerezi** a beviteli mezőket leíró osztálynevekkel, amelyek megkönnyítik a stílusozást és a JavaScriptből történő elérést
+- **Világos útmutatást ad** a bővítményt első alkalommal beállító felhasználóknak
 
 ### Az eredmények megjelenítése
 
-Ezután hozd létre az eredményt megjelenítő területet, amely megmutatja a szénlábnyom adatokat. Add hozzá ezt az HTML-t az űrlap alá:
+Ezután hozd létre a szén-dioxid-lábnyom adatait megjelenítő eredményterületet. Add hozzá ezt a HTML-t az űrlap alá:
 
 ```html
 <div class="result">
@@ -352,195 +354,197 @@ Ezután hozd létre az eredményt megjelenítő területet, amely megmutatja a s
 </div>
 ```
 
-**Ez az elrendezés a következőket biztosítja:**
-- **`loading`**: Betöltési üzenetet jelenít meg, amíg érkeznek az API-adatok
-- **`errors`**: Hibajelzéseket mutat, ha az API hívás sikertelen vagy érvénytelen az adat
-- **`data`**: Nyers adatokat tartalmaz a fejlesztéshez és hibakereséshez
-- **`result-container`**: Formázott szénlábnyom információkat mutat a felhasználóknak
-- **`clear-btn`**: Lehetővé teszi a régió megváltoztatását és a bővítmény újbóli konfigurálását
+**Mit biztosít ez a struktúra?:**
+- **`loading`**: **Megjelenít** egy betöltési üzenetet, amíg az API-adatok lekérése folyamatban van
+- **`errors`**: **Megjelenít** hibaüzeneteket, ha az API-hívások sikertelenek vagy az adatok érvénytelenek
+- **`data`**: **Tárolja** a nyers adatokat hibakereséshez a fejlesztés során
+- **`result-container`**: **Megjeleníti** a szén-dioxid-lábnyom formázott adatait a felhasználóknak
+- **`clear-btn`**: **Lehetővé teszi** a felhasználóknak, hogy módosítsák a régiójukat, és újrakonfigurálják a bővítményt
 
-### Az építési folyamat beállítása
+### A buildfolyamat beállítása
 
-Telepítsük most a projekt függőségeit és teszteljük az építési folyamatot:
+Most telepítsük a projekt függőségeit, és teszteljük a buildfolyamatot:
 
 ```bash
 npm install
 ```
 
-**Ez a telepítési folyamat a következőket végzi:**
-- **Letölti** a Webpacket és más fejlesztői függőségeket a `package.json`-ból
-- **Beállítja** az építő eszközláncot a modern JavaScript fordítására
-- **Elkészíti** a fejlesztői környezetet bővítményépítéshez és teszteléshez
-- **Lehetővé teszi** a kód csomagolását, optimalizálását és több böngészős kompatibilitást
+**Mit végez el ez a telepítési folyamat?:**
+- **Letölti** a Webpacket és a(z) fájlban megadott egyéb fejlesztői függőségeket `package.json`
+- **Beállítja** a modern JavaScript fordításához szükséges eszközláncot
+- **Előkészíti** a fejlesztői környezetet a bővítmények készítésére és tesztelésére
+- **Lehetővé teszi** a kód csomagolását és optimalizálását, valamint a több böngészővel való kompatibilitást
 
-> 💡 **Építési folyamat betekintés**: A Webpack összecsomagolja a forráskódot a `/src/index.js`-ből a `/dist/main.js` fájlba. Ez optimalizálja a kódot a kiadásra és biztosítja a böngészőkompatibilitást.
+> 💡 **A buildfolyamat áttekintése**: A Webpack a forráskódodat innen: `/src/index.js` ide: `/dist/main.js`. Ez a folyamat éles környezetre optimalizálja a kódodat, és biztosítja a böngészőkkel való kompatibilitást.
 
-### Elért eredményeid tesztelése
+### Haladásod tesztelése
 
-Mostantól tudod tesztelni a bővítményedet:
-1. **Futtasd** a build parancsot a kódod fordításához  
-2. **Töltsd be** a kiterjesztést a böngésződbe fejlesztői módban  
-3. **Ellenőrizd**, hogy az űrlap helyesen jelenik-e meg és professzionálisnak tűnik-e  
-4. **Győződj meg róla**, hogy az összes űrlapelem megfelelően van igazítva és működik  
+Ezen a ponton tesztelheted a bővítményedet:
 
-**Amit elértél:**  
-- **Felépítetted** az alapvető HTML struktúrát a kiterjesztésedhez  
-- **Létrehoztad** a konfigurációs és eredményfelületeket helyes szemantikai jelölésekkel  
-- **Beállítottad** a modern fejlesztői munkafolyamatot iparági szabvány eszközökkel  
-- **Előkészítetted** az alapokat az interaktív JavaScript funkciók hozzáadásához  
+1. **Futtasd** a build parancsot a kódod lefordításához
+2. **Töltsd be** a bővítményt a böngésződbe fejlesztői módban
+3. **Ellenőrizd** hogy az űrlap megfelelően jelenik-e meg, és professzionális benyomást kelt-e
+4. **Ellenőrizd** hogy minden űrlapelem megfelelően van-e igazítva, és működik-e
 
-### 🔄 **Didaktikai ellenőrzés**  
-**Kiterjesztés fejlesztésének előrehaladása**: Ellenőrizd a megértésed, mielőtt továbbmész:  
-- ✅ Ki tudod fejteni az egyes fájlok célját a projekt struktúrában?  
-- ✅ Érted, hogyan alakítja át a build folyamat a forráskódodat?  
-- ✅ Miért választjuk szét a konfigurációt és az eredményeket külön UI szekciókra?  
-- ✅ Hogyan támogatja az űrlapszerkezet mind a használhatóságot, mind a hozzáférhetőséget?  
+**Amit elértél:**
+- **Létrehoztad** a bővítmény alapvető HTML-struktúráját
+- **Elkészítetted** a beállítási és az eredményeket megjelenítő felületet is, megfelelő szemantikus jelöléssel
+- **Kialakítottál** egy modern fejlesztési munkafolyamatot az iparági szabványoknak megfelelő eszközökkel
+- **Előkészítetted** az interaktív JavaScript-funkciók hozzáadásának alapjait
 
-**Fejlesztési munkafolyamat megértése**: Most már képesnek kell lenned a következőkre:  
-1. **Módosítani** az HTML-t és CSS-t a kiterjesztésed felületén  
-2. **Futtatni** a build parancsot a változtatások fordításához  
-3. **Újratölteni** a kiterjesztést a böngésződben a frissítések teszteléséhez  
-4. **Hibakeresni** a problémákat a böngésző fejlesztői eszközeivel  
+### 🔄 **Tanulási ellenőrzőpont**
+**A bővítményfejlesztés állása**: Mielőtt továbbmennél, ellenőrizd, hogy érted-e a következőket:
+- ✅ El tudod magyarázni, hogy a projektstruktúrában melyik fájl mire való?
+- ✅ Érted, hogyan alakítja át a buildfolyamat a forráskódodat?
+- ✅ Miért választjuk külön felületi részekre a beállításokat és az eredményeket?
+- ✅ Hogyan támogatja az űrlap felépítése a használhatóságot és a hozzáférhetőséget?
 
-Befejezted a böngészőkiterjesztés fejlesztésének első szakaszát. Ahogy a Wright fivéreknek előbb meg kellett érteniük az aerodinamikát a repülés előtt, úgy ezeknek az alapfogalmaknak a megértése is felkészít arra, hogy a következő leckében összetettebb interaktív funkciókat építs be.  
+**A fejlesztési munkafolyamat megértése**: Mostanra képesnek kell lenned a következőkre:
+1. **Módosítsd** a bővítmény felületének HTML- és CSS-kódját
+2. **Futtasd** a build parancsot a módosításaid lefordításához
+3. **Töltsd újra** a bővítményt a böngésződben, hogy teszteld a frissítéseket
+4. **Hárítsd el** a problémákat a böngésző fejlesztői eszközeivel
 
-## GitHub Copilot Agent kihívás 🚀  
+Elvégezted a böngészőbővítmény-fejlesztés első szakaszát. Ahogy a Wright fivéreknek is először az aerodinamikát kellett megérteniük, mielőtt repülni tudtak volna, ezeknek az alapfogalmaknak az ismerete felkészít arra, hogy a következő leckében összetettebb interaktív funkciókat építs.
 
-Használd az Agent módot a következő feladat megoldásához:  
+## GitHub Copilot Agent kihívás 🚀
 
-**Leírás:** Fejleszd tovább a böngészőkiterjesztést azzal, hogy form-validációt és felhasználói visszajelzést adsz hozzá, hogy jobb legyen a felhasználói élmény az API kulcsok és régiókódok bevitele során.  
+Az Agent mód használatával oldd meg a következő kihívást:
 
-**Parancs:** Készíts JavaScript ellenőrző függvényeket, amelyek megvizsgálják, hogy az API kulcs mező legalább 20 karakter hosszú-e, és hogy a régiókód megfelelő formátumot követ-e (például 'US-NEISO'). Adj vizuális visszacsatolást úgy, hogy a beviteli mezők szegélyszínét zöldre állítod, ha érvényesek, és pirosra, ha hibásak. Továbbá adj egy váltó funkciót az API kulcs láthatóságának ki- és bekapcsolására biztonsági okokból.  
+**Leírás:** Fejleszd tovább a böngészőbővítményt űrlapellenőrzési és felhasználói visszajelzési funkciókkal, hogy javítsd a felhasználói élményt az irányítószám-körzet megadásakor.
 
-Tudj meg többet az [agent mode](https://code.visualstudio.com/blogs/2025/02/24/introducing-copilot-agent-mode) funkcióról itt.  
+**Utasítás:** Készíts egy JavaScript-ellenőrző függvényt, amely ellenőrzi, hogy az irányítószám-körzet mező értéke megfelel-e egy brit irányítószám első részének: egy vagy két betű, majd egy számjegy, végül pedig egy opcionális betű vagy számjegy, például („SW1A”, „RG41” vagy „TF8”). Adj vizuális visszajelzést: érvényes érték esetén változtasd zöldre, érvénytelen érték esetén pirosra a beviteli mező szegélyét. Jeleníts meg egy rövid súgót is a mező alatt, példákkal az irányítószám-körzetekre.
 
-## 🚀 Kihívás  
+Tudj meg többet erről: [Agent mód](https://code.visualstudio.com/blogs/2025/02/24/introducing-copilot-agent-mode) .
 
-Nézz meg egy böngészőkiterjesztés áruházat, és telepíts egyet a böngésződbe. Érdekes módokon megvizsgálhatod a fájljaikat. Mit fedezel fel?  
+## 🚀 Kihívás
 
-## Előadás utáni kvíz  
+Nézz körül egy böngészőbővítmény-áruházban, és telepíts egy bővítményt a böngésződbe. Érdekes módokon is megvizsgálhatod a fájljait. Mit fedezel fel?
 
-[Előadás utáni kvíz](https://ff-quizzes.netlify.app/web/quiz/24)  
+## Lecke utáni kvíz
 
-## Áttekintés és önálló tanulás  
+[Lecke utáni kvíz](https://ff-quizzes.netlify.app/web/quiz/24)
 
-Ebben a leckében egy keveset tanultál a web böngészők történetéről; használd ki ezt az alkalmat, hogy többet megtudj arról, miként képzelték el a World Wide Web feltalálói használatát, és olvass tovább a történetéről. Néhány hasznos oldal:  
+## Ismétlés és önálló tanulás
 
-[A böngészők története](https://www.mozilla.org/firefox/browsers/browser-history/)  
+Ebben a leckében röviden megismerkedtél a webböngészők történetével. Használd ki az alkalmat, hogy többet megtudj arról, hogyan képzelték el a World Wide Web feltalálói a web használatát: olvass utána a történetének. Néhány hasznos oldal:
 
-[A web története](https://webfoundation.org/about/vision/history-of-the-web/)  
+[A webböngészők története](https://www.mozilla.org/firefox/browsers/browser-history/)
 
-[Interjú Tim Berners-Lee-vel](https://www.theguardian.com/technology/2019/mar/12/tim-berners-lee-on-30-years-of-the-web-if-we-dream-a-little-we-can-get-the-web-we-want)  
+[Hogyan kezdődött és hogyan működik a World Wide Web](https://developer.mozilla.org/en-US/docs/Glossary/World_Wide_Web)
 
-### ⚡ **Amit a következő 5 percben megtehetsz**  
-- [ ] Nyisd meg a Chrome/Edge bővítmények oldalát (chrome://extensions), és fedezd fel, mit telepítettél  
-- [ ] Nézd meg a böngésződ DevTools Hálózat (Network) lapját egy weboldal betöltése közben  
-- [ ] Próbáld meg megtekinteni az oldal forrását (Ctrl+U), hogy lásd a HTML szerkezetet  
-- [ ] Vizsgálj meg bármilyen weboldal elemet, és módosítsd a CSS-ét a DevTools-ban  
+[Interjú Tim Berners-Lee-vel](https://www.theguardian.com/technology/2019/mar/12/tim-berners-lee-on-30-years-of-the-web-if-we-dream-a-little-we-can-get-the-web-we-want)
 
-### 🎯 **Amit ezen az órán elérhetsz**  
-- [ ] Töltsd ki az előadás utáni kvízt, és értsd meg a böngésző alapjait  
-- [ ] Készíts egy alap manifest.json fájlt egy böngészőkiterjesztéshez  
-- [ ] Építs egy egyszerű „Hello World” kiterjesztést, amely felugró ablakot jelenít meg  
-- [ ] Teszteld a kiterjesztésed betöltését fejlesztői módban  
-- [ ] Fedezd fel a célböngésződ böngészőkiterjesztés dokumentációját  
+### ⚡ **Mire juthatsz 5 perc alatt?**
+- [ ] Nyisd meg a Chrome-ot/az Edge bővítmények oldalát (chrome://extensions) és nézd meg, miket telepítettél
+- [ ] Weboldal betöltése közben nézd meg a böngésződ DevTools eszközének Network lapját
+- [ ] Próbáld megtekinteni az oldal forráskódját (Ctrl+U) a HTML-struktúra megtekintéséhez
+- [ ] Vizsgálj meg egy tetszőleges webelemét, és módosítsd a CSS-ét a DevToolsban
 
-### 📅 **Heti kiterjesztés fejlesztési utad**  
-- [ ] Készíts funkcionális böngészőkiterjesztést valódi hasznossággal  
-- [ ] Tanulj tartalom szkriptekről, háttér szkriptekről és felugró ablak interakciókról  
-- [ ] Ismerd meg a böngésző API-kat, mint a tárhely, fülek és üzenetküldés  
-- [ ] Tervezd meg a kiterjesztésed felhasználóbarát felületeit  
-- [ ] Teszteld a kiterjesztésed különböző weboldalakon és helyzetekben  
-- [ ] Tedd közzé a kiterjesztést a böngésző kiterjesztés áruházában  
+### 🎯 **Mire juthatsz egy óra alatt?**
+- [ ] Töltsd ki a lecke utáni kvízt, és ismerd meg a böngészők alapjait
+- [ ] Készíts egy alapvető manifest.json fájlt egy böngészőbővítményhez
+- [ ] Készíts egy egyszerű „Hello World” bővítményt, amely előugró ablakot jelenít meg
+- [ ] Próbáld ki a bővítmény betöltését fejlesztői módban
+- [ ] Nézd át a célböngésződhöz tartozó böngészőbővítmény-dokumentációt
 
-### 🌟 **Havi böngésző fejlesztési céljaid**  
-- [ ] Építs több kiterjesztést különböző felhasználói problémák megoldására  
-- [ ] Tanuld meg az előrehaladott böngésző API-kat és biztonsági legjobb gyakorlatokat  
-- [ ] Szerezz tapasztalatot nyílt forráskódú böngészőkiterjesztés projekteken való hozzájárulásban  
-- [ ] Mesteri szinten sajátítsd el a cross-browser kompatibilitást és progresszív fejlesztést  
-- [ ] Készíts kiterjesztés fejlesztői eszközöket és sablonokat mások számára  
-- [ ] Válj böngészőkiterjesztés szakértővé, aki segíti más fejlesztők munkáját  
+### 📅 **Egyhetes utad a bővítményfejlesztésben**
+- [ ] Készíts egy hasznos, működő böngészőbővítményt
+- [ ] Ismerkedj meg a tartalomszkriptekkel, a háttérszkriptekkel és az előugró ablakok közötti interakciókkal
+- [ ] Sajátítsd el a böngésző-API-kat, például a tárolást, a lapokat és az üzenetküldést
+- [ ] Tervezz felhasználóbarát felületeket a bővítményedhez
+- [ ] Teszteld a bővítményedet különböző webhelyeken és helyzetekben
+- [ ] Tedd közzé a bővítményedet a böngésző bővítményáruházában
 
-## 🎯 A böngészőkiterjesztés Mesterré válásának idővonala  
+### 🌟 **Egy hónapos böngészőfejlesztési terved**
+- [ ] Készíts több bővítményt, amelyek különböző felhasználói problémákat oldanak meg
+- [ ] Ismerkedj meg a haladó böngésző-API-kkal és a biztonságos fejlesztés bevált gyakorlataival
+- [ ] Járulj hozzá nyílt forráskódú böngészőbővítmény-projektekhez
+- [ ] Sajátítsd el a böngészők közötti kompatibilitás és a fokozatos továbbfejlesztés alapelveit
+- [ ] Készíts bővítményfejlesztési eszközöket és sablonokat mások számára
+- [ ] Válj olyan böngészőbővítmény-szakértővé, aki segít más fejlesztőknek
+
+## 🎯 Útiterv a böngészőbővítmények mesteri szintű fejlesztéséhez
 
 ```mermaid
 timeline
-    title Böngészőbővítmény fejlesztési előrehaladás
+    title Browser Extension Development Progression
     
-    section Alapok (15 perc)
-        Böngésző megértése: Alapvető architektúra
-                           : Renderelési folyamat
-                           : Bővítmény integrációs pontok
+    section Foundation (15 minutes)
+        Browser Understanding: Core architecture
+                              : Rendering process
+                              : Extension integration points
         
-    section Beállítás (20 perc)
-        Fejlesztői környezet: Projekt struktúra
-                             : Build eszközök konfigurációja
-                             : Böngésző fejlesztői mód
-                             : Bővítmény betöltési folyamat
+    section Setup (20 minutes)
+        Development Environment: Project structure
+                               : Build tools configuration
+                               : Browser developer mode
+                               : Extension loading process
         
-    section Felület tervezés (25 perc)
-        Felhasználói élmény: HTML struktúra
-                          : CSS stílus
-                          : Űrlap ellenőrzés
-                          : Reszponzív tervezés
+    section Interface Design (25 minutes)
+        User Experience: HTML structure
+                       : CSS styling
+                       : Form validation
+                       : Responsive design
         
-    section Alapvető funkciók (35 perc)
-        JavaScript integráció: Eseménykezelés
-                             : API interakciók
-                             : Adattárolás
-                             : Hibakezelés
+    section Core Functionality (35 minutes)
+        JavaScript Integration: Event handling
+                              : API interactions
+                              : Data storage
+                              : Error handling
         
-    section Böngésző API-k (45 perc)
-        Platform integráció: Jogosultság rendszer
-                            : Tároló API-k
-                            : Fülszerkesztés
-                            : Kontextusmenük
+    section Browser APIs (45 minutes)
+        Platform Integration: Permissions system
+                            : Storage APIs
+                            : Tab management
+                            : Context menus
         
-    section Fejlett funkciók (1 hét)
-        Professzionális bővítmények: Háttér szkriptek
-                                  : Tartalom szkriptek
-                                  : Több böngészős kompatibilitás
-                                  : Teljesítményoptimalizálás
+    section Advanced Features (1 week)
+        Professional Extensions: Background scripts
+                               : Content scripts
+                               : Cross-browser compatibility
+                               : Performance optimization
         
-    section Kiadás (2 hét)
-        Terjesztés: Áruházba beküldés
-                  : Áttekintési folyamat
-                  : Felhasználói visszajelzés
-                  : Frissítéskezelés
+    section Publishing (2 weeks)
+        Distribution: Store submission
+                   : Review process
+                   : User feedback
+                   : Update management
         
-    section Szakértői szint (1 hónap)
-        Bővítmény ökoszisztéma: Fejlett API-k
-                              : Biztonsági legjobb gyakorlatok
-                              : Vállalati funkciók
-                              : Keretrendszer integráció
-```  
-### 🛠️ Kiterjesztés fejlesztői eszköztárad összefoglalása  
+    section Expert Level (1 month)
+        Extension Ecosystem: Advanced APIs
+                           : Security best practices
+                           : Enterprise features
+                           : Framework integration
+```
 
-A lecke elvégzése után így állsz:  
-- **Böngésző architektúra ismeret**: Megérted a renderelő motorokat, biztonsági modelleket és kiterjesztés integrációt  
-- **Fejlesztői környezet**: Modern eszköztár Webpackkal, NPM-bel és hibakeresési lehetőségekkel  
-- **UI/UX alapok**: Szemantikus HTML struktúra progresszív felfedési mintákkal  
-- **Biztonsági tudatosság**: Ismered a böngésző engedélyeket és a biztonságos fejlesztési gyakorlatokat  
-- **Cross-browser fogalmak**: Elmélet a kompatibilitásról és tesztelési megközelítésekről  
-- **API integráció**: Alapok külső adatforrások használatához  
-- **Professzionális munkafolyamat**: Iparági szabvány fejlesztési és tesztelési protokollok  
+### 🛠️ A bővítményfejlesztési eszköztárad összefoglalása
 
-**Való életbeli alkalmazások**: Ezek a képességek közvetlenül alkalmazhatók:  
-- **Webfejlesztés**: Egylapos alkalmazások és progresszív web appok  
-- **Asztali alkalmazások**: Electron és web-alapú asztali szoftverek  
-- **Mobil fejlesztés**: Hibrid appok és web alapú mobil megoldások  
-- **Vállalati eszközök**: Belső hatékonyság növelő alkalmazások és munkafolyamat automatizálás  
-- **Nyílt forráskód**: Közreműködés böngészőkiterjesztés projekteken és web szabványokban  
+A lecke elvégzése után már rendelkezel a következőkkel:
+- **A böngésző felépítésének ismerete**: A megjelenítőmotorok, a biztonsági modellek és a bővítmények integrációjának ismerete
+- **Fejlesztői környezet**: Modern eszközkészlet Webpackkel, NPM-mel és hibakeresési lehetőségekkel
+- **Felhasználói felület/és felhasználói élmény alapjai**: Szemantikus HTML-struktúra fokozatosan megjelenő tartalommal
+- **Biztonságtudatosság**: A böngészőengedélyek és a biztonságos fejlesztési gyakorlatok ismerete
+- **Böngészők közötti kompatibilitás**: A kompatibilitási szempontok és a tesztelési módszerek ismerete
+- **API-integráció**: Alapok külső adatforrások használatához
+- **Professzionális munkafolyamat**: Iparági szabványoknak megfelelő fejlesztési és tesztelési eljárások
 
-**Következő szint**: Készen állsz az interaktív funkciók hozzáadására, böngésző API-k használatára, és olyan kiterjesztések készítésére, amelyek valódi problémákat oldanak meg!  
+**Valós alkalmazási területek**: Ezek a készségek közvetlenül alkalmazhatók a következő területeken:
+- **Webfejlesztés**: Egyoldalas alkalmazások és progresszív webalkalmazások
+- **Asztali alkalmazások**: Electron és webalapú asztali szoftverek
+- **Mobilfejlesztés**: Hibrid alkalmazások és webalapú mobilmegoldások
+- **Vállalati eszközök**: Belső hatékonyságnövelő alkalmazások és munkafolyamatok automatizálása
+- **Nyílt forráskód**: Közreműködés böngészőbővítmény-projektekben és webes szabványok kidolgozásában
 
-## Feladat  
+**Következő szint**: Készen állsz interaktív funkciók hozzáadására, a böngésző-API-k használatára és olyan bővítmények készítésére, amelyek valódi felhasználói problémákat oldanak meg!
 
-[Stílusold át a kiterjesztésedet](assignment.md)
+## Feladat 
+
+[Alakítsd át a bővítményed stílusát](assignment.md)
 
 ---
 
 <!-- CO-OP TRANSLATOR DISCLAIMER START -->
-**Nyilatkozat**:
-Ez a dokumentum az AI fordító szolgáltatás [Co-op Translator](https://github.com/Azure/co-op-translator) segítségével készült. Bár pontosságra törekszünk, kérjük, vegye figyelembe, hogy az automatikus fordítások tartalmazhatnak hibákat vagy pontatlanságokat. Az eredeti, anyanyelvi dokumentum tekintendő hiteles forrásnak. Kritikus információk esetén szakmai emberi fordítást javaslunk. Nem vállalunk felelősséget az ebből eredő félreértésekért vagy téves értelmezésekért.
+**Jogi nyilatkozat**:
+Ez a dokumentum az AI fordítási szolgáltatás, a [Co-op Translator](https://github.com/Azure/co-op-translator) segítségével készült. Bár az pontosságra törekszünk, kérjük, vegye figyelembe, hogy az automatikus fordítások hibákat vagy pontatlanságokat tartalmazhatnak. Az eredeti dokumentum az anyanyelvén tekintendő hiteles forrásnak. Fontos információk esetén professzionális emberi fordítást javasolunk. Nem vállalunk felelősséget semmilyen félreértésért vagy téves értelmezésért, amely ebből a fordításból ered.
 <!-- CO-OP TRANSLATOR DISCLAIMER END -->

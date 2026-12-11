@@ -1,140 +1,142 @@
-# Základy JavaScriptu: Pole a smyčky
+# Základy JavaScriptu: pole a cykly
 
-![JavaScript Basics - Arrays](../../../../translated_images/cs/webdev101-js-arrays.439d7528b8a29455.webp)
+![Základy JavaScriptu – pole](../../../../translated_images/cs/webdev101-js-arrays.439d7528b8a29455.webp)
 > Sketchnote od [Tomomi Imura](https://twitter.com/girlie_mac)
 
 ```mermaid
 journey
-    title Vaše dobrodružství s poli a cykly
-    section Základy polí
-      Vytváření polí: 5: You
-      Přístup k prvkům: 4: You
-      Metody polí: 5: You
-    section Mistrovství cyklů
-      Cykly For: 4: You
-      Cykly While: 5: You
-      Moderní syntaxe: 4: You
-    section Zpracování dat
-      Pole + cykly: 5: You
-      Reálné aplikace: 4: You
-      Optimalizace výkonu: 5: You
+    title Your Arrays & Loops Adventure
+    section Array Fundamentals
+      Creating Arrays: 5: You
+      Accessing Elements: 4: You
+      Array Methods: 5: You
+    section Loop Mastery
+      For Loops: 4: You
+      While Loops: 5: You
+      Modern Syntax: 4: You
+    section Data Processing
+      Array + Loops: 5: You
+      Real-world Applications: 4: You
+      Performance Optimization: 5: You
 ```
-## Přednáškový kvíz
-[Přednáškový kvíz](https://ff-quizzes.netlify.app/web/quiz/13)
 
-Zajímalo vás někdy, jak webové stránky sledují položky v nákupním košíku nebo zobrazují seznam přátel? Právě zde přicházejí na řadu pole a smyčky. Pole jsou jako digitální kontejnery, které drží více informací najednou, zatímco smyčky vám umožní efektivně pracovat se všemi těmito daty bez nutnosti opakovat kód.
+## Kvíz před lekcí
+[Kvíz před lekcí](https://ff-quizzes.netlify.app/web/quiz/13)
 
-Tyto dva koncepty dohromady tvoří základ pro práci s informacemi ve vašich programech. Naučíte se, jak přejít od ručního psaní každého kroku k vytváření chytrého a efektivního kódu, který dokáže rychle zpracovat stovky nebo dokonce tisíce položek.
+Přemýšleli jste někdy nad tím, jak webové stránky sledují položky v nákupním košíku nebo zobrazují seznam vašich přátel? Právě k tomu slouží pole a cykly. Pole jsou jako digitální kontejnery, které uchovávají více informací, zatímco cykly vám umožňují efektivně pracovat se všemi těmito daty bez opakovaného psaní kódu.
 
-Na konci této lekce pochopíte, jak dosáhnout složitých datových úkolů jen s několika řádky kódu. Pojďme prozkoumat tyto nezbytné programovací koncepty.
+Tyto dva koncepty společně tvoří základ pro práci s informacemi ve vašich programech. Naučíte se přejít od ručního vypisování každého jednotlivého kroku k tvorbě chytrého a efektivního kódu, který dokáže rychle zpracovat stovky, nebo dokonce tisíce položek.
 
-[![Pole](https://img.youtube.com/vi/1U4qTyq02Xw/0.jpg)](https://youtube.com/watch?v=1U4qTyq02Xw "Arrays")
+Na konci této lekce budete vědět, jak zvládnout složité úlohy se zpracováním dat pomocí několika řádků kódu. Pojďme prozkoumat tyto základní programátorské koncepty.
 
-[![Smyčky](https://img.youtube.com/vi/Eeh7pxtTZ3k/0.jpg)](https://www.youtube.com/watch?v=Eeh7pxtTZ3k "Loops")
+[![Pole](https://img.youtube.com/vi/1U4qTyq02Xw/0.jpg)](https://youtube.com/watch?v=1U4qTyq02Xw "Pole")
 
-> 🎥 Klikněte na obrázky výše pro videa o polích a smyčkách.
+[![Cykly](https://img.youtube.com/vi/Eeh7pxtTZ3k/0.jpg)](https://www.youtube.com/watch?v=Eeh7pxtTZ3k "Cykly")
 
-> Tuto lekci můžete absolvovat na [Microsoft Learn](https://docs.microsoft.com/learn/modules/web-development-101-arrays/?WT.mc_id=academic-77807-sagibbon)!
+> 🎥 Kliknutím na obrázky výše zobrazíte videa o polích a cyklech.
+
+> Tuto lekci můžete absolvovat na [Microsoft Learn](https://learn.microsoft.com/training/modules/web-development-101-arrays/?WT.mc_id=academic-77807-sagibbon)!
 
 ```mermaid
 mindmap
-  root((Zpracování dat))
+  root((Data Processing))
     Arrays
       Structure
-        Syntaxe hranatých závorek
-        Indexování od nuly
-        Dynamická velikost
+        Square brackets syntax
+        Zero-based indexing
+        Dynamic sizing
       Operations
         push/pop
         shift/unshift
         indexOf/includes
       Types
-        Pole čísel
-        Pole řetězců
-        Smíšené typy
+        Numbers array
+        Strings array
+        Mixed types
     Loops
       For Loops
-        Počet iterací
-        Zpracování pole
-        Předvídatelný tok
+        Counting iterations
+        Array processing
+        Predictable flow
       While Loops
-        Podmíněné
-        Neznámý počet iterací
-        Uživatelský vstup
+        Condition-based
+        Unknown iterations
+        User input
       Modern Syntax
         for...of
         forEach
-        Funkcionální metody
+        Functional methods
     Applications
       Data Analysis
-        Statistiky
-        Filtrování
-        Transformace
+        Statistics
+        Filtering
+        Transformations
       User Interfaces
-        Seznamy
-        Menu
-        Galerie
+        Lists
+        Menus
+        Galleries
 ```
+
 ## Pole
 
-Přemýšlejte o polích jako o digitálním archivu – místo ukládání jednoho dokumentu do jedné zásuvky můžete uspořádat více souvisejících položek do jednoho strukturovaného kontejneru. V programování pole umožňují uložit více kousků informací do jednoho uspořádaného balíčku.
+Představte si pole jako digitální kartotéku – místo ukládání jednoho dokumentu do každé zásuvky můžete uspořádat více souvisejících položek do jediného strukturovaného kontejneru. V programování vám pole umožňují uchovávat více informací v jednom uspořádaném celku.
 
-Ať už tvoříte fotogalerii, spravujete seznam úkolů nebo sledujete nejlepší skóre ve hře, pole poskytují základ pro organizaci dat. Podívejme se, jak fungují.
+Ať už vytváříte galerii fotografií, spravujete seznam úkolů nebo sledujete nejvyšší skóre ve hře, pole tvoří základ pro uspořádávání dat. Podívejme se, jak fungují.
 
-✅ Pole jsou všude kolem nás! Můžete si vzpomenout na nějaký příklad pole z reálného života, například pole solárních panelů?
+✅ Pole jsou všude kolem nás! Napadá vás skutečný příklad pole, například pole solárních panelů?
 
 ### Vytváření polí
 
-Vytvoření pole je super jednoduché – stačí použít hranaté závorky!
+Vytvořit pole je velmi jednoduché – stačí použít hranaté závorky!
 
 ```javascript
-// Prázdné pole - jako prázdný nákupní košík čekající na položky
+// Empty array - like an empty shopping cart waiting for items
 const myArray = [];
 ```
 
-**Co se zde děje?**
-Právě jste vytvořili prázdný kontejner pomocí těchto hranatých závorek `[]`. Představte si to jako prázdnou knihovní polici – je připravená držet jakékoliv knihy, které tam chcete uspořádat.
+**Co se tu děje?**
+Právě jste vytvořili prázdný kontejner pomocí hranatých závorek `[]`. Představte si ho jako prázdnou polici v knihovně – čeká, až na ni umístíte knihy, které chcete uspořádat.
 
-Pole můžete také hned na začátku naplnit počátečními hodnotami:
+Pole můžete rovnou na začátku naplnit také počátečními hodnotami:
 
 ```javascript
-// Nabídka příchutí vaší zmrzlinárny
+// Your ice cream shop's flavor menu
 const iceCreamFlavors = ["Chocolate", "Strawberry", "Vanilla", "Pistachio", "Rocky Road"];
 
-// Profilové informace uživatele (kombinace různých typů dat)
+// A user's profile info (mixing different types of data)
 const userData = ["John", 25, true, "developer"];
 
-// Testovací skóre pro váš oblíbený předmět
+// Test scores for your favorite class
 const scores = [95, 87, 92, 78, 85];
 ```
 
-**Zajímavosti k poznání:**
-- Můžete v poli uchovávat text, čísla nebo i pravdivostní hodnoty (true/false)
-- Stačí jen oddělit každou položku čárkou – jednoduché!
-- Pole jsou ideální pro uchování propojených informací pohromadě
+**Zajímavosti:**
+- Do stejného pole můžete ukládat text, čísla nebo dokonce hodnoty true/false
+- Jednotlivé položky stačí oddělit čárkou – snadné!
+- Pole se skvěle hodí k uchovávání souvisejících informací pohromadě
 
 ```mermaid
 flowchart LR
-    A["📦 Pole"] --> B["Vytvořit [ ]"]
-    A --> C["Ukládat více položek"]
-    A --> D["Přístup podle indexu"]
+    A["📦 Arrays"] --> B["Create [ ]"]
+    A --> C["Store Multiple Items"]
+    A --> D["Access by Index"]
     
     B --> B1["const arr = []"]
     B --> B2["const arr = [1,2,3]"]
     
-    C --> C1["Čísla"]
-    C --> C2["Řetězce"]
-    C --> C3["Boolovské hodnoty"]
-    C --> C4["Smíšené typy"]
+    C --> C1["Numbers"]
+    C --> C2["Strings"]
+    C --> C3["Booleans"]
+    C --> C4["Mixed Types"]
     
-    D --> D1["arr[0] = první"]
-    D --> D2["arr[1] = druhý"]
-    D --> D3["arr[2] = třetí"]
+    D --> D1["arr[0] = first"]
+    D --> D2["arr[1] = second"]
+    D --> D3["arr[2] = third"]
     
-    E["📊 Index pole"] --> E1["Index 0: První"]
-    E --> E2["Index 1: Druhý"]
-    E --> E3["Index 2: Třetí"]
-    E --> E4["Index n-1: Poslední"]
+    E["📊 Array Index"] --> E1["Index 0: First"]
+    E --> E2["Index 1: Second"]
+    E --> E3["Index 2: Third"]
+    E --> E4["Index n-1: Last"]
     
     style A fill:#e3f2fd
     style B fill:#e8f5e8
@@ -142,164 +144,166 @@ flowchart LR
     style D fill:#f3e5f5
     style E fill:#e0f2f1
 ```
+
 ### Indexování polí
 
-Tady je něco, co může zpočátku přijít divné: pole číslují své položky začínajíce od 0, ne 1. Toto indexování od nuly má kořeny ve způsobu, jakým funguje počítačová paměť – jde o programátorský zvyk od dob jazyků jako C. Každé místo v poli dostane své vlastní adresní číslo nazývané **index**.
+Tady je něco, co se vám může zpočátku zdát neobvyklé: pole číslují své položky od 0, nikoli od 1. Toto indexování od nuly má původ ve způsobu, jakým funguje paměť počítače – jedná se o programátorskou konvenci již od počátků programovacích jazyků, jako je C. Každá pozice v poli má vlastní adresní číslo zvané **index**.
 
 | Index | Hodnota | Popis |
-|-------|---------|-------|
-| 0 | "Čokoláda" | První prvek |
-| 1 | "Jahoda" | Druhý prvek |
-| 2 | "Vanilka" | Třetí prvek |
-| 3 | "Pistácie" | Čtvrtý prvek |
+|-------|-------|-------------|
+| 0 | "Chocolate" | První prvek |
+| 1 | "Strawberry" | Druhý prvek |
+| 2 | "Vanilla" | Třetí prvek |
+| 3 | "Pistachio" | Čtvrtý prvek |
 | 4 | "Rocky Road" | Pátý prvek |
 
-✅ Překvapuje vás, že pole začínají s indexem nula? V některých programovacích jazycích indexy začínají na jedničce. Zajímavou historii k tomu naleznete na [Wikipedia](https://en.wikipedia.org/wiki/Zero-based_numbering).
+✅ Překvapuje vás, že pole začínají indexem nula? V některých programovacích jazycích začínají indexy hodnotou 1. S tím souvisí zajímavá historie, o které si můžete [přečíst na Wikipedii](https://en.wikipedia.org/wiki/Zero-based_numbering).
 
 **Přístup k prvkům pole:**
 
 ```javascript
 const iceCreamFlavors = ["Chocolate", "Strawberry", "Vanilla", "Pistachio", "Rocky Road"];
 
-// Přístup k jednotlivým prvkům pomocí hranatých závorek
-console.log(iceCreamFlavors[0]); // "Čokoláda" - první prvek
-console.log(iceCreamFlavors[2]); // "Vanilka" - třetí prvek
-console.log(iceCreamFlavors[4]); // "Rocky Road" - poslední prvek
+// Access individual elements using bracket notation
+console.log(iceCreamFlavors[0]); // "Chocolate" - first element
+console.log(iceCreamFlavors[2]); // "Vanilla" - third element
+console.log(iceCreamFlavors[4]); // "Rocky Road" - last element
 ```
 
-**Co se zde děje:**
-- **Používá** notaci s hranatými závorkami a číslem indexu pro přístup k prvkům
+**Co se tu přesně děje:**
+- K přístupu k prvkům **používá** zápis s hranatými závorkami a číslem indexu
 - **Vrací** hodnotu uloženou na dané pozici v poli
-- **Čítá** od 0, takže první prvek má index 0
+- **Začíná** počítat od 0, takže první prvek má index 0
 
 **Úprava prvků pole:**
 
 ```javascript
-// Změnit existující hodnotu
+// Change an existing value
 iceCreamFlavors[4] = "Butter Pecan";
-console.log(iceCreamFlavors[4]); // "Máslový pekan"
+console.log(iceCreamFlavors[4]); // "Butter Pecan"
 
-// Přidat nový prvek na konec
+// Add a new element at the end
 iceCreamFlavors[5] = "Cookie Dough";
-console.log(iceCreamFlavors[5]); // "Těsto na sušenky"
+console.log(iceCreamFlavors[5]); // "Cookie Dough"
 ```
 
-**V předchozím příkladu jsme:**
+**Výše jsme:**
 - **Změnili** prvek na indexu 4 z "Rocky Road" na "Butter Pecan"
 - **Přidali** nový prvek "Cookie Dough" na index 5
-- **Automaticky zvětšili** délku pole při přidání mimo aktuální rozsah
+- **Automaticky zvětšili** délku pole přidáním prvku za jeho současné hranice
 
-### Délka pole a běžné metody
+### Délka polí a běžné metody
 
-Pole mají zabudované vlastnosti a metody, které práci s daty výrazně usnadňují.
+Pole mají vestavěné vlastnosti a metody, které výrazně usnadňují práci s daty.
 
-**Zjistit délku pole:**
+**Zjištění délky pole:**
 
 ```javascript
 const iceCreamFlavors = ["Chocolate", "Strawberry", "Vanilla", "Pistachio", "Rocky Road"];
 console.log(iceCreamFlavors.length); // 5
 
-// Délka se automaticky aktualizuje, jak se mění pole
+// Length updates automatically as array changes
 iceCreamFlavors.push("Mint Chip");
 console.log(iceCreamFlavors.length); // 6
 ```
 
-**Klíčové body:**
+**Důležité body k zapamatování:**
 - **Vrací** celkový počet prvků v poli
-- **Aktualizuje** se automaticky při přidání nebo odebrání prvků
-- **Poskytuje** dynamický počet užitečný pro smyčky a validace
+- **Automaticky se aktualizuje**, když se prvky přidají nebo odeberou
+- **Poskytuje** dynamický počet, užitečný pro cykly a ověřování
 
 **Základní metody polí:**
 
 ```javascript
 const fruits = ["apple", "banana", "orange"];
 
-// Přidat prvky
-fruits.push("grape");           // Přidá na konec: ["apple", "banana", "orange", "grape"]
-fruits.unshift("strawberry");   // Přidá na začátek: ["strawberry", "apple", "banana", "orange", "grape"]
+// Add elements
+fruits.push("grape");           // Adds to end: ["apple", "banana", "orange", "grape"]
+fruits.unshift("strawberry");   // Adds to beginning: ["strawberry", "apple", "banana", "orange", "grape"]
 
-// Odstranit prvky
-const lastFruit = fruits.pop();        // Odebere a vrátí "grape"
-const firstFruit = fruits.shift();     // Odebere a vrátí "strawberry"
+// Remove elements
+const lastFruit = fruits.pop();        // Removes and returns "grape"
+const firstFruit = fruits.shift();     // Removes and returns "strawberry"
 
-// Najít prvky
-const index = fruits.indexOf("banana"); // Vrátí 1 (pozice "banana")
-const hasApple = fruits.includes("apple"); // Vrátí true
+// Find elements
+const index = fruits.indexOf("banana"); // Returns 1 (position of "banana")
+const hasApple = fruits.includes("apple"); // Returns true
 ```
 
-**Co tyto metody dělají:**
-- **Přidávají** prvky pomocí `push()` (na konec) a `unshift()` (na začátek)
-- **Odebírají** prvky metodami `pop()` (z konce) a `shift()` (ze začátku)
-- **Vyhledávají** prvky pomocí `indexOf()` a kontrolují existenci s `includes()`
-- **Vrací** užitečné hodnoty jako odebrané prvky nebo indexy
+**Jak těmto metodám rozumět:**
+- **Přidává** prvky pomocí `push()` (na konec) a `unshift()` (na začátek)
+- **Odebírá** prvky pomocí `pop()` (z konce) a `shift()` (ze začátku)
+- **Vyhledává** prvky pomocí `indexOf()` a ověřuje jejich existenci pomocí `includes()`
+- **Vrací** užitečné hodnoty, například odebrané prvky nebo indexy pozic
 
-✅ Vyzkoušejte sami! Použijte konzoli ve vašem prohlížeči a vytvořte své vlastní pole, které budete upravovat a manipulovat.
+✅ Vyzkoušejte si to! Pomocí konzole prohlížeče vytvořte a upravujte vlastní pole.
 
-### 🧠 **Ověření znalostí polí: Organizace vašich dat**
+### 🧠 **Ověření základů polí: uspořádání dat**
 
-**Otestujte své porozumění polím:**
-- Proč myslíte, že pole začínají počítat od 0 místo od 1?
-- Co se stane, když se pokusíte přistoupit k indexu, který neexistuje (např. `arr[100]` v poli se 5 prvky)?
-- Dokážete uvést tři reálné situace, kde by bylo pole užitečné?
+**Ověřte si, jak rozumíte polím:**
+- Proč si myslíte, že pole začínají počítat od 0, a ne od 1?
+- Co se stane, když se pokusíte přistoupit k neexistujícímu indexu (například `arr[100]` v poli s 5 prvky)?
+- Napadají vás tři situace z reálného života, ve kterých by se pole hodila?
 
 ```mermaid
 stateDiagram-v2
     [*] --> EmptyArray: const arr = []
-    EmptyArray --> WithItems: Přidat prvky
-    WithItems --> Accessing: Použít indexy
-    Accessing --> Modifying: Změnit hodnoty
-    Modifying --> Processing: Použít metody
+    EmptyArray --> WithItems: Add elements
+    WithItems --> Accessing: Use indexes
+    Accessing --> Modifying: Change values
+    Modifying --> Processing: Use methods
     
     WithItems --> WithItems: push(), unshift()
     Processing --> Processing: pop(), shift()
     
     note right of Accessing
-        Indexování od nuly
-        arr[0] = první prvek
+        Zero-based indexing
+        arr[0] = first element
     end note
     
     note right of Processing
-        Vestavěné metody
-        Dynamické operace
+        Built-in methods
+        Dynamic operations
     end note
 ```
-> **Poznatky z praxe**: Pole jsou všude v programování! Sociální média, nákupní košíky, fotogalerie, seznamy skladeb – všechno jsou to za scénou pole!
 
-## Smyčky
+> **Poznatky z praxe**: Pole jsou v programování všude! Příspěvky na sociálních sítích, nákupní košíky, galerie fotografií, skladby v seznamech – to všechno jsou v zákulisí pole!
 
-Představte si známý trest z románů Charlese Dickense, kdy studenti museli opakovaně psát věty na tabulku. Představte si, že můžete někdo jen říct „napiš tuto větu 100x“ a ono se to udělá automaticky. Přesně to dělají smyčky ve vašem kódu.
+## Cykly
 
-Smyčky jsou jako vytrvalý pomocník, který opakuje úkoly bez chyby. Ať už potřebujete projít každou položku v nákupním košíku nebo zobrazit všechny fotografie v albu, smyčky zvládnou opakování efektivně.
+Vzpomeňte si na slavný trest z románů Charlese Dickense, při kterém žáci museli opakovaně psát řádky na břidlicovou tabulku. Představte si, že byste mohli někomu jednoduše říct „napiš tuto větu 100krát“ a ono by se to provedlo automaticky. Přesně to dělají cykly ve vašem kódu.
 
-JavaScript nabízí několik typů smyček. Pojďme si je postupně prohlédnout a pochopit, kdy je použít.
+Cykly jsou jako neúnavný pomocník, který dokáže opakovat úkoly bez chyb. Ať už potřebujete zkontrolovat každou položku v nákupním košíku nebo zobrazit všechny fotografie v albu, cykly zvládnou opakování efektivně.
+
+JavaScript nabízí několik typů cyklů, z nichž si můžete vybrat. Prozkoumejme každý z nich a zjistěme, kdy se hodí.
 
 ```mermaid
 flowchart TD
-    A["🔄 Typy smyček"] --> B["For Smyčka"]
-    A --> C["While Smyčka"]
-    A --> D["For...of Smyčka"]
-    A --> E["Metoda forEach"]
+    A["🔄 Loop Types"] --> B["For Loop"]
+    A --> C["While Loop"]
+    A --> D["For...of Loop"]
+    A --> E["forEach Method"]
     
-    B --> B1["Známé iterace"]
-    B --> B2["Na základě čítače"]
+    B --> B1["Known iterations"]
+    B --> B2["Counter-based"]
     B --> B3["for(init; condition; increment)"]
     
-    C --> C1["Neznámé iterace"]
-    C --> C2["Na základě podmínky"]
+    C --> C1["Unknown iterations"]
+    C --> C2["Condition-based"]
     C --> C3["while(condition)"]
     
-    D --> D1["Moderní ES6+"]
-    D --> D2["Iterace pole"]
+    D --> D1["Modern ES6+"]
+    D --> D2["Array iteration"]
     D --> D3["for(item of array)"]
     
-    E --> E1["Funkcionální styl"]
-    E --> E2["Metoda pole"]
+    E --> E1["Functional style"]
+    E --> E2["Array method"]
     E --> E3["array.forEach(callback)"]
     
-    F["⏰ Kdy použít"] --> F1["For: Počítání, indexy"]
-    F --> F2["While: Uživatelský vstup, hledání"]
-    F --> F3["For...of: Jednoduchá iterace"]
-    F --> F4["forEach: Funkcionální programování"]
+    F["⏰ When to Use"] --> F1["For: Counting, indexes"]
+    F --> F2["While: User input, searching"]
+    F --> F3["For...of: Simple iteration"]
+    F --> F4["forEach: Functional programming"]
     
     style A fill:#e3f2fd
     style B fill:#e8f5e8
@@ -308,57 +312,58 @@ flowchart TD
     style E fill:#e0f2f1
     style F fill:#fce4ec
 ```
-### Smyčka for
 
-Smyčka `for` je jako nastavení časovače – přesně víte, kolikrát se má něco stát. Je velmi organizovaná a předvídatelná, což ji činí ideální, když pracujete s poli nebo potřebujete něco počítat.
+### Cyklus for
 
-**Struktura smyčky for:**
+Cyklus `for` je jako nastavení časovače – přesně víte, kolikrát se má něco stát. Je přehledný a předvídatelný, takže se skvěle hodí při práci s poli nebo když potřebujete něco počítat.
 
-| Komponenta | Účel | Příklad |
-|------------|-------|---------|
-| **Inicializace** | Nastavuje počáteční hodnotu | `let i = 0` |
-| **Podmínka** | Kdy pokračovat | `i < 10` |
-| **Inkrementace** | Jak aktualizovat | `i++` |
+**Struktura cyklu for:**
+
+| Část | Účel | Příklad |
+|-----------|---------|----------|
+| **Inicializace** | Nastavuje počáteční bod | `let i = 0` |
+| **Podmínka** | Určuje, kdy pokračovat | `i < 10` |
+| **Inkrementace** | Určuje, jak aktualizovat | `i++` |
 
 ```javascript
-// Počítání od 0 do 9
+// Counting from 0 to 9
 for (let i = 0; i < 10; i++) {
   console.log(`Count: ${i}`);
 }
 
-// Praktický příklad: zpracování skóre
+// More practical example: processing scores
 const testScores = [85, 92, 78, 96, 88];
 for (let i = 0; i < testScores.length; i++) {
   console.log(`Student ${i + 1}: ${testScores[i]}%`);
 }
 ```
 
-**Krok za krokem, co se děje:**
-- **Inicializuje** čítačovou proměnnou `i` na 0 na začátku
-- **Kontroluje** podmínku `i < 10` před každou iterací
-- **Provádí** kód pokud je podmínka pravdivá
-- **Zvyšuje** hodnotu `i` o 1 po každé iteraci pomocí `i++`
-- **Zastaví** když podmínka přestane platit (když `i` dosáhne 10)
+**Krok za krokem:**
+- Na začátku **inicializuje** proměnnou čítače `i` na hodnotu 0
+- Před každou iterací **kontroluje** podmínku `i < 10`
+- Pokud je podmínka pravdivá, **provede** blok kódu
+- Po každé iteraci **zvýší** `i` o 1 pomocí `i++`
+- **Zastaví se**, když podmínka přestane platit (když `i` dosáhne hodnoty 10)
 
-✅ Spusťte tento kód v konzoli prohlížeče. Co se stane, když malinko změníte čítač, podmínku nebo výraz pro inkrementaci? Dokážete ho pustit zpětně a vytvořit odpočet?
+✅ Spusťte tento kód v konzoli prohlížeče. Co se stane, když mírně změníte čítač, podmínku nebo výraz iterace? Dokážete ho spustit pozpátku a vytvořit odpočítávání?
 
-### 🗓️ **Ověření zvládnutí smyčky for: Řízené opakování**
+### 🗓️ **Ověření zvládnutí cyklu for: řízené opakování**
 
-**Zhodnoťte své znalosti smyčky for:**
-- Jaké jsou tři části smyčky for a k čemu každá slouží?
-- Jak byste procházeli pole pozpátku?
-- Co se stane, když zapomenete inkrementaci (`i++`)?
+**Ověřte si, jak rozumíte cyklu for:**
+- Jaké jsou tři části cyklu for a co každá z nich dělá?
+- Jak byste prošli pole pozpátku?
+- Co se stane, když zapomenete část pro inkrementaci (`i++`)?
 
 ```mermaid
 flowchart TD
-    A["🚀 Začátek For Cyklu"] --> B["Inicializace: let i = 0"]
-    B --> C{"Podmínka: i < array.length?"}
-    C -->|true| D["Proveď blok kódu"]
-    D --> E["Inkrementuj: i++"]
+    A["🚀 Start For Loop"] --> B["Initialize: let i = 0"]
+    B --> C{"Condition: i < array.length?"}
+    C -->|true| D["Execute code block"]
+    D --> E["Increment: i++"]
     E --> C
-    C -->|false| F["✅ Ukonči smyčku"]
+    C -->|false| F["✅ Exit loop"]
     
-    G["📋 Běžné vzory"] --> G1["for(let i=0; i<n; i++)"]
+    G["📋 Common Patterns"] --> G1["for(let i=0; i<n; i++)"]
     G --> G2["for(let i=n-1; i>=0; i--)"]
     G --> G3["for(let i=0; i<arr.length; i+=2)"]
     
@@ -366,27 +371,28 @@ flowchart TD
     style F fill:#e8f5e8
     style G fill:#fff3e0
 ```
-> **Moudrost o smyčkách**: Smyčky for jsou ideální, když přesně víte, kolikrát chcete něco opakovat. Jsou nejběžnější volbou pro zpracování polí!
 
-### Smyčka while
+> **Moudrost o cyklech**: Cyklus for se skvěle hodí, když přesně víte, kolikrát potřebujete něco opakovat. Při zpracování polí se používá nejčastěji!
 
-Smyčka `while` je jako říct „pokračuj, dokud...“ – nemusíte přesně vědět, kolikrát se vykoná, ale víte, kdy má skončit. Je ideální pro věci jako dotazování uživatele, dokud nedostanete požadovaný vstup, nebo prohledávání dat, dokud nenajdete, co hledáte.
+### Cyklus while
 
-**Charakteristiky smyčky while:**
-- **Pokračuje** dokud je podmínka pravdivá
-- **Vyžaduje** ruční správu čítačových proměnných
+Cyklus `while` je jako pokyn „opakuj to, dokud…“ – možná nevíte přesně, kolikrát se spustí, ale víte, kdy má skončit. Skvěle se hodí například pro opakované vyžadování vstupu od uživatele, dokud neposkytne to, co potřebujete, nebo pro prohledávání dat, dokud nenajdete hledanou položku.
+
+**Vlastnosti cyklu while:**
+- **Pokračuje** v provádění, dokud je podmínka pravdivá
+- **Vyžaduje** ruční správu případných proměnných čítače
 - **Kontroluje** podmínku před každou iterací
-- **Hrozí** nekonečná smyčka, pokud podmínka nikdy nezhyne (nepřestane platit)
+- **Hrozí** nekonečnými cykly, pokud podmínka nikdy nepřestane platit
 
 ```javascript
-// Základní příklad počítání
+// Basic counting example
 let i = 0;
 while (i < 10) {
   console.log(`While count: ${i}`);
-  i++; // Nezapomeňte inkrementovat!
+  i++; // Don't forget to increment!
 }
 
-// Praktický příklad: zpracování uživatelského vstupu
+// More practical example: processing user input
 let userInput = "";
 let attempts = 0;
 const maxAttempts = 3;
@@ -401,108 +407,109 @@ if (attempts >= maxAttempts) {
 }
 ```
 
-**Co vidíme v těchto příkladech:**
-- **Řídí** čítačovou proměnnou `i` manuálně uvnitř těla smyčky
-- **Zvětšují** čítač k zabránění nekonečné smyčky
-- **Ukazují** praktický případ s uživatelským vstupem a limitem pokusů
-- **Obsahují** bezpečnostní mechanismy k předejití nekonečného běhu
+**Jak těmto příkladům rozumět:**
+- Ručně **spravuje** proměnnou čítače `i` uvnitř těla cyklu
+- **Zvyšuje** hodnotu čítače, aby zabránil nekonečným cyklům
+- **Ukazuje** praktické použití se vstupem od uživatele a omezením počtu pokusů
+- **Zahrnuje** bezpečnostní mechanismy, které brání nekonečnému provádění
 
-### ♾️ **Ověření moudrosti while smyčky: Opakování založené na podmínce**
+### ♾️ **Ověření znalostí o cyklu while: opakování na základě podmínky**
 
-**Otestujte své porozumění while smyčce:**
-- Jaké je hlavní nebezpečí při používání while smyček?
-- Kdy byste zvolili while smyčku místo for smyčky?
-- Jak můžete zabránit nekonečným smyčkám?
+**Ověřte si, jak rozumíte cyklu while:**
+- Jaké je hlavní riziko při používání cyklů while?
+- Kdy byste dali přednost cyklu while před cyklem for?
+- Jak můžete zabránit nekonečným cyklům?
 
 ```mermaid
 flowchart LR
-    A["🔄 While vs For"] --> B["While smyčka"]
-    A --> C["For smyčka"]
+    A["🔄 While vs For"] --> B["While Loop"]
+    A --> C["For Loop"]
     
-    B --> B1["Neznámý počet iterací"]
-    B --> B2["Řízeno podmínkou"]
-    B --> B3["Vstup uživatele, hledání"]
-    B --> B4["⚠️ Riziko: nekonečné smyčky"]
+    B --> B1["Unknown iterations"]
+    B --> B2["Condition-driven"]
+    B --> B3["User input, searching"]
+    B --> B4["⚠️ Risk: infinite loops"]
     
-    C --> C1["Známý počet iterací"]
-    C --> C2["Řízeno čítačem"]
-    C --> C3["Zpracování pole"]
-    C --> C4["✅ Bezpečné: předvídatelný konec"]
+    C --> C1["Known iterations"]
+    C --> C2["Counter-driven"]
+    C --> C3["Array processing"]
+    C --> C4["✅ Safe: predictable end"]
     
-    D["🛡️ Bezpečnostní tipy"] --> D1["Vždy upravujte podmínkovou proměnnou"]
-    D --> D2["Zahrňte únikové podmínky"]
-    D --> D3["Nastavte maximální limity iterací"]
+    D["🛡️ Safety Tips"] --> D1["Always modify condition variable"]
+    D --> D2["Include escape conditions"]
+    D --> D3["Set maximum iteration limits"]
     
     style A fill:#e3f2fd
     style B fill:#fff3e0
     style C fill:#e8f5e8
     style D fill:#ffebee
 ```
-> **Bezpečnost na prvním místě**: While smyčky jsou mocné, ale vyžadují pečlivé řízení podmínek. Vždy se ujistěte, že podmínka nakonec přestane platit!
 
-### Moderní alternativy smyček
+> **Bezpečnost především**: Cykly while jsou mocné, ale vyžadují pečlivou správu podmínek. Vždy se ujistěte, že vaše podmínka cyklu nakonec přestane platit!
 
-JavaScript nabízí moderní syntaxe smyček, které váš kód činí čitelnějším a méně náchylným k chybám.
+### Moderní alternativy cyklů
 
-**Smyčka For...of (ES6+):**
+JavaScript nabízí moderní zápis cyklů, díky kterému může být váš kód přehlednější a méně náchylný k chybám.
+
+**Cyklus for...of (ES6+):**
 
 ```javascript
 const colors = ["red", "green", "blue", "yellow"];
 
-// Moderní přístup - čistší a bezpečnější
+// Modern approach - cleaner and safer
 for (const color of colors) {
   console.log(`Color: ${color}`);
 }
 
-// Porovnat s tradičním for cyklem
+// Compare with traditional for loop
 for (let i = 0; i < colors.length; i++) {
   console.log(`Color: ${colors[i]}`);
 }
 ```
 
 **Hlavní výhody for...of:**
-- **Odstraňuje** potřebu spravovat indexy a chyby s off-by-one
-- **Umožňuje** přímý přístup k prvkům pole
-- **Zvyšuje** čitelnost kódu a snižuje syntaktickou složitost
+- **Odstraňuje** nutnost spravovat index a předchází možným chybám o jedna
+- **Poskytuje** přímý přístup k prvkům pole
+- **Zlepšuje** čitelnost kódu a snižuje složitost syntaxe
 
 **Metoda forEach:**
 
 ```javascript
 const prices = [9.99, 15.50, 22.75, 8.25];
 
-// Použití forEach pro funkcionální programovací styl
+// Using forEach for functional programming style
 prices.forEach((price, index) => {
   console.log(`Item ${index + 1}: $${price.toFixed(2)}`);
 });
 
-// forEach s šipkovými funkcemi pro jednoduché operace
+// forEach with arrow functions for simple operations
 prices.forEach(price => console.log(`Price: $${price}`));
 ```
 
-**Co potřebujete vědět o forEach:**
-- **Spustí** funkci pro každý prvek v poli
-- **Poskytuje** hodnotu prvku i jeho index jako parametry
-- **Nelze** ji předčasně ukončit (na rozdíl od tradičních smyček)
-- **Vrací** undefined (nevytváří nové pole)
+**Co byste měli vědět o forEach:**
+- **Spouští** funkci pro každý prvek pole
+- **Předává** jako parametry hodnotu prvku i jeho index
+- **Nelze ji** předčasně ukončit (na rozdíl od tradičních cyklů)
+- **Vrací** hodnotu undefined (nevytváří nové pole)
 
-✅ Proč byste zvolili for smyčku oproti while smyčce? 17 tisíc diváků na StackOverflow mělo stejnou otázku a některé názory [by vás mohly zajímat](https://stackoverflow.com/questions/39969145/while-loops-vs-for-loops-in-javascript).
+✅ Kdy byste zvolili cyklus `for` místo cyklu `while`? Porovnejte oba příklady v [průvodci MDN cykly a iterací](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Loops_and_iteration). Který byste zvolili pro procházení všech položek v poli?
 
-### 🎨 **Ověření moderní syntaxe smyček: Přijetí ES6+**
+### 🎨 **Ověření znalostí moderní syntaxe cyklů: využití ES6+**
 
-**Zhodnoťte své znalosti moderního JavaScriptu:**
-- Jaké jsou výhody `for...of` oproti tradičním for smyčkám?
-- Kdy byste stále preferovali tradiční for smyčky?
-- V čem se liší `forEach` a `map`?
+**Ověřte si, jak rozumíte modernímu JavaScriptu:**
+- Jaké výhody má `for...of` oproti tradičním cyklům for?
+- Kdy byste i nadále dali přednost tradičním cyklům for?
+- Jaký je rozdíl mezi `forEach` a `map`?
 
 ```mermaid
 quadrantChart
-    title Průvodce výběrem smyčky
-    x-axis Tradiční --> Moderní
-    y-axis Jednoduché --> Složitější
-    quadrant-1 Moderní Složitější
-    quadrant-2 Tradiční Složitější
-    quadrant-3 Tradiční Jednoduché
-    quadrant-4 Moderní Jednoduché
+    title Loop Selection Guide
+    x-axis Traditional --> Modern
+    y-axis Simple --> Complex
+    quadrant-1 Modern Complex
+    quadrant-2 Traditional Complex
+    quadrant-3 Traditional Simple
+    quadrant-4 Modern Simple
     
     Traditional For: [0.2, 0.7]
     While Loop: [0.3, 0.6]
@@ -510,33 +517,34 @@ quadrantChart
     forEach: [0.9, 0.4]
     Array Methods: [0.8, 0.8]
 ```
-> **Moderní trend**: Syntaxe ES6+ jako `for...of` a `forEach` se stává preferovaným přístupem k iteraci polí, protože je čistší a méně náchylná k chybám!
 
-## Smyčky a pole
+> **Moderní trend**: Syntaxe ES6+ jako `for...of` a `forEach` se stává upřednostňovaným způsobem iterace přes pole, protože je přehlednější a méně náchylná k chybám!
 
-Kombinace polí a smyček vytváří silné možnosti pro zpracování dat. Toto spojení je základem mnoha programátorských úkolů, od zobrazování seznamů po výpočty statistik.
+## Cykly a pole
+
+Kombinací polí a cyklů získáte výkonné možnosti zpracování dat. Toto spojení je základem mnoha programátorských úloh, od zobrazování seznamů až po výpočty statistik.
 
 **Tradiční zpracování polí:**
 
 ```javascript
 const iceCreamFlavors = ["Chocolate", "Strawberry", "Vanilla", "Pistachio", "Rocky Road"];
 
-// Klasický způsob s for smyčkou
+// Classic for loop approach
 for (let i = 0; i < iceCreamFlavors.length; i++) {
   console.log(`Flavor ${i + 1}: ${iceCreamFlavors[i]}`);
 }
 
-// Moderní způsob s for...of smyčkou
+// Modern for...of approach
 for (const flavor of iceCreamFlavors) {
   console.log(`Available flavor: ${flavor}`);
 }
 ```
 
-**Pochopení každého přístupu:**
-- **Používá** délku pole pro určení hranice smyčky
-- **Přistupuje** k prvkům podle indexu v tradičních for smyčkách
-- **Umožňuje** přímý přístup k prvkům v for...of smyčkách
-- **Zpracovává** každý prvek pole přesně jednou
+**Pojďme si vysvětlit jednotlivé přístupy:**
+- **Používá** vlastnost délky pole k určení hranice cyklu
+- V tradičních cyklech for **přistupuje** k prvkům podle indexu
+- V cyklech for...of **poskytuje** přímý přístup k prvkům
+- **Zpracuje** každý prvek pole právě jednou
 
 **Praktický příklad zpracování dat:**
 
@@ -546,7 +554,7 @@ let total = 0;
 let highestGrade = studentGrades[0];
 let lowestGrade = studentGrades[0];
 
-// Zpracujte všechny známky jedním cyklem
+// Process all grades with a single loop
 for (let i = 0; i < studentGrades.length; i++) {
   const grade = studentGrades[i];
   total += grade;
@@ -567,65 +575,67 @@ console.log(`Lowest: ${lowestGrade}`);
 ```
 
 **Jak tento kód funguje:**
-- **Iniciuje** proměnné pro sledování součtu a extrémů
-- **Zpracovává** každou známku pomocí jedné efektivní smyčky
-- **Kumuluje** celkový součet pro výpočet průměru
-- **Sleduje** nejvyšší a nejnižší hodnoty během průchodu
-- **Vypočítává** konečné statistiky po dokončení smyčky
+- **Inicializuje** proměnné pro sledování součtu a krajních hodnot
+- **Zpracuje** každou známku pomocí jediného efektivního cyklu
+- **Sčítá** hodnoty pro výpočet průměru
+- Během iterace **sleduje** nejvyšší a nejnižší hodnoty
+- Po dokončení cyklu **vypočítá** konečné statistiky
 
-✅ Vyzkoušejte si smyčku nad polem vlastního vytvoření v konzoli vašeho prohlížeče.
+✅ Vyzkoušejte si v konzoli prohlížeče procházení vlastního pole pomocí cyklu.
 
 ```mermaid
 flowchart TD
-    A["📦 Pole dat"] --> B["🔄 Zpracování smyčky"]
-    B --> C["📈 Výsledky"]
+    A["📦 Array Data"] --> B["🔄 Loop Processing"]
+    B --> C["📈 Results"]
     
     A1["[85, 92, 78, 96, 88]"] --> A
     
-    B --> B1["Vypočítat součet"]
-    B --> B2["Najít min/max"]
-    B --> B3["Spočítat podmínky"]
-    B --> B4["Transformovat data"]
+    B --> B1["Calculate total"]
+    B --> B2["Find min/max"]
+    B --> B3["Count conditions"]
+    B --> B4["Transform data"]
     
-    C --> C1["Průměr: 87,8"]
-    C --> C2["Nejvyšší: 96"]
-    C --> C3["Prospělo: 5/5"]
-    C --> C4["Známky písmeny"]
+    C --> C1["Average: 87.8"]
+    C --> C2["Highest: 96"]
+    C --> C3["Passing: 5/5"]
+    C --> C4["Letter grades"]
     
-    D["⚡ Vzory zpracování"] --> D1["Akumulace (součet)"]
-    D --> D2["Porovnání (min/max)"]
-    D --> D3["Filtrování (podmínky)"]
-    D --> D4["Mapování (transformace)"]
+    D["⚡ Processing Patterns"] --> D1["Accumulation (sum)"]
+    D --> D2["Comparison (min/max)"]
+    D --> D3["Filtering (conditions)"]
+    D --> D4["Mapping (transformation)"]
     
     style A fill:#e3f2fd
     style B fill:#fff3e0
     style C fill:#e8f5e8
     style D fill:#f3e5f5
 ```
+
 ---
 
 ## Výzva GitHub Copilot Agent 🚀
 
-Použijte agentní režim k dokončení následující výzvy:
+K dokončení následující výzvy použijte režim Agent:
 
-**Popis:** Vytvořte komplexní funkci pro zpracování dat, která kombinuje pole a smyčky k analýze datové sady a generování smysluplných přehledů.
+**Popis:** Vytvořte komplexní funkci pro zpracování dat, která kombinuje pole a cykly, analyzuje datovou sadu a vytváří užitečné poznatky.
 
-**Úkol:** Vytvořte funkci s názvem `analyzeGrades`, která přijme pole objektů s hodnocením studentů (každý obsahuje vlastnosti jméno a skóre) a vrátí objekt se statistikami včetně nejvyššího skóre, nejnižšího skóre, průměrného skóre, počtu studentů, kteří prošli (skóre >= 70), a pole jmen studentů, kteří dosáhli nadprůměrného skóre. Ve svém řešení použijte alespoň dva různé typy smyček.
+**Zadání:** Vytvořte funkci s názvem `analyzeGrades`, která přijímá pole objektů se známkami studentů (každý obsahuje vlastnosti name a score) a vrací objekt se statistikami zahrnujícími nejvyšší známku, nejnižší známku, průměrnou známku, počet studentů, kteří uspěli (score >= 70), a pole jmen studentů, jejichž známka je nadprůměrná. Ve svém řešení použijte alespoň dva různé typy cyklů.
 
-Více o [agentním režimu](https://code.visualstudio.com/blogs/2025/02/24/introducing-copilot-agent-mode) se dozvíte zde.
+Více informací o [režimu Agent](https://code.visualstudio.com/blogs/2025/02/24/introducing-copilot-agent-mode) najdete zde.
 
 ## 🚀 Výzva
-JavaScript nabízí několik moderních metod pro pole, které mohou nahradit tradiční smyčky pro konkrétní úkoly. Prozkoumejte [forEach](https://developer.mozilla.org/docs/Web/JavaScript/Reference/Global_Objects/Array/forEach), [for-of](https://developer.mozilla.org/docs/Web/JavaScript/Reference/Statements/for...of), [map](https://developer.mozilla.org/docs/Web/JavaScript/Reference/Global_Objects/Array/map), [filter](https://developer.mozilla.org/docs/Web/JavaScript/Reference/Global_Objects/Array/filter) a [reduce](https://developer.mozilla.org/docs/Web/JavaScript/Reference/Global_Objects/Array/reduce). 
 
-**Vaše výzva:** Refaktorujte příklad s hodnocením studentů pomocí alespoň tří různých metod polí. Všimněte si, jak mnohem čistější a čitelnější kód se stane s moderní syntaxí JavaScriptu.
+JavaScript nabízí několik moderních metod polí, které lze u konkrétních úloh použít místo tradičních cyklů. Prozkoumejte [forEach](https://developer.mozilla.org/docs/Web/JavaScript/Reference/Global_Objects/Array/forEach), [for-of](https://developer.mozilla.org/docs/Web/JavaScript/Reference/Statements/for...of), [map](https://developer.mozilla.org/docs/Web/JavaScript/Reference/Global_Objects/Array/map), [filter](https://developer.mozilla.org/docs/Web/JavaScript/Reference/Global_Objects/Array/filter) a [reduce](https://developer.mozilla.org/docs/Web/JavaScript/Reference/Global_Objects/Array/reduce). 
 
-## Kvíz po přednášce
-[Kvíz po přednášce](https://ff-quizzes.netlify.app/web/quiz/14)
+**Vaše výzva:** Refaktorujte příklad se známkami studentů pomocí alespoň tří různých metod polí. Všimněte si, o kolik čistší a čitelnější je kód díky moderní syntaxi JavaScriptu.
+
+## Kvíz po lekci
+[Kvíz po lekci](https://ff-quizzes.netlify.app/web/quiz/14)
 
 
-## Přehled a samostudium
+## Opakování a samostudium
 
-Pole v JavaScriptu mají mnoho metod, které jsou mimořádně užitečné pro manipulaci s daty. [Přečtěte si o těchto metodách](https://developer.mozilla.org/docs/Web/JavaScript/Reference/Global_Objects/Array) a vyzkoušejte si některé z nich (například push, pop, slice a splice) na poli, které si vytvoříte.
+Pole v JavaScriptu mají mnoho metod, které jsou mimořádně užitečné pro manipulaci s daty. [Přečtěte si o těchto metodách](https://developer.mozilla.org/docs/Web/JavaScript/Reference/Global_Objects/Array) a některé si vyzkoušejte (například push, pop, slice a splice) na poli, které sami vytvoříte.
 
 ## Zadání
 
@@ -633,39 +643,39 @@ Pole v JavaScriptu mají mnoho metod, které jsou mimořádně užitečné pro m
 
 ---
 
-## 📊 **Shrnutí vašeho nástroje pro pole a smyčky**
+## 📊 **Shrnutí vaší sady nástrojů pro pole a cykly**
 
 ```mermaid
 graph TD
-    A["🎯 Ovládnutí polí a cyklů"] --> B["📦 Základy polí"]
-    A --> C["🔄 Typy cyklů"]
-    A --> D["🔗 Zpracování dat"]
-    A --> E["🎨 Moderní techniky"]
+    A["🎯 Arrays & Loops Mastery"] --> B["📦 Array Fundamentals"]
+    A --> C["🔄 Loop Types"]
+    A --> D["🔗 Data Processing"]
+    A --> E["🎨 Modern Techniques"]
     
-    B --> B1["Vytvoření: [ ]"]
-    B --> B2["Indexování: arr[0]"]
-    B --> B3["Metody: push, pop"]
-    B --> B4["Vlastnosti: délka"]
+    B --> B1["Creation: [ ]"]
+    B --> B2["Indexing: arr[0]"]
+    B --> B3["Methods: push, pop"]
+    B --> B4["Properties: length"]
     
-    C --> C1["For: známý počet iterací"]
-    C --> C2["While: podmíněné"]
-    C --> C3["For...of: přímý přístup"]
-    C --> C4["forEach: funkcionální"]
+    C --> C1["For: Known iterations"]
+    C --> C2["While: Condition-based"]
+    C --> C3["For...of: Direct access"]
+    C --> C4["forEach: Functional"]
     
-    D --> D1["Výpočet statistik"]
-    D --> D2["Transformace dat"]
-    D --> D3["Filtrování a hledání"]
-    D --> D4["Zpracování v reálném čase"]
+    D --> D1["Statistics calculation"]
+    D --> D2["Data transformation"]
+    D --> D3["Filtering & searching"]
+    D --> D4["Real-time processing"]
     
-    E --> E1["Arrow funkce"]
-    E --> E2["Řetězení metod"]
-    E --> E3["Destrukturalizace"]
-    E --> E4["Šablonové řetězce"]
+    E --> E1["Arrow functions"]
+    E --> E2["Method chaining"]
+    E --> E3["Destructuring"]
+    E --> E4["Template literals"]
     
-    F["💡 Hlavní výhody"] --> F1["Efektivní zpracování dat"]
-    F --> F2["Snížení opakování kódu"]
-    F --> F3["Škálovatelná řešení"]
-    F --> F4["Čistší syntax"]
+    F["💡 Key Benefits"] --> F1["Efficient data handling"]
+    F --> F2["Reduced code repetition"]
+    F --> F3["Scalable solutions"]
+    F --> F4["Cleaner syntax"]
     
     style A fill:#e3f2fd
     style B fill:#e8f5e8
@@ -674,68 +684,70 @@ graph TD
     style E fill:#e0f2f1
     style F fill:#fce4ec
 ```
+
 ---
 
-## 🚀 Časová osa vašeho mistrovství v polích a smyčkách
+## 🚀 Časová osa vašeho mistrovství v polích a cyklech
 
-### ⚡ **Co zvládnete za dalších 5 minut**
-- [ ] Vytvořit pole vašich oblíbených filmů a přistupovat k vybraným prvkům
-- [ ] Napsat for smyčku, která počítá od 1 do 10
+### ⚡ **Co zvládnete během příštích 5 minut**
+- [ ] Vytvořit pole svých oblíbených filmů a získat konkrétní prvky
+- [ ] Napsat cyklus for, který počítá od 1 do 10
 - [ ] Vyzkoušet výzvu s moderními metodami polí z lekce
-- [ ] Procvičit indexování polí ve vaší konzoli prohlížeče
+- [ ] Procvičit si indexování polí v konzoli prohlížeče
 
-### 🎯 **Co zvládnete během této hodiny**
-- [ ] Dokončit kvíz po lekci a zopakovat si náročnější koncepty
-- [ ] Vytvořit komplexní analyzátor známek podle výzvy GitHub Copilot
-- [ ] Vytvořit jednoduchý nákupní košík, který přidává a odebírá položky
-- [ ] Procvičit převody mezi různými typy smyček
-- [ ] Experimentovat s metodami polí jako `push`, `pop`, `slice` a `splice`
+### 🎯 **Co můžete zvládnout během této hodiny**
+- [ ] Dokončit kvíz po lekci a zopakovat si náročné koncepty
+- [ ] Vytvořit komplexní analyzátor známek z výzvy GitHub Copilot
+- [ ] Vytvořit jednoduchý nákupní košík, do kterého lze přidávat a z něj odebírat položky
+- [ ] Procvičit si převádění mezi různými typy cyklů
+- [ ] Experimentovat s metodami polí, jako jsou `push`, `pop`, `slice` a `splice`
 
 ### 📅 **Vaše týdenní cesta zpracováním dat**
-- [ ] Dokončit zadání "Procházení pole" s kreativními vylepšeními
-- [ ] Vytvořit aplikaci seznam úkolů pomocí polí a smyček
-- [ ] Vytvořit jednoduchý kalkulátor statistik pro číselná data
-- [ ] Procvičovat metody polí z [MDN](https://developer.mozilla.org/docs/Web/JavaScript/Reference/Global_Objects/Array)
-- [ ] Vytvořit rozhraní pro foto galerii nebo playlist hudby
+- [ ] Dokončit zadání „Procházení pole“ s kreativními vylepšeními
+- [ ] Vytvořit aplikaci se seznamem úkolů pomocí polí a cyklů
+- [ ] Vytvořit jednoduchou kalkulačku statistik pro číselná data
+- [ ] Procvičit si práci s [metodami polí na MDN](https://developer.mozilla.org/docs/Web/JavaScript/Reference/Global_Objects/Array)
+- [ ] Vytvořit rozhraní galerie fotografií nebo hudebního playlistu
 - [ ] Prozkoumat funkcionální programování pomocí `map`, `filter` a `reduce`
 
 ### 🌟 **Vaše měsíční proměna**
-- [ ] Ovládnout pokročilé operace s poli a optimalizaci výkonu
-- [ ] Vytvořit kompletní dashboard pro vizualizaci dat
+- [ ] Osvojit si pokročilé operace s poli a optimalizaci výkonu
+- [ ] Vytvořit kompletní řídicí panel pro vizualizaci dat
 - [ ] Přispívat do open-source projektů zaměřených na zpracování dat
-- [ ] Naučit někoho jiného o polích a smyčkách s praktickými příklady
-- [ ] Vytvořit osobní knihovnu znovupoužitelných funkcí pro zpracování dat
+- [ ] Naučit někoho dalšího pracovat s poli a cykly na praktických příkladech
+- [ ] Vytvořit si vlastní knihovnu opakovaně použitelných funkcí pro zpracování dat
 - [ ] Prozkoumat algoritmy a datové struktury založené na polích
 
-### 🏆 **Závěrečný check-in šampiona zpracování dat**
+### 🏆 **Závěrečné hodnocení šampiona ve zpracování dat**
 
-**Oslavte své mistrovství v polích a smyčkách:**
-- Jaká operace s poli je podle vás nejvíce užitečná pro reálné aplikace?
-- Který typ smyčky vám přijde nejpřirozenější a proč?
-- Jak vám porozumění polím a smyčkám změnilo přístup k organizaci dat?
-- Jaký složitý úkol zpracování dat byste rádi vyřešili příště?
+**Oslavte své mistrovství v práci s poli a cykly:**
+- Jaká operace s polem, kterou jste se naučili, je nejužitečnější pro aplikace z reálného světa?
+- Který typ cyklu vám připadá nejpřirozenější a proč?
+- Jak změnilo porozumění polím a cyklům váš přístup k organizaci dat?
+- Jaký složitý úkol zpracování dat byste chtěli vyřešit příště?
 
 ```mermaid
 journey
-    title Vaše Evoluce Zpracování Dat
-    section Dnes
-      Zmatení Pole: 3: You
-      Základy Smyčky: 4: You
-      Porozumění Indexům: 5: You
-    section Tento Týden
-      Ovládnutí Metod: 4: You
-      Efektivní Zpracování: 5: You
-      Moderní Syntaxe: 5: You
-    section Příští Měsíc
-      Složité Algoritmy: 5: You
-      Optimalizace Výkonu: 5: You
-      Výuka Ostatních: 5: You
+    title Your Data Processing Evolution
+    section Today
+      Array Confusion: 3: You
+      Loop Basics: 4: You
+      Index Understanding: 5: You
+    section This Week
+      Method Mastery: 4: You
+      Efficient Processing: 5: You
+      Modern Syntax: 5: You
+    section Next Month
+      Complex Algorithms: 5: You
+      Performance Optimization: 5: You
+      Teaching Others: 5: You
 ```
-> 📦 **Odemkli jste sílu organizace a zpracování dat!** Pole a smyčky jsou základem téměř každé aplikace, kterou kdy vytvoříte. Od jednoduchých seznamů až po složité analýzy dat, nyní máte nástroje k efektivní a elegantní práci s informacemi. Každý dynamický web, mobilní aplikace a aplikace založená na datech spoléhají na tyto základní koncepty. Vítejte ve světě škálovatelného zpracování dat! 🎉
+
+> 📦 **Odemkli jste sílu organizace a zpracování dat!** Pole a cykly jsou základem téměř každé aplikace, kterou kdy vytvoříte. Od jednoduchých seznamů až po komplexní analýzu dat máte nyní k dispozici nástroje pro efektivní a elegantní práci s informacemi. Každý dynamický web, mobilní aplikace i aplikace založená na datech se opírá o tyto základní koncepty. Vítejte ve světě škálovatelného zpracování dat! 🎉
 
 ---
 
 <!-- CO-OP TRANSLATOR DISCLAIMER START -->
-**Prohlášení o vyloučení odpovědnosti**:  
-Tento dokument byl přeložen za použití AI překladatelské služby [Co-op Translator](https://github.com/Azure/co-op-translator). I když usilujeme o přesnost, mějte prosím na paměti, že automatické překlady mohou obsahovat chyby nebo nepřesnosti. Originální dokument v jeho mateřském jazyce by měl být považován za autoritativní zdroj. Pro kritické informace je doporučen profesionální lidský překlad. Nejsme odpovědni za jakékoliv nedorozumění nebo špatné výklady vyplývající z použití tohoto překladu.
+**Prohlášení o omezení odpovědnosti**:
+Tento dokument byl přeložen pomocí AI překladatelské služby [Co-op Translator](https://github.com/Azure/co-op-translator). Přestože usilujeme o co největší přesnost, mějte prosím na paměti, že automatizované překlady mohou obsahovat chyby nebo nepřesnosti. Originální dokument v jeho mateřském jazyce by měl být považován za autoritativní zdroj. Pro kritické informace se doporučuje profesionální lidský překlad. Nejsme odpovědní za jakékoli nedorozumění nebo nesprávné interpretace vzniklé použitím tohoto překladu.
 <!-- CO-OP TRANSLATOR DISCLAIMER END -->

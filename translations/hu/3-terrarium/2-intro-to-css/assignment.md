@@ -1,40 +1,40 @@
-# CSS Refaktorálási Feladat
+# CSS-refaktorálási feladat
 
 ## Célkitűzés
 
-Alakítsd át a terrárium projektedet modern CSS elrendezési technikák használatára! Refaktoráld a jelenlegi abszolút pozicionálási megközelítést, és valósítsd meg a **Flexbox** vagy **CSS Grid** használatát egy könnyebben karbantartható, reszponzív dizájn érdekében. Ez a feladat arra ösztönöz, hogy alkalmazd a modern CSS szabványokat, miközben megőrzöd a terrárium vizuális vonzerejét.
+Alakítsd át a terráriumprojektedet modern CSS-elrendezési technikák használatára! A jelenlegi abszolút pozicionálási megoldást refaktoráld úgy, hogy **Flexboxot** vagy **CSS Gridet** használj a könnyebben karbantartható és reszponzívabb kialakítás érdekében. Ez a feladat arra ösztönöz, hogy modern CSS-szabványokat alkalmazz, miközben megőrzöd a terráriumod látványos megjelenését.
 
-Az, hogy mikor és hogyan használjuk a különböző elrendezési módszereket, kulcsfontosságú készség a modern webfejlesztésben. Ez a gyakorlat hidat képez a hagyományos pozicionálási technikák és a korszerű CSS elrendezési rendszerek között.
+A különböző elrendezési módszerek használatának idejét és módját felismerni a modern webfejlesztés egyik alapvető készsége. Ez a gyakorlat a hagyományos pozicionálási technikákat a korszerű CSS-elrendezési rendszerekkel kapcsolja össze.
 
-## Feladat Utasítások
+## A feladat lépései
 
-### 1. Fázis: Elemzés és Tervezés
-1. **Tekintsd át a jelenlegi terrárium kódodat** - Azonosítsd, mely elemek használják jelenleg az abszolút pozicionálást
-2. **Válaszd ki az elrendezési módszert** - Döntsd el, hogy a Flexbox vagy a CSS Grid jobban megfelel-e a dizájn céljaidnak
-3. **Vázold fel az új elrendezési struktúrát** - Tervezd meg, hogyan lesznek elrendezve a konténerek és a növényi elemek
+### 1. fázis: Elemzés és tervezés
+1. **Nézd át a terráriumod jelenlegi kódját** - Azonosítsd, mely elemek használnak jelenleg abszolút pozicionálást
+2. **Válaszd ki az elrendezési módszert** - Döntsd el, hogy a Flexbox vagy a CSS Grid illik jobban a tervezési céljaidhoz
+3. **Vázold fel az új elrendezés szerkezetét** - Tervezd meg, hogyan rendeződnek el a tárolók és a növényelemek
 
-### 2. Fázis: Megvalósítás
-1. **Hozz létre egy új verziót** a terrárium projektedből egy külön mappában
-2. **Frissítsd a HTML struktúrát** a választott elrendezési módszer támogatásához
-3. **Refaktoráld a CSS-t**, hogy Flexbox vagy CSS Grid alapú legyen az abszolút pozicionálás helyett
-4. **Őrizd meg a vizuális konzisztenciát** - Biztosítsd, hogy a növények és a terrárium üveg ugyanazokon a helyeken jelenjenek meg
-5. **Valósítsd meg a reszponzív viselkedést** - Az elrendezésnek zökkenőmentesen kell alkalmazkodnia a különböző képernyőméretekhez
+### 2. fázis: Megvalósítás
+1. **Készíts egy új változatot** a terráriumprojektedből egy külön mappában
+2. **Szükség szerint frissítsd a HTML-struktúrát** a választott elrendezési módszer támogatásához
+3. **Refaktoráld a CSS-t** Flexbox vagy CSS Grid használatára az abszolút pozicionálás helyett
+4. **Őrizd meg a vizuális egységet** - Gondoskodj róla, hogy a növényeid és a terrárium üvege ugyanott jelenjenek meg
+5. **Valósítsd meg a reszponzív működést** - Az elrendezésnek gördülékenyen kell alkalmazkodnia a különböző képernyőméretekhez
 
-### 3. Fázis: Tesztelés és Dokumentáció
-1. **Keresztböngészős tesztelés** - Ellenőrizd, hogy a dizájn működik Chrome, Firefox, Edge és Safari böngészőkben
-2. **Reszponzív tesztelés** - Ellenőrizd az elrendezést mobil, tablet és asztali képernyőméreteken
-3. **Dokumentáció** - Adj hozzá megjegyzéseket a CSS-hez, amelyek magyarázzák az elrendezési választásaidat
-4. **Képernyőképek** - Készíts képernyőképeket a terráriumról különböző böngészőkben és képernyőméretekben
+### 3. fázis: Tesztelés és dokumentálás
+1. **Teszteld több böngészőben** - Ellenőrizd, hogy a kialakítás működik-e Chrome, Firefox, Edge és Safari böngészőben
+2. **Reszponzív tesztelés** - Ellenőrizd az elrendezést mobil-, táblagép- és asztali képernyőméreteken
+3. **Dokumentáció** - Fűzz megjegyzéseket a CSS-hez az elrendezési döntéseid magyarázatával
+4. **Képernyőképek** - Készíts képernyőképeket a terráriumodról különböző böngészőkben és képernyőméreteken
 
-## Technikai Követelmények
+## Technikai követelmények
 
-### Elrendezés Megvalósítása
-- **Válassz EGYET**: Valósítsd meg vagy a Flexboxot, vagy a CSS Gridet (ne mindkettőt ugyanazon elemekhez)
-- **Reszponzív Dizájn**: Használj relatív egységeket (`rem`, `em`, `%`, `vw`, `vh`) fix pixelek helyett
-- **Hozzáférhetőség**: Tartsd meg a megfelelő szemantikus HTML struktúrát és alt szövegeket
-- **Kódminőség**: Használj következetes elnevezési konvenciókat, és szervezd logikusan a CSS-t
+### Az elrendezés megvalósítása
+- **Válassz EGYET**: A Flexboxot VAGY a CSS Gridet valósítsd meg (de ugyanazokhoz az elemekhez ne használd mindkettőt)
+- **Reszponzív kialakítás**: Használj relatív mértékegységeket (`rem`, `em`, `%`, `vw`, `vh`) rögzített pixelek helyett
+- **Akadálymentesség**: Őrizd meg a megfelelő szemantikus HTML-struktúrát és az alternatív szövegeket
+- **Kódminőség**: Használj egységes elnevezési konvenciókat, és rendezd logikusan a CSS-t
 
-### Modern CSS Funkciók, Amiket Tartalmazni Kell
+### Alkalmazandó modern CSS-funkciók
 ```css
 /* Example Flexbox approach */
 .terrarium-container {
@@ -62,64 +62,66 @@ Az, hogy mikor és hogyan használjuk a különböző elrendezési módszereket,
 }
 ```
 
-### Böngésző Támogatási Követelmények
+### Böngészőtámogatási követelmények
 - **Chrome/Edge**: Legutóbbi 2 verzió
 - **Firefox**: Legutóbbi 2 verzió  
 - **Safari**: Legutóbbi 2 verzió
-- **Mobil böngészők**: iOS Safari, Chrome Mobile
+- **Mobilböngészők**: iOS Safari, Chrome Mobile
 
-## Leadandók
+## Leadandó anyagok
 
-1. **Frissített HTML fájl** javított szemantikus struktúrával
-2. **Refaktorált CSS fájl** modern elrendezési technikák használatával
-3. **Képernyőkép gyűjtemény** keresztböngészős kompatibilitásról:
+1. **Frissített HTML-fájl** javított szemantikus struktúrával
+2. **Refaktorált CSS-fájl** modern elrendezési technikák használatával
+3. **Képernyőkép-gyűjtemény** amely bemutatja a böngészők közötti kompatibilitást:
    - Asztali nézet (1920x1080)
-   - Tablet nézet (768x1024) 
-   - Mobil nézet (375x667)
+   - Táblagépnézet (768x1024) 
+   - Mobilnézet (375x667)
    - Legalább 2 különböző böngésző
-4. **README.md fájl**, amely dokumentálja:
-   - Az elrendezési választásodat (Flexbox vs Grid) és az indoklást
-   - A refaktorálás során felmerült kihívásokat
-   - Böngésző kompatibilitási megjegyzéseket
-   - Utasításokat a kód futtatásához
+4. **README.md fájl** amely dokumentálja:
+   - Az elrendezési módszer kiválasztását (Flexbox vagy Grid) és a választás indoklását
+   - A refaktorálás során felmerült nehézségeket
+   - A böngészőkompatibilitással kapcsolatos megjegyzéseket
+   - A kód futtatására vonatkozó útmutatót
 
-## Értékelési Rubrika
+## Értékelési szempontok
 
-| Kritérium | Kiemelkedő (4) | Jó (3) | Fejlődő (2) | Kezdő (1) |
-|-----------|----------------|--------|-------------|-----------|
-| **Elrendezés Megvalósítása** | Mesteri Flexbox/Grid használat fejlett funkciókkal; teljesen reszponzív | Helyes megvalósítás jó reszponzív viselkedéssel | Alapvető megvalósítás kisebb reszponzív problémákkal | Hiányos vagy helytelen elrendezés megvalósítás |
-| **Kódminőség** | Tiszta, jól szervezett CSS értelmes megjegyzésekkel és következetes elnevezéssel | Jó szervezés néhány megjegyzéssel | Megfelelő szervezés minimális megjegyzésekkel | Rossz szervezés; nehezen érthető |
-| **Keresztböngészős Kompatibilitás** | Tökéletes konzisztencia minden szükséges böngészőben képernyőképekkel | Jó kompatibilitás kisebb különbségekkel dokumentálva | Néhány kompatibilitási probléma, ami nem rontja a funkcionalitást | Jelentős kompatibilitási problémák vagy hiányzó tesztelés |
-| **Reszponzív Dizájn** | Kivételes mobil-első megközelítés sima töréspontokkal | Jó reszponzív viselkedés megfelelő töréspontokkal | Alapvető reszponzív funkciók néhány elrendezési problémával | Korlátozott vagy hibás reszponzív viselkedés |
-| **Dokumentáció** | Átfogó README részletes magyarázatokkal és betekintésekkel | Jó dokumentáció, amely lefedi az összes szükséges elemet | Alapvető dokumentáció minimális magyarázatokkal | Hiányos vagy hiányzó dokumentáció |
+| Szempont | Kiemelkedő (4) | Jó (3) | Fejlődő (2) | Kezdő (1) |
+|----------|---------------|----------------|---------------|---------------|
+| **Az elrendezés megvalósítása** | A Flexbox vagy a Grid mesteri használata, fejlett funkciókkal; teljesen reszponzív/Helyes megvalósítás, jó reszponzív viselkedéssel | Alapszintű megvalósítás, kisebb reszponzív problémákkal | Hiányos vagy hibás elrendezés-megvalósítás | Kódminőség |
+| **Tiszta, jól rendszerezett CSS, értelmes megjegyzésekkel és egységes elnevezésekkel** | Jó rendszerezés, néhány megjegyzéssel | Megfelelő rendszerezés, kevés megjegyzéssel | Rossz rendszerezés; nehezen érthető | Böngészők közötti kompatibilitás |
+| **Tökéletes egyezés az összes előírt böngészőben, képernyőképekkel alátámasztva** | Jó kompatibilitás, dokumentált kisebb eltérésekkel | Néhány kompatibilitási probléma, amely nem akadályozza a működést | Jelentős kompatibilitási problémák vagy hiányzó tesztelés | Reszponzív kialakítás |
+| **Kivételes, mobilközpontú megközelítés gördülékeny töréspontokkal** | Jó reszponzív viselkedés megfelelő töréspontokkal | Alapvető reszponzív funkciók néhány elrendezési problémával | Korlátozott vagy hibás reszponzív viselkedés | Dokumentáció |
+| **Átfogó README részletes magyarázatokkal és meglátásokkal** | Jó dokumentáció, amely minden előírt elemet lefed | Alapvető dokumentáció, kevés magyarázattal | Hiányos vagy elmaradt dokumentáció | Hasznos források |
 
-## Hasznos Források
+## Elrendezési módszerekről szóló útmutatók
 
-### Elrendezési Módszerek Útmutatói
-- 📖 [Teljes útmutató a Flexboxhoz](https://css-tricks.com/snippets/css/a-guide-to-flexbox/)
-- 📖 [Teljes útmutató a CSS Gridhez](https://css-tricks.com/snippets/css/complete-guide-grid/)
-- 📖 [Flexbox vs Grid - Válaszd a megfelelő eszközt](https://blog.webdevsimplified.com/2022-11/flexbox-vs-grid/)
+### Teljes útmutató a Flexboxhoz
+- 📖 [Teljes útmutató a CSS Gridhez](https://css-tricks.com/snippets/css/a-guide-to-flexbox/)
+- 📖 [A rácsos elrendezés kapcsolata más elrendezési módszerekkel](https://css-tricks.com/snippets/css/complete-guide-grid/)
+- 📖 [Böngészőtesztelő eszközök](https://developer.mozilla.org/en-US/docs/Web/CSS/CSS_grid_layout/Relationship_of_grid_layout_with_other_layout_methods)
 
-### Böngésző Tesztelési Eszközök
-- 🛠️ [Böngésző DevTools Reszponzív Mód](https://developer.chrome.com/docs/devtools/device-mode/)
-- 🛠️ [Can I Use - Funkció Támogatás](https://caniuse.com/)
-- 🛠️ [BrowserStack - Keresztböngészős Tesztelés](https://www.browserstack.com/)
+### A böngésző fejlesztői eszközeinek reszponzív nézete
+- 🛠️ [Can I Use – funkciótámogatás](https://developer.chrome.com/docs/devtools/device-mode/)
+- 🛠️ [BrowserStack – böngészők közötti tesztelés](https://caniuse.com/)
+- 🛠️ [Kódminőségi eszközök](https://www.browserstack.com/)
 
-### Kódminőség Eszközök
-- ✅ [CSS Validator](https://jigsaw.w3.org/css-validator/)
-- ✅ [HTML Validator](https://validator.w3.org/)
-- ✅ [WebAIM Kontraszt Ellenőrző](https://webaim.org/resources/contrastchecker/)
+### CSS-ellenőrző
+- ✅ [HTML-ellenőrző](https://jigsaw.w3.org/css-validator/)
+- ✅ [WebAIM kontrasztellenőrző](https://validator.w3.org/)
+- ✅ [Bónuszfeladatok](https://webaim.org/resources/contrastchecker/)
 
-## Bónusz Kihívások
+## Fejlett elrendezések
 
-🌟 **Fejlett Elrendezések**: Valósítsd meg a Flexboxot ÉS a Gridet a dizájn különböző részein  
-🌟 **Animáció Integráció**: Adj hozzá CSS átmeneteket vagy animációkat, amelyek működnek az új elrendezéssel  
-🌟 **Sötét Mód**: Valósíts meg egy CSS egyéni tulajdonságokon alapuló téma váltót  
-🌟 **Konténer Lekérdezések**: Használj modern konténer lekérdezési technikákat komponens szintű reszponzivitás érdekében  
+🌟 **Valósítsd meg a Flexboxot ÉS a Gridet a kialakításod különböző részeiben**: Animációk beépítése
+🌟 **Adj hozzá olyan CSS-átmeneteket vagy animációkat, amelyek együttműködnek az új elrendezéseddel**: Sötét mód
+🌟 **Valósíts meg CSS egyéni tulajdonságokon alapuló témaváltót**: Konténerlekérdezések
+🌟 **Használj modern konténerlekérdezési technikákat a komponensek szintjén történő reszponzivitáshoz**: Ne feledd
 
-> 💡 **Ne feledd**: A cél nem csak az, hogy működjön, hanem hogy megértsd, MIÉRT a választott elrendezési módszer a legjobb megoldás erre a konkrét dizájn kihívásra!
+> 💡 **Nem csupán az a cél, hogy működjön, hanem az is, hogy megértsd, MIÉRT ez a választott elrendezési módszer a legjobb megoldás ehhez a konkrét tervezési kihíváshoz**: A cél nem csupán az, hogy működjön, hanem hogy megértsd, MIÉRT ez a választott elrendezési módszer a legjobb megoldás ehhez a konkrét tervezési kihíváshoz!
 
 ---
 
-**Felelősségi nyilatkozat**:  
-Ez a dokumentum az [Co-op Translator](https://github.com/Azure/co-op-translator) AI fordítási szolgáltatás segítségével lett lefordítva. Bár törekszünk a pontosságra, kérjük, vegye figyelembe, hogy az automatikus fordítások hibákat vagy pontatlanságokat tartalmazhatnak. Az eredeti dokumentum az eredeti nyelvén tekintendő hiteles forrásnak. Fontos információk esetén javasolt professzionális emberi fordítást igénybe venni. Nem vállalunk felelősséget semmilyen félreértésért vagy téves értelmezésért, amely a fordítás használatából eredhet.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Jogi nyilatkozat**:
+Ez a dokumentum az AI fordítási szolgáltatás, a [Co-op Translator](https://github.com/Azure/co-op-translator) segítségével készült. Bár az pontosságra törekszünk, kérjük, vegye figyelembe, hogy az automatikus fordítások hibákat vagy pontatlanságokat tartalmazhatnak. Az eredeti dokumentum az anyanyelvén tekintendő hiteles forrásnak. Fontos információk esetén professzionális emberi fordítást javasolunk. Nem vállalunk felelősséget semmilyen félreértésért vagy téves értelmezésért, amely ebből a fordításból ered.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

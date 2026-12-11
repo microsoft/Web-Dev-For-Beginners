@@ -1,32 +1,34 @@
-# Kiongezo cha Kivinjari cha Carbon Trigger: Msingi wa Msimbo
+# Kiendelezi cha Kivinjari cha Kichochezi cha Kaboni: Msimbo wa Kuanza
 
-Kwa kutumia API ya C02 Signal ya tmrow kufuatilia matumizi ya umeme, tengeneza kiongezo cha kivinjari ili uweze kuwa na kikumbusho moja kwa moja kwenye kivinjari chako kuhusu uzito wa matumizi ya umeme katika eneo lako. Kutumia kiongezo hiki kwa njia ya ad hoc kutakusaidia kufanya maamuzi kuhusu shughuli zako kulingana na taarifa hizi.
+Unda dirisha ibukizi linaloangalia utabiri wa kiwango cha kaboni cha umeme katika eneo la msimbo wa posta nchini Britainia Kuu. [API ya Kiwango cha Kaboni](https://carbon-intensity.github.io/api-definitions/) isiyolipishwa huripoti gramu za CO₂ kwa kila kilowati-saa, si kiasi cha umeme kinachotumiwa na kaya yako.
 
-![picha ya kiongezo](../../../../translated_images/sw/extension-screenshot.0e7f5bfa110e92e3.webp)
+![kiendelezi kilichokamilika kikionyesha data ya kaboni ya London (SW1A)](../../../../translated_images/sw/2.1dae52ff08042246.webp)
 
 ## Kuanza
 
-Utahitaji kuwa na [npm](https://npmjs.com) iliyosakinishwa. Pakua nakala ya msimbo huu kwenye folda kwenye kompyuta yako.
+Sakinisha [Node.js na npm](https://nodejs.org/en/download), kisha fungua terminali kwenye folda hii.
 
 Sakinisha vifurushi vyote vinavyohitajika:
 
 ```
-npm install
+npm ci
 ```
 
-Jenga kiongezo kutoka webpack
+Jenga kiendelezi kwa kutumia webpack
 
 ```
 npm run build
 ```
 
-Ili kusakinisha kwenye Edge, tumia menyu ya 'alama tatu' kwenye kona ya juu kulia ya kivinjari ili kupata paneli ya Viongezo. Kutoka hapo, chagua 'Pakia Bila Kufungasha' ili kupakia kiongezo kipya. Fungua folda ya 'dist' unapoulizwa na kiongezo kitapakiwa. Ili kutumia, utahitaji ufunguo wa API kwa API ya CO2 Signal ([pata moja hapa kupitia barua pepe](https://www.co2signal.com/) - weka barua pepe yako kwenye kisanduku kwenye ukurasa huu) na [msimbo wa eneo lako](http://api.electricitymap.org/v3/zones) unaolingana na [Ramani ya Umeme](https://www.electricitymap.org/map) (kwa mfano, huko Boston, natumia 'US-NEISO').
+Kwenye Edge, fungua kidirisha cha Viendelezi, washa **Hali ya msanidi**, chagua **Pakia kilichofunguliwa**, kisha uchague folda ya `dist`. Msimbo wa kuanzia unaonyesha dirisha ibukizi, lakini kuwasilisha fomu bado hakuleti usomaji. Fuata [somo la fomu na hifadhi ya ndani](../2-forms-browsers-local-storage/README.md) ili kuongeza utendakazi huo.
 
 ![kusakinisha](../../../../translated_images/sw/install-on-edge.78634f02842c4828.webp)
 
-Baada ya kuingiza ufunguo wa API na eneo kwenye kiolesura cha kiongezo, nukta ya rangi kwenye upau wa viongezo vya kivinjari inapaswa kubadilika ili kuonyesha matumizi ya nishati ya eneo lako na kukupa mwongozo kuhusu shughuli zinazotumia nishati nyingi ambazo zinafaa kwako kufanya. Wazo nyuma ya mfumo huu wa 'nukta' lilitolewa kwangu na [kiongezo cha Energy Lollipop](https://energylollipop.com/) kwa utoaji wa hewa chafu wa California.
+Ili kulinganisha kazi yako na mfano unaoendeshwa, jaribu [kiendelezi kilichokamilika](../solution/README.md) ukitumia eneo la msimbo wa posta `SW1A`. Huhitaji ufunguo wa API au anwani ya eneo lako.
 
 ---
 
-**Kanusho**:  
-Hati hii imetafsiriwa kwa kutumia huduma ya kutafsiri ya AI [Co-op Translator](https://github.com/Azure/co-op-translator). Ingawa tunajitahidi kuhakikisha usahihi, tafadhali fahamu kuwa tafsiri za kiotomatiki zinaweza kuwa na makosa au kutokuwa sahihi. Hati ya asili katika lugha yake ya awali inapaswa kuzingatiwa kama chanzo cha mamlaka. Kwa taarifa muhimu, tafsiri ya kitaalamu ya binadamu inapendekezwa. Hatutawajibika kwa kutoelewana au tafsiri zisizo sahihi zinazotokana na matumizi ya tafsiri hii.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Kionyozo**:
+Hati hii imetafsiriwa kwa kutumia huduma ya tafsiri ya AI [Co-op Translator](https://github.com/Azure/co-op-translator). Ingawa tunajitahidi kupata usahihi, tafadhali fahamu kwamba tafsiri za kiotomatiki zinaweza kuwa na makosa au upungufu wa usahihi. Hati ya asili katika lugha yake halisi inapaswa kuchukuliwa kama chanzo cha mamlaka. Kwa taarifa muhimu, tafsiri ya kitaalamu inayofanywa na binadamu inapendekezwa. Hatutojibu kwa kuelewa vibaya au tafsiri potofu zinazotokea kutokana na matumizi ya tafsiri hii.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

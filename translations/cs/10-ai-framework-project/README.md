@@ -1,37 +1,39 @@
-# AI Framework
+# Rámec pro AI
 
-Už jste někdy měli pocit, že je příliš složité vytvářet AI aplikace od začátku? Nejste sami! AI frameworky jsou jako švýcarský armádní nůž pro vývoj AI – jsou to silné nástroje, které vám mohou ušetřit čas a bolesti hlavy při vytváření inteligentních aplikací. Představte si AI framework jako dobře uspořádanou knihovnu: poskytuje předpřipravené komponenty, standardizovaná API a chytré abstrakce, abyste se mohli soustředit na řešení problémů místo boje s detaily implementace.
+Už vás někdy přemáhala snaha vytvářet aplikace AI úplně od začátku? Nejste sami! Rámce pro AI jsou jako švýcarský nůž pro vývoj AI – jsou to mocné nástroje, které vám při vytváření inteligentních aplikací mohou ušetřit čas i starosti. Představte si rámec pro AI jako dobře uspořádanou knihovnu: nabízí předpřipravené komponenty, standardizovaná rozhraní API a chytré abstrakce, takže se můžete soustředit na řešení problémů místo zápasu s podrobnostmi implementace.
 
-V této lekci prozkoumáme, jak frameworky jako LangChain dokážou změnit dříve složité úkoly integrace AI na čistý, čitelný kód. Objevíte, jak řešit reálné výzvy jako sledování konverzací, implementace volání nástrojů a ovládání různých AI modelů přes jedno sjednocené rozhraní.
+V této lekci se podíváme na to, jak rámce jako LangChain dokážou proměnit složité úkoly integrace AI v přehledný a čitelný kód. Zjistíte, jak řešit skutečné problémy, například sledování konverzací, implementaci volání nástrojů a práci s různými modely AI prostřednictvím jednotného rozhraní.
 
-Až skončíme, budete vědět, kdy sáhnout po frameworku místo přímých API volání, jak efektivně využívat jejich abstrakce a jak vytvářet AI aplikace připravené pro reálné použití. Pojďme prozkoumat, co AI frameworky mohou udělat pro vaše projekty.
+Až skončíme, budete vědět, kdy sáhnout po rámcích místo přímých volání API, jak efektivně využívat jejich abstrakce a jak vytvářet aplikace AI připravené pro reálné použití. Pojďme zjistit, co rámce pro AI mohou vašim projektům nabídnout.
 
-## ⚡ Co zvládnete za dalších 5 minut
+## ⚡ Co zvládnete během následujících 5 minut
 
-**Rychlá cesta pro zaneprázdněné vývojáře**
+**Rychlý postup pro zaneprázdněné vývojáře**
 
 ```mermaid
 flowchart LR
-    A[⚡ 5 minut] --> B[Nainstalujte LangChain]
-    B --> C[Vytvořte klienta ChatOpenAI]
-    C --> D[Odeslat první výzvu]
-    D --> E[Uvidíte sílu frameworku]
+    A[⚡ 5 minutes] --> B[Install LangChain]
+    B --> C[Create ChatOpenAI client]
+    C --> D[Send first prompt]
+    D --> E[See framework power]
 ```
-- **Minuta 1**: Nainstalujte LangChain: `pip install langchain langchain-openai`
-- **Minuta 2**: Nastavte svůj GitHub token a importujte klienta ChatOpenAI
-- **Minuta 3**: Vytvořte jednoduchou konverzaci se systémovými a lidskými zprávami
-- **Minuta 4**: Přidejte základní nástroj (například funkci add) a vyzkoušejte volání nástroje z AI
-- **Minuta 5**: Zažijte rozdíl mezi přímými API voláními a abstrakcí frameworku
+
+- **1. minuta**: Nainstalujte LangChain: `pip install langchain langchain-openai`
+- **2. minuta**: Nastavte `LLM_BASE_URL`, `LLM_API_KEY` a `LLM_MODEL` pro svého poskytovatele modelu (viz [Připojení k modelu AI](#connecting-to-an-ai-model)) a naimportujte klienta ChatOpenAI
+- **3. minuta**: Vytvořte jednoduchou konverzaci se systémovými a uživatelskými zprávami
+- **4. minuta**: Přidejte jednoduchý nástroj (například funkci pro sčítání) a vyzkoušejte volání nástrojů pomocí AI
+- **5. minuta**: Poznejte rozdíl mezi přímými voláními API a abstrakcí rámce
 
 **Rychlý testovací kód**:
 ```python
+import os
 from langchain_openai import ChatOpenAI
 from langchain_core.messages import SystemMessage, HumanMessage
 
 llm = ChatOpenAI(
-    api_key=os.environ["GITHUB_TOKEN"],
-    base_url="https://models.github.ai/inference",
-    model="openai/gpt-4o-mini"
+    api_key=os.environ["LLM_API_KEY"],
+    base_url=os.environ["LLM_BASE_URL"],
+    model=os.environ["LLM_MODEL"]
 )
 
 response = llm.invoke([
@@ -41,84 +43,86 @@ response = llm.invoke([
 print(response.content)
 ```
 
-**Proč je to důležité**: Za 5 minut zažijete, jak AI frameworky mění složitou integraci AI na jednoduchá volání metod. To je základ, který pohání produkční AI aplikace.
+**Proč je to důležité**: Za 5 minut si vyzkoušíte, jak rámce pro AI proměňují složitou integraci AI v jednoduchá volání metod. To je základ, na kterém stojí produkční aplikace AI.
 
-## Proč zvolit framework?
+## Proč zvolit rámec?
 
-Takže jste připraveni vytvořit AI aplikaci – skvělé! Ale je tu věc: máte několik různých cest, kterými se můžete vydat, a každá má svá pro a proti. Je to jako vybírat mezi chůzí, jízdou na kole nebo autem, jak se někam dostat – všechny vás dovedou do cíle, ale zážitek (a úsilí) bude zcela odlišné.
+Takže jste připraveni vytvořit aplikaci AI – skvělé! Jenže je tu háček: můžete se vydat několika různými cestami a každá má své výhody i nevýhody. Je to trochu jako vybírat si, jestli někam dojdete pěšky, pojedete na kole, nebo autem – všechny možnosti vás tam dostanou, ale zážitek (i námaha) budou úplně jiné.
 
-Pojďme si rozebrat tři hlavní způsoby, jak můžete AI integrovat do svých projektů:
+Pojďme si rozebrat tři hlavní způsoby integrace AI do vašich projektů:
 
-| Přístup | Výhody | Nejvhodnější pro | Úvahy |
+| Přístup | Výhody | Nejvhodnější pro | Co je třeba zvážit |
 |----------|------------|----------|--------------|
-| **Přímé HTTP požadavky** | Plná kontrola, žádné závislosti | Jednoduché dotazy, učení základů | Verbózní kód, ruční zpracování chyb |
-| **Integrace přes SDK** | Méně boilerplate, optimalizace pro modely | Aplikace s jedním modelem | Omezeno na konkrétní poskytovatele |
-| **AI Frameworky** | Sjednocené API, vestavěné abstrakce | Multi-modelové aplikace, složité workflow | Křivka učení, možná nadměrná abstrakce |
+| **Přímé požadavky HTTP** | Plná kontrola, žádné závislosti | Jednoduché dotazy, osvojení základů | Rozsáhlejší kód, ruční ošetřování chyb |
+| **Integrace pomocí SDK** | Méně opakujícího se kódu, optimalizace pro konkrétní modely | Aplikace s jediným modelem | Omezení na konkrétní poskytovatele |
+| **Rámce pro AI** | Jednotné API, vestavěné abstrakce | Aplikace s více modely, složité pracovní postupy | Náročnější na osvojení, možné přehnané abstrahování |
 
-### Výhody frameworků v praxi
+### Výhody rámců v praxi
 
 ```mermaid
 graph TD
-    A[Vaše aplikace] --> B[AI rámec]
+    A[Your Application] --> B[AI Framework]
     B --> C[OpenAI GPT]
     B --> D[Anthropic Claude]
-    B --> E[Modely GitHub]
-    B --> F[Lokální modely]
+    B --> E[Microsoft Foundry]
+    B --> F[Local Models]
     
-    B --> G[Vložené nástroje]
-    G --> H[Správa paměti]
-    G --> I[Historie konverzace]
-    G --> J[Volání funkcí]
-    G --> K[Zpracování chyb]
+    B --> G[Built-in Tools]
+    G --> H[Memory Management]
+    G --> I[Conversation History]
+    G --> J[Function Calling]
+    G --> K[Error Handling]
 ```
-**Proč jsou frameworky důležité:**
-- **Sjednocují** různé AI poskytovatele pod jedno rozhraní
-- **Automaticky** spravují paměť konverzací
-- **Poskytují** hotové nástroje pro běžné úkoly jako embeddingy a volání funkcí
-- **Řeší** zpracování chyb a logiku opakování
-- **Přeměňují** složité workflow na čitelná volání metod
 
-> 💡 **Profesionální tip**: Frameworky používejte při přepínání mezi různými AI modely nebo při budování složitých funkcí jako agenti, paměť či volání nástrojů. Přímá API jsou vhodná při učení základů nebo tvorbě jednoduchých, zaměřených aplikací.
+**Proč jsou rámce důležité:**
+- **Sjednocují** několik poskytovatelů AI pod jedním rozhraním
+- **Automaticky spravují** paměť konverzace
+- **Nabízejí** hotové nástroje pro běžné úlohy, jako jsou vkládání a volání funkcí
+- **Spravují** ošetřování chyb a logiku opakování pokusů
+- **Převádějí** složité pracovní postupy na přehledná volání metod
 
-**Shrnutí**: Jako když vybíráte mezi specializovanými řemeslnickými nástroji a kompletní dílnou – jde o volbu správného nástroje pro úkol. Frameworky excelují u komplexních, bohatých aplikací, zatímco přímé API jsou ideální pro přímá použití.
+> 💡 **Tip od profíka**: Používejte rámce, když přecházíte mezi různými modely AI nebo vytváříte složité funkce, jako jsou agenti, paměť nebo volání nástrojů. Při učení základů nebo tvorbě jednoduchých, úzce zaměřených aplikací se držte přímých API.
 
-## 🗺️ Vaše cesta k mistrovství v AI frameworkech
+**Závěrem**: Je to jako vybírat mezi specializovanými nástroji řemeslníka a kompletně vybavenou dílnou – záleží na tom, aby nástroj odpovídal úkolu. Rámce jsou skvělé pro složité aplikace s mnoha funkcemi, zatímco přímá API se hodí pro přímočaré případy použití.
+
+## 🗺️ Vaše cesta k mistrovství v rámcích pro AI
 
 ```mermaid
 journey
-    title Od surových API k produkčním AI aplikacím
-    section Základy frameworku
-      Pochopit výhody abstrakce: 4: You
-      Ovládnout základy LangChain: 6: You
-      Porovnat přístupy: 7: You
-    section Konverzační systémy
-      Vytvořit chatovací rozhraní: 5: You
-      Implementovat vzory paměti: 7: You
-      Zpracovat streamované odpovědi: 8: You
-    section Pokročilé funkce
-      Vytvořit vlastní nástroje: 6: You
-      Ovládnout strukturovaný výstup: 8: You
-      Vytvořit dokumentové systémy: 8: You
-    section Produkční aplikace
-      Kombinovat všechny funkce: 7: You
-      Zvládnout chybové scénáře: 8: You
-      Nasadit kompletní systémy: 9: You
+    title From Raw APIs to Production AI Applications
+    section Framework Foundations
+      Understand abstraction benefits: 4: You
+      Master LangChain basics: 6: You
+      Compare approaches: 7: You
+    section Conversation Systems
+      Build chat interfaces: 5: You
+      Implement memory patterns: 7: You
+      Handle streaming responses: 8: You
+    section Advanced Features
+      Create custom tools: 6: You
+      Master structured output: 8: You
+      Build document systems: 8: You
+    section Production Applications
+      Combine all features: 7: You
+      Handle error scenarios: 8: You
+      Deploy complete systems: 9: You
 ```
-**Cíl vaší cesty**: Na konci této lekce zvládnete vývoj v AI frameworku a budete schopni vytvořit sofistikované, produkčně připravené AI aplikace, které se vyrovnají komerčním AI asistentům.
+
+**Cíl vaší cesty**: Na konci této lekce budete ovládat vývoj s rámci pro AI a dokážete vytvářet propracované aplikace AI připravené pro produkční nasazení, které se vyrovnají komerčním asistentům AI.
 
 ## Úvod
 
 V této lekci se naučíme:
 
-- Používat běžný AI framework.
-- Řešit běžné problémy jako chatové konverzace, používání nástrojů, paměť a kontext.
-- Využít to k vytváření AI aplikací.
+- Používat běžný rámec pro AI.
+- Řešit běžné problémy, jako jsou chatovací konverzace, používání nástrojů, paměť a kontext.
+- Využít tyto znalosti k vytváření aplikací AI.
 
-## 🧠 Ekosystém vývoje AI frameworků
+## 🧠 Ekosystém vývoje s rámci pro AI
 
 ```mermaid
 mindmap
-  root((Rámce AI))
+  root((AI Frameworks))
     Abstraction Benefits
       Code Simplification
         Unified APIs
@@ -164,39 +168,79 @@ mindmap
         Performance
         Security
 ```
-**Základní princip**: AI frameworky abstraktují složitost a zároveň poskytují silné abstrakce pro správu konverzací, integraci nástrojů a zpracování dokumentů, což umožňuje vývojářům vytvářet sofistikované AI aplikace s čistým, udržitelným kódem.
 
-## Váš první AI prompt
+**Základní princip**: Rámce pro AI abstrahují složitost a zároveň nabízejí výkonné abstrakce pro správu konverzací, integraci nástrojů a zpracování dokumentů. Vývojářům tak umožňují vytvářet propracované aplikace AI s přehledným a snadno udržovatelným kódem.
 
-Začněme s temelními věcmi vytvořením první AI aplikace, která pošle otázku a dostane odpověď zpět. Stejně jako Archimedes objevil princip vztlačnosti ve své koupeli, i ty nejjednodušší pozorování často vedou k těm nejsilnějším postřehům – a frameworky tyto postřehy zpřístupňují.
+## Váš první prompt pro AI
 
-### Nastavení LangChain s GitHub modely
+Začněme od základů a vytvořme první aplikaci AI, která odešle otázku a vrátí odpověď. Stejně jako Archimédes objevil princip vytlačování vody ve své lázni, i ta nejjednodušší pozorování někdy vedou k nejmocnějším poznatkům – a rámce nám umožňují tyto poznatky snadno využít.
 
-Použijeme LangChain k připojení na GitHub modely, což je super, protože to poskytuje zdarma přístup k různým AI modelům. Nejlepší část? Potřebujete jen pár jednoduchých konfiguračních parametrů, abyste začali:
+### Připojení k modelu AI
+
+Třída LangChain `ChatOpenAI` funguje s každou službou, která podporuje API OpenAI, takže si můžete zvolit, kde váš model poběží, a kód o tom informovat pomocí tří proměnných prostředí:
+
+| Proměnná | Co obsahuje |
+|----------|---------------|
+| `LLM_BASE_URL` | Adresa služby modelu |
+| `LLM_API_KEY` | Klíč, který dokazuje, že ji smíte používat |
+| `LLM_MODEL` | S kterým modelem komunikovat |
+
+Používejte Python 3.12 nebo novější. Pokud nemáte předplatné nebo dostatek místa na disku pro model Ollama, začněte [místním cvičením s ozvěnou](./solution/README.md#practice-without-a-model). Můžete vyzkoušet požadavky a historii konverzace bez GPU nebo klíče API. Chcete-li generovat nové odpovědi nebo nechat model vybrat nástroj, použijte některého z níže uvedených poskytovatelů.
+
+> ℹ️ V této lekci se dříve používaly GitHub Models. [GitHub ukončil službu GitHub Models 30. července 2026](https://blog.github.com/changelog/2026-07-01-github-models-is-being-fully-retired-on-july-30-2026/) a místo ní doporučuje Microsoft Foundry.
+
+**Možnost 1: Microsoft Foundry (cloudová služba).** Potřebujete předplatné Azure a za používání modelu vám mohou být účtovány poplatky. Ověřte si proto ceny a kvóty modelu, který nasadíte.
+
+1. Přejděte na [Microsoft Foundry](https://ai.azure.com/) a vytvořte (nebo otevřete) projekt.
+2. Otevřete [katalog modelů](https://ai.azure.com/catalog/models) a nasaďte chatovací model, například `gpt-5-mini`.
+3. Na stránce projektu **Přehled** zkopírujte **koncový bod** a **klíč API**.
+4. Nastavte proměnné. Do adresy URL vložte název prostředku a jako model použijte název svého nasazení:
+
+   ```bash
+   export LLM_BASE_URL="https://<your-resource-name>.services.ai.azure.com/openai/v1/"
+   export LLM_API_KEY="<your-foundry-api-key>"
+   export LLM_MODEL="gpt-5-mini"
+   ```
+
+**Možnost 2: Ollama (zdarma, běží na vašem počítači).** Nepotřebujete účet ani klíč, ale výpočty provádí váš počítač, takže na zařízeních bez výkonného GPU budou odpovědi pomalejší.
+
+1. Nainstalujte [Ollama](https://ollama.com/).
+2. Stáhněte si model, který podporuje volání nástrojů: `ollama pull gemma4:e4b`
+3. Nastavte proměnné. Ollama klíč ignoruje, ale klient ho přesto potřebuje:
+
+   ```bash
+   export LLM_BASE_URL="http://localhost:11434/v1/"
+   export LLM_API_KEY="ollama"
+   export LLM_MODEL="gemma4:e4b"
+   ```
+
+V prostředí Windows PowerShell použijte `$env:LLM_MODEL="gemma4:e4b"` (a tak dále) místo `export`. V GitHub Codespaces si je můžete uložit jako [tajné kódy Codespaces](https://docs.github.com/en/codespaces/managing-your-codespaces/managing-secrets-for-your-codespaces) , aby se nastavily při každém spuštění.
+
+Teď, když jsou proměnné nastavené, stačí k zahájení konverzace jen několik řádků:
 
 ```python
 from langchain_openai import ChatOpenAI
 import os
 
 llm = ChatOpenAI(
-    api_key=os.environ["GITHUB_TOKEN"],
-    base_url="https://models.github.ai/inference",
-    model="openai/gpt-4o-mini",
+    api_key=os.environ["LLM_API_KEY"],
+    base_url=os.environ["LLM_BASE_URL"],
+    model=os.environ["LLM_MODEL"],
 )
 
-# Odeslat jednoduchý výzvu
+# Send a simple prompt
 response = llm.invoke("What's the capital of France?")
 print(response.content)
 ```
 
-**Rozbor toho, co se zde děje:**
-- **Vytváří** LangChain klienta pomocí třídy `ChatOpenAI` – to je vaše brána k AI!
-- **Konfiguruje** připojení k GitHub modelům s vaším autentizačním tokenem
-- **Určuje**, který AI model použít (`gpt-4o-mini`) – představte si to jako výběr vašeho AI asistenta
-- **Odesílá** vaši otázku pomocí metody `invoke()` – zde se děje magie
-- **Extrahuje** a zobrazí odpověď – voilà, komunikujete s AI!
+**Pojďme si rozebrat, co se tu děje:**
+- **Vytvoří** klienta LangChain pomocí třídy `ChatOpenAI` – ta slouží jako vaše brána k AI!
+- **Nastaví** připojení k poskytovateli modelu pomocí klíče API, který se načte z proměnné prostředí, takže se nikdy neobjeví v kódu
+- **Určí** který model AI použít (`LLM_MODEL`, například `gpt-5-mini`) – představte si, že si vybíráte svého asistenta AI
+- **Odešle** vaši otázku pomocí metody `invoke()` – právě tady se děje ta magie
+- **Získá** a zobrazí odpověď – a voilà, povídáte si s AI!
 
-> 🔧 **Poznámka k nastavení**: Pokud používáte GitHub Codespaces, máte štěstí – `GITHUB_TOKEN` je již nastaven! Pracujete lokálně? Žádný problém, stačí vytvořit osobní přístupový token s potřebnými oprávněními.
+> 🔧 **Poznámka k nastavení**: Pokud se zobrazí `KeyError: 'LLM_API_KEY'` (nebo jiný `LLM_` název), znamená to, že tato proměnná není nastavená v právě používaném terminálu. Nastavte ji znovu podle pokynů v části [Připojení k modelu AI](#connecting-to-an-ai-model).
 
 **Očekávaný výstup:**
 ```text
@@ -205,37 +249,38 @@ The capital of France is Paris.
 
 ```mermaid
 sequenceDiagram
-    participant App as Vaše Python Aplikace
+    participant App as Your Python App
     participant LC as LangChain
-    participant GM as GitHub Modely
-    participant AI as GPT-4o-mini
+    participant MP as Model provider
+    participant AI as AI model
     
-    App->>LC: llm.invoke("Jaké je hlavní město Francie?")
-    LC->>GM: HTTP požadavek s promptem
-    GM->>AI: Zpracovat prompt
-    AI->>GM: Vygenerovaná odpověď
-    GM->>LC: Vrátit odpověď
+    App->>LC: llm.invoke("What's the capital of France?")
+    LC->>MP: HTTP request with prompt
+    MP->>AI: Process prompt
+    AI->>MP: Generated response
+    MP->>LC: Return response
     LC->>App: response.content
 ```
-## Vytváření konverzační AI
 
-Ten první příklad ukazuje základy, ale je to jen jedno výměnné kolo – položíte otázku, dostanete odpověď a je to. V reálných aplikacích chcete, aby si AI pamatovala, o čem jste mluvili, jako Watson a Holmes, kteří budovali své vyšetřovací rozhovory postupně.
+## Tvorba konverzační AI
 
-Tady přichází LangChain opravdu vhod. Poskytuje různé typy zpráv, které pomáhají strukturovat konverzace a umožňují dát vaší AI osobnost. Budete vytvářet chatové zážitky, které udržují kontext a charakter.
+První příklad ukazuje základy, ale jde jen o jednu výměnu – položíte otázku, dostanete odpověď a tím to končí. Ve skutečných aplikacích chcete, aby si vaše AI pamatovala, o čem jste mluvili, podobně jako Watson a Holmes postupně rozvíjeli své vyšetřovací rozhovory.
 
-### Pochopení typů zpráv
+Právě tady se LangChain hodí obzvlášť. Nabízí různé typy zpráv, které pomáhají strukturovat konverzace a umožňují dát vaší AI osobnost. Budete vytvářet chatovací prostředí, která si zachovávají kontext i charakter.
 
-Představte si tyto typy zpráv jako různé „čepice“, které účastníci konverzace nosí. LangChain používá různé třídy zpráv, aby sledoval, kdo co říká:
+### Porozumění typům zpráv
+
+Představte si tyto typy zpráv jako různé „klobouky“, které účastníci konverzace nosí. LangChain používá různé třídy zpráv, aby bylo možné sledovat, kdo co říká:
 
 | Typ zprávy | Účel | Příklad použití |
 |--------------|---------|------------------|
-| `SystemMessage` | Definuje osobnost a chování AI | „Jsi užitečný asistent pro kódování“ |
-| `HumanMessage` | Reprezentuje vstup uživatele | „Vysvětli, jak fungují funkce“ |
-| `AIMessage` | Uchovává odpovědi AI | Předchozí AI odpovědi v konverzaci |
+| `SystemMessage` | Určuje osobnost a chování AI | „Jsi užitečný asistent pro programování“ |
+| `HumanMessage` | Představuje vstup uživatele | „Vysvětli, jak fungují funkce“ |
+| `AIMessage` | Ukládá odpovědi AI | Předchozí odpovědi AI v konverzaci |
 
 ### Vytvoření první konverzace
 
-Vytvoříme konverzaci, ve které AI předstírá konkrétní roli. Půjde o kapitána Picarda – postavu známou svou diplomatickou moudrostí a vedením:
+Vytvořme konverzaci, ve které naše AI přijme určitou roli. Necháme ji ztělesnit kapitána Picarda – postavu známou svou diplomatickou moudrostí a vůdčími schopnostmi:
 
 ```python
 messages = [
@@ -245,11 +290,11 @@ messages = [
 ```
 
 **Rozbor nastavení této konverzace:**
-- **Stanoví** roli a osobnost AI přes `SystemMessage`
-- **Dává** počáteční uživatelský dotaz přes `HumanMessage`
-- **Vytváří** základ pro vícekolovou konverzaci
+- **Nastaví** roli a osobnost AI pomocí `SystemMessage`
+- **Poskytne** počáteční uživatelský dotaz prostřednictvím `HumanMessage`
+- **Vytvoří** základ pro vícekolovou konverzaci
 
-Celý kód tohoto příkladu vypadá takto:
+Úplný kód tohoto příkladu vypadá takto:
 
 ```python
 from langchain_core.messages import HumanMessage, SystemMessage
@@ -257,9 +302,9 @@ from langchain_openai import ChatOpenAI
 import os
 
 llm = ChatOpenAI(
-    api_key=os.environ["GITHUB_TOKEN"],
-    base_url="https://models.github.ai/inference",
-    model="openai/gpt-4o-mini",
+    api_key=os.environ["LLM_API_KEY"],
+    base_url=os.environ["LLM_BASE_URL"],
+    model=os.environ["LLM_MODEL"],
 )
 
 messages = [
@@ -268,12 +313,12 @@ messages = [
 ]
 
 
-# funguje
+# works
 response  = llm.invoke(messages)
 print(response.content)
 ```
 
-Měli byste vidět výsledek podobný:
+Měli byste vidět výsledek podobný tomuto:
 
 ```text
 I am Captain Jean-Luc Picard, the commanding officer of the USS Enterprise (NCC-1701-D), a starship in the United Federation of Planets. My primary mission is to explore new worlds, seek out new life and new civilizations, and boldly go where no one has gone before. 
@@ -283,7 +328,7 @@ I believe in the importance of diplomacy, reason, and the pursuit of knowledge. 
 I hold the ideals of the Federation close to my heart, believing in the importance of cooperation, understanding, and respect for all sentient beings. My experiences have shaped my leadership style, and I strive to be a thoughtful and just captain. How may I assist you further?
 ```
 
-Pro zachování kontinuity konverzace (místo resetování kontextu pokaždé) je potřeba přidávat odpovědi do seznamu zpráv. Podobně jako ústní tradice, které uchovávaly příběhy mezi generacemi, tento přístup vytváří trvalou paměť:
+Chcete-li zachovat návaznost konverzace (místo toho, abyste pokaždé resetovali kontext), je třeba do seznamu zpráv průběžně přidávat odpovědi. Stejně jako ústní tradice uchovávaly příběhy napříč generacemi, i tento přístup vytváří trvalou paměť:
 
 ```python
 from langchain_core.messages import HumanMessage, SystemMessage
@@ -291,9 +336,9 @@ from langchain_openai import ChatOpenAI
 import os
 
 llm = ChatOpenAI(
-    api_key=os.environ["GITHUB_TOKEN"],
-    base_url="https://models.github.ai/inference",
-    model="openai/gpt-4o-mini",
+    api_key=os.environ["LLM_API_KEY"],
+    base_url=os.environ["LLM_BASE_URL"],
+    model=os.environ["LLM_MODEL"],
 )
 
 messages = [
@@ -302,7 +347,7 @@ messages = [
 ]
 
 
-# funguje
+# works
 response  = llm.invoke(messages)
 
 print(response.content)
@@ -318,9 +363,9 @@ print(response.content)
 
 ```
 
-Docela šikovné, že? Děje se tu to, že voláme LLM dvakrát – nejprve jen s našimi dvěma počátečními zprávami, pak znovu s celou historií konverzace. Je to, jako by AI opravdu sledovala náš chat!
+Docela pěkné, že? Děje se tu to, že LLM voláme dvakrát – nejprve pouze s našimi dvěma úvodními zprávami a pak znovu s celou historií konverzace. Je to, jako by AI skutečně sledovala průběh našeho chatu!
 
-Když tento kód spustíte, dostanete druhou odpověď, která zní přibližně takto:
+Po spuštění tohoto kódu dostanete druhou odpověď, která bude znít asi takto:
 
 ```text
 Welcome aboard, Chris! It's always a pleasure to meet those who share a passion for exploration and discovery. While I cannot formally offer you a position on the Enterprise right now, I encourage you to pursue your aspirations. We are always in need of talented individuals with diverse skills and backgrounds. 
@@ -335,83 +380,84 @@ sequenceDiagram
     participant LangChain
     participant AI
     
-    User->>App: "Řekni mi o sobě"
+    User->>App: "Tell me about you"
     App->>LangChain: [SystemMessage, HumanMessage]
     LangChain->>AI: Formatted conversation
-    AI->>LangChain: Odpověď kapitána Picarda
-    LangChain->>App: Objekt AIMessage
-    App->>User: Zobraz odpověď
+    AI->>LangChain: Captain Picard response
+    LangChain->>App: AIMessage object
+    App->>User: Display response
     
-    Note over App: Přidej AIMessage do konverzace
+    Note over App: Add AIMessage to conversation
     
-    User->>App: "Mohu se přidat k vaší posádce?"
+    User->>App: "Can I join your crew?"
     App->>LangChain: [SystemMessage, HumanMessage, AIMessage, HumanMessage]
-    LangChain->>AI: Úplný kontext konverzace
-    AI->>LangChain: Kontextová odpověď
-    LangChain->>App: Nová AIMessage
-    App->>User: Zobraz kontextovou odpověď
+    LangChain->>AI: Full conversation context
+    AI->>LangChain: Contextual response
+    LangChain->>App: New AIMessage
+    App->>User: Display contextual response
 ```
-Beru to jako možná ;)
+
+Budu to brát jako možná ;)
 
 ## Streamování odpovědí
 
-Zaznamenali jste někdy, že ChatGPT „píše“ své odpovědi v reálném čase? To je právě streamování. Jako když sledujete mistra kaligrafie, který postupně vykresluje tahy místo toho, aby text náhle zmizel nebo se objevil – streamování dělá interakci přirozenější a poskytuje okamžitou zpětnou vazbu.
+Všimli jste si někdy, že ChatGPT jako by své odpovědi v reálném čase „psal“? To je streamování v akci. Stejně jako když sledujete zkušeného kaligrafa při práci – vidíte, jak znaky vznikají tah po tahu, místo aby se objevily naráz – streamování působí přirozeněji a poskytuje okamžitou zpětnou vazbu.
 
-### Implementace streamování s LangChain
+### Implementace streamování pomocí LangChain
 
 ```python
 from langchain_openai import ChatOpenAI
 import os
 
 llm = ChatOpenAI(
-    api_key=os.environ["GITHUB_TOKEN"],
-    base_url="https://models.github.ai/inference",
-    model="openai/gpt-4o-mini",
+    api_key=os.environ["LLM_API_KEY"],
+    base_url=os.environ["LLM_BASE_URL"],
+    model=os.environ["LLM_MODEL"],
     streaming=True
 )
 
-# Proudové odesílání odpovědi
+# Stream the response
 for chunk in llm.stream("Write a short story about a robot learning to code"):
     print(chunk.content, end="", flush=True)
 ```
 
 **Proč je streamování skvělé:**
-- **Zobrazuje** obsah, jak je tvořen – žádné trapné čekání!
-- **Dává** uživatelům pocit, že se něco skutečně děje
-- **Působí** rychleji, i když technicky nemusí být
-- **Umožňuje** začít číst, zatímco AI ještě „přemýšlí“
+- **Zobrazuje** obsah už během jeho vytváření – žádné trapné čekání!
+- **Díky němu mají** uživatelé pocit, že se opravdu něco děje
+- **Působí** rychleji, i když technicky vzato není
+- **Umožňuje** uživatelům začít číst, zatímco AI ještě „přemýšlí“
 
-> 💡 **Tip pro uživatelský dojem**: Streamování skutečně exceluje u delších odpovědí jako jsou vysvětlení kódu, kreativní psaní nebo podrobné návody. Vaši uživatelé ocení sledování postupu místo dívat se na prázdnou obrazovku!
+> 💡 **Tip pro lepší uživatelský zážitek**: Streamování opravdu vynikne u delších odpovědí, například při vysvětlování kódu, tvůrčím psaní nebo podrobných návodech. Uživatelé ocení, že vidí průběh, místo aby zírali na prázdnou obrazovku!
 
-### 🎯 Pedagogická zastávka: Výhody abstrakce frameworku
+### 🎯 Pedagogická kontrolní otázka: Výhody abstrakce rámce
 
-**Zastavte se a zamyslete**: Právě jste zažili sílu abstrakcí AI frameworku. Porovnejte to, co jste se naučili, s přímými API voláními z předchozích lekcí.
+**Zastavte se a zamyslete**: Právě jste si vyzkoušeli sílu abstrakcí rámce pro AI. Porovnejte své dosavadní poznatky s přímými voláními API z předchozích lekcí.
 
 **Rychlé sebehodnocení**:
-- Dokážete vysvětlit, jak LangChain zjednodušuje správu konverzace oproti ručnímu sledování zpráv?
-- Jaký je rozdíl mezi metodami `invoke()` a `stream()`, a kdy byste je použili?
-- Jak systém typů zpráv frameworku zlepšuje organizaci kódu?
+- Dokážete vysvětlit, jak LangChain zjednodušuje správu konverzací ve srovnání s ručním sledováním zpráv?
+- Jaký je rozdíl mezi metodami `invoke()` a `stream()` a kdy byste použili kterou z nich?
+- Jak systém typů zpráv v tomto rámci zlepšuje organizaci kódu?
 
-**Spojení s reálným světem**: Abstrakční vzory, které jste poznali (typy zpráv, streamovací rozhraní, paměť konverzace), se používají v každé hlavní AI aplikaci – od rozhraní ChatGPT po asistenci psaní v GitHub Copilot. Ovládáte stejné architektonické vzory, které používají profesionální vývojové týmy AI.
+**Souvislost s praxí**: Vzory abstrakce, které jste si osvojili (typy zpráv, rozhraní pro streamování, paměť konverzací) se používají ve všech významných aplikacích AI – od rozhraní ChatGPT až po pomoc s kódem v GitHub Copilot. Osvojujete si stejné architektonické vzory, jaké používají profesionální týmy vyvíjející AI.
 
-**Výzva**: Jak byste navrhli abstrakci frameworku pro integraci různých AI modelů (OpenAI, Anthropic, Google) do jediného rozhraní? Zvažte výhody a kompromisy.
+**Výzva k zamyšlení**: Jak byste navrhli abstrakci rámce pro práci s různými poskytovateli modelů AI (OpenAI, Anthropic, Google) prostřednictvím jediného rozhraní? Zamyslete se nad výhodami a kompromisy.
 
 ## Šablony promptů
 
-Šablony promptů fungují jako rétorické struktury používané v klasické oratorii – jako když Cicero přizpůsoboval své řeční vzory různým publikům, ale zachoval stejný přesvědčivý rámec. Umožňují vytvářet znovupoužitelné prompty, kde můžete měnit jednotlivé části informací, aniž byste všechno přepisovali. Jakmile nastavíte šablonu, jen doplňujete proměnné s hodnotami podle potřeby.
+Šablony promptů fungují podobně jako rétorické struktury používané v klasickém řečnictví – představte si, jak Cicero přizpůsoboval své řečnické postupy různým posluchačům, a přitom zachovával stejnou přesvědčovací strukturu. Umožňují vytvářet opakovaně použitelné prompty, v nichž můžete měnit různé části informací, aniž byste museli pokaždé vše psát znovu. Jakmile šablonu nastavíte, stačí proměnné vyplnit potřebnými hodnotami.
 
-### Vytváření znovupoužitelných promptů
+### Vytváření opakovaně použitelných promptů
 
 ```python
 from langchain_core.prompts import ChatPromptTemplate
 
-# Definujte šablonu pro vysvětlení kódu
+# Define a template for code explanations
 template = ChatPromptTemplate.from_messages([
     ("system", "You are an expert programming instructor. Explain concepts clearly with examples."),
     ("human", "Explain {concept} in {language} with a practical example for {skill_level} developers")
 ])
 
-# Použijte šablonu s různými hodnotami
+# Use the template with different values
 questions = [
     {"concept": "functions", "language": "JavaScript", "skill_level": "beginner"},
     {"concept": "classes", "language": "Python", "skill_level": "intermediate"},
@@ -425,16 +471,16 @@ for question in questions:
 ```
 
 **Proč si šablony zamilujete:**
-- **Udržují** vaše prompty konzistentní v celé aplikaci
-- **Žádné** nepřehledné skládání řetězců – jen čisté, jednoduché proměnné
+- **Udržují** prompty jednotné v celé aplikaci
+- **Už žádné** nepřehledné spojování řetězců – jen čisté a jednoduché proměnné
 - **Vaše AI** se chová předvídatelně, protože struktura zůstává stejná
-- **Aktualizace** jsou hračka – změníte šablonu jednou a je to opravené všude
+- **Úpravy** jsou hračka – změňte šablonu jednou a změna se projeví všude
 
 ## Strukturovaný výstup
 
-Někdy vás může rozčilovat snaha parsovat AI odpovědi, které přicházejí jako nestrukturovaný text? Strukturovaný výstup je jako naučit AI postupovat systematicky jako Linnaeus při biologické klasifikaci – organizovaný, předvídatelný a snadno zpracovatelný. Můžete požadovat JSON, specifické datové struktury nebo jakýkoliv formát, který potřebujete.
+Už vás někdy frustrovalo, když jste se snažili zpracovat odpovědi AI, které přišly jako nestrukturovaný text? Strukturovaný výstup je jako naučit AI řídit se systematickým přístupem, který Linnaeus použil při biologické klasifikaci – uspořádaným, předvídatelným a snadno použitelným. Můžete požadovat JSON, konkrétní datové struktury nebo jakýkoli formát, který potřebujete.
 
-### Definování výstupních schémat
+### Definování schémat výstupu
 
 ```python
 from langchain_core.prompts import ChatPromptTemplate
@@ -447,19 +493,19 @@ class CodeReview(BaseModel):
     improvements: list[str] = Field(description="List of suggested improvements")
     overall_feedback: str = Field(description="Summary feedback")
 
-# Nastavit parser
+# Set up the parser
 parser = JsonOutputParser(pydantic_object=CodeReview)
 
-# Vytvořit prompt s instrukcemi formátu
+# Create prompt with format instructions
 prompt = ChatPromptTemplate.from_messages([
     ("system", "You are a code reviewer. {format_instructions}"),
     ("human", "Review this code: {code}")
 ])
 
-# Naformátovat prompt s instrukcemi
+# Format the prompt with instructions
 chain = prompt | llm | parser
 
-# Získat strukturovanou odpověď
+# Get structured response
 code_sample = """
 def calculate_average(numbers):
     return sum(numbers) / len(numbers)
@@ -474,19 +520,19 @@ print(f"Score: {result['score']}")
 print(f"Strengths: {', '.join(result['strengths'])}")
 ```
 
-**Proč je strukturovaný výstup zásadní:**
-- **Už žádné** hádání, jaký formát dostanete – je vždy stejný
-- **Přímo se** propojuje s vaší databází a API bez další práce
-- **Zachytí** podivné AI odpovědi dřív, než vaši aplikaci rozbijí
-- **Zpřehledňuje** váš kód, protože přesně víte, s čím pracujete
+**Proč je strukturovaný výstup zásadní změnou:**
+- **Už žádné** hádání, v jakém formátu odpověď dostanete – pokaždé bude stejný
+- **Lze jej** přímo napojit na vaše databáze a API bez další práce
+- **Zachytí** podivné odpovědi AI dřív, než rozbijí vaši aplikaci
+- **Zpřehlední** váš kód, protože přesně víte, s čím pracujete
 
 ## Volání nástrojů
 
-Teď přicházíme k jedné z nejsilnějších funkcí: nástroje. Takto dáte své AI praktické schopnosti nad rámec samotné konverzace. Jako středověká cechová řemesla, která vyvíjela specializované nástroje pro konkrétní řemesla, můžete i AI vybavit cílenými přístroji. Popíšete, jaké nástroje jsou k dispozici, a když někdo požádá o něco, co odpovídá, AI může akci provést.
+Nyní se dostáváme k jedné z nejvýkonnějších funkcí: nástrojům. Takto své AI propůjčíte praktické schopnosti nad rámec konverzace. Podobně jako středověké cechy vyvíjely specializované nástroje pro konkrétní řemesla, můžete svou AI vybavit účelově zaměřenými nástroji. Popíšete, jaké nástroje jsou k dispozici, a když někdo požádá o něco, co odpovídá jejich účelu, vaše AI může jednat.
 
 ### Použití Pythonu
 
-Přidáme nějaké nástroje takto:
+Přidejme tedy několik nástrojů:
 
 ```python
 from typing_extensions import Annotated, TypedDict
@@ -494,7 +540,7 @@ from typing_extensions import Annotated, TypedDict
 class add(TypedDict):
     """Add two integers."""
 
-    # Anotace musí mít typ a mohou volitelně obsahovat výchozí hodnotu a popis (v tomto pořadí).
+    # Annotations must have the type and can optionally include a default value and description (in that order).
     a: Annotated[int, ..., "First integer"]
     b: Annotated[int, ..., "Second integer"]
 
@@ -505,23 +551,23 @@ functions = {
 }
 ```
 
-Co se tady děje? Vytváříme plán nástroje zvaného `add`. Děděním od `TypedDict` a použitím těch propracovaných `Annotated` typů pro `a` a `b` dáváme LLM jasný obraz o tom, co tento nástroj dělá a co potřebuje. Slovník `functions` je jako naše sada nástrojů – říká našemu kódu přesně, co má dělat, když AI rozhodne nástroj použít.
+Co se tu tedy děje? Vytváříme návrh nástroje s názvem `add`. Děděním z `TypedDict` a použitím těch šikovných typů `Annotated` pro `a` a `b` poskytujeme LLM jasnou představu o tom, co tento nástroj dělá a co potřebuje. Slovník `functions` je jako naše sada nástrojů – říká našemu kódu přesně, co má dělat, když se AI rozhodne použít konkrétní nástroj.
 
-Podívejme se, jak LLM voláme s tímto nástrojem:
+Podívejme se, jak dále zavolat LLM s tímto nástrojem:
 
 ```python
 llm = ChatOpenAI(
-    api_key=os.environ["GITHUB_TOKEN"],
-    base_url="https://models.github.ai/inference",
-    model="openai/gpt-4o-mini",
+    api_key=os.environ["LLM_API_KEY"],
+    base_url=os.environ["LLM_BASE_URL"],
+    model=os.environ["LLM_MODEL"],
 )
 
 llm_with_tools = llm.bind_tools(tools)
 ```
 
-Zde voláme `bind_tools` s naším polem `tools` a tím získá LLM `llm_with_tools` znalosti o tomto nástroji.
+Zde voláme `bind_tools` s naším polem `tools`, a LLM `llm_with_tools` tak nyní o tomto nástroji ví.
 
-Pro použití tohoto nového LLM můžeme napsat následující kód:
+Tento nový LLM můžeme použít zadáním následujícího kódu:
 
 ```python
 query = "What is 3 + 12?"
@@ -533,7 +579,7 @@ if(res.tool_calls):
 print("CONTENT: ",res.content)
 ```
 
-Nyní, když voláme `invoke` na tomto novém llm, který má nástroje, může být vlastnost `tool_calls` vyplněná. Pokud ano, každý identifikovaný nástroj má vlastnosti `name` a `args`, které určují, jaký nástroj má být zavolán a s jakými argumenty. Kompletní kód vypadá takto:
+Když nyní zavoláme `invoke` na tomto novém LLM, který má nástroje, může se naplnit vlastnost `tool_calls`. Pokud ano, každý rozpoznaný nástroj má vlastnosti `name` a `args`, které určují, který nástroj se má zavolat a s jakými argumenty. Celý kód vypadá takto:
 
 ```python
 from langchain_core.messages import HumanMessage, SystemMessage
@@ -544,7 +590,7 @@ from typing_extensions import Annotated, TypedDict
 class add(TypedDict):
     """Add two integers."""
 
-    # Anotace musí mít typ a mohou volitelně obsahovat výchozí hodnotu a popis (v tomto pořadí).
+    # Annotations must have the type and can optionally include a default value and description (in that order).
     a: Annotated[int, ..., "First integer"]
     b: Annotated[int, ..., "Second integer"]
 
@@ -555,9 +601,9 @@ functions = {
 }
 
 llm = ChatOpenAI(
-    api_key=os.environ["GITHUB_TOKEN"],
-    base_url="https://models.github.ai/inference",
-    model="openai/gpt-4o-mini",
+    api_key=os.environ["LLM_API_KEY"],
+    base_url=os.environ["LLM_BASE_URL"],
+    model=os.environ["LLM_MODEL"],
 )
 
 llm_with_tools = llm.bind_tools(tools)
@@ -571,27 +617,28 @@ if(res.tool_calls):
 print("CONTENT: ",res.content)
 ```
 
-Po spuštění tohoto kódu byste měli vidět výstup podobný:
+Po spuštění tohoto kódu byste měli vidět podobný výstup:
 
 ```text
 TOOL CALL:  15
 CONTENT: 
 ```
 
-AI analyzovalo „Co je 3 + 12“ a rozpoznalo to jako úkol pro nástroj `add`. Stejně jako zkušený knihovník ví, jaký zdroj použít podle typu otázky, rozhodlo na základě jména nástroje, popisu a specifikace polí. Výsledek 15 pochází z našeho slovníku `functions`, který nástroj vykonal:
+AI prozkoumala otázku „Kolik je 3 + 12“ a rozpoznala ji jako úkol pro nástroj `add`. Podobně jako zkušený knihovník ví, kterou příručku vyhledat podle typu položené otázky, dospěla k tomuto závěru na základě názvu nástroje, jeho popisu a specifikací polí. Výsledek 15 pochází z provedení nástroje pomocí našeho slovníku `functions`:
 
 ```python
 print("TOOL CALL: ", functions[tool["name"]](../../../10-ai-framework-project/**tool["args"]))
 ```
 
 ### Zajímavější nástroj, který volá webové API
-Přidávání čísel demonstruje koncept, ale skutečné nástroje obvykle provádějí složitější operace, jako je volání webových API. Rozšíříme náš příklad tak, aby AI načítala obsah z internetu – podobně jako kdysi telegrafisté spojovali vzdálená místa:
+
+Sčítání čísel ukazuje princip, ale skutečné nástroje obvykle provádějí složitější operace, například volají webová API. Rozšiřme náš příklad tak, aby AI načítala obsah z internetu – podobně jako telegrafní operátoři kdysi spojovali vzdálená místa:
 
 ```python
 class joke(TypedDict):
     """Tell a joke."""
 
-    # Anotace musí mít typ a mohou volitelně obsahovat výchozí hodnotu a popis (v tomto pořadí).
+    # Annotations must have the type and can optionally include a default value and description (in that order).
     category: Annotated[str, ..., "The joke category"]
 
 def get_joke(category: str) -> str:
@@ -607,10 +654,10 @@ functions = {
 
 query = "Tell me a joke about animals"
 
-# zbytek kódu je stejný
+# the rest of the code is the same
 ```
 
-Pokud nyní tento kód spustíte, dostanete odpověď s něčím jako:
+Pokud nyní tento kód spustíte, dostanete odpověď podobnou této:
 
 ```text
 TOOL CALL:  Chuck Norris once rode a nine foot grizzly bear through an automatic car wash, instead of taking a shower.
@@ -619,30 +666,31 @@ CONTENT:
 
 ```mermaid
 flowchart TD
-    A[Uživatelský dotaz: "Řekni mi vtip o zvířatech"] --> B[Analýza LangChain]
-    B --> C{Nástroj dostupný?}
-    C -->|Ano| D[Vybrat nástroj pro vtipy]
-    C -->|Ne| E[Vygenerovat přímou odpověď]
+    A[User Query: "Tell me a joke about animals"] --> B[LangChain Analysis]
+    B --> C{Tool Available?}
+    C -->|Yes| D[Select joke tool]
+    C -->|No| E[Generate direct response]
     
-    D --> F[Získat parametry]
-    F --> G[Zavolat vtip(kategorie="zvířata")]
-    G --> H[API požadavek na chucknorris.io]
-    H --> I[Vratit obsah vtipu]
-    I --> J[Zobrazit uživateli]
+    D --> F[Extract Parameters]
+    F --> G[Call joke(category="animals")]
+    G --> H[API Request to chucknorris.io]
+    H --> I[Return joke content]
+    I --> J[Display to user]
     
-    E --> K[Odpověď generovaná AI]
+    E --> K[AI-generated response]
     K --> J
     
-    subgraph "Vrstva definice nástroje"
-        L[TypedDict Schéma]
-        M[Implementace funkce]
-        N[Validace parametrů]
+    subgraph "Tool Definition Layer"
+        L[TypedDict Schema]
+        M[Function Implementation]
+        N[Parameter Validation]
     end
     
     D --> L
     F --> N
     G --> M
 ```
+
 Zde je celý kód:
 
 ```python
@@ -654,14 +702,14 @@ from typing_extensions import Annotated, TypedDict
 class add(TypedDict):
     """Add two integers."""
 
-    # Anotace musí mít typ a mohou volitelně obsahovat výchozí hodnotu a popis (v tomto pořadí).
+    # Annotations must have the type and can optionally include a default value and description (in that order).
     a: Annotated[int, ..., "First integer"]
     b: Annotated[int, ..., "Second integer"]
 
 class joke(TypedDict):
     """Tell a joke."""
 
-    # Anotace musí mít typ a mohou volitelně obsahovat výchozí hodnotu a popis (v tomto pořadí).
+    # Annotations must have the type and can optionally include a default value and description (in that order).
     category: Annotated[str, ..., "The joke category"]
 
 tools = [add, joke]
@@ -678,9 +726,9 @@ functions = {
 }
 
 llm = ChatOpenAI(
-    api_key=os.environ["GITHUB_TOKEN"],
-    base_url="https://models.github.ai/inference",
-    model="openai/gpt-4o-mini",
+    api_key=os.environ["LLM_API_KEY"],
+    base_url=os.environ["LLM_BASE_URL"],
+    model=os.environ["LLM_MODEL"],
 )
 
 llm_with_tools = llm.bind_tools(tools)
@@ -690,16 +738,16 @@ query = "Tell me a joke about animals"
 res = llm_with_tools.invoke(query)
 if(res.tool_calls):
     for tool in res.tool_calls:
-        # print("VOLÁNÍ NÁSTROJE: ", tool)
+        # print("TOOL CALL: ", tool)
         print("TOOL CALL: ", functions[tool["name"]](../../../10-ai-framework-project/**tool["args"]))
 print("CONTENT: ",res.content)
 ```
 
-## Vkládání (embeddings) a zpracování dokumentů
+## Embeddingy a zpracování dokumentů
 
-Vkládání představují jedno z nejpůvabnějších řešení v moderní AI. Představte si, že byste mohli vzít jakýkoli text a převést ho na číselné souřadnice, které zachycují jeho význam. Přesně to vkládání dělají – přeměňují text na body v mnohorozměrném prostoru, kde se podobné koncepty shlukují dohromady. Je to jako mít souřadnicový systém pro myšlenky, připomínající, jak Mendelejev uspořádal periodickou tabulku podle atomových vlastností.
+Embeddingy představují jedno z nejelegantnějších řešení v moderní AI. Představte si, že byste mohli vzít libovolný text a převést ho na číselné souřadnice, které zachycují jeho význam. Přesně to embeddingy dělají – převádějí text na body ve vícerozměrném prostoru, kde se podobné pojmy shlukují. Je to jako mít souřadnicový systém pro myšlenky, který připomíná způsob, jakým Mendelejev uspořádal periodickou tabulku podle atomových vlastností.
 
-### Vytváření a použití vkládání
+### Vytváření a používání embeddingů
 
 ```python
 from langchain_openai import OpenAIEmbeddings
@@ -707,24 +755,24 @@ from langchain_community.vectorstores import FAISS
 from langchain_community.document_loaders import TextLoader
 from langchain.text_splitter import CharacterTextSplitter
 
-# Inicializovat vložené vektory
+# Initialize embeddings
 embeddings = OpenAIEmbeddings(
-    api_key=os.environ["GITHUB_TOKEN"],
-    base_url="https://models.github.ai/inference",
-    model="text-embedding-3-small"
+    api_key=os.environ["LLM_API_KEY"],
+    base_url=os.environ["LLM_BASE_URL"],
+    model="text-embedding-3-small"  # the name of an embedding model your provider serves
 )
 
-# Načíst a rozdělit dokumenty
+# Load and split documents
 loader = TextLoader("documentation.txt")
 documents = loader.load()
 
 text_splitter = CharacterTextSplitter(chunk_size=1000, chunk_overlap=0)
 texts = text_splitter.split_documents(documents)
 
-# Vytvořit úložiště vektorů
+# Create vector store
 vectorstore = FAISS.from_documents(texts, embeddings)
 
-# Proveďte vyhledávání podobnosti
+# Perform similarity search
 query = "How do I handle user authentication?"
 similar_docs = vectorstore.similarity_search(query, k=3)
 
@@ -732,7 +780,7 @@ for doc in similar_docs:
     print(f"Relevant content: {doc.page_content[:200]}...")
 ```
 
-### Načítání dokumentů pro různé formáty
+### Načítání dokumentů v různých formátech
 
 ```python
 from langchain_community.document_loaders import (
@@ -742,41 +790,41 @@ from langchain_community.document_loaders import (
     WebBaseLoader
 )
 
-# Načíst různé typy dokumentů
+# Load different document types
 pdf_loader = PyPDFLoader("manual.pdf")
 csv_loader = CSVLoader("data.csv")
 json_loader = JSONLoader("config.json")
 web_loader = WebBaseLoader("https://example.com/docs")
 
-# Zpracovat všechny dokumenty
+# Process all documents
 all_documents = []
 for loader in [pdf_loader, csv_loader, json_loader, web_loader]:
     docs = loader.load()
     all_documents.extend(docs)
 ```
 
-**Co můžete s vkládáním dělat:**
-- **Vytvořit** vyhledávání, které skutečně chápe, co myslíte, ne jen porovnávání klíčových slov
-- **Vytvořit** AI, která dokáže odpovídat na otázky o vašich dokumentech
-- **Vytvořit** doporučovací systémy, které navrhují skutečně relevantní obsah
+**Co můžete dělat s embeddingy:**
+- **Vytvářet** vyhledávání, které skutečně rozumí tomu, co máte na mysli, a nejen porovnává klíčová slova
+- **Vytvářet** AI, která dokáže odpovídat na otázky týkající se vašich dokumentů
+- **Vytvářet** doporučovací systémy, které navrhují skutečně relevantní obsah
 - **Automaticky** organizovat a kategorizovat váš obsah
 
 ```mermaid
 flowchart LR
-    A[Dokumenty] --> B[Rozdělovač textu]
-    B --> C[Vytvořit vektory]
-    C --> D[Uložení vektorů]
+    A[Documents] --> B[Text Splitter]
+    B --> C[Create Embeddings]
+    C --> D[Vector Store]
     
-    E[Uživatelský dotaz] --> F[Vektor dotazu]
-    F --> G[Vyhledávání podobnosti]
+    E[User Query] --> F[Query Embedding]
+    F --> G[Similarity Search]
     G --> D
-    D --> H[Relevantní dokumenty]
-    H --> I[Odpověď AI]
+    D --> H[Relevant Documents]
+    H --> I[AI Response]
     
-    subgraph "Vektorový prostor"
-        J[Dokument A: [0.1, 0.8, 0.3...]]
-        K[Dokument B: [0.2, 0.7, 0.4...]]
-        L[Dotaz: [0.15, 0.75, 0.35...]]
+    subgraph "Vector Space"
+        J[Document A: [0.1, 0.8, 0.3...]]
+        K[Document B: [0.2, 0.7, 0.4...]]
+        L[Query: [0.15, 0.75, 0.35...]]
     end
     
     C --> J
@@ -785,11 +833,12 @@ flowchart LR
     G --> J
     G --> K
 ```
-## Tvorba kompletní AI aplikace
 
-Nyní vše, co jste se naučili, integrujeme do komplexní aplikace – asistenta pro kódování, který dokáže odpovídat na otázky, používat nástroje a udržovat paměť konverzace. Stejně jako tiskový lis spojil existující technologie (pohyblivý tisk, inkoust, papír a tlak) do něčeho převratného, spojíme naše AI komponenty do něčeho praktického a užitečného.
+## Vytvoření kompletní aplikace AI
 
-### Ukázka kompletní aplikace
+Nyní spojíme vše, co jste se naučili, do komplexní aplikace – programovacího asistenta, který dokáže odpovídat na otázky, používat nástroje a uchovávat paměť konverzace. Podobně jako knihtisk spojil existující technologie (pohyblivá písmena, inkoust, papír a tlak) v něco převratného, spojíme naše komponenty AI v něco praktického a užitečného.
+
+### Příklad kompletní aplikace
 
 ```python
 from langchain_openai import ChatOpenAI, OpenAIEmbeddings
@@ -803,9 +852,9 @@ import requests
 class CodingAssistant:
     def __init__(self):
         self.llm = ChatOpenAI(
-            api_key=os.environ["GITHUB_TOKEN"],
-            base_url="https://models.github.ai/inference",
-            model="openai/gpt-4o-mini"
+            api_key=os.environ["LLM_API_KEY"],
+            base_url=os.environ["LLM_BASE_URL"],
+            model=os.environ["LLM_MODEL"]
         )
         
         self.conversation_history = [
@@ -814,7 +863,7 @@ class CodingAssistant:
             Use tools when needed and maintain a helpful, encouraging tone.""")
         ]
         
-        # Definujte nástroje
+        # Define tools
         self.setup_tools()
     
     def setup_tools(self):
@@ -831,20 +880,20 @@ class CodingAssistant:
         self.llm_with_tools = self.llm.bind_tools(self.tools)
     
     def chat(self, user_input: str):
-        # Přidejte uživatelskou zprávu do konverzace
+        # Add user message to conversation
         self.conversation_history.append(HumanMessage(content=user_input))
         
-        # Získejte odpověď AI
+        # Get AI response
         response = self.llm_with_tools.invoke(self.conversation_history)
         
-        # Zpracujte volání nástrojů, pokud nějaká jsou
+        # Handle tool calls if any
         if response.tool_calls:
             for tool_call in response.tool_calls:
                 tool_result = self.execute_tool(tool_call)
                 print(f"🔧 Tool used: {tool_call['name']}")
                 print(f"📊 Result: {tool_result}")
         
-        # Přidejte odpověď AI do konverzace
+        # Add AI response to conversation
         self.conversation_history.append(response)
         
         return response.content
@@ -860,7 +909,7 @@ class CodingAssistant:
         
         return "Tool execution completed"
 
-# Příklad použití
+# Usage example
 assistant = CodingAssistant()
 
 print("🤖 Coding Assistant Ready! Type 'quit' to exit.\n")
@@ -878,260 +927,265 @@ while True:
 
 ```mermaid
 graph TD
-    A[Uživatelský vstup] --> B[Asistent programování]
-    B --> C[Paměť konverzace]
-    B --> D[Detekce nástrojů]
-    B --> E[Zpracování LLM]
+    A[User Input] --> B[Coding Assistant]
+    B --> C[Conversation Memory]
+    B --> D[Tool Detection]
+    B --> E[LLM Processing]
     
-    D --> F[Nástroj pro webové vyhledávání]
-    D --> G[Nástroj pro formátování kódu]
+    D --> F[Web Search Tool]
+    D --> G[Code Formatter Tool]
     
-    E --> H[Generování odpovědi]
+    E --> H[Response Generation]
     F --> H
     G --> H
     
-    H --> I[Uživatelské rozhraní]
+    H --> I[User Interface]
     H --> C
 ```
-**Hlavní funkce, které jsme implementovali:**
-- **Pamatuje si** celou vaši konverzaci pro kontinuitu kontextu
-- **Provádí akce** voláním nástrojů, nejen konverzací
-- **Dodržuje** předvídatelné vzory interakcí
-- **Automaticky** spravuje chyby a složité pracovní postupy
+
+**Klíčové funkce, které jsme implementovali:**
+- **Pamatuje si** celou vaši konverzaci, aby zachovala návaznost kontextu
+- **Provádí akce** pomocí volání nástrojů, nejen konverzuje
+- **Řídí se** předvídatelnými vzorci interakce
+- **Automaticky spravuje** ošetření chyb a složité pracovní postupy
 
 ### 🎯 Pedagogická kontrola: Architektura produkční AI
 
-**Porozumění architektuře**: Vybudovali jste kompletní AI aplikaci, která kombinuje správu konverzace, volání nástrojů a strukturované pracovní postupy. To představuje vývoj AI aplikací na produkční úrovni.
+**Porozumění architektuře**: Vytvořili jste kompletní aplikaci AI, která kombinuje správu konverzace, volání nástrojů a strukturované pracovní postupy. To představuje vývoj aplikací AI na produkční úrovni.
 
-**Klíčové zvládnuté koncepty**:
-- **Architektura založená na třídách**: Organizovaná, udržitelná struktura AI aplikace
+**Osvojené klíčové koncepty**:
+- **Architektura založená na třídách**: Uspořádaná a udržovatelná struktura aplikace AI
 - **Integrace nástrojů**: Vlastní funkčnost nad rámec konverzace
-- **Správa paměti**: Perzistentní kontext konverzace
-- **Řešení chyb**: Robustní chování aplikace
+- **Správa paměti**: Trvalý kontext konverzace
+- **Ošetření chyb**: Robustní chování aplikace
 
-**Spojení s průmyslem**: Vzorce architektury, které jste implementovali (třídy konverzace, systémy nástrojů, správa paměti), jsou stejné vzorce používané v podnikových AI aplikacích jako Slackův AI asistent, GitHub Copilot a Microsoft Copilot. Stavíte s profesionálním architektonickým myšlením.
+**Souvislost s oborem**: Architektonické vzory, které jste implementovali (třídy pro konverzaci, systémy nástrojů, správa paměti), jsou stejné vzory, jaké se používají v podnikových aplikacích AI, například v asistentovi AI od Slacku, GitHub Copilotu a Microsoft Copilotu. Pracujete s architektonickým uvažováním na profesionální úrovni.
 
-**Reflexní otázka**: Jak byste rozšířili tuto aplikaci, aby zvládla více uživatelů, trvalé ukládání nebo integraci s externími databázemi? Zvažte výzvy škálovatelnosti a správu stavu.
+**Otázka k zamyšlení**: Jak byste tuto aplikaci rozšířili, aby podporovala více uživatelů, trvalé úložiště nebo integraci s externími databázemi? Zvažte výzvy spojené se škálovatelností a správou stavu.
 
-## Zadání: Vytvořte si vlastního AI studijního asistenta
+## Zadání: Vytvořte vlastního studijního asistenta s podporou AI
 
-**Cíl**: Vytvořit AI aplikaci, která pomáhá studentům učit se programovací koncepty pomocí vysvětlení, ukázkových kódů a interaktivních kvízů.
+**Cíl**: Vytvořte aplikaci AI, která studentům pomáhá učit se programovací koncepty tím, že jim poskytuje vysvětlení, příklady kódu a interaktivní kvízy.
 
 ### Požadavky
 
 **Základní funkce (povinné):**
-1. **Rozhraní pro konverzaci**: Implementujte chatový systém, který udržuje kontext přes více otázek
+1. **Konverzační rozhraní**: Implementujte chatovací systém, který zachovává kontext napříč více otázkami
 2. **Vzdělávací nástroje**: Vytvořte alespoň dva nástroje, které pomáhají s učením:
-   - Nástroj na vysvětlování kódu
-   - Generátor kvízových otázek k programovacím konceptům
-3. **Personalizované učení**: Použijte systémové zprávy pro přizpůsobení odpovědí různým úrovním dovedností
-4. **Formátování odpovědí**: Implementujte strukturovaný výstup pro otázky do kvízů
+   - Nástroj pro vysvětlení kódu
+   - Generátor kvízů o konceptech
+3. **Personalizované učení**: Pomocí systémových zpráv přizpůsobujte odpovědi různým úrovním dovedností
+4. **Formátování odpovědí**: Implementujte strukturovaný výstup pro otázky v kvízech
 
 ### Kroky implementace
 
-**Krok 1: Nastavte své prostředí**
+**Krok 1: Nastavení prostředí**
 ```bash
 pip install langchain langchain-openai
 ```
 
-**Krok 2: Základní chatovací funkčnost**
+Poté nastavte `LLM_BASE_URL`, `LLM_API_KEY` a `LLM_MODEL` podle pokynů v části [Připojení k modelu AI](#connecting-to-an-ai-model).
+
+**Krok 2: Základní funkčnost chatu**
 - Vytvořte třídu `StudyAssistant`
 - Implementujte paměť konverzace
-- Přidejte konfiguraci osobnosti pro vzdělávací podporu
+- Přidejte nastavení osobnosti pro vzdělávací podporu
 
-**Krok 3: Přidejte vzdělávací nástroje**
-- **Vysvětlovač kódu**: Rozkládá kód na pochopitelné části
-- **Generátor kvízů**: Vytváří otázky k programovacím konceptům
-- **Sledovač pokroku**: Sleduje probíraná témata
+**Krok 3: Přidání vzdělávacích nástrojů**
+- **Vysvětlovač kódu**: Rozkládá kód na srozumitelné části
+- **Generátor kvízů**: Vytváří otázky o programovacích konceptech
+- **Sledování pokroku**: Uchovává přehled o probraných tématech
 
-**Krok 4: Pokročilé funkce (volitelné)**
+**Krok 4: Rozšířené funkce (volitelné)**
 - Implementujte streamované odpovědi pro lepší uživatelský zážitek
-- Přidejte načítání dokumentů pro začlenění materiálů ke kurzu
-- Vytvořte embeddings pro podobnostní vyhledávání obsahu
+- Přidejte načítání dokumentů, abyste mohli využívat studijní materiály
+- Vytvořte embeddingy pro vyhledávání obsahu na základě podobnosti
 
 ### Kritéria hodnocení
 
-| Funkce | Výborně (4) | Dobře (3) | Uspokojivě (2) | Potřebuje zlepšení (1) |
-|---------|-------------|-----------|----------------|------------------------|
-| **Průběh konverzace** | Přirozené, s uvědoměním kontextu | Dobrá retence kontextu | Základní konverzace | Žádná paměť mezi výměnami |
-| **Integrace nástrojů** | Více užitečných nástrojů funguje hladce | 2 a více nástrojů správně implementováno | 1-2 základní nástroje | Nástroje nefunkční |
-| **Kvalita kódu** | Čistý, dobře dokumentovaný kód s obsluhou chyb | Dobrá struktura, částečná dokumentace | Základní funkčnost funguje | Špatná struktura, bez obsluhy chyb |
-| **Vzdělávací hodnota** | Opravdu pomáhá s učením, adaptivní | Dobrá podpora učení | Základní vysvětlení | Omezený vzdělávací přínos |
+| Funkce | Vynikající (4) | Dobré (3) | Uspokojivé (2) | Je třeba zapracovat (1) |
+|---------|---------------|----------|------------------|----------------|
+| **Průběh konverzace** | Přirozené odpovědi zohledňující kontext | Dobré uchovávání kontextu | Základní konverzace | Mezi zprávami se nic nepamatuje |
+| **Integrace nástrojů** | Více užitečných nástrojů funguje bezproblémově | Správně implementované alespoň 2 nástroje | 1–2 základní nástroje | Nástroje nefungují |
+| **Kvalita kódu** | Přehledný, dobře zdokumentovaný kód s ošetřením chyb | Dobrá struktura, částečná dokumentace | Základní funkčnost funguje | Špatná struktura, bez ošetření chyb |
+| **Vzdělávací přínos** | Skutečně pomáhá s učením a přizpůsobuje se uživateli | Dobrá podpora učení | Základní vysvětlení | Omezený vzdělávací přínos |
 
-### Příklad struktury kódu
+### Ukázková struktura kódu
 
 ```python
 class StudyAssistant:
     def __init__(self, skill_level="beginner"):
-        # Inicializace LLM, nástrojů a paměti konverzace
+        # Initialize LLM, tools, and conversation memory
         pass
     
     def explain_code(self, code, language):
-        # Nástroj: Vysvětlete, jak kód funguje
+        # Tool: Explain how code works
         pass
     
     def generate_quiz(self, topic, difficulty):
-        # Nástroj: Vytvořte cvičné otázky
+        # Tool: Create practice questions
         pass
     
     def chat(self, user_input):
-        # Hlavní rozhraní konverzace
+        # Main conversation interface
         pass
 
-# Příklad použití
+# Example usage
 assistant = StudyAssistant(skill_level="intermediate")
 response = assistant.chat("Explain how Python functions work")
 ```
 
 **Bonusové výzvy:**
-- Přidat hlasové vstupy/výstupy
-- Implementovat webové rozhraní pomocí Streamlit nebo Flask
-- Vytvořit znalostní bázi z materiálů kurzu pomocí embeddings
-- Přidat sledování pokroku a personalizované učební cesty
+- Přidejte funkce hlasového vstupu a výstupu
+- Implementujte webové rozhraní pomocí Streamlit nebo Flask
+- Vytvořte znalostní bázi ze studijních materiálů pomocí embeddingů
+- Přidejte sledování pokroku a personalizované studijní plány
 
-## 📈 Časová osa osvojení vývoje AI rámce
+## 📈 Časová osa vašeho mistrovství ve vývoji frameworků AI
 
 ```mermaid
 timeline
-    title Vývojová cesta produkčního AI frameworku
+    title Production AI Framework Development Journey
     
-    section Základy frameworku
-        Porozumění abstrakcím
-            : Rozhodnutí o hlavním frameworku vs API
-            : Naučit se základní koncepty LangChain
-            : Implementovat systémy typů zpráv
+    section Framework Foundations
+        Understanding Abstractions
+            : Master framework vs API decisions
+            : Learn LangChain core concepts
+            : Implement message type systems
         
-        Základní integrace
-            : Připojit se k poskytovatelům AI
-            : Zpracovat autentifikaci
-            : Spravovat konfiguraci
+        Basic Integration
+            : Connect to AI providers
+            : Handle authentication
+            : Manage configuration
     
-    section Systémy konverzace
-        Správa paměti
-            : Vytvořit historii konverzace
-            : Implementovat sledování kontextu
-            : Zpracovat trvanlivost relace
+    section Conversation Systems
+        Memory Management
+            : Build conversation history
+            : Implement context tracking
+            : Handle session persistence
         
-        Pokročilé interakce
-            : Ovládnout streamování odpovědí
-            : Vytvořit šablony promptů
-            : Implementovat strukturovaný výstup
+        Advanced Interactions
+            : Master streaming responses
+            : Create prompt templates
+            : Implement structured output
     
-    section Integrace nástrojů
-        Vývoj vlastních nástrojů
-            : Navrhnout schémata nástrojů
-            : Implementovat volání funkcí
-            : Zpracovat externí API
+    section Tool Integration
+        Custom Tool Development
+            : Design tool schemas
+            : Implement function calling
+            : Handle external APIs
         
-        Automatizace pracovních postupů
-            : Řetězit více nástrojů
-            : Vytvářet rozhodovací stromy
-            : Budovat chování agentů
+        Workflow Automation
+            : Chain multiple tools
+            : Create decision trees
+            : Build agent behaviors
     
-    section Produkční aplikace
-        Kompletní systémová architektura
-            : Kombinovat všechny funkce frameworku
-            : Implementovat hranice chyb
-            : Vytvořit udržitelný kód
+    section Production Applications
+        Complete System Architecture
+            : Combine all framework features
+            : Implement error boundaries
+            : Create maintainable code
         
-        Připravenost pro podniky
-            : Řešit otázky škálovatelnosti
-            : Implementovat monitorování
-            : Vytvářet nasazovací strategie
+        Enterprise Readiness
+            : Handle scalability concerns
+            : Implement monitoring
+            : Build deployment strategies
 ```
-**🎓 Dokončení základů**: Úspěšně jste zvládli vývoj AI rámce pomocí stejných nástrojů a vzorců, které pohánějí moderní AI aplikace. Tyto dovednosti představují špičku vývoje AI aplikací a připravují vás na tvorbu inteligentních systémů na úrovni podniku.
 
-**🔄 Pokročilé schopnosti**:
-- Připravení pro pokročilé AI architektury (agenti, multi-agentní systémy)
-- Schopni budovat RAG systémy s vektorovými databázemi
-- Vybaveni pro tvorbu multimodálních AI aplikací
-- Základy pro škálování a optimalizaci AI aplikací
+**🎓 Milník absolvování**: Úspěšně jste zvládli vývoj frameworků AI pomocí stejných nástrojů a vzorů, na kterých stojí moderní aplikace AI. Tyto dovednosti představují špičku vývoje aplikací AI a připravují vás na tvorbu inteligentních systémů podnikové úrovně.
+
+**🔄 Schopnosti na další úrovni**:
+- Jste připraveni prozkoumat pokročilé architektury AI (agenty, systémy s více agenty)
+- Jste připraveni vytvářet systémy RAG s vektorovými databázemi
+- Jste vybaveni k vytváření multimodálních aplikací AI
+- Máte základ pro škálování a optimalizaci aplikací AI
 
 ## Shrnutí
 
-🎉 Nyní jste zvládli základy vývoje AI rámce a naučili se, jak stavět sofistikované AI aplikace pomocí LangChain. Stejně jako u kompletního odborného učně jste tak získali rozsáhlý nástrojový arzenál dovedností. Pojďme si shrnout, čeho jste dosáhli.
+🎉 Nyní jste zvládli základy vývoje frameworků AI a naučili se vytvářet sofistikované aplikace AI pomocí LangChain. Jako po absolvování komplexního učňovského výcviku jste získali rozsáhlou sadu dovedností. Podívejme se, co všechno jste zvládli.
 
 ### Co jste se naučili
 
-**Základní koncepty rámce:**
-- **Výhody rámců**: Kdy volit rámce místo přímých API volání
-- **Základy LangChain**: Nastavení a konfigurace připojení AI modelů
-- **Typy zpráv**: Používání `SystemMessage`, `HumanMessage` a `AIMessage` pro strukturované konverzace
+**Základní koncepty frameworků:**
+- **Výhody frameworků**: Porozumění tomu, kdy dát přednost frameworkům před přímými voláními API
+- **Základy LangChain**: Nastavení a konfigurace připojení k modelům AI
+- **Typy zpráv**: Použití `SystemMessage`, `HumanMessage` a `AIMessage` pro strukturované konverzace
 
 **Pokročilé funkce:**
-- **Volání nástrojů**: Tvorba a integrace vlastních nástrojů pro rozšíření AI schopností
-- **Paměť konverzace**: Udržování kontextu přes více tahů konverzace
+- **Volání nástrojů**: Vytváření a integrace vlastních nástrojů pro rozšíření schopností AI
+- **Paměť konverzace**: Zachování kontextu napříč více tahy konverzace
 - **Streamované odpovědi**: Implementace doručování odpovědí v reálném čase
-- **Šablony promptů**: Stavba znovupoužitelných, dynamických promptů
-- **Strukturovaný výstup**: Zajištění konzistentních, strojově zpracovatelných odpovědí AI
-- **Embeddings**: Vytváření sémantického vyhledávání a zpracování dokumentů
+- **Šablony promptů**: Vytváření znovupoužitelných a dynamických promptů
+- **Strukturovaný výstup**: Zajištění konzistentních a strojově zpracovatelných odpovědí AI
+- **Embeddingy**: Vytváření funkcí pro sémantické vyhledávání a zpracování dokumentů
 
 **Praktické aplikace:**
-- **Tvorba kompletních aplikací**: Kombinování více funkcí do produkčně připravených aplikací
-- **Řešení chyb**: Implementace robustního řízení chyb a validace
-- **Integrace nástrojů**: Vytváření vlastních nástrojů rozšiřujících AI schopnosti
+- **Vytváření kompletních aplikací**: Kombinování více funkcí do aplikací připravených pro produkční nasazení
+- **Ošetření chyb**: Implementace robustní správy chyb a ověřování
+- **Integrace nástrojů**: Vytváření vlastních nástrojů, které rozšiřují schopnosti AI
 
-### Klíčové poznatky
+### Hlavní poznatky
 
-> 🎯 **Pamatujte**: AI rámce jako LangChain jsou v podstatě vaši nejlepší přátelé, kteří skrývají složitost a jsou nabití funkcemi. Jsou perfektní, když potřebujete paměť konverzace, volání nástrojů nebo chcete pracovat s více AI modely bez ztráty rozumu.
+> 🎯 **Pamatujte**: Frameworky AI, jako je LangChain, jsou v podstatě vaši nejlepší přátelé, kteří skrývají složitost a nabízejí spoustu funkcí. Jsou ideální, když potřebujete paměť konverzace, volání nástrojů nebo chcete pracovat s více modely AI a neztratit přitom zdravý rozum.
 
-**Rozhodovací rámec pro AI integraci:**
+**Rámec pro rozhodování o integraci AI:**
 
 ```mermaid
 flowchart TD
-    A[Potřeba integrace AI] --> B{Jednoduchý jediný dotaz?}
-    B -->|Ano| C[Přímé volání API]
-    B -->|Ne| D{Potřeba paměti konverzace?}
-    D -->|Ne| E[Integrace SDK]
-    D -->|Ano| F{Potřeba nástrojů nebo složitých funkcí?}
-    F -->|Ne| G[Rámec se základním nastavením]
-    F -->|Ano| H[Plná implementace rámce]
+    A[AI Integration Need] --> B{Simple single query?}
+    B -->|Yes| C[Direct API calls]
+    B -->|No| D{Need conversation memory?}
+    D -->|No| E[SDK Integration]
+    D -->|Yes| F{Need tools or complex features?}
+    F -->|No| G[Framework with basic setup]
+    F -->|Yes| H[Full framework implementation]
     
-    C --> I[HTTP požadavky, minimální závislosti]
-    E --> J[SDK poskytovatele, specifické pro model]
-    G --> K[Základní chat LangChain]
-    H --> L[LangChain s nástroji, pamětí, agenty]
+    C --> I[HTTP requests, minimal dependencies]
+    E --> J[Provider SDK, model-specific]
+    G --> K[LangChain basic chat]
+    H --> L[LangChain with tools, memory, agents]
 ```
-### Kam dál?
 
-**Začněte stavět hned teď:**
-- Vezměte tyto koncepty a vytvořte něco, co vás NADCHNE!
-- Experimentujte s různými AI modely přes LangChain – je to jako mít hřiště pro AI modely
-- Vytvářejte nástroje, které řeší skutečné problémy, jež potkáváte při práci nebo projektech
+### Co dál?
 
-**Připravení na další úroveň?**
-- **AI agenti**: Stavějte AI systémy, které dokážou samostatně plánovat a vykonávat složité úkoly
-- **RAG (Retrieval-Augmented Generation)**: Kombinujte AI s vlastními znalostními bázemi pro supervýkonné aplikace
-- **Multimodální AI**: Pracujte s textem, obrázky a zvukem dohromady – možnosti jsou nekonečné!
-- **Nasazení do produkce**: Naučte se škálovat své AI aplikace a sledovat je v reálném světě
+**Začněte hned tvořit:**
+- Využijte tyto koncepty a vytvořte něco, co vás NADCHNE!
+- Vyzkoušejte různé modely AI prostřednictvím LangChain – je to jako mít k dispozici hřiště plné modelů AI
+- Vytvářejte nástroje, které řeší skutečné problémy, se kterými se setkáváte v práci nebo při projektech
 
-**Připojte se ke komunitě:**
-- Komunita LangChain je skvělá pro zůstat v obraze a učit se osvědčené postupy
-- GitHub Models vám poskytuje přístup k nejmodernějším AI schopnostem – ideální pro experimentování
-- Pokračujte v procvičování s různými případy použití – každý projekt vás něco naučí
+**Jste připraveni na další úroveň?**
+- **Agenti AI**: Vytvářejte systémy AI, které dokážou samostatně plánovat a provádět složité úkoly
+- **RAG (generování rozšířené o vyhledávání)**: Propojte AI s vlastními znalostními bázemi a vytvářejte mimořádně výkonné aplikace
+- **Multimodální AI**: Pracujte současně s textem, obrázky i zvukem – možnosti jsou nekonečné!
+- **Produkční nasazení**: Naučte se škálovat aplikace AI a sledovat jejich provoz v reálném světě
 
-Nyní máte znalosti k tvorbě inteligentních, konverzačních aplikací, které pomáhají lidem řešit skutečné problémy. Stejně jako renesanční řemeslníci spojili uměleckou vizi s technickými dovednostmi, nyní můžete spojit AI schopnosti s praktickou aplikací. Otázka zní: co vytvoříte? 🚀
+**Zapojte se do komunity:**
+- Komunita LangChain je skvělým místem, kde můžete sledovat novinky a učit se osvědčeným postupům
+- Katalog modelů Microsoft Foundry vám zpřístupní nejmodernější modely AI a Ollama vám umožní experimentovat lokálně zdarma
+- Pokračujte v procvičování různých případů použití – každý projekt vás naučí něco nového
 
-## GitHub Copilot Agent Výzva 🚀
+Nyní máte znalosti potřebné k vytváření inteligentních konverzačních aplikací, které mohou lidem pomáhat řešit skutečné problémy. Podobně jako renesanční řemeslníci, kteří spojovali uměleckou představivost s technickými dovednostmi, nyní můžete propojovat schopnosti AI s praktickými aplikacemi. Otázka zní: co vytvoříte? 🚀
 
-Použijte režim Agenta k dokončení následující výzvy:
+## Výzva GitHub Copilot Agent 🚀
 
-**Popis:** Vytvořte pokročilého AI asistenta pro revizi kódu, který kombinuje více LangChain funkcí včetně volání nástrojů, strukturovaného výstupu a paměti konverzace pro poskytování komplexní zpětné vazby k odevzdanému kódu.
+K dokončení následující výzvy použijte režim Agent:
+
+**Popis:** Vytvořte pokročilého asistenta pro revizi kódu s podporou AI, který kombinuje několik funkcí LangChain, včetně volání nástrojů, strukturovaného výstupu a paměti konverzace, aby poskytoval komplexní zpětnou vazbu ke kódu.
 
 **Prompt:** Vytvořte třídu CodeReviewAssistant, která implementuje:
 1. Nástroj pro analýzu složitosti kódu a navrhování vylepšení
-2. Nástroj pro kontrolu kódu podle nejlepších postupů
-3. Strukturovaný výstup pomocí Pydantic modelů pro konzistentní formát recenzí
-4. Paměť konverzace pro sledování revizních sezení
-5. Hlavní chatovací rozhraní, které umí zpracovat odevzdání kódu a poskytovat podrobnou, realizovatelnou zpětnou vazbu
+2. Nástroj pro kontrolu souladu kódu s osvědčenými postupy
+3. Strukturovaný výstup pomocí modelů Pydantic pro konzistentní formát revize
+4. Paměť konverzace pro sledování jednotlivých revizí
+5. Hlavní chatovací rozhraní, které dokáže zpracovávat zaslaný kód a poskytovat podrobnou zpětnou vazbu s konkrétními doporučeními
 
-Asistent by měl být schopný revidovat kód v různých programovacích jazycích, uchovávat kontext přes více odevzdání v rámci sezení a poskytovat jak souhrnné skóre, tak detailní návrhy na zlepšení.
+Asistent by měl dokázat kontrolovat kód ve více programovacích jazycích, zachovávat kontext napříč více zaslanými ukázkami kódu během jedné relace a poskytovat jak souhrnné skóre, tak podrobné návrhy na vylepšení.
 
-Více se dozvíte o [režimu agenta](https://code.visualstudio.com/blogs/2025/02/24/introducing-copilot-agent-mode) zde.
+Více informací o [režimu Agent](https://code.visualstudio.com/blogs/2025/02/24/introducing-copilot-agent-mode) najdete zde.
 
 ---
 
 <!-- CO-OP TRANSLATOR DISCLAIMER START -->
-**Prohlášení o omezení odpovědnosti**:  
-Tento dokument byl přeložen pomocí automatické překladatelské služby [Co-op Translator](https://github.com/Azure/co-op-translator). Ačkoliv usilujeme o přesnost, mějte prosím na paměti, že automatické překlady mohou obsahovat chyby či nepřesnosti. Originální dokument v jeho mateřském jazyce by měl být považován za autoritativní zdroj. Pro klíčové informace se doporučuje profesionální lidský překlad. Nejsme odpovědní za jakékoli nedorozumění nebo mylné výklady vzniklé použitím tohoto překladu.
+**Prohlášení o omezení odpovědnosti**:
+Tento dokument byl přeložen pomocí AI překladatelské služby [Co-op Translator](https://github.com/Azure/co-op-translator). Přestože usilujeme o co největší přesnost, mějte prosím na paměti, že automatizované překlady mohou obsahovat chyby nebo nepřesnosti. Originální dokument v jeho mateřském jazyce by měl být považován za autoritativní zdroj. Pro kritické informace se doporučuje profesionální lidský překlad. Nejsme odpovědní za jakékoli nedorozumění nebo nesprávné interpretace vzniklé použitím tohoto překladu.
 <!-- CO-OP TRANSLATOR DISCLAIMER END -->

@@ -1,38 +1,38 @@
-# ڈیٹا ٹائپس کی مشق: ای کامرس شاپنگ کارٹ
+# ڈیٹا کی اقسام کی مشق: ای کامرس شاپنگ کارٹ
 
 ## ہدایات
 
-تصور کریں کہ آپ ایک جدید ای کامرس شاپنگ کارٹ سسٹم بنا رہے ہیں۔ یہ اسائنمنٹ آپ کو یہ سمجھنے میں مدد دے گا کہ مختلف جاوا اسکرپٹ ڈیٹا ٹائپس کس طرح حقیقی دنیا کی ایپلیکیشنز بنانے میں ایک ساتھ کام کرتے ہیں۔
+تصور کریں کہ آپ ایک جدید ای کامرس شاپنگ کارٹ سسٹم بنا رہے ہیں۔ یہ اسائنمنٹ آپ کو یہ سمجھنے میں مدد دے گی کہ حقیقی دنیا کی ایپلی کیشنز بنانے کے لیے JavaScript کی مختلف ڈیٹا اقسام ایک ساتھ کیسے کام کرتی ہیں۔
 
 ### آپ کا کام
 
-جاوا اسکرپٹ ڈیٹا ٹائپس کے استعمال کا ایک جامع تجزیہ تیار کریں جو شاپنگ کارٹ ایپلیکیشن میں استعمال ہوں۔ سات پرائمری ڈیٹا ٹائپس اور آبجیکٹس کے لیے، آپ کو درج ذیل کرنا ہوگا:
+شاپنگ کارٹ ایپلی کیشن میں JavaScript کی ڈیٹا اقسام استعمال کرنے کے طریقے کا ایک جامع تجزیہ تیار کریں۔ سات بنیادی ڈیٹا اقسام اور آبجیکٹس میں سے ہر ایک کے لیے آپ کو یہ کرنا ہوگا:
 
-1. **شناخت کریں** ڈیٹا ٹائپ اور اس کا مقصد
-2. **وضاحت کریں** کہ یہ ڈیٹا ٹائپ شاپنگ کارٹ کی مخصوص خصوصیات کے لیے بہترین انتخاب کیوں ہے
-3. **حقیقی کوڈ کی مثالیں فراہم کریں** جو ڈیٹا ٹائپ کو عملی طور پر دکھائیں
-4. **بیان کریں** کہ یہ ڈیٹا ٹائپ شاپنگ کارٹ کے دیگر حصوں کے ساتھ کیسے تعامل کرتا ہے
+1. **شناخت کریں** کہ ڈیٹا کی قسم کیا ہے اور اس کا مقصد کیا ہے
+2. **وضاحت کریں** کہ شاپنگ کارٹ کی مخصوص خصوصیات کے لیے یہ ڈیٹا قسم بہترین انتخاب کیوں ہے
+3. **حقیقت پسندانہ کوڈ کی مثالیں فراہم کریں** جو اس ڈیٹا قسم کے استعمال کو دکھائیں
+4. **بیان کریں** کہ یہ ڈیٹا قسم شاپنگ کارٹ کے دیگر حصوں کے ساتھ کیسے تعامل کرتی ہے
 
-### کور کرنے کے لیے مطلوبہ ڈیٹا ٹائپس
+### لازمی ڈیٹا اقسام
 
-**پرائمری ڈیٹا ٹائپس:**
-- **String**: پروڈکٹ کے نام، تفصیلات، صارف کی معلومات
+**بنیادی ڈیٹا اقسام:**
+- **String**: مصنوعات کے نام، تفصیلات، صارف کی معلومات
 - **Number**: قیمتیں، مقداریں، ٹیکس کے حسابات
-- **Boolean**: آئٹم کی دستیابی، صارف کی ترجیحات، کارٹ کی حالت
-- **Null**: جان بوجھ کر خالی ویلیوز (جیسے گمشدہ ڈسکاؤنٹ کوڈز)
-- **Undefined**: غیر متعین ویلیوز یا گمشدہ ڈیٹا
-- **Symbol**: منفرد شناخت کنندگان (ایڈوانس استعمال)
-- **BigInt**: بڑے مالیاتی حسابات (ایڈوانس استعمال)
+- **Boolean**: اشیا کی دستیابی، صارف کی ترجیحات، کارٹ کی حالت
+- **Null**: دانستہ طور پر خالی قدریں (جیسے غائب ڈسکاؤنٹ کوڈ)
+- **Undefined**: غیر ابتدائی کردہ قدریں یا غائب ڈیٹا
+- **Symbol**: منفرد شناخت کار (اعلیٰ درجے کا استعمال)
+- **BigInt**: بڑے مالی حسابات (اعلیٰ درجے کا استعمال)
 
-**ریفرنس ٹائپس:**
-- **Object**: پروڈکٹ کی تفصیلات، صارف کی پروفائلز، کارٹ کا مواد
-- **Array**: پروڈکٹس کی فہرست، آرڈر کی تاریخ، کیٹیگریز
+**حوالہ جاتی اقسام:**
+- **Object**: مصنوعات کی تفصیلات، صارف کے پروفائلز، کارٹ کا مواد
+- **Array**: مصنوعات کی فہرست، آرڈر کی تاریخ، زمرے
 
-### ہر ڈیٹا ٹائپ کے لیے مثال کا فارمیٹ
+### ہر ڈیٹا قسم کے لیے مثال کا فارمیٹ
 
-ہر ڈیٹا ٹائپ کے لیے، اپنے جواب کو اس طرح ترتیب دیں:
+ہر ڈیٹا قسم کے لیے اپنا جواب اس طرح ترتیب دیں:
 
-```markdown
+````markdown
 ## [Data Type Name]
 
 **Purpose in Shopping Cart:** [Explain what this data type does]
@@ -44,49 +44,51 @@
 // Your realistic code example here
 ```
 
-**حقیقی دنیا میں استعمال:** [وضاحت کریں کہ یہ عملی طور پر کیسے کام کرے گا]
+**Real-world Usage:** [Describe how this would work in practice]
 
-**تعاملات:** [وضاحت کریں کہ یہ ڈیٹا ٹائپ دوسروں کے ساتھ کیسے کام کرتا ہے]
-```
+**Interactions:** [Explain how this data type works with others]
+````
 
-### Bonus Challenges
+### اضافی چیلنجز
 
-1. **Type Coercion**: Show an example where JavaScript automatically converts between data types in your shopping cart (e.g., string "5" + number 10)
+1. **قسم کی تبدیلی**: ایسی مثال دکھائیں جہاں JavaScript آپ کے شاپنگ کارٹ میں خودکار طور پر ڈیٹا کی اقسام تبدیل کرتا ہے (مثلاً string "5" + number 10)
 
-2. **Data Validation**: Demonstrate how you would check if user input is the correct data type before processing
+2. **ڈیٹا کی توثیق**: دکھائیں کہ عمل کرنے سے پہلے صارف کے ان پٹ کی درست ڈیٹا قسم کیسے جانچیں گے
 
-3. **Performance Considerations**: Explain when you might choose one data type over another for performance reasons
+3. **کارکردگی سے متعلق امور**: وضاحت کریں کہ کارکردگی کی وجوہات کی بنا پر آپ کب ایک ڈیٹا قسم کو دوسری پر ترجیح دے سکتے ہیں
 
-### Submission Guidelines
+### جمع کرانے کے رہنما اصول
 
-- Create a markdown document with clear headings for each data type
-- Include working JavaScript code examples
-- Use realistic e-commerce scenarios in your examples
-- Explain your reasoning clearly for beginners to understand
-- Test your code examples to ensure they work correctly
+- ہر ڈیٹا قسم کے لیے واضح عنوانات کے ساتھ ایک markdown دستاویز بنائیں
+- JavaScript کوڈ کی قابلِ عمل مثالیں شامل کریں
+- اپنی مثالوں میں ای کامرس کے حقیقت پسندانہ حالات استعمال کریں
+- اپنی دلیل واضح طور پر بیان کریں تاکہ مبتدی اسے سمجھ سکیں
+- کوڈ کی مثالیں جانچیں تاکہ یقین ہو کہ وہ درست طور پر کام کرتی ہیں
 
-## Rubric
+## جانچ کا معیار
 
-| Criteria | Exemplary (90-100%) | Proficient (80-89%) | Developing (70-79%) | Needs Improvement (Below 70%) |
+| معیار | مثالی (90-100%) | ماہر (80-89%) | ترقی پذیر (70-79%) | بہتری درکار (70% سے کم) |
 |----------|---------------------|---------------------|---------------------|------------------------------|
-| **Data Type Coverage** | All 7 primitive types and objects/arrays covered with detailed explanations | 6-7 data types covered with good explanations | 4-5 data types covered with basic explanations | Fewer than 4 data types or minimal explanations |
-| **Code Examples** | All examples are realistic, working, and well-commented | Most examples work and are relevant to e-commerce | Some examples work but may be generic | Code examples are incomplete or non-functional |
-| **Real-world Application** | Clearly connects each data type to practical shopping cart features | Good connection to e-commerce scenarios | Some connection to shopping cart context | Limited real-world application demonstrated |
-| **Technical Accuracy** | All technical information is correct and demonstrates deep understanding | Most technical information is accurate | Generally accurate with minor errors | Contains significant technical errors |
-| **Communication** | Explanations are clear, beginner-friendly, and well-organized | Good explanations that are mostly clear | Explanations are understandable but may lack clarity | Explanations are unclear or poorly organized |
-| **Bonus Elements** | Includes multiple bonus challenges with excellent execution | Includes one or more bonus challenges well done | Attempts bonus challenges with mixed success | No bonus challenges attempted |
+| **ڈیٹا اقسام کا احاطہ** | تمام 7 بنیادی اقسام اور آبجیکٹس/ایریز کی مفصل وضاحت کے ساتھ وضاحت کی گئی ہے | 6-7 ڈیٹا اقسام کی اچھی وضاحت کے ساتھ وضاحت کی گئی ہے | 4-5 ڈیٹا اقسام کی بنیادی وضاحت کے ساتھ وضاحت کی گئی ہے | 4 سے کم ڈیٹا اقسام یا معمولی وضاحتیں |
+| **کوڈ کی مثالیں** | تمام مثالیں حقیقت پسندانہ، قابلِ عمل اور اچھی طرح تبصرہ شدہ ہیں | زیادہ تر مثالیں کام کرتی ہیں اور ای کامرس سے متعلق ہیں | کچھ مثالیں کام کرتی ہیں، لیکن عمومی نوعیت کی ہو سکتی ہیں | کوڈ کی مثالیں نامکمل یا ناقابلِ عمل ہیں |
+| **حقیقی دنیا میں اطلاق** | ہر ڈیٹا قسم کو شاپنگ کارٹ کی عملی خصوصیات سے واضح طور پر جوڑتا ہے | ای کامرس کے حالات سے اچھا تعلق | شاپنگ کارٹ کے تناظر سے کچھ تعلق | حقیقی دنیا میں اطلاق محدود طور پر دکھایا گیا ہے |
+| **تکنیکی درستگی** | تمام تکنیکی معلومات درست ہیں اور گہری سمجھ بوجھ ظاہر کرتی ہیں | زیادہ تر تکنیکی معلومات درست ہیں | معمولی غلطیوں کے ساتھ عمومی طور پر درست | اس میں اہم تکنیکی غلطیاں ہیں |
+| **ابلاغ** | وضاحتیں صاف، مبتدیوں کے لیے موزوں اور اچھی طرح منظم ہیں | اچھی وضاحتیں جو زیادہ تر واضح ہیں | وضاحتیں قابلِ فہم ہیں، لیکن شاید ان میں وضاحت کی کمی ہو | وضاحتیں غیر واضح یا ناقص طور پر منظم ہیں |
+| **اضافی عناصر** | متعدد اضافی چیلنجز بہترین طریقے سے مکمل کیے گئے ہیں | ایک یا زیادہ اضافی چیلنجز اچھے طریقے سے مکمل کیے گئے ہیں | اضافی چیلنجز کرنے کی کوشش کی گئی ہے، لیکن نتائج ملے جلے ہیں | کسی اضافی چیلنج کی کوشش نہیں کی گئی |
 
-### Learning Objectives
+### سیکھنے کے مقاصد
 
-By completing this assignment, you will:
-- ✅ **Understand** the seven JavaScript primitive data types and their uses
-- ✅ **Apply** data types to real-world programming scenarios
-- ✅ **Analyze** when to choose specific data types for different purposes
-- ✅ **Create** working code examples that demonstrate data type usage
-- ✅ **Explain** technical concepts in beginner-friendly language
-- ✅ **Connect** fundamental programming concepts to practical applications
+یہ اسائنمنٹ مکمل کرنے کے بعد، آپ:
+- ✅ **سمجھیں گے** کہ JavaScript کی سات بنیادی ڈیٹا اقسام کیا ہیں اور ان کے استعمال کیا ہیں
+- ✅ **اطلاق کریں گے** کہ حقیقی دنیا کے پروگرامنگ حالات میں ڈیٹا اقسام کیسے استعمال ہوتی ہیں
+- ✅ **تجزیہ کریں گے** کہ مختلف مقاصد کے لیے مخصوص ڈیٹا اقسام کب منتخب کرنی چاہییں
+- ✅ **بنائیں گے** ایسے قابلِ عمل کوڈ کی مثالیں جو ڈیٹا اقسام کے استعمال کو ظاہر کرتی ہیں
+- ✅ **وضاحت کریں گے** کہ تکنیکی تصورات کو مبتدیوں کے لیے موزوں زبان میں کیسے بیان کیا جائے
+- ✅ **جوڑیں گے** کہ پروگرامنگ کے بنیادی تصورات کا عملی اطلاق سے کیا تعلق ہے
 
 ---
 
-**اعلانِ لاتعلقی**:  
-یہ دستاویز AI ترجمہ سروس [Co-op Translator](https://github.com/Azure/co-op-translator) کا استعمال کرتے ہوئے ترجمہ کی گئی ہے۔ ہم درستگی کے لیے کوشش کرتے ہیں، لیکن براہ کرم آگاہ رہیں کہ خودکار ترجمے میں غلطیاں یا غیر درستیاں ہو سکتی ہیں۔ اصل دستاویز کو اس کی اصل زبان میں مستند ذریعہ سمجھا جانا چاہیے۔ اہم معلومات کے لیے، پیشہ ور انسانی ترجمہ کی سفارش کی جاتی ہے۔ اس ترجمے کے استعمال سے پیدا ہونے والی کسی بھی غلط فہمی یا غلط تشریح کے لیے ہم ذمہ دار نہیں ہیں۔
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**ڈس کلیمر**:
+یہ دستاویز AI ترجمہ سروس [Co-op Translator](https://github.com/Azure/co-op-translator) کے ذریعے ترجمہ کی گئی ہے۔ جبکہ ہم درستگی کے لیے کوشاں ہیں، براہ کرم اس بات سے آگاہ رہیں کہ خودکار ترجمے میں غلطیاں یا عدم درستیاں ہو سکتی ہیں۔ اصل دستاویز اپنے مادری زبان میں مستند ماخذ سمجھی جائے گی۔ حساس معلومات کے لیے پیشہ ور انسانی ترجمہ کی سفارش کی جاتی ہے۔ اس ترجمے کے استعمال سے پیدا ہونے والی کسی بھی غلط فہمی یا غلط تشریح کی ذمہ داری ہم قبول نہیں کرتے۔
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

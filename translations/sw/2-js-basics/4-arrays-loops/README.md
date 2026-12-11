@@ -1,140 +1,142 @@
-# Misingi ya JavaScript: Mfululizo na Mizunguko
+# Misingi ya JavaScript: Safu na Vitanzi
 
-![JavaScript Basics - Arrays](../../../../translated_images/sw/webdev101-js-arrays.439d7528b8a29455.webp)
-> Sketchnote na [Tomomi Imura](https://twitter.com/girlie_mac)
+![Misingi ya JavaScript - Safu](../../../../translated_images/sw/webdev101-js-arrays.439d7528b8a29455.webp)
+> Mchoro wa sketchnote na [Tomomi Imura](https://twitter.com/girlie_mac)
 
 ```mermaid
 journey
-    title Safari Yako ya Mambo ya Mstari na Mizunguko
-    section Misingi ya Mstari
-      Kuunda Mizunguko: 5: You
-      Kupata Vipengele: 4: You
-      Mbinu za Mstari: 5: You
-    section Uwezo wa Mizunguko
-      Mizunguko ya For: 4: You
-      Mizunguko ya While: 5: You
-      Sarufi ya Kisasa: 4: You
-    section Usindikaji Data
-      Mstari + Mizunguko: 5: You
-      Matumizi Halisi: 4: You
-      Uboreshaji wa Utendaji: 5: You
+    title Your Arrays & Loops Adventure
+    section Array Fundamentals
+      Creating Arrays: 5: You
+      Accessing Elements: 4: You
+      Array Methods: 5: You
+    section Loop Mastery
+      For Loops: 4: You
+      While Loops: 5: You
+      Modern Syntax: 4: You
+    section Data Processing
+      Array + Loops: 5: You
+      Real-world Applications: 4: You
+      Performance Optimization: 5: You
 ```
-## Jaribio la Kabla ya Darasa
-[Jaribio la kabla ya darasa](https://ff-quizzes.netlify.app/web/quiz/13)
 
-Umewahi kujiuliza jinsi tovuti zinavyofuatilia vitu vilivyomo kwenye kikapu cha ununuzi au kuonyesha orodha ya marafiki zako? Hapo ndipo mfululizo na mizunguko vinapoingia kazi. Mfululizo ni kama makontena ya kidigitali ambayo hugharamia vipande vingi vya taarifa, wakati mizunguko hukuwezesha kufanya kazi na data hiyo yote kwa ufanisi bila kuandika msimbo mrefu wa kurudia.
+## Jaribio la Kabla ya Somo
+[Jaribio la kabla ya somo](https://ff-quizzes.netlify.app/web/quiz/13)
 
-Kwa pamoja, dhana hizi mbili zinaunda msingi wa kushughulikia taarifa katika programu zako. Utajifunza kutoka kuandika kila hatua kwa mkono hadi kuunda msimbo mzuri, wenye ufanisi unaoweza kushughulikia mamia au hata maelfu ya vitu haraka.
+Umewahi kujiuliza jinsi tovuti zinavyofuatilia bidhaa kwenye kikapu cha ununuzi au kuonyesha orodha ya marafiki zako? Hapo ndipo safu na vitanzi vinapohusika. Safu ni kama vyombo vya kidijitali vinavyohifadhi vipande vingi vya taarifa, huku vitanzi vikikusaidia kufanyia kazi data yote hiyo kwa ufanisi bila kurudia msimbo.
 
-Mwisho wa somo hili, utaelewa jinsi ya kutekeleza kazi tata za data kwa mistari michache tu ya msimbo. Tuchunguze dhana hizo muhimu za programu.
+Kwa pamoja, dhana hizi mbili ndizo msingi wa kushughulikia taarifa katika programu zako. Utajifunza kuacha kuandika kila hatua moja moja na badala yake kuunda msimbo mahiri na bora unaoweza kuchakata mamia au hata maelfu ya vipengee kwa haraka.
 
-[![Arrays](https://img.youtube.com/vi/1U4qTyq02Xw/0.jpg)](https://youtube.com/watch?v=1U4qTyq02Xw "Arrays")
+Mwishoni mwa somo hili, utaelewa jinsi ya kutekeleza kazi changamano za data kwa kutumia mistari michache tu ya msimbo. Hebu tuchunguze dhana hizi muhimu za upangaji programu.
 
-[![Loops](https://img.youtube.com/vi/Eeh7pxtTZ3k/0.jpg)](https://www.youtube.com/watch?v=Eeh7pxtTZ3k "Loops")
+[![Safu](https://img.youtube.com/vi/1U4qTyq02Xw/0.jpg)](https://youtube.com/watch?v=1U4qTyq02Xw "Safu")
 
-> 🎥 Bonyeza picha zilizo juu kwa video kuhusu mfululizo na mizunguko.
+[![Vitanzi](https://img.youtube.com/vi/Eeh7pxtTZ3k/0.jpg)](https://www.youtube.com/watch?v=Eeh7pxtTZ3k "Vitanzi")
 
-> Unaweza kuchukua somo hili kwenye [Microsoft Learn](https://docs.microsoft.com/learn/modules/web-development-101-arrays/?WT.mc_id=academic-77807-sagibbon)!
+> 🎥 Bofya picha zilizo hapo juu ili kutazama video kuhusu safu na vitanzi.
+
+> Unaweza kujifunza somo hili kwenye [Microsoft Learn](https://learn.microsoft.com/training/modules/web-development-101-arrays/?WT.mc_id=academic-77807-sagibbon)!
 
 ```mermaid
 mindmap
-  root((Usindikaji Data))
+  root((Data Processing))
     Arrays
       Structure
-        Sarafu za mabano za mraba
-        Uandishi wa kuanzia sifuri
-        Ukubwa unaobadilika
+        Square brackets syntax
+        Zero-based indexing
+        Dynamic sizing
       Operations
         push/pop
         shift/unshift
         indexOf/includes
       Types
-        Safu za nambari
-        Safu za maandishi
-        Aina mchanganyiko
+        Numbers array
+        Strings array
+        Mixed types
     Loops
       For Loops
-        Kuonyesha marejeleo
-        Usindikaji safu
-        Mtiririko unaotabirika
+        Counting iterations
+        Array processing
+        Predictable flow
       While Loops
-        Kwa msingi wa masharti
-        Marejeleo yasiyojulikana
-        Ingizo la mtumiaji
+        Condition-based
+        Unknown iterations
+        User input
       Modern Syntax
         for...of
         forEach
-        Mbinu za kazi
+        Functional methods
     Applications
       Data Analysis
-        Takwimu
-        Kuchuja
-        Mabadiliko
+        Statistics
+        Filtering
+        Transformations
       User Interfaces
-        Orodha
-        Menyu
-        Matunzio
+        Lists
+        Menus
+        Galleries
 ```
-## Mfululizo
 
-Fikiria mfululizo kama kabati ya kuhifadhi dijitali - badala ya kuhifadhi hati moja kwa kisanduku, unaweza kupanga vitu vingine vingi vinavyohusiana kwenye kontena moja lililopangwa. Kwa maneno ya programu, mfululizo hukuruhusu kuhifadhi vipande vingi vya taarifa kwa kifurushi kimoja kilichopangwa.
+## Safu
 
-Iwe unajenga maktaba ya picha, kusimamia orodha ya kazi za kufanywa, au kufuatilia alama za juu katika mchezo, mfululizo hutoa msingi wa upangaji wa data. Tuchunguze jinsi zinavyofanya kazi.
+Fikiria safu kama kabati la kidijitali la kuhifadhia faili — badala ya kuhifadhi hati moja katika kila droo, unaweza kupanga vipengee vingi vinavyohusiana kwenye chombo kimoja chenye mpangilio. Katika istilahi za upangaji programu, safu hukuwezesha kuhifadhi vipande vingi vya taarifa katika kifurushi kimoja kilichopangwa.
 
-✅ Mfululizo upo kila mahali! Unaweza kufikiria mfano wa maisha halisi wa mfululizo, kama mfululizo wa paneli za jua?
+Iwe unaunda ghala la picha, unasimamia orodha ya mambo ya kufanya, au unafuatilia alama za juu katika mchezo, safu ndizo msingi wa kupanga data. Hebu tuone jinsi zinavyofanya kazi.
 
-### Kuunda Mfululizo
+✅ Safu zipo kila mahali! Je, unaweza kufikiria mfano wa safu katika maisha halisi, kama vile safu ya paneli za nishati ya jua?
 
-Kuunda mfululizo ni rahisi sana - tumia mabano ya mraba!
+### Kuunda Safu
+
+Kuunda safu ni rahisi sana — tumia tu mabano ya mraba!
 
 ```javascript
-// Safu tupu - kama kisha ya ununuzi tupu ikisubiri vitu
+// Empty array - like an empty shopping cart waiting for items
 const myArray = [];
 ```
 
-**Nini kinatokea hapa?**
-Umeunda kontena tupu ukitumia mabano hayo `[]`. Fikiria kama rafu tupu ya maktaba - iko tayari kuhifadhi vitabu vyovyote unavyotaka kupanga hapo.
+**Nini kinaendelea hapa?**
+Umeunda chombo tupu kwa kutumia mabano hayo ya mraba `[]`. Fikiria kama rafu tupu ya maktaba — iko tayari kuhifadhi vitabu vyovyote unavyotaka kupanga hapo.
 
-Unaweza pia kujaza mfululizo wako na maadili ya mwanzo kutoka mwanzo kabisa:
+Unaweza pia kujaza safu yako kwa thamani za mwanzo tangu mwanzo:
 
 ```javascript
-// Orodha ya ladha za duka lako la barafu
+// Your ice cream shop's flavor menu
 const iceCreamFlavors = ["Chocolate", "Strawberry", "Vanilla", "Pistachio", "Rocky Road"];
 
-// Taarifa za wasifu wa mtumiaji (mchanganyiko wa aina mbalimbali za data)
+// A user's profile info (mixing different types of data)
 const userData = ["John", 25, true, "developer"];
 
-// Alama za mtihani kwa somo lako unalolipenda
+// Test scores for your favorite class
 const scores = [95, 87, 92, 78, 85];
 ```
 
-**Mambo mazuri ya kuona:**
-- Unaweza kuhifadhi maandishi, nambari, au hata maadili ya kweli/silimu katika mfululizo mmoja
-- Tenganisha kila kipengee kwa koma - rahisi!
-- Mfululizo ni mzuri kudumisha taarifa zinazohusiana pamoja
+**Mambo mazuri ya kuzingatia:**
+- Unaweza kuhifadhi maandishi, nambari, au hata thamani za kweli/siyo kweli katika safu moja
+- Tenganisha tu kila kipengee kwa koma — rahisi!
+- Safu ni bora kwa kuweka taarifa zinazohusiana pamoja
 
 ```mermaid
 flowchart LR
-    A["📦 Massimu"] --> B["Unda [ ]"]
-    A --> C["Hifadhi Vitu Vizuri"]
-    A --> D["Fikia kwa Nambari ya Index"]
+    A["📦 Arrays"] --> B["Create [ ]"]
+    A --> C["Store Multiple Items"]
+    A --> D["Access by Index"]
     
     B --> B1["const arr = []"]
     B --> B2["const arr = [1,2,3]"]
     
-    C --> C1["Nambari"]
-    C --> C2["Mizani"]
+    C --> C1["Numbers"]
+    C --> C2["Strings"]
     C --> C3["Booleans"]
-    C --> C4["Aina Mchanganyiko"]
+    C --> C4["Mixed Types"]
     
-    D --> D1["arr[0] = ya kwanza"]
-    D --> D2["arr[1] = ya pili"]
-    D --> D3["arr[2] = ya tatu"]
+    D --> D1["arr[0] = first"]
+    D --> D2["arr[1] = second"]
+    D --> D3["arr[2] = third"]
     
-    E["📊 Nambari ya Index"] --> E1["Index 0: Ya Kwanza"]
-    E --> E2["Index 1: Ya Pili"]
-    E --> E3["Index 2: Ya Tatu"]
-    E --> E4["Index n-1: Ya Mwisho"]
+    E["📊 Array Index"] --> E1["Index 0: First"]
+    E --> E2["Index 1: Second"]
+    E --> E3["Index 2: Third"]
+    E --> E4["Index n-1: Last"]
     
     style A fill:#e3f2fd
     style B fill:#e8f5e8
@@ -142,164 +144,166 @@ flowchart LR
     style D fill:#f3e5f5
     style E fill:#e0f2f1
 ```
-### Kuingiza Na Kupanua Mfululizo
 
-Hapa kuna jambo ambalo linaweza kuonekana la ajabu mwanzoni: mfululizo huhesabu vipengee vyake kuanzia 0, sio 1. Uhifadhi huu wa nambari kuanzia sifuri una asili yake kutoka jinsi kumbukumbu za kompyuta zinavyofanya kazi - imekuwa desturi ya programu tangu enzi za mapema za lugha kama C. Kila nafasi katika mfululizo ina nambari yake ya saraka inayoitwa **index**.
+### Kuorodhesha Vipengee vya Safu
+
+Hili linaweza kuonekana lisilo la kawaida mwanzoni: safu huanza kuhesabu vipengee vyake kuanzia 0, si 1. Uorodheshaji huu unaoanza sifuri unatokana na jinsi kumbukumbu ya kompyuta inavyofanya kazi — umekuwa utaratibu wa upangaji programu tangu siku za mwanzo za lugha za kompyuta kama C. Kila nafasi kwenye safu hupata nambari yake ya anwani inayoitwa **index**.
 
 | Index | Thamani | Maelezo |
 |-------|-------|-------------|
-| 0 | "Chocolate" | Kipengee cha Kwanza |
-| 1 | "Strawberry" | Kipengee cha Pili |
-| 2 | "Vanilla" | Kipengee cha Tatu |
-| 3 | "Pistachio" | Kipengee cha Nne |
-| 4 | "Rocky Road" | Kipengee cha Tano |
+| 0 | "Chokoleti" | Kipengee cha kwanza |
+| 1 | "Strawberi" | Kipengee cha pili |
+| 2 | "Vanila" | Kipengee cha tatu |
+| 3 | "Pistachio" | Kipengee cha nne |
+| 4 | "Rocky Road" | Kipengee cha tano |
 
-✅ Je, unashangazwa kwamba mfululizo huanza kwa index ya sifuri? Katika baadhi ya lugha za programu, indexes huanza kwa 1. Kuna historia ya kuvutia kuhusu hili, ambayo unaweza [kusoma kwenye Wikipedia](https://en.wikipedia.org/wiki/Zero-based_numbering).
+✅ Je, inakushangaza kwamba safu huanza kwenye index sifuri? Katika baadhi ya lugha za upangaji programu, index huanza na 1. Kuna historia ya kuvutia kuhusu jambo hili, ambayo unaweza [kuisoma kwenye Wikipedia](https://en.wikipedia.org/wiki/Zero-based_numbering).
 
-**Kupata Vipengee vya Mfululizo:**
+**Kufikia Vipengee vya Safu:**
 
 ```javascript
 const iceCreamFlavors = ["Chocolate", "Strawberry", "Vanilla", "Pistachio", "Rocky Road"];
 
-// Pata vipengele binafsi kwa kutumia noti ya mabano
-console.log(iceCreamFlavors[0]); // "Chocolate" - kipengele cha kwanza
-console.log(iceCreamFlavors[2]); // "Vanilla" - kipengele cha tatu
-console.log(iceCreamFlavors[4]); // "Rocky Road" - kipengele cha mwisho
+// Access individual elements using bracket notation
+console.log(iceCreamFlavors[0]); // "Chocolate" - first element
+console.log(iceCreamFlavors[2]); // "Vanilla" - third element
+console.log(iceCreamFlavors[4]); // "Rocky Road" - last element
 ```
 
-**Kuvunja kinachotokea hapa:**
-- **Inatumia** notation ya mabano ya mraba pamoja na nambari ya index kupata vipengee
-- **Inarudisha** thamani iliyohifadhiwa katika nafasi hiyo maalum ya mfululizo
-- **Huanza** kuhesabu kutoka 0, ikifanya kipengee cha kwanza kuwa index 0
+**Maelezo ya kinachotokea hapa:**
+- **Hutumia** mabano ya mraba pamoja na nambari ya index ili kufikia vipengee
+- **Hurejesha** thamani iliyohifadhiwa kwenye nafasi hiyo mahususi katika safu
+- **Huanza** kuhesabu kuanzia 0, hivyo index ya kipengee cha kwanza ni 0
 
-**Kurekebisha Vipengee vya Mfululizo:**
+**Kurekebisha Vipengee vya Safu:**
 
 ```javascript
-// Badilisha thamani iliyopo
+// Change an existing value
 iceCreamFlavors[4] = "Butter Pecan";
 console.log(iceCreamFlavors[4]); // "Butter Pecan"
 
-// Ongeza kipengele kipya mwishoni
+// Add a new element at the end
 iceCreamFlavors[5] = "Cookie Dough";
 console.log(iceCreamFlavors[5]); // "Cookie Dough"
 ```
 
-**Juu hapo, tumefanya:**
-- **Tume badilisha** kipengee cha index 4 kutoka "Rocky Road" kuwa "Butter Pecan"
-- **Tume ongeza** kipengee kipya "Cookie Dough" kwenye index 5
-- **Tume panua** urefu wa mfululizo moja kwa moja wakati wa kuongeza zaidi ya mipaka ya sasa
+**Katika mfano ulio hapo juu, tumefanya yafuatayo:**
+- **Tumerekebisha** kipengee kwenye index 4 kutoka "Rocky Road" hadi "Butter Pecan"
+- **Tumeongeza** kipengee kipya "Cookie Dough" kwenye index 5
+- **Tumepanua** urefu wa safu kiotomatiki tulipoongeza kipengee nje ya mipaka ya sasa
 
-### Urefu wa Mfululizo na Mbinu Muhimu
+### Urefu wa Safu na Mbinu za Kawaida
 
-Mfululizo huja na mali na mbinu zilizojengwa ndani zinazorahisisha kazi na data.
+Safu zina sifa na mbinu zilizojengewa ndani zinazorahisisha zaidi kufanya kazi na data.
 
-**Kupata Urefu wa Mfululizo:**
+**Kupata Urefu wa Safu:**
 
 ```javascript
 const iceCreamFlavors = ["Chocolate", "Strawberry", "Vanilla", "Pistachio", "Rocky Road"];
 console.log(iceCreamFlavors.length); // 5
 
-// Urefu unasasishwa kiotomatiki wakati safu inabadilika
+// Length updates automatically as array changes
 iceCreamFlavors.push("Mint Chip");
 console.log(iceCreamFlavors.length); // 6
 ```
 
-**Pointi muhimu ya kukumbuka:**
-- **Huiarudisha** idadi ya vipengee vyote vilivyomo mfululizoni
-- **Huvunjika** moja kwa moja wakati vipengee vinaongezwa au kuondolewa
-- **Hutoa** hesabu hai inayotumika kwa mizunguko na uthibitishaji
+**Mambo muhimu ya kukumbuka:**
+- **Hurejesha** jumla ya idadi ya vipengee katika safu
+- **Hujisasisha** kiotomatiki vipengee vinapoongezwa au kuondolewa
+- **Hutoa** hesabu inayobadilika na kusaidia katika vitanzi na uthibitishaji
 
-**Mbinu Muhimu za Mfululizo:**
+**Mbinu Muhimu za Safu:**
 
 ```javascript
 const fruits = ["apple", "banana", "orange"];
 
-// Ongeza vipengele
-fruits.push("grape");           // Inaongeza mwishoni: ["tufaha", "ndizi", "chungwa", "zabibu"]
-fruits.unshift("strawberry");   // Inaongeza mwanzoni: ["strawberry", "tufaha", "ndizi", "chungwa", "zabibu"]
+// Add elements
+fruits.push("grape");           // Adds to end: ["apple", "banana", "orange", "grape"]
+fruits.unshift("strawberry");   // Adds to beginning: ["strawberry", "apple", "banana", "orange", "grape"]
 
-// Ondoa vipengele
-const lastFruit = fruits.pop();        // Inaondoa na kurudisha "zabibu"
-const firstFruit = fruits.shift();     // Inaondoa na kurudisha "strawberry"
+// Remove elements
+const lastFruit = fruits.pop();        // Removes and returns "grape"
+const firstFruit = fruits.shift();     // Removes and returns "strawberry"
 
-// Tafuta vipengele
-const index = fruits.indexOf("banana"); // Inarudisha 1 (nafasi ya "ndizi")
-const hasApple = fruits.includes("apple"); // Inarudisha kweli
+// Find elements
+const index = fruits.indexOf("banana"); // Returns 1 (position of "banana")
+const hasApple = fruits.includes("apple"); // Returns true
 ```
 
 **Kuelewa mbinu hizi:**
-- **Inaongeza** vipengee na `push()` (mwisho) na `unshift()` (mwanzoni)
-- **Inaondoa** vipengee na `pop()` (mwisho) na `shift()` (mwanzoni)
-- **Inatafuta** vipengee na `indexOf()` na huthibitisha kuwepo na `includes()`
-- **Huirudisha** maadili ya maana kama vipengee vilivyoondolewa au index za nafasi
+- **Huongeza** vipengee kwa kutumia `push()` (mwishoni) na `unshift()` (mwanzoni)
+- **Huondoa** vipengee kwa kutumia `pop()` (mwishoni) na `shift()` (mwanzoni)
+- **Hutafuta** vipengee kwa kutumia `indexOf()` na hukagua kama vipo kwa kutumia `includes()`
+- **Hurejesha** thamani muhimu kama vipengee vilivyoondolewa au nafasi za index
 
-✅ Jaribu mwenyewe! Tumia konsole ya kivinjari chako kuunda na kubadilisha mfululizo wa uumbaji wako.
+✅ Jaribu mwenyewe! Tumia konsoli ya kivinjari chako kuunda na kubadilisha safu yako mwenyewe.
 
-### 🧠 **Kagua Misingi ya Mfululizo: Kupanga Data Yako**
+### 🧠 **Jaribio la Misingi ya Safu: Kupanga Data Yako**
 
-**Jaribu uelewa wako wa mfululizo:**
-- Kwa nini unadhani mfululizo huanza kuhesabu kutoka 0 badala ya 1?
-- Nini hutokea ukijaribu kupata index isiyopo (kama `arr[100]` kwenye mfululizo wa vipengee 5)?
-- Unaweza kufikiria matukio matatu ya maisha halisi ambapo mfululizo utakuwa na maana?
+**Pima uelewa wako wa safu:**
+- Kwa nini unadhani safu huanza kuhesabu kuanzia 0 badala ya 1?
+- Nini hutokea ukijaribu kufikia index ambayo haipo (kama `arr[100]` katika safu yenye vipengee 5)?
+- Je, unaweza kufikiria hali tatu za maisha halisi ambazo safu zingefaa kutumika?
 
 ```mermaid
 stateDiagram-v2
     [*] --> EmptyArray: const arr = []
-    EmptyArray --> WithItems: Ongeza vipengele
-    WithItems --> Accessing: Tumia nambari za kufikia
-    Accessing --> Modifying: Badilisha thamani
-    Modifying --> Processing: Tumia mbinu
+    EmptyArray --> WithItems: Add elements
+    WithItems --> Accessing: Use indexes
+    Accessing --> Modifying: Change values
+    Modifying --> Processing: Use methods
     
     WithItems --> WithItems: push(), unshift()
     Processing --> Processing: pop(), shift()
     
     note right of Accessing
-        Uainishaji unaanzia sifuri
-        arr[0] = kipengele cha kwanza
+        Zero-based indexing
+        arr[0] = first element
     end note
     
     note right of Processing
-        Mbinu zilizojengewa ndani
-        Uendeshaji wa nguvu
+        Built-in methods
+        Dynamic operations
     end note
 ```
-> **Uelewaji wa maisha halisi**: Mfululizo upo kila mahali katika programu! Mikataba ya mitandao ya kijamii, mikapu ya ununuzi, maktaba za picha, nyimbo za playlist - yote ni mfululizo nyuma ya mandhari!
 
-## Mizunguko
+> **Jambo la kukumbuka kuhusu maisha halisi**: Safu zipo kila mahali katika upangaji programu! Milisho ya mitandao ya kijamii, vikapu vya ununuzi, maghala ya picha, nyimbo za orodha za kucheza — zote ni safu zinazofanya kazi kwa siri!
 
-Fikiria adhabu maarufu kutoka riwaya za Charles Dickens ambapo wanafunzi walilazimishwa kuandika mistari mara kwa mara kwenye mbao. Fikiria kama ungeweza tu kumuamuru mtu "andika sentensi hii mara 100" na ikatendeka moja kwa moja. Hicho ndicho mizunguko hufanya kwa msimbo wako.
+## Vitanzi
 
-Mizunguko ni kama kuwa na msaidizi asiyechoka ambaye anaweza kurudia kazi bila makosa. Iwe unahitaji kuangalia kila kipengee kwenye kikapu cha ununuzi au kuonyesha picha zote kwenye albamu, mizunguko hugharamia kurudia kwa ufanisi.
+Fikiria adhabu maarufu katika riwaya za Charles Dickens ambapo wanafunzi walilazimika kuandika mistari mara kwa mara kwenye ubao wa kibao. Hebu wazia ungeweza kumwambia mtu tu “andika sentensi hii mara 100” na kazi hiyo ikafanyika kiotomatiki. Hivyo ndivyo hasa vitanzi vinavyofanya kwa msimbo wako.
 
-JavaScript hutoa aina kadhaa za mizunguko ya kuchagua. Tuchunguze kila moja na kuelewa lini kuwatumia.
+Vitanzi ni kama kuwa na msaidizi asiyechoka anayeweza kurudia kazi bila makosa. Iwe unahitaji kukagua kila kipengee kwenye kikapu cha ununuzi au kuonyesha picha zote kwenye albamu, vitanzi hushughulikia marudio kwa ufanisi.
+
+JavaScript hutoa aina kadhaa za vitanzi unazoweza kuchagua. Hebu tuchunguze kila moja na kuelewa ni wakati gani wa kuitumia.
 
 ```mermaid
 flowchart TD
-    A["🔄 Aina za Mizunguko"] --> B["Mzunguko wa For"]
-    A --> C["Mzunguko wa While"]
-    A --> D["Mzunguko wa For...of"]
-    A --> E["Njia ya forEach"]
+    A["🔄 Loop Types"] --> B["For Loop"]
+    A --> C["While Loop"]
+    A --> D["For...of Loop"]
+    A --> E["forEach Method"]
     
-    B --> B1["Mizunguko inayojulikana"]
-    B --> B2["Kuinua kwa kaunta"]
+    B --> B1["Known iterations"]
+    B --> B2["Counter-based"]
     B --> B3["for(init; condition; increment)"]
     
-    C --> C1["Mizunguko isiyojulikana"]
-    C --> C2["Kuinua kwa masharti"]
+    C --> C1["Unknown iterations"]
+    C --> C2["Condition-based"]
     C --> C3["while(condition)"]
     
-    D --> D1["Za kisasa ES6+"]
-    D --> D2["Kizunguko cha safu"]
+    D --> D1["Modern ES6+"]
+    D --> D2["Array iteration"]
     D --> D3["for(item of array)"]
     
-    E --> E1["Mtindo wa kazi"]
-    E --> E2["Njia ya safu"]
+    E --> E1["Functional style"]
+    E --> E2["Array method"]
     E --> E3["array.forEach(callback)"]
     
-    F["⏰ Wakati wa Kutumia"] --> F1["Kwa: Kuhesabu, viashiria"]
-    F --> F2["While: Ingizo la mtumiaji, kutafuta"]
-    F --> F3["For...of: Kizunguko rahisi"]
-    F --> F4["forEach: Uprogramu wa kazi"]
+    F["⏰ When to Use"] --> F1["For: Counting, indexes"]
+    F --> F2["While: User input, searching"]
+    F --> F3["For...of: Simple iteration"]
+    F --> F4["forEach: Functional programming"]
     
     style A fill:#e3f2fd
     style B fill:#e8f5e8
@@ -308,57 +312,58 @@ flowchart TD
     style E fill:#e0f2f1
     style F fill:#fce4ec
 ```
-### Mdundo wa For
 
-Mdundo wa `for` ni kama kuweka kengele ya muda - unajua angalau mara ngapi unataka kitu kitokee. Ni mpangilio mzuri na unaoweza kutegemewa, hivyo ni bora wakati unafanya kazi na mfululizo au unahitaji kuhesabu vitu.
+### Kitanzi cha For
 
-**Muundo wa Mdundo wa For:**
+Kitanzi cha `for` ni kama kuweka kipima muda — unajua hasa ni mara ngapi unataka jambo litokee. Kina mpangilio na kinaweza kutabirika, jambo linalokifanya kiwe bora unapofanya kazi na safu au unapohitaji kuhesabu vitu.
 
-| Kipengele | Kusudi | Mfano |
+**Muundo wa Kitanzi cha For:**
+
+| Kipengele | Madhumuni | Mfano |
 |-----------|---------|----------|
-| **Kuanza** | Sawa ya kuanza | `let i = 0` |
-| **Masharti** | Wakati wa kuendelea | `i < 10` |
-| **Kuongeza** | Jinsi ya kusasisha | `i++` |
+| **Uanzishaji** | Huweka mahali pa kuanzia | `let i = 0` |
+| **Sharti** | Wakati wa kuendelea | `i < 10` |
+| **Ongezeko** | Jinsi ya kusasisha | `i++` |
 
 ```javascript
-// Kuhesabu kutoka 0 hadi 9
+// Counting from 0 to 9
 for (let i = 0; i < 10; i++) {
   console.log(`Count: ${i}`);
 }
 
-// Mfano wa vitendo zaidi: kushughulikia alama
+// More practical example: processing scores
 const testScores = [85, 92, 78, 96, 88];
 for (let i = 0; i < testScores.length; i++) {
   console.log(`Student ${i + 1}: ${testScores[i]}%`);
 }
 ```
 
-**Hatua kwa hatua, hii ndicho kinachotokea:**
-- **Inaanzisha** kigezo cha kuhesabu `i` kwa 0 mwanzoni
-- **Inakagua** sharti `i < 10` kabla ya kila mizunguko
-- **Inatekeleza** msimbo muda sharti liko kweli
-- **Inaongeza** `i` kwa 1 baada ya kila mzunguko kwa `i++`
-- **Inasimama** wakati sharti linapokuwa si kweli (wakati `i` inafikia 10)
+**Hatua kwa hatua, haya ndiyo yanayotokea:**
+- **Huanzisha** kigezo cha kihesabu `i` kuwa 0 mwanzoni
+- **Hukagua** sharti `i < 10` kabla ya kila marudio
+- **Hutekeleza** kizuizi cha msimbo sharti linapokuwa kweli
+- **Huongeza** `i` kwa 1 baada ya kila marudio kwa kutumia `i++`
+- **Husimama** sharti linapokuwa si kweli (wakati `i` inafikia 10)
 
-✅ Endesha msimbo huu kwenye konsole ya kivinjari. Nini hutokea unapoanzisha mabadiliko madogo kwa kigezo cha kuhesabu, sharti, au usemaji wa mizunguko? Unaweza kulifanya lifanye nyuma, likitengeneza kuhesabu chini?
+✅ Tekeleza msimbo huu katika konsoli ya kivinjari. Nini hutokea unapofanya mabadiliko madogo kwenye kigezo cha kihesabu, sharti, au kauli ya marudio? Je, unaweza kuufanya uhesabu kurudi nyuma na kuunda hesabu ya kuhesabu kurudi nyuma?
 
-### 🗓️ **Kagua Ujuzi wa Mdundo wa For: Kurudia kwa Kudhibitiwa**
+### 🗓️ **Jaribio la Ujuzi wa Kitanzi cha For: Marudio Yanayodhibitiwa**
 
-**Chunguza uelewa wako wa mdundo wa for:**
-- Ni sehemu tatu gani za mdundo wa for, na kila moja hufanyaje?
-- Ungeweza aje kuzunguka mfululizo nyuma?
-- Nini hutokea ikiwa utasahau sehemu ya kuongeza (`i++`)?
+**Tathmini uelewa wako wa kitanzi cha for:**
+- Kitanzi cha for kina sehemu gani tatu, na kila moja hufanya nini?
+- Unawezaje kuzunguka safu ukianzia mwisho kuelekea mwanzo?
+- Nini hutokea ukisahau sehemu ya ongezeko (`i++`)?
 
 ```mermaid
 flowchart TD
-    A["🚀 Anza Mzunguko wa For"] --> B["Anzisha: let i = 0"]
-    B --> C{"Hali: i < array.length?"}
-    C -->|true| D["Tekeleza sehemu ya msimbo"]
-    D --> E["Ongeza: i++"]
+    A["🚀 Start For Loop"] --> B["Initialize: let i = 0"]
+    B --> C{"Condition: i < array.length?"}
+    C -->|true| D["Execute code block"]
+    D --> E["Increment: i++"]
     E --> C
-    C -->|false| F["✅ Toka kwenye mzunguko"]
+    C -->|false| F["✅ Exit loop"]
     
-    G["📋 Mifumo ya Kawaida"] --> G1["for(let i=0; i<n; i++)"]
+    G["📋 Common Patterns"] --> G1["for(let i=0; i<n; i++)"]
     G --> G2["for(let i=n-1; i>=0; i--)"]
     G --> G3["for(let i=0; i<arr.length; i+=2)"]
     
@@ -366,27 +371,28 @@ flowchart TD
     style F fill:#e8f5e8
     style G fill:#fff3e0
 ```
-> **Hekima ya Mdundo:** Mizunguko ya for ni bora wakati unajua mara ngapi hasa unahitaji kurudia kitu. Ni chaguo maarufu zaidi kwa usindikaji wa mfululizo!
 
-### Mdundo wa While
+> **Hekima ya vitanzi**: Vitanzi vya for vinafaa kabisa unapojua hasa ni mara ngapi unahitaji kurudia jambo. Ndivyo vinavyotumiwa zaidi kuchakata safu!
 
-Mdundo wa `while` ni kama kusema "endelea kufanya hivi hadi..." - huenda usijue mara ngapi utaendesha, lakini unajua lini kusimama. Ni bora kwa mambo kama kuuliza mtumiaji kuingiza data hadi ape yale unayohitaji, au kutafuta kwenye data hadi upate unachotafuta.
+### Kitanzi cha While
 
-**Sifa za Mdundo wa While:**
-- **Huendelea** kutekeleza mradi sharti ni kweli
-- **Inahitaji** usimamizi wa mikono wa vigezo vyovyote vya kuhesabu
-- **Inakagua** sharti kabla ya kila mzunguko
-- **Ina hatari** ya mizunguko isiyoisha kama sharti halitawahi kuwa si kweli
+Kitanzi cha `while` ni kama kusema “endelea kufanya hivi mpaka...” — huenda usijue hasa kitatekelezwa mara ngapi, lakini unajua wakati wa kusimama. Kinafaa kabisa kwa mambo kama kumuuliza mtumiaji aweke taarifa mpaka atoe unachohitaji, au kutafuta kwenye data mpaka upate unachotafuta.
+
+**Sifa za Kitanzi cha While:**
+- **Huendelea** kutekelezwa mradi tu sharti ni kweli
+- **Huhitaji** usimamie mwenyewe vigezo vyovyote vya kihesabu
+- **Hukagua** sharti kabla ya kila marudio
+- **Huweza kusababisha** vitanzi visivyo na kikomo ikiwa sharti halitakuwa si kweli kamwe
 
 ```javascript
-// Mfano wa kuhesabu wa msingi
+// Basic counting example
 let i = 0;
 while (i < 10) {
   console.log(`While count: ${i}`);
-  i++; // Usisahau kuongeza!
+  i++; // Don't forget to increment!
 }
 
-// Mfano zaidi wa matumizi: kusindika maingizo ya mtumiaji
+// More practical example: processing user input
 let userInput = "";
 let attempts = 0;
 const maxAttempts = 3;
@@ -402,107 +408,108 @@ if (attempts >= maxAttempts) {
 ```
 
 **Kuelewa mifano hii:**
-- **Inasimamia** kigezo cha kuhesabu `i` kwa mkono ndani ya mwili wa mzunguko
-- **Inaongeza** kigezo kuzuia mizunguko isiyoisha
-- **Inaonyesha** matumizi ya vitendo kwa data ya mtumiaji na kikomo cha majaribio
-- **Inajumuisha** vipengele vya usalama kuzuia utekelezaji usioisha
+- **Husimamia** kigezo cha kihesabu `i` mwenyewe ndani ya kiini cha kitanzi
+- **Huongeza** kigezo cha kihesabu ili kuzuia vitanzi visivyo na kikomo
+- **Huonyesha** matumizi ya vitendo yanayohusisha ingizo la mtumiaji na kuweka kikomo cha majaribio
+- **Hujumuisha** mbinu za usalama za kuzuia utekelezaji usioisha
 
-### ♾️ **Kagua Uelewa wa Mdundo wa While: Kurudia Kunategemea Sharti**
+### ♾️ **Jaribio la Hekima ya Kitanzi cha While: Marudio Yanayotegemea Sharti**
 
-**Jaribu uelewa wako wa mdundo wa while:**
-- Hatari kuu je unapotumia mizunguko ya while ni ipi?
-- Ungechagua lini mdundo wa while badala ya for?
-- Unawezaje kuzuia mizunguko isiyoisha?
+**Pima uelewa wako wa kitanzi cha while:**
+- Hatari kuu ya kutumia vitanzi vya while ni ipi?
+- Ni wakati gani ungechagua kitanzi cha while badala ya kitanzi cha for?
+- Unawezaje kuzuia vitanzi visivyo na kikomo?
 
 ```mermaid
 flowchart LR
-    A["🔄 While vs For"] --> B["Mzunguko wa While"]
-    A --> C["Mzunguko wa For"]
+    A["🔄 While vs For"] --> B["While Loop"]
+    A --> C["For Loop"]
     
-    B --> B1["Kurudiwa zisizojulikana"]
-    B --> B2["Inayotegemea hali"]
-    B --> B3["Ingizo la mtumiaji, kutafuta"]
-    B --> B4["⚠️ Hatari: midoli isiyoisha"]
+    B --> B1["Unknown iterations"]
+    B --> B2["Condition-driven"]
+    B --> B3["User input, searching"]
+    B --> B4["⚠️ Risk: infinite loops"]
     
-    C --> C1["Kurudiwa kujulikana"]
-    C --> C2["Inayotegemea kaunta"]
-    C --> C3["Uchakataji wa safu"]
-    C --> C4["✅ Salama: mwisho unaotarajiwa"]
+    C --> C1["Known iterations"]
+    C --> C2["Counter-driven"]
+    C --> C3["Array processing"]
+    C --> C4["✅ Safe: predictable end"]
     
-    D["🛡️ Vidokezo vya Usalama"] --> D1["Daima badilisha kigezo cha hali"]
-    D --> D2["Jumuisha masharti ya kukimbia"]
-    D --> D3["Weka mipaka ya juu ya kurudiwa"]
+    D["🛡️ Safety Tips"] --> D1["Always modify condition variable"]
+    D --> D2["Include escape conditions"]
+    D --> D3["Set maximum iteration limits"]
     
     style A fill:#e3f2fd
     style B fill:#fff3e0
     style C fill:#e8f5e8
     style D fill:#ffebee
 ```
-> **Usalama kwanza:** Mizunguko ya while ni yenye nguvu lakini inahitaji usimamizi wa makini wa masharti. Hakikisha sharti lako la mzunguko hatimaye litakuwa si kweli!
 
-### Mbinu za Kisasa za Mizunguko
+> **Usalama kwanza**: Vitanzi vya while vina nguvu lakini vinahitaji usimamizi makini wa masharti. Hakikisha kila mara kwamba sharti la kitanzi chako litakuwa si kweli hatimaye!
 
-JavaScript hutoa sintaksia za kisasa za mizunguko ambazo zinaweza kufanya msimbo wako usomeke vizuri na usiwe na makosa.
+### Njia Mbadala za Kisasa za Vitanzi
 
-**Mwendo wa For...of (ES6+):**
+JavaScript hutoa sintaksia za kisasa za vitanzi zinazoweza kufanya msimbo wako usomeke zaidi na kupunguza uwezekano wa makosa.
+
+**Kitanzi cha For...of (ES6+):**
 
 ```javascript
 const colors = ["red", "green", "blue", "yellow"];
 
-// Njia ya kisasa - safi zaidi na salama
+// Modern approach - cleaner and safer
 for (const color of colors) {
   console.log(`Color: ${color}`);
 }
 
-// Linganisha na mzunguko wa for wa jadi
+// Compare with traditional for loop
 for (let i = 0; i < colors.length; i++) {
   console.log(`Color: ${colors[i]}`);
 }
 ```
 
 **Faida kuu za for...of:**
-- **Huondoa** usimamizi wa index pamoja na makosa ya kuhesabu moja kwa moja
-- **Hutoa** ufikiaji wa moja kwa moja kwa vipengee vya mfululizo
-- **Huboresha** usomaji wa msimbo na kupunguza ugumu wa sintaksia
+- **Huondoa** usimamizi wa index na makosa yanayoweza kutokea ya kuhesabu vibaya kwa kipengee kimoja
+- **Hutoa** ufikiaji wa moja kwa moja kwa vipengee vya safu
+- **Huboresha** usomaji wa msimbo na kupunguza utata wa sintaksia
 
 **Mbinu ya forEach:**
 
 ```javascript
 const prices = [9.99, 15.50, 22.75, 8.25];
 
-// Kutumia forEach kwa mtindo wa programu ya kazi
+// Using forEach for functional programming style
 prices.forEach((price, index) => {
   console.log(`Item ${index + 1}: $${price.toFixed(2)}`);
 });
 
-// forEach na michoro ya mshale kwa shughuli rahisi
+// forEach with arrow functions for simple operations
 prices.forEach(price => console.log(`Price: $${price}`));
 ```
 
 **Unachohitaji kujua kuhusu forEach:**
-- **Hutekeleza** kazi kwa kila kipengee cha mfululizo
+- **Hutekeleza** kazi kwa kila kipengee cha safu
 - **Hutoa** thamani ya kipengee na index kama vigezo
-- **Haiwezi** kusimamishwa mapema (tofauti na mizunguko ya kawaida)
-- **Hurejesha** undefined (haitoi mfululizo mpya)
+- **Haiwezi** kusimamishwa mapema (tofauti na vitanzi vya kawaida)
+- **Hurejesha** undefined (haiundi safu mpya)
 
-✅ Kwanini utachagua mdundo wa for badala ya while? Watazamaji 17K walikuwa na swali sawa StackOverflow, na baadhi ya maoni [yanaweza kuwa ya kuvutia kwako](https://stackoverflow.com/questions/39969145/while-loops-vs-for-loops-in-javascript).
+✅ Ni wakati gani ungechagua kitanzi cha `for` badala ya kitanzi cha `while`? Linganisha mifano hii miwili katika [mwongozo wa MDN kuhusu vitanzi na marudio](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Loops_and_iteration). Ungechagua kipi kutembelea kila kipengee katika safu?
 
-### 🎨 **Kagua Sintaksia za Kisasa za Mizunguko: Kukumbatia ES6+**
+### 🎨 **Jaribio la Sintaksia ya Kisasa ya Vitanzi: Kukumbatia ES6+**
 
-**Kagua uelewa wako wa JavaScript ya kisasa:**
-- Faida za `for...of` juu ya mizunguko ya for ya kawaida ni zipi?
-- Ungependa lini bado kutumia mizunguko ya for ya kawaida?
-- Tofauti ni ipi kati ya `forEach` na `map`?
+**Tathmini uelewa wako wa JavaScript ya kisasa:**
+- `for...of` ina faida gani ikilinganishwa na vitanzi vya kawaida vya for?
+- Ni wakati gani bado unaweza kupendelea vitanzi vya kawaida vya for?
+- Kuna tofauti gani kati ya `forEach` na `map`?
 
 ```mermaid
 quadrantChart
-    title Mwongozo wa Uchaguzi wa Mzunguko
-    x-axis Kawaida --> Kisasa
-    y-axis Rahisi --> Ngumu
-    quadrant-1 Kisasa Ngumu
-    quadrant-2 Kawaida Ngumu
-    quadrant-3 Kawaida Rahisi
-    quadrant-4 Kisasa Rahisi
+    title Loop Selection Guide
+    x-axis Traditional --> Modern
+    y-axis Simple --> Complex
+    quadrant-1 Modern Complex
+    quadrant-2 Traditional Complex
+    quadrant-3 Traditional Simple
+    quadrant-4 Modern Simple
     
     Traditional For: [0.2, 0.7]
     While Loop: [0.3, 0.6]
@@ -510,35 +517,36 @@ quadrantChart
     forEach: [0.9, 0.4]
     Array Methods: [0.8, 0.8]
 ```
-> **Mwelekeo wa kisasa:** Sintaksia ya ES6+ kama `for...of` na `forEach` inazidi kuwa njia inayopendekezwa kwa kurudia mfululizo kwa sababu ni safi na haina makosa!
 
-## Mizunguko na Mfululizo
+> **Mwelekeo wa kisasa**: Sintaksia za ES6+ kama `for...of` na `forEach` zinazidi kupendelewa kwa kurudia vipengee vya safu kwa sababu ni safi zaidi na hazina uwezekano mkubwa wa kusababisha makosa!
 
-Kuunganisha mfululizo na mizunguko kunaunda uwezo mkubwa wa usindikaji data. Mchanganyiko huu ni msingi wa kazi nyingi za programu, kutoka kuonyesha orodha hadi kuhesabu takwimu.
+## Vitanzi na Safu
 
-**Usindikaji wa Mfululizo wa Kiasili:**
+Kuchanganya safu na vitanzi huwezesha uchakataji wenye nguvu wa data. Mchanganyiko huu ni muhimu kwa kazi nyingi za upangaji programu, kuanzia kuonyesha orodha hadi kukokotoa takwimu.
+
+**Uchakataji wa Kawaida wa Safu:**
 
 ```javascript
 const iceCreamFlavors = ["Chocolate", "Strawberry", "Vanilla", "Pistachio", "Rocky Road"];
 
-// Njia ya zamani ya mzunguko wa for
+// Classic for loop approach
 for (let i = 0; i < iceCreamFlavors.length; i++) {
   console.log(`Flavor ${i + 1}: ${iceCreamFlavors[i]}`);
 }
 
-// Njia ya kisasa ya for...of
+// Modern for...of approach
 for (const flavor of iceCreamFlavors) {
   console.log(`Available flavor: ${flavor}`);
 }
 ```
 
-**Tuelewe kila njia:**
-- **Inatumia** mali ya urefu wa mfululizo kuamua mpaka wa mzunguko
-- **Inapata** vipengee kwa index katika mizunguko ya for ya kiasili
-- **Hutoa** ufikiaji wa moja kwa moja kwa vipengee katika mizunguko ya for...of
-- **Inashughulikia** kila kipengee cha mfululizo mara moja tu
+**Hebu tuelewe kila mbinu:**
+- **Hutumia** sifa ya urefu wa safu kubainisha mpaka wa kitanzi
+- **Hufikia** vipengee kwa kutumia index katika vitanzi vya kawaida vya for
+- **Hutoa** ufikiaji wa moja kwa moja kwa vipengee katika vitanzi vya for...of
+- **Huchakata** kila kipengee cha safu mara moja tu
 
-**Mfano wa Kazi halisi ya Usindikaji Data:**
+**Mfano wa Vitendo wa Uchakataji wa Data:**
 
 ```javascript
 const studentGrades = [85, 92, 78, 96, 88, 73, 89];
@@ -546,7 +554,7 @@ let total = 0;
 let highestGrade = studentGrades[0];
 let lowestGrade = studentGrades[0];
 
-// Tafuta alama zote kwa mzunguko mmoja
+// Process all grades with a single loop
 for (let i = 0; i < studentGrades.length; i++) {
   const grade = studentGrades[i];
   total += grade;
@@ -566,106 +574,108 @@ console.log(`Highest: ${highestGrade}`);
 console.log(`Lowest: ${lowestGrade}`);
 ```
 
-**Hapa ni jinsi msimbo huu unavyofanya kazi:**
-- **Inaanzisha** vigezo vya kufuatilia jumla na viwango
-- **Inasindika** kila alama kwa mzunguko mmoja wenye ufanisi
-- **Inakusanya** jumla kwa ajili ya hesabu ya wastani
-- **Inafuatilia** viwango vya juu na chini wakati wa mzunguko
-- **Inahesabu** takwimu za mwisho baada ya mzunguko kumalizika
+**Hivi ndivyo msimbo huu unavyofanya kazi:**
+- **Huanzisha** vigezo vya kufuatilia jumla na thamani za juu na za chini
+- **Huchakata** kila alama kwa kutumia kitanzi kimoja bora
+- **Hujumlisha** thamani zote ili kukokotoa wastani
+- **Hufuatilia** thamani za juu na za chini wakati wa marudio
+- **Hukokotoa** takwimu za mwisho baada ya kitanzi kukamilika
 
-✅ Jaribu kuzunguka mfululizo uliouunda mwenyewe kwenye konsole ya kivinjari chako.
+✅ Jaribu kuzunguka safu uliyojiundia mwenyewe katika konsoli ya kivinjari chako.
 
 ```mermaid
 flowchart TD
-    A["📦 Data ya Orodha"] --> B["🔄 Usindikaji wa Mzunguko"]
-    B --> C["📈 Matokeo"]
+    A["📦 Array Data"] --> B["🔄 Loop Processing"]
+    B --> C["📈 Results"]
     
     A1["[85, 92, 78, 96, 88]"] --> A
     
-    B --> B1["Hesabu jumla"]
-    B --> B2["Tafuta chini/juu"]
-    B --> B3["Hesabu vigezo"]
-    B --> B4["Badilisha data"]
+    B --> B1["Calculate total"]
+    B --> B2["Find min/max"]
+    B --> B3["Count conditions"]
+    B --> B4["Transform data"]
     
-    C --> C1["Wastani: 87.8"]
-    C --> C2["Kuuza: 96"]
-    C --> C3["Kupita: 5/5"]
-    C --> C4["Daraja za barua"]
+    C --> C1["Average: 87.8"]
+    C --> C2["Highest: 96"]
+    C --> C3["Passing: 5/5"]
+    C --> C4["Letter grades"]
     
-    D["⚡ Mifumo ya Usindikaji"] --> D1["Ujumlishaji (jumla)"]
-    D --> D2["Ulinganishaji (chini/juu)"]
-    D --> D3["Uchujaji (vigezo)"]
-    D --> D4["Ramani (mabadiliko)"]
+    D["⚡ Processing Patterns"] --> D1["Accumulation (sum)"]
+    D --> D2["Comparison (min/max)"]
+    D --> D3["Filtering (conditions)"]
+    D --> D4["Mapping (transformation)"]
     
     style A fill:#e3f2fd
     style B fill:#fff3e0
     style C fill:#e8f5e8
     style D fill:#f3e5f5
 ```
+
 ---
 
-## Changamoto ya Msaidizi wa GitHub Copilot 🚀
+## Changamoto ya Wakala wa GitHub Copilot 🚀
 
-Tumia hali ya Msaidizi kumaliza changamoto ifuatayo:
+Tumia hali ya Agent kukamilisha changamoto ifuatayo:
 
-**Maelezo:** Jenga kazi kuu ya usindikaji data inayounganisha mfululizo na mizunguko kuchambua seti ya data na kutoa taarifa za maana.
+**Maelezo:** Jenga kazi kamili ya kuchakata data inayochanganya safu na vitanzi ili kuchanganua mkusanyiko wa data na kutoa maarifa yenye maana.
 
-**Mwito:** Unda kazi iitwayo `analyzeGrades` inayopokea mfululizo wa vitu vya alama za wanafunzi (kila kikiwa na mali za jina na alama) na kurejesha kitu chenye takwimu ikiwa ni pamoja na alama ya juu zaidi, alama ya chini zaidi, alama ya wastani, idadi ya wanafunzi waliopitisha (alama >= 70), na mfululizo wa majina ya wanafunzi waliopata zaidi ya wastani. Tumia angalau aina mbili tofauti za mizunguko katika suluhisho lako.
+**Maagizo:** Unda kazi inayoitwa `analyzeGrades` inayopokea safu ya vitu vya alama za wanafunzi (kila kimoja kikiwa na sifa za jina na alama) na kurejesha kitu chenye takwimu zinazojumuisha alama ya juu zaidi, alama ya chini zaidi, alama ya wastani, idadi ya wanafunzi waliofaulu (alama >= 70), na safu ya majina ya wanafunzi waliopata alama iliyo juu ya wastani. Tumia angalau aina mbili tofauti za vitanzi katika suluhisho lako.
 
-Jifunze zaidi kuhusu [hali ya msaidizi](https://code.visualstudio.com/blogs/2025/02/24/introducing-copilot-agent-mode) hapa.
+Jifunze zaidi kuhusu [hali ya agent](https://code.visualstudio.com/blogs/2025/02/24/introducing-copilot-agent-mode) hapa.
 
 ## 🚀 Changamoto
-JavaScript hutoa mbinu kadhaa za kisasa za safu ambazo zinaweza kubadilisha mizunguko ya jadi kwa kazi maalum. Chunguza [forEach](https://developer.mozilla.org/docs/Web/JavaScript/Reference/Global_Objects/Array/forEach), [for-of](https://developer.mozilla.org/docs/Web/JavaScript/Reference/Statements/for...of), [map](https://developer.mozilla.org/docs/Web/JavaScript/Reference/Global_Objects/Array/map), [filter](https://developer.mozilla.org/docs/Web/JavaScript/Reference/Global_Objects/Array/filter), na [reduce](https://developer.mozilla.org/docs/Web/JavaScript/Reference/Global_Objects/Array/reduce). 
 
-**Changamoto yako:** Rekebisha mfano wa alama za wanafunzi ukitumia mbinu tatu tofauti za safu. Angalia jinsi msimbo unavyokuwa safi zaidi na rahisi kusomeka kwa kutumia sintaksia ya kisasa ya JavaScript.
+JavaScript hutoa mbinu kadhaa za kisasa za safu zinazoweza kuchukua nafasi ya vitanzi vya kawaida kwa kazi mahususi. Chunguza [forEach](https://developer.mozilla.org/docs/Web/JavaScript/Reference/Global_Objects/Array/forEach), [for-of](https://developer.mozilla.org/docs/Web/JavaScript/Reference/Statements/for...of), [map](https://developer.mozilla.org/docs/Web/JavaScript/Reference/Global_Objects/Array/map), [filter](https://developer.mozilla.org/docs/Web/JavaScript/Reference/Global_Objects/Array/filter), na [reduce](https://developer.mozilla.org/docs/Web/JavaScript/Reference/Global_Objects/Array/reduce). 
 
-## Mtihani Baada ya Mafunzo
-[Mtihani baada ya mafunzo](https://ff-quizzes.netlify.app/web/quiz/14)
+**Changamoto yako:** Rekebisha mfano wa alama za wanafunzi kwa kutumia angalau mbinu tatu tofauti za array. Angalia jinsi msimbo unavyokuwa safi na rahisi zaidi kusoma kwa kutumia sintaksia ya kisasa ya JavaScript.
+
+## Jaribio la Baada ya Somo
+[Jaribio la baada ya somo](https://ff-quizzes.netlify.app/web/quiz/14)
 
 
-## Mapitio & Kujifunza Binafsi
+## Mapitio na Kujisomea
 
-Safu katika JavaScript zina mbinu nyingi zilizoambatanishwa nazo, ambazo ni muhimu sana kwa usindikaji wa data. [Soma kuhusu mbinu hizi](https://developer.mozilla.org/docs/Web/JavaScript/Reference/Global_Objects/Array) na jaribu baadhi zao (kama vile push, pop, slice na splice) kwenye safu uliyoitengeneza mwenyewe.
+Arrays katika JavaScript zina mbinu nyingi zinazohusishwa nazo, ambazo ni muhimu sana kwa kupanga data. [Soma kuhusu mbinu hizi](https://developer.mozilla.org/docs/Web/JavaScript/Reference/Global_Objects/Array) na ujaribu baadhi yake (kama vile push, pop, slice na splice) kwenye array utakayounda.
 
 ## Kazi ya Nyumbani
 
-[Loop an Array](assignment.md)
+[Pitisha Mzunguko kwenye Array](assignment.md)
 
 ---
 
-## 📊 **Muhtasari wa Zana Zako za Safu & Mizunguko**
+## 📊 **Muhtasari wa Zana Zako za Arrays na Mizunguko**
 
 ```mermaid
 graph TD
-    A["🎯 Uwezo wa Mifugo na Mizunguko"] --> B["📦 Msingi wa Mifugo"]
-    A --> C["🔄 Aina za Mizunguko"]
-    A --> D["🔗 Usindikaji wa Data"]
-    A --> E["🎨 Mbinu za Kisasa"]
+    A["🎯 Arrays & Loops Mastery"] --> B["📦 Array Fundamentals"]
+    A --> C["🔄 Loop Types"]
+    A --> D["🔗 Data Processing"]
+    A --> E["🎨 Modern Techniques"]
     
-    B --> B1["Uundaji: [ ]"]
-    B --> B2["Kuweka alama: arr[0]"]
-    B --> B3["Njia: push, pop"]
-    B --> B4["Sifa: urefu"]
+    B --> B1["Creation: [ ]"]
+    B --> B2["Indexing: arr[0]"]
+    B --> B3["Methods: push, pop"]
+    B --> B4["Properties: length"]
     
-    C --> C1["Kwa: Marudio yanayojulikana"]
-    C --> C2["Wakati: Kulingana na hali"]
-    C --> C3["Kwa...ya: Ufikiaji wa moja kwa moja"]
-    C --> C4["forEach: Kazi"]
+    C --> C1["For: Known iterations"]
+    C --> C2["While: Condition-based"]
+    C --> C3["For...of: Direct access"]
+    C --> C4["forEach: Functional"]
     
-    D --> D1["Hesabu za takwimu"]
-    D --> D2["Mabadiliko ya data"]
-    D --> D3["Uchujaji & utafutaji"]
-    D --> D4["Usindikaji wa wakati halisi"]
+    D --> D1["Statistics calculation"]
+    D --> D2["Data transformation"]
+    D --> D3["Filtering & searching"]
+    D --> D4["Real-time processing"]
     
-    E --> E1["Fungua mishale"]
-    E --> E2["Mnyororo wa njia"]
-    E --> E3["Uharibifu"]
-    E --> E4["Vitenzi vya templeti"]
+    E --> E1["Arrow functions"]
+    E --> E2["Method chaining"]
+    E --> E3["Destructuring"]
+    E --> E4["Template literals"]
     
-    F["💡 Faida Muhimu"] --> F1["Usimamizi wa data kwa ufanisi"]
-    F --> F2["Kupunguza urudiaji wa msimbo"]
-    F --> F3["Suluhisho zinazoweza kupanuka"]
-    F --> F4["Sintaksia safi zaidi"]
+    F["💡 Key Benefits"] --> F1["Efficient data handling"]
+    F --> F2["Reduced code repetition"]
+    F --> F3["Scalable solutions"]
+    F --> F4["Cleaner syntax"]
     
     style A fill:#e3f2fd
     style B fill:#e8f5e8
@@ -674,68 +684,70 @@ graph TD
     style E fill:#e0f2f1
     style F fill:#fce4ec
 ```
+
 ---
 
-## 🚀 Ratiba Yako ya Ustadi wa Safu & Mizunguko
+## 🚀 Ratiba ya Umahiri Wako wa Arrays na Mizunguko
 
-### ⚡ **Kile Unachoweza Kufanya Katika Dakika 5 Zijazo**
-- [ ] Tengeneza safu ya filamu zako unazopenda na pata vipengele maalum
-- [ ] Andika for loop inayohesabu kutoka 1 hadi 10
-- [ ] Jaribu changamoto ya mbinu za kisasa za safu kutoka somo
-- [ ] Fanya mazoezi ya kuorodhesha safu kwenye console ya kivinjari chako
+### ⚡ **Unachoweza Kufanya Katika Dakika 5 Zijazo**
+- [ ] Unda array ya filamu unazopenda na ufikie vipengele mahususi
+- [ ] Andika for loop inayohesabu kuanzia 1 hadi 10
+- [ ] Jaribu changamoto ya mbinu za kisasa za array kutoka kwenye somo
+- [ ] Fanya mazoezi ya kuorodhesha array katika dashibodi ya kivinjari chako
 
-### 🎯 **Kile Unachoweza Kufanikisha Saa Hii**
-- [ ] Kamilisha mtihani baada ya somo na pitia dhana zozote ngumu
-- [ ] Tengeneza kifumbuzi kamili cha tathmini ya alama kutoka changamoto ya GitHub Copilot
-- [ ] Tengeneza kikapu rahisi cha ununuzi kinachoongeza na kuondoa vitu
-- [ ] Fanya mazoezi ya kubadilisha aina tofauti za mizunguko
-- [ ] Jaribu mbinu za safu kama `push`, `pop`, `slice`, na `splice`
+### 🎯 **Unachoweza Kukamilisha Katika Saa Hii**
+- [ ] Kamilisha jaribio la baada ya somo na upitie dhana zozote zenye changamoto
+- [ ] Tengeneza kichanganuzi kamili cha alama kutoka kwenye changamoto ya GitHub Copilot
+- [ ] Unda kikapu rahisi cha ununuzi kinachoongeza na kuondoa bidhaa
+- [ ] Fanya mazoezi ya kubadilisha kati ya aina tofauti za mizunguko
+- [ ] Jaribu mbinu za array kama vile `push`, `pop`, `slice`, na `splice`
 
-### 📅 **Safari Yako ya Siku Mmoja la Usindikaji Data**
-- [ ] Kamilisha kazi ya "Loop an Array" na maboresho ya ubunifu
-- [ ] Tengeneza programu ya orodha ya kufanya kazi ukitumia safu na mizunguko
-- [ ] Tengeneza kalkuleta rahisi ya takwimu kwa data za nambari
-- [ ] Fanya mazoezi na [mbinu za safu za MDN](https://developer.mozilla.org/docs/Web/JavaScript/Reference/Global_Objects/Array)
-- [ ] Tengeneza galeri ya picha au kiolesura cha orodha ya muziki
-- [ ] Chunguza programu ya kifasihi kwa kutumia `map`, `filter`, na `reduce`
+### 📅 **Safari Yako ya Wiki Moja ya Kuchakata Data**
+- [ ] Kamilisha kazi ya nyumbani ya "Pitisha Mzunguko kwenye Array" kwa maboresho ya ubunifu
+- [ ] Tengeneza programu ya orodha ya kazi ukitumia arrays na mizunguko
+- [ ] Unda kikokotoo rahisi cha takwimu za data za nambari
+- [ ] Fanya mazoezi kwa kutumia [mbinu za array za MDN](https://developer.mozilla.org/docs/Web/JavaScript/Reference/Global_Objects/Array)
+- [ ] Tengeneza kiolesura cha matunzio ya picha au orodha ya kucheza ya muziki
+- [ ] Chunguza upangaji programu wa kiutendaji kwa kutumia `map`, `filter`, na `reduce`
 
-### 🌟 **Mabadiliko Yako ya Mwezi Mmoja**
-- [ ] Jifunze mbinu za hali ya juu za safu na uboreshaji wa utendaji
-- [ ] Tengeneza dashibodi kamili ya kuona data
-- [ ] Changia miradi ya chanzo huria inayohusiana na usindikaji data
-- [ ] Fafanua kwa mtu mwingine kuhusu safu na mizunguko kwa mifano ya vitendo
-- [ ] Tengeneza maktaba binafsi ya kazi zinazoweza kutumika tena za usindikaji data
-- [ ] Chunguza algoriti na miundo ya data inayojengwa juu ya safu
+### 🌟 **Mabadiliko Yako ya Mwezi Mzima**
+- [ ] Bobea katika shughuli za kina za array na uboreshaji wa utendaji
+- [ ] Tengeneza dashibodi kamili ya uwasilishaji wa data kwa vielelezo
+- [ ] Changia katika miradi huria inayohusu uchakataji wa data
+- [ ] Mfundishe mtu mwingine kuhusu arrays na mizunguko kwa mifano ya vitendo
+- [ ] Unda maktaba binafsi ya vitendaji vinavyoweza kutumika tena kwa uchakataji wa data
+- [ ] Chunguza algoriti na miundo ya data inayotegemea arrays
 
-### 🏆 **Ukaguzi wa Mwisho wa Bingwa wa Usindikaji Data**
+### 🏆 **Ukaguzi wa Mwisho wa Bingwa wa Uchakataji wa Data**
 
-**Sherehekea ustadi wako wa safu na mizunguko:**
-- Ni operesheni gani ya safu ambayo imekuwa ya muhimu zaidi kwa matumizi halisi uliyojifunza?
-- Aina gani ya mzunguko unahisi ni rahisi zaidi kwako na kwa nini?
-- Je, uelewa wa safu na mizunguko umebadilisha vipi mtazamo wako wa kupanga data?
-- Ni kazi gani ngumu ya usindikaji data ungependa kushughulikia ijayo?
+**Sherehekea umahiri wako wa arrays na mizunguko:**
+- Ni operesheni gani ya array uliyojifunza ambayo ni muhimu zaidi katika matumizi ya ulimwengu halisi?
+- Ni aina gani ya mzunguko unayoona kuwa ya kawaida zaidi kwako, na kwa nini?
+- Kuelewa arrays na mizunguko kumebadilishaje mbinu yako ya kupanga data?
+- Ni kazi gani changamano ya uchakataji wa data ungependa kushughulikia baadaye?
 
 ```mermaid
 journey
-    title Ukuaji Wako wa Usindikaji Data
-    section Leo
+    title Your Data Processing Evolution
+    section Today
       Array Confusion: 3: You
       Loop Basics: 4: You
       Index Understanding: 5: You
-    section Wiki Hii
+    section This Week
       Method Mastery: 4: You
       Efficient Processing: 5: You
       Modern Syntax: 5: You
-    section Mwezi Ujao
+    section Next Month
       Complex Algorithms: 5: You
       Performance Optimization: 5: You
       Teaching Others: 5: You
 ```
-> 📦 **Umefungua nguvu ya kupanga na kusindika data!** Safu na mizunguko ni msingi wa karibu kila programu utakayo tengeneza. Kuanzia orodha rahisi hadi uchambuzi wa data mgumu, sasa una zana za kushughulikia taarifa kwa ufanisi na kwa ustadi. Kila tovuti yenye mwendo, programu ya simu, na programu inayotegemea data hutegemea dhana hizi za msingi. Karibu katika dunia ya usindikaji data wenye uwezo wa kupanuka! 🎉
+
+> 📦 **Umefungua uwezo wa kupanga na kuchakata data!** Arrays na mizunguko ndiyo msingi wa karibu kila programu utakayounda. Kuanzia orodha rahisi hadi uchanganuzi changamano wa data, sasa una zana za kushughulikia taarifa kwa ufanisi na kwa ustadi. Kila tovuti inayobadilika, programu ya simu, na programu inayotegemea data hutumia dhana hizi za msingi. Karibu katika ulimwengu wa uchakataji wa data unaoweza kupanuliwa! 🎉
 
 ---
 
 <!-- CO-OP TRANSLATOR DISCLAIMER START -->
-**Kunywa nia**:
-Nyaraka hii imetafsiriwa kwa kutumia huduma ya tafsiri ya AI [Co-op Translator](https://github.com/Azure/co-op-translator). Ingawa tunajitahidi kufanikisha usahihi, tafadhali fahamu kuwa tafsiri za moja kwa moja zinaweza kuwa na makosa au usahihi mdogo. Nyaraka ya asili katika lugha yake ya asili inapaswa kuchukuliwa kama chanzo cha mamlaka. Kwa habari muhimu, tafsiri ya kitaalamu inayofanywa na watu inashauriwa. Sisi hatuwezi kuwajibika kwa kutoelewana au tafsiri potofu zinazotokana na matumizi ya tafsiri hii.
+**Kionyozo**:
+Hati hii imetafsiriwa kwa kutumia huduma ya tafsiri ya AI [Co-op Translator](https://github.com/Azure/co-op-translator). Ingawa tunajitahidi kupata usahihi, tafadhali fahamu kwamba tafsiri za kiotomatiki zinaweza kuwa na makosa au upungufu wa usahihi. Hati ya asili katika lugha yake halisi inapaswa kuchukuliwa kama chanzo cha mamlaka. Kwa taarifa muhimu, tafsiri ya kitaalamu inayofanywa na binadamu inapendekezwa. Hatutojibu kwa kuelewa vibaya au tafsiri potofu zinazotokea kutokana na matumizi ya tafsiri hii.
 <!-- CO-OP TRANSLATOR DISCLAIMER END -->

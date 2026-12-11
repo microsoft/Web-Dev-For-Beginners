@@ -1,32 +1,34 @@
-# Kiongezo cha Kivinjari cha Carbon Trigger: Msimbo Uliokamilika
+# Kiendelezi cha Kivinjari cha Carbon Trigger: Msimbo Uliokamilika
 
-Kwa kutumia API ya C02 Signal ya tmrow kufuatilia matumizi ya umeme, tengeneza kiongezo cha kivinjari ili uweze kuwa na kikumbusho moja kwa moja kwenye kivinjari chako kuhusu uzito wa matumizi ya umeme katika eneo lako. Kutumia kiongezo hiki kwa njia ya ad hoc kutakusaidia kufanya maamuzi kuhusu shughuli zako kulingana na taarifa hizi.
+Kiendelezi hiki hutumia [API ya Bure ya Carbon Intensity](https://carbon-intensity.github.io/api-definitions/) kuonyesha utabiri wa kiwango cha kaboni cha umeme katika eneo la msimbo wa posta nchini Britania Kuu. Kipimo cha gramu za CO₂ kwa kila kilowati-saa hukadiria uzalishaji unaotokana na kuzalisha kitengo kimoja cha umeme. Hiki si kipimo cha matumizi ya umeme ya kaya yako.
 
-![picha ya kiongezo](../../../../translated_images/sw/extension-screenshot.0e7f5bfa110e92e3.webp)
+![kiendelezi kilichokamilika kikionyesha data ya kaboni ya London (SW1A)](../../../../translated_images/sw/2.1dae52ff08042246.webp)
 
 ## Kuanza
 
-Utahitaji kuwa na [npm](https://npmjs.com) iliyosakinishwa. Pakua nakala ya msimbo huu kwenye folda kwenye kompyuta yako.
+Sakinisha [Node.js na npm](https://nodejs.org/en/download), kisha fungua terminali katika folda hii.
 
 Sakinisha vifurushi vyote vinavyohitajika:
 
 ```
-npm install
+npm ci
 ```
 
-Jenga kiongezo kutoka webpack
+Jenga kiendelezi ukitumia webpack
 
 ```
 npm run build
 ```
 
-Ili kusakinisha kwenye Edge, tumia menyu ya 'alama tatu' kwenye kona ya juu kulia ya kivinjari ili kupata paneli ya Viongezo. Kutoka hapo, chagua 'Load Unpacked' ili kupakia kiongezo kipya. Fungua folda ya 'dist' unapoulizwa, na kiongezo kitapakiwa. Ili kutumia, utahitaji API key ya API ya CO2 Signal ([pata moja hapa kupitia barua pepe](https://www.co2signal.com/) - weka barua pepe yako kwenye kisanduku kwenye ukurasa huu) na [msimbo wa eneo lako](http://api.electricitymap.org/v3/zones) unaolingana na [Ramani ya Umeme](https://www.electricitymap.org/map) (kwa mfano, huko Boston, mimi hutumia 'US-NEISO').
+Katika Edge, fungua paneli ya Viendelezi, washa **Hali ya msanidi programu**, chagua **Pakia kisichofungashwa**, na uchague folda ya `dist`. Fungua kidukizo na uweke eneo la msimbo wa posta kama vile `SW1A`, `RG41` au `TF8`. API haihitaji ufunguo wala kujisajili. Inatumika nchini Britania Kuu pekee, kwa hivyo ikiwa unaishi kwingineko, jaribu mojawapo ya mifano hii.
 
 ![kusakinisha](../../../../translated_images/sw/install-on-edge.78634f02842c4828.webp)
 
-Baada ya API key na eneo kuingizwa kwenye kiolesura cha kiongezo, nukta ya rangi kwenye upau wa viongezo vya kivinjari inapaswa kubadilika ili kuonyesha matumizi ya nishati ya eneo lako na kukupa mwongozo kuhusu shughuli zinazotumia nishati nyingi ambazo zinafaa kufanya. Wazo nyuma ya mfumo huu wa 'nukta' lilitolewa kwangu na [kiongezo cha Energy Lollipop](https://energylollipop.com/) kwa uzalishaji wa California.
+Kidukizo huonyesha eneo, utabiri wa kiwango cha kaboni, na asilimia ya umeme unaozalishwa kutokana na gesi na makaa ya mawe. Nukta yenye rangi kwenye aikoni huwakilisha kiwango cha kaboni. Wazo la nukta lilitokana na [kiendelezi cha Energy Lollipop](https://energylollipop.com/) cha uzalishaji wa hewa chafuzi za California.
 
 ---
 
-**Kanusho**:  
-Hati hii imetafsiriwa kwa kutumia huduma ya kutafsiri ya AI [Co-op Translator](https://github.com/Azure/co-op-translator). Ingawa tunajitahidi kuhakikisha usahihi, tafadhali fahamu kuwa tafsiri za kiotomatiki zinaweza kuwa na makosa au kutokuwa sahihi. Hati asilia katika lugha yake ya awali inapaswa kuzingatiwa kama chanzo cha mamlaka. Kwa taarifa muhimu, tafsiri ya kitaalamu ya binadamu inapendekezwa. Hatutawajibika kwa kutoelewana au tafsiri zisizo sahihi zinazotokana na matumizi ya tafsiri hii.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Kionyozo**:
+Hati hii imetafsiriwa kwa kutumia huduma ya tafsiri ya AI [Co-op Translator](https://github.com/Azure/co-op-translator). Ingawa tunajitahidi kupata usahihi, tafadhali fahamu kwamba tafsiri za kiotomatiki zinaweza kuwa na makosa au upungufu wa usahihi. Hati ya asili katika lugha yake halisi inapaswa kuchukuliwa kama chanzo cha mamlaka. Kwa taarifa muhimu, tafsiri ya kitaalamu inayofanywa na binadamu inapendekezwa. Hatutojibu kwa kuelewa vibaya au tafsiri potofu zinazotokea kutokana na matumizi ya tafsiri hii.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

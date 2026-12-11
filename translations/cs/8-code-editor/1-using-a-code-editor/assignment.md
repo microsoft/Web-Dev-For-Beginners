@@ -1,55 +1,55 @@
-# Vytvořte webovou stránku životopisu pomocí VSCode.dev
+# Vytvořte webový životopis pomocí VSCode.dev
 
-Zlepšete své kariérní vyhlídky vytvořením profesionální webové stránky životopisu, která interaktivním a moderním způsobem představí vaše dovednosti a zkušenosti. Místo zasílání tradičních PDF si představte, že poskytujete personalistům elegantní, responzivní webovou stránku, která ukazuje nejen vaše kvalifikace, ale i vaše schopnosti v oblasti webového vývoje.
+Zlepšete své kariérní vyhlídky vytvořením profesionálního webového životopisu, který představí vaše dovednosti a zkušenosti v interaktivní a moderní podobě. Místo tradičních souborů PDF můžete personalistům nabídnout elegantní responzivní web, který ukáže vaši kvalifikaci i schopnosti v oblasti vývoje webu.
 
-Tento praktický úkol vám umožní využít všechny vaše dovednosti z VSCode.dev při tvorbě něčeho skutečně užitečného pro vaši kariéru. Zažijete kompletní pracovní postup webového vývoje – od vytvoření repozitáře až po nasazení – vše přímo ve vašem prohlížeči.
+V tomto praktickém úkolu využijete všechny své dovednosti ve VSCode.dev a zároveň vytvoříte něco skutečně užitečného pro svou kariéru. Vyzkoušíte si celý postup vývoje webu od vytvoření repozitáře až po nasazení, a to vše v prohlížeči.
 
-Po dokončení tohoto projektu budete mít profesionální online prezentaci, kterou můžete snadno sdílet s potenciálními zaměstnavateli, aktualizovat podle toho, jak se vaše dovednosti rozvíjejí, a přizpůsobit ji svému osobnímu stylu. Přesně takový praktický projekt ukazuje skutečné dovednosti v oblasti webového vývoje.
+Po dokončení projektu budete mít profesionální online prezentaci, kterou můžete snadno sdílet s potenciálními zaměstnavateli, aktualizovat podle rozvoje svých dovedností a přizpůsobit své osobní značce. Jde o praktický projekt, který prokazuje dovednosti ve vývoji webu využitelné v praxi.
 
-## Cíle učení
+## Výukové cíle
 
-Po dokončení tohoto úkolu budete schopni:
+Po dokončení tohoto úkolu budete umět:
 
-- **Vytvořit** a spravovat kompletní projekt webového vývoje pomocí VSCode.dev
-- **Strukturovat** profesionální webovou stránku pomocí sémantických HTML prvků
+- **Vytvořit** a spravovat kompletní projekt vývoje webu pomocí VSCode.dev
+- **Strukturovat** profesionální web pomocí sémantických prvků HTML
 - **Stylovat** responzivní rozvržení pomocí moderních technik CSS
 - **Implementovat** interaktivní funkce pomocí základních webových technologií
-- **Nasadit** živou webovou stránku dostupnou prostřednictvím sdíleného URL
-- **Demonstrovat** osvědčené postupy verzování během celého procesu vývoje
+- **Nasadit** funkční web dostupný prostřednictvím sdílené adresy URL
+- **Uplatňovat** osvědčené postupy správy verzí v celém procesu vývoje
 
 ## Předpoklady
 
-Před zahájením tohoto úkolu se ujistěte, že máte:
+Než začnete s tímto úkolem, ujistěte se, že máte:
 
-- Účet na GitHubu (pokud ho nemáte, vytvořte si ho na [github.com](https://github.com/))
-- Dokončenou lekci VSCode.dev, která pokrývá navigaci v rozhraní a základní operace
-- Základní znalosti struktury HTML a konceptů stylování CSS
+- Účet na GitHubu (v případě potřeby si ho vytvořte na [github.com](https://github.com/) pro pokračování)
+- Absolvovanou lekci VSCode.dev zaměřenou na orientaci v rozhraní a základní operace
+- Základní znalost struktury HTML a principů stylování pomocí CSS
 
 ## Nastavení projektu a vytvoření repozitáře
 
-Začněme nastavením základů vašeho projektu. Tento proces odráží pracovní postupy reálného vývoje, kde projekty začínají správnou inicializací repozitáře a plánováním struktury.
+Začněme vytvořením základů projektu. Tento postup odpovídá skutečnému vývoji, při kterém projekty začínají správnou inicializací repozitáře a plánováním struktury.
 
-### Krok 1: Vytvořte svůj GitHub repozitář
+### Krok 1: Vytvořte repozitář na GitHubu
 
-Nastavení dedikovaného repozitáře zajistí, že váš projekt bude od začátku správně organizován a verzován.
+Samostatný repozitář zajistí, že váš projekt bude od začátku správně uspořádaný a spravovaný pomocí verzovacího systému.
 
 1. **Přejděte** na [GitHub.com](https://github.com) a přihlaste se ke svému účtu
-2. **Klikněte** na zelené tlačítko „New“ nebo na ikonu „+“ v pravém horním rohu
-3. **Pojmenujte** svůj repozitář `my-resume` (nebo zvolte personalizované jméno jako `john-smith-resume`)
-4. **Přidejte** krátký popis: „Profesionální webová stránka životopisu vytvořená pomocí HTML a CSS“
+2. **Klikněte** na zelené tlačítko „New“ nebo ikonu „+“ v pravém horním rohu
+3. **Pojmenujte** svůj repozitář `my-resume` (nebo zvolte osobnější název, například `john-smith-resume`)
+4. **Přidejte** stručný popis: „Profesionální webový životopis vytvořený pomocí HTML a CSS“
 5. **Vyberte** „Public“, aby byl váš životopis přístupný potenciálním zaměstnavatelům
 6. **Zaškrtněte** „Add a README file“ pro vytvoření úvodního popisu projektu
 7. **Klikněte** na „Create repository“ pro dokončení nastavení
 
-> 💡 **Tip pro pojmenování repozitáře**: Používejte popisná, profesionální jména, která jasně indikují účel projektu. To pomáhá při sdílení s zaměstnavateli nebo během hodnocení portfolia.
+> 💡 **Tip pro pojmenování repozitáře**: Používejte popisné a profesionální názvy, které jasně vyjadřují účel projektu. To pomůže při sdílení se zaměstnavateli nebo při hodnocení portfolia.
 
-### Krok 2: Inicializace struktury projektu
+### Krok 2: Vytvořte počáteční strukturu projektu
 
-Protože VSCode.dev vyžaduje alespoň jeden soubor pro otevření repozitáře, vytvoříme hlavní HTML soubor přímo na GitHubu, než přejdeme do webového editoru.
+Protože VSCode.dev potřebuje k otevření repozitáře alespoň jeden soubor, vytvoříme hlavní soubor HTML přímo na GitHubu a poté přejdeme do webového editoru.
 
-1. **Klikněte** na odkaz „creating a new file“ ve vašem novém repozitáři
+1. **Klikněte** na odkaz „creating a new file“ ve svém novém repozitáři
 2. **Zadejte** `index.html` jako název souboru
-3. **Přidejte** tuto počáteční HTML strukturu:
+3. **Přidejte** tuto počáteční strukturu HTML:
 
 ```html
 <!DOCTYPE html>
@@ -66,26 +66,27 @@ Protože VSCode.dev vyžaduje alespoň jeden soubor pro otevření repozitáře,
 </html>
 ```
 
-4. **Napište** zprávu ke commitu: „Přidání počáteční HTML struktury“
+4. **Napište** zprávu commitu: „Přidat počáteční strukturu HTML“
 5. **Klikněte** na „Commit new file“ pro uložení změn
 
 ![Vytvoření počátečního souboru na GitHubu](../../../../translated_images/cs/new-file-github.com.c886796d800e8056.webp)
 
-**Co tento počáteční setup zajišťuje:**
-- **Zavádí** správnou HTML5 strukturu dokumentu se sémantickými prvky
-- **Obsahuje** meta tag viewportu pro kompatibilitu responzivního designu
-- **Nastavuje** popisný název stránky, který se zobrazuje na záložkách prohlížeče
-- **Vytváří** základ pro profesionální organizaci obsahu
+**Co toto počáteční nastavení zajišťuje:**
+- **Vytváří** správnou strukturu dokumentu HTML5 se sémantickými prvky
+- **Obsahuje** meta tag viewport pro podporu responzivního designu
+- **Nastavuje** popisný název stránky zobrazovaný na kartách prohlížeče
+- **Vytváří** základ pro profesionální uspořádání obsahu
+
 
 ## Práce ve VSCode.dev
 
-Nyní, když je základ vašeho repozitáře nastaven, přejděme do VSCode.dev pro hlavní práci na vývoji. Tento webový editor poskytuje všechny nástroje potřebné pro profesionální webový vývoj.
+Nyní, když máte základ repozitáře připravený, přejděte k hlavní vývojové práci ve VSCode.dev. Tento webový editor poskytuje všechny nástroje potřebné pro profesionální vývoj webu.
 
-### Krok 3: Otevřete svůj projekt ve VSCode.dev
+### Krok 3: Otevřete projekt ve VSCode.dev
 
-1. **Přejděte** na [vscode.dev](https://vscode.dev) v novém okně prohlížeče
+1. **Přejděte** na [vscode.dev](https://vscode.dev) na nové kartě prohlížeče
 2. **Klikněte** na „Open Remote Repository“ na úvodní obrazovce
-3. **Zkopírujte** URL svého repozitáře z GitHubu a vložte jej do vstupního pole
+3. **Zkopírujte** adresu URL svého repozitáře z GitHubu a vložte ji do vstupního pole
 
    Formát: `https://github.com/your-username/my-resume`
    
@@ -93,22 +94,22 @@ Nyní, když je základ vašeho repozitáře nastaven, přejděme do VSCode.dev 
 
 4. **Stiskněte** Enter pro načtení projektu
 
-✅ **Indikátor úspěchu**: Měli byste vidět soubory svého projektu v postranním panelu Explorer a `index.html` dostupný pro úpravy v hlavní oblasti editoru.
+✅ **Známka úspěchu**: V postranním panelu Explorer byste měli vidět soubory svého projektu a `index.html` by měl být dostupný k úpravám v hlavní oblasti editoru.
 
 ![Projekt načtený ve VSCode.dev](../../../../translated_images/cs/project-on-vscode.dev.e79815a9a95ee7fe.webp)
 
 **Co uvidíte v rozhraní:**
 - **Postranní panel Explorer**: **Zobrazuje** soubory a strukturu složek vašeho repozitáře
-- **Oblast editoru**: **Ukazuje** obsah vybraných souborů pro úpravy
-- **Panel aktivit**: **Poskytuje** přístup k funkcím jako Source Control a Extensions
-- **Stavový panel**: **Indikuje** stav připojení a informace o aktuální větvi
+- **Oblast editoru**: **Zobrazuje** obsah vybraných souborů k úpravám
+- **Panel aktivit**: **Poskytuje** přístup k funkcím, jako jsou Source Control a Extensions
+- **Stavový řádek**: **Ukazuje** stav připojení a informace o aktuální větvi
 
-### Krok 4: Vytvořte obsah svého životopisu
+### Krok 4: Vytvořte obsah životopisu
 
-Nahraďte obsah zástupce v `index.html` komplexní strukturou životopisu. Tento HTML poskytuje základ pro profesionální prezentaci vašich kvalifikací.
+Nahraďte zástupný obsah v souboru `index.html` úplnou strukturou životopisu. Tento kód HTML poskytuje základ pro profesionální prezentaci vaší kvalifikace.
 
 <details>
-<summary><b>Kompletní HTML struktura životopisu</b></summary>
+<summary><b>Úplná struktura životopisu v HTML</b></summary>
 
 ```html
 <!DOCTYPE html>
@@ -117,7 +118,7 @@ Nahraďte obsah zástupce v `index.html` komplexní strukturou životopisu. Tent
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link href="style.css" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@7.3.1/css/all.min.css" integrity="sha512-QeR2VH+lsBE5LSAe1Q5EnTBbe7XTBubt8dG93Y7gidSgdMCr8nVqKcfKAMyN96SV8KDbZVTDXChatu5G2KQGzg==" crossorigin="anonymous" referrerpolicy="no-referrer">
     <title>Your Name - Professional Resume</title>
 </head>
 <body>
@@ -209,26 +210,26 @@ Nahraďte obsah zástupce v `index.html` komplexní strukturou životopisu. Tent
 ```
 </details>
 
-**Pokyny pro přizpůsobení:**
-- **Nahraďte** veškerý text zástupce svými skutečnými informacemi
-- **Upravte** sekce podle své úrovně zkušeností a zaměření kariéry
-- **Přidejte** nebo odstraňte sekce podle potřeby (např. Certifikace, Dobrovolnická činnost, Jazyky)
-- **Zahrňte** odkazy na své skutečné profily a projekty
+**Pokyny k přizpůsobení:**
+- **Nahraďte** veškerý zástupný text svými skutečnými údaji
+- **Upravte** sekce podle úrovně svých zkušeností a kariérního zaměření
+- **Přidejte** nebo odeberte sekce podle potřeby (např. certifikace, dobrovolnická činnost, jazyky)
+- **Vložte** odkazy na své skutečné profily a projekty
 
 ### Krok 5: Vytvořte podpůrné soubory
 
-Profesionální webové stránky vyžadují organizovanou strukturu souborů. Vytvořte CSS stylopis a konfigurační soubory potřebné pro kompletní projekt.
+Profesionální weby vyžadují uspořádanou strukturu souborů. Vytvořte stylový soubor CSS a konfigurační soubory potřebné pro kompletní projekt.
 
-1. **Najděte** název složky svého projektu v postranním panelu Explorer
-2. **Klikněte** na ikonu „New File“ (📄+) která se objeví
-3. **Vytvořte** tyto soubory jeden po druhém:
-   - `style.css` (pro stylování a rozvržení)
+1. **Najeďte kurzorem** na název složky projektu v postranním panelu Explorer
+2. **Klikněte** na ikonu „New File“ (📄+) která se zobrazí
+3. **Vytvořte** postupně tyto soubory:
+   - `style.css` (pro styly a rozvržení)
    - `codeswing.json` (pro konfiguraci rozšíření náhledu)
 
-**Vytvoření CSS souboru (`style.css`):**
+**Vytvoření souboru CSS (`style.css`):**
 
 <details>
-<summary><b>Profesionální CSS stylování</b></summary>
+<summary><b>Profesionální styly CSS</b></summary>
 
 ```css
 /* Modern Resume Styling */
@@ -410,145 +411,173 @@ li:before {
 }
 ```
 
-**Porozumění funkcím CSS:**
-- **Používá** CSS Grid pro responzivní, profesionální strukturu rozvržení
-- **Implementuje** moderní barevné schémata s gradientovými záhlavími
+**Přehled funkcí CSS:**
+- **Využívá** CSS Grid pro responzivní a profesionální strukturu rozvržení
+- **Implementuje** moderní barevná schémata se záhlavími s barevnými přechody
 - **Obsahuje** efekty při najetí myší a plynulé přechody pro interaktivitu
-- **Zajišťuje** responzivní design, který funguje na všech velikostech zařízení
-- **Přidává** styly přátelské pro tisk pro generování PDF
+- **Poskytuje** responzivní design fungující na zařízeních všech velikostí
+- **Přidává** styly vhodné pro tisk a vytváření PDF
 
-### Krok 6: Instalace a konfigurace rozšíření
 
-Rozšíření zlepšují váš vývojový zážitek tím, že poskytují možnosti živého náhledu a nástroje pro zlepšení pracovního postupu. Rozšíření CodeSwing je obzvláště užitečné pro projekty webového vývoje.
+### Krok 6: Nainstalujte a nakonfigurujte rozšíření
+
+Rozšíření zlepšují vývoj tím, že poskytují živý náhled a nástroje pro efektivnější práci. Rozšíření CodeSwing je obzvláště užitečné pro projekty vývoje webu.
 
 **Instalace rozšíření CodeSwing:**
 
-1. **Klikněte** na ikonu Rozšíření (🧩) v panelu aktivit
-2. **Vyhledejte** „CodeSwing“ v vyhledávacím poli tržiště
+1. **Klikněte** na ikonu Extensions (🧩) v panelu aktivit
+2. **Vyhledejte** „CodeSwing“ ve vyhledávacím poli tržiště
 3. **Vyberte** rozšíření CodeSwing z výsledků vyhledávání
 4. **Klikněte** na modré tlačítko „Install“
 
 ![Instalace rozšíření CodeSwing](../../../../8-code-editor/images/install-extension.gif)
 
-**Co poskytuje CodeSwing:**
-- **Umožňuje** živý náhled vaší webové stránky během úprav
-- **Zobrazuje** změny v reálném čase bez nutnosti ručního obnovení
-- **Podporuje** více typů souborů včetně HTML, CSS a JavaScriptu
-- **Poskytuje** integrované prostředí pro vývoj
+**Co CodeSwing poskytuje:**
+- **Umožňuje** živý náhled webu během úprav
+- **Zobrazuje** změny v reálném čase bez ručního obnovení
+- **Podporuje** více typů souborů včetně HTML, CSS a JavaScript
+- **Poskytuje** prostředí podobné integrovanému vývojovému prostředí
 
-**Okamžité výsledky po instalaci:**
-Jakmile je CodeSwing nainstalován, uvidíte živý náhled své webové stránky životopisu přímo v editoru. To vám umožní přesně vidět, jak vaše stránka vypadá, zatímco provádíte změny.
+**Okamžitý výsledek po instalaci:**
+Po instalaci CodeSwing se v editoru zobrazí živý náhled vašeho webového životopisu. Díky tomu přesně uvidíte, jak web vypadá při provádění změn.
 
 ![Rozšíření CodeSwing zobrazující živý náhled](../../../../translated_images/cs/after-codeswing-extension-pb.0ebddddcf73b5509.webp)
 
-**Porozumění vylepšenému rozhraní:**
-- **Rozdělený pohled**: **Zobrazuje** váš kód na jedné straně a živý náhled na druhé
-- **Aktualizace v reálném čase**: **Odrazí** změny okamžitě, jakmile je napíšete
+**Přehled rozšířeného rozhraní:**
+- **Rozdělené zobrazení**: **Zobrazuje** kód na jedné straně a živý náhled na druhé
+- **Aktualizace v reálném čase**: **Zobrazuje** změny okamžitě při psaní
 - **Interaktivní náhled**: **Umožňuje** testovat odkazy a interakce
-- **Simulace mobilu**: **Poskytuje** testovací možnosti pro responzivní design
+- **Simulace mobilních zařízení**: **Poskytuje** možnosti testování responzivního designu
 
-### Krok 7: Verzování a publikování
+### Krok 7: Správa verzí a publikování
 
-Nyní, když je vaše webová stránka životopisu hotová, použijte Git k uložení své práce a zpřístupnění online.
+Nyní, když je váš webový životopis hotový, použijte Git k uložení své práce a jejímu zpřístupnění online.
 
-**Commitování vašich změn:**
+**Vytvoření commitu se změnami:**
 
 1. **Klikněte** na ikonu Source Control (🌿) v panelu aktivit
-2. **Prohlédněte** všechny soubory, které jste vytvořili a upravili v sekci „Changes“
-3. **Přidejte** své změny kliknutím na ikonu „+“ vedle každého souboru
-4. **Napište** popisnou zprávu ke commitu, například:
-   - „Přidání kompletní webové stránky životopisu s responzivním designem“
-   - „Implementace profesionálního stylování a struktury obsahu“
-5. **Klikněte** na zaškrtávací políčko (✓) pro commitování a odeslání změn
+2. **Zkontrolujte** všechny soubory, které jste vytvořili a upravili, v sekci „Changes“
+3. **Připravte** změny k commitu kliknutím na ikonu „+“ vedle každého souboru
+4. **Napište** výstižnou zprávu commitu, například:
+   - „Přidat kompletní webový životopis s responzivním designem“
+   - „Implementovat profesionální styly a strukturu obsahu“
+5. **Klikněte** na zaškrtávací značku (✓) pro vytvoření commitu a odeslání změn
 
-**Příklady efektivních zpráv ke commitu:**
-- „Přidání profesionálního obsahu životopisu a stylování“
-- „Implementace responzivního designu pro mobilní kompatibilitu“
-- „Aktualizace kontaktních informací a odkazů na projekty“
+**Příklady výstižných zpráv commitů:**
+- „Přidat profesionální obsah a styly životopisu“
+- „Implementovat responzivní design pro mobilní zařízení“
+- „Aktualizovat kontaktní údaje a odkazy na projekty“
 
-> 💡 **Profesionální tip**: Dobré zprávy ke commitům pomáhají sledovat vývoj vašeho projektu a ukazují smysl pro detail – vlastnosti, které zaměstnavatelé oceňují.
+> 💡 **Profesionální tip**: Dobré zprávy commitů pomáhají sledovat vývoj projektu a prokazují pozornost k detailům, kterou zaměstnavatelé oceňují.
 
-**Přístup k vaší publikované stránce:**
-Jakmile je commit hotový, můžete se vrátit do svého GitHub repozitáře pomocí hamburgerového menu (☰) v levém horním rohu. Vaše webová stránka životopisu je nyní verzovaná a připravena k nasazení nebo sdílení.
+**Přístup k publikovanému webu:**
+Po vytvoření commitu se můžete vrátit do svého repozitáře na GitHubu pomocí hamburgerové nabídky (☰) v levém horním rohu. Váš webový životopis je nyní pod správou verzí a připraven k nasazení nebo sdílení.
 
 ## Výsledky a další kroky
 
-**Gratulujeme! 🎉** Úspěšně jste vytvořili profesionální webovou stránku životopisu pomocí VSCode.dev. Váš projekt demonstruje:
-**Technické dovednosti:**
-- **Správa repozitáře**: Vytvoření a organizace kompletní struktury projektu
-- **Webový vývoj**: Vytvoření responzivní webové stránky pomocí moderního HTML5 a CSS3
-- **Verzování**: Implementace správného Git pracovního postupu s významnými commity
-- **Proficiency s nástroji**: Efektivní využití rozhraní VSCode.dev a systému rozšíření
+**Gratulujeme! 🎉** Úspěšně jste vytvořili profesionální webový životopis pomocí VSCode.dev. Váš projekt prokazuje:
+**Prokázané technické dovednosti:**
+- **Správa repozitáře**: Vytvoření a uspořádání kompletní struktury projektu
+- **Vývoj webu**: Vytvoření responzivního webu pomocí moderních HTML5 a CSS3
+- **Správa verzí**: Použití správného pracovního postupu v Gitu s výstižnými commity
+- **Znalost nástrojů**: Efektivní využití rozhraní a systému rozšíření VSCode.dev
 
-**Profesionální výsledky:**
-- **Online přítomnost**: Sdílené URL, které prezentuje vaše kvalifikace
-- **Moderní formát**: Interaktivní alternativa k tradičním PDF životopisům
-- **Demonstrované dovednosti**: Konkrétní důkaz vašich schopností v oblasti webového vývoje
-- **Snadné aktualizace**: Základ, který můžete neustále vylepšovat a přizpůsobovat
+**Dosažené profesní výsledky:**
+- **Online prezentace**: Sdílitelná adresa URL představující vaši kvalifikaci
+- **Moderní formát**: Interaktivní alternativa k tradičním životopisům v PDF
+- **Prokazatelné dovednosti**: Konkrétní důkaz vašich schopností ve vývoji webu
+- **Snadné aktualizace**: Základ, který můžete průběžně vylepšovat a přizpůsobovat
 
 ### Možnosti nasazení
 
-Aby byl váš životopis přístupný zaměstnavatelům, zvažte tyto možnosti hostování:
+Chcete-li svůj životopis zpřístupnit zaměstnavatelům, zvažte tyto možnosti hostování:
 
-**GitHub Pages (doporučeno):**
+**GitHub Pages (Doporučeno):**
 1. Přejděte do nastavení svého repozitáře na GitHubu
-2. Přejděte do sekce „Pages“
+2. Přejděte dolů do sekce „Pages“
 3. Vyberte „Deploy from a branch“ a zvolte „main“
-4. Vaše stránka bude dostupná na `https://your-username.github.io/my-resume`
+4. Váš web bude dostupný na adrese `https://your-username.github.io/my-resume`
 
 **Alternativní platformy:**
 - **Netlify**: Automatické nasazení s vlastními doménami
-- **Vercel**: Rychlé nasazení s moderními funkcemi hostování
-- **GitHub Codespaces**: Vývojové prostředí s vestavěným náhledem
+- **Vercel**: Rychlé nasazení s moderními hostingovými funkcemi
+- **GitHub Codespaces**: Vývojové prostředí s integrovaným náhledem
 
 ### Návrhy na vylepšení
 
-Pokračujte ve vývoji svých dovedností přidáním těchto funkcí:
+Pokračujte v rozvíjení svých dovedností přidáním těchto funkcí:
 
 **Technická vylepšení:**
 - **Interaktivita pomocí JavaScriptu**: Přidejte plynulé posouvání nebo interaktivní prvky
-- **Přepínač tmavého režimu**: Implementujte přepínání témat podle preferencí uživatele
-- **Kontaktní formulář**: Umožněte přímou komunikaci s potenciálními zaměstnavateli
-- **Optimalizace SEO**: Přidejte meta tagy a strukturovaná data pro lepší viditelnost ve vyhledávačích
+- **Přepínač tmavého režimu**: Implementujte přepínání motivu podle preference uživatele
+- **Kontaktní formulář**: Umožněte potenciálním zaměstnavatelům přímou komunikaci
+- **Optimalizace SEO**: Přidejte meta tagy a strukturovaná data pro lepší viditelnost ve vyhledávání
 
 **Vylepšení obsahu:**
-- **Portfolio projektů**: Odkazy na GitHub repozitáře a živé ukázky
+- **Portfolio projektů**: Přidejte odkazy na repozitáře GitHub a živé ukázky
 - **Vizualizace dovedností**: Vytvořte ukazatele pokroku nebo systémy hodnocení dovedností
-- **Sekce doporučení**: Zahrňte doporučení od kolegů nebo instruktorů
-- **Integrace blogu**: Přidejte sekci blogu pro prezentaci své vzdělávací cesty
+- **Sekce referencí**: Přidejte doporučení od kolegů nebo lektorů
+- **Integrace blogu**: Přidejte sekci blogu, která představí váš vzdělávací pokrok
 
-## Výzva GitHub Copilot Agent 🚀
+## Výzva pro agenta GitHub Copilot 🚀
 
-Použijte režim Agent k dokončení následující výzvy:
+Pomocí režimu Agent splňte následující výzvu:
 
-**Popis:** Vylepšete svou webovou stránku životopisu o pokročilé funkce, které demonstrují profesionální schopnosti webového vývoje a moderní designové principy.
+**Popis:** Vylepšete svůj webový životopis pokročilými funkcemi, které prokazují profesionální schopnosti ve vývoji webu a znalost moderních principů designu.
 
-**Zadání:** Na základě vaší stávající webové stránky životopisu implementujte tyto pokročilé funkce:
-1. Přidejte přepínač tmavého/světlého režimu s plynulými přechody
+**Zadání:** Na základě svého stávajícího webového životopisu implementujte tyto pokročilé funkce:
+1. Přidejte přepínač tmavého/světlého motivu s plynulými přechody
 2. Vytvořte interaktivní sekci dovedností s animovanými ukazateli pokroku
-3. Implementujte kontaktní formulář s validací formuláře
+3. Implementujte kontaktní formulář s ověřováním údajů
 4. Přidejte sekci portfolia projektů s efekty při najetí myší a modálními okny
-5. Zahrňte sekci blogu s alespoň 3 ukázkovými příspěvky o vaší vzdělávací cestě
-6. Optimalizujte pro SEO pomocí správných meta tagů, strukturovaných dat a výkonu
-7. Nasazení vylepšené stránky pomocí GitHub Pages nebo Netlify
-8. Dokumentujte všechny nové funkce ve svém README.md s screenshoty
+5. Přidejte sekci blogu s alespoň 3 ukázkovými příspěvky o svém vzdělávacím pokroku
+6. Optimalizujte web pro SEO pomocí správných meta tagů, strukturovaných dat a zlepšení výkonu
+7. Nasaďte vylepšený web pomocí GitHub Pages nebo Netlify
+8. Zdokumentujte všechny nové funkce v souboru README.md včetně snímků obrazovky
 
-Vaše vylep
-- **Přístupnost**: Naučte se pokyny WCAG pro inkluzivní webový design  
-- **Výkon**: Prozkoumejte nástroje jako Lighthouse pro optimalizaci  
-- **SEO**: Pochopte základy optimalizace pro vyhledávače  
+Váš vylepšený web by měl prokazovat zvládnutí moderních postupů vývoje webu, včetně responzivního designu, interaktivity pomocí JavaScriptu a profesionálních postupů nasazení.
 
-**Profesní rozvoj:**  
-- **Budování portfolia**: Vytvořte další projekty, které ukážou rozmanité dovednosti  
-- **Open Source**: Přispívejte do existujících projektů a získejte zkušenosti s týmovou spoluprací  
-- **Networking**: Sdílejte svůj webový životopis v komunitách vývojářů a získejte zpětnou vazbu  
-- **Nepřetržité vzdělávání**: Sledujte aktuální trendy a technologie v oblasti webového vývoje  
+## Rozšíření výzvy
+
+Jste připraveni posunout své dovednosti dál? Vyzkoušejte tyto pokročilé výzvy:
+
+**📱 Přepracování s prioritou mobilních zařízení:** Kompletně přepracujte web s přístupem mobile-first pomocí CSS Grid a Flexbox
+
+**🔍 Optimalizace SEO:** Implementujte komplexní SEO včetně meta tagů, strukturovaných dat a optimalizace výkonu
+
+**🌐 Podpora více jazyků:** Přidejte funkce internacionalizace pro podporu více jazyků
+
+**📊 Integrace analytiky:** Přidejte Google Analytics pro sledování zapojení návštěvníků a optimalizaci obsahu
+
+**🚀 Optimalizace výkonu:** Dosáhněte perfektního skóre Lighthouse ve všech kategoriích
+
+## Opakování a samostudium
+
+Rozšiřte své znalosti pomocí těchto zdrojů:
+
+**Pokročilé funkce VSCode.dev:**
+- [Dokumentace VSCode.dev](https://code.visualstudio.com/docs/editor/vscode-web?WT.mc_id=academic-0000-alfredodeza) - Kompletní průvodce úpravami ve webovém prostředí
+- [GitHub Codespaces](https://docs.github.com/en/codespaces) - Cloudová vývojová prostředí
+
+**Osvědčené postupy vývoje webu:**
+- **Responzivní design**: Prostudujte CSS Grid a Flexbox pro moderní rozvržení
+- **Přístupnost**: Seznamte se s pokyny WCAG pro inkluzivní webový design
+- **Výkon**: Prozkoumejte optimalizační nástroje, jako je Lighthouse
+- **SEO**: Pochopte základy optimalizace pro vyhledávače
+
+**Profesní rozvoj:**
+- **Budování portfolia**: Vytvářejte další projekty, které předvedou rozmanité dovednosti
+- **Open source**: Přispívejte do stávajících projektů a získejte zkušenosti se spoluprací
+- **Navazování kontaktů**: Sdílejte svůj webový životopis v komunitách vývojářů a získejte zpětnou vazbu
+- **Průběžné vzdělávání**: Sledujte aktuální trendy a technologie ve vývoji webu
 
 ---
 
-**Vaše další kroky:** Sdílejte svůj webový životopis s přáteli, rodinou nebo mentory a získejte zpětnou vazbu. Použijte jejich návrhy k iteraci a vylepšení svého designu. Pamatujte, tento projekt není jen životopis – je to ukázka vašeho růstu jako webového vývojáře!
+**Další kroky:** Podělte se o svůj webový životopis s přáteli, rodinou nebo mentory a požádejte je o zpětnou vazbu. Využijte jejich návrhy k postupnému vylepšování návrhu. Pamatujte, že tento projekt není jen životopis – je to ukázka vašeho růstu jako webového vývojáře!
 
 ---
 
-**Prohlášení**:  
-Tento dokument byl přeložen pomocí služby AI pro překlady [Co-op Translator](https://github.com/Azure/co-op-translator). I když se snažíme o přesnost, mějte prosím na paměti, že automatizované překlady mohou obsahovat chyby nebo nepřesnosti. Původní dokument v jeho původním jazyce by měl být považován za autoritativní zdroj. Pro důležité informace se doporučuje profesionální lidský překlad. Neodpovídáme za žádná nedorozumění nebo nesprávné interpretace vyplývající z použití tohoto překladu.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Prohlášení o omezení odpovědnosti**:
+Tento dokument byl přeložen pomocí AI překladatelské služby [Co-op Translator](https://github.com/Azure/co-op-translator). Přestože usilujeme o co největší přesnost, mějte prosím na paměti, že automatizované překlady mohou obsahovat chyby nebo nepřesnosti. Originální dokument v jeho mateřském jazyce by měl být považován za autoritativní zdroj. Pro kritické informace se doporučuje profesionální lidský překlad. Nejsme odpovědní za jakékoli nedorozumění nebo nesprávné interpretace vzniklé použitím tohoto překladu.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

@@ -1,41 +1,24 @@
-Toto je projekt [Next.js](https://nextjs.org) vytvořený pomocí [`create-next-app`](https://github.com/vercel/next.js/tree/canary/packages/create-next-app).
+# Hra pexeso
 
-## Začínáme
+Otáčejte vždy dvě karty najednou. Pokud se shodují, zůstanou odkryté; pokud ne, zapamatujte si, kde jste je viděli, a zkuste to znovu. Začněte s deskou 2 × 2 a potom vyzkoušejte větší mřížku se sudým počtem polí.
 
-Nejprve spusťte vývojový server:
+## Spuštění hry
+
+Nainstalujte [Node.js](https://nodejs.org/) 26. V kořenovém adresáři repozitáře:
 
 ```bash
+cd memory-game
+npm ci
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Otevřete [http://localhost:3000](http://localhost:3000) ve svém prohlížeči, abyste viděli výsledek.
+Otevřete `http://localhost:3000` (nebo adresu vypsanou v terminálu). Chcete-li vyzkoušet produkční verzi, zastavte vývojový server pomocí Ctrl+C, spusťte `npm run build` a potom `npm start`.
 
-Můžete začít upravovat stránku změnou souboru `app/page.js`. Stránka se automaticky aktualizuje při úpravě souboru.
-
-Tento projekt používá [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) k automatické optimalizaci a načítání [Geist](https://vercel.com/font), nové rodiny písem od Vercel.
-
-## Další informace
-
-Chcete-li se dozvědět více o Next.js, podívejte se na následující zdroje:
-
-- [Dokumentace Next.js](https://nextjs.org/docs) - zjistěte více o funkcích a API Next.js.
-- [Learn Next.js](https://nextjs.org/learn) - interaktivní tutoriál Next.js.
-
-Můžete si prohlédnout [GitHub repozitář Next.js](https://github.com/vercel/next.js) - vaše zpětná vazba a příspěvky jsou vítány!
-
-## Nasazení na Vercel
-
-Nejjednodušší způsob, jak nasadit svou aplikaci Next.js, je použít [platformu Vercel](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) od tvůrců Next.js.
-
-Podívejte se na naši [dokumentaci k nasazení Next.js](https://nextjs.org/docs/app/building-your-application/deploying) pro více podrobností.
+[Komponenta hry](../../../memory-game/components/MemoryGame.jsx) používá pole a obslužné funkce událostí představené v části [Základy JavaScriptu](../2-js-basics/README.md). Zkuste sledovat, co se stane s polem otočených karet po druhém kliknutí. [Průvodce testováním kurzu](../tests/README.md) vysvětluje, jak spouštět kontroly shod a opakovaného hraní.
 
 ---
 
-**Prohlášení**:  
-Tento dokument byl přeložen pomocí služby AI pro překlady [Co-op Translator](https://github.com/Azure/co-op-translator). I když se snažíme o přesnost, mějte prosím na paměti, že automatizované překlady mohou obsahovat chyby nebo nepřesnosti. Původní dokument v jeho původním jazyce by měl být považován za autoritativní zdroj. Pro důležité informace se doporučuje profesionální lidský překlad. Nenese odpovědnost za žádná nedorozumění nebo nesprávné interpretace vyplývající z použití tohoto překladu.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Prohlášení o omezení odpovědnosti**:
+Tento dokument byl přeložen pomocí AI překladatelské služby [Co-op Translator](https://github.com/Azure/co-op-translator). Přestože usilujeme o co největší přesnost, mějte prosím na paměti, že automatizované překlady mohou obsahovat chyby nebo nepřesnosti. Originální dokument v jeho mateřském jazyce by měl být považován za autoritativní zdroj. Pro kritické informace se doporučuje profesionální lidský překlad. Nejsme odpovědní za jakékoli nedorozumění nebo nesprávné interpretace vzniklé použitím tohoto překladu.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->
