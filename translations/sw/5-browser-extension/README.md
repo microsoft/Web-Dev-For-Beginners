@@ -1,32 +1,36 @@
-# Kujenga Kiendelezi cha Kivinjari
+# Kuunda kiendelezi cha kivinjari
 
-Kujenga viendelezi vya vivinjari ni njia ya kufurahisha na ya kuvutia ya kufikiria kuhusu utendaji wa programu zako huku ukijenga aina tofauti ya rasilimali ya wavuti. Moduli hii inajumuisha masomo kuhusu jinsi vivinjari vinavyofanya kazi, jinsi ya kupeleka kiendelezi cha kivinjari, jinsi ya kujenga fomu, kuita API, kutumia hifadhi ya ndani, na jinsi ya kupima utendaji wa tovuti yako na kuiboresha.
+Kuunda viendelezi vya kivinjari ni njia ya kufurahisha na ya kuvutia ya kufikiria kuhusu utendaji wa programu zako huku ukiunda aina tofauti ya rasilimali ya wavuti. Moduli hii inajumuisha masomo kuhusu jinsi vivinjari hufanya kazi na jinsi ya kusambaza kiendelezi cha kivinjari, jinsi ya kuunda fomu, kuita API na kutumia hifadhi ya ndani, na jinsi ya kupima utendaji wa tovuti yako na kuuboresha.
 
-Utajenga kiendelezi cha kivinjari kinachofanya kazi kwenye Edge, Chrome, na Firefox. Kiendelezi hiki, ambacho ni kama tovuti ndogo iliyoundwa kwa kazi maalum, huchunguza [C02 Signal API](https://www.co2signal.com) ili kupata matumizi ya umeme na kiwango cha kaboni kwa eneo fulani, na kurudisha ripoti kuhusu athari za kaboni za eneo hilo.
+Utaunda kiendelezi cha kivinjari  kinachofanya kazi kwenye Edge, Chrome na Firefox. Kiendelezi hiki, ambacho ni kama tovuti ndogo iliyoundwa kwa ajili ya kazi mahususi sana, hukagua [API ya Ukali wa Kaboni](https://carbon-intensity.github.io/api-definitions/) isiyolipishwa ili kupata ukali wa kaboni wa eneo na mchanganyiko wa uzalishaji wa umeme, kisha hutoa kipimo cha alama ya kaboni ya eneo hilo. API hii inaendeshwa na Great Britain's National Energy System Operator (NESO), haihitaji ufunguo wa API wala kujisajili, na inahusu maeneo ya Great Britain.
 
-Kiendelezi hiki kinaweza kuitwa na mtumiaji wakati wowote baada ya kuingiza API key na msimbo wa eneo kwenye fomu ili kubaini matumizi ya umeme ya eneo hilo na hivyo kutoa data inayoweza kuathiri maamuzi ya mtumiaji kuhusu matumizi ya umeme. Kwa mfano, inaweza kuwa bora kuchelewesha kutumia mashine ya kukausha nguo (shughuli yenye matumizi makubwa ya kaboni) wakati wa kipindi cha matumizi makubwa ya umeme katika eneo lako.
+Weka wilaya ya msimbo wa posta kama vile `SW1A` ili kuona makadirio ya hewa chafu yanayotokana na kuzalisha kilowati-saa moja ya umeme katika eneo hilo. Hiki si kipimo cha matumizi ya kaya yako. Ukiishi nje ya Great Britain, bado unaweza kufanya zoezi zima: linganisha `SW1A` na `RG41`. Vyote ni mifano ya umma; huhitaji kuweka anwani yako mwenyewe.
 
-### Mada
+## Mada
 
 1. [Kuhusu kivinjari](1-about-browsers/README.md)
 2. [Fomu na hifadhi ya ndani](2-forms-browsers-local-storage/README.md)
-3. [Kazi za nyuma na utendaji](3-background-tasks-and-performance/README.md)
+3. [Kazi za usuli na utendaji](3-background-tasks-and-performance/README.md)
 
-### Shukrani
+## Jaribu kiendelezi kilichokamilika
 
-![kiendelezi cha kivinjari cha kijani](../../../translated_images/sw/extension-screenshot.0e7f5bfa110e92e3.webp)
+![kiendelezi kilichokamilika kinachoonyesha data ya kaboni ya London (SW1A)](../../../translated_images/sw/2.1dae52ff08042246.webp)
+
+Fuata [mwongozo wa kiendelezi kilichokamilika](./solution/README.md) ili kukipakia kwenye kivinjari chako. Ili kuendesha ukaguzi wa kiotomatiki wa dirisha ibukizi, tengeneza toleo la kuanzia na suluhisho, kisha fuata [maelekezo ya usanidi wa majaribio](../tests/README.md) na uendeshe `npx playwright test specs/05-browser-extension.spec.ts` kutoka `tests/`.
 
 ## Shukrani
 
-Wazo la kichocheo hiki cha kaboni ya wavuti lilitolewa na Asim Hussain, kiongozi wa Microsoft wa timu ya Green Cloud Advocacy na mwandishi wa [Green Principles](https://principles.green/). Hapo awali lilikuwa [mradi wa tovuti](https://github.com/jlooper/green).
+Wazo la kichochezi hiki cha kaboni cha wavuti lilitolewa na Asim Hussain, kiongozi wa timu ya Green Cloud Advocacy ya Microsoft na mwandishi wa [Kanuni za Kijani](https://principles.green/). Hapo awali lilikuwa [mradi wa tovuti](https://github.com/jlooper/green).
 
 Muundo wa kiendelezi cha kivinjari uliathiriwa na [kiendelezi cha COVID cha Adebola Adeniran](https://github.com/onedebos/covtension).
 
-Wazo la mfumo wa ikoni ya 'nukta' lilipendekezwa na muundo wa ikoni wa [Energy Lollipop](https://energylollipop.com/) kiendelezi cha kivinjari kwa uzalishaji wa California.
+Dhana ya mfumo wa aikoni ya 'nukta' ilipendekezwa kutokana na muundo wa aikoni wa kiendelezi cha kivinjari cha [Energy Lollipop](https://energylollipop.com/) kinachohusu hewa chafu ya California.
 
 Masomo haya yaliandikwa kwa ♥️ na [Jen Looper](https://www.twitter.com/jenlooper)
 
 ---
 
-**Kanusho**:  
-Hati hii imetafsiriwa kwa kutumia huduma ya tafsiri ya AI [Co-op Translator](https://github.com/Azure/co-op-translator). Ingawa tunajitahidi kuhakikisha usahihi, tafadhali fahamu kuwa tafsiri za kiotomatiki zinaweza kuwa na makosa au kutokuwa sahihi. Hati ya asili katika lugha yake ya awali inapaswa kuzingatiwa kama chanzo cha mamlaka. Kwa taarifa muhimu, tafsiri ya kitaalamu ya binadamu inapendekezwa. Hatutawajibika kwa kutoelewana au tafsiri zisizo sahihi zinazotokana na matumizi ya tafsiri hii.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Kionyozo**:
+Hati hii imetafsiriwa kwa kutumia huduma ya tafsiri ya AI [Co-op Translator](https://github.com/Azure/co-op-translator). Ingawa tunajitahidi kupata usahihi, tafadhali fahamu kwamba tafsiri za kiotomatiki zinaweza kuwa na makosa au upungufu wa usahihi. Hati ya asili katika lugha yake halisi inapaswa kuchukuliwa kama chanzo cha mamlaka. Kwa taarifa muhimu, tafsiri ya kitaalamu inayofanywa na binadamu inapendekezwa. Hatutojibu kwa kuelewa vibaya au tafsiri potofu zinazotokea kutokana na matumizi ya tafsiri hii.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

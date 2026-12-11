@@ -1,153 +1,156 @@
-# Űrjáték készítése 3. rész: Mozgás hozzáadása
+# Űrjáték készítése, 3. rész: mozgás hozzáadása
 
 ```mermaid
 journey
-    title A játékanimációs utad
-    section Mozgás alapjai
-      Ismerd meg a mozgás elveit: 3: Student
-      Tanuld meg a koordináták frissítését: 4: Student
-      Valósítsd meg az alapvető mozgást: 4: Student
-    section Játékos irányítás
-      Kezeld a billentyűzetes eseményeket: 4: Student
-      Előzd meg az alapértelmezett viselkedést: 5: Student
-      Hozz létre reszponzív irányítást: 5: Student
-    section Játékrendszerek
-      Építs játékmenet ciklust: 5: Student
-      Kezeld az objektum életciklusát: 5: Student
-      Valósítsd meg a pub/sub mintát: 5: Student
+    title Your Game Animation Journey
+    section Movement Basics
+      Understand motion principles: 3: Student
+      Learn coordinate updates: 4: Student
+      Implement basic movement: 4: Student
+    section Player Controls
+      Handle keyboard events: 4: Student
+      Prevent default behaviors: 5: Student
+      Create responsive controls: 5: Student
+    section Game Systems
+      Build game loop: 5: Student
+      Manage object lifecycle: 5: Student
+      Implement pub/sub pattern: 5: Student
 ```
-Gondolj a kedvenc játékodra – ami lenyűgözővé teszi, az nem csupán a szép grafikák, hanem az, ahogyan minden mozog és reagál a műveleteidre. Jelenleg az űrjátékod olyan, mint egy gyönyörű festmény, de most hozzáadunk egy mozgást, ami életre kelti.
 
-Amikor a NASA mérnökei programozták az Apollo küldetések irányító számítógépét, hasonló kihívással szembesültek: hogyan lehet úgy reagáltatni az űrhajót a pilóta parancsaira, hogy közben automatikusan javítsa az útvonalat? A mai leckében tanult elvek visszhangozzák ezeket a koncepciókat – a játékos által vezérelt mozgás kezelése az automatikus rendszer viselkedéssel együtt.
+Gondolj a kedvenc játékaidra – nem csupán a szép grafika teszi őket magával ragadóvá, hanem az is, ahogyan minden mozog, és reagál a cselekedeteidre. Az űrjátékod most még olyan, mint egy gyönyörű festmény, de hamarosan mozgást adunk hozzá, amitől életre kel.
 
-Ebben a leckében megtanulod, hogyan csússzanak az űrhajók a képernyőn, hogyan reagáljanak a játékos parancsaira, és hogyan hozz létre sima mozgásmintákat. Mindezt kezelhető fogalmakra bontjuk, amelyek természetes módon épülnek egymásra.
+Amikor a NASA mérnökei az Apollo-küldetések irányítógépét programozták, hasonló kihívással szembesültek: hogyan érhetik el, hogy egy űrhajó reagáljon a pilóta utasításaira, miközben automatikusan korrigálja a pályáját? A ma megismert alapelvek visszaköszönnek ezekben a fogalmakban – a játékos által irányított mozgás kezelése mellett az automatikus rendszerviselkedések megvalósításában is.
 
-A végére a játékosok a hős hajóval repülnek a képernyőn, miközben ellenséges hajók járőröznek felette. Ami még fontosabb: megérted a játékmozgás rendszerek alapelveit.
+Ebben a leckében megtanulod, hogyan siklanak át az űrhajók a képernyőn, hogyan reagálnak a játékos utasításaira, és hogyan hozhatsz létre egyenletes mozgásmintákat. Mindent könnyen kezelhető fogalmakra bontunk, amelyek természetesen épülnek egymásra.
+
+A lecke végére a játékosok a képernyőn repülhetnek majd a hős űrhajójukkal, miközben ellenséges hajók járőröznek felettük. Ennél is fontosabb, hogy megérted a játékmenet mozgásrendszereinek alapelveit.
 
 ```mermaid
 mindmap
-  root((Játék Animáció))
+  root((Game Animation))
     Movement Types
-      Játékos Által Irányított
-      Automatikus Mozgás
-      Fizikán Alapuló
-      Szkriptelt Útvonalak
+      Player Controlled
+      Automatic Motion
+      Physics Based
+      Scripted Paths
     Event Handling
-      Billentyűzet Bemenet
-      Egér Események
-      Érintésvezérlés
-      Alapértelmezett Megelőzés
+      Keyboard Input
+      Mouse Events
+      Touch Controls
+      Default Prevention
     Game Loop
-      Logika Frissítése
-      Kép Kirajzolása
-      Vászon Törlése
-      Képkocka Sebesség Szabályozás
+      Update Logic
+      Render Frame
+      Clear Canvas
+      Frame Rate Control
     Object Management
-      Pozíció Frissítések
-      Ütközés Észlelés
-      Életciklus Kezelés
-      Állapot Követés
+      Position Updates
+      Collision Detection
+      Lifecycle Management
+      State Tracking
     Communication
-      Pub/Sub Minta
-      Esemény Kibocsátók
-      Üzenet Átadás
-      Laza Csatolás
+      Pub/Sub Pattern
+      Event Emitters
+      Message Passing
+      Loose Coupling
 ```
-## Előadás előtti kvíz
 
-[Előadás előtti kvíz](https://ff-quizzes.netlify.app/web/quiz/33)
+## Lecke előtti kvíz
 
-## A játékmozgás megértése
+[Lecke előtti kvíz](https://ff-quizzes.netlify.app/web/quiz/33)
 
-A játékok akkor kelnek életre, amikor a dolgok mozogni kezdenek, és alapvetően két módon történik ez:
+## A játékbeli mozgás megértése
 
-- **Játékos által vezérelt mozgás**: Amikor lenyomsz egy gombot vagy kattintasz az egérrel, valami mozog. Ez a közvetlen kapcsolat közted és a játékvilág között.
-- **Automatikus mozgás**: Amikor maga a játék dönt a mozgásról – például azok az ellenséges hajók, amelyek járőröznek a képernyőn akkor is, ha semmit nem csinálsz.
+A játékok akkor kelnek életre, amikor a dolgok mozogni kezdenek, ennek pedig alapvetően két módja van:
 
-Az objektumok mozgatása a képernyőn egyszerűbb, mint gondolnád. Emlékszel arra az x és y koordinátára matekóráról? Pontosan azzal dolgozunk itt. Amikor Galileo 1610-ben a Jupiter holdjait figyelte, valójában ugyanezt tette – időbeli pozíciókat rajzolt, hogy megértse a mozgásmintákat.
+- **A játékos által irányított mozgás**: Amikor megnyomsz egy billentyűt vagy kattintasz az egérrel, valami megmozdul. Ez a közvetlen kapcsolat közted és a játékvilág között.
+- **Automatikus mozgás**: Amikor maga a játék mozgat dolgokat – például az ellenséges hajókat, amelyeknek akkor is járőrözniük kell a képernyőn, ha te éppen semmit sem csinálsz.
 
-Dolgozni a képernyőn mozgó dolgokkal olyan, mint egy flipbook animációt készíteni – három egyszerű lépést kell követni:
+A képernyőn megjelenő objektumok mozgatása egyszerűbb, mint gondolnád. Emlékszel az x és y koordinátákra a matekóráról? Pontosan ezekkel dolgozunk. Amikor Galilei 1610-ben megfigyelte a Jupiter holdjait, lényegében ugyanezt csinálta – az idő függvényében rögzítette a pozíciókat, hogy megértse a mozgásmintákat.
+
+A képernyőn látható objektumok mozgatása olyan, mint egy lapozható animáció készítése – három egyszerű lépést kell követned:
 
 ```mermaid
 flowchart LR
-    A["Kép N"] --> B["Pozíciók frissítése"]
-    B --> C["Vászon törlése"]
-    C --> D["Objektumok rajzolása"]
-    D --> E["Kép N+1"]
-    E --> F{Folytatódik?}
-    F -->|Igen| B
-    F -->|Nem| G["Játék vége"]
+    A["Frame N"] --> B["Update Positions"]
+    B --> C["Clear Canvas"]
+    C --> D["Draw Objects"]
+    D --> E["Frame N+1"]
+    E --> F{Continue?}
+    F -->|Yes| B
+    F -->|No| G["Game Over"]
     
-    subgraph "Animációs ciklus"
-        H["1. Új pozíciók kiszámítása"]
-        I["2. Előző kép eltüntetése"]
-        J["3. Új kép kirajzolása"]
+    subgraph "Animation Cycle"
+        H["1. Calculate new positions"]
+        I["2. Erase previous frame"]
+        J["3. Render new frame"]
     end
     
     style B fill:#e1f5fe
     style C fill:#ffebee
     style D fill:#e8f5e8
 ```
-1. **Pozíció frissítése** – Változtasd meg, hol legyen az objektum (például mozgasd 5 pixellel jobbra)
-2. **Régi képkocka eltüntetése** – Töröld a képernyőt, hogy ne láss szellemszerű nyomokat
-3. **Új képkocka kirajzolása** – Tegyél az objektumot az új helyére
 
-Ha ezt elég gyorsan csinálod, hopp, kész is a sima mozgás, amely természetes érzést ad a játékosoknak.
+1. **Frissítsd a pozíciót** – Változtasd meg, hogy hol legyen az objektum (például mozgasd 5 képponttal jobbra)
+2. **Töröld a régi képkockát** – Töröld a képernyőt, hogy ne maradjanak mindenütt szellemképszerű nyomok
+3. **Rajzold meg az új képkockát** – Helyezd az objektumot az új pozíciójába
 
-Így nézhet ez ki kódban:
+Ha ezt elég gyorsan csinálod, máris! olyan egyenletes mozgást kapsz, amely természetesnek hat a játékosok számára.
+
+Így nézhet ki mindez kódban:
 
 ```javascript
-// Állítsd be a hős helyét
+// Set the hero's location
 hero.x += 5;
-// Tisztítsd meg a téglalapot, amely a hőst tartalmazza
+// Clear the rectangle that hosts the hero
 ctx.clearRect(0, 0, canvas.width, canvas.height);
-// Rajzold újra a játék hátterét és a hőst
+// Redraw the game background and hero
 ctx.fillRect(0, 0, canvas.width, canvas.height);
 ctx.fillStyle = "black";
 ctx.drawImage(heroImg, hero.x, hero.y);
 ```
 
-**Mit csinál ez a kód:**
-- **Frissíti** a hős x-koordinátáját 5 pixellel, hogy vízszintesen mozogjon
-- **Kitörli** a teljes vászon területét, hogy eltávolítsa az előző képkockát
-- **Kitölti** a vásznat fekete háttérrel
-- **Újrarajzolja** a hős képet az új pozícióban
+**Ezt csinálja a kód:**
+- **Növeli** a hős x-koordinátáját 5 képponttal, így vízszintesen mozgatja
+- **Törli** a teljes vásznat, eltávolítva az előző képkockát
+- **Kitölti** a vásznat fekete háttérszínnel
+- **Újrarajzolja** a hős képét az új pozíciójában
 
-✅ Tudsz mondani egy okot, hogy miért okozhat a hős sok képkocka per másodperc alatti újrarajzolása teljesítménybeli problémákat? Olvass erről az [alternatívákról](https://developer.mozilla.org/en-US/docs/Web/API/Canvas_API/Tutorial/Optimizing_canvas).
+✅ Eszedbe jut valamilyen ok, amiért a hős másodpercenként sokszori újrarajzolása teljesítménybeli költségekkel járhat? Olvass az alábbiakról: [a minta alternatívái](https://developer.mozilla.org/en-US/docs/Web/API/Canvas_API/Tutorial/Optimizing_canvas).
 
-## Billentyűzet események kezelése
+## Billentyűzetesemények kezelése
 
-Itt kapcsoljuk össze a játékos bemenetét a játék eseményeivel. Amikor valaki megnyomja a szóköz billentyűt lézer lövéséhez, vagy lenyom egy nyílbillentyűt, hogy kikerüljön egy aszteroidát, a játékodnak érzékelnie kell és reagálnia kell erre a bemenetre.
+Itt kapcsoljuk össze a játékos bemenetét a játékmenettel. Amikor valaki megnyomja a szóközt egy lézer kilövéséhez, vagy lenyom egy nyílbillentyűt, hogy kitérjen egy aszteroida elől, a játéknak észlelnie kell a bemenetet, és reagálnia kell rá.
 
-A billentyűzet események az ablak szintjén történnek, ami azt jelenti, hogy a böngésző teljes ablaka figyel a billentyűleütésekre. Az egérkattintások ezzel szemben konkrét elemekhez köthetők (például gombokra kattintás). A mi űrjátékunkban a billentyűzet vezérlésre koncentrálunk, mert ez adja a játékosoknak az igazi arcade érzést.
+A billentyűzetesemények ablak szinten történnek, vagyis a teljes böngészőablak figyeli ezeket a billentyűleütéseket. Az egérkattintások ezzel szemben konkrét elemekhez köthetők, (például egy gombra kattintáshoz). Az űrjátékunkban a billentyűzetes vezérlésre összpontosítunk, mert ez adja meg a klasszikus játéktermi hangulatot.
 
-Ez emlékeztet arra, ahogy a 1800-as évek távírókezelői a Morse kódot értelmes üzenetekké kellett átalakítsák – mi is valami hasonlót csinálunk, a billentyűleütéseket játék parancsokká fordítjuk.
+Ez arra emlékeztet, ahogyan az 1800-as évek távírászainak a Morse-kódos bemenetet kellett értelmes üzenetekké alakítaniuk – mi is valami hasonlót csinálunk: a billentyűleütéseket játékbeli utasításokká alakítjuk.
 
-Egy esemény kezeléséhez használd az ablak `addEventListener()` metódusát, és add meg neki a két bemeneti paramétert. Az első paraméter az esemény neve, például `keyup`. A második a funkció, amelyet az esemény bekövetkeztekor kell végrehajtani.
+Egy esemény kezeléséhez a window `addEventListener()` metódusát kell használnod, és két bemeneti paramétert kell megadnod neki. Az első paraméter az esemény neve, például `keyup`. A második paraméter az a függvény, amelyet az esemény bekövetkezésekor meg kell hívni.
 
 Íme egy példa:
 
 ```javascript
 window.addEventListener('keyup', (evt) => {
-  // evt.key = a billentyű sztring reprezentációja
+  // evt.key = string representation of the key
   if (evt.key === 'ArrowUp') {
-    // csinálj valamit
+    // do something
   }
 });
 ```
 
-**Mit csinál itt a kód:**
-- **Figyel** a billentyűzet eseményekre az egész ablakon
-- **Elkapja** az esemény objektumot, amely tudatja, hogy melyik gombot nyomták meg
-- **Ellenőrzi**, hogy a megnyomott gomb egyezik-e egy specifikus billentyűvel (ebben az esetben a fel nyíl)
-- **Futtat** kódot, ha a feltétel teljesül
+**Nézzük meg, mi történik itt:**
+- **Figyeli** a teljes ablakon a billentyűzeteseményeket
+- **Rögzíti** az eseményobjektumot, amely információt tartalmaz arról, melyik billentyűt nyomták meg
+- **Ellenőrzi** hogy a lenyomott billentyű megfelel-e egy adott billentyűnek (ebben az esetben a felfelé nyílnak)
+- **Végrehajtja** a kódot, ha a feltétel teljesül
 
-A billentyű eseményeknél két tulajdonságot használhatsz, hogy kiderítsd, melyik gomb lett lenyomva:
+A billentyűeseményeknél az eseménynek két olyan tulajdonsága van, amellyel megállapíthatod, melyik billentyűt nyomták meg:
 
-- `key` – ez a gomb sztring reprezentációja, például `'ArrowUp'`
-- `keyCode` – ez egy numerikus reprezentáció, például `37`, ami az `ArrowLeft`-hez tartozik
+- `key` - ez a lenyomott billentyű szöveges megjelenítése, például `'ArrowUp'`
+- `keyCode` - ez egy számmal jelzi a lenyomott billentyűt, például `37`, ennek felel meg: `ArrowLeft`
 
-✅ A billentyű események kezelése hasznos a játékfejlesztésen kívül is. Milyen más felhasználási módját tudod elképzelni ennek a technikának?
+✅ A billentyűesemények kezelése a játékfejlesztésen kívül is hasznos. Milyen más felhasználási módjai jutnak eszedbe ennek a technikának?
 
 ```mermaid
 sequenceDiagram
@@ -157,21 +160,22 @@ sequenceDiagram
     participant GameLogic
     participant Hero
     
-    User->>Browser: Megnyomja a Fel nyíl billentyűt
-    Browser->>EventSystem: keydown esemény
+    User->>Browser: Presses ArrowUp key
+    Browser->>EventSystem: keydown event
     EventSystem->>EventSystem: preventDefault()
     EventSystem->>GameLogic: emit('KEY_EVENT_UP')
     GameLogic->>Hero: hero.y -= 5
-    Hero->>Hero: Pozíció frissítése
+    Hero->>Hero: Update position
     
-    Note over Browser,GameLogic: Az eseményfolyam megakadályozza a böngésző alapértelmezett műveleteit
-    Note over GameLogic,Hero: A pub/sub minta lehetővé teszi a tiszta kommunikációt
+    Note over Browser,GameLogic: Event flow prevents browser defaults
+    Note over GameLogic,Hero: Pub/sub pattern enables clean communication
 ```
-### Különleges gombok: egy figyelmeztetés!
 
-Néhány billentyűnek beépített böngésző viselkedése van, ami zavarhatja a játékod. A nyílbillentyűk görgetik az oldalt, a szóköz pedig legörget lefelé – ezek a viselkedések nem kellenek, mikor valaki az űrhajóját irányítja.
+### Speciális billentyűk: egy fontos tudnivaló!
 
-Megakadályozhatjuk ezeket az alapértelmezett működéseket, és inkább a játék kezelje a bemenetet. Ez hasonló ahhoz, ahogy a korai programozók felülírták a rendszer megszakításokat, hogy egyedi viselkedést hozzanak létre – mi ezt böngésző szinten tesszük. Így:
+Egyes billentyűkhöz olyan böngészőműveletek tartoznak, amelyek zavarhatják a játékot. A nyílbillentyűk görgetik az oldalt, a szóköz pedig lefelé ugrik – ezeket a műveleteket nem szeretnéd, ha valaki éppen az űrhajóját próbálja irányítani.
+
+Megakadályozhatjuk ezeket az alapértelmezett műveleteket, és hagyhatjuk, hogy helyettük a játékunk kezelje a bemenetet. Ez hasonlít ahhoz, ahogyan a korai számítógépes programozóknak felül kellett bírálniuk a rendszermegszakításokat egyéni működés létrehozásához – mi csak a böngésző szintjén tesszük ezt. Így csináld:
 
 ```javascript
 const onKeyDown = function (e) {
@@ -180,83 +184,83 @@ const onKeyDown = function (e) {
     case 37:
     case 39:
     case 38:
-    case 40: // Nyíl billentyűk
+    case 40: // Arrow keys
     case 32:
       e.preventDefault();
-      break; // Szóköz
+      break; // Space
     default:
-      break; // ne blokkolja a többi billentyűt
+      break; // do not block other keys
   }
 };
 
 window.addEventListener('keydown', onKeyDown);
 ```
 
-**Mit csinál ez a tiltó kód:**
-- **Ellenőrzi** a specifikus billentyű kódokat, amelyek nem kívánt böngésző viselkedést okozhatnak
-- **Megakadályozza** az alapértelmezett böngésző műveleteket a nyílbillentyűkre és a szóközre
-- **Engedi** más gombok normál működését
-- **Használja** az `e.preventDefault()`-ot a böngésző beépített viselkedésének megállítására
+**A megelőző kód megértése:**
+- **Ellenőrzi** azokat a konkrét billentyűkódokat, amelyek nem kívánt böngészőműveleteket okozhatnak
+- **Megakadályozza** a nyílbillentyűk és a szóköz alapértelmezett böngészőműveletét
+- **Engedélyezi** a többi billentyű normál működését
+- **Használja** `e.preventDefault()` a böngésző beépített működésének leállítására
 
-### 🔄 **Pedagógiai ellenőrzés**
-**Eseménykezelés megértése**: Mielőtt az automatikus mozgásra lépnénk, győződj meg róla, hogy tudsz:
-- ✅ Magyarázatot adni a `keydown` és `keyup` események közti különbségre
-- ✅ Megérteni, miért akadályozzuk meg az alapértelmezett böngésző viselkedést
-- ✅ Leírni, hogyan kapcsolódnak az eseményfigyelők a felhasználói bemenethez és a játéklogikához
-- ✅ Meghatározni, mely gombok zavarhatják a játék vezérlést
+### 🔄 **Pedagógiai ellenőrzőpont**
+**Az eseménykezelés megértése**: Mielőtt továbblépsz az automatikus mozgásra, győződj meg arról, hogy képes vagy:
+- ✅ Elmagyarázni a különbséget a `keydown` és a `keyup` események között
+- ✅ Megérteni, miért akadályozzuk meg a böngésző alapértelmezett műveleteit
+- ✅ Elmondani, hogyan kapcsolják össze az eseményfigyelők a felhasználói bemenetet a játékmenet logikájával
+- ✅ Felismerni, mely billentyűk zavarhatják a játék irányítását
 
-**Gyors önteszt**: Mi történne, ha nem akadályoznád meg az alapértelmezett működést a nyílbillentyűknél?
-*Válasz: A böngésző legörgetné az oldalt, ami zavarja a játék mozgását*
+**Gyors önellenőrzés**: Mi történne, ha nem akadályoznád meg a nyílbillentyűk alapértelmezett működését?
+*Válasz: A böngésző görgetné az oldalt, ami zavarná a játékbeli mozgást*
 
-**Eseményrendszer architektúra**: Most már érted:
-- **Ablak-szintű figyelés**: események elkapása böngésző szinten
-- **Esemény objektum tulajdonságok**: `key` sztringek és `keyCode` számok
-- **Alapértelmezett megakadályozás**: nem kívánt böngésző viselkedések leállítása
-- **Feltételes logika**: reakció adott billentyűkombinációkra
+**Az eseményrendszer felépítése**: Most már érted a következőket:
+- **Figyelés ablak szinten**: Események rögzítése a böngésző szintjén
+- **Az eseményobjektum tulajdonságai**: `key` szöveges értékek kontra `keyCode` számok
+- **Az alapértelmezett működés megakadályozása**: A nem kívánt böngészőműveletek leállítása
+- **Feltételes logika**: Reagálás meghatározott billentyűkombinációkra
 
-## Játék által vezérelt mozgás
+## A játék által vezérelt mozgás
 
-Most beszéljünk azokról az objektumokról, amelyek a játékos bemenete nélkül mozognak. Gondolj az ellenséges hajókra, amelyek a képernyőn átperegnek, a repülő golyókra, vagy a háttérben sodródó felhőkre. Ez az autonóm mozgás élettel tölti meg a játékvilágot akkor is, amikor senki nem vezérel.
+Most beszéljünk azokról az objektumokról, amelyek a játékos közreműködése nélkül mozognak. Gondolj a képernyőn átsuhanó ellenséges hajókra, az egyenes vonalban repülő lövedékekre vagy a háttérben sodródó felhőkre. Ez az önálló mozgás akkor is élettel tölti meg a játékvilágot, amikor senki sem nyúl az irányításhoz.
 
-JavaScript beépített időzítőit használjuk, hogy rendszeresen frissítsük a pozíciókat. Ez hasonló ahhoz, ahogy a ingaórák működnek – egy rendszeres mechanizmus, amely állandó, időzített műveleteket vált ki. Íme, milyen egyszerű lehet:
+A JavaScript beépített időzítőit használjuk a pozíciók rendszeres időközönkénti frissítésére. Ez hasonlít az ingaórák működéséhez – egy szabályos mechanizmus következetesen, meghatározott időközönként indít műveleteket. Ilyen egyszerű is lehet:
 
 ```javascript
 const id = setInterval(() => {
-  // Mozgasd az ellenséget az y tengely mentén
+  // Move the enemy on the y axis
   enemy.y += 10;
 }, 100);
 ```
 
-**Mit csinál ez a mozgás kód:**
-- **Létrehoz** egy időzítőt, amely 100 milliszekundumonként fut
-- **Frissíti** az ellenség y-koordinátáját minden alkalommal 10 pixellel
-- **Tárolja** az intervallum azonosítót, hogy később szükség esetén megállíthassuk
-- **Mozgatja** az ellenséget automatikusan lefelé a képernyőn
+**Ezt csinálja ez a mozgáskód:**
+- **Létrehoz** egy időzítőt, amely 100 ezredmásodpercenként fut
+- **Frissíti** az ellenség y-koordinátáját minden alkalommal 10 képponttal
+- **Eltárolja** az időköz azonosítóját, hogy később szükség esetén leállíthassuk
+- **Lefelé mozgatja** automatikusan az ellenséget a képernyőn
 
-## A játék ciklus
+## A játékciklus
 
-Ez az a koncepció, ami mindent összeköt – a játék ciklus. Ha a játék egy film lenne, akkor a játék ciklus lenne a filmvetítő, amely képkockánként gyorsan vetít, így minden simán mozog.
+Íme az a fogalom, amely mindent összeköt – a játékciklus. Ha a játékod film lenne, a játékciklus lenne a filmvetítő: olyan gyorsan mutatná egymás után a képkockákat, hogy minden egyenletes mozgásnak tűnne.
 
-Minden játéknak van egy ilyen ciklusa a háttérben. Ez egy olyan függvény, amely frissíti az összes játékelem állapotát, újrarajzolja a képernyőt, és folyton ismétli ezt a folyamatot. Ez tartja nyilván a hőst, az összes ellenséget, a lézerek repülését – az egész játék állapotát.
+Minden játékban fut egy ilyen ciklus a háttérben. Ez egy függvény, amely frissíti az összes játékobjektumot, újrarajzolja a képernyőt, majd folyamatosan ismétli ezt a folyamatot. Nyomon követi a hősödet, az összes ellenséget, a levegőben repülő lézereket – a teljes játékállapotot.
 
-Ez a koncepció emlékeztet arra, ahogyan a korai film animátorok, mint Walt Disney, képkockánként rajzolták újra a karaktereket, hogy mozgás illúzióját keltsék. Mi ugyanezt tesszük, csak kód formájában, nem ceruzával.
+Ez a fogalom arra emlékeztet, ahogyan a korai animációsfilm-készítőknek, például Walt Disneynek képkockáról képkockára újra kellett rajzolniuk a szereplőket, hogy megteremtsék a mozgás illúzióját. Mi is ugyanezt csináljuk, csak ceruza helyett kóddal.
 
-Így nézhet ki egy tipikus játék ciklus kód:
+Így nézhet ki általában egy játékciklus kódban:
 
 ```mermaid
 flowchart TD
-    A["Játékhurok Indítása"] --> B["Vászon Törlése"]
-    B --> C["Háttér Kitöltése"]
-    C --> D["Játéktárgyak Frissítése"]
-    D --> E["Hős Kirajzolása"]
-    E --> F["Ellenségek Kirajzolása"]
-    F --> G["Felhasználói Felület Elemeinek Kirajzolása"]
-    G --> H["Várakozás a Következő Képkockára"]
-    H --> I{Fut a Játék?}
-    I -->|Igen| B
-    I -->|Nem| J["Játék Befejezése"]
+    A["Start Game Loop"] --> B["Clear Canvas"]
+    B --> C["Fill Background"]
+    C --> D["Update Game Objects"]
+    D --> E["Draw Hero"]
+    E --> F["Draw Enemies"]
+    F --> G["Draw UI Elements"]
+    G --> H["Wait for Next Frame"]
+    H --> I{Game Running?}
+    I -->|Yes| B
+    I -->|No| J["End Game"]
     
-    subgraph "Képkocka Sebesség Szabályozás"
+    subgraph "Frame Rate Control"
         K["60 FPS = 16.67ms"]
         L["30 FPS = 33.33ms"]
         M["10 FPS = 100ms"]
@@ -267,6 +271,7 @@ flowchart TD
     style E fill:#e8f5e8
     style F fill:#e8f5e8
 ```
+
 ```javascript
 const gameLoopId = setInterval(() => {
   function gameLoop() {
@@ -281,28 +286,28 @@ const gameLoopId = setInterval(() => {
 }, 200);
 ```
 
-**A játék ciklus szerkezetének megértése:**
-- **Kitörli** a teljes vásznat a korábbi képkocka eltávolításához
-- **Kitölti** a hátteret egyszínű színnel
-- **Kirajzolja** az összes játékobjektumot a jelenlegi helyükön
-- **Ismétli** ezt a folyamatot 200 milliszekundumonként, hogy sima animációt hozzon létre
-- **Kezeli** a képkocka sebességet az időzítővel
+**A játékciklus felépítésének megértése:**
+- **Törli** a teljes vásznat, eltávolítva az előző képkockát
+- **Kitölti** a hátteret egyszínűre
+- **Kirajzolja** az összes játékobjektumot a pillanatnyi pozíciójában
+- **Megismétli** a folyamatot 200 ezredmásodpercenként, egyenletes animációt létrehozva
+- **Szabályozza** a képkockasebességet az időközök vezérlésével
 
-## Az Űrjáték folytatása
+## Az űrjáték folytatása
 
-Most mozgást adunk a korábban létrehozott statikus jelenethez. Átalakítjuk képernyőképből interaktív élményt. Lépésről lépésre haladunk, hogy minden elem természetesen épüljön a másikra.
+Most mozgást adunk a korábban elkészített statikus jelenethez. Képernyőképből interaktív élményt alakítunk ki. Lépésről lépésre haladunk, hogy minden új rész az előzőre épüljön.
 
-Vedd elő a kódot a korábbi leckéből (vagy kezd az elejéről a [Part II- starter](../../../../6-space-game/3-moving-elements-around/your-work) mappában, ha friss kezdésre van szükséged).
+Szerezd be a kódot ott, ahol az előző leckében abbahagytuk (vagy kezdésként használd az előző lecke kódját tartalmazó [Part II- starter](../../../../6-space-game/3-moving-elements-around/your-work) mappát, ha tiszta lappal szeretnél indulni).
 
-**Amit ma építünk:**
-- **Hős vezérlés**: Nyilakkal irányítod az űrhajódat a képernyőn
-- **Ellenséges mozgás**: Az idegen hajók megkezdik támadásukat
+**Ezt fogjuk ma elkészíteni:**
+- **A hős irányítása**: A nyílbillentyűkkel irányíthatod az űrhajódat a képernyőn
+- **Az ellenség mozgása**: Az idegen hajók megkezdik az előrenyomulást
 
-Kezdjük el megvalósítani ezeket a funkciókat.
+Kezdjük is el megvalósítani ezeket a funkciókat.
 
-## Ajánlott lépések
+## Javasolt lépések
 
-Keresd meg a fájlokat, amelyeket a `your-work` alkönyvtárban létrehoztak. Ezek a következők:
+Keresd meg az előkészített fájlokat a `your-work` almappában. A következőket kell tartalmaznia:
 
 ```bash
 -| assets
@@ -313,27 +318,27 @@ Keresd meg a fájlokat, amelyeket a `your-work` alkönyvtárban létrehoztak. Ez
 -| package.json
 ```
 
-A projektedet a `your-work` könyvtárban indítod ezzel a parancssal:
+A projektet a `your-work` mappában indíthatod el a következő beírásával:
 
 ```bash
 cd your-work
 npm start
 ```
 
-**Mit csinál ez a parancs:**
-- **Átlép** a projekt könyvtáradba
-- **Elindít** egy HTTP szervert az `http://localhost:5000` címen
-- **Kiszolgálja** a játék fájlokat, hogy böngészőben tesztelhesd őket
+**Mit csinál ez a parancs?:**
+- **A projektkönyvtárba** lép
+- **Elindít** egy HTTP-kiszolgálót a következő címen: `http://localhost:5000`
+- **Kiszolgálja** a játékfájljaidat, hogy tesztelhesd őket böngészőben
 
-Ezzel egy HTTP szervert indítasz az `http://localhost:5000` címen. Nyisd meg a böngészőt és írd be ezt a címet, most a hős és az összes ellenség látszik majd, de még semmi sem mozog - még!
+A fentiek elindítanak egy HTTP-kiszolgálót a következő címen: `http://localhost:5000`. Nyiss meg egy böngészőt, és írd be ezt a címet. Most a hősnek és az összes ellenségnek kell megjelennie – de még semmi sem mozog.!
 
 ### Kód hozzáadása
 
-1. **Adj hozzá dedikált objektumokat** a `hero`-hoz, a `enemy`-hez és a `game object`-hez, melyeknek legyen `x` és `y` tulajdonsága. (Emlékezz az [öröklődés vagy összetétel](../README.md) részre.)
+1. **Hozz létre különálló objektumokat** a következőkhöz: `hero`, `enemy` és `game object`. Ezeknek rendelkezniük kell `x` és `y` tulajdonságokkal. Ha felfrissítenéd a tudásod, nézd át a [öröklésről és kompozícióról szóló bevezetőt](../1-introduction/README.md) .
 
-   *TIP* A `game object` legyen az, amely rendelkezik `x` és `y` tulajdonsággal, és képes magát megrajzolni a vászonra.
+   *TIPP* `game object` annak kell lennie, amely rendelkezik `x` és `y` tulajdonságokkal, és képes kirajzolni magát egy vászonra.
 
-   > **Tipp**: Először adj hozzá egy új `GameObject` osztályt az alábbi konstruktorral, majd rajzold ki a vászonra:
+   > **Tipp**: Kezdd egy új `GameObject` osztály létrehozásával, és add meg benne az alábbiak szerint a konstruktort, majd rajzold ki az objektumot a vászonra:
 
     ```javascript
     class GameObject {
@@ -353,49 +358,50 @@ Ezzel egy HTTP szervert indítasz az `http://localhost:5000` címen. Nyisd meg a
     }
     ```
 
-    **Mit tesz ez az alap osztály:**
-    - **Definiál** közös tulajdonságokat, amelyeket az összes játékobjektum megoszt (pozíció, méret, kép)
-    - **Tartalmaz** egy `dead` jelzőt, amivel követni lehet, hogy az objektumot el kell-e távolítani
+    **Az alaposztály megértése:**
+    - **Meghatároz** olyan közös tulajdonságokat, amelyekkel minden játékobjektum rendelkezik (pozíciót, méretet, képet)
+    - **Tartalmaz** egy `dead` jelzőt annak nyomon követésére, hogy el kell-e távolítani az objektumot
     - **Biztosít** egy `draw()` metódust, amely kirajzolja az objektumot a vászonra
-    - **Beállít** alapértelmezett értékeket minden tulajdonságra, amelyeket a leszármazott osztályok felülírhatnak
+    - **Beállít** minden tulajdonsághoz alapértelmezett értéket, amelyet a gyermekosztályok felülírhatnak
 
-```mermaid
-classDiagram
-    class GameObject {
-        +x: szám
-        +y: szám
-        +dead: logikai
-        +type: szöveg
-        +width: szám
-        +height: szám
-        +img: Kép
-        +draw(ctx)
-    }
-    
-    class Hero {
-        +speed: szám
-        +type: "Hős"
-        +width: 98
-        +height: 75
-    }
-    
-    class Enemy {
-        +type: "Ellenség"
-        +width: 98
-        +height: 50
-        +setInterval()
-    }
-    
-    GameObject <|-- Hero
-    GameObject <|-- Enemy
-    
-    class EventEmitter {
-        +listeners: objektum
-        +on(uzenet, hallgato)
-        +emit(uzenet, teher)
-    }
-```
-    Most bővítsd ezt a `GameObject`-et a `Hero` és `Enemy` osztályok létrehozásával:
+    ```mermaid
+    classDiagram
+        class GameObject {
+            +x: number
+            +y: number
+            +dead: boolean
+            +type: string
+            +width: number
+            +height: number
+            +img: Image
+            +draw(ctx)
+        }
+        
+        class Hero {
+            +speed: number
+            +type: "Hero"
+            +width: 98
+            +height: 75
+        }
+        
+        class Enemy {
+            +type: "Enemy"
+            +width: 98
+            +height: 50
+            +setInterval()
+        }
+        
+        GameObject <|-- Hero
+        GameObject <|-- Enemy
+        
+        class EventEmitter {
+            +listeners: object
+            +on(message, listener)
+            +emit(message, payload)
+        }
+    ```
+
+    Most terjeszd ki ezt a `GameObject` a következők létrehozásához: `Hero` és `Enemy`:
     
     ```javascript
     class Hero extends GameObject {
@@ -428,53 +434,53 @@ classDiagram
     }
     ```
 
-    **Fontos fogalmak ezekben az osztályokban:**
-    - **Örököl** a `GameObject`-ből az `extends` kulcsszóval
-    - **Meghívja** a szülő konstruktorát a `super(x, y)` hívással
-    - **Beállít** specifikus méreteket és tulajdonságokat minden objektumtípushoz
-    - **Megvalósítja** az ellenségek automatikus mozgását `setInterval()` használatával
+    **Az osztályok fontos fogalmai:**
+    - **Örököl** a `GameObject` osztályból a `extends` kulcsszó használatával
+    - **Meghívja** a szülőosztály konstruktorát a következővel: `super(x, y)`
+    - **Beállítja** az egyes objektumtípusokhoz tartozó konkrét méreteket és tulajdonságokat
+    - **Megvalósítja** az ellenségek automatikus mozgását a következő használatával: `setInterval()`
 
-2. **Adj hozzá billentyű eseménykezelőket** az irányításhoz (mozgasd a hőst fel/le, balra/jobbra)
+2. **Billentyűesemény-kezelők hozzáadása** a billentyűzetes navigáció kezeléséhez (a hős felfelé mozgatása/lefelé, balra/jobbra mozgatása)
 
-   *EMLÉKEZZ* ez egy Descartes-i rendszer, a bal felső sarok a `0,0`. Ne felejtsd el letiltani az *alapértelmezett viselkedést*!
+   *NE FELEDD* hogy ez derékszögű koordináta-rendszer, ahol a bal felső sarok `0,0`. Ne feledd azt sem, hogy kódot kell hozzáadnod az *alapértelmezett működés*
 
-   > **Tipp**: Hozd létre az `onKeyDown` függvényt, és csatold az ablakhoz:
+   > **Tipp**: Hozd létre a `onKeyDown` függvényt, és rendeld hozzá a window objektumhoz:
 
    ```javascript
    const onKeyDown = function (e) {
      console.log(e.keyCode);
-     // Add hozzá a fenti leckében szereplő kódot az alapértelmezett viselkedés megállításához
+     // Add the code from the lesson above to stop default behavior
      switch (e.keyCode) {
        case 37:
        case 39:
        case 38:
-       case 40: // Nyílbillentyűk
+       case 40: // Arrow keys
        case 32:
          e.preventDefault();
-         break; // Szóköz
+         break; // Space
        default:
-         break; // ne blokkolja más billentyűket
+         break; // do not block other keys
      }
    };
 
    window.addEventListener("keydown", onKeyDown);
    ```
     
-   **Mit csinál ez az eseménykezelő:**
-   - **Figyel** a `keydown` eseményekre az egész ablakon
-   - **Naplózza** a billentyű kódját, hogy segítsen hibakereséskor, mely gombokat nyomják meg
-   - **Megakadályozza** az alapértelmezett böngésző viselkedést a nyíl billentyűknél és a szóköznél
-   - **Engedi** más gombok normál működését
+   **Mit csinál ez az eseménykezelő?:**
+   - **Figyeli** a teljes ablakon a keydown eseményeket
+   - **Naplózza** a billentyűkódot, hogy könnyebben kiderítsd, mely billentyűket nyomják le
+   - **Megakadályozza** a nyílbillentyűk és a szóköz alapértelmezett böngészőműveletét
+   - **Engedélyezi** a többi billentyű normál működését
+   
+   Most nézd meg a böngésző konzolját, és figyeld a naplózott billentyűleütéseket. 
 
-   Nézd meg a böngésződ konzolját ebben a pontban, és figyeld a naplózott billentyűleütéseket.
+3. **Valósítsd meg** a [Pub sub mintát](../README.md), ez tisztán tartja majd a kódodat a további részek során.
 
-3. **Valósítsd meg** a [Pub sub mintát](../README.md), ez tisztán tartja a kódodat, miközben haladsz tovább.
+   A Publish-Subscribe minta az események észlelésének és kezelésének szétválasztásával segít rendszerezni a kódot. Ettől a kód modulárisabbá és könnyebben karbantarthatóvá válik.
 
-   A Publish-Subscribe minta segít szervezni a kódot az események és azok kezelésének szétválasztásával. Ezáltal modulárisabb és könnyebben karbantartható lesz a kód.
+   Az utolsó rész megvalósításához a következőket teheted:
 
-   Ehhez az utolsó lépéshez megteheted:
-
-   1. **Adj hozzá egy eseményfigyelőt** az ablakhoz:
+   1. **Adj hozzá egy eseményfigyelőt** a window objektumhoz:
 
        ```javascript
        window.addEventListener("keyup", (evt) => {
@@ -490,34 +496,35 @@ classDiagram
        });
        ```
 
-   **Mit csinál ez az eseményrendszer:**
-   - **Érzékeli** a billentyűzet bemenetet, és átalakítja egyedi játék eseményekké
-   - **Elválasztja** a bemeneti érzékelést a játék logikától
-   - **Könnyíti** a vezérlések módosítását anélkül, hogy a játék kódját meg kéne változtatni
-   - **Engedi**, hogy több rendszer is reagáljon ugyanarra a bemenetre
+   **Mit csinál ez az eseményrendszer?:**
+   - **Észleli** a billentyűzetes bemenetet, és egyéni játékeseményekké alakítja
+   - **Szétválasztja** a bemenet észlelését a játékmenet logikájától
+   - **Lehetővé teszi** az irányítás későbbi módosítását a játékkód megváltoztatása nélkül
+   - **Lehetővé teszi** hogy több rendszer is reagáljon ugyanarra a bemenetre
 
-```mermaid
-flowchart TD
-    A["Billentyűzetbemenet"] --> B["Ablak eseményfigyelő"]
-    B --> C["Esemény kibocsátó"]
-    C --> D["KULCS_ESMÉNY_FEL"]
-    C --> E["KULCS_ESMÉNY_LE"]
-    C --> F["KULCS_ESMÉNY_BALRA"]
-    C --> G["KULCS_ESMÉNY_JOBBRA"]
-    
-    D --> H["Hős mozgatása"]
-    D --> I["Hangrendszer"]
-    D --> J["Vizuális effektek"]
-    
-    E --> H
-    F --> H
-    G --> H
-    
-    style A fill:#e1f5fe
-    style C fill:#e8f5e8
-    style H fill:#fff3e0
-```
-   2. **Hozd létre az EventEmitter osztályt** az üzenetek közzétételéhez és feliratkozásához:
+   ```mermaid
+   flowchart TD
+       A["Keyboard Input"] --> B["Window Event Listener"]
+       B --> C["Event Emitter"]
+       C --> D["KEY_EVENT_UP"]
+       C --> E["KEY_EVENT_DOWN"]
+       C --> F["KEY_EVENT_LEFT"]
+       C --> G["KEY_EVENT_RIGHT"]
+       
+       D --> H["Hero Movement"]
+       D --> I["Sound System"]
+       D --> J["Visual Effects"]
+       
+       E --> H
+       F --> H
+       G --> H
+       
+       style A fill:#e1f5fe
+       style C fill:#e8f5e8
+       style H fill:#fff3e0
+   ```
+
+   2. **Hozz létre egy EventEmitter osztályt** az üzenetek közzétételéhez és figyeléséhez:
 
        ```javascript
        class EventEmitter {
@@ -531,8 +538,16 @@ flowchart TD
            }
            this.listeners[message].push(listener);
          }
-       
-   3. **Adj hozzá konstansokat**, és állítsd be az EventEmitter-t:
+
+         emit(message, payload = null) {
+           if (this.listeners[message]) {
+             this.listeners[message].forEach(listener => listener(message, payload));
+           }
+         }
+       }
+       ```
+
+   3. **Adj hozzá konstansokat** és állítsd be az EventEmittert:
 
        ```javascript
        const Messages = {
@@ -552,12 +567,12 @@ flowchart TD
        ```
 
    **A beállítás megértése:**
-   - **Definiál** üzenet konstansokat, hogy elkerüld az elírásokat és megkönnyítsd az átrendezést
-   - **Deklarál** változókat képek, vászon kontextus és játék állapotához
-   - **Létrehoz** egy globális esemény emittert a pub-sub rendszerhez
-   - **Inicializál** egy tömböt az összes játéktárgy tárolására
+   - **Meghatározza** az üzenetkonstansokat az elgépelések elkerülése és a későbbi átalakítás megkönnyítése érdekében
+   - **Deklarálja** a képekhez, a vászon kontextusához és a játék állapotához tartozó változókat
+   - **Létrehoz** egy globális eseménykibocsátót a pub/sub rendszerhez
+   - **Inicializál** egy tömböt az összes játékobjektum tárolására
 
-   4. **Inicializáld a játékot**
+   4. **A játék inicializálása**
 
        ```javascript
        function initGame() {
@@ -576,10 +591,16 @@ flowchart TD
          eventEmitter.on(Messages.KEY_EVENT_LEFT, () => {
            hero.x -= 5;
          });
-       
-4. **Állítsd be a játékhurokot**
 
-   Refaktoráld a `window.onload` függvényt, hogy inicializálja a játékot, és állítson be egy megfelelő időközönként futó játékhurokot. Ezután hozzáadsz egy lézersugarat:
+         eventEmitter.on(Messages.KEY_EVENT_RIGHT, () => {
+           hero.x += 5;
+         });
+       }
+       ```
+
+4. **A játékciklus beállítása**
+
+   Alakítsd át a `window.onload` függvényt a játék inicializálására és a játékciklus megfelelő időközönkénti elindítására. Lézersugarat is hozzáadsz:
 
     ```javascript
     window.onload = async () => {
@@ -600,15 +621,15 @@ flowchart TD
     ```
 
    **A játék beállításának megértése:**
-   - **Megvárja**, hogy az oldal teljesen betöltődjön, mielőtt elindulna
-   - **Lekéri** a vászon elemet és annak 2D megjelenítő kontextusát
-   - **Aszinkron módon betölti** az összes képi erőforrást `await` használatával
-   - **Elindítja** a játékhurok futását 100 ms-os időközönként (10 FPS)
-   - **Kitörli** és újrarajzolja a teljes képernyőt minden frame-ben
+   - **Megvárja** az oldal teljes betöltését, mielőtt elindulna
+   - **Lekéri** a vászonelemet és annak 2D-s rajzolási kontextusát
+   - **Aszinkron módon betölti** az összes képeszközt a(z) használatával `await`
+   - **Elindítja** a játékciklust, amely 100 ms-os időközönként fut (10 képkocka/másodperc)
+   - **Törli** majd minden képkockánál újrarajzolja a teljes képernyőt
 
-5. **Adj hozzá kódot** az ellenségek mozgatásához egy bizonyos időközönként
+5. **Adj hozzá kódot** az ellenségek meghatározott időközönkénti mozgatásához
 
-    Refaktoráld a `createEnemies()` függvényt, hogy létrehozza az ellenségeket és betolja őket az új gameObjects osztályba:
+    Alakítsd át a `createEnemies()` függvényt az ellenségek létrehozására, majd add hozzá őket az új gameObjects osztályhoz:
 
     ```javascript
     function createEnemies() {
@@ -627,67 +648,11 @@ flowchart TD
     }
     ```
 
-    **Az ellenség létrehozásának működése:**
-    - **Számolja ki** az ellenségek pozícióját a képernyő közepére igazítva
-    - **Létrehoz** egy ellenség rácsot beágyazott ciklusokkal
-    - **Hozzárendeli** az ellenség képet minden egyes ellenség objektumhoz
-    - **Hozzáadja** az összes ellenséget a globális játéktárgy tömbhöz
-    
-    és adj hozzá egy `createHero()` függvényt, ami hasonló folyamatot végez a hős számára.
-    
-    ```javascript
-    function createHero() {
-      hero = new Hero(
-        canvas.width / 2 - 45,
-        canvas.height - canvas.height / 4
-      );
-      hero.img = heroImg;
-      gameObjects.push(hero);
-    }
-    ```
-
-    **A hős létrehozásának működése:**
-    - **Pozicionálja** a hőst a képernyő alsó közepén
-    - **Hozzárendeli** a hős képét a hős objektumhoz
-    - **Hozzáadja** a hőst a játéktárgy tömbhöz megjelenítéshez
-
-    végül adj hozzá egy `drawGameObjects()` függvényt a rajzolás elindításához:
-
-    ```javascript
-    function drawGameObjects(ctx) {
-      gameObjects.forEach(go => go.draw(ctx));
-    }
-    ```
-
-    **A rajzoló függvény megértése:**
-    - **Bejárja** az összes játéktárgyat a tömbben
-    - **Meghívja** mindegyik objektum `draw()` metódusát
-    - **Átadja** a vászon kontextust, hogy az objektumok meg tudják jeleníteni magukat
-
-    ### 🔄 **Didaktikai állapotfelmérés**
-    **A teljes játékrendszer megértése**: Ellenőrizd a teljes architektúra elsajátítását:
-    - ✅ Hogyan teszi lehetővé az öröklődés, hogy a Hero és az Enemy közös GameObject tulajdonságokat osszanak meg?
-    - ✅ Miért teszi a pub/sub mintázat fenntarthatóbbá a kódodat?
-    - ✅ Milyen szerepet játszik a játékhurok a folyamatos animáció létrehozásában?
-    - ✅ Hogyan kapcsolja össze a felhasználói bemenetet az eseményfigyelők a játéktárgy viselkedésével?
-
-    **Rendszerintegráció**: A játékod most bemutatja:
-    - **Objektumorientált tervezés**: Alaposztályok specializált öröklődéssel
-    - **Eseményvezérelt architektúra**: Pub/sub minta laza csatoláshoz
-    - **Animációs keretrendszer**: Játékhurok következetes frame frissítésekkel
-    - **Bemenetkezelés**: Billentyűzet események alapértelmezett megakadályozással
-    - **Erőforrás kezelés**: Kép betöltés és sprite megjelenítés
-
-    **Professzionális minták**: Megvalósítottad:
-    - **Felelősségek elkülönítése**: Bemenet, logika és megjelenítés szétválasztása
-    - **Polimorfizmus**: Az összes játéktárgynak közös rajzoló interfésze van
-    - **Üzenetküldés**: Tiszta kommunikáció komponensek között
-    - **Erőforrás menedzsment**: Hatékony sprite és animáció kezelés
-
-    Az ellenségeidnek már el kell kezdeniük haladni a hős űrhajód felé!
-      }
-    }
-    ```
+    **Mit végez az ellenségek létrehozása:**
+    - **Kiszámítja** a pozíciókat, hogy az ellenségek a képernyő közepére kerüljenek
+    - **Létrehoz** egy ellenségrácsot egymásba ágyazott ciklusokkal
+    - **Hozzárendeli** az ellenség képét az egyes ellenségobjektumokhoz
+    - **Hozzáadja** az egyes ellenségeket a globális játékobjektum-tömbhöz
     
     and add a `createHero()` function to do a similar process for the hero.
     
@@ -702,7 +667,12 @@ flowchart TD
     }
     ```
 
-    végül adj hozzá egy `drawGameObjects()` függvényt a rajzolás elindításához:
+    **Mit végez a hős létrehozása:**
+    - **Elhelyezi** a hőst a képernyő alsó részének közepén
+    - **Hozzárendeli** a hős képét a hősobjektumhoz
+    - **Hozzáadja** a hőst a játékobjektumok tömbjéhez, hogy meg lehessen rajzolni
+
+    and finally, add a `drawGameObjects()` function to start the drawing:
 
     ```javascript
     function drawGameObjects(ctx) {
@@ -710,181 +680,207 @@ flowchart TD
     }
     ```
 
-    Az ellenségeidnek már el kell kezdeniük haladni a hős űrhajód felé!
+    **A rajzolófüggvény megértése:**
+    - **Végigiterál** a tömb összes játékobjektumán
+    - **Meghívja** a(z) `draw()` metódust minden objektumon
+    - **Átadja** a vászon kontextusát, hogy az objektumok maguk rajzolhassák meg magukat
+
+    **🔄 Pedagogical Check-in**
+    **Complete Game System Understanding**: Verify your mastery of the entire architecture:
+    - ✅ How does inheritance allow Hero and Enemy to share common GameObject properties?
+    - ✅ Why does the pub/sub pattern make your code more maintainable?
+    - ✅ What role does the game loop play in creating smooth animation?
+    - ✅ How do event listeners connect user input to game object behavior?
+
+    **System Integration**: Your game now demonstrates:
+    - **Object-Oriented Design**: Base classes with specialized inheritance
+    - **Event-Driven Architecture**: Pub/sub pattern for loose coupling
+    - **Animation Framework**: Game loop with consistent frame updates
+    - **Input Handling**: Keyboard events with default prevention
+    - **Asset Management**: Image loading and sprite rendering
+
+    **Professional Patterns**: You've implemented:
+    - **Separation of Concerns**: Input, logic, and rendering separated
+    - **Polymorphism**: All game objects share common drawing interface
+    - **Message Passing**: Clean communication between components
+    - **Resource Management**: Efficient sprite and animation handling
+
+    Your enemies should start advancing on your hero spaceship!
 
 ---
 
-## GitHub Copilot Agent Kihívás 🚀
+## GitHub Copilot-ügynök kihívás 🚀
 
-Itt egy kihívás, ami tovább csiszolja a játékodat: határok és sima irányítások hozzáadása. Jelenleg a hősöd elrepülhet a képernyőről, és a mozgás rendetlen érzésű lehet.
+Íme egy kihívás, amely még kifinomultabbá teszi a játékodat: adj hozzá képernyőhatárokat és folyamatos irányítást. Jelenleg a hősöd kirepülhet a képernyőről, a mozgás pedig akadozónak tűnhet.
 
-**A küldetésed:** Tegye a űrhajódat valósághűbbé a képernyőhatárok és a folyékony mozgás megvalósításával. Ez hasonló ahhoz, ahogy a NASA repülésirányító rendszerei megakadályozzák az űrhajók biztonságos működési paraméterek túllépését.
+**A küldetésed:** Tedd valósághűbbé az űrhajódat képernyőhatárok és folyamatos mozgás bevezetésével. Ez hasonlít ahhoz, ahogyan a NASA repülésirányító rendszerei megakadályozzák, hogy az űrhajók túllépjék a biztonságos működési határértékeket.
 
-**Amit meg kell alkotni:** Készíts egy rendszert, ami a hős űrhajót a képernyőn tartja, és tegye az irányítást folyamatosabbá. Amikor a játékos lenyomja egy nyíl billentyűt, a hajó folyamatosan csúszkáljon, ne ugráljon darabokban. Fontold meg, hogy vizuális visszajelzést is adj, amikor a hajó a képernyőhatárhoz ér – talán egy finom effektust, ami jelzi a játéktér szélét.
+**Ezt kell megépítened:** Hozz létre egy rendszert, amely a képernyőn tartja a hős űrhajóját, és tedd gördülékennyé az irányítást. Ha a játékosok nyomva tartanak egy nyílbillentyűt, a hajó folyamatosan siklásban legyen, ne különálló lépésekben mozogjon. Megfontolhatod vizuális visszajelzés hozzáadását is, amikor a hajó eléri a képernyő szélét – például egy visszafogott effektust, amely jelzi a játéktér határát.
 
-Tudj meg többet az [ügynök módjáról](https://code.visualstudio.com/blogs/2025/02/24/introducing-copilot-agent-mode).
+Tudj meg többet erről: [ügynökmód](https://code.visualstudio.com/blogs/2025/02/24/introducing-copilot-agent-mode) itt.
 
 ## 🚀 Kihívás
 
-A kód szervezése egyre fontosabb, ahogy a projektek nőnek. Észrevehetted, hogy a fájl kezd zsúfolttá válni a funkciókból, változókból és osztályokból összekeverve. Ez arra emlékeztet, ahogy az Apollo küldetés mérnökei tiszta, fenntartható rendszereket hoztak létre, amelyeken több csapat is hatékonyan dolgozhat egyszerre.
+A projektek növekedésével a kód rendszerezése egyre fontosabbá válik. Talán észrevetted, hogy a fájlod kezd megtelni egymással keveredő függvényekkel, változókkal és osztályokkal. Ez arra emlékeztet, ahogyan az Apollo-program kódját rendszerező mérnököknek világos, karbantartható rendszereket kellett létrehozniuk, amelyeken több csapat is dolgozhatott egyszerre.
 
 **A küldetésed:**
-Gondolkodj szoftverarchitektként. Hogyan szerveznéd a kódot, hogy hat hónap múlva te (vagy egy csapattársad) is könnyen megértsd? Még ha minden egy fájlban is marad most, jobb szervezettséget kialakíthatsz:
+Gondolkodj szoftverarchitektúraként. Hogyan rendszereznéd a kódodat úgy, hogy hat hónap múlva te (vagy egy csapattársad) is megértsétek, mi történik? Még ha egyelőre minden egyetlen fájlban marad is, átláthatóbbá teheted a rendszert:
 
-- **Kapcsolódó funkciók csoportosítása** egyértelmű komment fejléc alatt
-- **Felelősségek szétválasztása** – különítsd el a játékmenet logikáját a megjelenítéstől
-- **Következetes névhasználat** változók és függvények számára
-- **Modulok vagy névterek létrehozása** a játék különböző aspektusainak rendezéséhez
-- **Dokumentáció hozzáadása** amely megmagyarázza az egyes fő szakaszok célját
+- **Kapcsolódó függvények csoportosítása** együtt, egyértelmű megjegyzéscímekkel
+- **A feladatkörök szétválasztása** – a játéklogikát különítsd el a kirajzolástól
+- **Következetes elnevezési** konvenciók használata a változókhoz és függvényekhez
+- **Modulok létrehozása** vagy névterek használata a játék különböző részeinek rendszerezéséhez
+- **Dokumentáció hozzáadása** amely ismerteti az egyes főbb részek célját
 
-**Reflexiós kérdések:**
-- A kódod mely részei a legnehezebben érthetőek, amikor később visszatérsz hozzájuk?
-- Hogyan szerveznéd meg, hogy mások könnyebben tudjanak hozzájárulni?
-- Mi történne, ha új funkciókat, például power-upokat vagy különböző ellenségtípusokat szeretnél hozzáadni?
+**Gondolkodtató kérdések:**
+- A kódod mely részeit a legnehezebb megértened, amikor később visszatérsz hozzájuk?
+- Hogyan rendszerezhetnéd a kódodat, hogy mások könnyebben közreműködhessenek?
+- Mi történne, ha új funkciókat, például erősítőket vagy különböző ellenségtípusokat szeretnél hozzáadni?
 
-## Előadás utáni kvíz
+## Lecke utáni kvíz
 
-[Előadás utáni kvíz](https://ff-quizzes.netlify.app/web/quiz/34)
+[Lecke utáni kvíz](https://ff-quizzes.netlify.app/web/quiz/34)
 
-## Áttekintés és önálló tanulás
+## Ismétlés és önálló tanulás
 
-Mindent a nulláról építettünk fel, ami nagyszerű a tanuláshoz, de itt egy kis titok – számos csodálatos JavaScript keretrendszer létezik, amelyek sok nehézséget levesznek a válladról. Ha már kényelmesen használod az eddig tanult alapokat, érdemes [felfedezni, mi érhető el](https://github.com/collections/javascript-game-engines).
+Mindent az alapoktól építettünk fel, ami nagyszerű a tanuláshoz, de elárulunk egy kis titkot: léteznek igazán remek JavaScript-keretrendszerek, amelyek a munka nehezének nagy részét elvégzik helyetted. Ha már magabiztosan használod az eddig tanult alapokat, érdemes [körülnézni, milyen lehetőségek állnak rendelkezésre](https://github.com/collections/javascript-game-engines).
 
-Gondolj a keretrendszerekre úgy, mint egy jól felszerelt szerszámosládára ahelyett, hogy minden szerszámot kézzel készítenél el. Sok olyan kód-szervezési problémát megoldanak, amiket említettünk, és olyan funkciókat is adnak, amik hetekbe telnének saját maga megalkotni.
+Gondolj úgy a keretrendszerekre, mintha egy jól felszerelt szerszámosládát kapnál ahelyett, hogy minden szerszámot magad készítenél el. Sok, a kódszervezéssel kapcsolatos problémát is megoldhatnak, emellett olyan funkciókat kínálnak, amelyek saját megépítése hetekig tartana.
 
-**Érdemes felfedezni:**
-- Hogyan szervezik a játékmotorok a kódot – csodálkozni fogsz az okos mintázatokon
-- Teljesítmény-optimalizálási trükkök a vászon alapú játékok zökkenőmentes futtatásához  
-- Modern JavaScript funkciók, melyek tisztább és fenntarthatóbb kódot eredményeznek
-- Különböző megközelítések a játéktárgyak és kapcsolataik kezelésére
+**Érdemes utánanézni:**
+- Hogyan rendszerezik a játékmotorok a kódot – meg fogsz lepődni az általuk használt ötletes megoldásokon
+- Teljesítménytrükkök, amelyekkel a vászonra rajzolt játékok vajsimán futnak  
+- Modern JavaScript-funkciók, amelyek átláthatóbbá és könnyebben karbantarthatóvá teszik a kódodat
+- A játékobjektumok és kapcsolataik kezelésének különböző módszerei
 
-## 🎯 A játék animáció mesteri idővonala
+## 🎯 A játékanimáció elsajátításának ütemterve
 
 ```mermaid
 timeline
-    title Játék Animáció és Interakció Tanulási Folyamata
+    title Game Animation & Interaction Learning Progression
     
-    section Mozgás Alapjai (20 perc)
-        Animációs Elvek: Képkocka-alapú animáció
-                            : Pozíció frissítések
-                            : Koordináta rendszerek
-                            : Sima mozgás
+    section Movement Fundamentals (20 minutes)
+        Animation Principles: Frame-based animation
+                            : Position updates
+                            : Coordinate systems
+                            : Smooth movement
         
-    section Eseményrendszerek (25 perc)
-        Felhasználói Bemenet: Billentyűzet eseménykezelés
-                  : Alapértelmezett viselkedés megakadályozása
-                  : Esemény objektum tulajdonságai
-                  : Ablakszintű hallgatás
+    section Event Systems (25 minutes)
+        User Input: Keyboard event handling
+                  : Default behavior prevention
+                  : Event object properties
+                  : Window-level listening
         
-    section Játék Architektúra (30 perc)
-        Objektum Tervezés: Öröklődés minták
-                     : Alaposztály létrehozása
-                     : Specializált viselkedések
-                     : Polimorf interfészek
+    section Game Architecture (30 minutes)
+        Object Design: Inheritance patterns
+                     : Base class creation
+                     : Specialized behaviors
+                     : Polymorphic interfaces
         
-    section Kommunikációs Minták (35 perc)
-        Pub/Sub Megvalósítás: Esemény kibocsátók
-                              : Üzenet állandók
-                              : Laza kapcsolódás
-                              : Rendszer integráció
+    section Communication Patterns (35 minutes)
+        Pub/Sub Implementation: Event emitters
+                              : Message constants
+                              : Loose coupling
+                              : System integration
         
-    section Játék Ciklus Mesterfogás (40 perc)
-        Valós idejű rendszerek: Képkocka sebesség vezérlés
-                         : Frissítés/megjelenítés ciklus
-                         : Állapot kezelés
-                         : Teljesítmény optimalizálás
+    section Game Loop Mastery (40 minutes)
+        Real-time Systems: Frame rate control
+                         : Update/render cycle
+                         : State management
+                         : Performance optimization
         
-    section Fejlett Technikai (45 perc)
-        Professzionális Funkciók: Ütközés érzékelés
-                             : Fizika szimuláció
-                             : Állapotgép
-                             : Komponens rendszerek
+    section Advanced Techniques (45 minutes)
+        Professional Features: Collision detection
+                             : Physics simulation
+                             : State machines
+                             : Component systems
         
-    section Játék Motor Fogalmak (1 hét)
-        Keretrendszer Megértés: Entitás-komponens rendszerek
-                               : Jelenet gráfok
-                               : Eszköz feldolgozó csövek
-                               : Teljesítmény profilozás
+    section Game Engine Concepts (1 week)
+        Framework Understanding: Entity-component systems
+                               : Scene graphs
+                               : Asset pipelines
+                               : Performance profiling
         
-    section Termelési Készségek (1 hónap)
-        Professzionális Fejlődés: Kód szervezés
-                                : Csapat együttműködés
-                                : Tesztelési stratégiák
-                                : Telepítés optimalizálás
+    section Production Skills (1 month)
+        Professional Development: Code organization
+                                : Team collaboration
+                                : Testing strategies
+                                : Deployment optimization
 ```
-### 🛠️ Játékfejlesztési eszköztár összefoglaló
 
-A leckét teljesítve most már mestere vagy:
-- **Animációs alapelvek**: Frame-alapú mozgás és sima átmenetek
-- **Eseményvezérelt programozás**: Billentyűzet bemenet kezelése megfelelő eseménykezeléssel
-- **Objektumorientált tervezés**: Öröklődési hierarchiák és polimorfikus interfészek
-- **Kommunikációs minták**: Pub/sub architektúra a fenntartható kódhoz
-- **Játékhurok architektúra**: Valós idejű frissítési és megjelenítési ciklusok
-- **Bemeneti rendszerek**: Felhasználói vezérlés leképezése alapértelmezett viselkedés megakadályozásával
-- **Erőforrás kezelés**: Sprite-k betöltése és hatékony megjelenítés
+### 🛠️ A játékfejlesztési eszköztárad összefoglalója
 
-### ⚡ **Mit tehetsz a következő 5 percben**
-- [ ] Nyisd meg a böngésző konzolt és próbáld ki az `addEventListener('keydown', console.log)` eseményt a billentyűzet események megfigyelésére
-- [ ] Hozz létre egy egyszerű div elemet és mozgasd nyíl billentyűkkel
-- [ ] Kísérletezz `setInterval`-lel a folyamatos mozgás létrehozásához
-- [ ] Próbáld ki az alapértelmezett viselkedés megakadályozását `event.preventDefault()`-tal
+A lecke elvégzése után már elsajátítottad a következőket:
+- **Az animáció alapelvei**: Képkockaalapú mozgás és gördülékeny átmenetek
+- **Eseményvezérelt programozás**: Billentyűzetbevitel kezelése megfelelő eseménykezeléssel
+- **Objektumorientált tervezés**: Öröklési hierarchiák és polimorf interfészek
+- **Kommunikációs minták**: Pub/sub architektúra a karbantartható kódért
+- **Játékhurok-architektúra**: Valós idejű frissítési és kirajzolási ciklusok
+- **Beviteli rendszerek**: Felhasználói vezérlők hozzárendelése az alapértelmezett viselkedés megakadályozásával
+- **Eszközkezelés**: Sprite-ok betöltése és hatékony kirajzolási technikák
 
-### 🎯 **Mit érhetsz el ezen az órán**
-- [ ] Teljesítsd az előadás utáni kvízt és értsd meg az eseményvezérelt programozást
-- [ ] Építsd meg a mozgó hős űrhajót teljes billentyűzetes vezérléssel
-- [ ] Valósítsd meg az ellenség mozgásának sima mintáit
-- [ ] Adj hozzá határokat, hogy a játéktárgyak ne lépjék túl a képernyőt
-- [ ] Készíts alapvető ütközés-detektálást a játéktárgyak között
+### ⚡ **Amit a következő 5 percben megtehetsz**
+- [ ] Nyisd meg a böngésző konzolját, és próbáld ki a(z) `addEventListener('keydown', console.log)` billentyűzetesemények megtekintéséhez
+- [ ] Hozz létre egy egyszerű div elemet, és mozgasd a nyílbillentyűkkel
+- [ ] Kísérletezz a(z) `setInterval` használatával a folyamatos mozgás létrehozásához
+- [ ] Próbáld megakadályozni az alapértelmezett viselkedést a(z) használatával `event.preventDefault()`
 
-### 📅 **Heti animációs utazás**
-- [ ] Készítsd el a teljes űrjátékot csiszolt mozgással és interakciókkal
-- [ ] Adj hozzá fejlett mozgásmintákat, például íveket, gyorsulást és fizikát
-- [ ] Valósíts meg sima átmeneteket és könnyítő függvényeket
-- [ ] Készíts részecske effektusokat és vizuális visszajelző rendszereket
-- [ ] Optimalizáld a játék teljesítményét a zökkenőmentes 60fps eléréséhez
-- [ ] Adj hozzá mobil érintésvezérlést és reszponzív dizájnt
+### 🎯 **Amit ezen az órán belül elérhetsz**
+- [ ] Töltsd ki a lecke utáni kvízt, és értsd meg az eseményvezérelt programozást
+- [ ] Építs mozgó hős űrhajót teljes billentyűzetes vezérléssel
+- [ ] Valósíts meg gördülékeny ellenségmozgási mintákat
+- [ ] Adj hozzá határokat, amelyek megakadályozzák, hogy a játékobjektumok elhagyják a képernyőt
+- [ ] Készíts egyszerű ütközésérzékelést a játékobjektumok között
 
-### 🌟 **Havi interaktív fejlesztés**
-- [ ] Építs összetett interaktív alkalmazásokat fejlett animációs rendszerekkel
-- [ ] Tanulj animációs könyvtárakat, mint a GSAP, vagy készíts saját animációs motort
-- [ ] Vegyél részt nyílt forráskódú játékfejlesztési és animációs projektekben
-- [ ] Sajátítsd el a grafika-intenzív alkalmazások teljesítményoptimalizálását
-- [ ] Készíts oktató anyagokat a játékfejlesztés és animáció témájában
-- [ ] Építs portfóliót fejlett interaktív programozási készségekkel
+### 📅 **Az animáció egyhetes utazása**
+- [ ] Készítsd el a teljes űrjátékot kidolgozott mozgással és interakciókkal
+- [ ] Adj hozzá fejlett mozgásmintákat, például görbéket, gyorsulást és fizikát
+- [ ] Valósíts meg gördülékeny átmeneteket és gyorsítási függvényeket
+- [ ] Készíts részecskeeffekteket és vizuális visszajelző rendszereket
+- [ ] Optimalizáld a játék teljesítményét a gördülékeny, 60 képkocka/másodperces játékmenethez
+- [ ] Adj hozzá mobilos érintésvezérlést és reszponzív kialakítást
 
-**Valós alkalmazások**: A játék animációs tudásod közvetlenül alkalmazható:
-- **Interaktív webalkalmazásokban**: Dinamikus műszerfalak és valós idejű felületek
-- **Adatvizualizációban**: Animált grafikonok és interaktív képek
-- **Oktató szoftverekben**: Interaktív szimulációk és tanuló eszközök
-- **Mobil fejlesztésben**: Érintésalapú játékok és gesztuskezelés
-- **Asztali alkalmazásokban**: Electron alkalmazások sima animációkkal
-- **Web animációkban**: CSS és JavaScript animációs könyvtárak
+### 🌟 **Egy hónapnyi interaktív fejlesztés**
+- [ ] Készíts összetett interaktív alkalmazásokat fejlett animációs rendszerekkel
+- [ ] Tanulj meg olyan animációs könyvtárakat használni, mint a GSAP, vagy készíts saját animációs motort
+- [ ] Járulj hozzá nyílt forráskódú játékfejlesztési és animációs projektekhez
+- [ ] Sajátítsd el a grafikaigényes alkalmazások teljesítményoptimalizálását
+- [ ] Készíts oktatási tartalmat a játékfejlesztésről és az animációról
+- [ ] Készíts portfóliót, amely bemutatja fejlett interaktív programozási készségeidet
 
-**Professzionális készségek**: Most már tudsz:
-- **Tervezni** eseményvezérelt rendszereket, amik skálázódnak a komplexitással
-- **Megvalósítani** sima animációkat matematikai elvekkel
-- **Hibakeresni** összetett interakciós rendszereket a böngésző fejlesztői eszközökkel
+**Gyakorlati alkalmazások**: A játékanimációs készségeidet közvetlenül alkalmazhatod a következő területeken:
+- **Interaktív webalkalmazások**: Dinamikus vezérlőpultok és valós idejű felületek
+- **Adatvizualizáció**: Animált diagramok és interaktív grafikák
+- **Oktatási szoftverek**: Interaktív szimulációk és tanulási eszközök
+- **Mobilfejlesztés**: Érintésvezérelt játékok és gesztuskezelés
+- **Asztali alkalmazások**: Electron-alkalmazások gördülékeny animációkkal
+- **Webes animációk**: CSS- és JavaScript-animációs könyvtárak
+
+**Elsajátított szakmai készségek**: Most már képes vagy:
+- **Megtervezni** az összetettséggel együtt bővíthető eseményvezérelt rendszereket
+- **Megvalósítani** gördülékeny animációkat matematikai elvek alkalmazásával
+- **Hibakeresést végezni** összetett interakciós rendszerekben a böngésző fejlesztői eszközeivel
 - **Optimalizálni** a játék teljesítményét különböző eszközökön és böngészőkben
-- **Tervezni** fenntartható kódszerkezeteket bevált minták alapján
+- **Megtervezni** karbantartható kódszerkezeteket bevált minták felhasználásával
 
-**Játékfejlesztési fogalmak elsajátítva**:
-- **Képkocka sebesség kezelés**: FPS és időzítés megértése
-- **Bemenetkezelés**: Platformok közötti billentyűzet és esemény rendszerek
-- **Objektum életciklus**: Létrehozás, frissítés és megsemmisítési minták
-- **Állapot szinkronizáció**: Játék állapotának következetes megtartása frame-ek között
-- **Esemény architektúra**: Laza csatolású kommunikáció játékrendszerek között
+**Elsajátított játékfejlesztési fogalmak**:
+- **Képkockasebesség kezelése**: Az FPS és az időzítési vezérlők megértése
+- **Bemenetkezelés**: Platformfüggetlen billentyűzet- és eseményrendszerek
+- **Objektum-életciklus**: Létrehozási, frissítési és megsemmisítési minták
+- **Állapotszinkronizálás**: A játék állapotának következetesen tartása a képkockák között
+- **Eseményarchitektúra**: Lazán csatolt kommunikáció a játékrendszerek között
 
-**Következő szint**: Készen állsz ütközés detektálás, pontozórendszerek, hanghatások hozzáadására, vagy modern játékmotorok, mint a Phaser vagy a Three.js felfedezésére!
+**Következő szint**: Készen állsz arra, hogy ütközésérzékelést, pontozási rendszereket vagy hangeffekteket adj hozzá, illetve felfedezd az olyan modern játékkönyvtárakat, mint a Phaser vagy a Three.js!
 
-🌟 **Teljesítmény elérve**: Felépítettél egy komplett interaktív játékrendszert professzionális architektúra mintákkal!
+🌟 **Teljesítmény feloldva**: Teljes interaktív játékrendszert építettél professzionális architektúraminták alkalmazásával!
 
-## Házi feladat
+## Feladat
 
-[Kódod kommentálása](assignment.md)
+[Írj megjegyzéseket a kódodhoz](assignment.md)
 
 ---
 
 <!-- CO-OP TRANSLATOR DISCLAIMER START -->
-**Jogi nyilatkozat**:  
-Ez a dokumentum az AI fordítási szolgáltatás, a [Co-op Translator](https://github.com/Azure/co-op-translator) segítségével készült. Bár igyekszünk a pontosságra, kérjük, vegye figyelembe, hogy az automatikus fordítások tartalmazhatnak hibákat vagy pontatlanságokat. Az eredeti dokumentum a saját nyelvén a hiteles forrásnak tekintendő. Fontos információk esetén szakmai, emberi fordítást javaslunk. Nem vállalunk felelősséget a fordítás használatából eredő félreértésekért vagy téves értelmezésekért.
+**Jogi nyilatkozat**:
+Ez a dokumentum az AI fordítási szolgáltatás, a [Co-op Translator](https://github.com/Azure/co-op-translator) segítségével készült. Bár az pontosságra törekszünk, kérjük, vegye figyelembe, hogy az automatikus fordítások hibákat vagy pontatlanságokat tartalmazhatnak. Az eredeti dokumentum az anyanyelvén tekintendő hiteles forrásnak. Fontos információk esetén professzionális emberi fordítást javasolunk. Nem vállalunk felelősséget semmilyen félreértésért vagy téves értelmezésért, amely ebből a fordításból ered.
 <!-- CO-OP TRANSLATOR DISCLAIMER END -->

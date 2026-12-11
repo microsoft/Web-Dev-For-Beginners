@@ -1,30 +1,34 @@
 # Carbon Trigger 浏览器扩展：入门代码
 
-使用 tmrow 的 C02 Signal API 来追踪电力使用情况，构建一个浏览器扩展，让您可以在浏览器中直接提醒所在地区的电力使用情况有多繁重。临时使用此扩展可以帮助您根据这些信息对活动进行判断。
+构建一个弹出窗口，用于查询大不列颠某邮政编码区域电力的预测碳强度。免费的 [Carbon Intensity API](https://carbon-intensity.github.io/api-definitions/) 报告的是每千瓦时的二氧化碳克数，而不是你家用电量。
 
-![扩展截图](../../../../5-browser-extension/extension-screenshot.png)
+![显示伦敦碳数据的已完成扩展程序 (SW1A)](../../../../translated_images/zh-CN/2.1dae52ff08042246.webp)
 
-## 开始使用
+## 入门
 
-您需要安装 [npm](https://npmjs.com)。将此代码下载到您电脑上的一个文件夹中。
+安装 [Node.js 和 npm](https://nodejs.org/en/download)，然后在此文件夹中打开终端。
 
-安装所有所需的包：
+安装所有必需的软件包：
 
 ```
-npm install
+npm ci
 ```
 
-使用 webpack 构建扩展：
+使用 webpack 构建扩展程序
 
 ```
 npm run build
 ```
 
-在 Edge 浏览器中安装扩展，请使用浏览器右上角的“三点”菜单找到扩展面板。从那里选择“加载未打包的扩展”以加载新扩展。在提示中打开“dist”文件夹，扩展将被加载。要使用此扩展，您需要 CO2 Signal API 的 API 密钥（[通过电子邮件获取](https://www.co2signal.com/) - 在此页面的框中输入您的电子邮件）以及与 [Electricity Map](https://www.electricitymap.org/map) 对应的地区代码（例如，在波士顿，我使用 'US-NEISO'，可以在 [此处](http://api.electricitymap.org/v3/zones) 找到地区代码）。
+在 Edge 中打开“扩展”面板，开启 <strong>开发人员模式</strong>, 选择 <strong>加载解压缩的扩展</strong>, 并选择 `dist` 文件夹。入门代码会显示弹出窗口，但提交表单还不会获取读数。请按照 [表单和本地存储教程](../2-forms-browsers-local-storage/README.md) 添加此功能。
 
-![安装](../../../../5-browser-extension/install-on-edge.png)
+![安装](../../../../translated_images/zh-CN/install-on-edge.78634f02842c4828.webp)
 
-一旦在扩展界面中输入了 API 密钥和地区代码，浏览器扩展栏中的彩色点应该会根据您所在地区的能源使用情况发生变化，并为您提供建议，告诉您哪些耗能活动是适合进行的。这个“点”系统的概念来源于 [Energy Lollipop 扩展](https://energylollipop.com/)，该扩展用于加州的排放情况。
+要将你的成果与运行中的示例进行比较，请试试 [已完成的扩展程序](../solution/README.md) 邮政编码区域 `SW1A`。你不需要 API 密钥或本地地址。
 
-**免责声明**：  
-本文档使用AI翻译服务 [Co-op Translator](https://github.com/Azure/co-op-translator) 进行翻译。尽管我们努力确保翻译的准确性，但请注意，自动翻译可能包含错误或不准确之处。原始语言的文档应被视为权威来源。对于重要信息，建议使用专业人工翻译。我们不对因使用此翻译而产生的任何误解或误读承担责任。
+---
+
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**免责声明**：
+本文件由 AI 翻译服务 [Co-op Translator](https://github.com/Azure/co-op-translator) 翻译完成。尽管我们力求准确，但请注意，自动翻译可能包含错误或不准确之处。原始语言版文件应视为权威来源。对于重要信息，建议使用专业人工翻译。我们对因使用本翻译而产生的任何误解或误释不承担责任。
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

@@ -1,87 +1,89 @@
-# Vytvoření bankovní aplikace Část 1: HTML šablony a směrování ve webové aplikaci
+# Vytvoření bankovní aplikace, část 1: HTML šablony a trasy ve webové aplikaci
 
 ```mermaid
 journey
-    title Vývojová cesta vaší bankovní aplikace
-    section Základy SPA
-      Pochopte jednopage aplikace: 3: Student
-      Naučte se šablonové koncepty: 4: Student
-      Ovládněte manipulaci s DOM: 4: Student
-    section Směrovací systémy
-      Implementujte směrování na straně klienta: 4: Student
-      Zpracujte historii prohlížeče: 5: Student
-      Vytvořte navigační systémy: 5: Student
-    section Profesionální vzory
-      Vytvářejte modulární architekturu: 5: Student
-      Aplikujte osvědčené postupy: 5: Student
-      Vytvořte uživatelské zážitky: 5: Student
+    title Your Banking App Development Journey
+    section SPA Fundamentals
+      Understand single-page apps: 3: Student
+      Learn template concepts: 4: Student
+      Master DOM manipulation: 4: Student
+    section Routing Systems
+      Implement client-side routing: 4: Student
+      Handle browser history: 5: Student
+      Create navigation systems: 5: Student
+    section Professional Patterns
+      Build modular architecture: 5: Student
+      Apply best practices: 5: Student
+      Create user experiences: 5: Student
 ```
-Když počítač řízení Apollo 11 navigoval k Měsíci v roce 1969, musel přepínat mezi různými programy, aniž by restartoval celý systém. Moderní webové aplikace fungují podobně – mění to, co vidíte, bez načítání všeho znovu od začátku. To vytváří hladký, responzivní zážitek, který uživatelé dnes očekávají.
 
-Na rozdíl od tradičních webových stránek, které načítají celé stránky pro každou interakci, moderní webové aplikace aktualizují pouze části, které je potřeba změnit. Tento přístup, podobně jako řídící centrum mise, které přepíná mezi různými displeji při zachování stálé komunikace, vytváří ten plynulý zážitek, na který jsme zvyklí.
+Když navigační počítač Apolla 11 v roce 1969 navigoval k Měsíci, musel přepínat mezi různými programy, aniž by restartoval celý systém. Moderní webové aplikace fungují podobně – mění to, co vidíte, aniž by se znovu načítalo úplně všechno. Výsledkem je plynulý a pohotový zážitek, který dnes uživatelé očekávají.
 
-Zde je důvod, proč je rozdíl tak výrazný:
+Na rozdíl od tradičních webů, které při každé interakci znovu načítají celé stránky, moderní webové aplikace aktualizují pouze ty části, které se musí změnit. Tento přístup, podobně jako když řízení mise přepíná mezi různými obrazovkami a přitom udržuje nepřetržitou komunikaci, vytváří plynulý zážitek, na který jsme si zvykli.
 
-| Tradiční vícestránkové aplikace | Moderní jednostránkové aplikace |
-|----------------------------|-------------------------|
-| **Navigace** | Kompletní načítání stránky pro každou obrazovku | Okamžité přepínání obsahu |
-| **Výkon** | Pomalejší díky kompletnímu stažení HTML | Rychlejší díky částečným aktualizacím |
-| **Uživatelský zážitek** | Rušivé blikání stránky | Hladké, aplikací podobné přechody |
-| **Sdílení dat** | Obtížné mezi stránkami | Snadná správa stavu |
-| **Vývoj** | Více HTML souborů k údržbě | Jediný HTML s dynamickými šablonami |
+Tady je přehled, v čem se tak výrazně liší:
+
+| Aspekt | Tradiční více-stránkové aplikace | Moderní jednostránkové aplikace |
+|--------|----------------------------|-------------------------|
+| **Navigace** | Úplné znovunačtení stránky pro každou obrazovku | Okamžité přepínání obsahu |
+| **Výkon** | Pomalejší kvůli stahování celého HTML | Rychlejší díky částečným aktualizacím |
+| **Uživatelský zážitek** | Rušivé problikávání stránek | Plynulé přechody podobné aplikacím |
+| **Sdílení dat** | Mezi stránkami obtížné | Snadná správa stavu |
+| **Vývoj** | Je třeba udržovat více souborů HTML | Jediný soubor HTML s dynamickými šablonami |
 
 **Pochopení vývoje:**
-- **Tradiční aplikace** vyžadují serverové požadavky pro každou navigaci
-- **Moderní SPA** se načtou jednou a obsah se dynamicky aktualizuje pomocí JavaScriptu
-- **Očekávání uživatelů** nyní preferují okamžité a bezproblémové interakce
-- **Výkonové výhody** zahrnují sníženou šířku pásma a rychlejší odezvu
+- **Tradiční aplikace** vyžadují požadavky na server při každé navigaci
+- **Moderní jednostránkové aplikace** se načtou jednou a dynamicky aktualizují obsah pomocí JavaScriptu
+- **Očekávání uživatelů** nyní upřednostňují okamžité a plynulé interakce
+- **Výhody z hlediska výkonu** zahrnují nižší spotřebu přenosových dat a rychlejší odezvu
 
-V této lekci vytvoříme bankovní aplikaci s více obrazovkami, které plynule na sebe navazují. Podobně jako vědci používají modulární přístroje, které lze přepracovat pro různé experimenty, použijeme HTML šablony jako znovupoužitelné komponenty, které se zobrazují dle potřeby.
+V této lekci vytvoříme bankovní aplikaci s několika obrazovkami, které na sebe plynule navazují. Podobně jako vědci používají modulární přístroje, které lze přizpůsobit různým experimentům, využijeme HTML šablony jako opakovaně použitelné komponenty, které lze podle potřeby zobrazit.
 
-Budete pracovat s HTML šablonami (znovupoužitelné plány pro různé obrazovky), JavaScriptovým směrováním (systém, který přepíná mezi obrazovkami) a historií prohlížeče API (která zajistí správnou funkci tlačítka zpět). To jsou ty samé základní techniky, které používají frameworky jako React, Vue a Angular.
+Budete pracovat s HTML šablonami (opakovaně použitelnými předlohami pro různé obrazovky), směrováním v JavaScriptu (systémem, který přepíná mezi obrazovkami) a rozhraním historie prohlížeče (které zajišťuje očekávané fungování tlačítka Zpět). Jde o stejné základní techniky, které používají frameworky jako React, Vue a Angular.
 
-Na konci budete mít funkční bankovní aplikaci, která demonstruje profesionální principy jednostránkových aplikací.
+Na konci budete mít funkční bankovní aplikaci, která předvede profesionální principy jednostránkových aplikací.
 
 ```mermaid
 mindmap
-  root((Jednostránkové aplikace))
+  root((Single-Page Applications))
     Architecture
       Template System
       Client-side Routing
       State Management
       Event Handling
     Templates
-      Znovupoužitelné komponenty
-      Dynamický obsah
-      Manipulace s DOM
-      Přepínání obsahu
+      Reusable Components
+      Dynamic Content
+      DOM Manipulation
+      Content Switching
     Routing
-      Správa URL
+      URL Management
       History API
-      Navigační logika
-      Integrace s prohlížečem
+      Navigation Logic
+      Browser Integration
     User Experience
-      Rychlá navigace
-      Plynulé přechody
-      Konzistentní stav
-      Moderní interakce
+      Fast Navigation
+      Smooth Transitions
+      Consistent State
+      Modern Interactions
     Performance
-      Snížený počet požadavků na server
-      Rychlejší přechody mezi stránkami
-      Efektivní využití zdrojů
-      Lepší odezva
+      Reduced Server Requests
+      Faster Page Transitions
+      Efficient Resource Usage
+      Better Responsiveness
 ```
-## Přednáškový kvíz
 
-[Přednáškový kvíz](https://ff-quizzes.netlify.app/web/quiz/41)
+## Kvíz před lekcí
+
+[Kvíz před lekcí](https://ff-quizzes.netlify.app/web/quiz/41)
 
 ### Co budete potřebovat
 
-Budeme potřebovat lokální webový server pro testování naší bankovní aplikace – nebojte, je to jednodušší, než to zní! Pokud ještě nemáte žádný nastavený, stačí nainstalovat [Node.js](https://nodejs.org) a spustit `npx lite-server` z vašeho projektového adresáře. Tento praktický příkaz spustí lokální server a automaticky otevře vaši aplikaci v prohlížeči.
+K otestování bankovní aplikace budeme potřebovat místní webový server. Nainstalujte [Node.js](https://nodejs.org) a spusťte `npx http-server . -a localhost -p 3000 --proxy "http://localhost:3000?"` ze složky obsahující váš soubor `index.html`. Otevřete `http://localhost:3000` v prohlížeči. Možnost proxy zpřístupní vaši aplikaci, i když obnovíte trasu, například `/login`.
 
 ### Příprava
 
-Na počítači si vytvořte složku pojmenovanou `bank` s uvnitř souborem `index.html`. Začneme od tohoto HTML [boilerplate](https://en.wikipedia.org/wiki/Boilerplate_code):
+V počítači vytvořte složku s názvem `bank` a uvnitř soubor s názvem `index.html`. Začneme touto [základní šablonou](https://en.wikipedia.org/wiki/Boilerplate_code) HTML:
 
 ```html
 <!DOCTYPE html>
@@ -97,12 +99,12 @@ Na počítači si vytvořte složku pojmenovanou `bank` s uvnitř souborem `inde
 </html>
 ```
 
-**Co tento boilerplate poskytuje:**
-- **Založení** struktury HTML5 dokumentu s řádným deklarováním DOCTYPE
-- **Nastavení** kódování znaků na UTF-8 pro podporu mezinárodního textu
-- **Povoluje** responzivní design díky meta tagu viewport pro kompatibilitu s mobily
-- **Určuje** popisný název, který se zobrazuje na kartě v prohlížeči
-- **Vytváří** čistou část těla, ve které budeme průběžně budovat aplikaci
+**Tato základní šablona poskytuje:**
+- **Vytváří** strukturu dokumentu HTML5 se správnou deklarací DOCTYPE
+- **Nastavuje** kódování znaků UTF-8 pro podporu mezinárodních textů
+- **Umožňuje** responzivní návrh pomocí meta značky viewport pro kompatibilitu s mobilními zařízeními
+- **Nastavuje** výstižný název, který se zobrazuje na kartě prohlížeče
+- **Vytváří** čistou část body, ve které sestavíme naši aplikaci
 
 > 📁 **Náhled struktury projektu**
 > 
@@ -114,60 +116,61 @@ Na počítači si vytvořte složku pojmenovanou `bank` s uvnitř souborem `inde
 > └── style.css       <!-- (Optional for future lessons) -->
 > ```
 > 
-> **Úlohy souborů:**
-> - **index.html**: Obsahuje všechny šablony a strukturu aplikace
-> - **app.js**: Řídí směrování, navigaci a správu šablon
-> - **Šablony**: Definují uživatelské rozhraní pro přihlášení, dashboard a další obrazovky
+> **Účel souborů:**
+> - **index.html**: Obsahuje všechny šablony a poskytuje strukturu aplikace
+> - **app.js**: Zajišťuje směrování, navigaci a správu šablon
+> - **Šablony**: Definují uživatelské rozhraní pro přihlašovací obrazovku, nástěnku a další obrazovky
 
 ---
 
 ## HTML šablony
 
-Šablony řeší základní problém ve webovém vývoji. Když Gutenberg vynalezl pohyblivé tiskové znaky v 40. letech 15. století, uvědomil si, že místo vyřezávání celých stran může vytvářet znovupoužitelné bloky písmen a sestavovat je podle potřeby. HTML šablony fungují na stejném principu – místo vytváření samostatných HTML souborů pro každou obrazovku definujete znovupoužitelné struktury, které lze zobrazit podle potřeby.
+Šablony řeší zásadní problém vývoje webu. Když Gutenberg ve 40. letech 15. století vynalezl knihtisk s pohyblivými literami, uvědomil si, že místo vyřezávání celých stránek může vytvořit opakovaně použitelné bloky písmen a skládat je podle potřeby. HTML šablony fungují na stejném principu – místo vytváření samostatných souborů HTML pro každou obrazovku definujete opakovaně použitelné struktury, které lze v případě potřeby zobrazit.
 
 ```mermaid
 flowchart TD
-    A["📋 Definice šablony"] --> B["💬 Skryté v DOM"]
-    B --> C["🔍 JavaScript najde šablonu"]
-    C --> D["📋 Klonování obsahu šablony"]
-    D --> E["🔗 Připojit do viditelného DOM"]
-    E --> F["👁️ Uživatel vidí obsah"]
+    A["📋 Template Definition"] --> B["💬 Hidden in DOM"]
+    B --> C["🔍 JavaScript Finds Template"]
+    C --> D["📋 Clone Template Content"]
+    D --> E["🔗 Attach to Visible DOM"]
+    E --> F["👁️ User Sees Content"]
     
-    G["Šablona přihlášení"] --> A
-    H["Šablona panelu"] --> A
-    I["Budoucí šablony"] --> A
+    G["Login Template"] --> A
+    H["Dashboard Template"] --> A
+    I["Future Templates"] --> A
     
     style A fill:#e3f2fd
     style D fill:#e8f5e8
     style F fill:#fff3e0
     style B fill:#f3e5f5
 ```
-Přemýšlejte o šablonách jako o plánech pro různé části vaší aplikace. Stejně jako architekt vytvoří jeden plán a používá ho víckrát, místo aby stále znovu kreslil stejné místnosti, my vytvoříme šablony jednou a spustíme je podle potřeby. Prohlížeč tyto šablony drží skryté, dokud je JavaScript neaktivuje.
 
-Pokud chcete vytvořit více obrazovek pro webovou stránku, jedním řešením by bylo vytvořit jeden HTML soubor pro každou obrazovku, kterou chcete zobrazit. Toto řešení však přináší některá omezení:
+Šablony si představte jako předlohy pro různé části aplikace. Stejně jako architekt vytvoří jednu předlohu a použije ji vícekrát, místo aby znovu kreslil stejné místnosti, vytvoříme šablony jednou a podle potřeby z nich vytváříme instance. Prohlížeč tyto šablony ponechá skryté, dokud je JavaScript neaktivuje.
 
-- Musíte stále znovu načítat celé HTML při přepínání obrazovek, což může být pomalé.
+Pokud chcete pro webovou stránku vytvořit více obrazovek, jedním řešením je vytvořit samostatný soubor HTML pro každou obrazovku, kterou chcete zobrazit. Toto řešení má však několik nevýhod:
+
+- Při přepnutí obrazovky musíte znovu načíst celé HTML, což může být pomalé.
 - Sdílení dat mezi různými obrazovkami je obtížné.
 
-Dalším přístupem je mít pouze jeden HTML soubor a definovat více [HTML šablon](https://developer.mozilla.org/docs/Web/HTML/Element/template) pomocí elementu `<template>`. Šablona je znovupoužitelný HTML blok, který není prohlížečem zobrazen a musí být za běhu vytvořen instancí pomocí JavaScriptu.
+Další možností je mít pouze jeden soubor HTML a definovat v něm více [HTML šablon](https://developer.mozilla.org/docs/Web/HTML/Element/template) pomocí prvku `<template>`. Šablona je opakovaně použitelný blok HTML, který prohlížeč nezobrazuje a který je třeba za běhu vytvořit pomocí JavaScriptu.
 
-### Pojďme to postavit
+### Pojďme ji vytvořit
 
-Vytvoříme bankovní aplikaci se dvěma hlavními obrazovkami: přihlašovací stránkou a dashboardem. Nejprve přidáme do těla našeho HTML element placeholder – tohle je místo, kde se budou zobrazovat všechny naše různé obrazovky:
+Vytvoříme bankovní aplikaci se dvěma hlavními obrazovkami: přihlašovací stránkou a nástěnkou. Nejprve do těla HTML přidáme zástupný prvek – právě zde se zobrazí všechny naše různé obrazovky:
 
 ```html
 <div id="app">Loading...</div>
 ```
 
-**Co tento placeholder dělá:**
-- **Vytváří** kontejner s ID "app", kam se budou zobrazovat všechny obrazovky
-- **Zobrazuje** zprávu načítání, dokud JavaScript nespustí první obrazovku
-- **Poskytuje** jediné místo, kam se bude dynamicky vkládat obsah
-- **Umožňuje** snadné cílení z JavaScriptu pomocí `document.getElementById()`
+**Vysvětlení zástupného prvku:**
+- **Vytváří** kontejner s ID „app“, ve kterém se budou zobrazovat všechny obrazovky
+- **Zobrazuje** zprávu o načítání, dokud JavaScript neinicializuje první obrazovku
+- **Poskytuje** jediné místo pro připojení dynamického obsahu
+- **Umožňuje** snadné vyhledání z JavaScriptu pomocí `document.getElementById()`
 
-> 💡 **Profesionální tip**: Protože obsah tohoto elementu bude nahrazen, můžeme použít zobrazení zprávy o načítání nebo indikátor, který se ukáže během načítání aplikace.
+> 💡 **Tip**: Protože obsah tohoto prvku bude nahrazen, můžeme do něj vložit zprávu nebo ukazatel načítání, který se zobrazí během načítání aplikace.
 
-Dále přidáme pod to HTML šablonu pro přihlašovací stránku. Prozatím tam vložíme jen nadpis a sekci obsahující odkaz, který využijeme pro navigaci.
+Dále do HTML přidáme šablonu přihlašovací stránky. Prozatím do ní vložíme pouze nadpis a část obsahující odkaz, který použijeme k navigaci.
 
 ```html
 <template id="login">
@@ -178,15 +181,15 @@ Dále přidáme pod to HTML šablonu pro přihlašovací stránku. Prozatím tam
 </template>
 ```
 
-**Rozebrání přihlašovací šablony:**
-- **Definuje** šablonu s unikátním ID "login" pro cílení z JavaScriptu
-- **Obsahuje** hlavní nadpis, který nastavuje značku aplikace
-- **Má** sémantický element `<section>`, který seskupuje související obsah
-- **Obsahuje** navigační odkaz, který uživatele přesměruje na dashboard
+**Vysvětlení přihlašovací šablony:**
+- **Definuje** šablonu s jedinečným identifikátorem „login“, podle kterého ji vyhledá JavaScript
+- **Obsahuje** hlavní nadpis, který určuje značku aplikace
+- **Obsahuje** sémantický prvek `<section>` pro seskupení souvisejícího obsahu
+- **Poskytuje** navigační odkaz, který přesměruje uživatele na nástěnku
 
-Pak přidáme další HTML šablonu pro stránku dashboardu. Tato stránka bude obsahovat různé sekce:
+Poté přidáme další HTML šablonu pro stránku nástěnky. Tato stránka bude obsahovat různé části:
 
-- Hlavičku s titulkem a odkazem na odhlášení
+- Hlavičku s názvem a odkazem pro odhlášení
 - Aktuální zůstatek bankovního účtu
 - Seznam transakcí zobrazený v tabulce
 
@@ -215,88 +218,89 @@ Pak přidáme další HTML šablonu pro stránku dashboardu. Tato stránka bude 
 </template>
 ```
 
-**Pojďme porozumět jednotlivým částem dashboardu:**
-- **Strukturuje** stránku pomocí sémantického elementu `<header>` obsahujícího navigaci
-- **Zobrazuje** název aplikace konzistentně napříč obrazovkami pro branding
-- **Obsahuje** odkaz na odhlášení vedoucí zpět na přihlašovací obrazovku
-- **Ukazuje** aktuální zůstatek účtu v samostatné sekci
-- **Organizuje** transakční data pomocí správně strukturované HTML tabulky
-- **Definuje** hlavičky tabulky pro sloupce Datum, Položka a Částka
-- **Nechává** tělo tabulky prázdné pro pozdější dynamické naplnění
+**Pojďme si vysvětlit jednotlivé části nástěnky:**
+- **Strukturuje** stránku pomocí sémantického prvku `<header>` obsahujícího navigaci
+- **Zobrazuje** název aplikace na všech obrazovkách jednotně, aby posiloval značku
+- **Poskytuje** odkaz pro odhlášení, který přesměruje zpět na přihlašovací obrazovku
+- **Zobrazuje** aktuální zůstatek účtu ve vyhrazené části
+- **Organizuje** údaje o transakcích pomocí správně strukturované tabulky HTML
+- **Definuje** záhlaví tabulky pro sloupce Datum, Objekt a Částka
+- **Ponechává** tělo tabulky prázdné pro pozdější dynamické vložení obsahu
 
-> 💡 **Profesionální tip**: Při vytváření HTML šablon, pokud chcete vidět, jak by vypadaly, můžete zakomentovat řádky `<template>` a `</template>` tak, že je obalíte do `<!-- -->`.
+> 💡 **Tip**: Pokud chcete při vytváření HTML šablon vidět, jak budou vypadat, můžete zakomentovat řádky `<template>` a `</template>` tak, že je uzavřete do `<!-- -->`.
 
-### 🔄 **Pedagogická kontrola**
-**Porozumění systému šablon**: Před implementací JavaScriptu si ověřte, že rozumíte:
-- ✅ Jak se šablony liší od běžných HTML prvků
-- ✅ Proč zůstávají šablony skryté, dokud je JavaScript neaktivuje
-- ✅ Význam sémantické HTML struktury v šablonách
-- ✅ Jak šablony umožňují znovupoužitelné komponenty uživatelského rozhraní
+### 🔄 **Ověření porozumění**
+**Pochopení systému šablon**: Než začnete implementovat JavaScript, ujistěte se, že rozumíte:
+- ✅ Rozdílu mezi šablonami a běžnými prvky HTML
+- ✅ Proč šablony zůstávají skryté, dokud je neaktivuje JavaScript
+- ✅ Významu sémantické struktury HTML v šablonách
+- ✅ Jak šablony umožňují vytvářet opakovaně použitelné komponenty uživatelského rozhraní
 
-**Rychlý sebepoznávací test**: Co se stane, když odstraníte tagy `<template>` kolem vašeho HTML?
-*Odpověď: Obsah se ihned zobrazí a ztrácí funkci šablony*
+**Rychlý test**: Co se stane, když z okolí HTML odstraníte značky `<template>`?
+*Odpověď: Obsah se okamžitě zobrazí a přestane fungovat jako šablona*
 
-**Výhody architektury**: Šablony poskytují:
-- **Znovupoužitelnost**: Jedna definice, více instancí
-- **Výkon**: Bez zbytečného zpracování HTML
-- **Údržbu**: Centralizovanou strukturu UI
+**Výhody architektury**: Šablony přinášejí:
+- **Opakovanou použitelnost**: Jedna definice, více instancí
+- **Výkon**: Žádné zbytečné zpracování HTML
+- **Snadnou údržbu**: Centralizovanou strukturu uživatelského rozhraní
 - **Flexibilitu**: Dynamické přepínání obsahu
 
-✅ Proč myslíte, že používáme atributy `id` na šablonách? Můžeme použít něco jiného, třeba třídy?
+✅ Proč podle vás u šablon používáme atributy `id`? Mohli bychom použít něco jiného, například třídy?
 
 ## Oživení šablon pomocí JavaScriptu
 
-Teď musíme naše šablony zpřístupnit. Stejně jako 3D tiskárna vezme digitální plán a vytvoří fyzický objekt, JavaScript z našich skrytých šablon vytváří viditelné, interaktivní prvky, které uživatelé vidí a používají.
+Teď musíme zajistit, aby naše šablony fungovaly. Podobně jako 3D tiskárna převádí digitální předlohu na fyzický objekt, JavaScript převádí naše skryté šablony na viditelné interaktivní prvky, které uživatelé mohou vidět a používat.
 
-Proces následuje tři konzistentní kroky, které tvoří základ moderního webového vývoje. Jakmile tento vzor pochopíte, uvidíte jej v mnoha frameworcích a knihovnách.
+Tento proces se řídí třemi opakujícími se kroky, které tvoří základ moderního vývoje webu. Jakmile tento vzorec pochopíte, poznáte ho v mnoha frameworcích a knihovnách.
 
-Pokud vyzkoušíte svůj současný HTML soubor v prohlížeči, uvidíte, že zůstane na `Loading...`. Je to proto, že musíme přidat nějaký JavaScriptový kód, který vytvoří a zobrazí HTML šablony.
+Pokud si aktuální soubor HTML otevřete v prohlížeči, zjistíte, že zůstane zobrazeno `Loading...`. Je to proto, že musíme přidat kód JavaScriptu, který vytvoří instance HTML šablon a zobrazí je.
 
-Vytvoření instance šablony se obvykle dělá ve 3 krocích:
+Vytvoření instance šablony obvykle probíhá ve 3 krocích:
 
-1. Najít element šablony v DOM, například pomocí [`document.getElementById`](https://developer.mozilla.org/docs/Web/API/Document/getElementById).
-2. Naklonovat element šablony pomocí [`cloneNode`](https://developer.mozilla.org/docs/Web/API/Node/cloneNode).
-3. Připojit ji do DOM pod viditelný element, například pomocí [`appendChild`](https://developer.mozilla.org/docs/Web/API/Node/appendChild).
+1. Vyhledejte prvek šablony v DOM, například pomocí [`document.getElementById`](https://developer.mozilla.org/docs/Web/API/Document/getElementById).
+2. Naklonujte prvek šablony pomocí [`cloneNode`](https://developer.mozilla.org/docs/Web/API/Node/cloneNode).
+3. Připojte ho v DOM pod viditelný prvek, například pomocí [`appendChild`](https://developer.mozilla.org/docs/Web/API/Node/appendChild).
 
 ```mermaid
 flowchart TD
-    A[🔍 Krok 1: Najděte šablonu] --> B[📋 Krok 2: Naklonujte šablonu]
-    B --> C[🔗 Krok 3: Připojte k DOM]
+    A[🔍 Step 1: Find Template] --> B[📋 Step 2: Clone Template]
+    B --> C[🔗 Step 3: Attach to DOM]
     
     A1["document.getElementById('login')"] --> A
     B1["template.content.cloneNode(true)"] --> B  
     C1["app.appendChild(view)"] --> C
     
-    C --> D[👁️ Šablona viditelná uživateli]
+    C --> D[👁️ Template Visible to User]
     
     style A fill:#e1f5fe
     style B fill:#f3e5f5
     style C fill:#e8f5e8
     style D fill:#fff3e0
 ```
-**Vizualizace procesu:**
-- **Krok 1** najde skrytou šablonu ve struktuře DOM
-- **Krok 2** vytvoří pracovní kopii, která může být bezpečně upravena
-- **Krok 3** vloží kopii do viditelné části stránky
-- **Výsledek** je funkční obrazovka, s níž může uživatel interagovat
 
-✅ Proč je potřeba šablonu klonovat před připojením k DOM? Co myslíte, co by se stalo, kdybychom tento krok přeskočili?
+**Postup krok za krokem:**
+- **Krok 1** vyhledá skrytou šablonu ve struktuře DOM
+- **Krok 2** vytvoří pracovní kopii, kterou lze bezpečně upravovat
+- **Krok 3** vloží kopii do viditelné oblasti stránky
+- **Výsledkem** je funkční obrazovka, se kterou mohou uživatelé pracovat
+
+✅ Proč musíme šablonu před připojením k DOM naklonovat? Co myslíte, že by se stalo, kdybychom tento krok přeskočili?
 
 ### Úkol
 
-Vytvořte nový soubor nazvaný `app.js` ve svém projektovém adresáři a importujte tento soubor v sekci `<head>` vašeho HTML:
+Vytvořte ve složce projektu nový soubor s názvem `app.js` a importujte ho do části `<head>` ve svém HTML:
 
 ```html
 <script src="app.js" defer></script>
 ```
 
-**Co tento import skriptu znamená:**
-- **Propojuje** JavaScriptový soubor s naším HTML dokumentem
-- **Používá** atribut `defer`, aby se skript spustil až po dokončení parsování HTML
-- **Zajišťuje** přístup ke všem DOM prvkům, protože jsou plně načtené před spuštěním skriptu
-- **Dodržuje** moderní nejlepší praxi pro načítání skriptů a výkon
+**Vysvětlení importu skriptu:**
+- **Propojuje** soubor JavaScriptu s dokumentem HTML
+- **Používá** atribut `defer`, aby se skript spustil až po dokončení zpracování HTML
+- **Umožňuje** přístup ke všem prvkům DOM, protože před spuštěním skriptu jsou již plně načtené
+- **Dodržuje** moderní doporučené postupy pro načítání skriptů a výkon
 
-V souboru `app.js` vytvoříme novou funkci `updateRoute`:
+Nyní v souboru `app.js` vytvoříme novou funkci `updateRoute`:
 
 ```js
 function updateRoute(templateId) {
@@ -308,71 +312,73 @@ function updateRoute(templateId) {
 }
 ```
 
-**Krok za krokem, co se děje:**
-- **Najde** element šablony podle unikátního ID
+**Co se děje, krok za krokem:**
+- **Vyhledá** prvek šablony pomocí jeho jedinečného ID
 - **Vytvoří** hlubokou kopii obsahu šablony pomocí `cloneNode(true)`
-- **Najde** kontejner aplikace, kam bude obsah zobrazen
-- **Vyčistí** veškerý stávající obsah kontejneru aplikace
-- **Vloží** klonovaný šablonový obsah do viditelného DOM
+- **Najde** kontejner aplikace, ve kterém se zobrazí obsah
+- **Vymaže** veškerý stávající obsah kontejneru aplikace
+- **Vloží** obsah naklonované šablony do viditelné části DOM
 
-Nyní zavolejte tuto funkci s některou ze šablon a podívejte se na výsledek.
+Nyní zavolejte tuto funkci s jednou ze šablon a podívejte se na výsledek.
 
 ```js
 updateRoute('login');
 ```
 
-**Co tento volání funkce dělá:**
+**Co toto volání funkce provede:**
 - **Aktivuje** přihlašovací šablonu předáním jejího ID jako parametru
 - **Ukazuje**, jak programově přepínat mezi různými obrazovkami aplikace
 - **Zobrazuje** přihlašovací obrazovku místo zprávy „Loading...“
 
-✅ Jaký je účel tohoto kódu `app.innerHTML = '';`? Co by se stalo bez něj?
+✅ K čemu slouží tento kód `app.innerHTML = '';`? Co se stane bez něj?
 
-## Vytváření trasování (Routes)
+## Vytváření tras
 
-Směrování je v podstatě spojení URL s odpovídajícím obsahem. Představte si, jak dřívější telefonní operátorky používaly ústředny k přesměrování hovorů – přijaly příchozí požadavek a spojily jej s cílovým místem. Webové směrování funguje podobně, vezme požadavek URL a určí, jaký obsah zobrazit.
+Směrování v podstatě spočívá v přiřazování URL ke správnému obsahu. Představte si, jak první telefonní operátoři používali ústředny k propojení hovorů – přijali příchozí požadavek a přesměrovali ho na správné místo. Podobně funguje směrování na webu: přijme požadavek s URL a určí, jaký obsah zobrazit.
 
 ```mermaid
 flowchart LR
-    A["🌐 Cesta URL<br/>/dashboard"] --> B["🗺️ Objekt tras<br/>Vyhledávání"]
-    B --> C["🎯 ID šablony<br/>'dashboard'"]
-    C --> D["📌 Najít šablonu<br/>getElementById"]
-    D --> E["👁️ Zobrazit obrazovku<br/>Klonovat & připojit"]
+    A["🌐 URL Path<br/>/dashboard"] --> B["🗺️ Routes Object<br/>Lookup"]
+    B --> C["🎯 Template ID<br/>'dashboard'"]
+    C --> D["📌 Find Template<br/>getElementById"]
+    D --> E["👁️ Display Screen<br/>Clone & Append"]
     
     F["📍 /login"] --> G["🎯 'login'"]
-    H["📍 /unknown"] --> I["❌ Nenalezeno"]
-    I --> J["🔄 Přesměrovat na /login"]
+    H["📍 /unknown"] --> I["❌ Not Found"]
+    I --> J["🔄 Redirect to /login"]
     
     style B fill:#e3f2fd
     style E fill:#e8f5e8
     style I fill:#ffebee
     style J fill:#fff3e0
 ```
-Tradičně webové servery toto řešily tak, že pro různé URL poskytovaly různé HTML soubory. Protože nyní stavíme jednostránkovou aplikaci, musíme směrování ošetřit sami v JavaScriptu. Tento přístup nám dává větší kontrolu nad uživatelským zážitkem a výkonem.
+
+Tradičně tuto činnost zajišťovaly webové servery tím, že pro různé URL poskytovaly různé soubory HTML. Protože vytváříme jednostránkovou aplikaci, musíme směrování zajistit sami pomocí JavaScriptu. Tento přístup nám poskytuje větší kontrolu nad uživatelským zážitkem a výkonem.
 
 ```mermaid
 flowchart LR
-    A["🌐 Cesta URL<br/>/dashboard"] --> B["🗺️ Objekt tras<br/>Vyhledání"]
-    B --> C["🎯 ID šablony<br/>'dashboard'"]
-    C --> D["📄 Najít šablonu<br/>getElementById"]
-    D --> E["👁️ Zobrazit obrazovku<br/>Klonovat a připojit"]
+    A["🌐 URL Path<br/>/dashboard"] --> B["🗺️ Routes Object<br/>Lookup"]
+    B --> C["🎯 Template ID<br/>'dashboard'"]
+    C --> D["📄 Find Template<br/>getElementById"]
+    D --> E["👁️ Display Screen<br/>Clone & Append"]
     
     F["📍 /login"] --> G["🎯 'login'"]
-    H["📍 /unknown"] --> I["❌ Nenalezeno"]
-    I --> J["🔄 Přesměrovat na /login"]
+    H["📍 /unknown"] --> I["❌ Not Found"]
+    I --> J["🔄 Redirect to /login"]
     
     style B fill:#e3f2fd
     style E fill:#e8f5e8
     style I fill:#ffebee
     style J fill:#fff3e0
 ```
-**Pochopení směrovacího toku:**
-- **Změny URL** spouštějí vyhledání v naší konfiguraci tras
-- **Platné trasy** jsou mapovány na konkrétní ID šablon pro vykreslení
-- **Neplatné trasy** spouští záložní chování, aby nedošlo k chybám
-- **Vykreslení šablony** probíhá dle tří kroků, které jsme se naučili
 
-Když mluvíme o webové aplikaci, směrováním nazýváme úmysl mapovat **URL** na konkrétní obrazovky, které se mají zobrazit. Na webové stránce s více HTML soubory se to děje automaticky, protože cesty k souborům se zobrazují v URL. Například se soubory ve vašem projektovém adresáři:
+**Vysvětlení průběhu směrování:**
+- **Změny URL** spouštějí vyhledání v konfiguraci tras
+- **Platné trasy** odpovídají konkrétním ID šablon určeným k vykreslení
+- **Neplatné trasy** spouštějí záložní chování, které předchází chybovým stavům
+- **Vykreslení šablony** probíhá ve třech krocích, které jsme si ukázali dříve
+
+V souvislosti s webovou aplikací označujeme jako *směrování* záměr mapovat **URL** na konkrétní obrazovky, které se mají zobrazit. Na webu s více soubory HTML k tomu dochází automaticky, protože cesty k souborům se promítají do URL. Například v projektu s těmito soubory:
 
 ```
 mywebsite/index.html
@@ -380,7 +386,7 @@ mywebsite/login.html
 mywebsite/admin/index.html
 ```
 
-Pokud vytvoříte webový server se složkou `mywebsite` jako kořenovou, bude mapování URL vypadat:
+Pokud vytvoříte webový server s `mywebsite` jako kořenovým adresářem, mapování URL bude následující:
 
 ```
 https://site.com            --> mywebsite/index.html
@@ -388,11 +394,11 @@ https://site.com/login.html --> mywebsite/login.html
 https://site.com/admin/     --> mywebsite/admin/index.html
 ```
 
-Pro naši webovou aplikaci však používáme jediný HTML soubor obsahující všechny obrazovky, takže toto výchozí chování nám nepomůže. Musíme tuto mapu vytvořit ručně a provádět aktualizaci zobrazené šablony pomocí JavaScriptu.
+Naše webová aplikace však používá jediný soubor HTML obsahující všechny obrazovky, takže nám toto výchozí chování nepomůže. Toto mapování musíme vytvořit ručně a pomocí JavaScriptu aktualizovat zobrazenou šablonu.
 
 ### Úkol
 
-Použijeme jednoduchý objekt k implementaci [mapy](https://en.wikipedia.org/wiki/Associative_array) mezi cestami URL a našimi šablonami. Přidejte tento objekt na začátek svého souboru `app.js`.
+K implementaci [mapy](https://en.wikipedia.org/wiki/Associative_array) mezi cestami URL a našimi šablonami použijeme jednoduchý objekt. Přidejte tento objekt na začátek souboru `app.js`.
 
 ```js
 const routes = {
@@ -401,12 +407,13 @@ const routes = {
 };
 ```
 
-**Co tato konfigurace tras znamená:**
-- **Definuje** mapování mezi URL cestami a identifikátory šablon
-- **Používá** syntaxi objektu, kdy klíče jsou URL cesty a hodnoty obsahují informace o šabloně
-- **Umožňuje** snadné vyhledávání, kterou šablonu zobrazit pro danou URL
-- **Poskytuje** škálovatelnou strukturu pro přidání nových tras v budoucnu
-Nyní trochu upravme funkci `updateRoute`. Místo předávání přímo `templateId` jako argumentu chceme nejprve získat aktuální URL a pak použít naši mapu pro získání odpovídající hodnoty ID šablony. Můžeme využít [`window.location.pathname`](https://developer.mozilla.org/docs/Web/API/Location/pathname) pro získání pouze části cesty z URL.
+**Vysvětlení konfigurace tras:**
+- **Definuje** mapování mezi cestami URL a identifikátory šablon
+- **Používá** syntaxi objektu, kde klíče představují cesty URL a hodnoty obsahují informace o šabloně
+- **Umožňuje** snadno zjistit, kterou šablonu zobrazit pro libovolnou zadanou URL
+- **Poskytuje** škálovatelnou strukturu pro budoucí přidávání nových tras
+
+Nyní trochu upravíme funkci `updateRoute` . Místo přímého předání hodnoty `templateId` jako argumentu ji chceme získat tak, že nejprve zjistíme aktuální URL a poté pomocí naší mapy získáme odpovídající ID šablony. Můžeme použít [`window.location.pathname`](https://developer.mozilla.org/docs/Web/API/Location/pathname) k získání samotné části URL obsahující cestu.
 
 ```js
 function updateRoute() {
@@ -421,22 +428,22 @@ function updateRoute() {
 }
 ```
 
-**Rozbor toho, co se zde děje:**
+**Co se zde děje:**
 - **Získá** aktuální cestu z URL v prohlížeči pomocí `window.location.pathname`
-- **Najde** odpovídající konfiguraci trasy v našem objektu routes
+- **Vyhledá** odpovídající konfiguraci trasy v našem objektu tras
 - **Získá** ID šablony z konfigurace trasy
-- **Následuje** stejný proces renderování šablony jako dříve
-- **Vytvoří** dynamický systém, který reaguje na změny URL
+- **Použije** stejný postup vykreslení šablony jako dříve
+- **Vytvoří** dynamický systém reagující na změny URL
 
-Zde jsme namapovali deklarované trasy na odpovídající šablony. Můžete si to vyzkoušet a ověřit, že to správně funguje tím, že ručně změníte URL ve vašem prohlížeči.
+Zde jsme přiřadili deklarované trasy k odpovídajícím šablonám. Správnou funkčnost můžete ověřit ruční změnou URL v prohlížeči.
 
-✅ Co se stane, když zadáte neznámou cestu v URL? Jak bychom to mohli vyřešit?
+✅ Co se stane, když do URL zadáte neznámou cestu? Jak bychom to mohli vyřešit?
 
 ## Přidání navigace
 
-Po zavedení směrování uživatelé potřebují způsob, jak se v aplikaci pohybovat. Tradiční webové stránky při kliknutí na odkazy načítají celé stránky znovu, ale my chceme aktualizovat URL i obsah bez obnovování stránky. To vytváří plynulejší zážitek podobný tomu, jak desktopové aplikace přepínají mezi různými pohledy.
+Když už máme směrování, uživatelé potřebují způsob, jak se v aplikaci pohybovat. Tradiční weby při kliknutí na odkazy znovu načítají celé stránky, ale my chceme aktualizovat URL i obsah bez opětovného načítání stránky. Výsledkem je plynulejší práce podobná přepínání mezi různými zobrazeními v desktopových aplikacích.
 
-Musíme koordinovat dvě věci: aktualizaci URL v prohlížeči, aby uživatelé mohli stránky zálohovat a sdílet odkazy, a zobrazení odpovídajícího obsahu. Pokud je to správně implementováno, vzniká plynulá navigace, kterou uživatelé od moderních aplikací očekávají.
+Musíme koordinovat dvě věci: aktualizaci URL v prohlížeči, aby si uživatelé mohli stránky ukládat do záložek a sdílet odkazy, a zobrazení odpovídajícího obsahu. Při správné implementaci vznikne plynulá navigace, kterou uživatelé od moderních aplikací očekávají.
 
 ```mermaid
 sequenceDiagram
@@ -445,76 +452,77 @@ sequenceDiagram
     participant App
     participant Template
     
-    User->>Browser: Klikne na odkaz "Přihlášení"
-    Browser->>App: vyvolána událost onclick
-    App->>App: preventDefault() & navigace('/dashboard')
+    User->>Browser: Clicks "Login" link
+    Browser->>App: onclick event triggered
+    App->>App: preventDefault() & navigate('/dashboard')
     App->>Browser: history.pushState('/dashboard')
-    Browser->>Browser: URL se změní na /dashboard
-    App->>App: zavolána updateRoute()
-    App->>Template: Najdi a zkopíruj šablonu dashboardu
-    Template->>App: Vrátit zkopírovaný obsah
-    App->>Browser: Nahradit obsah aplikace šablonou
-    Browser->>User: Zobrazit obrazovku dashboardu
+    Browser->>Browser: URL updates to /dashboard
+    App->>App: updateRoute() called
+    App->>Template: Find & clone dashboard template
+    Template->>App: Return cloned content
+    App->>Browser: Replace app content with template
+    Browser->>User: Display dashboard screen
     
-    Note over User,Template: Uživatelské kliknutí na tlačítko zpět v prohlížeči
+    Note over User,Template: User clicks browser back button
     
-    User->>Browser: Klikne na tlačítko zpět
-    Browser->>Browser: Historie se vrátí na /login
-    Browser->>App: událost popstate vyvolána
-    App->>App: automaticky zavolána updateRoute()
-    App->>Template: Najdi a zkopíruj šablonu přihlášení
-    Template->>App: Vrátit zkopírovaný obsah
-    App->>Browser: Nahradit obsah aplikace šablonou
-    Browser->>User: Zobrazit přihlašovací obrazovku
+    User->>Browser: Clicks back button
+    Browser->>Browser: History moves back to /login
+    Browser->>App: popstate event fired
+    App->>App: updateRoute() called automatically
+    App->>Template: Find & clone login template
+    Template->>App: Return cloned content
+    App->>Browser: Replace app content with template
+    Browser->>User: Display login screen
 ```
-### 🔄 **Pedagogická kontrola**
-**Architektura Single-Page Application**: Ověřte si pochopení celého systému:
-- ✅ Jak se klientské směrování liší od tradičního serverového směrování?
-- ✅ Proč je History API nezbytné pro správnou navigaci SPA?
-- ✅ Jak šablony umožňují dynamický obsah bez obnovování stránky?
-- ✅ Jakou roli hraje zpracování událostí při přesměrování navigace?
 
-**Integrace systému**: Vaše SPA prokazuje:
-- **Správa šablon**: znovupoužitelné UI komponenty s dynamickým obsahem
-- **Klientské směrování**: správa URL bez požadavků na server
-- **Architektura založená na událostech**: reakce na navigaci a uživatelské interakce
-- **Integrace s prohlížečem**: správná podpora historie a tlačítek zpět/vpřed
-- **Optimalizace výkonu**: rychlé přechody a snížená zátěž serveru
+### 🔄 **Ověření znalostí**
+**Architektura jednostránkové aplikace**: Ověřte si, že rozumíte celému systému:
+- ✅ Jak se směrování na straně klienta liší od tradičního směrování na straně serveru?
+- ✅ Proč je History API nezbytné pro správnou navigaci v SPA?
+- ✅ Jak šablony umožňují dynamický obsah bez opětovného načítání stránek?
+- ✅ Jakou roli hraje zpracování událostí při zachytávání navigace?
 
-**Profesionální vzory**: Implementovali jste:
-- **Oddělení modelu a zobrazení**: šablony oddělené od aplikační logiky
-- **Správa stavu**: synchronizace stavu URL a zobrazeného obsahu
-- **Postupné vylepšování**: JavaScript rozšiřuje základní funkčnost HTML
-- **Uživatelská zkušenost**: plynulá, aplikaci podobná navigace bez obnovení stránky
+**Integrace systému**: Vaše SPA ukazuje:
+- **Správa šablon**: Opakovaně použitelné komponenty rozhraní s dynamickým obsahem
+- **Směrování na straně klienta**: Správa URL bez požadavků na server
+- **Architektura řízená událostmi**: Pohotová navigace a interakce s uživatelem
+- **Integrace s prohlížečem**: Správná podpora historie a tlačítek zpět/vpřed
+- **Optimalizace výkonu**: Rychlé přechody a menší zatížení serveru
 
-> � **Architektonický pohled**: Komponenty navigačního systému
+**Profesionální návrhové vzory**: Implementovali jste:
+- **Oddělení modelu a zobrazení**: Šablony oddělené od aplikační logiky
+- **Správa stavu**: Stav URL synchronizovaný se zobrazeným obsahem
+- **Progresivní vylepšování**: JavaScript rozšiřuje základní funkčnost HTML
+- **Uživatelský zážitek**: Plynulá navigace jako v aplikaci bez opětovného načítání stránek
+
+> � **Pohled na architekturu**: Komponenty navigačního systému
 >
 > **Co vytváříte:**
-> - **🔄 Správa URL**: aktualizuje adresní řádek prohlížeče bez obnovy stránky
-> - **📋 Systém šablon**: dynamicky mění obsah podle aktuální trasy  
-> - **📚 Integrace historie**: zachovává podporu tlačítek zpět/vpřed v prohlížeči
-> - **🛡️ Zpracování chyb**: elegantní záložní postupy pro neplatné nebo chybějící trasy
+> - **🔄 Správa URL**: Aktualizuje adresní řádek prohlížeče bez opětovného načítání stránky
+> - **📋 Systém šablon**: Dynamicky mění obsah podle aktuální trasy  
+> - **📚 Integrace historie**: Zachovává funkčnost tlačítek prohlížeče zpět/vpřed
+> - **🛡️ Zpracování chyb**: Šetrná náhradní řešení pro neplatné nebo chybějící trasy
 >
 > **Jak komponenty spolupracují:**
 > - **Naslouchá** navigačním událostem (kliknutí, změny historie)
 > - **Aktualizuje** URL pomocí History API
-> - **Zobrazuje** odpovídající šablonu pro novou trasu
-> - **Udržuje** plynulý uživatelský zážitek
+> - **Vykreslí** odpovídající šablonu pro novou trasu
+> - **Zajišťuje** plynulý uživatelský zážitek v celém procesu
 
-Dalším krokem naší aplikace je přidat možnost navigovat mezi stránkami bez nutnosti ručně měnit URL. Znamená to dvě věci:
+Dalším krokem v naší aplikaci je přidat možnost přecházet mezi stránkami bez nutnosti ručně měnit URL. To zahrnuje dvě věci:
 
-  1. Aktualizovat aktuální URL
-  2. Aktualizovat zobrazenou šablonu dle nové URL
+  1. Aktualizaci aktuální URL
+  2. Aktualizaci zobrazené šablony podle nové URL
 
-O druhé části jsme už se postarali funkcí `updateRoute`, takže teď musíme přijít na to, jak změnit aktuální URL.
+O druhou část jsme se již postarali pomocí funkce `updateRoute` , takže musíme zjistit, jak aktualizovat aktuální URL.
 
-Budeme muset použít JavaScript, konkrétně [`history.pushState`](https://developer.mozilla.org/docs/Web/API/History/pushState), která umožňuje aktualizovat URL a vytvořit novou položku v historii prohlížeče, aniž by se stránka znovu načetla.
+Budeme muset použít JavaScript, konkrétně [`history.pushState`](https://developer.mozilla.org/docs/Web/API/History/pushState) , které umožňuje aktualizovat URL a vytvořit nový záznam v historii prohlížení bez opětovného načtení HTML.
 
-> ⚠️ **Důležitá poznámka**: Zatímco HTML prvek kotvy [`<a href>`](https://developer.mozilla.org/docs/Web/HTML/Element/a) lze použít samostatně pro vytváření hypertextových odkazů na různé URL, při kliknutí způsobí standardní obnovu stránky. Je nutné toto chování zabránit při zpracování směrování pomocí vlastního JavaScriptu pomocí funkce preventDefault() na klikací události.
+> ⚠️ **Důležitá poznámka**: Přestože lze HTML element odkazu [`<a href>`](https://developer.mozilla.org/docs/Web/HTML/Element/a) použít samostatně k vytvoření hypertextových odkazů na různé URL, prohlížeč ve výchozím nastavení znovu načte HTML. Při zpracování směrování pomocí vlastního JavaScriptu je nutné tomuto chování zabránit pomocí funkce preventDefault() u události kliknutí.
 
 ### Úkol
 
-Vytvořme novou funkci, kterou můžeme použít k navigaci v naší aplikaci:
+Vytvořme novou funkci, kterou můžeme použít k navigaci v aplikaci:
 
 ```js
 function navigate(path) {
@@ -523,15 +531,15 @@ function navigate(path) {
 }
 ```
 
-**Porozumění této navigační funkci:**
+**Jak tato navigační funkce funguje:**
 - **Aktualizuje** URL v prohlížeči na novou cestu pomocí `history.pushState`
-- **Přidává** novou položku do zásobníku historie pro správnou podporu tlačítek zpět/vpřed
+- **Přidá** nový záznam do zásobníku historie prohlížeče pro správnou podporu tlačítek zpět/vpřed
 - **Spustí** funkci `updateRoute()` pro zobrazení odpovídající šablony
-- **Udržuje** zážitek single-page aplikace bez obnovení stránky
+- **Zachovává** fungování jednostránkové aplikace bez opětovného načítání stránek
 
-Tato metoda nejprve aktualizuje aktuální URL podle zadané cesty, pak aktualizuje šablonu. Vlastnost `window.location.origin` vrací kořenovou URL, což nám umožňuje sestavit kompletní URL z předané cesty.
+Tato metoda nejprve aktualizuje aktuální URL podle zadané cesty a poté aktualizuje šablonu. Vlastnost `window.location.origin` vrací kořen URL, což nám umožňuje sestavit úplnou URL ze zadané cesty.
 
-Protože nyní máme tuto funkci, můžeme se postarat o problém, který nastává, pokud cesta neodpovídá žádné definované trase. Upravením funkce `updateRoute` přidáme záložní řešení pro případ, kdy nenajdeme shodu.
+Nyní, když máme tuto funkci, můžeme vyřešit problém, kdy cesta neodpovídá žádné definované trase. Upravíme funkci `updateRoute` tak, aby při nenalezení shody použila jednu z existujících tras jako náhradní řešení.
 
 ```js
 function updateRoute() {
@@ -550,15 +558,15 @@ function updateRoute() {
 }
 ```
 
-**Klíčové body k zapamatování:**
-- **Kontroluje**, zda existuje trasa pro aktuální cestu
-- **Přesměruje** na přihlašovací stránku při přístupu na neplatnou trasu
-- **Poskytuje** záložní mechanismus, který zabraňuje rozbití navigace
-- **Zajišťuje**, že uživatel vždy vidí platnou obrazovku, i při nesprávných URL
+**Důležité body k zapamatování:**
+- **Ověří** , zda pro aktuální cestu existuje trasa
+- **Přesměruje** na přihlašovací stránku při přístupu k neplatné trase
+- **Poskytuje** náhradní mechanismus, který zabraňuje nefunkční navigaci
+- **Zajišťuje** , že uživatelé vždy uvidí platnou obrazovku, a to i při nesprávné URL
 
-Pokud trasa nebude nalezena, nyní přesměrujeme na stránku `login`.
+Pokud trasu nelze najít, přesměrujeme nyní uživatele na stránku `login` .
 
-Teď vytvořme funkci, která získá URL při kliknutí na odkaz a zabrání výchozímu chování prohlížeče:
+Nyní vytvoříme funkci, která získá URL při kliknutí na odkaz a zabrání výchozímu chování odkazu v prohlížeči:
 
 ```js
 function onLinkClick(event) {
@@ -567,11 +575,11 @@ function onLinkClick(event) {
 }
 ```
 
-**Rozbor tohoto zpracování kliknutí:**
-- **Zabrání** výchozímu chování prohlížeče u odkazu pomocí `preventDefault()`
-- **Získá** cílovou URL z kliknutého prvku odkazu
-- **Volá** naši vlastní funkci pro navigaci místo načtení stránky znovu
-- **Udržuje** plynulý zážitek single-page aplikace
+**Jak funguje tento obslužný kód kliknutí:**
+- **Zabrání** výchozímu chování odkazu v prohlížeči pomocí `preventDefault()`
+- **Získá** cílovou URL z elementu odkazu, na který uživatel klikl
+- **Zavolá** naši vlastní navigační funkci místo opětovného načtení stránky
+- **Zachovává** plynulé fungování jednostránkové aplikace
 
 ```html
 <a href="/dashboard" onclick="onLinkClick(event)">Login</a>
@@ -579,23 +587,23 @@ function onLinkClick(event) {
 <a href="/login" onclick="onLinkClick(event)">Logout</a>
 ```
 
-**Co tento přiřazený onclick celý dělá:**
-- **Spojuje** každý odkaz s naším vlastním navigačním systémem
-- **Předává** klikací událost do naší funkce `onLinkClick` pro zpracování
-- **Umožňuje** plynulou navigaci bez znovunačtení stránky
-- **Udržuje** správnou strukturu URL, kterou mohou uživatelé zálohovat nebo sdílet
+**Co zajišťuje toto navázání onclick:**
+- **Propojí** každý odkaz s naším vlastním navigačním systémem
+- **Předá** událost kliknutí naší funkci `onLinkClick` ke zpracování
+- **Umožňuje** plynulou navigaci bez opětovného načítání stránek
+- **Zachovává** správnou strukturu URL, kterou si uživatelé mohou uložit do záložek nebo sdílet
 
-Atribut [`onclick`](https://developer.mozilla.org/docs/Web/API/GlobalEventHandlers/onclick) přiřazuje událost kliknutí k JavaScriptovému kódu, zde volání funkce `navigate()`.
+Atribut [`onclick`](https://developer.mozilla.org/docs/Web/API/GlobalEventHandlers/onclick) propojuje událost `click` s kódem JavaScriptu, zde s voláním funkce `navigate()` .
 
-Vyzkoušejte kliknutí na tyto odkazy, nyní byste měli být schopni přecházet mezi různými obrazovkami aplikace.
+Zkuste na tyto odkazy kliknout. Nyní byste měli být schopni přecházet mezi různými obrazovkami aplikace.
 
-✅ Metoda `history.pushState` je součástí standardu HTML5 a je implementována ve [všech moderních prohlížečích](https://caniuse.com/?search=pushState). Pokud vytváříte webovou aplikaci pro starší prohlížeče, existuje trik, který můžete použít místo tohoto API: využitím [hash (`#`)](https://en.wikipedia.org/wiki/URI_fragment) před cestou můžete implementovat směrování, které funguje s běžnou navigací pomocí kotvy a stránka se nepřenačítá, protože hash byl původně určen pro vytváření vnitřních odkazů uvnitř stránky.
+✅ Metoda `history.pushState` je součástí standardu HTML5 a je implementována ve [všech moderních prohlížečích](https://caniuse.com/?search=pushState). Pokud vytváříte webovou aplikaci pro starší prohlížeče, můžete místo tohoto API použít trik: pomocí [znaku hash (`#`)](https://en.wikipedia.org/wiki/URI_fragment) před cestou můžete implementovat směrování, které funguje s běžnou navigací pomocí odkazů a nenačítá stránku znovu, protože jeho účelem bylo vytvářet interní odkazy v rámci stránky.
 
-## Jak fungují tlačítka Zpět a Vpřed
+## Zprovoznění tlačítek Zpět a Vpřed
 
-Tlačítka zpět a vpřed jsou základem procházení webu, podobně jako operátoři misí NASA mohou během vesmírných misí zkontrolovat předchozí stavy systému. Uživatelé od těchto tlačítek očekávají funkčnost a pokud nefungují, narušuje to očekávané chování při prohlížení.
+Tlačítka Zpět a Vpřed jsou základem prohlížení webu, podobně jako mohou řídicí pracovníci NASA během vesmírných misí kontrolovat předchozí stavy systémů. Uživatelé očekávají, že tato tlačítka budou fungovat, a pokud nefungují, narušuje to očekávaný způsob prohlížení.
 
-Naše single-page aplikace potřebuje další konfiguraci, aby to podporovala. Prohlížeč si uchovává zásobník historie (do kterého jsme přidávali pomocí `history.pushState`), ale když uživatel změní historii, naše aplikace musí reagovat aktualizací zobrazeného obsahu.
+Naše jednostránková aplikace potřebuje další nastavení, aby to podporovala. Prohlížeč udržuje zásobník historie (do kterého jsme přidávali záznamy pomocí `history.pushState`), ale když uživatelé touto historií procházejí, naše aplikace musí odpovídajícím způsobem aktualizovat zobrazený obsah.
 
 ```mermaid
 sequenceDiagram
@@ -604,220 +612,222 @@ sequenceDiagram
     participant App
     participant Template
     
-    User->>Browser: Klikne na odkaz "Přihlásit se"
-    Browser->>App: aktivována událost onclick
-    App->>App: preventDefault() & navigace('/dashboard')
+    User->>Browser: Clicks "Login" link
+    Browser->>App: onclick event triggered
+    App->>App: preventDefault() & navigate('/dashboard')
     App->>Browser: history.pushState('/dashboard')
-    Browser->>Browser: URL se aktualizuje na /dashboard
-    App->>App: zavolá se updateRoute()
-    App->>Template: Najdi a naklonuj šablonu dashboardu
-    Template->>App: Vrátí nakloněný obsah
-    App->>Browser: Nahradí obsah aplikace šablonou
-    Browser->>User: Zobrazí obrazovku dashboardu
+    Browser->>Browser: URL updates to /dashboard
+    App->>App: updateRoute() called
+    App->>Template: Find & clone dashboard template
+    Template->>App: Return cloned content
+    App->>Browser: Replace app content with template
+    Browser->>User: Display dashboard screen
     
-    Note over User,Template: Uživatel klikne na tlačítko zpět v prohlížeči
+    Note over User,Template: User clicks browser back button
     
-    User->>Browser: Klikne na tlačítko zpět
-    Browser->>Browser: Historie se posune zpět na /login
-    Browser->>App: vyvolána událost popstate
-    App->>App: updateRoute() zavoláno automaticky
-    App->>Template: Najdi a naklonuj šablonu přihlášení
-    Template->>App: Vrátí nakloněný obsah
-    App->>Browser: Nahradí obsah aplikace šablonou
-    Browser->>User: Zobrazí obrazovku přihlášení
+    User->>Browser: Clicks back button
+    Browser->>Browser: History moves back to /login
+    Browser->>App: popstate event fired
+    App->>App: updateRoute() called automatically
+    App->>Template: Find & clone login template
+    Template->>App: Return cloned content
+    App->>Browser: Replace app content with template
+    Browser->>User: Display login screen
 ```
-**Hlavní body interakce:**
-- **Uživatelské akce** spouští navigaci kliknutím nebo tlačítky v prohlížeči
-- **Aplikace zachytí** kliknutí na odkazy, aby zabránila obnově stránky
+
+**Klíčové body interakce:**
+- **Akce uživatele** spouštějí navigaci kliknutím nebo pomocí tlačítek prohlížeče
+- **Aplikace zachytává** kliknutí na odkazy, aby zabránila opětovnému načítání stránek
 - **History API** spravuje změny URL a zásobník historie prohlížeče
-- **Šablony** poskytují strukturu obsahu pro každou obrazovku
-- **Naslouchající události** zajišťují, že aplikace reaguje na všechny typy navigace
+- **Šablony** zajišťují strukturu obsahu pro každou obrazovku
+- **Nasluchače událostí** zajišťují, že aplikace reaguje na všechny typy navigace
 
-Použití `history.pushState` vytváří nové položky v historii prohlížeče. Můžete to zkontrolovat podržením *tlačítka zpět* ve vašem prohlížeči, mělo by se zobrazit něco takového:
+Použití `history.pushState` vytváří nové záznamy v historii prohlížení. Můžete to ověřit podržením *tlačítka Zpět* v prohlížeči, který by měl zobrazit něco podobného:
 
-![Screenshot of navigation history](../../../../translated_images/cs/history.7fdabbafa521e064.webp)
+![Snímek obrazovky s historií prohlížení](../../../../translated_images/cs/history.7fdabbafa521e064.webp)
 
-Pokud několikrát kliknete na tlačítko zpět, uvidíte, že se aktuální URL změní a historie se aktualizuje, ale stále se zobrazuje stejná šablona.
+Pokud několikrát kliknete na tlačítko Zpět, uvidíte, že se aktuální URL mění a historie se aktualizuje, ale stále se zobrazuje stejná šablona.
 
-Je to proto, že aplikace neví, že musí volat `updateRoute()` pokaždé, když se změní historie. Pokud si prohlédnete dokumentaci k [`history.pushState`](https://developer.mozilla.org/docs/Web/API/History/pushState), uvidíte, že pokud se změní stav - tedy přejdeme na jinou URL - spustí se událost [`popstate`](https://developer.mozilla.org/docs/Web/API/Window/popstate_event). Tu použijeme k opravě tohoto problému.
+Je to proto, že aplikace neví, že má zavolat `updateRoute()` pokaždé, když se změní historie. Když se podíváte do [`history.pushState` dokumentace](https://developer.mozilla.org/docs/Web/API/History/pushState), uvidíte, že při změně stavu – tedy při přechodu na jinou URL – se spustí událost [`popstate`](https://developer.mozilla.org/docs/Web/API/Window/popstate_event) . Pomocí ní tento problém vyřešíme.
 
 ### Úkol
 
-Aby se zajistilo, že se zobrazená šablona aktualizuje při změně historie prohlížeče, přidáme novou funkci, která zavolá `updateRoute()`. Uděláme to na konci našeho souboru `app.js`:
+Abychom zajistili aktualizaci zobrazené šablony při změně historie prohlížeče, připojíme novou funkci, která volá `updateRoute()`. Uděláme to na konci souboru `app.js` :
 
 ```js
 window.onpopstate = () => updateRoute();
 updateRoute();
 ```
 
-**Porozumění této integraci historie:**
-- **Naslouchá** události `popstate`, která nastává při navigaci tlačítky v prohlížeči
-- **Používá** šipkovou funkci pro stručný zápis obsluhy události
-- **Automaticky volá** `updateRoute()` při každé změně stavu historie
-- **Inicializuje** aplikaci voláním `updateRoute()` při prvním načtení stránky
-- **Zajišťuje**, že se správná šablona vždy zobrazí bez ohledu na způsob navigace
+**Jak funguje tato integrace historie:**
+- **Naslouchá** událostem `popstate` , ke kterým dochází při navigaci pomocí tlačítek prohlížeče
+- **Používá** šipkovou funkci pro stručný zápis obslužné funkce události
+- **Volá** `updateRoute()` automaticky při každé změně stavu historie
+- **Inicializuje** aplikaci zavoláním `updateRoute()` při prvním načtení stránky
+- **Zajišťuje** zobrazení správné šablony bez ohledu na způsob navigace
 
-> 💡 **Profesionální tip**: Zde jsme použili [šipkovou funkci](https://developer.mozilla.org/docs/Web/JavaScript/Reference/Functions/Arrow_functions) pro deklaraci obsluhy události `popstate` pro stručnost, ale fungovala by stejným způsobem i běžná funkce.
+> 💡 **Tip pro pokročilé**: Použili jsme zde [šipkovou funkci](https://developer.mozilla.org/docs/Web/JavaScript/Reference/Functions/Arrow_functions) pro stručnější deklaraci obslužné funkce události `popstate` , ale běžná funkce by fungovala stejně.
 
-Zde je připomínkové video o šipkových funkcích:
+Zde je video pro připomenutí šipkových funkcí:
 
-[![Arrow Functions](https://img.youtube.com/vi/OP6eEbOj2sc/0.jpg)](https://youtube.com/watch?v=OP6eEbOj2sc "Arrow Functions")
+[![Šipkové funkce](https://img.youtube.com/vi/OP6eEbOj2sc/0.jpg)](https://youtube.com/watch?v=OP6eEbOj2sc "Arrow Functions")
 
-> 🎥 Klikněte na obrázek výše pro video o šipkových funkcích.
+> 🎥 Kliknutím na obrázek výše zobrazíte video o šipkových funkcích.
 
-Nyní zkuste použít tlačítka zpět a vpřed ve vašem prohlížeči a ověřte, že se tentokrát správně aktualizuje zobrazená trasa.
+Nyní zkuste použít tlačítka Zpět a Vpřed v prohlížeči a ověřte, že se zobrazená trasa tentokrát správně aktualizuje.
 
-### ⚡ **Co můžete stihnout za příštích 5 minut**
-- [ ] Otestujte navigaci ve své bankovní aplikaci pomocí tlačítek zpět/vpřed v prohlížeči
-- [ ] Zkuste ručně zadat různé URL do adresního řádku a testovat směrování
-- [ ] Otevřete vývojářské nástroje a prozkoumejte, jak jsou šablony klonovány do DOM
-- [ ] Experimentujte s přidáním console.log pro sledování průběhu směrování
+### ⚡ **Co můžete udělat během následujících 5 minut**
+- [ ] Otestujte navigaci bankovní aplikace pomocí tlačítek prohlížeče Zpět/Vpřed
+- [ ] Zkuste ručně zadat různé URL do adresního řádku a otestovat směrování
+- [ ] Otevřete DevTools v prohlížeči a prozkoumejte, jak se šablony klonují do DOM
+- [ ] Experimentujte s přidáním příkazů console.log pro sledování průběhu směrování
 
-### 🎯 **Co můžete dosáhnout během tohoto hodiny**
-- [ ] Dokončit kvíz po lekci a pochopit koncepty architektury SPA
-- [ ] Přidat CSS stylování, aby vaše bankovní aplikace vypadala profesionálně
-- [ ] Implementovat výzvu stránky chyby 404 s patřičnou obsluhou chyb
-- [ ] Vytvořit výzvu s stránkou s kredity a další funkcionalitou směrování
-- [ ] Přidat stavy načítání a přechody mezi přepínáním šablon
+### 🎯 **Co můžete zvládnout během této hodiny**
+- [ ] Vyplňte kvíz po lekci a pochopte koncepty architektury SPA
+- [ ] Přidejte styly CSS, aby šablony vaší bankovní aplikace vypadaly profesionálně
+- [ ] Splňte úkol se stránkou chyby 404 a správným zpracováním chyb
+- [ ] Splňte úkol se stránkou s poděkováním a dalšími funkcemi směrování
+- [ ] Přidejte stavy načítání a přechody při změně šablon
 
-### 📅 **Váš týdenní vývojový plán SPA**
-- [ ] Dokončit celou bankovní aplikaci s formuláři, správou dat a perzistencí
-- [ ] Přidat pokročilé funkce směrování jako parametry tras a vnořené trasy
-- [ ] Implementovat strážce navigace a směrování na základě ověřování uživatele
-- [ ] Vytvořit znovupoužitelné komponenty šablon a knihovnu komponent
-- [ ] Přidat animace a přechody pro hladší uživatelský zážitek
-- [ ] Nasadit SPA na hostingovou platformu a správně nakonfigurovat směrování
+### 📅 **Vaše týdenní cesta vývojem SPA**
+- [ ] Dokončete celou bankovní aplikaci včetně formulářů, správy dat a jejich trvalého ukládání
+- [ ] Přidejte pokročilé funkce směrování, například parametry a vnořené trasy
+- [ ] Implementujte navigační ochrany a směrování podle stavu ověření
+- [ ] Vytvořte opakovaně použitelné komponenty šablon a knihovnu komponent
+- [ ] Přidejte animace a přechody pro plynulejší uživatelský zážitek
+- [ ] Nasaďte svou SPA na hostingovou platformu a správně nakonfigurujte směrování
 
-### 🌟 **Měsíční cesta k ovládnutí frontendové architektury**
-- [ ] Stavět komplexní SPA s moderními frameworky jako React, Vue nebo Angular
-- [ ] Naučit se pokročilé vzory správy stavu a používat knihovny
-- [ ] Ovládnout nástroje pro sestavení a vývojové workflow pro SPA
-- [ ] Implementovat funkce Progressive Web App a offline režim
-- [ ] Studium optimalizace výkonu pro rozsáhlé SPA
-- [ ] Přispívat do open source projektů SPA a sdílet znalosti
+### 🌟 **Měsíc k mistrovství v architektuře frontendu**
+- [ ] Vytvářejte komplexní SPA pomocí moderních frameworků, jako jsou React, Vue nebo Angular
+- [ ] Naučte se pokročilé vzory a knihovny pro správu stavu
+- [ ] Osvojte si nástroje pro sestavování a vývojové postupy pro SPA
+- [ ] Implementujte funkce progresivní webové aplikace a provoz offline
+- [ ] Prostudujte techniky optimalizace výkonu pro rozsáhlé SPA
+- [ ] Přispívejte do open source projektů SPA a sdílejte své znalosti
 
-## 🎯 Časová osa pro zvládnutí vaší Single-Page aplikace
+## 🎯 Časový plán k ovládnutí jednostránkových aplikací
 
 ```mermaid
 timeline
-    title Vývoj SPA & Učení moderní webové architektury
+    title SPA Development & Modern Web Architecture Learning Progression
     
-    section Základy (20 minut)
-        Šablonové systémy: HTML šablonové prvky
-                         : Manipulace s DOM
-                         : Klonování obsahu
-                         : Dynamické vykreslování
+    section Foundation (20 minutes)
+        Template Systems: HTML template elements
+                        : DOM manipulation
+                        : Content cloning
+                        : Dynamic rendering
         
-    section Základy směrování (30 minut)
-        Navigace na straně klienta: Správa URL
-                                    : History API
-                                    : Mapování cest
-                                    : Zpracování událostí
+    section Routing Basics (30 minutes)
+        Client-side Navigation: URL management
+                              : History API
+                              : Route mapping
+                              : Event handling
         
-    section Uživatelský zážitek (40 minut)
-        Vylepšení navigace: Integrace prohlížeče
-                           : Podpora tlačítka zpět
-                           : Zpracování chyb
-                           : Plynulé přechody
+    section User Experience (40 minutes)
+        Navigation Polish: Browser integration
+                         : Back button support
+                         : Error handling
+                         : Smooth transitions
         
-    section Architektonické vzory (50 minut)
-        Profesionální SPA: Systémy komponent
-                         : Správa stavu
-                         : Optimalizace výkonu
-                         : Chybové hranice
+    section Architecture Patterns (50 minutes)
+        Professional SPAs: Component systems
+                         : State management
+                         : Performance optimization
+                         : Error boundaries
         
-    section Pokročilé techniky (1 týden)
-        Integrace rámců: React Router
-                        : Vue Router
-                        : Angular Router
-                        : Stavové knihovny
+    section Advanced Techniques (1 week)
+        Framework Integration: React Router
+                             : Vue Router
+                             : Angular Router
+                             : State libraries
         
-    section Produkční dovednosti (1 měsíc)
-        Vývoj pro podniky: Systémy sestavení
-                          : Testovací strategie
-                          : Nasazovací pipeline
-                          : Monitorování výkonu
+    section Production Skills (1 month)
+        Enterprise Development: Build systems
+                              : Testing strategies
+                              : Deployment pipelines
+                              : Performance monitoring
 ```
-### 🛠️ Shrnutí vašeho nástroje pro vývoj SPA
+
+### 🛠️ Shrnutí vaší sady nástrojů pro vývoj SPA
 
 Po dokončení této lekce nyní ovládáte:
-- **Architekturu šablon**: Znovupoužitelné HTML komponenty s dynamickým vykreslováním obsahu
-- **Klientské směrování**: Správa URL a navigace bez obnovení stránky
-- **Integraci s prohlížečem**: Použití History API a podpora tlačítek zpět/vpřed
-- **Systémy založené na událostech**: Zpracování navigace a uživatelských interakcí
-- **Manipulaci s DOM**: Klonování šablon, přepínání obsahu a správa prvků
-- **Zpracování chyb**: Elegantní záložní řešení pro neplatné trasy a chybějící obsah
-- **Výkonové vzory**: Efektivní načítání a vykreslování obsahu
+- **Architektura šablon**: Opakovaně použitelné HTML komponenty s dynamickým vykreslováním obsahu
+- **Směrování na straně klienta**: Správa URL a navigace bez opětovného načítání stránek
+- **Integrace s prohlížečem**: Použití History API a podpora tlačítek Zpět/Vpřed
+- **Systémy řízené událostmi**: Zpracování navigace a správa uživatelských interakcí
+- **Manipulace s DOM**: Klonování šablon, přepínání obsahu a správa elementů
+- **Zpracování chyb**: Šetrná náhradní řešení pro neplatné trasy a chybějící obsah
+- **Vzory pro optimalizaci výkonu**: Efektivní strategie načítání a vykreslování obsahu
 
-**Praktické použití**: Vaše dovednosti ve vývoji SPA lze přímo aplikovat v:
-- **Moderních webových aplikacích**: vývoj v Reactu, Vue, Angular a dalších frameworcích
-- **Progressive Web Apps**: offline schopné aplikace s aplikaci podobným zážitkem
-- **Podnikových dashboardech**: komplexní podnikové aplikace s více pohledy
-- **E-commerce platformách**: katalogy produktů, nákupní košíky a procesy objednávky
-- **Správě obsahu**: dynamické vytváření a úprava obsahu
-- **Mobilním vývoji**: hybridní aplikace využívající webové technologie
+**Využití v praxi**: Vaše dovednosti ve vývoji SPA lze přímo využít pro:
+- **Moderní webové aplikace**: Vývoj v React, Vue, Angular a dalších frameworcích
+- **Progresivní webové aplikace**: Aplikace schopné provozu offline s prostředím podobným nativním aplikacím
+- **Podnikové řídicí panely**: Komplexní podnikové aplikace s více zobrazeními
+- **Platformy elektronického obchodování**: Katalogy produktů, nákupní košíky a procesy dokončení objednávky
+- **Správa obsahu**: Rozhraní pro dynamické vytváření a úpravy obsahu
+- **Mobilní vývoj**: Hybridní aplikace využívající webové technologie
 
-**Získané profesionální dovednosti**: Nyní umíte:
-- **Navrhnout** jednorázové aplikace s řádným oddělením odpovědností  
-- **Implementovat** systémy směrování na straně klienta, které škálují s komplexností aplikace  
-- **Ladit** složité navigační toky pomocí nástrojů pro vývojáře prohlížeče  
-- **Optimalizovat** výkon aplikace efektivní správou šablon  
-- **Návrh** uživatelských zážitků, které působí nativně a responsivně  
+**Získané odborné dovednosti**: Nyní můžete:
+- **Navrhovat** jednostránkové aplikace se správným oddělením jednotlivých oblastí
+- **Implementovat** systémy směrování na straně klienta, které se přizpůsobují složitosti aplikace
+- **Ladit** složité navigační toky pomocí vývojářských nástrojů prohlížeče
+- **Optimalizovat** výkon aplikace prostřednictvím efektivní správy šablon
+- **Navrhovat** uživatelské prostředí, které působí nativně a reaguje svižně
 
-**Osvojené koncepty frontendového vývoje**:  
-- **Architektura komponent**: Opakovaně použitelné vzory UI a systémy šablon  
-- **Synchronizace stavu**: Správa stavu URL a historie prohlížeče  
-- **Programování řízené událostmi**: Zpracování uživatelských interakcí a navigace  
-- **Optimalizace výkonu**: Efektivní manipulace s DOM a načítání obsahu  
-- **Návrh uživatelského zážitku**: Plynulé přechody a intuitivní navigace  
+**Osvojené koncepty vývoje frontendu**:
+- **Architektura komponent**: Opakovaně použitelné vzory uživatelského rozhraní a systémy šablon
+- **Synchronizace stavu**: Správa stavu URL a historie prohlížeče
+- **Programování řízené událostmi**: Zpracování interakcí uživatele a navigace
+- **Optimalizace výkonu**: Efektivní manipulace s DOM a načítání obsahu
+- **Návrh uživatelského prostředí**: Plynulé přechody a intuitivní navigace
 
-**Další úroveň**: Jste připraveni prozkoumat moderní frontendové frameworky, pokročilou správu stavu nebo vytvořit složité podnikové aplikace!
+**Další úroveň**: Jste připraveni prozkoumat moderní frontendové frameworky, pokročilou správu stavu nebo vytvářet komplexní podnikové aplikace!
 
-🌟 **Ocenění získáno**: Vybudovali jste profesionální základ jednorázové aplikace s moderními vzory webové architektury!
+🌟 **Odemčený úspěch**: Vytvořili jste profesionální základ jednostránkové aplikace využívající moderní vzory webové architektury!
 
 ---
 
-## Výzva GitHub Copilot Agenta 🚀
+## Výzva pro agenta GitHub Copilot 🚀
 
-Použijte režim Agenta k dokončení následující výzvy:
+Použijte režim agenta a vyřešte následující výzvu:
 
-**Popis:** Vylepšete bankovní aplikaci implementací zpracování chyb a šablony stránky 404 pro neplatné cesty, čímž zlepšíte uživatelský zážitek při navigaci na neexistující stránky.
+**Popis:** Vylepšete bankovní aplikaci implementací ošetření chyb a šablony stránky 404 pro neplatné trasy, čímž zlepšíte uživatelské prostředí při přechodu na neexistující stránky.
 
-**Úkol:** Vytvořte novou HTML šablonu s id "not-found", která zobrazuje uživatelsky přívětivou stránku chyby 404 se stylováním. Poté změňte logiku směrování v JavaScriptu tak, aby tato šablona byla zobrazena, když uživatelé navigují na neplatné URL, a přidejte tlačítko „Jít domů“, které přesměruje zpět na stránku přihlášení.
+**Zadání:** Vytvořte novou šablonu HTML s id "not-found", která zobrazí uživatelsky přívětivou chybovou stránku 404 se stylováním. Poté upravte logiku směrování v JavaScriptu tak, aby se tato šablona zobrazila při přechodu na neplatné adresy URL, a přidejte tlačítko „Přejít na domovskou stránku“, které přejde zpět na přihlašovací stránku.
 
-Více o [režimu agenta](https://code.visualstudio.com/blogs/2025/02/24/introducing-copilot-agent-mode) se dozvíte zde.
+Více informací o [režimu agenta](https://code.visualstudio.com/blogs/2025/02/24/introducing-copilot-agent-mode) najdete zde.
 
 ## 🚀 Výzva
 
-Přidejte novou šablonu a trasu pro třetí stránku, která zobrazuje kredity této aplikace.
+Přidejte novou šablonu a trasu pro třetí stránku, která zobrazuje poděkování za tuto aplikaci.
 
-**Cíle výzvy:**  
-- **Vytvořit** novou HTML šablonu s odpovídající strukturou obsahu  
-- **Přidat** novou trasu do objektu konfigurace tras  
-- **Zahrnout** navigační odkazy tam i zpět na stránku kreditů  
-- **Otestovat** správnou funkčnost navigace s historií prohlížeče  
+**Cíle výzvy:**
+- **Vytvořit** novou šablonu HTML s vhodnou strukturou obsahu
+- **Přidat** novou trasu do konfiguračního objektu tras
+- **Zahrnout** navigační odkazy na stránku s poděkováním i z ní
+- **Otestovat**, že veškerá navigace správně funguje s historií prohlížeče
 
 ## Kvíz po přednášce
 
 [Kvíz po přednášce](https://ff-quizzes.netlify.app/web/quiz/42)
 
-## Přehled a samostudium
+## Opakování a samostudium
 
-Směrování je jednou z překvapivě složitých částí webového vývoje, zejména když web přechází od chování obnovy stránky k obnovování stránek jednorázových aplikací. Přečtěte si něco o tom, [jak služba Azure Static Web App](https://docs.microsoft.com/azure/static-web-apps/routes/?WT.mc_id=academic-77807-sagibbon) řeší směrování. Dokážete vysvětlit, proč jsou některá rozhodnutí popsaná v tomto dokumentu nezbytná?
+Směrování patří k překvapivě záludným částem vývoje webu, zejména když web přechází od obnovování stránek k obnovování stránek v jednostránkových aplikacích. Přečtěte si něco o tom, [jak služba Azure Static Web App](https://learn.microsoft.com/azure/static-web-apps/configuration?WT.mc_id=academic-77807-sagibbon) zpracovává směrování. Dokážete vysvětlit, proč jsou některá rozhodnutí popsaná v tomto dokumentu nezbytná?
 
-**Další zdroje pro učení:**  
-- **Prozkoumat**, jak populární frameworky jako React Router a Vue Router implementují směrování na straně klienta  
-- **Prozkoumat** rozdíly mezi směrováním založeným na hashe a směrováním pomocí historie API  
-- **Naučit se** o serverovém renderování (SSR) a jeho vlivu na strategie směrování  
-- **Prozkoumat**, jak progresivní webové aplikace (PWA) řeší směrování a navigaci  
+**Další studijní materiály:**
+- **Prozkoumejte**, jak oblíbené frameworky, jako jsou React Router a Vue Router, implementují směrování na straně klienta
+- **Zjistěte**, jaké jsou rozdíly mezi směrováním založeným na hashi a směrováním pomocí History API
+- **Seznamte se** s vykreslováním na straně serveru (SSR) a s tím, jak ovlivňuje strategie směrování
+- **Prozkoumejte**, jak progresivní webové aplikace (PWA) zpracovávají směrování a navigaci
 
 ## Zadání
 
-[Zlepšit směrování](assignment.md)
+[Vylepšete směrování](assignment.md)
 
 ---
 
 <!-- CO-OP TRANSLATOR DISCLAIMER START -->
-**Prohlášení o vyloučení odpovědnosti**:  
-Tento dokument byl přeložen pomocí AI překladatelské služby [Co-op Translator](https://github.com/Azure/co-op-translator). Přestože usilujeme o přesnost, mějte prosím na paměti, že automatické překlady mohou obsahovat chyby nebo nepřesnosti. Originální dokument v jeho mateřském jazyce by měl být považován za závazný zdroj. Pro důležité informace se doporučuje profesionální lidský překlad. Nepřebíráme odpovědnost za případná nedorozumění nebo nesprávné výklady vyplývající z použití tohoto překladu.
+**Prohlášení o omezení odpovědnosti**:
+Tento dokument byl přeložen pomocí AI překladatelské služby [Co-op Translator](https://github.com/Azure/co-op-translator). Přestože usilujeme o co největší přesnost, mějte prosím na paměti, že automatizované překlady mohou obsahovat chyby nebo nepřesnosti. Originální dokument v jeho mateřském jazyce by měl být považován za autoritativní zdroj. Pro kritické informace se doporučuje profesionální lidský překlad. Nejsme odpovědní za jakékoli nedorozumění nebo nesprávné interpretace vzniklé použitím tohoto překladu.
 <!-- CO-OP TRANSLATOR DISCLAIMER END -->

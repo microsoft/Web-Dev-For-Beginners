@@ -1,48 +1,49 @@
 # Misingi ya JavaScript: Aina za Data
 
-![Misingi ya JavaScript - Aina za data](../../../../translated_images/sw/webdev101-js-datatypes.4cc470179730702c.webp)  
-> Sketchnote na [Tomomi Imura](https://twitter.com/girlie_mac)
+![Misingi ya JavaScript - Aina za data](../../../../translated_images/sw/webdev101-js-datatypes.4cc470179730702c.webp)
+> Mchoro wa maelezo na [Tomomi Imura](https://twitter.com/girlie_mac)
 
 ```mermaid
 journey
-    title Safari Yako ya Aina za Data za JavaScript
-    section Msingi
-      Vigezo & Thamani Dumu: 5: You
-      Muundo wa Tangazo: 4: You
-      Dhana za Uteuzi: 5: You
-    section Aina Kuu
-      Nambari & Hisabati: 4: You
-      Mitindo & Maandishi: 5: You
-      Booleans & Mantiki: 4: You
-    section Tumia Maarifa
-      Ubadilishaji Aina: 4: You
-      Mifano Halisi: 5: You
-      Mbinu Bora: 5: You
-```  
-Aina za data ni mojawapo ya dhana za msingi katika JavaScript ambazo utakutana nazo katika kila programu unayoandika. Fikiria aina za data kama mfumo wa kuhifadhi uliotumiwa na maktaba za zamani huko Alexandria – walikuwa na sehemu maalum za mikokoteni yenye shairi, hisabati, na kumbukumbu za kihistoria. JavaScript huandaa taarifa kwa njia kama hiyo kwa makundi tofauti ya aina tofauti za data.
+    title Your JavaScript Data Types Adventure
+    section Foundation
+      Variables & Constants: 5: You
+      Declaration Syntax: 4: You
+      Assignment Concepts: 5: You
+    section Core Types
+      Numbers & Math: 4: You
+      Strings & Text: 5: You
+      Booleans & Logic: 4: You
+    section Apply Knowledge
+      Type Conversion: 4: You
+      Real-world Examples: 5: You
+      Best Practices: 5: You
+```
 
-Katika somo hili, tutaangazia aina nyeti za data zinazofanya JavaScript ifanye kazi. Utajifunza jinsi ya kushughulikia nambari, maandishi, thamani za kweli/sifuri, na kuelewa kwa nini kuchagua aina sahihi ni muhimu kwa programu zako. Dhana hizi zinaweza kuonekana kuwa za dhahania mwanzoni, lakini kwa mazoezi, zitakuwa za asili kabisa.
+Aina za data ni miongoni mwa dhana za msingi katika JavaScript ambazo utakutana nazo katika kila programu unayoandika. Fikiria aina za data kama mfumo wa kuhifadhi nyaraka uliotumiwa na wasimamizi wa maktaba wa kale huko Alexandria – walikuwa na sehemu maalum za magombo ya mashairi, hisabati na rekodi za historia. JavaScript hupanga taarifa kwa njia sawa, kwa kutumia makundi tofauti kwa aina tofauti za data.
 
-Kuelewa aina za data kutafanya kila kitu kingine katika JavaScript kuwa wazi zaidi. Kama wahandisi wa majengo wanavyohitaji kuelewa vifaa tofauti kabla ya kujenga kanisa kuu, misingi hii itasaidia kila kitu utakachojenga baadaye.
+Katika somo hili, tutachunguza aina kuu za data zinazofanya JavaScript ifanye kazi. Utajifunza jinsi ya kushughulikia nambari, maandishi na thamani za kweli/sikweli, na kuelewa kwa nini kuchagua aina sahihi ni muhimu kwa programu zako. Dhana hizi zinaweza kuonekana ngumu kueleweka mwanzoni, lakini kwa mazoezi zitakuwa rahisi kwako.
 
-## Mtihani wa Kabla ya Mada  
-[Mtihani wa kabla ya mada](https://ff-quizzes.netlify.app/web/)
+Kuelewa aina za data kutafanya kila kitu kingine katika JavaScript kieleweke zaidi. Kama vile wasanifu wanavyohitaji kuelewa vifaa tofauti vya ujenzi kabla ya kujenga kanisa kuu, misingi hii itasaidia kila kitu utakachojenga kuanzia sasa.
 
-Somo hili linahusu misingi ya JavaScript, lugha inayotoa mwingiliano kwenye wavuti.
+## Jaribio la Kabla ya Somo
+[Jaribio la kabla ya somo](https://ff-quizzes.netlify.app/web/quiz/7)
 
-> Unaweza kuchukua somo hili kwenye [Microsoft Learn](https://docs.microsoft.com/learn/modules/web-development-101-variables/?WT.mc_id=academic-77807-sagibbon)!
+Somo hili linahusu misingi ya JavaScript, lugha inayowezesha mwingiliano kwenye wavuti.
 
-[![Variables](https://img.youtube.com/vi/JNIXfGiDWM8/0.jpg)](https://youtube.com/watch?v=JNIXfGiDWM8 "Variables in JavaScript")
+> Unaweza kuchukua somo hili kwenye [Microsoft Learn](https://learn.microsoft.com/training/modules/web-development-101-variables/?WT.mc_id=academic-77807-sagibbon)!
 
-[![Data Types in JavaScript](https://img.youtube.com/vi/AWfA95eLdq8/0.jpg)](https://youtube.com/watch?v=AWfA95eLdq8 "Data Types in JavaScript")
+[![Vigezo](https://img.youtube.com/vi/JNIXfGiDWM8/0.jpg)](https://youtube.com/watch?v=JNIXfGiDWM8 "Variables in JavaScript")
 
-> 🎥 Bonyeza picha zilizo juu kwa video kuhusu vigezo na aina za data
+[![Aina za Data katika JavaScript](https://img.youtube.com/vi/AWfA95eLdq8/0.jpg)](https://youtube.com/watch?v=AWfA95eLdq8 "Data Types in JavaScript")
 
-Tuanze na vigezo na aina za data zinazojaza!
+> 🎥 Bofya picha zilizo hapo juu kwa video kuhusu vigezo na aina za data
+
+Tuanze na vigezo na aina za data zinazohifadhiwa ndani yake!
 
 ```mermaid
 mindmap
-  root((Data za JavaScript))
+  root((JavaScript Data))
     Variables
       let myVar
       const PI = 3.14
@@ -54,207 +55,209 @@ mindmap
         -5
       string
         "Hello"
-        'Dunia'
-        `Kiolezo`
+        'World'
+        `Template`
       boolean
-        kweli
-        uongo
+        true
+        false
       undefined
       null
     Operations
       Arithmetic
         + - * / %
       String Methods
-        uunganishaji
-        herufi za kiolezo
+        concatenation
+        template literals
       Type Conversion
-        ya siri
-        waziwazi
-```  
+        implicit
+        explicit
+```
+
 ## Vigezo
 
-Vigezo ni vipengele vya msingi katika programu. Kama chupa zilizo lebo zilizotumika na wananayotajiri wa karne za kati kuhifadhi vitu mbalimbali, vigezo hukuruhusu kuhifadhi taarifa na kutoa jina la kuelezea ili uziwekeze tena baadaye. Unahitaji kukumbuka umri wa mtu? Hifadhi katika kigezo kinachoitwa `age`. Unataka kufuatilia jina la mtumiaji? Hifadhi kwenye kigezo kinachoitwa `userName`.
+Vigezo ni vipengele vya msingi katika uandishi wa programu. Kama mitungi yenye lebo ambayo wanakemia wa zama za kati walitumia kuhifadhi dutu tofauti, vigezo hukuruhusu kuhifadhi taarifa na kuzipa jina linalozielezea ili uweze kuzirejelea baadaye. Unahitaji kukumbuka umri wa mtu? Uuhifadhi katika kigezo kinachoitwa `age`. Unataka kufuatilia jina la mtumiaji? Lihifadhi katika kigezo kinachoitwa `userName`.
 
-Tutazingatia njia ya kisasa ya kuunda vigezo katika JavaScript. Mbinu utakazojifunza hapa zinawakilisha miaka ya maendeleo ya lugha na mbinu bora zilizotengenezwa na jamii ya programu.
+Tutazingatia mbinu ya kisasa ya kuunda vigezo katika JavaScript. Mbinu utakazojifunza hapa zinatokana na miaka mingi ya mabadiliko ya lugha na mazoea bora yaliyotengenezwa na jumuiya ya watengenezaji programu.
 
-Kuunda na **kutangaza** kigezo kuna sintaksia ifuatayo **[keyword] [name]**. Inaundwa na sehemu mbili:
+Kuunda na **kutangaza** kigezo kunafuata sintaksia hii **[keyword] [name]**. Ina sehemu mbili:
 
-- **Neno kuu (Keyword)**. Tumia `let` kwa vigezo vinavyoweza kubadilika, au `const` kwa thamani zinazoendelea kuwa zile zile.
-- **Jina la kigezo**, hili ni jina lenye maelezo unalochagua mwenyewe.
+- **Neno kuu**. Tumia `let` kwa vigezo vinavyoweza kubadilika, au `const` kwa thamani zinazobaki zilezile.
+- **Jina la kigezo**, hili ni jina linaloelezea kigezo ambalo unalichagua mwenyewe.
 
-✅ Neno kuu `let` lilianzishwa katika ES6 na linatoa kigezo chako kile kinachoitwa _block scope_. Inapendekezwa utumie `let` au `const` badala ya neno la zamani `var`. Tutaangazia block scopes zaidi kwa kina katika sehemu zijazo.
+✅ Neno kuu `let` lilianzishwa katika ES6 na hukipa kigezo chako kile kinachoitwa _wigo wa blok​u_. Inapendekezwa utumie `let` au `const` badala ya neno kuu la zamani `var` . Tutajifunza zaidi kuhusu wigo wa bloku katika sehemu zijazo.
 
-### Kazi - kufanya kazi na vigezo
+### Zoezi - kufanya kazi na vigezo
 
 1. **Tangaza kigezo**. Tuanze kwa kuunda kigezo chetu cha kwanza:
 
     ```javascript
     let myVariable;
     ```
-  
-   **Hili linalofanikisha:**  
-   - Hii inamuambia JavaScript kuunda sehemu ya kuhifadhi inayoitwa `myVariable`  
-   - JavaScript inapatia nafasi ya kumbukumbu kwa kigezo hiki  
-   - Kigezo kwa sasa hakina thamani (undefined)  
 
-2. **Mpa thamani**. Sasa tuweke kitu katika kigezo chetu:
+   **Hii inatimiza nini:**
+   - Hii inaiambia JavaScript iunde eneo la kuhifadhi linaloitwa `myVariable`
+   - JavaScript hutenga nafasi kwenye kumbukumbu kwa ajili ya kigezo hiki
+   - Kigezo hiki hakina thamani kwa sasa (undefined)
+
+2. **Kipe thamani**. Sasa tuweke kitu kwenye kigezo chetu:
 
     ```javascript
     myVariable = 123;
     ```
-  
-   **Jinsi ya kugawa thamani:**  
-   - Operator `=` huagiza thamani 123 kwa kigezo chetu  
-   - Kigezo sasa kina thamani hii badala ya kuwa undefined  
-   - Unaweza kurejelea thamani hii katika msimbo wako ukitumia `myVariable`  
 
-   > Kumbuka: matumizi ya `=` katika somo hili yanamaanisha tunatumia "operator wa kugawa", inayotumika kuweka thamani kwa kigezo. Hailaani usawa wa thamani.
+   **Jinsi ukabidhi wa thamani unavyofanya kazi:**
+   - Opereta ya `=` hukabidhi thamani 123 kwa kigezo chetu
+   - Kigezo sasa kina thamani hii badala ya kutokuwa na thamani
+   - Unaweza kurejelea thamani hii katika msimbo wako wote kwa kutumia `myVariable`
 
-3. **Fanya kwa njia sahihi**. Kwa kweli, tuunganishe hatua hizo mbili:
+   > Kumbuka: matumizi ya `=` katika somo hili yanamaanisha tunatumia "opereta ya ukabidhi", inayotumika kuweka thamani kwenye kigezo. Haionyeshi usawa.
+
+3. **Fanya kwa njia bora**. Kwa hakika, tuunganishe hatua hizo mbili:
 
     ```javascript
     let myVariable = 123;
     ```
-  
-    **Njia hii ni bora zaidi:**  
-    - Unatangaza kigezo na kugawa thamani katika kauli moja  
-    - Hii ni njia ya kawaida miongoni mwa waendelezaji  
-    - Inapunguza urefu wa msimbo huku ikibaki wazi  
 
-4. **Badilisha mawazo**. Ikiwa tutataka kuhifadhi nambari tofauti?
+    **Mbinu hii ina ufanisi zaidi:**
+    - Unatangaza kigezo na kukikabidhi thamani katika kauli moja
+    - Hili ni zoea la kawaida miongoni mwa watengenezaji programu
+    - Linapunguza urefu wa msimbo huku likidumisha uwazi
+
+4. **Badili uamuzi wako**. Je, tukitaka kuhifadhi nambari tofauti?
 
    ```javascript
    myVariable = 321;
    ```
-  
-   **Kuelewa kugawanya upya thamani:**  
-   - Kigezo sasa kina 321 badala ya 123  
-   - Thamani ya awali imebadilishwa – vigezo huhifadhi thamani moja kwa wakati  
-   - Ubadilishaji huu ndio tabia kuu ya vigezo vilivyotangazwa kwa `let`  
 
-   ✅ Jaribu! Unaweza kuandika JavaScript moja kwa moja kwenye kivinjari chako. Fungua dirisha la kivinjari na nenda kwenye Developer Tools. Katika console, utaona mwaliko; andika `let myVariable = 123`, bonyeza kuingia, kisha andika `myVariable`. Nini kinatokea? Kumbuka, utajifunza zaidi kuhusu dhana hizi katika masomo yajayo.
+   **Kuelewa ukabidhi upya:**
+   - Kigezo sasa kina 321 badala ya 123
+   - Thamani ya awali inabadilishwa – vigezo huhifadhi thamani moja tu kwa wakati mmoja
+   - Uwezo huu wa kubadilika ndio sifa kuu ya vigezo vinavyotangazwa kwa kutumia `let`
 
-### 🧠 **Mtiifu wa Vigezo: Kujisikiza Vizuri**
+   ✅ Jaribu! Unaweza kuandika JavaScript moja kwa moja kwenye kivinjari chako. Fungua dirisha la kivinjari na uende kwenye Developer Tools. Kwenye konsoli, utapata sehemu ya kuingiza amri; andika `let myVariable = 123`, bonyeza Enter, kisha andika `myVariable`. Nini kinatokea? Kumbuka, utajifunza zaidi kuhusu dhana hizi katika masomo yajayo.
 
-**Tuchunguze jinsi unavyohisi kuhusu vigezo:**  
-- Unaweza kuelezea tofauti kati ya kutangaza na kugawa thamani ya kigezo?  
-- Nini kinatokea ikiwa utajaribu kutumia kigezo kabla ya kukitangaza?  
-- Utachagua lini `let` badala ya `const` kwa kigezo?
+### 🧠 **Jaribio la Uelewa wa Vigezo: Kuvizoea**
+
+**Hebu tuone jinsi unavyoelewa vigezo:**
+- Je, unaweza kueleza tofauti kati ya kutangaza kigezo na kukikabidhi thamani?
+- Nini kinatokea ukijaribu kutumia kigezo kabla ya kukitangaza?
+- Ni wakati gani ungechagua `let` badala ya `const` kwa kigezo?
 
 ```mermaid
 stateDiagram-v2
     [*] --> Declared: let myVar
     Declared --> Assigned: myVar = 123
     Assigned --> Reassigned: myVar = 456
-    Assigned --> [*]: Kigezo tayari!
-    Reassigned --> [*]: Thamani imeboreshwa
+    Assigned --> [*]: Variable ready!
+    Reassigned --> [*]: Updated value
     
     note right of Declared
-        Kigezo kipo lakini
-        hakina thamani (haijafafanuliwa)
+        Variable exists but
+        has no value (undefined)
     end note
     
     note right of Assigned
-        Kigezo kina
-        thamani 123
+        Variable contains
+        the value 123
     end note
-```  
-> **Vidokezo vya haraka**: Fikiria vigezo kama maboksi ya kuhifadhi yenye lebo. Unaunda boksi (`let`), unaweka kitu ndani (`=`), na baadaye unaweza kubadilisha yaliyomo ikiwa ni lazima!
+```
 
-## Visaidizi (Constants)
+> **Kidokezo cha haraka**: Fikiria vigezo kama masanduku ya kuhifadhia yenye lebo. Unaunda sanduku (`let`), unaweka kitu ndani yake (`=`), na baadaye unaweza kubadilisha yaliyomo ikihitajika!
 
-Wakati mwingine unahitaji kuhifadhi taarifa ambazo hazipaswi kubadilika wakati wa utekelezaji wa programu. Fikiria visaidi kama kanuni za kihisabati ambazo Euclid aliwanzisha huko Ugiriki wa kale – mara tu zilithibitishwa na kuandikwa, zilibaki thabiti kwa rejeleo zote zijazo.
+## Konstanti
 
-Visaidizi hufanya kazi kama vigezo, lakini na kizuizi muhimu: mara unapopewa thamani, haiwezi kubadilishwa. Uisumbufu huu husaidia kuzuia mabadiliko yasiyotakiwa kwa thamani muhimu katika programu yako.
+Wakati mwingine unahitaji kuhifadhi taarifa ambazo hazipaswi kamwe kubadilika wakati programu inatekelezwa. Fikiria konstanti kama kanuni za hisabati ambazo Euclid alianzisha katika Ugiriki ya kale – baada ya kuthibitishwa na kurekodiwa, zilibaki bila kubadilika kwa marejeleo ya baadaye.
 
-Kutangaza na kuanzisha kisaidizi kunafuata dhana sawa na kigezo, isipokuwa kwa neno kuu `const`. Visaidizi kwa kawaida huandikwa kwa herufi kubwa kabisa.
+Konstanti hufanya kazi sawa na vigezo, lakini zina kizuizi muhimu: ukishazikabidhi thamani, haiwezi kubadilishwa. Kutobadilika huku husaidia kuzuia mabadiliko ya bahati mbaya kwa thamani muhimu katika programu yako.
+
+Kutangaza na kuweka thamani ya mwanzo ya konstanti kunafuata dhana zilezile za kigezo, isipokuwa kwa neno kuu `const` . Konstanti kwa kawaida hutangazwa kwa herufi kubwa pekee.
 
 ```javascript
 const MY_VARIABLE = 123;
 ```
-  
-**Hiki ndicho msimbo huu unachofanya:**  
-- **Huunda** kisaidizi kinachoitwa `MY_VARIABLE` chenye thamani 123  
-- **Hutumia** mtindo wa majina kwa herufi kubwa kwa visaidizi  
-- **Huzuia** mabadiliko yoyote ya baadaye kwa thamani hii  
 
-Visaidizi vina kanuni kuu mbili:
+**Hivi ndivyo msimbo huu unavyofanya:**
+- **Unaunda** konstanti inayoitwa `MY_VARIABLE` yenye thamani 123
+- **Unatumia** utaratibu wa kuandika majina ya konstanti kwa herufi kubwa
+- **Unazuia** mabadiliko yoyote ya baadaye kwa thamani hii
 
-- **Lazima uwapatie thamani mara moja** – visaidizi tupu haviruhusiwi!  
-- **Haiwezi kubadilishwa thamani hiyo** – JavaScript itatoa kosa ikiwa utajaribu. Tazama ninachomaanisha:
+Konstanti zina sheria kuu mbili:
 
-   **Thamani rahisi** - Ifuatayo HAIRUHUSIWI:
+- **Lazima uzikabidhi thamani mara moja** – konstanti zisizo na thamani haziruhusiwi!
+- **Huwezi kamwe kubadilisha thamani hiyo** – JavaScript itatoa hitilafu ukijaribu. Hebu tuone ninachomaanisha:
 
+   **Thamani sahili** - Yafuatayo HAYARUHUSIWI:
+   
       ```javascript
       const PI = 3;
-      PI = 4; // hairuhusiwi
+      PI = 4; // not allowed
       ```
 
-   **Kile unachopaswa kukumbuka:**  
-   - **Jaribio** la kugawanya upya kisaidizi husababisha kosa  
-   - **Hulinda** thamani muhimu kutokana na mabadiliko yasiyotakiwa  
-   - **Hakikisha** thamani inabaki kuwa sawa katika programu yako
-
-   **Kuhifadhi rejeleo la kitu** - Ifuatayo HAIRUHUSIWI:
-
+   **Unachohitaji kukumbuka:**
+   - **Majaribio** ya kukabidhi tena thamani kwa konstanti yatasababisha hitilafu
+   - **Hulinda** thamani muhimu dhidi ya mabadiliko ya bahati mbaya
+   - **Huhakikisha** thamani inabaki ileile katika programu yako yote
+ 
+   **Rejeleo la objekti limelindwa** - Yafuatayo HAYARUHUSIWI:
+   
       ```javascript
       const obj = { a: 3 };
-      obj = { b: 5 } // hairuhusiwi
+      obj = { b: 5 } // not allowed
       ```
 
-   **Kuelewa dhana hizi:**  
-   - **Huzuia** kubadilisha kitu kizima kwa kipya  
-   - **Hulinda** rejeleo la kitu cha awali  
-   - **Hudumisha** utambulisho wa kitu kwenye kumbukumbu  
+   **Kuelewa dhana hizi:**
+   - **Huzuia** kubadilisha objekti nzima kwa kuweka mpya
+   - **Hulinda** rejeleo la objekti ya awali
+   - **Hudumisha** utambulisho wa objekti kwenye kumbukumbu
 
-    **Thamani ya kitu haileveriwi** - Ifuatayo INARUHUSIWA:
-
+    **Object value is not protected** - The following IS allowed:
+    
       ```javascript
       const obj = { a: 3 };
-      obj.a = 5;  // inaruhusiwa
+      obj.a = 5;  // allowed
       ```
 
-      **Maelezo ya kile kinachotokea hapa:**  
-      - **Hubadilisha** thamani ya mali ndani ya kitu  
-      - **Hushikilia** rejeleo sawa la kitu  
-      - **Inaonyesha** kuwa yaliyomo kwenye kitu yanaweza kubadilika huku rejeleo likiendelea thabiti  
+      **Breaking down what happens here:**
+      - **Modifies** the property value inside the object
+      - **Keeps** the same object reference
+      - **Demonstrates** that object contents can change while the reference stays constant
 
-   > Kumbuka, `const` inamaanisha rejeleo linahifadhiwa dhidi ya kugawanywa upya. Thamani si _isiyobadilika_ na inaweza kubadilika, hasa kama ni muundo tata kama kitu.
+   > Kumbuka, `const` inamaanisha kuwa rejeleo limelindwa dhidi ya kukabidhiwa upya. Hata hivyo, thamani si _isiyobadilika_ na inaweza kubadilika, hasa ikiwa ni muundo changamano kama objekti.
 
 ## Aina za Data
 
-JavaScript huandaa taarifa katika makundi tofauti yanayojulikana kama aina za data. Dhana hii inafanana na jinsi wasomi wa zamani walivyogawa maarifa – Aristotle alitofautisha aina tofauti za hoja, akijua kwamba kanuni za mantiki haziwezi kutumika sawa katika shairi, hisabati, na filosofia ya asili.
+JavaScript hupanga taarifa katika makundi tofauti yanayoitwa aina za data. Dhana hii inafanana na jinsi wasomi wa kale walivyopanga maarifa – Aristotle alitofautisha aina mbalimbali za hoja, akijua kwamba kanuni za mantiki hazingeweza kutumika kwa namna ileile katika mashairi, hisabati na falsafa ya asili.
 
-Aina za data ni muhimu kwa sababu shughuli tofauti hufanya kazi na aina tofauti za taarifa. Kama huwezi kufanya hisabati kwa jina la mtu au kupanga kwa alfabeti hesabu ya hisabati, JavaScript inahitaji aina sahihi ya data kwa kila operesheni. Kuelewa hili huzuia makosa na kufanya msimbo wako kuwa imara zaidi.
+Aina za data ni muhimu kwa sababu operesheni tofauti hufanya kazi na aina tofauti za taarifa. Kama vile huwezi kufanya hesabu kwa jina la mtu au kupanga mlinganyo wa hisabati kwa alfabeti, JavaScript inahitaji aina sahihi ya data kwa kila operesheni. Kuelewa hili huzuia hitilafu na kufanya msimbo wako uwe wa kuaminika zaidi.
 
-Vigezo vinaweza kuhifadhi aina mbalimbali za thamani, kama nambari na maandishi. Aina hizi mbalimbali zinajulikana kama **aina ya data**. Aina za data ni sehemu muhimu ya maendeleo ya programu kwa sababu husaidia waendelezaji kufanya maamuzi jinsi msimbo unavyopaswa kuandikwa na programu inavyopaswa kuendeshwa. Zaidi ya hayo, baadhi ya aina za data zina sifa za kipekee zinazosaidia kubadilisha au kutoa taarifa zaidi katika thamani.
+Vigezo vinaweza kuhifadhi aina nyingi tofauti za thamani, kama nambari na maandishi. Aina hizi mbalimbali za thamani zinajulikana kama **aina za data**. Aina za data ni sehemu muhimu ya utengenezaji wa programu kwa sababu zinawasaidia watengenezaji kuamua jinsi msimbo unavyopaswa kuandikwa na jinsi programu inavyopaswa kufanya kazi. Aidha, baadhi ya aina za data zina sifa za kipekee zinazosaidia kubadilisha au kutoa taarifa zaidi kutoka kwenye thamani.
 
-✅ Aina za Data pia huitwa data primitives za JavaScript, kwa kuwa ni aina za data za ngazi ya chini kabisa zinazotolewa na lugha. Kuna aina 7 za primitive: string, number, bigint, boolean, undefined, null, na symbol. Chukua dakika kufikiria kinachoweza kuwakilishwa na kila moja ya primitives hizi. `zebra` ni nini? Vipi kuhusu `0`? `true`?
+✅ Aina za Data pia huitwa aina msingi za data za JavaScript, kwa kuwa ni aina za data za kiwango cha chini kabisa zinazotolewa na lugha hii. Kuna aina 7 za data za msingi: string, number, bigint, boolean, undefined, null na symbol. Chukua muda kufikiria kila moja inaweza kuwakilisha nini. Je, `zebra`ni nini? Na je, `0`? `true`?
 
 ### Nambari
 
-Nambari ni aina ya data rahisi zaidi katika JavaScript. Iwapo unatumia nambari kamili kama 42, desimali kama 3.14, au nambari hasi kama -5, JavaScript hufanya kazi nao sawia.
+Nambari ni aina ya data iliyo rahisi zaidi katika JavaScript. Iwe unatumia nambari kamili kama 42, desimali kama 3.14, au nambari hasi kama -5, JavaScript huzishughulikia kwa namna ileile.
 
-Kumbuka kigezo chetu cha awali? Hiyo 123 tuliyoihifadhi ilikuwa aina ya nambari:
+Unakumbuka kigezo chetu cha awali? Ile 123 tuliyohifadhi ilikuwa ya aina ya data ya nambari:
 
 ```javascript
 let myVariable = 123;
 ```
-  
-**Sifa kuu:**  
-- JavaScript hutambua moja kwa moja thamani za nambari  
-- Unaweza kufanya operesheni za kihisabati kwa vigezo hivi  
-- Hakuna haja ya kutangaza aina rasmi  
 
-Vigezo vinaweza kuhifadhi aina zote za nambari, ikiwemo desimali au nambari hasi. Nambari pia zinaweza kutumika na waendeshaji wa kihisabati, waliodhihirishwa katika [sehemu inayofuata](../../../../2-js-basics/1-data-types).
+**Sifa kuu:**
+- JavaScript hutambua thamani za nambari kiotomatiki
+- Unaweza kufanya operesheni za hisabati kwa kutumia vigezo hivi
+- Hakuna haja ya kutangaza aina ya data waziwazi
+
+Vigezo vinaweza kuhifadhi aina zote za nambari, zikiwemo desimali au nambari hasi. Nambari pia zinaweza kutumika pamoja na opereta za hisabati, zinazozungumziwa katika [sehemu inayofuata](#arithmetic-operators).
 
 ```mermaid
 flowchart LR
-    A["🔢 Nambari"] --> B["➕ Ujumlisho"]
-    A --> C["➖ Utoaji"]
-    A --> D["✖️ Kuzidisha"]
-    A --> E["➗ Kugawanya"]
-    A --> F["📊 Salio %"]
+    A["🔢 Numbers"] --> B["➕ Addition"]
+    A --> C["➖ Subtraction"]
+    A --> D["✖️ Multiplication"]
+    A --> E["➗ Division"]
+    A --> F["📊 Remainder %"]
     
     B --> B1["1 + 2 = 3"]
     C --> C1["5 - 3 = 2"]
@@ -268,137 +271,141 @@ flowchart LR
     style D fill:#f3e5f5
     style E fill:#e0f2f1
     style F fill:#fce4ec
-```  
-### Waendeshaji wa Kihisabati
+```
 
-Waendeshaji wa kihisabati wanakuwezesha kufanya mahesabu ya kihisabati katika JavaScript. Waendeshaji hawa hufuata kanuni zile zile zilizotumika na waandishi wa hisabati kwa karne nyingi – alama zile zile zilizojitokeza katika kazi za wasomi kama Al-Khwarizmi, aliyebuni noti za aljebra.
+### Opereta za Hisabati
 
-Waendeshaji hufanya kazi kama unavyotarajia kutoka kwa hisabati ya jadi: ongeza kwa kuongeza, toa kwa kutoa, na kadhalika.
+Opereta za hisabati hukuruhusu kufanya hesabu katika JavaScript. Opereta hizi hufuata kanuni zilezile ambazo wanahisabati wametumia kwa karne nyingi – alama zilezile zilizoonekana katika kazi za wasomi kama Al-Khwarizmi, aliyeendeleza namna ya kuandika aljebra.
 
-Kuna aina kadhaa za waendeshaji za kutumia wakati wa kufanya kazi za kihisabati, na baadhi yao yamo hapa:
+Opereta hizi hufanya kazi kama unavyotarajia katika hisabati ya kawaida: alama ya jumlisha kwa kujumlisha, alama ya kutoa kwa kutoa, na kadhalika.
 
-| Alama | Maelezo                                                               | Mfano                         |
-| ------| ----------------------------------------------------------------------| -----------------------------|
-| `+`   | **Ujumlishaji**: Huhesabu jumla ya nambari mbili                      | `1 + 2 //jibu linatarajiwa ni 3`  |
-| `-`   | **Tofauti**: Huhesabu tofauti ya nambari mbili                        | `1 - 2 //jibu linatarajiwa ni -1` |
-| `*`   | **Mnozalishaji**: Huhesabu bidhaa ya nambari mbili                   | `1 * 2 //jibu linatarajiwa ni 2`  |
-| `/`   | **Mgawanyiko**: Huhesabu sehemu ya nambari mbili                      | `1 / 2 //jibu linatarajiwa ni 0.5`|
-| `%`   | **Baki**: Huhesabu mabaki kutoka mgawanyiko wa nambari mbili         | `1 % 2 //jibu linatarajiwa ni 1`  |
+Kuna aina kadhaa za opereta za kutumia unapofanya hesabu, na baadhi zimeorodheshwa hapa:
 
-✅ Jaribu! Jaribu kufanya operesheni ya kihisabati kwenye console ya kivinjari chako. Je, matokeo yanakushangaza?
+| Alama | Maelezo                                                              | Mfano                          |
+| ------ | ------------------------------------------------------------------------ | -------------------------------- |
+| `+`    | **Kujumlisha**: Hukokotoa jumla ya nambari mbili                          | `1 + 2 //expected answer is 3`   |
+| `-`    | **Kutoa**: Hukokotoa tofauti ya nambari mbili                | `1 - 2 //expected answer is -1`  |
+| `*`    | **Kuzidisha**: Hukokotoa zao la nambari mbili                | `1 * 2 //expected answer is 2`   |
+| `/`    | **Kugawanya**: Hukokotoa matokeo ya kugawanya nambari mbili                     | `1 / 2 //expected answer is 0.5` |
+| `%`    | **Baki**: Hukokotoa baki baada ya kugawanya nambari mbili | `1 % 2 //expected answer is 1`   |
 
-### 🧮 **Jaribu Uwezo wa Hisabati: Kuhesabu kwa Kujiamini**
+✅ Jaribu! Jaribu operesheni ya hisabati kwenye konsoli ya kivinjari chako. Je, matokeo yanakushangaza?
 
-**Jaribu uelewa wako wa hisabati:**  
-- Tofautisha kati ya `/` (mgawanyiko) na `%` (baki)?  
-- Unaweza kutabiri nini `10 % 3` ni sawa na? (Kibukizi: sio 3.33...)  
-- Kwa nini operator wa baki unaweza kuwa na manufaa kwa programu?
+### 🧮 **Jaribio la Ujuzi wa Hisabati: Kukokotoa kwa Kujiamini**
+
+**Jaribu uelewa wako wa hesabu:**
+- Kuna tofauti gani kati ya `/` (kugawanya) na `%` (baki)?
+- Je, unaweza kutabiri `10 % 3` ni sawa na nini? (Kidokezo: si 3.33...)
+- Kwa nini opereta ya baki inaweza kuwa muhimu katika uandishi wa programu?
 
 ```mermaid
-pie title "Matumizi ya Operesheni za Nambari za JavaScript"
-    "Mkusanyo (+)" : 35
-    "Tofauti (-)" : 20
-    "Mnozina (*)" : 20
-    "Mgawanyiko (/)" : 15
-    "Mabaki (%)" : 10
-```  
-> **Maelezo ya dunia halisi**: Operator wa baki (%) ni muhimu sana kuchunguza kama nambari ni hata/idaha, kutengeneza mifumo, au kuzunguka kwenye arrays!
+pie title "JavaScript Number Operations Usage"
+    "Addition (+)" : 35
+    "Subtraction (-)" : 20
+    "Multiplication (*)" : 20
+    "Division (/)" : 15
+    "Remainder (%)" : 10
+```
 
-### Mionesho (Strings)
+> **Matumizi katika maisha halisi**: Opereta ya baki (%) ni muhimu sana kwa kuangalia ikiwa nambari ni shufwa/witiri, kuunda ruwaza, au kupitia array kwa mzunguko!
 
-Katika JavaScript, data ya maandishi huonyeshwa kama mionesho. Neno "string" linatoka dhana ya herufi zilizounganishwa mfululizo, kama walivyotumia waandishi wa karne za kati kuunganisha herufi kuunda maneno na sentensi katika nakala zao.
+### String
 
-Mionesho ni msingi wa maendeleo ya wavuti. Kila kipande cha maandishi kinachoonyeshwa kwenye tovuti – majina ya watumiaji, lebo za vitufe, ujumbe wa makosa, maudhui – hutunzwa kama data ya string. Kuelewa mionesho ni muhimu kwa kuunda sehemu za mtumiaji zenye kazi.
+Katika JavaScript, data ya maandishi huwakilishwa kama string. Neno "string" linatokana na dhana ya herufi au alama zinazounganishwa kwa mfuatano, kama vile waandishi katika monasteri za zama za kati walivyounganisha herufi kuunda maneno na sentensi katika maandishi yao.
 
-Mionesho ni seti za herufi zilizoko kati ya alama za nukuu moja au mbili.
+String ni za msingi katika utengenezaji wa tovuti. Kila kipande cha maandishi kinachoonyeshwa kwenye tovuti – majina ya watumiaji, lebo za vitufe, ujumbe wa hitilafu na maudhui – hushughulikiwa kama data ya string. Kuelewa string ni muhimu kwa kuunda miingiliano ya watumiaji inayofanya kazi.
+
+String ni mikusanyiko ya herufi na alama iliyo kati ya alama za kunukuu za pekee au mbili.
 
 ```javascript
 'This is a string'
 "This is also a string"
 let myString = 'This is a string value stored in a variable';
 ```
-  
-**Kuelewa dhana hizi:**  
-- **Inatumia** nukuu moja `'` au nukuu mbili `"` kufafanua mionesho  
-- **Huhinidhi** data ya maandishi inayoweza kujumuisha herufi, nambari, na alama  
-- **Huagiza** thamani ya mionesho kwa vigezo kwa matumizi baadaye  
-- **Inahitaji** nukuu kutofautisha maandishi na majina ya vigezo  
 
-Kumbuka kutumia nukuu unapoongeza string, vinginevyo JavaScript itadhani ni jina la kigezo.
+**Kuelewa dhana hizi:**
+- **Hutumia** alama za kunukuu za pekee `'` au alama za kunukuu mbili `"` kufafanua string
+- **Huhifadhi** data ya maandishi inayoweza kujumuisha herufi, nambari na alama
+- **Hukabidhi** thamani za string kwa vigezo ili zitumike baadaye
+- **Huhitaji** alama za kunukuu ili kutofautisha maandishi na majina ya vigezo
+
+Kumbuka kutumia alama za kunukuu unapoandika string, la sivyo JavaScript itadhania kuwa ni jina la kigezo.
 
 ```mermaid
 flowchart TD
-    A["📝 Mifano ya Mishale"] --> B["Nukuu Moja"]
-    A --> C["Nukuu Mbili"]
-    A --> D["Mifano ya Kiolezo"]
+    A["📝 Strings"] --> B["Single Quotes"]
+    A --> C["Double Quotes"]
+    A --> D["Template Literals"]
     
-    B --> B1["'Habari Dunia'"]
-    C --> C1["\"Habari Dunia\""]
-    D --> D1["`Habari \${name}`"]
+    B --> B1["'Hello World'"]
+    C --> C1["\"Hello World\""]
+    D --> D1["`Hello \${name}`"]
     
-    E["Uendeshaji wa Mifano"] --> F["Uunganishaji"]
-    E --> G["Uingiza Kiolezo"]
-    E --> H["Ugumu & Mbinu"]
+    E["String Operations"] --> F["Concatenation"]
+    E --> G["Template Insertion"]
+    E --> H["Length & Methods"]
     
-    F --> F1["'Habari' + ' ' + 'Dunia'"]
-    G --> G1["`Habari \${firstName} \${lastName}`"]
+    F --> F1["'Hello' + ' ' + 'World'"]
+    G --> G1["`Hello \${firstName} \${lastName}`"]
     H --> H1["myString.length"]
     
     style A fill:#e3f2fd
     style E fill:#fff3e0
     style D fill:#e8f5e8
     style G fill:#e8f5e8
-```  
-### Kuunda Mionesho
+```
 
-Manipulate mionesho hukuwezesha kuunganisha vipengele vya maandishi, kuingiza vigezo, na kuunda maudhui yanayobadilika kulingana na hali ya programu. Mbinu hii inakuwezesha kujenga maandishi kwa njia ya programu.
+### Kupangilia String
 
-Mara nyingi unahitaji kuunganisha mionesho mingi pamoja – mchakato huu huitwa concatenation.
-Ili **kuunganisha** mnyororo wa herufi mbili au zaidi, au kuziunganisha pamoja, tumia kiendeshaji `+`.
+Kushughulikia string hukuruhusu kuunganisha vipengele vya maandishi, kujumuisha vigezo na kuunda maudhui yanayobadilika kulingana na hali ya programu. Mbinu hii hukuwezesha kuunda maandishi kwa kutumia msimbo.
+
+Mara nyingi unahitaji kuunganisha string kadhaa pamoja – mchakato huu huitwa concatenation.
+
+Ili **kuunganisha** string mbili au zaidi, tumia opereta `+` .
 
 ```javascript
 let myString1 = "Hello";
 let myString2 = "World";
 
-myString1 + myString2 + "!"; //HaloDunia!
-myString1 + " " + myString2 + "!"; //Halo Dunia!
-myString1 + ", " + myString2 + "!"; //Halo, Dunia!
+myString1 + myString2 + "!"; //HelloWorld!
+myString1 + " " + myString2 + "!"; //Hello World!
+myString1 + ", " + myString2 + "!"; //Hello, World!
 ```
 
-**Hatua kwa hatua, hii ndicho kinachotokea:**
-- **Inachanganya** mnyororo wa herufi nyingi kwa kutumia kiendeshaji `+`
-- **Inaunda** mnyororo wa herufi moja kwa moja bila nafasi katika mfano wa kwanza
-- **Inaongeza** nafasi `" "` kati ya mnyororo kwa usomeji mzuri
-- **Inaweka** alama za uamuzi kama vile koma ili kuunda muundo sahihi
+**Hatua kwa hatua, hiki ndicho kinachotokea:**
+- **Huunganisha** string kadhaa kwa kutumia opereta `+` .
+- **Huunganisha** string moja kwa moja bila nafasi katika mfano wa kwanza
+- **Huongeza** herufi za nafasi `" "` kati ya string ili zirahisike kusoma
+- **Huingiza** alama za uakifishaji kama koma ili kuunda mpangilio sahihi
 
-✅ Kwa nini `1 + 1 = 2` katika JavaScript, lakini `'1' + '1' = 11?` Fikiria. Je, vipi kuhusu `'1' + 1`?
+✅ Kwa nini `1 + 1 = 2` katika JavaScript, lakini `'1' + '1' = 11?` Fikiria kuhusu hilo. Vipi kuhusu `'1' + 1`?
 
-**Liturari za templeti** ni njia nyingine ya kuunda mnyororo wa herufi, isipokuwa badala ya nukuu, hutumika alama ya kurudisha nyuma (backtick). Kila kitu ambacho si maandishi ya kawaida lazima kiwe ndani ya sehemu za kuweka thamani `${ }`. Hii ni pamoja na mabadiliko yoyote yanayoweza kuwa mnyororo wa herufi.
+**Literal za violezo** ni njia nyingine ya kuumbiza mifuatano ya maandishi; badala ya alama za kunukuu, hutumia alama ya backtick. Kitu chochote ambacho si maandishi ya kawaida lazima kiwekwe ndani ya vishikilia nafasi `${ }`. Hii inajumuisha vigeu vyovyote ambavyo vinaweza kuwa mifuatano ya maandishi.
 
 ```javascript
 let myString1 = "Hello";
 let myString2 = "World";
 
-`${myString1} ${myString2}!` //Hujambo Dunia!
-`${myString1}, ${myString2}!` //Hujambo, Dunia!
+`${myString1} ${myString2}!` //Hello World!
+`${myString1}, ${myString2}!` //Hello, World!
 ```
 
-**Tuelewee kila sehemu:**
-- **Inatumia** alama za kurudisha nyuma `` ` `` badala ya nukuu za kawaida kuunda liturari za templeti
-- **Inaingiza** mabadiliko moja kwa moja kwa kutumia muundo wa `${}` 
-- **Inahifadhi** nafasi na muundo kama ilivyoandikwa
-- **Inatoa** njia safi ya kuunda mnyororo tata zenye mabadiliko
+**Hebu tuelewe kila sehemu:**
+- **Hutumia** alama za backtick `` ` `` badala ya alama za kunukuu za kawaida ili kuunda literal za violezo
+- **Hupachika** vigeu moja kwa moja kwa kutumia `${}` sintaksia ya vishikilia nafasi
+- **Huhifadhi** nafasi na uumbizaji jinsi ulivyoandikwa
+- **Hutoa** njia safi zaidi ya kuunda mifuatano changamano yenye vigeu
 
-Unaweza kufanikisha malengo yako ya muundo kwa njia yoyote, lakini liturari za templeti zitaenzi nafasi zote na virukizo vya mistari.
+Unaweza kufikia malengo yako ya uumbizaji kwa kutumia njia yoyote kati ya hizi, lakini literal za violezo huzingatia nafasi na mapumziko ya mistari.
 
-✅ Ungetumia lini liturari za templeti badala ya mnyororo wa herufi wa kawaida?
+✅ Ungetumia lini literal ya kiolezo badala ya mfuatano wa kawaida?
 
-### 🔤 **Ukaguzi wa Uwezo wa Mnyororo wa Herufi: Kujiamini Katika Ubadilishaji wa Maandishi**
+### 🔤 **Jaribio la Umahiri wa Mifuatano: Kujiamini katika Udhibiti wa Maandishi**
 
-**Tathmini ujuzi wako wa mnyororo wa herufi:**
+**Tathmini ujuzi wako wa mifuatano:**
 - Je, unaweza kueleza kwa nini `'1' + '1'` ni sawa na `'11'` badala ya `2`?
-- Ni njia gani ya mnyororo unayoona ni rahisi kusoma zaidi: kuunganisha au liturari za templeti?
-- Nini kinatokea ikiwa utasahau nukuu kuzunguka mnyororo?
+- Ni mbinu ipi ya mifuatano unayoona inasomeka kwa urahisi zaidi: kuunganisha au literal za violezo?
+- Nini hutokea ukisahau kuweka alama za kunukuu kuzunguka mfuatano wa maandishi?
 
 ```mermaid
 stateDiagram-v2
@@ -412,49 +419,50 @@ stateDiagram-v2
     Template --> Result
     
     note right of Concatenated
-        Njia ya jadi
-        Zaidi ya maelezo
+        Traditional method
+        More verbose
     end note
     
     note right of Template
-        Sarufi ya kisasa ya ES6
-        Safi & yenye kusomeka zaidi
+        Modern ES6 syntax
+        Cleaner & more readable
     end note
 ```
-> **Ushauri wa mtaalamu**: Liturari za templeti kwa kawaida zinapendekezwa kwa ajili ya kuunda mnyororo tata kwa sababu ni rahisi kusoma na zinaweza kushughulikia mistari mingi kwa ufanisi!
 
-### Boolean
+> **Dokezo la kitaalamu**: Kwa kawaida, literal za violezo hupendelewa kwa kuunda mifuatano changamano kwa sababu zinasomeka kwa urahisi zaidi na hushughulikia vizuri mifuatano ya mistari mingi!
 
-Boolean zinawakilisha aina rahisi kabisa ya data: zinaweza kushikilia tu mojawapo ya thamani mbili – `true` au `false`. Mfumo huu wa kiakili wa binary unatokana na kazi ya George Boole, mtaalamu wa hesabu wa karne ya 19 aliyebuni algebra ya Boolean.
+### Thamani za Boolean
 
-Licha ya urahisi wake, boolean ni muhimu kwa mantiki ya programu. Zinawawezesha msimbo wako kufanya maamuzi kulingana na masharti – kama mtumiaji ameingia, kama kitufe kilibonyea, au ikiwa vigezo fulani vimetimizwa.
+Thamani za Boolean huwakilisha aina rahisi zaidi ya data: zinaweza kuwa na mojawapo tu ya thamani mbili – `true` au `false`. Mfumo huu wa mantiki ya jozi unatokana na kazi ya George Boole, mwanahisabati wa karne ya 19 aliyebuni aljebra ya Boolean.
 
-Boolean zinaweza kuwa na thamani mbili tu: `true` au `false`. Boolean zinaweza kusaidia kufanya maamuzi ni mistari gani ya msimbo inapaswa kuendeshwa pale ambapo masharti fulani yanatimizwa. Katika hali nyingi, [vaidhibiti](../../../../2-js-basics/1-data-types) husaidia kuweka thamani ya Boolean na mara nyingi utagundua na kuandika mabadiliko yanayoanzishwa au yenye kuwekwa upya kwa kutumia vaidhibiti.
+Licha ya urahisi wake, thamani za Boolean ni muhimu kwa mantiki ya programu. Huwezesha msimbo wako kufanya maamuzi kulingana na masharti – kwa mfano, ikiwa mtumiaji ameingia, kitufe kimebofya, au vigezo fulani vimetimizwa.
+
+Thamani za Boolean zinaweza kuwa thamani mbili pekee: `true` au `false`. Thamani za Boolean zinaweza kusaidia kuamua ni mistari ipi ya msimbo itakayoendeshwa masharti fulani yanapotimizwa. Mara nyingi, [viendeshaji](#arithmetic-operators) husaidia kuweka thamani ya Boolean, na mara nyingi utaona na kuandika vigeu vinavyoanzishwa au thamani zake zikisasishwa kwa kutumia kiendeshaji.
 
 ```javascript
 let myTrueBool = true;
 let myFalseBool = false;
 ```
 
-**Juu tulikuwa:**
-- **Tumeunda** mabadiliko yanayohifadhi thamani ya Boolean `true`
+**Katika yaliyo hapo juu, tumekuwa:**
+- **Tumeunda** kigeu kinachohifadhi thamani ya Boolean `true`
 - **Tumeonyesha** jinsi ya kuhifadhi thamani ya Boolean `false`
-- **Tume tumia** maneno halisi `true` na `false` (pasipo nukuu)
-- **Tumeandaa** mabadiliko haya kwa matumizi katika masharti ya hali
+- **Tumetumia** maneno muhimu halisi `true` na `false` (hakuna haja ya alama za kunukuu)
+- **Tumeandaa** vigeu hivi vitumike katika kauli za masharti
 
-✅ Mabadiliko yanaweza kuchukuliwa kuwa 'truthy' ikiwa yanathibitishwa kuwa boolean `true`. Vilevile, katika JavaScript, [thamani zote ni truthy isipokuwa zilizoainishwa kuwa falsy](https://developer.mozilla.org/docs/Glossary/Truthy).
+✅ Kigeu kinaweza kuchukuliwa kuwa 'truthy' ikiwa tathmini yake inatoa thamani ya Boolean `true`. Cha kuvutia ni kwamba, katika JavaScript, [thamani zote ni truthy isipokuwa zile zilizobainishwa kuwa falsy](https://developer.mozilla.org/docs/Glossary/Truthy).
 
 ```mermaid
 flowchart LR
-    A["🔘 Thamani za Boolean"] --> B["true"]
+    A["🔘 Boolean Values"] --> B["true"]
     A --> C["false"]
     
-    D["Thamani za Kweli"] --> D1["'hello'"]
+    D["Truthy Values"] --> D1["'hello'"]
     D --> D2["42"]
     D --> D3["[]"]
     D --> D4["{}"]
     
-    E["Thamani za Uongo"] --> E1["false"]
+    E["Falsy Values"] --> E1["false"]
     E --> E2["0"]
     E --> E3["''"]
     E --> E4["null"]
@@ -466,21 +474,23 @@ flowchart LR
     style D fill:#e3f2fd
     style E fill:#fff3e0
 ```
-### 🎯 **Ukaguzi wa Mantiki ya Boolean: Ujuzi wa Kufanya Maamuzi**
 
-**Jaribu uelewa wako wa boolean:**
-- Kwa nini unadhani JavaScript ina thamani "truthy" na "falsy" zaidi ya `true` na `false` peke yake?
-- Je, unaweza kutabiri ni ipi kati ya hizi ni falsy: `0`, `"0"`, `[]`, `"false"`?
-- Je, boolean zinaweza kusaidiaje katika kudhibiti mtiririko wa programu?
+### 🎯 **Jaribio la Mantiki ya Boolean: Ujuzi wa Kufanya Maamuzi**
+
+**Pima uelewa wako wa Boolean:**
+- Kwa nini unadhani JavaScript ina thamani za "truthy" na "falsy" zaidi ya `true` na `false`?
+- Je, unaweza kutabiri ni ipi kati ya hizi iliyo falsy: `0`, `"0"`, `[]`, `"false"`?
+- Unawezaje kutumia thamani za Boolean kudhibiti mtiririko wa programu?
 
 ```mermaid
-pie title "Matumizi ya Kawaida ya Boolean"
-    "Mantiki ya Masharti" : 40
-    "Hali ya Mtumiaji" : 25
-    "Mabadiliko ya Kipengele" : 20
-    "Uthibitishaji" : 15
+pie title "Common Boolean Use Cases"
+    "Conditional Logic" : 40
+    "User State" : 25
+    "Feature Toggles" : 20
+    "Validation" : 15
 ```
-> **Kumbuka**: Katika JavaScript, thamani 6 tu ndizo ni falsy: `false`, `0`, `""`, `null`, `undefined`, na `NaN`. Kila kitu kingine ni truthy!
+
+> **Kumbuka**: Katika JavaScript, thamani 6 pekee ndizo zilizo falsy: `false`, `0`, `""`, `null`, `undefined`, na `NaN`. Thamani nyingine zote ni truthy!
 
 ---
 
@@ -488,27 +498,27 @@ pie title "Matumizi ya Kawaida ya Boolean"
 
 ```mermaid
 graph TD
-    A["🎯 Aina za Data za JavaScript"] --> B["📦 Vigezo"]
-    A --> C["🔢 Nambari"]
-    A --> D["📝 Mstari wa maandishi"]
+    A["🎯 JavaScript Data Types"] --> B["📦 Variables"]
+    A --> C["🔢 Numbers"]
+    A --> D["📝 Strings"]
     A --> E["🔘 Booleans"]
     
-    B --> B1["let inayobadilika"]
-    B --> B2["const isiyobadilika"]
+    B --> B1["let mutable"]
+    B --> B2["const immutable"]
     
     C --> C1["42, 3.14, -5"]
     C --> C2["+ - * / %"]
     
-    D --> D1["'nukuu' au \\\"nukuu\\\""]
-    D --> D2["`herufi za templeti`"]
+    D --> D1["'quotes' or \\\"quotes\\\""]
+    D --> D2["`template literals`"]
     
-    E --> E1["kweli au potofu"]
-    E --> E2["kweli dhidi ya uongo"]
+    E --> E1["true or false"]
+    E --> E2["truthy vs falsy"]
     
-    F["⚡ Dhana Muhimu"] --> F1["Aina ni muhimu kwa shughuli"]
-    F --> F2["JavaScript ina aina zinazobadilika"]
-    F --> F3["Vigezo vinaweza kubadilisha aina"]
-    F --> F4["Kuhesabu ni kwa herufi kubwa na ndogo"]
+    F["⚡ Key Concepts"] --> F1["Type matters for operations"]
+    F --> F2["JavaScript is dynamically typed"]
+    F --> F3["Variables can change types"]
+    F --> F4["Naming is case-sensitive"]
     
     style A fill:#e3f2fd
     style B fill:#e8f5e8
@@ -517,93 +527,95 @@ graph TD
     style E fill:#e0f2f1
     style F fill:#fce4ec
 ```
+
 ## Changamoto ya Wakala wa GitHub Copilot 🚀
 
 Tumia hali ya Wakala kukamilisha changamoto ifuatayo:
 
-**Maelezo:** Unda meneja wa taarifa binafsi anayetoa mfano wa aina zote za data za JavaScript ulizojifunza katika somo hili huku ukishughulikia hali halisi za data.
+**Maelezo:** Unda kidhibiti cha taarifa binafsi kinachoonyesha aina zote za data za JavaScript ulizojifunza katika somo hili huku kikishughulikia hali halisi za data.
 
-**Onyo:** Jenga programu ya JavaScript inayounda kitu cha wasifu wa mtumiaji kinachoonyesha: jina la mtu (mnyororo), umri (nambari), hali ya kuwa mwanafunzi (boolean), rangi anazopenda kama mpangilio, na kitu chenye anwani yenye barabara, jiji, na msimbo wa posta. Jumuisha kazi za kuonyesha taarifa za wasifu na kusasisha nyanja binafsi. Hakikisha unaonyesha kuunganisha mnyororo, liturari za templeti, operesheni za hisabati na umri, na mantiki ya boolean kwa hali ya mwanafunzi.
+**Maelekezo:** Tengeneza programu ya JavaScript inayounda kitu cha wasifu wa mtumiaji chenye: jina la mtu (string), umri (number), hali ya kuwa mwanafunzi (boolean), rangi anazopenda kama mkusanyiko, na kitu cha anwani chenye sifa za mtaa, jiji na msimbo wa posta. Jumuisha vitendaji vya kuonyesha taarifa za wasifu na kusasisha sehemu mahususi. Hakikisha unaonyesha uunganishaji wa mifuatano, literal za violezo, hesabu za kimahesabu zinazotumia umri, na mantiki ya Boolean kwa hali ya mwanafunzi.
 
-Jifunze zaidi kuhusu [hali ya wakala](https://code.visualstudio.com/blogs/2025/02/24/introducing-copilot-agent-mode) hapa.
+Pata maelezo zaidi kuhusu [hali ya Wakala](https://code.visualstudio.com/blogs/2025/02/24/introducing-copilot-agent-mode) hapa.
 
 ## 🚀 Changamoto
 
-JavaScript ina tabia kadhaa zinazoweza kumshangaza mendelevu. Hapa kuna mfano wa kuwaeleza: jaribu kuandika hii kwenye konsole ya kivinjari chako: `let age = 1; let Age = 2; age == Age` na tazama matokeo. Inarudisha `false` – unaweza kubaini kwa nini?
+JavaScript ina baadhi ya mienendo inayoweza kuwashangaza watengenezaji. Huu hapa mfano wa kawaida wa kuchunguza: jaribu kuandika hili kwenye koni ya kivinjari chako: `let age = 1; let Age = 2; age == Age` na uangalie matokeo. Hurejesha `false` – unaweza kubaini sababu?
 
-Hii ni mojawapo ya tabia nyingi za JavaScript zinazostahili kueleweka. Uelewa wa tabia hizi utakusaidia kuandika msimbo imara zaidi na kutatua matatizo kwa ufanisi zaidi.
+Huu ni mmoja tu kati ya mienendo mingi ya JavaScript inayostahili kueleweka. Kuzifahamu tabia hizi za kipekee kutakusaidia kuandika msimbo unaotegemeka zaidi na kutatua matatizo kwa ufanisi zaidi.
 
-## Mtihani wa Baada ya Mafunzo
-[Mtihani wa baada ya mafundisho](https://ff-quizzes.netlify.app)
+## Jaribio la Baada ya Somo
+[Jaribio la baada ya somo](https://ff-quizzes.netlify.app/web/quiz/8)
 
-## Mapitio & Kujifunza Binafsi
+## Pitia na Ujifunze Binafsi
 
-Tazama [orujo la mazoezi ya JavaScript](https://css-tricks.com/snippets/javascript/) na jaribu moja. Umejifunza nini?
+Angalia [orodha hii ya mazoezi ya JavaScript](https://css-tricks.com/snippets/javascript/) na ujaribu moja. Umejifunza nini?
 
 ## Kazi ya Nyumbani
 
-[Kazi ya Aina za Data](assignment.md)
+[Mazoezi ya Aina za Data](assignment.md)
 
-## 🚀 Ratiba Yako ya Uwezo wa Aina za Data za JavaScript
+## 🚀 Ratiba Yako ya Umahiri wa Aina za Data za JavaScript
 
-### ⚡ **Unachoweza Kufanya Dakika 5 Zijazo**
-- [ ] Fungua konsole ya kivinjari na tengeneza mabadiliko 3 yenye aina tofauti za data
-- [ ] Jaribu changamoto: `let age = 1; let Age = 2; age == Age` na gundua kwa nini ni false
-- [ ] Fanya mazoezi ya kuunganisha mnyororo na jina lako na nambari unayopenda
-- [ ] Jaribu kuona kinachotokea unapoongeza nambari kwenye mnyororo
+### ⚡ **Unachoweza Kufanya Katika Dakika 5 Zijazo**
+- [ ] Fungua koni ya kivinjari chako na uunde vigeu 3 vyenye aina tofauti za data
+- [ ] Jaribu changamoto hii: `let age = 1; let Age = 2; age == Age` na ubaini kwa nini ni false
+- [ ] Jizoeze kuunganisha mifuatano kwa kutumia jina lako na nambari unayoipenda
+- [ ] Jaribu kuona kinachotokea unapoongeza nambari kwenye mfuatano wa maandishi
 
-### 🎯 **Unachoweza Kufanikisha Saa Hili**
-- [ ] Kamilisha mtihani wa baada ya somo na pitia dhana yoyote ngumu
-- [ ] Unda kalkuleta ndogo inayoongeza, kutoa, kuzidisha, na kugawa nambari mbili
-- [ ] Tengeneza mtafsiri wa majina kwa kutumia liturari za templeti
-- [ ] Chunguza tofauti kati ya vaidhibiti `==` na `===`
-- [ ] Fanya mazoezi ya kubadilisha kati ya aina tofauti za data
+### 🎯 **Unachoweza Kukamilisha Katika Saa Hii**
+- [ ] Kamilisha jaribio la baada ya somo na upitie dhana zozote zinazokuchanganya
+- [ ] Unda kikokotoo kidogo kinachojumlisha, kutoa, kuzidisha na kugawanya nambari mbili
+- [ ] Tengeneza kiumbiza-jina rahisi kwa kutumia literal za violezo
+- [ ] Chunguza tofauti kati ya `==` na `===` viendeshaji vya ulinganisho
+- [ ] Jizoeze kubadilisha kati ya aina tofauti za data
 
-### 📅 **Msingi Wako wa JavaScript kwa Wiki Nzima**
+### 📅 **Misingi Yako ya JavaScript ya Wiki Moja**
 - [ ] Kamilisha kazi ya nyumbani kwa kujiamini na ubunifu
 - [ ] Unda kitu cha wasifu binafsi ukitumia aina zote za data ulizojifunza
-- [ ] Fanya mazoezi na [mazoezi ya JavaScript kutoka CSS-Tricks](https://css-tricks.com/snippets/javascript/)
-- [ ] Unda kipimaji rahisi cha fomu kwa kutumia mantiki ya boolean
-- [ ] Jaribu aina za data za mpangilio (array) na kitu (object) (mapitio ya masomo yanayokuja)
-- [ ] Jiunge na jamii ya JavaScript na uliza maswali kuhusu aina za data
+- [ ] Jizoeze kwa kutumia [mazoezi ya JavaScript kutoka CSS-Tricks](https://css-tricks.com/snippets/javascript/)
+- [ ] Tengeneza kithibitishaji rahisi cha fomu kwa kutumia mantiki ya Boolean
+- [ ] Jaribu aina za data za mkusanyiko na kitu (muhtasari wa masomo yajayo)
+- [ ] Jiunge na jumuiya ya JavaScript na uulize maswali kuhusu aina za data
 
-### 🌟 **Mabadiliko Yako kwa Mwezi Mzima**
-- [ ] Unganisha maarifa ya aina za data katika miradi mikubwa ya programu
-- [ ] Elewa lini na kwa nini utumie aina mbalimbali za data katika matumizi halisi
-- [ ] Saidia wanaoanza kuelewa misingi ya JavaScript
-- [ ] Tengeneza programu ndogo inayosimamia aina mbalimbali za data za watumiaji
-- [ ] Chunguza dhana za juu za aina za data kama vile coercion ya aina na usawa mkali
-- [ ] Changia katika miradi ya chanzo huria ya JavaScript kwa kuboresha nyaraka
+### 🌟 **Mabadiliko Yako ya Mwezi Mmoja**
+- [ ] Jumuisha maarifa ya aina za data katika miradi mikubwa zaidi ya programu
+- [ ] Elewa ni lini na kwa nini utumie kila aina ya data katika programu halisi
+- [ ] Wasaidie wanaoanza wengine kuelewa misingi ya JavaScript
+- [ ] Tengeneza programu ndogo inayosimamia aina tofauti za data za watumiaji
+- [ ] Chunguza dhana za kina za aina za data kama vile ulazimishaji wa aina na usawa mkali
+- [ ] Changia katika miradi ya JavaScript ya chanzo huria kwa kuboresha nyaraka
 
-### 🧠 **Ukaguzi wa Mwisho wa Uwezo wa Aina za Data**
+### 🧠 **Tathmini ya Mwisho ya Umahiri wa Aina za Data**
 
 **Sherehekea msingi wako wa JavaScript:**
-- Ni aina gani ya data ilikushangaza zaidi kwa tabia yake?
-- Je, unahisi vipi kueleza mabadiliko dhidi ya constants kwa rafiki?
-- Nini kitu cha kuvutia zaidi ulicho kugundua kuhusu mfumo wa aina za JavaScript?
-- Ni programu gani halisi unaweza kufikiria kuunda ukitumia misingi hii?
+- Ni aina gani ya data iliyokushangaza zaidi kutokana na tabia yake?
+- Unajisikia vizuri kiasi gani kueleza tofauti kati ya vigeu na viambatisho kwa rafiki?
+- Ni jambo gani la kuvutia zaidi ulilogundua kuhusu mfumo wa aina za JavaScript?
+- Unaweza kufikiria kujenga programu gani ya ulimwengu halisi kwa kutumia misingi hii?
 
 ```mermaid
 journey
-    title Safari Yako ya Kujiamini Kwenye JavaScript
-    section Leo
+    title Your JavaScript Confidence Journey
+    section Today
       Confused: 3: You
       Curious: 4: You
       Excited: 5: You
-    section Wiki Hii
+    section This Week
       Practicing: 4: You
       Understanding: 5: You
       Building: 5: You
-    section Mwezi Ujao
+    section Next Month
       Problem Solving: 5: You
       Teaching Others: 5: You
       Real Projects: 5: You
 ```
-> 💡 **Umejenga msingi!** Kuelewa aina za data ni kama kujifunza alfabeti kabla ya kuandika hadithi. Kila programu ya JavaScript utakayoiandika itatumia dhana hizi msingi. Sasa una vifaa vya kuunda tovuti zenye mwingiliano, programu zenye nguvu, na kutatua matatizo halisi kwa msimbo. Karibu kwenye dunia nzuri ya JavaScript! 🎉
+
+> 💡 **Umejenga msingi!** Kuelewa aina za data ni kama kujifunza alfabeti kabla ya kuandika hadithi. Kila programu ya JavaScript utakayoandika itatumia dhana hizi za msingi. Sasa una vipande vya msingi vya kujenga tovuti shirikishi, programu zinazobadilika na kutatua matatizo ya ulimwengu halisi kwa kutumia msimbo. Karibu katika ulimwengu wa ajabu wa JavaScript! 🎉
 
 ---
 
 <!-- CO-OP TRANSLATOR DISCLAIMER START -->
-**Tangazo la Kawia**:
-Nyaraka hii imetafsiriwa kwa kutumia huduma ya tafsiri ya AI [Co-op Translator](https://github.com/Azure/co-op-translator). Ingawa tunajitahidi kwa usahihi, tafadhali fahamu kuwa tafsiri za kiotomatiki zinaweza kuwa na makosa au upungufu wa usahihi. Nyaraka ya asili katika lugha yake ya asili inapaswa kuzingatiwa kama chanzo cha mamlaka. Kwa taarifa muhimu, tafsiri ya kitaalamu ya binadamu inashauriwa. Hatuwajibiki kwa kutoelewana au tafsiri potofu zitokanazo na matumizi ya tafsiri hii.
+**Kionyozo**:
+Hati hii imetafsiriwa kwa kutumia huduma ya tafsiri ya AI [Co-op Translator](https://github.com/Azure/co-op-translator). Ingawa tunajitahidi kupata usahihi, tafadhali fahamu kwamba tafsiri za kiotomatiki zinaweza kuwa na makosa au upungufu wa usahihi. Hati ya asili katika lugha yake halisi inapaswa kuchukuliwa kama chanzo cha mamlaka. Kwa taarifa muhimu, tafsiri ya kitaalamu inayofanywa na binadamu inapendekezwa. Hatutojibu kwa kuelewa vibaya au tafsiri potofu zinazotokea kutokana na matumizi ya tafsiri hii.
 <!-- CO-OP TRANSLATOR DISCLAIMER END -->

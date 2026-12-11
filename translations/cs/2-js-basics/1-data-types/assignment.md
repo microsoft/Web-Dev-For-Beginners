@@ -1,38 +1,38 @@
-# Procvičování datových typů: Nákupní košík pro e-commerce
+# Procvičení datových typů: Nákupní košík e-shopu
 
 ## Pokyny
 
-Představte si, že vytváříte moderní systém nákupního košíku pro e-commerce. Tento úkol vám pomůže pochopit, jak různé datové typy v JavaScriptu spolupracují při vytváření aplikací pro reálný svět.
+Představte si, že vytváříte moderní systém nákupního košíku pro e-shop. Toto zadání vám pomůže pochopit, jak různé datové typy JavaScriptu spolupracují při vytváření aplikací z reálného světa.
 
 ### Váš úkol
 
-Vytvořte podrobnou analýzu, jak byste použili datové typy JavaScriptu v aplikaci nákupního košíku. Pro každý ze sedmi primitivních datových typů a objektů musíte:
+Vytvořte komplexní analýzu toho, jak byste využili datové typy JavaScriptu v aplikaci nákupního košíku. U každého ze sedmi primitivních datových typů a objektů musíte:
 
-1. **Identifikovat** datový typ a jeho účel
+1. **Určit** datový typ a jeho účel
 2. **Vysvětlit**, proč je tento datový typ nejlepší volbou pro konkrétní funkce nákupního košíku
-3. **Poskytnout** realistické příklady kódu, které ukazují použití datového typu v praxi
-4. **Popsat**, jak tento datový typ interaguje s ostatními částmi nákupního košíku
+3. **Uvést** realistické příklady kódu, které ukazují datový typ v praxi
+4. **Popsat**, jak tento datový typ spolupracuje s ostatními částmi nákupního košíku
 
-### Požadované datové typy k pokrytí
+### Požadované datové typy
 
 **Primitivní datové typy:**
-- **String**: Názvy produktů, popisy, informace o uživateli
-- **Number**: Ceny, množství, výpočty daní
-- **Boolean**: Dostupnost položek, uživatelské preference, stav košíku
-- **Null**: Záměrně prázdné hodnoty (například chybějící slevové kódy)
-- **Undefined**: Neinicializované hodnoty nebo chybějící data
-- **Symbol**: Unikátní identifikátory (pokročilé použití)
-- **BigInt**: Velké finanční výpočty (pokročilé použití)
+- **String**: názvy a popisy produktů, informace o uživateli
+- **Number**: ceny, množství, výpočty daně
+- **Boolean**: dostupnost položek, uživatelské preference, stav košíku
+- **Null**: záměrně prázdné hodnoty (například chybějící slevové kódy)
+- **Undefined**: neinicializované hodnoty nebo chybějící data
+- **Symbol**: jedinečné identifikátory (pokročilé použití)
+- **BigInt**: rozsáhlé finanční výpočty (pokročilé použití)
 
 **Referenční typy:**
-- **Object**: Detaily produktů, profily uživatelů, obsah košíku
-- **Array**: Seznam produktů, historie objednávek, kategorie
+- **Object**: podrobnosti o produktech, uživatelské profily, obsah košíku
+- **Array**: seznam produktů, historie objednávek, kategorie
 
-### Ukázkový formát pro každý datový typ
+### Příklad formátu pro každý datový typ
 
-Pro každý datový typ strukturovat odpověď takto:
+U každého datového typu strukturovejte odpověď takto:
 
-```markdown
+````markdown
 ## [Data Type Name]
 
 **Purpose in Shopping Cart:** [Explain what this data type does]
@@ -44,49 +44,51 @@ Pro každý datový typ strukturovat odpověď takto:
 // Your realistic code example here
 ```
 
-**Použití v reálném světě:** [Popište, jak by to fungovalo v praxi]
+**Real-world Usage:** [Describe how this would work in practice]
 
-**Interakce:** [Vysvětlete, jak tento datový typ spolupracuje s ostatními]
-```
+**Interactions:** [Explain how this data type works with others]
+````
 
-### Bonus Challenges
+### Bonusové výzvy
 
-1. **Type Coercion**: Show an example where JavaScript automatically converts between data types in your shopping cart (e.g., string "5" + number 10)
+1. **Koercie typů**: Ukažte příklad, kdy JavaScript v nákupním košíku automaticky převádí datové typy (např. řetězec "5" + číslo 10)
 
-2. **Data Validation**: Demonstrate how you would check if user input is the correct data type before processing
+2. **Ověřování dat**: Předveďte, jak byste před zpracováním ověřili, zda má uživatelský vstup správný datový typ
 
-3. **Performance Considerations**: Explain when you might choose one data type over another for performance reasons
+3. **Aspekty výkonu**: Vysvětlete, kdy byste z důvodu výkonu mohli zvolit jeden datový typ místo jiného
 
-### Submission Guidelines
+### Pokyny k odevzdání
 
-- Create a markdown document with clear headings for each data type
-- Include working JavaScript code examples
-- Use realistic e-commerce scenarios in your examples
-- Explain your reasoning clearly for beginners to understand
-- Test your code examples to ensure they work correctly
+- Vytvořte dokument Markdown s přehlednými nadpisy pro každý datový typ
+- Uveďte funkční příklady kódu JavaScriptu
+- Ve svých příkladech použijte realistické situace z e-commerce
+- Své zdůvodnění vysvětlete jasně, aby mu porozuměli začátečníci
+- Otestujte příklady kódu a ujistěte se, že fungují správně
 
-## Rubric
+## Hodnoticí kritéria
 
-| Criteria | Exemplary (90-100%) | Proficient (80-89%) | Developing (70-79%) | Needs Improvement (Below 70%) |
+| Kritéria | Výborně (90-100%) | Zdatně (80-89%) | Rozvíjející se (70-79%) | Je třeba zlepšit (méně než 70%) |
 |----------|---------------------|---------------------|---------------------|------------------------------|
-| **Data Type Coverage** | All 7 primitive types and objects/arrays covered with detailed explanations | 6-7 data types covered with good explanations | 4-5 data types covered with basic explanations | Fewer than 4 data types or minimal explanations |
-| **Code Examples** | All examples are realistic, working, and well-commented | Most examples work and are relevant to e-commerce | Some examples work but may be generic | Code examples are incomplete or non-functional |
-| **Real-world Application** | Clearly connects each data type to practical shopping cart features | Good connection to e-commerce scenarios | Some connection to shopping cart context | Limited real-world application demonstrated |
-| **Technical Accuracy** | All technical information is correct and demonstrates deep understanding | Most technical information is accurate | Generally accurate with minor errors | Contains significant technical errors |
-| **Communication** | Explanations are clear, beginner-friendly, and well-organized | Good explanations that are mostly clear | Explanations are understandable but may lack clarity | Explanations are unclear or poorly organized |
-| **Bonus Elements** | Includes multiple bonus challenges with excellent execution | Includes one or more bonus challenges well done | Attempts bonus challenges with mixed success | No bonus challenges attempted |
+| **Pokrytí datových typů** | Všech 7 primitivních typů a objektů/polí je zahrnuto s podrobným vysvětlením | Zahrnuto 6-7 datových typů s dobrým vysvětlením | Zahrnuty 4-5 datové typy se základním vysvětlením | Méně než 4 datové typy nebo jen minimální vysvětlení |
+| **Příklady kódu** | Všechny příklady jsou realistické, funkční a dobře okomentované | Většina příkladů funguje a souvisí s e-commerce | Některé příklady fungují, ale mohou být obecné | Příklady kódu jsou neúplné nebo nefunkční |
+| **Aplikace v reálném světě** | Každý datový typ je jasně propojen s praktickými funkcemi nákupního košíku | Dobré propojení se situacemi z e-commerce | Určité propojení s kontextem nákupního košíku | Uplatnění v reálném světě je předvedeno jen omezeně |
+| **Technická přesnost** | Veškeré technické informace jsou správné a prokazují hluboké porozumění | Většina technických informací je přesná | Obecně přesné, s drobnými chybami | Obsahuje významné technické chyby |
+| **Srozumitelnost** | Vysvětlení jsou jasná, přístupná začátečníkům a dobře uspořádaná | Dobrá, převážně srozumitelná vysvětlení | Vysvětlení jsou pochopitelná, ale mohou postrádat jasnost | Vysvětlení jsou nejasná nebo špatně uspořádaná |
+| **Bonusové prvky** | Obsahuje několik bonusových výzev zpracovaných výborně | Obsahuje jednu nebo více dobře zpracovaných bonusových výzev | Pokouší se o bonusové výzvy s různou mírou úspěchu | O žádné bonusové výzvy se nepokusil/a |
 
-### Learning Objectives
+### Cíle výuky
 
-By completing this assignment, you will:
-- ✅ **Understand** the seven JavaScript primitive data types and their uses
-- ✅ **Apply** data types to real-world programming scenarios
-- ✅ **Analyze** when to choose specific data types for different purposes
-- ✅ **Create** working code examples that demonstrate data type usage
-- ✅ **Explain** technical concepts in beginner-friendly language
-- ✅ **Connect** fundamental programming concepts to practical applications
+Po dokončení tohoto zadání budete umět:
+- ✅ **Porozumět** sedmi primitivním datovým typům JavaScriptu a jejich použití
+- ✅ **Používat** datové typy v programovacích situacích z reálného světa
+- ✅ **Analyzovat**, kdy zvolit konkrétní datové typy pro různé účely
+- ✅ **Vytvářet** funkční příklady kódu, které demonstrují použití datových typů
+- ✅ **Vysvětlovat** technické pojmy jazykem přístupným začátečníkům
+- ✅ **Propojovat** základní programovací pojmy s praktickými aplikacemi
 
 ---
 
-**Prohlášení**:  
-Tento dokument byl přeložen pomocí služby AI pro překlad [Co-op Translator](https://github.com/Azure/co-op-translator). I když se snažíme o přesnost, mějte prosím na paměti, že automatizované překlady mohou obsahovat chyby nebo nepřesnosti. Původní dokument v jeho původním jazyce by měl být považován za autoritativní zdroj. Pro důležité informace se doporučuje profesionální lidský překlad. Neodpovídáme za žádná nedorozumění nebo nesprávné interpretace vyplývající z použití tohoto překladu.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Prohlášení o omezení odpovědnosti**:
+Tento dokument byl přeložen pomocí AI překladatelské služby [Co-op Translator](https://github.com/Azure/co-op-translator). Přestože usilujeme o co největší přesnost, mějte prosím na paměti, že automatizované překlady mohou obsahovat chyby nebo nepřesnosti. Originální dokument v jeho mateřském jazyce by měl být považován za autoritativní zdroj. Pro kritické informace se doporučuje profesionální lidský překlad. Nejsme odpovědní za jakékoli nedorozumění nebo nesprávné interpretace vzniklé použitím tohoto překladu.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

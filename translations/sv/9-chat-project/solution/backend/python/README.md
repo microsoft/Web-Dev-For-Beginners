@@ -1,18 +1,40 @@
 # Kör kod
 
-## Ställ in
+## Konfigurera
 
-Skapa en virtuell miljö
+Använd Python 3.12 eller senare. Öppna en terminal i den här mappen och skapa en virtuell miljö. På macOS eller Linux:
 
 ```sh
-python -m venv venv
+python3 -m venv venv
 source ./venv/bin/activate
 ```
+
+I Windows kör du `py -3 -m venv venv`, sedan `.\venv\Scripts\Activate.ps1` i PowerShell eller `venv\Scripts\activate.bat` i Kommandotolken.
 
 ## Installera beroenden
 
 ```sh
-pip install openai fastapi uvicorn python-dotenv
+python -m pip install openai fastapi uvicorn python-dotenv
+```
+
+## Välj en AI-modellleverantör
+
+Skapa en `.env` fil i den här mappen med inställningarna för din leverantör. Se [Välja en AI-modellleverantör](../../../README.md#choosing-an-ai-model-provider) för information om hur du hämtar dem. Om du vill prova frontend och backend utan en prenumeration eller nedladdning av en modell följer du [den lokala ekoövningen](../../../../10-ai-framework-project/solution/README.md#practice-without-a-model) och använder dess tre övningsvärden i stället.
+
+Microsoft Foundry:
+
+```sh
+LLM_BASE_URL=https://<your-resource-name>.services.ai.azure.com/openai/v1/
+LLM_API_KEY=<your-foundry-api-key>
+LLM_MODEL=gpt-5-mini
+```
+
+Ollama (gratis, körs på din dator):
+
+```sh
+LLM_BASE_URL=http://localhost:11434/v1/
+LLM_API_KEY=ollama
+LLM_MODEL=gemma4:e4b
 ```
 
 ## Kör API
@@ -31,23 +53,11 @@ Besök den interaktiva API-dokumentationen på: `http://localhost:5000/docs`
 
 ## Kör frontend
 
-Se till att du står i frontend-mappen
-
-Leta upp *app.js*, ändra `BASE_URL` till din backend-URL
-
-Kör det
-
-```
-npx http-server -p 8000
-```
-
-Prova att skriva ett meddelande i chatten, du bör se ett svar (förutsatt att du kör detta i en Codespace eller har ställt in en åtkomsttoken).
-
-## Ställ in åtkomsttoken (om du inte kör detta i en Codespace)
-
-Se [Ställ in PAT](https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/managing-your-personal-access-tokens)
+Låt backend fortsätta köras och följ [instruktionerna för frontend](../../frontend/README.md) i en andra terminal. Med standardportarna lokalt behöver du inte ändra någon JavaScript-kod.
 
 ---
 
-**Ansvarsfriskrivning**:  
-Detta dokument har översatts med hjälp av AI-översättningstjänsten [Co-op Translator](https://github.com/Azure/co-op-translator). Även om vi strävar efter noggrannhet, bör det noteras att automatiserade översättningar kan innehålla fel eller felaktigheter. Det ursprungliga dokumentet på dess ursprungliga språk bör betraktas som den auktoritativa källan. För kritisk information rekommenderas professionell mänsklig översättning. Vi ansvarar inte för eventuella missförstånd eller feltolkningar som uppstår vid användning av denna översättning.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Ansvarsfriskrivning**:
+Detta dokument har översatts med hjälp av AI-översättningstjänsten [Co-op Translator](https://github.com/Azure/co-op-translator). Även om vi strävar efter noggrannhet, var vänlig notera att automatiska översättningar kan innehålla fel eller brister. Det ursprungliga dokumentet på dess modersmål bör betraktas som den auktoritativa källan. För kritisk information rekommenderas professionell mänsklig översättning. Vi ansvarar inte för några missförstånd eller feltolkningar som uppstår till följd av användningen av denna översättning.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

@@ -1,33 +1,34 @@
-# Chat asszisztens építése MI segítségével
+# Csevegőasszisztens készítése mesterséges intelligenciával
 
-Emlékszel a Star Trek-re, amikor a legénység lazán beszélgetett a hajó számítógépével, bonyolult kérdéseket tett fel neki, és átgondolt válaszokat kapott? Ami a 1960-as években tiszta sci-fi-nek tűnt, ma már olyan dolog, amit ismert webes technológiákkal megépíthetsz.
+Emlékszel, amikor a Star Trek legénysége kötetlenül beszélgetett a hajó számítógépével, összetett kérdéseket tett fel neki, és átgondolt válaszokat kapott? Ami az 1960-as években puszta tudományos fantasztikumnak tűnt, azt ma már az általad ismert webes technológiákkal is megépítheted.
 
-Ebben a leckében egy MI chat asszisztenst hozunk létre HTML, CSS, JavaScript és némi backend integráció segítségével. Megtudhatod, hogyan kapcsolhatók össze azok a készségek, amelyeket már tanulsz, olyan hatalmas MI szolgáltatásokkal, amelyek megértik a kontextust és értelmes válaszokat generálnak.
+Ebben a leckében HTML, CSS, JavaScript és némi backendintegráció segítségével MI-csevegőasszisztenst készítünk. Megtudhatod, hogyan kapcsolhatod össze a már tanult készségeidet olyan hatékony MI-szolgáltatásokkal, amelyek megértik a kontextust és értelmes válaszokat generálnak.
 
-Gondolj az MI-re úgy, mint egy hatalmas könyvtárhoz való hozzáférésre, amely nemcsak megtalálja az információkat, hanem szintetizálja is azokat koherens válaszokká, a te konkrét kérdéseidhez igazítva. Ez helyettesíti a több ezer oldal átgörgetését, így közvetlen, kontextuális válaszokat kapsz.
+Gondolj az MI-re úgy, mintha egy hatalmas könyvtárhoz férnél hozzá, amely nemcsak információt keres, hanem azokat a kérdéseidhez szabott, összefüggő válaszokká is összefoglalja. Több ezer oldal átböngészése helyett közvetlen, kontextusba illő válaszokat kapsz.
 
-Az integráció ismert webes technológiák együttműködésével történik. A HTML készíti a csevegőfelületet, a CSS kezeli a vizuális megjelenést, a JavaScript a felhasználói interakciókat, a backend API pedig összeköti az egészet az MI szolgáltatásokkal. Ez hasonló ahhoz, ahogy egy zenekar különböző szekciói együtt dolgoznak egy szimfónia létrehozásán.
+Az integráció az ismert webes technológiák együttműködésével valósul meg. A HTML létrehozza a csevegőfelületet, a CSS gondoskodik a megjelenésről, a JavaScript kezeli a felhasználói interakciókat, egy backend API pedig mindezt összekapcsolja az MI-szolgáltatásokkal. Ez hasonlít ahhoz, ahogy egy zenekar különböző szekciói együtt szólaltatnak meg egy szimfóniát.
 
-Lényegében hidat építünk az emberi természetes kommunikáció és a gépi feldolgozás között. Megtanulod mind az MI szolgáltatás integráció technikai megvalósítását, mind pedig azokat a tervezési mintákat, amelyek az interakciókat intuitívvá teszik.
+Lényegében hidat építünk a természetes emberi kommunikáció és a gépi feldolgozás között. Megismered az MI-szolgáltatások integrálásának technikai megvalósítását és azokat a tervezési mintákat is, amelyek intuitívvá teszik az interakciót.
 
-A lecke végére az MI integráció kevésbé fog titokzatos folyamatnak tűnni, inkább egy újabb API lesz, amivel dolgozhatsz. Meg fogod érteni azokat az alapmintákat, amelyek olyan alkalmazásokat működtetnek, mint a ChatGPT vagy Claude, a már ismert webfejlesztési alapelvekkel.
+A lecke végére az MI-integráció már kevésbé tűnik majd titokzatos folyamatnak, és inkább egy újabb használható API-nak. Megérted a ChatGPT-hez és Claude-hoz hasonló alkalmazások alapjául szolgáló mintákat, ugyanazokat a webfejlesztési alapelveket használva, amelyeket eddig is tanultál.
 
-## ⚡ Amit az elkövetkező 5 percben megtehetsz
+## ⚡ Mit tehetsz a következő 5 percben?
 
-**Gyors kezdő útvonal elfoglalt fejlesztők számára**
+**Gyors kezdés elfoglalt fejlesztőknek**
 
 ```mermaid
 flowchart LR
-    A[⚡ 5 perc] --> B[GitHub token beszerzése]
-    B --> C[AI játszótér tesztelése]
-    C --> D[Python kód másolása]
-    D --> E[AI válaszok megtekintése]
+    A[⚡ 5 minutes] --> B[Pick a model provider]
+    B --> C[Set LLM settings]
+    C --> D[Save Python code]
+    D --> E[See AI responses]
 ```
-- **1. perc**: Látogass el a [GitHub Models Playground](https://github.com/marketplace/models/azure-openai/gpt-4o-mini/playground) oldalra, és hozz létre egy személyes hozzáférési tokent
-- **2. perc**: Teszteld az MI interakciókat közvetlenül a playground felületén
-- **3. perc**: Kattints a "Code" fülre, és másold ki a Python kódrészletet
-- **4. perc**: Futtasd a kódot helyileg a tokeneddel: `GITHUB_TOKEN=your_token python test.py`
-- **5. perc**: Nézd meg, hogyan generálódik az első MI válasz a saját kódodból
+
+- **1. perc**: Válassz modellszolgáltatót: telepíts egy modellt itt: [Microsoft Foundry](https://ai.azure.com/) vagy telepítsd ezt: [Ollama](https://ollama.com/) (lásd: [MI-modellszolgáltató kiválasztása](#choosing-an-ai-model-provider))
+- **2. perc**: Állítsd be a `LLM_BASE_URL`, `LLM_API_KEY` és `LLM_MODEL` környezeti változókat az adott szolgáltatóhoz (`export LLM_MODEL="gpt-5-mini"` macOS-en/Linuxon, `$env:LLM_MODEL="gpt-5-mini"` PowerShellben)
+- **3. perc**: Mentsd az alábbi kódot ezen a néven: `test.py`
+- **4. perc**: Futtasd: `python test.py`
+- **5. perc**: Figyeld meg, ahogy a saját kódodból megszületik az első MI-válasz
 
 **Gyors tesztkód**:
 ```python
@@ -35,170 +36,202 @@ import os
 from openai import OpenAI
 
 client = OpenAI(
-    base_url="https://models.github.ai/inference",
-    api_key="your_token_here"
+    base_url=os.environ["LLM_BASE_URL"],
+    api_key=os.environ["LLM_API_KEY"]
 )
 
 response = client.chat.completions.create(
     messages=[{"role": "user", "content": "Hello AI!"}],
-    model="openai/gpt-4o-mini"
+    model=os.environ["LLM_MODEL"]
 )
 
 print(response.choices[0].message.content)
 ```
 
-**Miért fontos ez**: 5 perc alatt megtapasztalod a programozott MI interakció varázsát. Ez az alapköve minden MI alkalmazásnak, amit használsz.
+**Miért fontos ez?**: Öt perc alatt megtapasztalhatod a programozott MI-interakció varázsát. Ez az alapvető építőelem működtet minden általad használt MI-alkalmazást.
 
-Így fog kinézni a kész projekted:
+Így fog kinézni az elkészült projekted:
 
-![Chat app interface showing conversation between user and AI assistant](../../../translated_images/hu/screenshot.0a1ee0d123df681b.webp)
+![Csevegőalkalmazás felülete a felhasználó és az MI-asszisztens beszélgetésével](../../../translated_images/hu/screenshot.0a1ee0d123df681b.webp)
 
-## 🗺️ Tanulási utad az MI alkalmazásfejlesztésben
+## 🗺️ Tanulási utad az MI-alkalmazások fejlesztésében
 
 ```mermaid
 journey
-    title A webfejlesztéstől az MI integrációig
-    section Az MI alapjainak megértése
-      Fedezd fel a generatív MI koncepciókat: 4: You
-      Fedezd fel a GitHub Models platformot: 6: You
-      Sajátítsd el az MI paramétereket és promptokat: 8: You
-    section Backend integráció
-      Építs Python API szervert: 5: You
-      Valósítsd meg az MI függvényhívásokat: 7: You
-      Kezeld az aszinkron műveleteket: 8: You
-    section Frontend fejlesztés
-      Hozz létre modern chat felületet: 6: You
-      Sajátítsd el a valós idejű interakciókat: 8: You
-      Építs reszponzív felhasználói élményt: 9: You
-    section Professzionális alkalmazás
-      Telepítsd a teljes MI rendszert: 7: You
-      Optimalizáld a teljesítmény mintákat: 8: You
-      Hozz létre éles használatra kész alkalmazást: 9: You
+    title From Web Development to AI Integration
+    section Understanding AI Foundations
+      Discover generative AI concepts: 4: You
+      Connect to an AI model provider: 6: You
+      Master AI parameters and prompts: 8: You
+    section Backend Integration
+      Build Python API server: 5: You
+      Implement AI function calls: 7: You
+      Handle async operations: 8: You
+    section Frontend Development
+      Create modern chat interface: 6: You
+      Master real-time interactions: 8: You
+      Build responsive user experience: 9: You
+    section Professional Application
+      Deploy complete AI system: 7: You
+      Optimize performance patterns: 8: You
+      Create production-ready app: 9: You
 ```
-**Úticélod**: A lecke végére teljes értékű, MI által vezérelt alkalmazást építesz a modern MI asszisztensek, például ChatGPT, Claude és Google Bard működését meghajtó technológiákkal és mintákkal.
 
-## Az MI megértése: A rejtélytől a mesterségig
+**Az utazásod célja**: A lecke végére egy teljes, MI-alapú alkalmazást építesz ugyanazokkal a technológiákkal és mintákkal, amelyek a modern MI-asszisztensek, például a ChatGPT, a Claude és a Google Bard alapjául szolgálnak.
 
-Mielőtt belevágnánk a kódba, értsük meg, mivel dolgozunk. Ha már használtál API-kat, tudod az alap mintát: elküldesz egy kérést, kapsz egy választ.
+## Az MI megértése: a rejtélytől a magabiztos használatig
 
-Az MI API-k ugyanilyen struktúrát követnek, de ahelyett, hogy előre tárolt adatokat kérnének le egy adatbázisból, újszerű válaszokat generálnak, a hatalmas mennyiségű szövegből tanult minták alapján. Olyan ez, mint a különbség egy könyvtári katalógus között és egy tudós könyvtáros között, aki több forrásból származó információkat tud szintetizálni.
+Mielőtt belevágnánk a kódolásba, értsük meg, mivel dolgozunk. Ha használtál már API-kat, ismered az alapmintát: kérést küldesz, majd választ kapsz. 
 
-### Mi is az a "Generatív MI"?
+Az MI API-k hasonlóan működnek, de ahelyett, hogy előre tárolt adatokat kérnének le egy adatbázisból, hatalmas mennyiségű szövegből megtanult minták alapján új válaszokat generálnak. Gondolj a könyvtári katalógus és egy tájékozott könyvtáros közötti különbségre, aki több forrásból is képes összefoglalni az információkat.
 
-Gondolj arra, hogyan segítette a Rosetta-kő a tudósokat az egyiptomi hieroglifák megértésében, azáltal, hogy mintákat találtak az ismert és ismeretlen nyelvek között. Az MI modellek hasonlóan működnek – óriási szövegmennyiségekben keresnek mintákat, hogy megértsék a nyelvet, majd ezeket a mintákat használják új kérdések megfelelő válaszainak generálására.
+### Mi is valójában a „generatív MI”?
 
-**Egyszerű összehasonlításban:**
-- **Hagyományos adatbázis**: Olyan, mint amikor a születési anyakönyvi kivonatodat kéred – mindig ugyanazt a dokumentumot kapod meg
-- **Keresőmotor**: Olyan, mintha megkérnél egy könyvtárost, hogy keressen neked könyveket macskákról – megmutatja, mi elérhető
-- **Generatív MI**: Olyan, mintha megkérdeznél egy tájékozott barátot a macskákról – saját szavaival mond érdekes dolgokat, az alapján, amit tudni szeretnél
+Gondold végig, hogyan tette lehetővé a rosette-i kő a tudósok számára az egyiptomi hieroglifák megértését az ismert és ismeretlen nyelvek közötti minták felismerésével. Az MI-modellek hasonlóan működnek: hatalmas mennyiségű szövegben keresnek mintákat, hogy megértsék a nyelv működését, majd ezek alapján megfelelő válaszokat generálnak az új kérdésekre.
+
+**Nézzük meg ezt egy egyszerű összehasonlítással:**
+- **Hagyományos adatbázis**: Olyan, mintha a születési anyakönyvi kivonatodat kérnéd ki: mindig pontosan ugyanazt a dokumentumot kapod
+- **Keresőmotor**: Olyan, mintha megkérnél egy könyvtárost, hogy keressen macskákról szóló könyveket: megmutatja, mi érhető el
+- **Generatív MI**: Olyan, mintha egy tájékozott barátodat kérdeznéd a macskákról: saját szavaival mesél érdekes dolgokat, ahhoz igazodva, amire kíváncsi vagy
 
 ```mermaid
 graph LR
-    A[Az Ön Kérdése] --> B[AI Modell]
-    B --> C[Minta Felismerés]
-    C --> D[Tartalom Generálás]
-    D --> E[Kontextusfüggő Válasz]
+    A[Your Question] --> B[AI Model]
+    B --> C[Pattern Recognition]
+    C --> D[Content Generation]
+    D --> E[Contextual Response]
     
-    F[Képzési Adatok<br/>Könyvek, Cikkek, Web] --> B
+    F[Training Data<br/>Books, Articles, Web] --> B
 ```
-### Hogyan tanulnak az MI modellek (Egyszerű verzió)
 
-Az MI modellek hatalmas szövegállományokat tartalmazó adatbázisokat dolgoznak fel, könyvekből, cikkekből, beszélgetésekből. Ennek során mintákat azonosítanak:
-- Hogyan épülnek fel a gondolatok írott kommunikációban
-- Milyen szavak gyakran fordulnak elő együtt
-- Hogyan zajlik általában egy beszélgetés
-- A formális és informális kommunikáció kontextuális különbségei
+### Hogyan tanulnak az MI-modellek? (Az egyszerű változat)
 
-**Ez hasonló az archeológusokhoz, akik ősi nyelveket fejtettek meg**: ezernyi példát elemeztek, hogy megértsék a nyelvtant, szókincset és kulturális kontextust, végül képesek új szövegeket megfejteni a tanult minták alapján.
+Az MI-modellek könyvekből, cikkekből és beszélgetésekből származó szövegeket tartalmazó, hatalmas adathalmazokból tanulnak. Ennek során mintákat ismernek fel többek között az alábbiakban:
+- Hogyan épülnek fel a gondolatok az írásbeli kommunikációban
+- Mely szavak fordulnak elő gyakran együtt
+- Hogyan zajlanak általában a beszélgetések
+- A formális és informális kommunikáció közötti kontextuális különbségek
 
-### Miért GitHub Models?
+**Ez hasonlít ahhoz, ahogy a régészek megfejtik az ősi nyelveket**: példák ezreit elemzik, hogy megértsék a nyelvtant, a szókincset és a kulturális kontextust, végül pedig a megtanult minták segítségével új szövegeket is képesek értelmezni.
 
-A GitHub Modelseket egy elég praktikus okból használjuk – hozzáférést ad nekünk vállalati szintű MI-hez anélkül, hogy saját MI infrastruktúrát kellene kiépítenünk (őszintén, ezt most nem akarod!). Olyan, mintha egy időjárás API-t használnál ahelyett, hogy mindenhová saját meteorológiai állomásokat telepítenél.
+### MI-modellszolgáltató kiválasztása
 
-Ez alapvetően „MI-szolgáltatásként”, és a legjobb az egészben: ingyenesen kezdheted el, így kísérletezhetsz anélkül, hogy hatalmas számláktól kellene tartanod.
+Elég praktikus okból használunk kész MI-modellt: így hatékony MI-hez férünk hozzá anélkül, hogy saját MI-infrastruktúrát kellene kiépítenünk (hidd el, ebbe most nem akarsz belevágni!). Olyan ez, mintha időjárási API-t használnál ahelyett, hogy mindenfelé meteorológiai állomásokat telepítve magad próbálnád előre jelezni az időjárást.
+
+Ez lényegében „MI szolgáltatásként”. A kódunk az OpenAI Python-könyvtárat használja, amely bármely OpenAI-kompatibilis API-t kínáló szolgáltatóval működik, így a kód helyett három beállítás módosításával válthatsz szolgáltatót.
+
+> ℹ️ Ez a lecke korábban a GitHub Models szolgáltatást használta. [A GitHub 2026. július 30-án megszüntette a GitHub Models szolgáltatást](https://blog.github.com/changelog/2026-07-01-github-models-is-being-fully-retired-on-july-30-2026/) és helyette a Microsoft Foundry használatát javasolja.
 
 ```mermaid
 graph LR
-    A[Frontend Chat UI] --> B[A háttér API-d]
-    B --> C[GitHub Modellek API]
-    C --> D[MI modell feldolgozás]
+    A[Frontend Chat UI] --> B[Your Backend API]
+    B --> C[AI Provider API]
+    C --> D[AI Model Processing]
     D --> C
     C --> B
     B --> A
 ```
-A backend integrációnkhoz a GitHub Modelseket fogjuk használni, amely professzionális MI képességeket biztosít fejlesztőbarát felületen keresztül. A [GitHub Models Playground](https://github.com/marketplace/models/azure-openai/gpt-4o-mini/playground) egy tesztkörnyezet, ahol különböző MI modellek kipróbálhatók, és felfedezhető, mire képesek, mielőtt kodban megvalósítanánk őket.
 
-## 🧠 MI alkalmazásfejlesztési ökoszisztéma
+Ha fiók vagy modell letöltése nélkül szeretnéd gyakorolni az üzenetküldést, használd a [helyi visszhanggyakorlatot](../10-ai-framework-project/solution/README.md#practice-without-a-model). Ez válaszgenerálás helyett megismétli az üzenetedet. Generált válaszokhoz válassz az alábbi szolgáltatók közül:
+
+| | Microsoft Foundry | Ollama |
+|---|---|---|
+| **Hol fut a modell?** | A felhőben | A saját számítógépeden |
+| **Amire szükséged van** | Azure-előfizetés (a modell használata díjköteles lehet, ezért ellenőrizd az árakat és a kvótákat) | Számítógép elegendő lemezterülettel és memóriával egy modell futtatásához |
+| **Mire a legjobb?** | Gyors válaszokhoz és a legújabb modellekhez | Ingyenes, offline kísérletezéshez |
+
+#### 1. lehetőség: Microsoft Foundry
+
+1. Lépj a [Microsoft Foundry](https://ai.azure.com/) felületére, és hozz létre (vagy nyiss meg) egy projektet.
+2. Nyisd meg a [modellkatalógust](https://ai.azure.com/catalog/models) és telepíts egy csevegőmodellt, például: `gpt-5-mini`.
+3. A projekt **Overview** oldalán másold ki a **végpontot** és az **API-kulcsot**.
+4. Használd ezeket a beállításokat (ezeket egy `.env` fájlba fogod írni [a lecke későbbi részében](#setting-up-your-environment-file)). Az URL-ben az erőforrásod nevét, modellként pedig a telepítésed nevét használd:
+
+   ```bash
+   LLM_BASE_URL=https://<your-resource-name>.services.ai.azure.com/openai/v1/
+   LLM_API_KEY=<your-foundry-api-key>
+   LLM_MODEL=gpt-5-mini
+   ```
+
+#### 2. lehetőség: Ollama (ingyenes, helyben fut)
+
+1. Telepítsd ezt: [Ollama](https://ollama.com/).
+2. Tölts le egy modellt: `ollama pull gemma4:e4b`
+3. Használd ezeket a beállításokat. Az Ollama figyelmen kívül hagyja a kulcsot, de az OpenAI könyvtárnak továbbra is szüksége van rá:
+
+   ```bash
+   LLM_BASE_URL=http://localhost:11434/v1/
+   LLM_API_KEY=ollama
+   LLM_MODEL=gemma4:e4b
+   ```
+
+## 🧠 Az MI-alkalmazásfejlesztés ökoszisztémája
 
 ```mermaid
 mindmap
-  root((AI Fejlesztés))
+  root((AI Development))
     Understanding AI
       Generative Models
-        Minta Felismerés
-        Tartalom Generálás
-        Kontextus Megértés
-        Válasz Szintézis
+        Pattern Recognition
+        Content Generation
+        Context Understanding
+        Response Synthesis
       AI Parameters
-        Hőmérséklet Szabályozás
-        Token Korlátok
-        Top-p Szűrés
-        Rendszer Parancsok
+        Temperature Control
+        Token Limits
+        Top-p Filtering
+        System Prompts
     Backend Architecture
       API Integration
-        GitHub Modellek
-        Hitelesítés
-        Kérés Kezelés
-        Hibakezelés
+        Model Providers
+        Authentication
+        Request Handling
+        Error Management
       Python Infrastructure
-        FastAPI Keretrendszer
-        Aszinkron Műveletek
-        Környezet Biztonság
-        CORS Konfiguráció
+        FastAPI Framework
+        Async Operations
+        Environment Security
+        CORS Configuration
     Frontend Experience
       Chat Interface
-        Valós Idejű Frissítések
-        Üzenet Előzmények
-        Felhasználói Visszajelzés
-        Betöltési Állapotok
+        Real-time Updates
+        Message History
+        User Feedback
+        Loading States
       Modern Web Tech
-        ES6 Osztályok
+        ES6 Classes
         Async/Await
-        DOM Manipuláció
-        Esemény Kezelés
+        DOM Manipulation
+        Event Handling
     Professional Patterns
       Security Best Practices
-        Token Kezelés
-        Bemenet Érvényesítés
-        XSS Megelőzés
-        Hiba Határok
+        Token Management
+        Input Validation
+        XSS Prevention
+        Error Boundaries
       Production Readiness
-        Teljesítmény Optimalizálás
-        Reszponzív Dizájn
-        Akadálymentesség
-        Tesztelési Stratégiák
+        Performance Optimization
+        Responsive Design
+        Accessibility
+        Testing Strategies
 ```
-**Alapelv**: Az MI alkalmazásfejlesztés a hagyományos webfejlesztési készségeket ötvözi MI szolgáltatás integrációval, így olyan intelligens alkalmazásokat hoz létre, amelyek természetesnek és reagálónak érződnek a felhasználók számára.
 
-![GitHub Models AI Playground interface with model selection and testing area](../../../translated_images/hu/playground.d2b927122224ff8f.webp)
+**Alapelv**: Az MI-alkalmazásfejlesztés a hagyományos webfejlesztési készségeket az MI-szolgáltatások integrálásával ötvözi, így intelligens, a felhasználók számára természetes és gyorsan reagáló alkalmazások jönnek létre.
 
-**Ez teszi a playgroundot olyan hasznossá:**
-- **Próbálj ki** különböző MI modelleket, mint a GPT-4o-mini, Claude és mások (mind ingyen!)
-- **Teszteld** ötleteidet és promptjaidat mielőtt kódot írnál
-- **Szerezz** kész kódrészleteket a kedvenc programozási nyelveden
-- **Állítsd be** a kreativitás mértékét és a válasz hosszát, hogy lássad, miként befolyásolják az eredményt
+**Próbáld ki a modelledet, mielőtt kódot írsz.** Bármelyik szolgáltatót választottad, érdemes először kísérletezni:
+- **Teszteld** az ötleteidet és promptjaidat, mielőtt bármilyen kódot írnál
+- **Hasonlítsd össze,** hogyan válaszolnak a különböző modellek ugyanarra a kérdésre
+- **Módosítsd** az olyan beállításokat, mint a kreativitás szintje és a válasz hossza, hogy lásd, miként befolyásolják a kimenetet
 
-Miután játszottál egy kicsit, csak kattints a "Code" fülre, és válaszd ki a programozási nyelved, hogy megkapd a szükséges implementációs kódot.
+A Microsoft Foundryban nyisd meg a telepítésedet a portál playground felületén. Az Ollama esetén futtasd ezt: `ollama run gemma4:e4b` így a terminálban beszélgethetsz a modellel.
 
-![Playground choice showing code generation options for different programming languages](../../../translated_images/hu/playground-choice.1d23ba7d407f4758.webp)
+## A Python-backend integrációjának beállítása
 
-## Python backend integráció beállítása
+Most valósítsuk meg az MI-integrációt Python segítségével. Egyszerű szintaxisa és hatékony könyvtárai miatt a Python kiválóan alkalmas MI-alkalmazásokhoz. Egy rövid, a modelledet meghívó szkripttel kezdünk, majd azt újrafelhasználható, éles használatra kész függvénnyé alakítjuk.
 
-Most valósítsuk meg az MI integrációt Python segítségével. A Python kiváló MI alkalmazásokhoz egyszerű szintaxisa és erős könyvtárai miatt. A playgroundból vett kóddal indulunk, majd átalakítjuk újrahasznosítható, éles használatra alkalmas függvénnyé.
+### Az alapmegvalósítás megértése
 
-### Az alap implementáció megértése
-
-Amikor megkapod a Python kódot a playgroundból, valami ilyesmit kapsz. Ne aggódj, ha először soknak tűnik – nézzük át lépésről lépésre:
+Íme a kezdő szkript. Ne aggódj, ha elsőre soknak tűnik: lépésről lépésre végigmegyünk rajta.
 
 ```python
 """Run this model in Python
@@ -208,11 +241,10 @@ Amikor megkapod a Python kódot a playgroundból, valami ilyesmit kapsz. Ne agg�
 import os
 from openai import OpenAI
 
-# A modellel való hitelesítéshez személyes hozzáférési tokent (PAT) kell létrehoznia a GitHub beállításaiban.
-# Hozza létre PAT tokenjét az itt található utasításokat követve: https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/managing-your-personal-access-tokens
+# Read the provider settings you chose in "Choosing an AI model provider"
 client = OpenAI(
-    base_url="https://models.github.ai/inference",
-    api_key=os.environ["GITHUB_TOKEN"],
+    base_url=os.environ["LLM_BASE_URL"],
+    api_key=os.environ["LLM_API_KEY"],
 )
 
 response = client.chat.completions.create(
@@ -226,26 +258,23 @@ response = client.chat.completions.create(
             "content": "What is the capital of France?",
         }
     ],
-    model="openai/gpt-4o-mini",
-    temperature=1,
-    max_tokens=4096,
-    top_p=1
+    model=os.environ["LLM_MODEL"],
 )
 
 print(response.choices[0].message.content)
 ```
 
 **Ez történik a kódban:**
-- **Importáljuk** a szükséges eszközöket: `os` környezeti változók olvasásához és `OpenAI` az MI-vel való beszélgetéshez
-- **Beállítjuk** az OpenAI klienset, hogy a GitHub MI szerverein fusson, ne az OpenAI-n
-- **Hitelesítünk** egy speciális GitHub tokennel (erről hamarosan többet!)
-- **Felépítjük** a beszélgetésünket különböző "szerepekkel" – gondolj rá úgy, mint egy színdarab jelenetének megadása
-- **Elküldjük** kérésünket az MI-nek némi finomhangolási paraméterrel
-- **Kinyerjük** a tényleges válasz szövegét a visszakapott adathalmazból
+- **Importáljuk** a szükséges eszközöket: `os` a környezeti változók olvasásához és `OpenAI` az MI-vel való kommunikációhoz
+- **Beállítjuk,** hogy az OpenAI-kliens a választott szolgáltatódra mutasson (`LLM_BASE_URL`) ne közvetlenül az OpenAI-ra
+- **Hitelesítjük magunkat** a szolgáltatód API-kulcsával (a biztonságos kezeléséről hamarosan bővebben!)
+- **Felépítjük** a beszélgetést különböző „szerepekkel” – gondolj rá úgy, mintha egy színdarab jelenetét készítenéd elő
+- **Elküldjük** a kérésünket az itt megadott modellnek: `LLM_MODEL`
+- **Kinyerjük** a tényleges válaszszöveget a visszakapott adatokból
 
-### Üzenet szerepek megértése: Az MI beszélgetési keretrendszere
+### Az üzenetszerepek megértése: az MI-beszélgetés keretrendszere
 
-Az MI beszélgetések speciális struktúrával dolgoznak különböző "szerepekkel", amelyek különböző funkciókat töltenek be:
+Az MI-beszélgetések meghatározott szerkezetet használnak, különböző célokat szolgáló „szerepekkel”:
 
 ```python
 messages=[
@@ -260,97 +289,99 @@ messages=[
 ]
 ```
 
-**Gondolj rá úgy, mint egy színdarabra:**
-- **Rendszer szerep**: Olyan, mint a színpadi utasítás egy színésznek – megmondja az MI-nek, hogyan viselkedjen, milyen személyisége legyen, hogyan válaszoljon
-- **Felhasználó szerep**: A tényleges kérdés vagy üzenet a te alkalmazásodat használó személytől
-- **Asszisztens szerep**: Az MI válasza (ezt nem küldöd be, de megjelenik a beszélgetés előzményeiben)
+**Gondolj rá úgy, mint egy színdarab rendezésére:**
+- **Rendszerszerep**: Mint a színpadi utasítások egy színésznek: megmondja az MI-nek, hogyan viselkedjen, milyen személyisége legyen, és hogyan válaszoljon
+- **Felhasználói szerep**: Az alkalmazásodat használó személy tényleges kérdése vagy üzenete
+- **Asszisztensszerep**: Az MI válasza (ezt nem te küldöd, de megjelenik a beszélgetési előzményekben)
 
-**Gyakorlati példa**: Képzeld el, hogy bemutatod a barátodat valakinek egy bulin:
-- **Rendszer üzenet**: „Ez a barátom, Sarah, ő orvos, és kiválóan magyarázza el az orvosi fogalmakat egyszerűen”
-- **Felhasználó üzenet**: „El tudnád magyarázni, hogyan működnek a vakcinák?”
-- **Asszisztens válasz**: Sarah barátságos orvosként válaszol, nem ügyvédként vagy séfként
+**Példa a való életből**: Képzeld el, hogy egy buliban bemutatod egy barátodat valakinek:
+- **Rendszerüzenet**: "Ő a barátom, Sarah, orvos, és remekül elmagyarázza az orvosi fogalmakat egyszerűen”
+- **Felhasználói üzenet**: "El tudod magyarázni, hogyan működnek a védőoltások?”
+- **Az asszisztens válasza**: Sarah barátságos orvosként válaszol, nem ügyvédként vagy szakácsként
 
-### Az MI paraméterek megértése: A válasz viselkedés finomhangolása
+### Az MI-paraméterek megértése: a válaszadás finomhangolása
 
-Az MI API hívások numerikus paraméterei irányítják, hogyan generálja a modell a válaszokat. Ezekkel a beállításokkal szabályozhatod az MI viselkedését különböző felhasználási esetekhez:
+Az MI API-hívások numerikus paraméterei szabályozzák, hogyan generál válaszokat a modell. Ezekkel a beállításokkal az adott felhasználási célhoz igazíthatod az MI viselkedését:
 
-#### Hőmérséklet (0.0-tól 2.0-ig): A kreativitás szabályzója
+> ⚠️ **Nem minden modell fogadja el ezeket a beállításokat.** Az olyan következtető modellek, mint a `gpt-5-mini` elutasítják a `temperature`, `top_p` és `max_tokens`paramétereket. Ha kísérletezni szeretnél velük, használj olyan modellt, amely támogatja őket, például egy Ollama-modellt vagy a `Llama-3.3-70B-Instruct` modellt a Foundry modellkatalógusából. Ezért a kész `call_llm` függvény csak az általad megadott beállításokat küldi el.
 
-**Mit tesz**: Szabályozza, milyen kreatív vagy kiszámítható lesz az MI válasza.
+#### Temperature (0.0 és 2.0 között): A kreativitás szabályozója
 
-**Gondolj rá úgy, mint egy jazz zenész improvizációs szintjére:**
-- **Hőmérséklet = 0.1**: Minden alkalommal ugyanazt a dallamot játssza (nagyon kiszámítható)
-- **Hőmérséklet = 0.7**: Ízléses variációkat ad hozzá, miközben felismerhető marad (kiegyensúlyozott kreativitás)
-- **Hőmérséklet = 1.5**: Teljesen kísérleti jazz váratlan fordulatokkal (nagyon kiszámíthatatlan)
+**Mire szolgál?**: Szabályozza, mennyire legyenek kreatívak vagy kiszámíthatók az MI válaszai.
+
+**Gondolj rá úgy, mint egy jazz-zenész improvizációjának mértékére:**
+- **Temperature = 0.1**: Minden alkalommal pontosan ugyanazt a dallamot játssza (nagyon kiszámítható)
+- **Temperature = 0.7**: Ízléses változatokat ad hozzá, miközben a dallam felismerhető marad (kiegyensúlyozott kreativitás)
+- **Temperature = 1.5**: Teljesen kísérletező jazz váratlan fordulatokkal (nagyon kiszámíthatatlan)
 
 ```python
-# Nagyon kiszámítható válaszok (jó tényszerű kérdésekhez)
+# Very predictable responses (good for factual questions)
 response = client.chat.completions.create(
     messages=[{"role": "user", "content": "What is 2+2?"}],
-    temperature=0.1  # Szinte mindig "4"-et fog mondani
+    temperature=0.1  # Will almost always say "4"
 )
 
-# Kreatív válaszok (jó ötleteléshez)
+# Creative responses (good for brainstorming)
 response = client.chat.completions.create(
     messages=[{"role": "user", "content": "Write a creative story opening"}],
-    temperature=1.2  # Egyedi, váratlan történeteket fog generálni
+    temperature=1.2  # Will generate unique, unexpected stories
 )
 ```
 
-#### Max Tokenek (1-től 4096+-ig): A válasz hosszának szabályozója
+#### Max Tokens (1 és 4096+ között): A válasz hosszának szabályozója
 
-**Mit tesz**: Limitálja, mennyi lehet a válasz hossza.
+**Mire szolgál?**: Korlátozza, milyen hosszú lehet az MI válasza.
 
-**A tokenek nagyjából a szavakkal egyenértékűek** (kb. 1 token = 0,75 szó angolul):
-- **max_tokens=50**: Rövid és tömör (mint egy SMS)
-- **max_tokens=500**: Egy szép bekezdés vagy kettő
+**Gondolj a tokenekre úgy, mint amelyek nagyjából a szavaknak felelnek meg** (angolul körülbelül 1 token = 0,75 szó):
+- **max_tokens=50**: Rövid és tömör (mint egy szöveges üzenet)
+- **max_tokens=500**: Egy-két tartalmas bekezdés
 - **max_tokens=2000**: Részletes magyarázat példákkal
 
 ```python
-# Rövid, tömör válaszok
+# Short, concise answers
 response = client.chat.completions.create(
     messages=[{"role": "user", "content": "Explain JavaScript"}],
-    max_tokens=100  # Rövid magyarázatot kényszerít
+    max_tokens=100  # Forces a brief explanation
 )
 
-# Részletes, átfogó válaszok
+# Detailed, comprehensive answers  
 response = client.chat.completions.create(
     messages=[{"role": "user", "content": "Explain JavaScript"}],
-    max_tokens=1500  # Részletes magyarázatot enged példákkal
+    max_tokens=1500  # Allows for detailed explanations with examples
 )
 ```
 
-#### Top_p (0.0-tól 1.0-ig): A fókusz paraméter
+#### Top_p (0.0 és 1.0 között): A fókusz paramétere
 
-**Mit tesz**: Szabályozza, mennyire koncentrál az MI a legvalószínűbb válaszokra.
+**Mire szolgál?**: Szabályozza, mennyire összpontosítson az MI a legvalószínűbb válaszokra.
 
-**Képzeld el, hogy az MI-nek hatalmas szókincse van, amelyek valószínűség szerint rangsorolva vannak:**
-- **top_p=0.1**: Csak a legvalószínűbb 10%-ot veszi figyelembe (nagyon fókuszált)
-- **top_p=0.9**: A szavak 90%-át figyelembe veszi (kreatívabb)
+**Képzeld el, hogy az MI hatalmas szókinccsel rendelkezik, amelyben a szavak valószínűség szerint vannak rangsorolva:**
+- **top_p=0.1**: Csak a legvalószínűbb szavak felső 10%-át veszi figyelembe (nagyon fókuszált)
+- **top_p=0.9**: A lehetséges szavak 90%-át veszi figyelembe (kreatívabb)
 - **top_p=1.0**: Mindent figyelembe vesz (maximális változatosság)
 
-**Például**: Ha azt kérdezed: "Az ég általában..."
-- **Alacsony top_p**: Szinte biztosan "kék"-et mond
-- **Magas top_p**: Mondhatja, hogy „kék”, „felhős”, „tágas”, „változó”, „szép”, stb.
+**Például**: Ha azt kérdezed: „Az ég általában...”
+- **Alacsony top_p**: Szinte biztosan azt mondja: „kék”
+- **Magas top_p**: Mondhatja azt, hogy „kék”, „felhős”, „hatalmas”, „változékony”, „gyönyörű” stb.
 
-### Összerakva: Paraméter kombinációk különböző felhasználási esetekre
+### Minden együtt: paraméterkombinációk különböző felhasználási célokra
 
 ```python
-# Tényfeltáró, egyértelmű válaszokhoz (például dokumentációs bot)
+# For factual, consistent answers (like a documentation bot)
 factual_params = {
     "temperature": 0.2,
     "max_tokens": 300,
     "top_p": 0.3
 }
 
-# Kreatív írássegítéshez
+# For creative writing assistance
 creative_params = {
     "temperature": 1.1,
     "max_tokens": 1000,
     "top_p": 0.9
 }
 
-# Beszélgetős, segítőkész válaszokhoz (kiegyensúlyozott)
+# For conversational, helpful responses (balanced)
 conversational_params = {
     "temperature": 0.7,
     "max_tokens": 500,
@@ -360,14 +391,14 @@ conversational_params = {
 
 ```mermaid
 quadrantChart
-    title MI Paraméteroptimalizálási Mátrix
-    x-axis Alacsony Kreativitás --> Magas Kreativitás
-    y-axis Rövid Válasz --> Hosszú Válasz
+    title AI Parameter Optimization Matrix
+    x-axis Low Creativity --> High Creativity
+    y-axis Short Response --> Long Response
     
-    quadrant-1 Kreatív Tartalom
-    quadrant-2 Részletes Elemzés
-    quadrant-3 Gyors Ténytár
-    quadrant-4 Beszélgető MI
+    quadrant-1 Creative Content
+    quadrant-2 Detailed Analysis
+    quadrant-3 Quick Facts
+    quadrant-4 Conversational AI
     
     Documentation Bot: [0.2, 0.3]
     Customer Service: [0.4, 0.4]
@@ -375,32 +406,24 @@ quadrantChart
     Creative Writer: [0.9, 0.9]
     Brainstorming Tool: [0.8, 0.8]
 ```
-**Miért fontosak ezek a paraméterek**: A különböző alkalmazások különböző válaszfajtákat igényelnek. Egy ügyfélszolgálati botnak következetesnek és tényszerűnek kell lennie (alacsony hőmérséklet), míg egy kreatív íróasszisztensnek képzeletgazdagnak és változatosnak (magas hőmérséklet). Ezeknek a paramétereknek a megértése lehetőséget ad az MI személyiségének és válaszstílusának szabályozására.
-```
 
-**Here's what's happening in this code:**
-- **We import** the tools we need: `os` for reading environment variables and `OpenAI` for talking to the AI
-- **We set up** the OpenAI client to point to GitHub's AI servers instead of OpenAI directly
-- **We authenticate** using a special GitHub token (more on that in a minute!)
-- **We structure** our conversation with different "roles" – think of it like setting the scene for a play
-- **We send** our request to the AI with some fine-tuning parameters
-- **We extract** the actual response text from all the data that comes back
+**Miért fontosak ezek a paraméterek?**: A különböző alkalmazásokhoz különböző típusú válaszok kellenek. Egy ügyfélszolgálati botnak következetesnek és tényszerűnek kell lennie (alacsony temperature), míg egy kreatív írói asszisztensnek fantáziadúsnak és változatosnak (magas temperature). Ezeknek a paramétereknek a megértésével irányíthatod az MI személyiségét és válaszadási stílusát.
 
-> 🔐 **Security Note**: Never hardcode API keys in your source code! Always use environment variables to store sensitive credentials like your `GITHUB_TOKEN`.
+> 🔐 **Biztonsági megjegyzés**: Soha ne írd be közvetlenül az API-kulcsokat a forráskódba! Az érzékeny hitelesítő adatok, például a következő tárolásához mindig használj környezeti változókat: `LLM_API_KEY`.
 
-### Creating a Reusable AI Function
+### Újrafelhasználható MI-függvény létrehozása
 
-Let's refactor this code into a clean, reusable function that we can easily integrate into our web application:
+Mentse el a következő példát `llm.py`néven, ugyanabba a mappába, mint a `api.py` fájlt, amelyet a következő lépésben hoz létre. A webes végpont ebből a modulból fogja importálni a következőt: `call_llm` .
 
 ```python
 import asyncio
+import logging
+import os
+from dotenv import load_dotenv
 from openai import AsyncOpenAI
 
-# Use AsyncOpenAI for better performance
-client = AsyncOpenAI(
-    base_url="https://models.github.ai/inference",
-    api_key=os.environ["GITHUB_TOKEN"],
-)
+load_dotenv()
+logger = logging.getLogger(__name__)
 
 async def call_llm_async(prompt: str, system_message: str = "You are a helpful assistant."):
     """
@@ -414,23 +437,17 @@ async def call_llm_async(prompt: str, system_message: str = "You are a helpful a
         str: The AI's response to the prompt
     """
     try:
-        response = await client.chat.completions.create(
-            messages=[
-                {
-                    "role": "system",
-                    "content": system_message,
-                },
-                {
-                    "role": "user",
-                    "content": prompt,
-                }
-            ],
-            model="openai/gpt-4o-mini",
-            temperature=1,
-            max_tokens=4096,
-            top_p=1
-        )
-        return response.choices[0].message.content
+        async with AsyncOpenAI(
+            base_url=os.environ["LLM_BASE_URL"], api_key=os.environ["LLM_API_KEY"]
+        ) as client:
+            response = await client.chat.completions.create(
+                messages=[
+                    {"role": "system", "content": system_message},
+                    {"role": "user", "content": prompt},
+                ],
+                model=os.environ["LLM_MODEL"],
+            )
+            return response.choices[0].message.content
     except Exception as e:
         logger.error(f"AI API error: {str(e)}")
         return "I'm sorry, I'm having trouble processing your request right now."
@@ -441,48 +458,48 @@ def call_llm(prompt: str, system_message: str = "You are a helpful assistant."):
     return asyncio.run(call_llm_async(prompt, system_message))
 ```
 
-**Ez a javított függvény mit tud:**
-- **Két paramétert fogad**: a felhasználó promptját és opcionálisan a rendszer üzenetet
-- **Alapértelmezett rendszerüzenetet ad** az általános asszisztens viselkedéshez
-- **Használja** a Python típusannotációkat a jobb dokumentáció érdekében
-- **Részletes docstring** magyarázza a függvény célját és paramétereit
-- **Csak a válasz tartalmát adja vissza**, így könnyen használható a web API-ban
-- **Megőrzi** ugyanazokat a modellparamétereket a következetes MI viselkedésért
+**A továbbfejlesztett függvény megértése:**
+- **Fogad** két paramétert: a felhasználó promptját és egy opcionális rendszerüzenetet
+- **Biztosít** egy alapértelmezett rendszerüzenetet az asszisztens általános viselkedéséhez
+- **Használ** megfelelő Python-típusjelöléseket a jobb kóddokumentáció érdekében
+- **Tartalmaz** egy részletes docstringet, amely leírja a függvény célját és paramétereit
+- **Visszaad** csak a válasz tartalmát, így az könnyen felhasználható a webes API-ban
+- **Használ** ugyanolyan szolgáltatói beállításokat (`LLM_BASE_URL`, `LLM_API_KEY` és `LLM_MODEL`) mint a kiinduló szkript
 
-### A rendszer promptok varázsa: az MI személyiség programozása
+### A rendszerpromptok varázsa: az AI személyiségének programozása
 
-Ha a paraméterek az MI gondolkodását szabályozzák, a rendszer promptok azt irányítják, hogy az MI minek képzeli magát. Ez az MI-vel való munka egyik legmenőbb része – gyakorlatilag teljes személyiséget, szakértelmi szintet és kommunikációs stílust adsz az MI-nek.
+Ha a paraméterek azt szabályozzák, hogyan gondolkodik az AI, akkor a rendszerpromptok azt, hogy kinek gondolja magát. Ez őszintén szólva az AI-val való munka egyik legérdekesebb része: lényegében teljes személyiséget, szakértelmi szintet és kommunikációs stílust adhatunk neki.
 
-**Gondolj a rendszer promptokra úgy, mint különböző színészek szereposztására**: Egyetlen általános asszisztens helyett szakosodott szakértőket hozhatsz létre különböző helyzetekre. Szükséged van türelmes tanárra? Kreatív ötletelőtársra? Egy üzleti tanácsadóra, aki nem kertel? Csak változtasd meg a rendszer promptot!
+**Gondoljon a rendszerpromptokra úgy, mint amikor különböző szerepekre különböző színészeket választunk**: Egyetlen általános asszisztens helyett különböző helyzetekre szakosodott szakértőket hozhat létre. Türelmes tanárra van szüksége? Kreatív ötletelőpartnerre? Lényegre törő üzleti tanácsadóra? Csak módosítsa a rendszerpromptot!
 
-#### Miért ilyen erőteljesek a rendszer promptok?
+#### Miért olyan hatékonyak a rendszerpromptok?
 
-Az érdekes rész: az MI modelleket rengeteg beszélgetéssel képezték, ahol az emberek különböző szerepeket és szakértelmi szinteket vettek fel. Ha egy adott szerepet adsz az MI-nek, az olyan, mintha kapcsolót kapcsolnál, ami aktiválja az összes tanult mintát.
+A lenyűgöző rész az, hogy az AI-modelleket számtalan olyan beszélgetésen tanították, amelyekben az emberek különböző szerepeket és szakértelmi szinteket vesznek fel. Amikor egy konkrét szerepet ad az AI-nak, az olyan, mintha átkapcsolna egy kapcsolót, amely aktiválja ezeket a megtanult mintákat.
 
-**Ez olyan, mint a színész módszeres alakítása**: Mondd azt egy színésznek, hogy „te egy bölcs öreg professzor vagy”, és nézd meg, hogyan állítja be automatikusan a testtartását, szókincsét és modorát. Az MI valami hasonlót tesz a nyelvi mintákkal.
+**Ez olyan, mint a módszeres színjátszás az AI számára**: Mondja egy színésznek, hogy „bölcs, idős professzor vagy”, és figyelje meg, hogyan változtatja meg automatikusan a testtartását, a szókincsét és a modorát. Az AI meglepően hasonlót tesz a nyelvi mintákkal.
 
-#### Hatékony rendszer promptok alkotása: művészet és tudomány
+#### Hatékony rendszerpromptok készítése: művészet és tudomány
 
-**Egy jól működő rendszer prompt anatómiája:**
-1. **Szerep/Identitás**: Ki az MI?
+**Egy kiváló rendszerprompt felépítése:**
+1. **Szerep/Identitás**: Kicsoda az AI?
 2. **Szakértelem**: Mit tud?
-3. **Kommunikáció stílusa**: Hogyan beszél?
-4. **Specifikus utasítások**: Mire fókuszáljon?
+3. **Kommunikációs stílus**: Hogyan beszél?
+4. **Konkrét utasítások**: Mire összpontosítson?
 
 ```python
-# ❌ Homályos rendszerutasítás
+# ❌ Vague system prompt
 "You are helpful."
 
-# ✅ Részletes, hatékony rendszerutasítás
+# ✅ Detailed, effective system prompt
 "You are Dr. Sarah Chen, a senior software engineer with 15 years of experience at major tech companies. You explain programming concepts using real-world analogies and always provide practical examples. You're patient with beginners and enthusiastic about helping them understand complex topics."
 ```
 
-#### Rendszer prompt példák kontextussal
+#### Példák rendszerpromptokra kontextussal
 
-Nézzük, hogyan hoznak létre teljesen eltérő MI személyiségeket különböző rendszer promptok:
+Nézzük meg, hogyan hoznak létre a különböző rendszerpromptok teljesen eltérő AI-személyiségeket:
 
 ```python
-# Példa 1: A türelmes tanár
+# Example 1: The Patient Teacher
 teacher_prompt = """
 You are an experienced programming instructor who has taught thousands of students. 
 You break down complex concepts into simple steps, use analogies from everyday life, 
@@ -490,7 +507,7 @@ and always check if the student understands before moving on. You're encouraging
 and never make students feel bad for not knowing something.
 """
 
-# Példa 2: A kreatív együttműködő
+# Example 2: The Creative Collaborator  
 creative_prompt = """
 You are a creative writing partner who loves brainstorming wild ideas. You're 
 enthusiastic, imaginative, and always build on the user's ideas rather than 
@@ -498,7 +515,7 @@ replacing them. You ask thought-provoking questions to spark creativity and
 offer unexpected perspectives that make stories more interesting.
 """
 
-# Példa 3: A stratégiai üzleti tanácsadó
+# Example 3: The Strategic Business Advisor
 business_prompt = """
 You are a strategic business consultant with an MBA and 20 years of experience 
 helping startups scale. You think in frameworks, provide structured advice, 
@@ -507,34 +524,34 @@ probing questions to understand the full business context before giving advice.
 """
 ```
 
-#### Rendszer promptok kipróbálása
+#### Rendszerpromptok működés közben
 
-Teszteljük ugyanazt a kérdést különböző rendszer promptokkal, hogy lássuk a drámai eltéréseket:
+Teszteljük ugyanazt a kérdést különböző rendszerpromptokkal, hogy lássuk a jelentős különbségeket:
 
-**Kérdés**: „Hogyan kezeljem a felhasználói hitelesítést a webalkalmazásomban?”
+**Kérdés**: "Hogyan kezeljem a felhasználói hitelesítést a webalkalmazásomban?”
 
 ```python
-# Tanári felszólítással:
+# With teacher prompt:
 teacher_response = call_llm(
     "How do I handle user authentication in my web app?",
     teacher_prompt
 )
-# Tipikus válasz: "Remek kérdés! Nézzük meg az azonosítást egyszerű lépésekre bontva.
-# Gondolj rá úgy, mint egy éjszakai klub kapusára, aki ellenőrzi a személyi igazolványokat..."
+# Typical response: "Great question! Let's break authentication down into simple steps. 
+# Think of it like a nightclub bouncer checking IDs..."
 
-# Üzleti felszólítással:
+# With business prompt:
 business_response = call_llm(
     "How do I handle user authentication in my web app?", 
     business_prompt
 )
-# Tipikus válasz: "Stratégiai szempontból az azonosítás kulcsfontosságú a felhasználói
-# bizalom és a szabályozási megfelelés szempontjából. Hadd vázoljak egy keretrendszert, amely figyelembe veszi a biztonságot,
-# a felhasználói élményt és a skálázhatóságot..."
+# Typical response: "From a strategic perspective, authentication is crucial for user 
+# trust and regulatory compliance. Let me outline a framework considering security, 
+# user experience, and scalability..."
 ```
 
-#### Haladó rendszer prompt technikák
+#### Haladó rendszerprompt-technikák
 
-**1. Kontextus beállítása**: Adj az MI-nek háttérinformációt
+**1. Kontextus megadása**: Adjon háttérinformációkat az AI-nak
 ```python
 system_prompt = """
 You are helping a junior developer who just started their first job at a startup. 
@@ -543,7 +560,7 @@ Be encouraging and explain things step-by-step without being condescending.
 """
 ```
 
-**2. Kimenet formázása**: Mondd meg a mesterséges intelligenciának, hogyan strukturálja a válaszokat  
+**2. A kimenet formázása**: Mondja meg az AI-nak, hogyan építse fel a válaszait
 ```python
 system_prompt = """
 You are a technical mentor. Always structure your responses as:
@@ -554,8 +571,8 @@ You are a technical mentor. Always structure your responses as:
 5. Next Steps for Learning
 """
 ```
-  
-**3. Korlátozások beállítása**: Határozd meg, mit NEM szabad a mesterséges intelligenciának tennie  
+
+**3. Korlátok meghatározása**: Határozza meg, mit NE tegyen az AI
 ```python
 system_prompt = """
 You are a coding tutor focused on teaching best practices. Never write complete 
@@ -563,130 +580,133 @@ solutions for the user - instead, guide them with hints and questions so they
 learn by doing. Always explain the 'why' behind coding decisions.
 """
 ```
-  
-#### Miért fontos ez a chat asszisztensed számára
 
-A rendszerparancsok megértése hihetetlen hatalmat ad ahhoz, hogy specializált AI asszisztenseket hozz létre:  
-- **Ügyfélszolgálati bot**: Segítőkész, türelmes, szabályzat-tudatos  
-- **Tanulási tutor**: Bátorító, lépésről lépésre, ellenőrzi a megértést  
-- **Kreatív partner**: Képzelőerős, ötletekre épít, kérdezgeti: „mi lenne, ha?”  
-- **Technikai szakértő**: Precíz, részletes, biztonságtudatos  
+#### Miért fontos ez a csevegőasszisztens számára?
 
-**A kulcsmegfigyelés**: Nem csak egy AI API-t hívsz meg – te egy testreszabott AI személyiséget hozol létre, amely az adott használati esetet szolgálja. Ez az, ami miatt a modern AI alkalmazások személyre szabottabbnak és hasznosabbnak érződnek, nem pedig általánosnak.  
+A rendszerpromptok ismerete rendkívüli lehetőséget ad speciális AI-asszisztensek létrehozására:
+- **Ügyfélszolgálati bot**: Segítőkész, türelmes, ismeri a szabályzatokat
+- **Tanulást segítő tutor**: Bátorító, lépésről lépésre halad, ellenőrzi a megértést
+- **Kreatív partner**: Ötletes, továbbépíti az ötleteket, felteszi a „mi lenne, ha?” kérdést
+- **Műszaki szakértő**: Pontos, részletes, ügyel a biztonságra
 
-### 🎯 Pedagógiai ellenőrzés: AI személyiség programozás
+**A lényeg**: Nem csupán egy AI API-t hív meg, hanem egy egyedi AI-személyiséget hoz létre, amely az adott felhasználási célt szolgálja. Ettől tűnnek a modern AI-alkalmazások személyre szabottnak és hasznosnak az általános megoldások helyett.
 
-**Állj meg és gondolkodj**: Most tanultad meg, hogyan programozz AI személyiségeket rendszerparancsok segítségével. Ez alapvető képesség a modern AI alkalmazásfejlesztésben.  
+### 🎯 Tanulási ellenőrzés: az AI személyiségének programozása
 
-**Gyors önértékelés**:  
-- El tudod magyarázni, miben különböznek a rendszerparancsok a rendes felhasználói üzenetektől?  
-- Mi a különbség a temperature és a top_p paraméterek között?  
-- Hogyan hoznál létre rendszerparancsot egy adott használati esethez (például kódolási tanárhoz)?  
+**Álljon meg és gondolja át**: Most megtanulta, hogyan programozhat AI-személyiségeket rendszerpromptokkal. Ez alapvető készség a modern AI-alkalmazások fejlesztésében.
 
-**Valós összefüggés**: A megtanult rendszerparancs-technika minden jelentős AI alkalmazásban használatos – a GitHub Copilot kódíró segédjétől a ChatGPT beszélgetési felületéig. Ugyanazokat a mintákat sajátítod el, amelyeket a nagy tech cégek AI fejlesztő csapatai is alkalmaznak.  
+**Gyors önellenőrzés**:
+- El tudja magyarázni, miben különböznek a rendszerpromptok a szokásos felhasználói üzenetektől?
+- Mi a különbség a temperature és a top_p paraméterek között?
+- Hogyan hozna létre rendszerpromptot egy adott felhasználási célra (például egy programozást oktató tutorhoz)?
 
-**Kihívás kérdés**: Hogyan terveznél különböző AI személyiségeket különböző felhasználói típusok számára (kezdő vs szakértő)? Gondolkodj el azon, hogyan szolgálhatná ugyanaz az AI modell különböző közönségeket a prompt mérnökségen keresztül.  
+**Kapcsolódás a gyakorlathoz**: A megismert rendszerprompt-technikákat minden jelentős AI-alkalmazásban használják, a GitHub Copilot programozási segítségétől a ChatGPT beszélgetőfelületéig. Ugyanazokat a mintákat sajátítja el, amelyeket a nagy technológiai cégek AI-termékcsapatai is alkalmaznak.
 
-## Web API építése FastAPI-vel: A magas teljesítményű AI kommunikációs központod
+**Kihívást jelentő kérdés**: Hogyan tervezne különböző AI-személyiségeket különböző felhasználótípusok számára (kezdőknek és szakértőknek)? Gondolja át, hogyan szolgálhatja ki ugyanaz az alapul szolgáló AI-modell a különböző célközönségeket prompttervezés révén.
 
-Most építsük meg a backendet, amely összeköti a frontendet az AI szolgáltatásokkal. A FastAPI-t fogjuk használni, egy modern Python keretrendszert, amely kiváló AI alkalmazások API-jainak építéséhez.  
+## A webes API felépítése FastAPI-val: nagy teljesítményű AI-kommunikációs központ
 
-A FastAPI számos előnyt kínál ehhez a projekthez: beépített async támogatás párhuzamos kérések kezelésére, automatikus API dokumentáció generálás, és kiváló teljesítmény. A FastAPI szervered közvetítőként működik, amely fogadja a frontend kéréseit, kommunikál az AI szolgáltatásokkal, és formázott válaszokat ad vissza.  
+Most építsük fel azt a backendet, amely összeköti a frontendet az AI-szolgáltatásokkal. A FastAPI-t fogjuk használni, egy modern Python-keretrendszert, amely kiválóan alkalmas AI-alkalmazások API-jainak készítésére.
 
-### Miért pont FastAPI AI alkalmazásokhoz?
+A FastAPI számos előnnyel jár az ilyen típusú projektekben: beépített aszinkron támogatást nyújt az egyidejű kérések kezeléséhez, automatikusan generál API-dokumentációt, és kiváló a teljesítménye. A FastAPI-kiszolgáló közvetítőként fogadja a frontend kéréseit, kommunikál az AI-szolgáltatásokkal, majd formázott válaszokat küld vissza.
 
-Lehet, hogy azt kérded: „Nem hívhatnám meg az AI-t közvetlenül a frontend JavaScriptből?” vagy „Miért FastAPI Flask vagy Django helyett?” Remek kérdések!  
+### Miért a FastAPI-t válasszuk AI-alkalmazásokhoz?
 
-**Ezért tökéletes a FastAPI arra, amit építünk:**  
-- **Alapból async**: Több AI kérést tud egyszerre kezelni akadálymentesen  
-- **Automatikus dokumentáció**: Látogasd meg a `/docs` oldalt, és ingyen kapsz egy gyönyörű, interaktív API dokumentációt  
-- **Beépített validáció**: Hibákat elkap, mielőtt problémát okoznának  
-- **Villámgyors**: Az egyik leggyorsabb Python keretrendszer  
-- **Modern Python**: Használja a Python legújabb és legjobb funkcióit  
+Talán felmerül a kérdés: „Nem hívhatom meg közvetlenül az AI-t a frontend JavaScript-kódjából?” vagy „Miért a FastAPI-t használjuk a Flask vagy a Django helyett?” Kiváló kérdések! 
 
-**És miért van egyáltalán szükség backendre:**  
+**Ezért tökéletes a FastAPI ahhoz, amit építünk:**
+- **Alapértelmezetten aszinkron**: Több AI-kérést is képes egyszerre kezelni anélkül, hogy elakadna
+- **Automatikus dokumentáció**: Látogasson el ide: `/docs` és ingyen kap egy áttekinthető, interaktív API-dokumentációs oldalt
+- **Beépített validáció**: Még azelőtt kiszűri a hibákat, hogy azok problémát okoznának
+- **Villámgyors**: Az egyik leggyorsabb Python-keretrendszer
+- **Modern Python**: A Python legújabb és legjobb funkcióit használja
 
-**Biztonság**: Az AI API kulcsod olyan, mint egy jelszó – ha beteszed a frontend JavaScriptbe, bárki, aki megnézi a webhely forráskódját, ellophatja és használhatja a AI krediteidet. A backend biztonságban tartja az érzékeny hitelesítő adatokat.  
+**És ezért van egyáltalán szükség backendre:**
 
-**Kéréskorlátozás és vezérlés**: A backend lehetővé teszi a felhasználói kérések gyakoriságának szabályozását, felhasználói hitelesítés bevezetését, és naplózás hozzáadását a használat nyomon követésére.  
+**Biztonság**: Az AI API-kulcs olyan, mint egy jelszó: ha elhelyezi a frontend JavaScript-kódjában, bárki, aki megnézi a webhely forráskódját, ellophatja, és felhasználhatja az AI-kreditjeit. A backend biztonságban tartja az érzékeny hitelesítési adatokat.
 
-**Adatfeldolgozás**: Előfordulhat, hogy beszélgetéseket szeretnél menteni, nem megfelelő tartalmat szűrni vagy több AI szolgáltatást kombinálni. A backendben él ez az üzleti logika.  
+**Kéréskorlátozás és vezérlés**: A backend lehetővé teszi a felhasználói kérések gyakoriságának szabályozását, a felhasználók hitelesítését és a használat nyomon követéséhez szükséges naplózást.
 
-**Az architektúra egy kliens-szerver modellre emlékeztet:**  
-- **Frontend**: Felhasználói felület az interakcióhoz  
-- **Backend API**: Kérés feldolgozási és irányítási réteg  
-- **AI Szolgáltatás**: Külső számítás és válaszgenerálás  
-- **Környezeti változók**: Biztonságos konfiguráció és hitelesítő adattárolás  
+**Adatfeldolgozás**: Előfordulhat, hogy menteni szeretné a beszélgetéseket, kiszűrné a nem megfelelő tartalmakat, vagy több AI-szolgáltatást kombinálna. Ez a logika a backendben kap helyet.
 
-### A kérés-válasz folyamat megértése
+**Az architektúra egy kliens-szerver modellre hasonlít:**
+- **Frontend**: Felhasználói felületi réteg az interakcióhoz
+- **Backend API**: Kérésfeldolgozási és útválasztási réteg
+- **AI-szolgáltatás**: Külső számítás és válaszgenerálás
+- **Környezeti változók**: A konfiguráció és a hitelesítési adatok biztonságos tárolása
 
-Nézzük meg, mi történik, amikor egy felhasználó üzenetet küld:  
+### A kérés és a válasz útjának megértése
+
+Kövessük végig, mi történik, amikor egy felhasználó üzenetet küld:
 
 ```mermaid
 sequenceDiagram
-    participant User as 👤 Felhasználó
+    participant User as 👤 User
     participant Frontend as 🌐 Frontend
-    participant API as 🔧 FastAPI szerver
-    participant AI as 🤖 AI szolgáltatás
+    participant API as 🔧 FastAPI Server
+    participant AI as 🤖 AI Service
     
-    User->>Frontend: Beírja "Hello AI!"
+    User->>Frontend: Types "Hello AI!"
     Frontend->>API: POST /hello {"message": "Hello AI!"}
-    Note over API: Ellenőrzi a kérést<br/>Hozzáadja a rendszer üzenetet
-    API->>AI: Formázott kérést küld
-    AI->>API: Visszaküldi az AI választ
-    Note over API: Feldolgozza a választ<br/>Naplózza a beszélgetést
-    API->>Frontend: {"response": "Hello! Hogyan segíthetek?"}
-    Frontend->>User: Megjeleníti az AI üzenetet
-```  
-**Az egyes lépések megértése:**  
-1. **Felhasználói interakció**: A személy beír a chat felületbe  
-2. **Frontend feldolgozás**: A JavaScript elfogja a bemenetet és JSON-ként formázza  
-3. **API validáció**: A FastAPI automatikusan ellenőrzi a kérelmet Pydantic modellek segítségével  
-4. **AI integráció**: A backend hozzáadja a kontextust (rendszerparancs), és meghívja az AI szolgáltatást  
-5. **Válasz kezelése**: Az API megkapja az AI választ, és szükség esetén módosíthatja  
-6. **Frontend megjelenítés**: A JavaScript megjeleníti a választ a chat felületen  
+    Note over API: Validates request<br/>Adds system prompt
+    API->>AI: Sends formatted request
+    AI->>API: Returns AI response
+    Note over API: Processes response<br/>Logs conversation
+    API->>Frontend: {"response": "Hello! How can I help?"}
+    Frontend->>User: Displays AI message
+```
 
-### Az API architektúra megértése
+**Az egyes lépések megértése:**
+1. **Felhasználói interakció**: A felhasználó beírja az üzenetet a csevegőfelületen
+2. **Frontend-feldolgozás**: A JavaScript beolvassa a bemenetet, és JSON formátumba alakítja
+3. **API-validáció**: A FastAPI Pydantic-modellekkel automatikusan ellenőrzi a kérést
+4. **AI-integráció**: A backend kontextust ad hozzá (rendszerpromptot) és meghívja az AI-szolgáltatást
+5. **Válaszkezelés**: Az API fogadja az AI válaszát, és szükség esetén módosíthatja azt
+6. **Megjelenítés a frontenden**: A JavaScript megjeleníti a választ a csevegőfelületen
+
+### Az API-architektúra megértése
 
 ```mermaid
 sequenceDiagram
     participant Frontend
     participant FastAPI
     participant AI Function
-    participant GitHub Models
+    participant AI Provider
     
-    Frontend->>FastAPI: POST /hello {"message": "Helló MI!"}
+    Frontend->>FastAPI: POST /hello {"message": "Hello AI!"}
     FastAPI->>AI Function: call_llm(message, system_prompt)
-    AI Function->>GitHub Models: API kérés
-    GitHub Models->>AI Function: MI válasz
-    AI Function->>FastAPI: válasz szöveg
-    FastAPI->>Frontend: {"response": "Szia! Miben segíthetek?"}
-```  
+    AI Function->>AI Provider: API request
+    AI Provider->>AI Function: AI response
+    AI Function->>FastAPI: response text
+    FastAPI->>Frontend: {"response": "Hello! How can I help?"}
+```
+
 ```mermaid
 flowchart TD
-    A[Felhasználói Bemenet] --> B[Frontend Érvényesítés]
-    B --> C[HTTP POST Kérés]
-    C --> D[FastAPI Útválasztó]
-    D --> E[Pydantic Érvényesítés]
-    E --> F[AI Függvény Hívás]
-    F --> G[GitHub Modellek API]
-    G --> H[Válasz Feldolgozás]
-    H --> I[JSON Válasz]
-    I --> J[Frontend Frissítés]
+    A[User Input] --> B[Frontend Validation]
+    B --> C[HTTP POST Request]
+    C --> D[FastAPI Router]
+    D --> E[Pydantic Validation]
+    E --> F[AI Function Call]
+    F --> G[AI Provider API]
+    G --> H[Response Processing]
+    H --> I[JSON Response]
+    I --> J[Frontend Update]
     
-    subgraph "Biztonsági Réteg"
-        K[CORS Köztesréteg]
-        L[Környezeti Változók]
-        M[Hibakezelés]
+    subgraph "Security Layer"
+        K[CORS Middleware]
+        L[Environment Variables]
+        M[Error Handling]
     end
     
     D --> K
     F --> L
     H --> M
-```  
-### A FastAPI alkalmazás létrehozása
+```
 
-Építsük fel az API-t lépésről lépésre. Hozz létre egy `api.py` nevű fájlt a következő FastAPI kóddal:  
+### A FastAPI-alkalmazás létrehozása
+
+Építsük fel az API-t lépésről lépésre. Hozzon létre egy `api.py` nevű fájlt a következő FastAPI-kóddal:
 
 ```python
 # api.py
@@ -696,27 +716,27 @@ from pydantic import BaseModel
 from llm import call_llm
 import logging
 
-# Naplózás konfigurálása
+# Configure logging
 logging.basicConfig(level=logging.INFO)
 logger = logging.getLogger(__name__)
 
-# FastAPI alkalmazás létrehozása
+# Create FastAPI application
 app = FastAPI(
     title="AI Chat API",
     description="A high-performance API for AI-powered chat applications",
     version="1.0.0"
 )
 
-# CORS konfigurálása
+# Configure CORS
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["*"],  # Megfelelő konfiguráció éles környezethez
+    allow_origins=["*"],  # Configure appropriately for production
     allow_credentials=True,
     allow_methods=["*"],
     allow_headers=["*"],
 )
 
-# Pydantic modellek kérés/válasz érvényesítéshez
+# Pydantic models for request/response validation
 class ChatMessage(BaseModel):
     message: str
 
@@ -738,18 +758,16 @@ async def health_check():
     return {"status": "healthy", "service": "ai-chat-api"}
 
 @app.post("/hello", response_model=ChatResponse)
-async def chat_endpoint(chat_message: ChatMessage):
+def chat_endpoint(chat_message: ChatMessage):
     """Main chat endpoint that processes messages and returns AI responses."""
     try:
-        # Üzenet kinyerése és érvényesítése
+        # Extract and validate message
         message = chat_message.message.strip()
         if not message:
             raise HTTPException(status_code=400, detail="Message cannot be empty")
         
-        logger.info(f"Processing message: {message[:50]}...")
-        
-        # AI szolgáltatás meghívása (megjegyzés: a call_llm-nek aszinkronnak kell lennie a jobb teljesítmény érdekében)
-        ai_response = await call_llm_async(message, "You are a helpful and friendly assistant.")
+        logger.info("Processing chat message")
+        ai_response = call_llm(message, "You are a helpful and friendly assistant.")
         
         logger.info("AI response generated successfully")
         return ChatResponse(response=ai_response)
@@ -762,239 +780,231 @@ async def chat_endpoint(chat_message: ChatMessage):
 
 if __name__ == "__main__":
     import uvicorn
-    uvicorn.run(app, host="0.0.0.0", port=5000, reload=True)
+    # reload=True needs the app as an import string: "file_name:variable_name"
+    uvicorn.run("api:app", host="0.0.0.0", port=5000, reload=True)
 ```
-  
-**A FastAPI implementáció megértése:**  
-- **Importálja** a FastAPI-t a modern webes keretrendszer funkcióihoz és a Pydanticot adatvalidációhoz  
-- **Létrehozza** az automatikus API dokumentációt (a szerverindítás után elérhető a `/docs` alatt)  
-- **Engedélyezi** a CORS köztes szoftvert, hogy a frontend kérések különböző eredetűekről is érkezzenek  
-- **Definiálja** a Pydantic modelleket az automatikus kérés/válasz validációhoz és dokumentációhoz  
-- **Használ** async végpontokat a jobb teljesítményért párhuzamos kérések esetén  
-- **Megvalósítja** a megfelelő HTTP státuszkódokat és hibakezelést HTTPException segítségével  
-- **Tartalmaz** strukturált naplózást a szolgáltatás figyeléséhez és hibakereséshez  
-- **Biztosít** egészségügyi ellenőrző végpontot a szolgáltatás állapotának monitorozásához  
 
-**A FastAPI fő előnyei a hagyományos keretrendszerekkel szemben:**  
-- **Automatikus validáció**: A Pydantic modellek biztosítják az adat integritását feldolgozás előtt  
-- **Interaktív dokumentáció**: Látogasd meg a `/docs` oldalt az automatikusan generált, tesztelhető API dokumentációért  
-- **Típusbiztonság**: Python típusjelölések megakadályozzák a futásidejű hibákat és javítják a kód minőségét  
-- **Async támogatás**: Több AI kérést kezel egyszerre blokkolás nélkül  
-- **Teljesítmény**: Jelentősen gyorsabb kérésfeldolgozás valós idejű alkalmazásokhoz  
+**A FastAPI-megvalósítás megértése:**
+- **Importálja** a FastAPI-t a modern webes keretrendszer funkcióihoz és a Pydanticot az adatvalidációhoz
+- **Létrehozza** az automatikus API-dokumentációt (elérhető itt: `/docs` a kiszolgáló futása közben)
+- **Engedélyezi** a CORS-köztesréteget a különböző eredetektől érkező frontendkérésekhez
+- **Definiál** Pydantic-modelleket a kérések/válaszok automatikus validálásához és dokumentálásához
+- **Használ** egy hagyományos `def` csevegési végpontot, így a FastAPI a szinkron `call_llm` segédfüggvényt egy munkaszálon futtatja
+- **Megvalósít** megfelelő HTTP-állapotkódokat és hibakezelést a HTTPException segítségével
+- **Tartalmaz** strukturált naplózást a monitorozáshoz és a hibakereséshez
+- **Biztosít** egy állapotellenőrző végpontot a szolgáltatás állapotának figyeléséhez
 
-### A CORS megértése: A web biztonsági őre
+**A FastAPI fő előnyei a hagyományos keretrendszerekkel szemben:**
+- **Automatikus validáció**: A Pydantic-modellek a feldolgozás előtt biztosítják az adatok épségét
+- **Interaktív dokumentáció**: Látogasson el ide: `/docs` az automatikusan generált, tesztelhető API-dokumentációért
+- **Típusbiztonság**: A Python-típusjelölések segítenek megelőzni a futásidejű hibákat és javítják a kód minőségét
+- **Aszinkron támogatás**: Több AI-kérés egyidejű kezelése blokkolás nélkül
+- **Teljesítmény**: Jelentősen gyorsabb kérésfeldolgozás valós idejű alkalmazásokhoz
 
-A CORS (Cross-Origin Resource Sharing) olyan, mint egy biztonsági őr egy épületnél, aki ellenőrzi, hogy a látogatók bejöhetnek-e. Nézzük meg, miért fontos, és hogyan befolyásolja az alkalmazásodat.  
+### A CORS megértése: a web biztonsági őre
 
-#### Mi az a CORS és miért létezik?
+A CORS (Cross-Origin Resource Sharing) olyan, mint egy épület biztonsági őre, aki ellenőrzi, hogy a látogatók beléphetnek-e. Nézzük meg, miért fontos ez, és hogyan befolyásolja az alkalmazását.
 
-**A probléma**: Képzeld el, hogy bármely weboldal kérdéseket intézhetne a bankod weboldalához a nevedben engedély nélkül! Ez egy biztonsági rémálom lenne! A böngészők ezt alapértelmezetten megakadályozzák az „Egyező eredet szabály” („Same-Origin Policy”) révén.  
+#### Mi a CORS, és miért létezik?
 
-**Egyező eredet szabály**: A böngészők csak olyan domainre, portról és protokollról engedélyezik a kéréseket, ahonnan a weboldalt betöltötték.  
+**A probléma**: Képzelje el, ha bármely webhely a nevében, az engedélye nélkül küldhetne kéréseket a bankja webhelyére. Ez biztonsági rémálom lenne! A böngészők ezt alapértelmezés szerint az „azonos eredetre vonatkozó szabályzattal” akadályozzák meg.
 
-**Valós világ analógia**: Olyasmi, mint a lakóépület biztonság – alapértelmezésben csak a lakók (egyező eredetűek) léphetnek be. Ha barátot szeretnél beengedni (más eredetű), azt külön meg kell engedned a biztonságnak.  
+**Azonos eredetre vonatkozó szabályzat**: A böngésző általában megakadályozza, hogy az egyik eredet JavaScript-kódja elolvassa egy másik eredet válaszát. Az eredetet a protokoll, a gazdagépnév és a port együttese határozza meg. A CORS segítségével a kiszolgáló közölheti a böngészővel, hogy mely más eredetek olvashatják a válaszait.
 
-#### CORS a fejlesztői környezetedben
+**Hétköznapi példa**: Ez olyan, mint egy társasház biztonsági rendszere: alapértelmezés szerint csak a lakók (azonos eredet) léphetnek be az épületbe. Ha egy barátját (eltérő eredet) szeretné beengedni, kifejezetten jeleznie kell a biztonsági szolgálatnak, hogy ezt engedélyezi.
 
-Fejlesztés alatt többnyire a frontend és a backend külön porton futnak:  
-- Frontend: `http://localhost:3000` (vagy file://, ha közvetlenül HTML-t nyitsz meg)  
-- Backend: `http://localhost:5000`  
+#### CORS a fejlesztői környezetben
 
-Ezeket „különböző eredetűnek” tekintik, még akkor is, ha ugyanazon a gépen vannak!  
+Fejlesztés közben a frontend és a backend különböző portokon fut:
+- Frontend: `http://localhost:3000` (vagy file:// ha közvetlenül nyitja meg a HTML-fájlt)
+- Backend: `http://localhost:5000`
+
+Ezek „különböző eredetnek” számítanak, noha ugyanazon a számítógépen vannak!
 
 ```python
 from fastapi.middleware.cors import CORSMiddleware
 
-app = FastAPI(__name__)
-CORS(app)   # Ez azt mondja a böngészőknek: "Rendben van, ha más eredetek kérdéseket intéznek ehhez az API-hoz"
+# Replace the middleware block in api.py; do not create a second app.
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=["http://localhost:3000"],
+    allow_methods=["POST"],
+    allow_headers=["Content-Type"],
+)
 ```
-  
-**Mit csinál a CORS konfiguráció a gyakorlatban:**  
-- **Hozzáad** speciális HTTP fejlécet az API válaszokhoz, hogy a böngésző tudja: „ez a cross-origin kérés engedélyezett”  
-- **Kezeli** az előzetes „preflight” kéréseket (a böngészők néha előzetes engedélyt kérnek, mielőtt a tényleges kérést elküldenék)  
-- **Megakadályozza** a rettegett „blokk a CORS szabály miatt” hibát a böngésző konzoljában  
 
-#### CORS biztonság: fejlesztés vs éles környezet
+**Mit tesz a CORS-konfiguráció a gyakorlatban?:**
+- **Hozzáad** speciális HTTP-fejléceket az API válaszaihoz, amelyek közlik a böngészőkkel, hogy „ez az eltérő eredetű kérés engedélyezett”
+- **Kezeli** az „előzetes ellenőrző” kéréseket (a böngészők néha ellenőrzik a jogosultságokat a tényleges kérés elküldése előtt)
+- **Megelőzi** a rettegett „blocked by CORS policy” hibát a böngésző konzoljában
 
-```python
-# 🚨 Fejlesztés: Minden forrást engedélyez (kényelmes, de nem biztonságos)
-CORS(app)
+#### CORS-biztonság: fejlesztés és éles környezet
 
-# ✅ Éles üzem: Csak a saját frontend domained engedélyezése
-CORS(app, origins=["https://yourdomain.com", "https://www.yourdomain.com"])
+A `allow_origins`esetében azt a címet használja, amelyen ténylegesen kiszolgálja a frontendet. Telepített frontend esetén ez annak HTTPS-eredetét jelenti a `localhost`helyett. A CORS nem hitelesítés: nem akadályozza meg, hogy egy nem böngésző alapú kliens meghívja az API-t. Ezt a tanulási projektet tartsa privátként.
 
-# 🔒 Haladó: Különböző források a különböző környezetekhez
-if app.debug:  # Fejlesztői mód
-    CORS(app, origins=["http://localhost:3000", "http://127.0.0.1:3000"])
-else:  # Éles üzem mód
-    CORS(app, origins=["https://yourdomain.com"])
-```
-  
-**Miért fontos ez**: Fejlesztés során a `CORS(app)` olyan, mintha nyitva hagynád a bejárati ajtót – kényelmes, de nem biztonságos. Éles környezetben pontosan meg akarod adni, mely weboldalak kommunikálhatnak az API-dal.  
+#### Gyakori CORS-helyzetek és megoldások
 
-#### Gyakori CORS helyzetek és megoldások
+| Helyzet | Probléma | Megoldás |
+|----------|---------|----------|
+| **Helyi fejlesztés** | A frontend nem éri el a backendet | Adja hozzá a CORSMiddleware-t a FastAPI-hoz |
+| **GitHub Pages + Heroku** | A telepített frontend nem éri el az API-t | Adja hozzá a GitHub Pages URL-címét a CORS-eredetekhez |
+| **Egyéni tartomány** | CORS-hibák éles környezetben | Frissítse a CORS-eredeteket a tartományának megfelelően |
+| **Mobilalkalmazás** | Az alkalmazás nem éri el a webes API-t | Adja hozzá az alkalmazás tartományát, vagy használja a következőt: `*` körültekintően |
 
-| Eset | Probléma | Megoldás |  
-|----------|---------|----------|  
-| **Helyi fejlesztés** | A frontend nem éri el a backendet | Add hozzá a CORSMiddleware-t a FastAPI-hez |  
-| **GitHub Pages + Heroku** | Az éles frontend nem éri el az API-t | Add hozzá a GitHub Pages URL-t a CORS eredetekhez |  
-| **Egyedi domain** | CORS hibák éles környezetben | Frissítsd a CORS eredeteket, hogy megfeleljenek a domainnek |  
-| **Mobilalkalmazás** | Az app nem éri el a web API-t | Add hozzá az app domainjét vagy használj \* karaktert körültekintően |  
-
-**Tipp**: Megnézheted a CORS fejléceket a böngésződ Fejlesztői eszközeiben a Hálózat (Network) fül alatt. Keresd az `Access-Control-Allow-Origin` szerű fejlécet a válaszokban.  
+**Hasznos tipp**: A CORS-fejléceket a böngésző fejlesztői eszközeinek Network lapján ellenőrizheti. Keressen ilyen fejléceket: `Access-Control-Allow-Origin` a válaszban.
 
 ### Hibakezelés és validáció
 
-Figyeld meg, hogyan kezeli megfelelően az API a hibákat:  
+Figyelje meg, hogyan tartalmaz megfelelő hibakezelést az API:
 
 ```python
-# Ellenőrizze, hogy kaptunk-e üzenetet
+# Validate that we received a message
 if not message:
-    return jsonify({"error": "Message field is required"}), 400
+    raise HTTPException(status_code=400, detail="Message cannot be empty")
 ```
-  
-**Fontos validációs alapelvek:**  
-- **Ellenőrzi** a kötelező mezőket a kérés feldolgozása előtt  
-- **Visszaad** értelmes hibaüzeneteket JSON formátumban  
-- **Használ** megfelelő HTTP státuszkódokat (400 a hibás kérelmekhez)  
-- **Nyújt** egyértelmű visszacsatolást a frontend fejlesztőknek a hibakereséshez  
+
+**A validáció alapelvei:**
+- **Ellenőrzi** a kötelező mezőket a kérések feldolgozása előtt
+- **Visszaad** érthető hibaüzeneteket JSON formátumban
+- **Használ** megfelelő HTTP-állapotkódokat (400 hibás kérések esetén)
+- **Biztosít** egyértelmű visszajelzést, amely segít a frontendfejlesztőknek a hibakeresésben
 
 ## A backend beállítása és futtatása
 
-Most, hogy készen áll az AI integrációnk és a FastAPI szerverünk, indítsuk el mindezt. A telepítési folyamat a Python függőségek telepítéséből, a környezeti változók konfigurálásából, és a fejlesztői szerver indításából áll.  
+Most, hogy az AI-integráció és a FastAPI-kiszolgáló készen áll, indítsunk el mindent. A beállítás a Python-függőségek telepítéséből, a környezeti változók konfigurálásából és a fejlesztői kiszolgáló elindításából áll.
 
-### Python környezet beállítása
+### A Python-környezet beállítása
 
-Állítsd be a Python fejlesztői környezetedet. A virtuális környezetek olyanok, mint a Manhattan Projekt elkülönített részei – minden projekt megkapja a saját izolált terét a speciális eszközökkel és függőségekkel, megakadályozva az összeütközéseket a projektek között.  
+Használjon Python 3.12-es vagy újabb verziót. A virtuális környezet elkülöníti a projekt csomagjait a többi Python-projekttől. macOS vagy Linux rendszeren:
 
 ```bash
-# Navigálj a backend könyvtáradba
-cd backend
+# From the repository root, to run the supplied solution:
+cd 9-chat-project/solution/backend/python
 
-# Hozz létre egy virtuális környezetet (mint egy tiszta szoba létrehozása a projektednek)
-python -m venv venv
+# Create a virtual environment (like creating a clean room for your project)
+python3 -m venv venv
 
-# Aktiváld azt (Linux/Mac)
+# Activate it (Linux/Mac)
 source ./venv/bin/activate
 
-# Windows esetén használd:
-# venv\Scripts\activate
-
-# Telepítsd a fontos cuccokat
-pip install openai fastapi uvicorn python-dotenv
+python -m pip install openai fastapi uvicorn python-dotenv
 ```
-  
-**Mit csináltunk most:**  
-- **Létrehoztuk** a saját kis Python buborékunkat, ahol telepíthetünk csomagokat anélkül, hogy bármi mást befolyásolnánk  
-- **Aktiváltuk** azt, hogy a terminál tudja, ezt a környezetet használja  
-- **Telepítettük** az alapvetőket: OpenAI az AI varázshoz, FastAPI a web API-hoz, Uvicorn hogy futtassa, és python-dotenv a biztonságos titkok kezeléséhez  
 
-**Fontos függőségek magyarázata:**  
-- **FastAPI**: Modern, gyors web keretrendszer automatikus API dokumentációval  
-- **Uvicorn**: Villámgyors ASGI szerver FastAPI alkalmazások futtatásához  
-- **OpenAI**: Hivatalos könyvtár a GitHub modellekhez és OpenAI API integrációhoz  
-- **python-dotenv**: Biztonságos környezeti változó betöltés `.env` fájlokból  
+Windows rendszeren nyissa meg a PowerShellt, és használja a következőt:
 
-### Környezeti konfiguráció: Titkok biztonságban tartása
+```powershell
+cd 9-chat-project/solution/backend/python
+py -3 -m venv venv
+.\venv\Scripts\Activate.ps1
+python -m pip install openai fastapi uvicorn python-dotenv
+```
 
-Mielőtt elkezdenénk az API-t, beszélnünk kell az egyik legfontosabb leckéről a webfejlesztésben: hogyan tartsd titkaidat tényleg titokban. A környezeti változók olyanok, mint egy biztonságos páncélszekrény, amelyhez csak az alkalmazásod férhet hozzá.  
+A Parancssorban az aktiváláshoz használja inkább ezt: `venv\Scripts\activate.bat` .
+
+**Mit tettünk az imént?:**
+- **Létrehoztunk** egy saját kis Python-környezetet, amelybe más rendszerelemek befolyásolása nélkül telepíthetünk csomagokat
+- **Aktiváltuk** ezt a környezetet, hogy a terminálunk tudja, ezt kell használnia
+- **Telepítettük** az alapvető összetevőket: az OpenAI-t az AI-funkciókhoz, a FastAPI-t a webes API-hoz, az Uvicornt annak futtatásához, valamint a python-dotenv csomagot a titkos adatok biztonságos kezeléséhez
+
+**A fő függőségek bemutatása:**
+- **FastAPI**: Modern, gyors webes keretrendszer automatikus API-dokumentációval
+- **Uvicorn**: Villámgyors ASGI-kiszolgáló FastAPI-alkalmazások futtatásához
+- **OpenAI**: A hivatalos OpenAI-könyvtár, amely OpenAI-kompatibilis szolgáltatókkal, például a Microsoft Foundryval és az Ollamával is működik
+- **python-dotenv**: Környezeti változók biztonságos betöltése .env fájlokból
+
+### A környezet konfigurálása: a titkos adatok biztonsága
+
+Mielőtt elindítanánk az API-t, beszélnünk kell a webfejlesztés egyik legfontosabb tanulságáról: hogyan tartsuk valóban titokban a titkos adatokat. A környezeti változók olyanok, mint egy biztonságos széf, amelyhez csak az alkalmazás férhet hozzá.
 
 #### Mik azok a környezeti változók?
 
-**Gondolj a környezeti változókra, mint egy értékmegőrző széf:** – beleteszed az értékeidet, és csak te (és az appod) tudják kivenni őket. Ahelyett, hogy az érzékeny adatokat közvetlenül a kódodba írnád (ahol bárki láthatja), biztonságosan tárolod a környezetben.  
+**Gondolj a környezeti változókra úgy, mint egy széfre** – ide teszed az értékeidet, és csak neked (és az alkalmazásodnak) van kulcsa ahhoz, hogy kivegyétek őket. Ahelyett, hogy az érzékeny információkat közvetlenül a kódba írnád (ahol szó szerint bárki láthatja őket), biztonságosan a környezetben tárolod őket.
 
-**Ez a különbség:**  
-- **Helytelen mód**: Írod a jelszavad egy cetlire, és kiragasztod a monitorodra  
-- **Helyes mód**: Egy biztonságos jelszókezelőben tartod a jelszavad, amit csak te érhetsz el  
+**Íme a különbség:**
+- **A helytelen módszer**: Felírod a jelszavadat egy öntapadós jegyzetre, és kiragasztod a monitorodra
+- **A helyes módszer**: A jelszavadat biztonságos jelszókezelőben tartod, amelyhez csak te férsz hozzá
 
-#### Miért fontosak a környezeti változók
+#### Miért fontosak a környezeti változók?
 
 ```python
-# 🚨 SOHA NE EZT - API kulcs mindenki számára látható
+# 🚨 NEVER DO THIS - API key visible to everyone
 client = OpenAI(
-    api_key="ghp_1234567890abcdef...",  # Bárki ellophatja ezt!
-    base_url="https://models.github.ai/inference"
+    api_key="my-secret-key-1234567890",  # Anyone can steal this!
+    base_url="https://my-resource.services.ai.azure.com/openai/v1/"
 )
 
-# ✅ EZZEL CSINÁLD - API kulcs biztonságosan tárolva
+# ✅ DO THIS - API key stored securely
 client = OpenAI(
-    api_key=os.environ["GITHUB_TOKEN"],  # Csak az alkalmazásod férhet hozzá ehhez
-    base_url="https://models.github.ai/inference"
+    api_key=os.environ["LLM_API_KEY"],  # Only your app can access this
+    base_url=os.environ["LLM_BASE_URL"]
 )
 ```
-  
-**Mi történik, ha keménykódolod a titkokat:**  
-1. **Verziókezelés kitettsége**: Bárki, akinek hozzáférése van a Git repóhoz, látja az API kulcsot  
-2. **Nyilvános repók**: Ha Githubra tolod, a kulcsod látja az egész internet  
-3. **Csapatmegosztás**: Más fejlesztők a projekten hozzáférnek a személyes API kulcsodhoz  
-4. **Biztonsági incidensek**: Ha valaki ellopja az API kulcsot, használhatja az AI kreditjeidet  
+
+**Mi történik, ha titkokat közvetlenül a kódba írsz?:**
+1. **Kitettség a verziókezelésben**: Bárki, aki hozzáfér a Git-repozitóriumodhoz, láthatja az API-kulcsodat
+2. **Nyilvános repozitóriumok**: Ha feltöltöd a GitHubra, a kulcsodat az egész internet láthatja
+3. **Megosztás a csapattal**: A projekteden dolgozó többi fejlesztő hozzáfér a személyes API-kulcsodhoz
+4. **Biztonsági incidensek**: Ha valaki ellopja az API-kulcsodat, felhasználhatja az AI-kreditjeidet
 
 #### A környezeti fájl beállítása
 
-Hozz létre egy `.env` fájlt a backend könyvtáradban. Ebben a fájlban tárolódnak helyileg a titkaid:  
+Hozz létre egy `.env` fájlt a backend könyvtárában. Ez a fájl helyben tárolja a titkaidat:
 
 ```bash
-# .env fájl - Ezt SOHA nem szabad Git-be feltölteni
-GITHUB_TOKEN=your_github_personal_access_token_here
-FASTAPI_DEBUG=True
-ENVIRONMENT=development
+# .env file - This should NEVER be committed to Git
+LLM_BASE_URL=https://<your-resource-name>.services.ai.azure.com/openai/v1/
+LLM_API_KEY=your_api_key_here
+LLM_MODEL=gpt-5-mini
 ```
-  
-**Az .env fájl megértése:**  
-- **Egy titok soronként** `KEY=érték` formátumban  
-- **Nincsenek szóközök** az egyenlőségjel körül  
-- **Nem kell idézőjel** az értékek köré (általában)  
-- **Kommentek** `#` karakterrel kezdődnek  
 
-#### GitHub személyes hozzáférési token létrehozása
+Ollamát használsz? A három [AI-modellszolgáltató kiválasztása](#choosing-an-ai-model-provider) című részből származó Ollama-értékeket használd a `LLM_` sorhoz.
 
-A GitHub tokened olyan, mint egy speciális jelszó, amely engedélyt ad az appodnak a GitHub AI szolgáltatásainak használatához:  
+**A .env fájl értelmezése:**
+- **Soronként egy titok** az alábbi formátumban: `KEY=value` formátumban
+- **Nincsenek szóközök** az egyenlőségjel körül
+- **Nem kellenek idézőjelek** az értékek köré (általában)
+- **A megjegyzések** ezzel kezdődnek: `#`
 
-**Token létrehozás lépésről lépésre:**  
-1. **Menj a GitHub Beállításokhoz** → Fejlesztői beállítások → Személyes hozzáférési tokenek → Tokenek (klasszikus)  
-2. **Kattints az „Új token generálása (klasszikus)” gombra**  
-3. **Állítsd be a lejáratot** (30 nap teszteléshez, hosszabb az éleshez)  
-4. **Válaszd ki a jogosultságokat**: Jelöld be a „repo” és más szükséges engedélyeket  
-5. **Generáld a tokent**, és azonnal másold ki (többet nem fogod látni!)  
-6. **Illeszd be az .env fájlodba**  
+#### Az API-kulcs megkeresése
 
-```bash
-# Példa arra, hogyan néz ki a tokened (ez hamis!)
-GITHUB_TOKEN=ghp_1A2B3C4D5E6F7G8H9I0J1K2L3M4N5O6P7Q8R
-```
-  
+Az API-kulcsod egy különleges jelszóhoz hasonlít, amely feljogosítja az alkalmazásodat a szolgáltatód AI-modelljeinek használatára:
+
+- **Microsoft Foundry**: másold ki a kulcsot a projekted **Overview** oldaláról (lásd: [1. lehetőség: Microsoft Foundry](#option-1-microsoft-foundry)) és illeszd be a `.env` fájlodba. Kezeld jelszóként, és soha ne oszd meg.
+- **Ollama**: a saját számítógépeden fut, és nem ellenőrzi a kulcsokat, így bármilyen érték, például a `ollama` is megfelel.
+
 #### Környezeti változók betöltése Pythonban
 
 ```python
 import os
 from dotenv import load_dotenv
+from openai import OpenAI
 
-# Környezeti változók betöltése a .env fájlból
+# Load environment variables from .env file
 load_dotenv()
 
-# Most már biztonságosan hozzáférhetsz hozzájuk
-api_key = os.environ.get("GITHUB_TOKEN")
+# Now you can access them securely
+api_key = os.environ.get("LLM_API_KEY")
 if not api_key:
-    raise ValueError("GITHUB_TOKEN not found in environment variables!")
+    raise ValueError("LLM_API_KEY not found in environment variables!")
 
 client = OpenAI(
     api_key=api_key,
-    base_url="https://models.github.ai/inference"
+    base_url=os.environ["LLM_BASE_URL"]
 )
 ```
-  
-**Mit csinál ez a kód:**  
-- **Betölti** az `.env` fájlt és elérhetővé teszi a változókat Pythonban  
-- **Ellenőrzi**, hogy a szükséges token létezik-e (jó hibakezelés!)  
-- **Világos hibát dob**, ha a token hiányzik  
-- **Biztonságosan használja** a tokent anélkül, hogy kódba építené  
 
-#### Git biztonság: A .gitignore fájl
+**Mit csinál ez a kód?:**
+- **Betölti** a .env fájlodat, és elérhetővé teszi a változókat a Python számára
+- **Ellenőrzi** a szükséges kulcs meglétét (jó hibakezelés!)
+- **Egyértelmű hibát jelez** ha a kulcs hiányzik
+- **Biztonságosan használja** a kulcsot anélkül, hogy felfedné a kódban
 
-A `.gitignore` fájl megmondja a Gitnek, mely fájlokat ne kezeljen vagy töltsön fel:  
+#### Git-biztonság: a .gitignore fájl
+
+A `.gitignore` fájl közli a Gittel, hogy mely fájlokat ne kövesse és ne töltse fel soha:
 
 ```bash
-# .gitignore - Add hozzá ezeket a sorokat
+# .gitignore - Add these lines
 .env
 *.env
 .env.local
@@ -1003,57 +1013,58 @@ __pycache__/
 venv/
 .vscode/
 ```
-  
-**Miért fontos ez**: Ha hozzáadod az `.env`-t a `.gitignore`-hoz, a Git figyelmen kívül hagyja a környezet fájlt, így véletlenül sem töltheted fel a titkaidat GitHubra.  
+
+**Miért kulcsfontosságú ez?**: Ha hozzáadod a `.env` értéket ehhez: `.gitignore`, a Git figyelmen kívül hagyja a környezeti fájlodat, így nem töltheted fel véletlenül a titkaidat a GitHubra.
 
 #### Különböző környezetek, különböző titkok
 
-A professzionális alkalmazások különböző API kulcsokat használnak különböző környezetekhez:  
+A professzionális alkalmazások különböző API-kulcsokat használnak a különböző környezetekhez:
 
 ```bash
-# .env.fejlesztés
-GITHUB_TOKEN=your_development_token
+# .env.development
+LLM_API_KEY=your_development_key
 DEBUG=True
 
-# .env.termelés
-GITHUB_TOKEN=your_production_token
+# .env.production  
+LLM_API_KEY=your_production_key
 DEBUG=False
 ```
-  
-**Miért fontos ez:** Nem akarod, hogy a fejlesztési kísérleteid befolyásolják az éles AI használati kvótádat, és eltérő biztonsági szinteket akarsz különböző környezetekhez.  
 
-### Fejlesztői szerver indítása: Élesítsd a FastAPI-dat
-Most jön a izgalmas pillanat – indítsd el FastAPI fejlesztői szervered, és nézd meg, ahogy az AI integrációd életre kel! A FastAPI az Uvicorn-t használja, ami egy villámgyors ASGI szerver, kifejezetten aszinkron Python alkalmazásokhoz tervezve.
+**Miért fontos ez?**: Nem szeretnéd, hogy a fejlesztési kísérleteid befolyásolják az éles AI-használati kvótádat, és a különböző környezetekhez eltérő biztonsági szinteket szeretnél.
 
-#### A FastAPI szerver indítási folyamatának megértése
+### A fejlesztői szerver indítása: keltsd életre a FastAPI-alkalmazásodat
+
+Most jön az izgalmas pillanat – elindítod a FastAPI fejlesztői szervert, és látod, ahogy életre kel az AI-integrációd! A FastAPI az Uvicornt használja, egy villámgyors ASGI-szervert, amelyet kifejezetten aszinkron Python-alkalmazásokhoz terveztek.
+
+#### A FastAPI-szerver indítási folyamatának megértése
 
 ```bash
-# Módszer 1: Közvetlen Python végrehajtás (tartalmazza az automatikus újratöltést)
+# Method 1: Direct Python execution (includes auto-reload)
 python api.py
 
-# Módszer 2: Uvicorn közvetlen használata (nagyobb irányítás)
+# Method 2: Using Uvicorn directly (more control)
 uvicorn api:app --host 0.0.0.0 --port 5000 --reload
 ```
 
-Amikor ezt a parancsot futtatod, a háttérben a következők történnek:
+Amikor futtatod ezt a parancsot, a következő történik a háttérben:
 
-**1. A Python betölti a FastAPI alkalmazásodat**:
+**1. A Python betölti a FastAPI-alkalmazásodat**:
 - Importálja az összes szükséges könyvtárat (FastAPI, Pydantic, OpenAI stb.)
 - Betölti a környezeti változókat a `.env` fájlból
-- Létrehozza a FastAPI alkalmazás példányát automatikus dokumentációval együtt
+- Létrehozza a FastAPI-alkalmazáspéldányt automatikus dokumentációval
 
-**2. Az Uvicorn konfigurálja az ASGI szervert**:
-- A 5000-es porthoz kötődik aszinkron kérések kezelésére
-- Beállítja a kérések útvonalát automatikus validációval
-- Engedélyezi a hot reload-ot fejlesztéshez (fájlváltozás esetén újraindul)
-- Interaktív API dokumentációt generál
+**2. Az Uvicorn beállítja az ASGI-szervert**:
+- A 5000-es porthoz kapcsolódik, és aszinkron kéréseket kezel
+- Beállítja a kérések útválasztását automatikus validálással
+- Engedélyezi az automatikus újratöltést a fejlesztéshez (fájlváltozáskor újraindul)
+- Interaktív API-dokumentációt generál
 
-**3. A szerver elkezd figyelni**:
-- A terminálban ez látható: `INFO: Uvicorn running on http://0.0.0.0:5000`
-- A szerver képes több párhuzamos AI kérést kezelni
-- Az API készen áll az automatikus dokumentációval a `http://localhost:5000/docs` címen
+**3. A szerver elkezdi fogadni a kéréseket**:
+- A terminálod ezt mutatja: `INFO: Uvicorn running on http://0.0.0.0:5000`
+- A szerver több egyidejű AI-kérést is képes kezelni
+- Az API-d készen áll, az automatikus dokumentáció itt érhető el: `http://localhost:5000/docs`
 
-#### Amit látnod kell, ha minden működik
+#### Mit kell látnod, ha minden működik?
 
 ```bash
 $ python api.py
@@ -1065,46 +1076,45 @@ INFO:     Waiting for application startup.
 INFO:     Application startup complete.
 ```
 
-**A FastAPI kimenetének megértése:**
-- **Figyelni fog változásokat**: A fejlesztéshez automatikus újratöltés engedélyezve
-- **Uvicorn fut**: Magas teljesítményű ASGI szerver aktív
-- **Elindult az újratöltő folyamat**: Fájlfigyelő automatikus újraindításokhoz
-- **Alkalmazás indítása sikeres**: FastAPI alkalmazás sikeresen inicializálva
-- **Interaktív dokumentáció elérhető**: Látogasd meg a `/docs` oldalt az automatikus API dokumentációért
+**A FastAPI kimenetének értelmezése:**
+- **Will watch for changes**: A fejlesztéshez engedélyezve van az automatikus újratöltés
+- **Uvicorn running**: A nagy teljesítményű ASGI-szerver aktív
+- **Started reloader process**: Fájlfigyelő az automatikus újraindításokhoz
+- **Application startup complete**: A FastAPI-alkalmazás inicializálása sikeres
+- **Interaktív dokumentáció érhető el**: Látogass el ide: `/docs` az automatikus API-dokumentáció megtekintéséhez
 
-#### A FastAPI tesztelése: Több erőteljes lehetőség
+#### A FastAPI tesztelése: több hatékony módszer
 
-A FastAPI több kényelmes módot kínál az API tesztelésére, többek között automatikus interaktív dokumentációt:
+A FastAPI számos kényelmes módszert kínál az API tesztelésére, köztük automatikus interaktív dokumentációt is:
 
-**1. Módszer: Interaktív API dokumentáció (Ajánlott)**
-1. Nyisd meg a böngészőt és menj a `http://localhost:5000/docs` címre
-2. Megjelenik a Swagger UI az összes végponttal dokumentálva
-3. Kattints a `/hello` végpontra → "Try it out" → Írj be egy tesztüzenetet → "Execute"
-4. Nézd meg a választ közvetlenül a böngészőben megfelelő formázással
+**1. módszer: Interaktív API-dokumentáció (Ajánlott)**
+1. Nyisd meg a böngészőt, és lépj ide: `http://localhost:5000/docs`
+2. Megjelenik a Swagger UI az összes végpontod dokumentációjával
+3. Kattints erre: `/hello` → „Try it out” → Írj be egy tesztüzenetet → „Execute”
+4. A megfelelően formázott választ közvetlenül a böngészőben láthatod
 
-**2. Módszer: Egyszerű böngészős teszt**
-1. Menj a `http://localhost:5000` gyökér végpontra
-2. Menj a `http://localhost:5000/health` címre a szerver állapotának ellenőrzéséhez
-3. Ez megerősíti, hogy a FastAPI szerver megfelelően fut
+**2. módszer: Egyszerű böngészős teszt**
+1. Lépj ide: `http://localhost:5000` a gyökérvégpont eléréséhez
+2. Lépj ide: `http://localhost:5000/health` a szerver állapotának ellenőrzéséhez
+3. Ez megerősíti, hogy a FastAPI-szerver megfelelően működik
 
-**2. Módszer: Parancssoros teszt (Haladó)**
+**3. módszer: Parancssori teszt (Haladó)**
 ```bash
-# Teszt curl-lel (ha elérhető)
+# Test with curl (if available)
 curl -X POST http://localhost:5000/hello \
   -H "Content-Type: application/json" \
   -d '{"message": "Hello AI!"}'
 
-# Várt válasz:
-# {"response": "Helló! Én vagyok az AI asszisztensed. Miben segíthetek ma?"}
+# Expected response:
+# {"response": "Hello! I'm your AI assistant. How can I help you today?"}
 ```
 
-**3. Módszer: Python teszt szkript**
+**4. módszer: Python-tesztprogram** (előbb telepítsd ezt: `requests` a virtuális környezetedbe)
 ```python
-# test_api.py - Hozd létre ezt a fájlt az API teszteléséhez
+# test_api.py - Create this file to test your API
 import requests
-import json
 
-# Teszteld az API végpontot
+# Test the API endpoint
 url = "http://localhost:5000/hello"
 data = {"message": "Tell me a joke about programming"}
 
@@ -1118,123 +1128,74 @@ else:
 
 #### Gyakori indítási problémák elhárítása
 
-| Hibaüzenet | Mit jelent | Hogyan javítsd |
-|------------|------------|----------------|
-| `ModuleNotFoundError: No module named 'fastapi'` | FastAPI nincs telepítve | Futtasd a `pip install fastapi uvicorn` parancsot a virtuális környezetben |
-| `ModuleNotFoundError: No module named 'uvicorn'` | ASGI szerver nincs telepítve | Futtasd a `pip install uvicorn` parancsot a virtuális környezetben |
-| `KeyError: 'GITHUB_TOKEN'` | Környezeti változó nem található | Ellenőrizd a `.env` fájlt és a `load_dotenv()` hívást |
-| `Address already in use` | A 5000-es port foglalt | Állítsd le a portot használó folyamatokat vagy válts portot |
-| `ValidationError` | A kérés adatai nem egyeznek a Pydantic modellel | Ellenőrizd, hogy a kérés formátuma megfelel-e a várt sémának |
-| `HTTPException 422` | Feldolgozhatatlan entitás | Kérés validáció sikertelen, nézd meg a `/docs` oldalt a helyes formátumért |
-| `OpenAI API error` | AI szolgáltatás hitelesítés sikertelen | Ellenőrizd, hogy a GitHub token helyes és megfelelő jogosultságokkal rendelkezik |
+| Hibaüzenet | Mit jelent? | Hogyan javítható? |
+|---------------|---------------|------------|
+| `ModuleNotFoundError: No module named 'fastapi'` | A FastAPI nincs telepítve | Futtasd ezt: `pip install fastapi uvicorn` a virtuális környezetedben |
+| `ModuleNotFoundError: No module named 'uvicorn'` | Az ASGI-szerver nincs telepítve | Futtasd ezt: `pip install uvicorn` a virtuális környezetedben |
+| `OSError: Missing environment variable(s): LLM_API_KEY` | A környezeti változó nem található | Ellenőrizd, hogy a `.env` fájl tartalmazza-e ezeket: `LLM_BASE_URL`, `LLM_API_KEY` és `LLM_MODEL`, valamint hogy ugyanabban a mappában van-e, mint ez: `api.py` |
+| `Address already in use` | A 5000-es port foglalt | Állítsd le a 5000-es portot használó többi folyamatot, vagy válts portot |
+| `ValidationError` | A kérés adatai nem felelnek meg a Pydantic-modellnek | Ellenőrizd, hogy a kérés formátuma megfelel-e az elvárt sémának |
+| `HTTPException 422` | Feldolgozhatatlan entitás | A kérés validálása sikertelen; ellenőrizd itt a helyes formátumot: `/docs` alapján |
+| `OpenAI API error` | Az AI-szolgáltatás hitelesítése sikertelen | Ellenőrizd, hogy ezek: `LLM_BASE_URL`, `LLM_API_KEY` és `LLM_MODEL` megfelelnek-e a szolgáltatód beállításainak (Microsoft Foundry esetén a `LLM_MODEL` a telepítésed neve) |
 
-#### Fejlesztési legjobb gyakorlatok
+#### Ajánlott fejlesztési gyakorlatok
 
-**Hot Reloading**: A FastAPI Uvicorn-nal automatikusan újratölti az alkalmazást, amikor elmented a változtatásokat a Python fájlokban. Ez azt jelenti, hogy módosítás után azonnal tesztelhetsz újra manuális újraindítás nélkül.
+**Automatikus újratöltés**: A FastAPI az Uvicorn segítségével automatikusan újratöltődik, amikor mented a Python-fájlok módosításait. Így módosíthatod a kódot, és azonnal tesztelheted anélkül, hogy kézzel újra kellene indítanod a szervert.
 
 ```python
-# Hot reload explicite engedélyezése
+# Enable hot reloading explicitly
 if __name__ == "__main__":
-    app.run(host="0.0.0.0", port=5000, debug=True)  # debug=True engedélyezi a hot reloadot
+    import uvicorn
+    uvicorn.run("api:app", host="127.0.0.1", port=5000, reload=True)
 ```
 
-**Fejlesztési naplózás hozzáadása**: Így láthatod, mi történik:
+**Naplózás fejlesztés közben**: Annak ellenőrzéséhez, hogy melyik lépésig jutsz el, adj hozzá egy naplóbejegyzést a meglévő `/hello` kezelőhöz. Magát az eseményt naplózd, ne valakinek az üzenetét, a modell válaszát vagy az API-kulcsot.
 
 ```python
-import logging
-
-# Naplózás beállítása
-logging.basicConfig(level=logging.INFO)
-logger = logging.getLogger(__name__)
-
-@app.route("/hello", methods=["POST"])
-def hello():
-    data = request.get_json()
-    message = data.get("message", "")
-    
-    logger.info(f"Received message: {message}")
-    
-    if not message:
-        logger.warning("Empty message received")
-        return jsonify({"error": "Message field is required"}), 400
-    
-    try:
-        response = call_llm(message, "You are a helpful and friendly assistant.")
-        logger.info(f"AI response generated successfully")
-        return jsonify({"response": response})
-    except Exception as e:
-        logger.error(f"AI API error: {str(e)}")
-        return jsonify({"error": "AI service temporarily unavailable"}), 500
+logger.info("Chat request validated")
 ```
 
-**Miért hasznos a naplózás**: Fejlesztés közben pontosan látod, milyen kérések érkeznek, mit válaszol az AI, és hol vannak hibák. Ez jelentősen felgyorsítja a hibakeresést.
+### Beállítás GitHub Codespaceshez: egyszerű felhőalapú fejlesztés
 
-### GitHub Codespaces konfigurálása: Felhőalapú fejlesztés egyszerűen
+A GitHub Codespaces olyan, mintha egy nagy teljesítményű fejlesztői számítógéped lenne a felhőben, amelyet bármely böngészőből elérhetsz. Ha Codespacesben dolgozol, néhány további lépés szükséges ahhoz, hogy a frontend elérje a backendet.
 
-A GitHub Codespaces olyan, mintha egy erős fejlesztői géped lenne a felhőben, amit bármilyen böngészőből elérsz. Ha Codespaces-ben dolgozol, van néhány extra lépés, hogy a backend elérhető legyen a frontend számára.
+#### A Codespaces hálózatkezelésének megértése
 
-#### Codespaces hálózat megértése
-
-Helyi fejlesztési környezetben minden ugyanazon a gépen fut:
+Helyi fejlesztői környezetben minden ugyanazon a számítógépen fut:
 - Backend: `http://localhost:5000`
 - Frontend: `http://localhost:3000` (vagy file://)
 
-Codespaces-ben a fejlesztési környezet a GitHub szerverein fut, így a "localhost" mást jelent. A GitHub automatikusan létrehoz nyilvános URL-eket a szolgáltatásaidhoz, de ezeket megfelelően kell konfigurálnod.
+A Codespacesben a szerverek egy távoli gépen futnak, míg a böngésződ a saját számítógépeden. A kettőt privát porttovábbítás kapcsolja össze. Hagyd a port láthatóságát ezen: **Private**: ebben a példában a backenden nincs bejelentkezés vagy költési korlát.
 
-#### Lépésről lépésre Codespaces konfigurálás
+#### A Codespaces beállítása lépésről lépésre
 
-**1. Indítsd el a backend szervert**:
+**1. Indítsd el a két szervert a codespace-ben.** Először kövesd a [backend beállításának](./solution/backend/python/README.md) lépéseit. A mappájából, aktivált virtuális környezet mellett:
 ```bash
-cd backend
 python api.py
 ```
 
-Ismerős FastAPI/Uvicorn indítási üzenetet fogsz látni, de észre fogod venni, hogy a Codespace környezeten belül fut.
+Egy második codespace-terminálban szolgáld ki a [frontendet](./solution/frontend/README.md) a 3000-es porton.
 
-**2. Állítsd be a port láthatóságát**:
-- Keresd meg a "Ports" fület a VS Code alsó paneljén
-- Találd meg az 5000-es portot a listában
-- Jobb klikk az 5000-es portr
-- Válaszd a "Port Visibility" → "Public" opciót
+**2. Csatlakozz a saját számítógépedről.** Egy terminálban **a saját számítógépeden**, jelentkezz be a GitHub CLI-be (`gh auth login`), majd futtasd a következő parancsot. Ha a rendszer kéri, válaszd ugyanazt a codespace-t, és hagyd futni a parancsot:
 
-**Miért állítsd nyilvánosra?** Alapértelmezés szerint a Codespace portok privátak (csak neked elérhetők). A nyilvánossá tétel lehetővé teszi, hogy a frontend (ami a böngészőben fut) kommunikáljon a backenddel.
-
-**3. Szerezd meg a nyilvános URL-t**:
-A port nyilvánossá tételét követően egy ilyen URL jelenik meg:
-```
-https://your-codespace-name-5000.app.github.dev
+```bash
+gh codespace ports forward 5000:5000 3000:3000
 ```
 
-**4. Frissítsd a frontend konfigurációját**:
+A [forward parancs](https://cli.github.com/manual/gh_codespace_ports_forward) alapértelmezés szerint a loopback-címhez kapcsolódik. Nyisd meg ezt: `http://localhost:3000` a számítógépeden. A frontend használhatja a meglévő `http://localhost:5000` backendcímet anélkül, hogy bármelyik portot nyilvánossá tennéd.
+
+#### A codespace beállításának tesztelése
+
+**1. Teszteld közvetlenül a backendet**:
+Nyisd meg ezt: `http://localhost:5000/health` egy új böngészőlapon. Ezt kell látnod:
+```json
+{"status":"healthy","service":"ai-chat-api"}
+```
+
+**2. Tesztelés a böngésző fejlesztői eszközeivel**:
 ```javascript
-// A frontend app.js fájlodban frissítsd a BASE_URL-t:
-this.BASE_URL = "https://your-codespace-name-5000.app.github.dev";
-```
-
-#### Codespace URL-ek megértése
-
-A Codespace URL-ek előre látható minta szerint alakulnak:
-```
-https://[codespace-name]-[port].app.github.dev
-```
-
-**Magyarázat:**
-- `codespace-name`: Egyedi azonosító a Codespace-hez (általában tartalmazza a felhasználóneved)
-- `port`: A szolgáltatás futtatott portja (nálunk 5000 a FastAPI alkalmazás)
-- `app.github.dev`: A GitHub domaine Codespaces alkalmazásokhoz
-
-#### A Codespace beállítás tesztelése
-
-**1. Teszteld közvetlenül a backend-et**:
-Nyisd meg a nyilvános URL-t egy új böngészőfülön. Ezt kell látnod:
-```
-Welcome to the AI Chat API. Send POST requests to /hello with JSON payload containing 'message' field.
-```
-
-**2. Teszteld a böngésző fejlesztői eszközeivel**:
-```javascript
-// Nyissa meg a böngésző konzolját, és tesztelje az API-ját
-fetch('https://your-codespace-name-5000.app.github.dev/hello', {
+// Open browser console and test your API
+fetch('http://localhost:5000/hello', {
   method: 'POST',
   headers: {'Content-Type': 'application/json'},
   body: JSON.stringify({message: 'Hello from Codespaces!'})
@@ -1243,64 +1204,63 @@ fetch('https://your-codespace-name-5000.app.github.dev/hello', {
 .then(data => console.log(data));
 ```
 
-#### Codespaces vs helyi fejlesztés
+#### Codespaces és helyi fejlesztés összehasonlítása
 
 | Szempont | Helyi fejlesztés | GitHub Codespaces |
-|----------|------------------|-------------------|
-| **Beállítási idő** | Hosszabb (Python, függőségek telepítése) | Azonnali (előre konfigurált környezet) |
-| **URL elérés** | `http://localhost:5000` | `https://xyz-5000.app.github.dev` |
-| **Port konfiguráció** | Automatikus | Manuális (portokat nyilvánossá kell tenni) |
-| **Fájlmegőrzés** | Helyi gépen | GitHub tárolóban |
-| **Együttműködés** | Nehéz megosztani a környezetet | Könnyű megosztani a Codespace linket |
-| **Internet függőség** | Csak AI API hívásokhoz | Mindenhez szükséges |
+|--------|-------------------|-------------------|
+| **Függőségek** | Telepítés virtuális környezetbe | Telepítés a codespace-en belüli virtuális környezetbe |
+| **Backendcím a böngészőben** | `http://localhost:5000` | `http://localhost:5000` amíg a privát porttovábbítás fut |
+| **A módosítások helye** | A helyi munkakönyvtárad | A codespace-ben, amíg nem commitolod és nem pusholod őket |
+| **Internetfüggőség** | Csak az AI API-hívásokhoz | Mindenhez szükséges |
 
-#### Codespace fejlesztési tippek
+#### Tippek a codespace-ben végzett fejlesztéshez
 
-**Környezeti változók Codespaces-ben**:
-A `.env` fájl ugyanúgy működik a Codespaces-ben, de állíthatsz környezeti változókat közvetlenül is a Codespace-ben:
+**Környezeti változók a Codespacesben**:
+A `.env` fájlod ugyanúgy működik a Codespacesben, de a környezeti változókat közvetlenül a codespace-ben is beállíthatod:
 
 ```bash
-# Környezeti változó beállítása az aktuális munkamenetre
-export GITHUB_TOKEN="your_token_here"
+# Set environment variables for the current session
+export LLM_BASE_URL="https://<your-resource-name>.services.ai.azure.com/openai/v1/"
+export LLM_API_KEY="your_api_key_here"
+export LLM_MODEL="gpt-5-mini"
 
-# Vagy add hozzá a .bashrc fájlodhoz a tartósság érdekében
-echo 'export GITHUB_TOKEN="your_token_here"' >> ~/.bashrc
 ```
 
-**Port kezelés**:
-- A Codespaces automatikusan érzékeli, mikor kezd a alkalmazás porton figyelni
-- Egyszerre több portot is továbbíthatsz (pl. ha adatbázist is hozzáadsz később)
-- A portok elérhetőek maradnak, amíg a Codespace fut
+**Portkezelés**:
+- A Codespaces automatikusan észleli, ha az alkalmazásod elkezd figyelni egy porton
+- Több portot is továbbíthatsz egyszerre (hasznos, ha később adatbázist adsz hozzá)
+- A portok addig maradnak elérhetők, amíg a codespace fut
 
 **Fejlesztési munkafolyamat**:
-1. Módosítsd a kódot VS Code-ban
-2. FastAPI automatikusan újratölt (köszönhetően az Uvicorn reload módjának)
-3. Azonnal teszteld a változtatásokat a nyilvános URL-en
-4. Commitolj és push-olj ha készen állsz
+1. Módosítsd a kódot a VS Code-ban
+2. A FastAPI automatikusan újratöltődik (az Uvicorn újratöltési módjának köszönhetően)
+3. Teszteld a módosításokat a privát helyi porton keresztül
+4. Ha készen állsz, commitold és pushold a módosításokat
 
-> 💡 **Szakértői tipp**: Használj könyvjelzőt a Codespace backend URL-re fejlesztés közben. Mivel a Codespace nevek stabilak, az URL nem fog változni, amíg ugyanazt a Codespace-et használod.
+Ha végeztél, állítsd le a porttovábbítást a Ctrl+C billentyűkombinációval a helyi terminálban.
 
-## Frontend chat felület létrehozása: ahol az emberek találkoznak az AI-val
+## A frontend chatfelület létrehozása: ahol az emberek találkoznak az AI-jal
 
-Most megépítjük a felhasználói felületet – azt a részt, amely meghatározza, hogyan kommunikálnak az emberek az AI asszisztenseddel. Ahogy az eredeti iPhone felületének dizájnjánál, itt is arra koncentrálunk, hogy a bonyolult technológia intuitív és természetes legyen.
+Most elkészítjük a felhasználói felületet – azt a részt, amely meghatározza, hogyan lépnek kapcsolatba az emberek az AI-asszisztenseddel. Az eredeti iPhone felületének tervezéséhez hasonlóan arra összpontosítunk, hogy az összetett technológia használata intuitívnak és természetesnek érződjön.
 
-### A modern frontend architektúra megértése
+### A modern frontendarchitektúra megértése
 
-A chat felületünk egy úgynevezett „Single Page Application” vagy SPA lesz. Az öreg stílusú megközelítés helyett, ahol minden kattintás új oldalt tölt be, az appunk zökkenőmentesen és azonnal frissül:
+A chatfelületünk úgynevezett egyoldalas alkalmazás, vagyis SPA lesz. A régi módszer helyett, amelynél minden kattintás új oldalt tölt be, az alkalmazásunk gördülékenyen és azonnal frissül:
 
-**Régi weboldalak**: Olyan, mint egy fizikai könyv olvasása – teljesen új oldalra lapozol  
-**A mi chat appunk**: Olyan, mint a telefonod használata – minden folyamatosan frissül és áramlik
+**Régi weboldalak**: Mint egy nyomtatott könyv olvasása – teljesen új oldalakra lapozol
+**A chatalkalmazásunk**: Mint a telefonod használata – minden zökkenőmentesen működik és frissül
 
 ```mermaid
 graph TD
-    A[Felhasználó Üzenetet Ír] --> B[JavaScript Rögzíti a Bemenetet]
-    B --> C[Adatok Ellenőrzése és Formázása]
-    C --> D[Backend API-nak Küldés]
-    D --> E[Betöltési Állapot Megjelenítése]
-    E --> F[AI Válasz Fogadása]
-    F --> G[Chat Felület Frissítése]
-    G --> H[Kész a Következő Üzenetre]
+    A[User Types Message] --> B[JavaScript Captures Input]
+    B --> C[Validate & Format Data]
+    C --> D[Send to Backend API]
+    D --> E[Display Loading State]
+    E --> F[Receive AI Response]
+    F --> G[Update Chat Interface]
+    G --> H[Ready for Next Message]
 ```
+
 ```mermaid
 classDiagram
     class ChatApp {
@@ -1315,51 +1275,52 @@ classDiagram
         +initializeEventListeners()
         +handleSubmit(event)
         +callAPI(message)
-        +appendMessage(szöveg, szerep)
-        +escapeHtml(szöveg)
+        +appendMessage(text, role)
+        +escapeHtml(text)
         +scrollToBottom()
-        +setLoading(betöltésFolyamatban)
+        +setLoading(isLoading)
     }
     
-    ChatApp --> DOM : manipulálja
-    ChatApp --> FastAPI : kéréseket küld
+    ChatApp --> DOM : manipulates
+    ChatApp --> FastAPI : sends requests
 ```
-### A frontend fejlesztés három pillére
 
-Minden frontend alkalmazás – az egyszerű weboldalaktól a komplex appokig, mint a Discord vagy Slack – három alapvető technológián alapul. Gondolj rájuk úgy, mint a minden látott és használt dolog alapjára a weben:
+### A frontendfejlesztés három pillére
 
-**HTML (Struktúra)**: Ez az alap  
-- Meghatározza, milyen elemek vannak (gombok, szövegmezők, konténerek)  
-- Jelentést ad a tartalomnak (ez fejléc, ez űrlap stb.)  
-- Létrehozza az alapvető struktúrát, amire minden más épül  
+Minden frontendalkalmazás – az egyszerű weboldalaktól az olyan összetett alkalmazásokig, mint a Discord vagy a Slack – három alapvető technológiára épül. Gondolj rájuk úgy, mint mindannak az alapjára, amit a weben látsz és használsz:
 
-**CSS (Megjelenés)**: Ez a belsőépítész  
-- Szép megjelenést ad mindennek (színek, betűk, elrendezés)  
-- Kezeli a különböző képernyőméreteket (telefon, laptop, tablet)  
-- Létrehozza a sima animációkat és vizuális visszacsatolást  
+**HTML (Szerkezet)**: Ez az alap
+- Meghatározza, milyen elemek léteznek (gombok, szövegmezők, konténerek)
+- Jelentést ad a tartalomnak (ez egy címsor, ez egy űrlap stb.)
+- Létrehozza az alapstruktúrát, amelyre minden más épül
 
-**JavaScript (Viselkedés)**: Ez az agy  
-- Reagál, amit a felhasználók tesznek (kattintás, gépelés, görgetés)  
-- Kommunikál a backenddel és frissíti az oldalt  
-- Mindent interaktívvá és dinamikussá tesz  
+**CSS (Megjelenés)**: Ez a belsőépítészed
+- Mindent széppé tesz (színek, betűtípusok, elrendezések)
+- Kezeli a különböző képernyőméreteket (telefon, laptop vagy táblagép)
+- Gördülékeny animációkat és vizuális visszajelzéseket hoz létre
 
-**Gondolj rá, mint építészeti tervezésre:**  
-- **HTML**: A szerkezeti tervrajz (helyiségek és kapcsolatok meghatározása)  
-- **CSS**: Az esztétikai és környezeti tervezés (látvány és felhasználói élmény)  
-- **JavaScript**: A mechanikai rendszerek (funkcionalitás és interaktivitás)  
+**JavaScript (Működés)**: Ez az agy
+- Reagál a felhasználók tevékenységére (kattintás, gépelés, görgetés)
+- Kommunikál a backenddel és frissíti az oldalt
+- Mindent interaktívvá és dinamikussá tesz
 
-### Miért fontos a modern JavaScript architektúra
+**Gondolj rá úgy, mint egy épület tervezésére:**
+- **HTML**: A szerkezeti tervrajz (a terek és kapcsolatok meghatározása)
+- **CSS**: Az esztétikai és környezeti tervezés (vizuális stílus és felhasználói élmény)
+- **JavaScript**: A gépészeti rendszerek (működés és interaktivitás)
 
-A chat alkalmazásunk korszerű JavaScript mintákat használ, amiket professzionális alkalmazásokban is látni fogsz. Ezek megértése segít fejlesztőként fejlődni:
+### Miért fontos a modern JavaScript-architektúra?
 
-**Osztály alapú architektúra**: A kódot osztályokba fogjuk szervezni, ami olyan, mintha tervrajzokat készítenél az objektumokhoz  
-**Async/Await**: Modern módszer az időigényes műveletek kezelésére (pl. API hívások)  
-**Eseményvezérelt programozás**: Az app a felhasználói műveletekre (kattintás, billentyűleütés) reagál, nem pedig folyamatos ciklusban fut  
-**DOM manipuláció**: Dinamikusan frissíti az oldal tartalmát a felhasználói interakciók és API válaszok alapján
+A chatalkalmazásunk olyan modern JavaScript-mintákat használ majd, amelyekkel professzionális alkalmazásokban is találkozhatsz. Ezeknek a fogalmaknak a megértése segít a fejlesztői fejlődésedben:
 
-### Projekt struktúra kialakítása
+**Osztályalapú architektúra**: A kódot osztályokba szervezzük, ami olyan, mintha tervrajzokat készítenénk az objektumokhoz
+**Async/Await**: Időigényes műveletek kezelésének modern módja (például API-hívások)
+**Eseményvezérelt programozás**: Az alkalmazásunk a felhasználói műveletekre reagál (kattintások, billentyűlenyomások) ahelyett, hogy ciklusban futna
+**DOM-manipuláció**: A weboldal tartalmának dinamikus frissítése a felhasználói műveletek és az API-válaszok alapján
 
-Hozz létre egy frontend könyvtárat ezzel a szervezett struktúrával:
+### A projektstruktúra kialakítása
+
+Hozz létre egy frontend könyvtárat ezzel az áttekinthető struktúrával:
 
 ```text
 frontend/
@@ -1368,18 +1329,18 @@ frontend/
 └── styles.css      # Visual styling
 ```
 
-**Az architektúra megértése:**  
-- **Szétválasztja** a struktúrát (HTML), viselkedést (JavaScript) és megjelenést (CSS)  
-- **Egyszerű fájlstruktúrát tart fenn**, amely könnyen navigálható és módosítható  
-- **Követi** a webfejlesztés legjobb gyakorlatait a szervezettség és fenntarthatóság érdekében  
+**Az architektúra megértése:**
+- **Elválasztja** a szerkezetet (HTML), a működést (JavaScript) és a megjelenítést (CSS)
+- **Egyszerű** fájlszerkezetet tart fenn, amelyben könnyű tájékozódni és módosításokat végezni
+- **Követi** a webfejlesztés szervezési és karbantarthatósági bevált gyakorlatait
 
-### Az HTML alap megépítése: szemantikus struktúra az akadálymentességért
+### A HTML-alapok megteremtése: szemantikus szerkezet a hozzáférhetőségért
 
-Kezdjük az HTML struktúrával. A modern webfejlesztés hangsúlyozza a „szemantikus HTML”-t – olyan HTML elemek használatát, amelyek egyértelműen leírják a funkciójukat, nem csak a kinézetüket. Ez elérhetővé teszi az alkalmazásodat képernyőolvasók, keresőmotorok és egyéb eszközök számára.
+Kezdjük a HTML-szerkezettel. A modern webfejlesztés a „szemantikus HTML”-t helyezi előtérbe – olyan HTML-elemek használatát, amelyek egyértelműen leírják a rendeltetésüket, nem csupán a megjelenésüket. Ez hozzáférhetővé teszi az alkalmazást a képernyőolvasók, keresőmotorok és más eszközök számára.
 
-**Miért fontos a szemantikus HTML?** Képzeld el, hogy telefonon írod le a chat appodat valakinek. Azt mondanád: „Van egy fejléc a címmel, egy fő terület a beszélgetéseknek, és egy űrlap alul az üzenetek gépeléséhez.” A szemantikus HTML olyan elemeket használ, amik ezt a természetes leírást tükrözik.
+**Miért fontos a szemantikus HTML**: Képzeld el, hogy telefonon kell elmagyaráznod valakinek a csevegőalkalmazásodat. Azt mondanád: „van egy fejléc a címmel, egy fő terület, ahol megjelennek a beszélgetések, és alul egy űrlap az üzenetek beírásához.” A szemantikus HTML olyan elemeket használ, amelyek megfelelnek ennek a természetes leírásnak.
 
-Hozd létre az `index.html` fájlt ezzel a gondosan strukturált markupkal:
+Hozd létre a `index.html` fájlt ezzel az átgondoltan felépített jelöléssel:
 
 ```html
 <!DOCTYPE html>
@@ -1421,77 +1382,77 @@ Hozd létre az `index.html` fájlt ezzel a gondosan strukturált markupkal:
 </html>
 ```
 
-**Minden HTML elem jelentése és célja:**
+**Az egyes HTML-elemek és rendeltetésük megértése:**
 
-#### Dokumentum szerkezete
-- **`<!DOCTYPE html>`**: Jelzi a böngészőnek, hogy modern HTML5 dokumentum  
-- **`<html lang="en">`**: Meghatározza az oldal nyelvét képernyőolvasók és fordító eszközök számára  
-- **`<meta charset="UTF-8">`**: Biztosítja a megfelelő karakterkódolást nemzetközi szövegekhez  
-- **`<meta name="viewport"...>`**: Mobilra optimalizált nézet beállítása (nagyítás és méretezés szabályozása)  
+#### Dokumentumszerkezet
+- **`<!DOCTYPE html>`**: Jelzi a böngészőnek, hogy ez modern HTML5
+- **`<html lang="en">`**: Megadja az oldal nyelvét a képernyőolvasók és fordítóeszközök számára
+- **`<meta charset="UTF-8">`**: Biztosítja a nemzetközi szövegek megfelelő karakterkódolását
+- **`<meta name="viewport"...>`**: A nagyítás és a méretezés szabályozásával mobilra optimalizálja az oldalt
 
 #### Szemantikus elemek
-- **`<header>`**: Egyértelműen az oldal tetejét jelöli a címmel és leírással  
-- **`<main>`**: A fő tartalmi területet jelöli (ahol a beszélgetések zajlanak)  
-- **`<form>`**: Helyes szemantikai elem a felhasználói bevitelhez, támogatja a billentyűzetes navigációt  
+- **`<header>`**: Egyértelműen azonosítja a címet és leírást tartalmazó felső részt
+- **`<main>`**: Kijelöli az elsődleges tartalmi területet (ahol a beszélgetések zajlanak)
+- **`<form>`**: Szemantikailag megfelelő a felhasználói bevitelhez, és lehetővé teszi a megfelelő billentyűzetes navigációt
 
-#### Akadálymentességi funkciók
-- **`role="log"`**: Jelzi a képernyőolvasónak, hogy ez egy kronologikus üzenetnapló  
-- **`aria-live="polite"`**: Új üzeneteket jelenti be a képernyőolvasón megszakítás nélkül  
-- **`aria-label`**: Leíró címkék az űrlap vezérlőihez  
-- **`required`**: Böngésző ellenőrzi, hogy a felhasználó üzenetet adott-e meg küldés előtt  
+#### Hozzáférhetőségi funkciók
+- **`role="log"`**: Jelzi a képernyőolvasóknak, hogy ez a terület időrendi sorrendben naplózza az üzeneteket
+- **`aria-live="polite"`**: Megszakítás nélkül jelzi az új üzeneteket a képernyőolvasóknak
+- **`aria-label`**: Leíró címkéket ad az űrlap vezérlőelemeihez
+- **`required`**: A böngésző ellenőrzi, hogy a felhasználók üzenetet adtak-e meg küldés előtt
 
-#### CSS és JavaScript integráció
-- **`class` attribútumok**: Stílusolási pontokat biztosítanak a CSS-nek (pl. `chat-container`, `input-group`)  
-- **`id` attribútumok**: JavaScript képes megtalálni és manipulálni adott elemeket  
-- **Script elhelyezése**: JavaScript fájl a végén töltődik be, így először az HTML töltődik be  
+#### CSS- és JavaScript-integráció
+- **`class` attribútumok**: Stílusozási kapcsolódási pontokat biztosítanak a CSS számára (pl. `chat-container`, `input-group`)
+- **`id` attribútumok**: Lehetővé teszik a JavaScript számára bizonyos elemek megkeresését és módosítását
+- **Szkript elhelyezése**: A JavaScript-fájl a végén töltődik be, így először a HTML töltődik be
 
-**Miért működik ez a struktúra:**  
-- **Logikus folyamat**: Fejléc → Fő tartalom → Bemeneti űrlap illeszkedik a természetes olvasási sorrendhez  
-- **Billentyűzet-barát**: A felhasználók tabulátorral végigjárhatják az összes interaktív elemet  
-- **Képernyőolvasó-barát**: Egyértelmű tájékozódási pontok és leírás a látássérült felhasználók számára  
-- **Mobilra optimalizált**: A viewport meta tag támogatja a reszponzív dizájnt  
-- **Progresszív fejlesztés**: Működik akkor is, ha CSS vagy JavaScript nem töltődik be  
+**Miért működik ez a szerkezet:**
+- **Logikus folyamat**: A fejléc → fő tartalom → beviteli űrlap megfelel a természetes olvasási sorrendnek
+- **Billentyűzettel hozzáférhető**: A felhasználók a Tab billentyűvel végiglépkedhetnek az összes interaktív elemen
+- **Képernyőolvasó-barát**: Világos tájékozódási pontokat és leírásokat biztosít a látássérült felhasználók számára
+- **Mobilra optimalizált**: A viewport meta tag lehetővé teszi az adaptív kialakítást
+- **Progresszív továbbfejlesztés**: Akkor is működik, ha a CSS vagy a JavaScript betöltése sikertelen
 
-### Interaktív JavaScript hozzáadása: modern webalkalmazás logika  
+### Interaktív JavaScript hozzáadása: modern webalkalmazás-logika
 
-Most építsük meg azt a JavaScriptet, amely életre kelti a csevegőfelületünket. Modern JavaScript mintákat fogunk használni, amelyekkel a professzionális webfejlesztésben is találkozhatsz, beleértve az ES6 osztályokat, async/await-et és eseményvezérelt programozást.
+Most építsük fel azt a JavaScriptet, amely életre kelti a csevegőfelületünket. A modern JavaScript olyan mintáit fogjuk használni, amelyekkel a professzionális webfejlesztés során is találkozhatsz, többek között az ES6-os osztályokat, az async/awaitet és az eseményvezérelt programozást.
 
-#### A modern JavaScript architektúra megértése
+#### A modern JavaScript-architektúra megértése
 
-Ahelyett, hogy procedurális kódot írnánk (egy sor függvényt, amelyek sorban futnak le), egy **osztály-alapú architektúrát** hozunk létre. Gondolj úgy az osztályra, mint egy tervrajzra az objektumok létrehozásához – mint ahogy az építész tervrajzából több házat is lehet építeni.
+A procedurális kód (sorrendben lefutó függvények sorozata) írása helyett **osztályalapú architektúrát** hozunk létre. Gondolj az osztályra úgy, mint objektumok létrehozására szolgáló tervrajzra – ahogyan egy építész tervrajza alapján több ház is felépíthető.
 
 **Miért használjunk osztályokat webalkalmazásokhoz?**
-- **Szervezettség**: Minden kapcsolódó funkció együtt van csoportosítva
-- **Újrafelhasználhatóság**: Több csevegőpéldányt is létrehozhatsz ugyanazon az oldalon
-- **Karbantarthatóság**: Könnyebb hibakeresés és egyes funkciók módosítása
-- **Professzionális szabvány**: Ezt a mintát használják olyan keretrendszerekben, mint a React, Vue és Angular
+- **Szervezettség**: Az összes kapcsolódó funkcionalitás egy helyre kerül
+- **Újrafelhasználhatóság**: Ugyanazon az oldalon több csevegőpéldányt is létrehozhatsz
+- **Karbantarthatóság**: Könnyebb a hibakeresés és az egyes funkciók módosítása
+- **Professzionális szabvány**: Ezt a mintát olyan keretrendszerek használják, mint a React, a Vue és az Angular
 
-Hozd létre az `app.js` fájlt ezzel a modern, jól strukturált JavaScripttel:
+Hozd létre a `app.js` fájlt ezzel a modern, jól strukturált JavaScripttel:
 
 ```javascript
-// app.js - Modern chat alkalmazás logika
+// app.js - Modern chat application logic
 
 class ChatApp {
     constructor() {
-        // Hivatkozások lekérése a manipulálni kívánt DOM elemekre
+        // Get references to DOM elements we'll need to manipulate
         this.messages = document.getElementById("messages");
         this.form = document.getElementById("chatForm");
         this.input = document.getElementById("messageInput");
         this.sendButton = document.getElementById("sendBtn");
         
-        // Állítsd be itt a backend URL-jét
-        this.BASE_URL = "http://localhost:5000"; // Frissítsd ezt a környezetednek megfelelően
+        // Configure your backend URL here
+        this.BASE_URL = "http://localhost:5000"; // Update this for your environment
         this.API_ENDPOINT = `${this.BASE_URL}/hello`;
         
-        // Eseményfigyelők beállítása a chat alkalmazás létrehozásakor
+        // Set up event listeners when the chat app is created
         this.initializeEventListeners();
     }
     
     initializeEventListeners() {
-        // Figyelj a űrlap beküldésére (amikor a felhasználó a Küldésre kattint vagy Entert nyom)
+        // Listen for form submission (when user clicks Send or presses Enter)
         this.form.addEventListener("submit", (e) => this.handleSubmit(e));
         
-        // Figyelj az Enter gombra a beviteli mezőben is (jobb felhasználói élmény)
+        // Also listen for Enter key in the input field (better UX)
         this.input.addEventListener("keypress", (e) => {
             if (e.key === "Enter" && !e.shiftKey) {
                 e.preventDefault();
@@ -1501,31 +1462,31 @@ class ChatApp {
     }
     
     async handleSubmit(event) {
-        event.preventDefault(); // Megakadályozza, hogy az űrlap frissítse az oldalt
+        event.preventDefault(); // Prevent form from refreshing the page
         
         const messageText = this.input.value.trim();
-        if (!messageText) return; // Ne küldj üres üzeneteket
+        if (!messageText) return; // Don't send empty messages
         
-        // Nyújts visszajelzést a felhasználónak, hogy történik valami
+        // Provide user feedback that something is happening
         this.setLoading(true);
         
-        // Azonnal add hozzá a felhasználó üzenetét a csevegéshez (optimista UI)
+        // Add user message to chat immediately (optimistic UI)
         this.appendMessage(messageText, "user");
         
-        // Töröld a beviteli mezőt, hogy a felhasználó írni tudja a következő üzenetet
+        // Clear input field so user can type next message
         this.input.value = '';
         
         try {
-            // Hívd meg az AI API-t és várd meg a választ
+            // Call the AI API and wait for response
             const reply = await this.callAPI(messageText);
             
-            // Add hozzá az AI válaszát a csevegéshez
+            // Add AI response to chat
             this.appendMessage(reply, "assistant");
         } catch (error) {
             console.error('API Error:', error);
             this.appendMessage("Sorry, I'm having trouble connecting right now. Please try again.", "error");
         } finally {
-            // Engedélyezd újra a felületet siker vagy hiba esetén is
+            // Re-enable the interface regardless of success or failure
             this.setLoading(false);
         }
     }
@@ -1578,38 +1539,38 @@ class ChatApp {
     }
 }
 
-// Inicializáld a chat alkalmazást az oldal betöltődésekor
+// Initialize the chat application when the page loads
 document.addEventListener("DOMContentLoaded", () => {
     new ChatApp();
 });
 ```
 
-#### Minden egyes JavaScript koncepció megértése
+#### Az egyes JavaScript-fogalmak megértése
 
-**ES6 osztályszerkezet**:
+**ES6-os osztályszerkezet**:
 ```javascript
 class ChatApp {
     constructor() {
-        // Ez fut, amikor létrehozol egy új ChatApp példányt
-        // Olyan, mint a "beállítás" funkció a csevegésedhez
+        // This runs when you create a new ChatApp instance
+        // It's like the "setup" function for your chat
     }
     
     methodName() {
-        // A metódusok osztályhoz tartozó függvények
-        // Hozzáférhetnek az osztály tulajdonságaihoz a "this" használatával
+        // Methods are functions that belong to the class
+        // They can access class properties using "this"
     }
 }
 ```
 
-**Async/Await minta**:
+**Async/await-minta**:
 ```javascript
-// Régi mód (callback pokol):
+// Old way (callback hell):
 fetch(url)
   .then(response => response.json())
   .then(data => console.log(data))
   .catch(error => console.error(error));
 
-// Modern mód (async/await):
+// Modern way (async/await):
 try {
     const response = await fetch(url);
     const data = await response.json();
@@ -1620,40 +1581,40 @@ try {
 ```
 
 **Eseményvezérelt programozás**:
-Ahelyett, hogy folyamatosan ellenőriznénk, történt-e valami, "hallgatunk" az eseményekre:
+Ahelyett, hogy folyamatosan ellenőriznénk, történt-e valami, „figyelünk” az eseményekre:
 ```javascript
-// Amikor az űrlapot elküldik, futtassa a handleSubmit-et
+// When form is submitted, run handleSubmit
 this.form.addEventListener("submit", (e) => this.handleSubmit(e));
 
-// Amikor az Enter billentyűt lenyomják, szintén futtassa a handleSubmit-et
+// When Enter key is pressed, also run handleSubmit
 this.input.addEventListener("keypress", (e) => { /* ... */ });
 ```
 
-**DOM manipuláció**:
+**DOM-manipuláció**:
 ```javascript
-// Új elemek létrehozása
+// Create new elements
 const messageElement = document.createElement("div");
 
-// Tulajdonságaik módosítása
+// Modify their properties
 messageElement.className = "message user";
 messageElement.innerHTML = "Hello world!";
 
-// Hozzáadás az oldalhoz
+// Add to the page
 this.messages.appendChild(messageElement);
 ```
 
-#### Biztonság és legjobb gyakorlatok
+#### Biztonság és bevált gyakorlatok
 
-**XSS megelőzés**:
+**XSS-megelőzés**:
 ```javascript
 escapeHtml(text) {
     const div = document.createElement('div');
-    div.textContent = text;  // Ez automatikusan kimenti az HTML-t
+    div.textContent = text;  // This automatically escapes HTML
     return div.innerHTML;
 }
 ```
 
-**Miért fontos ez**: Ha a felhasználó beírja, hogy `<script>alert('hack')</script>`, ez a függvény biztosítja, hogy szövegként jelenjen meg, ne futtasson kódot.
+**Miért fontos ez**: Ha egy felhasználó beírja ezt: `<script>alert('hack')</script>`, ez a függvény biztosítja, hogy kódként való végrehajtás helyett szövegként jelenjen meg.
 
 **Hibakezelés**:
 ```javascript
@@ -1661,46 +1622,46 @@ try {
     const reply = await this.callAPI(messageText);
     this.appendMessage(reply, "assistant");
 } catch (error) {
-    // Barátságos hibát jelenítsen meg ahelyett, hogy összeomlana az alkalmazás
+    // Show user-friendly error instead of breaking the app
     this.appendMessage("Sorry, I'm having trouble...", "error");
 }
 ```
 
-**Felhasználói élmény szempontok**:
-- **Optimista UI**: Azonnal hozzáadja a felhasználó üzenetét, nem vár a szerver válaszára
-- **Betöltési állapotok**: Letiltja a gombokat és megjeleníti a "Küldés..." állapotot várakozás közben
-- **Automatikus görgetés**: Az új üzenetek mindig láthatóak maradnak
-- **Bemenet validáció**: Nem küld üres üzeneteket
-- **Billentyűparancsok**: Az Enter gomb küld üzenetet (mint a valódi csetalkalmazásokban)
+**Felhasználói élménnyel kapcsolatos szempontok**:
+- **Optimista felület**: Azonnal add hozzá a felhasználó üzenetét, ne várj a szerver válaszára
+- **Betöltési állapotok**: Tiltsd le a gombokat, és várakozás közben jelenítsd meg a „Küldés...” feliratot
+- **Automatikus görgetés**: Tartsd láthatóan a legújabb üzeneteket
+- **Bemenet ellenőrzése**: Ne küldj üres üzeneteket
+- **Billentyűparancsok**: Az Enter billentyű elküldi az üzeneteket (mint a valódi csevegőalkalmazásokban)
 
-#### Az alkalmazás folyamata
+#### Az alkalmazás működésének megértése
 
-1. **Az oldal betöltődik** → `DOMContentLoaded` esemény lefut → `new ChatApp()` példány jön létre
-2. **A konstruktor fut** → Betölti a DOM elem hivatkozásokat → Beállítja az eseménykezelőket
-3. **A felhasználó gépel** → Entert nyom vagy a Küldés gombra kattint → lefut a `handleSubmit`
-4. **A `handleSubmit`** → Ellenőrzi a bemenetet → Megjeleníti a betöltő állapotot → Meghívja az API-t
-5. **Az API válaszol** → Hozzáadja az AI üzenetet a csethez → Újra engedélyezi a felületet
+1. **Az oldal betöltődik** → Lefut a `DOMContentLoaded` esemény → Létrejön a `new ChatApp()`
+2. **Lefut a konstruktor** → Lekéri a DOM-elemek hivatkozásait → Beállítja az eseményfigyelőket
+3. **A felhasználó beírja az üzenetet** → Megnyomja az Enter billentyűt vagy a Küldés gombra kattint → Lefut a `handleSubmit`
+4. **handleSubmit** → Ellenőrzi a bemenetet → Megjeleníti a betöltési állapotot → Meghívja az API-t
+5. **Az API válaszol** → Hozzáadja az AI üzenetét a csevegéshez → Újra engedélyezi a felületet
 6. **Készen áll a következő üzenetre** → A felhasználó folytathatja a csevegést
 
-Ez az architektúra skálázható – könnyedén hozzáadhatsz funkciókat, mint üzenet szerkesztés, fájl feltöltés vagy több beszélgetési szál anélkül, hogy az egész szerkezetet újra kellene írni.
+Ez az architektúra jól skálázható – könnyedén hozzáadhatsz olyan funkciókat, mint az üzenetszerkesztés, a fájlfeltöltés vagy a többszálú beszélgetések, anélkül, hogy újra kellene írnod az alapszerkezetet.
 
-### 🎯 Pedagógiai ellenőrzőpont: Modern frontend architektúra
+### 🎯 Pedagógiai ellenőrzőpont: modern frontend-architektúra
 
-**Architektúra megértése**: Teljes, egyoldalas alkalmazást valósítottál meg modern JavaScript mintákkal. Ez a professzionális frontend fejlesztés szintjét képviseli.
+**Az architektúra megértése**: Modern JavaScript-minták használatával egy teljes, egyoldalas alkalmazást valósítottál meg. Ez professzionális szintű frontend-fejlesztést jelent.
 
-**Mesteri fogalmak**:
-- **ES6 osztály architektúra**: Szervezett, karbantartható kódszerkezet
-- **Async/Await minták**: Modern aszinkron programozás
-- **Eseményvezérelt programozás**: Reaktív felhasználói felület tervezés
-- **Biztonsági legjobb gyakorlatok**: XSS megelőzés és bemenet validáció
+**Elsajátított kulcsfogalmak**:
+- **ES6-os osztályarchitektúra**: Szervezett, karbantartható kódszerkezet
+- **Async/await-minták**: Modern aszinkron programozás
+- **Eseményvezérelt programozás**: Reszponzív felhasználói felület tervezése
+- **Biztonsági bevált gyakorlatok**: XSS-megelőzés és bemenetellenőrzés
 
-**Iparági kapcsolat**: Az elsajátított minták (osztály alapú architektúra, aszinkron műveletek, DOM manipuláció) a modern keretrendszerek, mint a React, Vue és Angular alapjai. Ugyanazzal a gondolkodásmóddal építesz, mint amit a termelési alkalmazásokban használnak.
+**Kapcsolódás az iparághoz**: Az elsajátított minták (osztályalapú architektúra, aszinkron műveletek, DOM-manipuláció) olyan modern keretrendszerek alapját képezik, mint a React, a Vue és az Angular. Ugyanazzal az architekturális szemlélettel fejlesztesz, amelyet éles alkalmazásokban is használnak.
 
-**Reflektáló kérdés**: Hogyan bővítenéd ezt a csevegőalkalmazást több beszélgetés vagy felhasználói hitelesítés kezelésére? Gondold át az architektúrális módosításokat és az osztálystruktúra fejlődését.
+**Gondolatébresztő kérdés**: Hogyan bővítenéd ezt a csevegőalkalmazást több beszélgetés vagy felhasználói hitelesítés kezelésével? Gondold át, milyen architekturális változtatásokra lenne szükség, és hogyan fejlődne az osztályszerkezet.
 
 ### A csevegőfelület stílusozása
 
-Most hozzunk létre egy modern, látványos csevegőfelületet CSS segítségével. A jó stílus professzionális érzetet kölcsönöz az alkalmazásnak, és javítja a felhasználói élményt. Modern CSS funkciókat fogunk alkalmazni, mint a Flexbox, CSS Grid és egyedi tulajdonságok egy reszponzív, akadálymentes dizájnért.
+Most készítsünk CSS-sel egy modern, látványos csevegőfelületet. A jó stílus professzionális megjelenést kölcsönöz az alkalmazásnak, és javítja az általános felhasználói élményt. Modern CSS-funkciókat, például Flexboxot, CSS Gridet és egyéni tulajdonságokat fogunk használni egy reszponzív, hozzáférhető kialakításhoz.
 
 Hozd létre a `styles.css` fájlt ezekkel az átfogó stílusokkal:
 
@@ -1961,166 +1922,164 @@ body {
 }
 ```
 
-**A CSS architektúra megértése:**
-- **Használ** CSS egyéni tulajdonságokat (változókat) az egységes téma és könnyű karbantartás érdekében
-- **Alkalmaz** Flexbox elrendezést a reszponzív dizájn és megfelelő igazítás érdekében
-- **Tartalmaz** sima animációkat az üzenetek megjelenítéséhez anélkül, hogy zavaró lenne
-- **Biztosít** vizuális megkülönböztetést a felhasználói üzenetek, AI válaszok és hibaállapotok között
-- **Támogat** reszponzív kialakítást asztali és mobil eszközökön egyaránt
-- **Figyelembe vesz** akadálymentességi szempontokat, mint a mozgáscsökkentés preferencia és megfelelő kontrasztarányok
-- **Kínál** sötét mód támogatást a felhasználó rendszerbeállításai alapján
+**A CSS-architektúra megértése:**
+- **Egyéni** CSS-tulajdonságokat (változókat) használ az egységes témázás és az egyszerű karbantartás érdekében
+- **Flexbox-elrendezést** alkalmaz a reszponzív kialakítás és a megfelelő igazítás érdekében
+- **Finom animációkat** tartalmaz az üzenetek megjelenítéséhez, amelyek nem vonják el a figyelmet
+- **Vizuálisan megkülönbözteti** a felhasználói üzeneteket, az AI-válaszokat és a hibaállapotokat
+- **Támogatja** az asztali és mobileszközökön egyaránt működő reszponzív kialakítást
+- **Figyelembe veszi** a hozzáférhetőséget a csökkentett mozgásra vonatkozó beállításokkal és a megfelelő kontrasztaránnyal
+- **Támogatja** a sötét módot a felhasználó rendszerbeállításai alapján
 
-### Háttér URL konfigurálása
+### A háttérszolgáltatás URL-címének beállítása
 
-Az utolsó lépés a `BASE_URL` frissítése a JavaScriptben, hogy megfeleljen a háttérszervered URL-jének:
+Ha az osztályalapú útmutatót követed, állítsd be a háttérszolgáltatás címét a konstruktorban:
 
 ```javascript
-// Helyi fejlesztéshez
 this.BASE_URL = "http://localhost:5000";
-
-// GitHub Codespaces-hez (cseréld le a tényleges URL-edre)
-this.BASE_URL = "https://your-codespace-name-5000.app.github.dev";
 ```
 
-**Hogyan határozd meg a háttér URL-jét:**
-- **Lokális fejlesztés**: Használd a `http://localhost:5000` címet, ha a frontend és a backend is helyben fut
-- **Codespaces**: A Portok fülön keresd meg a háttér URL-jét, miután a 5000-es portot nyilvánossá tetted
-- **Éles üzem**: Cseréld le a tényleges domain nevedre, amikor hosztolási szolgáltatáshoz telepítesz
+**A háttérszolgáltatás URL-címének meghatározása:**
+- **Helyi fejlesztés**: Használd a `http://localhost:5000` értéket, ha az előtér és a háttér is helyben fut
+- **Codespaces**: A fenti privát porttovábbítás ugyanazt a címet használja. A [mellékelt frontend](../../../9-chat-project/solution/frontend/app.js) osztálytulajdonság helyett `const BASE_URL` értéket használ; az alapértelmezett beállítása már megfelelő.
+- **Éles környezet**: Tárhelyszolgáltatásra történő telepítéskor cseréld le a tényleges domainedre
 
-> 💡 **Tesztelési tipp**: Közvetlenül is tesztelheted a backendet, ha meglátogatod a gyökér URL-t a böngésződben. Látnod kell a FastAPI szerver üdvözlő üzenetét.
+> 💡 **Tesztelési tipp**: A háttérszolgáltatást közvetlenül is tesztelheted, ha felkeresed a gyökér-URL-címet a böngésződben. A FastAPI-szervered üdvözlőüzenetét kell látnod.
 
 
 
-## Tesztelés és telepítés
+## Tesztelés és üzembe helyezés
 
-Most, hogy megvannak a frontend és backend komponensek, teszteljük, hogy minden együtt működik-e, és fedezzük fel a telepítési lehetőségeket, hogy megoszthasd a csevegő asszisztenst másokkal.
+Most, hogy elkészítetted az előtér- és a háttérkomponenst is, teszteljük, hogy minden együttműködik-e, és nézzük meg, milyen üzembe helyezési lehetőségekkel oszthatod meg a csevegőasszisztenst másokkal.
 
-### Lokális tesztelési munkafolyamat
+### Helyi tesztelési munkafolyamat
 
-Kövesd az alábbi lépéseket, hogy teszteld a teljes alkalmazásod:
+A teljes alkalmazás teszteléséhez kövesd ezeket a lépéseket:
 
 ```mermaid
 graph TD
-    A[Backend szerver indítása] --> B[Környezeti változók beállítása]
-    B --> C[API végpontok tesztelése]
-    C --> D[Frontend megnyitása a böngészőben]
-    D --> E[Chat funkció tesztelése]
-    E --> F[Hibák hibakeresése]
+    A[Start Backend Server] --> B[Configure Environment Variables]
+    B --> C[Test API Endpoints]
+    C --> D[Open Frontend in Browser]
+    D --> E[Test Chat Functionality]
+    E --> F[Debug Any Issues]
 ```
-**Lépésről lépésre tesztelési folyamat:**
 
-1. **Indítsd el a háttér szervered**:
+**Tesztelés lépésről lépésre:**
+
+1. **Indítsd el a háttérszervert**:
    ```bash
-   cd backend
-   source venv/bin/activate  # vagy venv\Scripts\activate Windows rendszeren
+   cd 9-chat-project/solution/backend/python
+   source venv/bin/activate  # or venv\Scripts\activate on Windows
    python api.py
    ```
 
-2. **Ellenőrizd az API működését**:
+2. **Ellenőrizd, hogy működik-e az API**:
    - Nyisd meg a `http://localhost:5000` címet a böngésződben
-   - Látni fogod az üdvözlő üzenetet a FastAPI szerveredtől
+   - A FastAPI-szervered üdvözlőüzenetét kell látnod
 
-3. **Nyisd meg a frontendet**:
-   - Navigálj a frontend könyvtáradba
-   - Nyisd meg az `index.html` fájlt a böngészőben
-   - Vagy használd a VS Code Live Server kiterjesztését jobb fejlesztési élményért
+3. **Nyisd meg az előtéralkalmazást**:
+   - Navigálj az előtéralkalmazás könyvtárába
+   - Nyisd meg a `index.html` fájlt a webböngésződben
+   - Vagy használd a VS Code Live Server bővítményét a kényelmesebb fejlesztési élményért
 
-4. **Teszteld a csevegő funkciót**:
+4. **Teszteld a csevegési funkciót**:
    - Írj be egy üzenetet a beviteli mezőbe
-   - Kattints a "Küldés" gombra vagy nyomj Entert
-   - Ellenőrizd, hogy az AI megfelelő választ ad-e
-   - Nézd meg a böngésző konzolját esetleges JavaScript hibákért
+   - Kattints a „Küldés” gombra, vagy nyomd meg az Enter billentyűt
+   - Ellenőrizd, hogy az AI megfelelően válaszol-e
+   - Nézd meg a böngésző konzolját, hogy vannak-e JavaScript-hibák
 
 ### Gyakori problémák elhárítása
 
 | Probléma | Tünetek | Megoldás |
 |---------|----------|----------|
-| **CORS hiba** | A frontend nem éri el a backendet | Ellenőrizd, hogy a FastAPI CORSMiddleware megfelelően van-e beállítva |
-| **API kulcs hiba** | 401 Jogosulatlan válaszok | Ellenőrizd a `GITHUB_TOKEN` környezeti változót |
-| **Kapcsolat elutasítva** | Hálózati hibák a frontenden | Ellenőrizd a backend URL-t és hogy a Flask szerver fut-e |
-| **Nincs AI válasz** | Üres vagy hibás válaszok | Ellenőrizd a backend naplókat API kvóta vagy hitelesítési problémák miatt |
+| **CORS-hiba** | Az előtér nem éri el a háttérszolgáltatást | Győződj meg róla, hogy a FastAPI CORSMiddleware megfelelően van beállítva |
+| **API-kulcshiba** | 401-es jogosulatlan választ ad | Ellenőrizd a `LLM_API_KEY` környezeti változót |
+| **A kapcsolat visszautasítva** | Hálózati hibák az előtérben | Ellenőrizd a háttérszolgáltatás URL-címét, és hogy fut-e a FastAPI-szerver |
+| **Nincs AI-válasz** | Üres vagy hibás válaszok | Ellenőrizd a háttérszolgáltatás naplóit az API-kvótával vagy a hitelesítéssel kapcsolatos problémákért |
 
-**Általános hibakeresési lépések:**
-- **Nézd meg** a böngésző fejlesztői eszközök Konzol fülét JavaScript hibákért
-- **Ellenőrizd** a Hálózat fület, hogy sikeres API kérések és válaszok látszanak-e
-- **Vizsgáld át** a backend terminál kimenetét Python hibák vagy API problémák miatt
-- **Győződj meg arról**, hogy a környezeti változók megfelelően betöltődtek és elérhetők
+**Gyakori hibakeresési lépések:**
+- **Ellenőrizd** a böngésző fejlesztői eszközeinek konzolját JavaScript-hibák után kutatva
+- **Győződj meg róla**, hogy a Hálózat lap sikeres API-kéréseket és -válaszokat mutat
+- **Ellenőrizd** a háttérszolgáltatás termináljának kimenetét Python-hibák és API-problémák után kutatva
+- **Győződj meg róla**, hogy a környezeti változók megfelelően betöltődnek és elérhetők
 
-## 📈 Az AI alkalmazásfejlesztési tudásod idővonala
+## 📈 Az AI-alkalmazás-fejlesztési készségeid fejlődése
 
 ```mermaid
 timeline
-    title Teljes AI Alkalmazásfejlesztési Út
+    title Complete AI Application Development Journey
     
-    section AI Alapok
-        Generatív AI Megértése
-            : Mintafelismerési fogalmak elsajátítása
-            : AI paramétervezérlés mesterfokon
-            : Prompt tervezési technikák elsajátítása
+    section AI Foundations
+        Understanding Generative AI
+            : Grasp pattern recognition concepts
+            : Master AI parameter control
+            : Learn prompt engineering techniques
         
-        GitHub Modellek Integrációja
-            : AI szolgáltatás platformok navigálása
-            : Biztonságos hitelesítés kezelése
-            : Modell paraméterek optimalizálása
+        AI Provider Integration
+            : Navigate AI service platforms
+            : Handle authentication securely
+            : Optimize model parameters
     
-    section Backend Fejlesztés
-        Python API Architektúra
-            : FastAPI alkalmazások építése
-            : Aszinkron műveletek megvalósítása
-            : Biztonságos végpontok létrehozása
+    section Backend Development
+        Python API Architecture
+            : Build FastAPI applications
+            : Implement async operations
+            : Create secure endpoints
         
-        AI Szolgáltatás Integráció
-            : Külső AI API-khoz kapcsolódás
-            : Sebességkorlátozás kezelése
-            : Hibahatárok megvalósítása
+        AI Service Integration
+            : Connect to external AI APIs
+            : Handle rate limiting
+            : Implement error boundaries
     
-    section Frontend Mesterség
-        Modern JavaScript Minták
-            : ES6 osztályarchitektúra mesterfok
-            : Aszinkron/await folyamatok megvalósítása
-            : Reszponzív felületek létrehozása
+    section Frontend Mastery
+        Modern JavaScript Patterns
+            : Master ES6 class architecture
+            : Implement async/await flows
+            : Build responsive interfaces
         
-        Valós idejű Felhasználói Élmény
-            : Dinamikus csevegőfelületek készítése
-            : Betöltési állapotok kezelése
-            : Felhasználói interakciók optimalizálása
+        Real-time User Experience
+            : Create dynamic chat interfaces
+            : Handle loading states
+            : Optimize user interactions
     
-    section Produkcióra Kész
-        Biztonság & Teljesítmény
-            : Biztonságos tokenkezelés megvalósítása
-            : XSS sebezhetőségek megelőzése
-            : API teljesítmény optimalizálása
+    section Production Readiness
+        Security & Performance
+            : Implement secure token management
+            : Prevent XSS vulnerabilities
+            : Optimize API performance
         
-        Professzionális Telepítés
-            : Skálázható architektúrák építése
-            : Fenntartható kód létrehozása
-            : Fejlesztési folyamatok dokumentálása
+        Professional Deployment
+            : Build scalable architectures
+            : Create maintainable code
+            : Document development processes
 ```
-**🎓 Diploma mérföldkő**: Sikeresen építettél egy teljes AI-meghajtású alkalmazást a modern technológiákat és architektúrális mintákat felhasználva, amelyek az élvonalbeli AI asszisztenseket működtetik. Ezek a készségek a hagyományos webfejlesztés és a korszerű AI integráció metszéspontját képviselik.
+
+**🎓 Végzési mérföldkő**: Sikeresen felépítettél egy teljes, AI-alapú alkalmazást, ugyanazokkal a technológiákkal és architekturális mintákkal, amelyek a modern AI-asszisztenseket működtetik. Ezek a készségek a hagyományos webfejlesztés és a legkorszerűbb AI-integráció metszetét képviselik.
 
 **🔄 Következő szintű képességek**:
-- Készen állsz haladó AI keretrendszerek felfedezésére (LangChain, LangGraph)
-- Fel vagy készülve többmodalitású AI alkalmazások építésére (szöveg, kép, hang)
-- Fel vagy szerelve vektoradatbázisok és visszakereső rendszerek megvalósítására
-- Alapot adtál gépi tanulás és AI modell finomhangolás számára
+- Készen állsz a fejlett AI-keretrendszerek (LangChain, LangGraph) felfedezésére
+- Felkészültél a multimodális AI-alkalmazások (szöveg, kép, hang) fejlesztésére
+- Felkészültél vektoradatbázisok és információ-visszakereső rendszerek megvalósítására
+- Megteremtetted a gépi tanulás és az AI-modellek finomhangolásának alapjait
 
-## GitHub Copilot Agent kihívás 🚀
+## GitHub Copilot Agent-kihívás 🚀
 
-Használd az Agent módot a következő kihívás teljesítéséhez:
+A következő kihívás teljesítéséhez használd az Agent módot:
 
-**Leírás:** Fejleszd tovább a csevegő asszisztenst úgy, hogy beszélgetési előzményeket és üzenettárolást adj hozzá. Ez a kihívás segít megérteni, hogyan kezeljük az állapotot csevegőalkalmazásokban, és hogyan implementáljunk adatmentést jobb felhasználói élményért.
+**Leírás:** Bővítsd a csevegőasszisztenst a beszélgetési előzmények és az üzenetek megőrzésének hozzáadásával. Ez a kihívás segít megérteni, hogyan kell kezelni az állapotot a csevegőalkalmazásokban, és hogyan lehet adattárolást megvalósítani a jobb felhasználói élmény érdekében.
 
-**Feladat:** Módosítsd a csevegőalkalmazást úgy, hogy tartalmazzon beszélgetés előzményeket, amelyek megmaradnak a munkamenetek között. Adj funkciót az üzenetek helyi tárolásba mentésére, a beszélgetési előzmények megjelenítésére az oldal betöltésekor, és egy "Előzmények törlése" gombot is. Valamint valósíts meg gépelés-jelzőket és üzenet időbélyegeket, hogy a csevegés élménye valósághűbb legyen.
+**Utasítás:** Módosítsd a csevegőalkalmazást úgy, hogy a munkamenetek között is megőrződő beszélgetési előzményeket tartalmazzon. Adj hozzá funkciót a csevegőüzenetek helyi tárhelyre mentéséhez, a beszélgetési előzmények oldalbetöltéskori megjelenítéséhez, valamint egy „Előzmények törlése” gombot. Valósíts meg gépelésjelzőket és időbélyegeket is, hogy élethűbb legyen a csevegési élmény.
 
-További információért a [agent mód-ról](https://code.visualstudio.com/blogs/2025/02/24/introducing-copilot-agent-mode) kattints ide.
+Itt tudhatsz meg többet az [ügynökmódról](https://code.visualstudio.com/blogs/2025/02/24/introducing-copilot-agent-mode).
 
-## Feladat: Építsd meg a saját személyes AI asszisztensedet
+## Feladat: Építsd meg a személyes AI-asszisztensedet
 
-Most saját AI asszisztensedet valósítod meg. Nem csupán a bemutató kódját ismétled meg, hanem lehetőség nyílik arra, hogy alkalmazd a koncepciókat és valami saját érdeklődési körödnek és használati eseteidnek megfelelőt hozz létre.
+Most elkészíted a saját AI-asszisztensedet. Ahelyett, hogy egyszerűen lemásolnád az útmutató kódját, most alkalmazhatod a tanultakat, miközben saját érdeklődésedet és felhasználási eseteidet tükröző megoldást építesz.
 
-### Projekt követelmények
+### Projektkövetelmények
 
-Állítsd be a projekted egy tiszta, rendezett struktúrával:
+Hozzuk létre a projektedet tiszta, rendezett szerkezettel:
 
 ```text
 my-ai-assistant/
@@ -2138,238 +2097,242 @@ my-ai-assistant/
 
 ### Alapvető megvalósítási feladatok
 
-**Backend fejlesztés:**
-- **Vedd át** a FastAPI kódunkat és tedd egyedivé
-- **Alkoss** egy egyedi AI személyiséget – talán egy segítőkész főzési segédet, kreatív írási partnert vagy tanulótársat?
-- **Adj hozzá** megbízható hibakezelést, hogy az app ne omoljon össze hiba esetén
-- **Írj** tiszta dokumentációt bárki számára, aki érteni szeretné az API működését
+**Háttérfejlesztés:**
+- **Vedd** a FastAPI-kódunkat, és alakítsd a saját igényeidhez
+- **Hozz létre** egyedi AI-személyiséget – például egy segítőkész főzőasszisztenst, egy kreatív írópartnert vagy egy tanulótársat
+- **Adj hozzá** megbízható hibakezelést, hogy az alkalmazás ne omoljon össze, ha valami hiba történik
+- **Írj** egyértelmű dokumentációt mindenkinek, aki meg szeretné érteni az API működését
 
-**Frontend fejlesztés:**
-- **Építs** egy intuitív és barátságos csevegőfelületet
-- **Írj** tiszta, modern JavaScriptet, amit büszkén mutathatsz más fejlesztőknek
-- **Tervezd meg** a stílust egyedi módon, amely tükrözi az AI személyiségét – vidám és színes? Tiszta és minimalista? Teljesen rád van bízva!
-- **Győződj meg arról**, hogy telefonon és számítógépen is jól működik
+**Frontendfejlesztés:**
+- **Építs** intuitív és barátságos csevegőfelületet
+- **Írj** letisztult, modern JavaScriptet, amelyet büszkén mutatnál meg más fejlesztőknek
+- **Tervezd meg** az AI-személyiségedet tükröző egyéni stílust – vidám és színes? Letisztult és minimalista? Teljesen rajtad múlik!
+- **Gondoskodj róla**, hogy telefonon és számítógépen is jól működjön
 
 **Személyre szabási követelmények:**
-- **Válassz** egy egyedi nevet és személyiséget az AI asszisztensednek – talán olyat, ami tükrözi az érdeklődési köreidet vagy azokat a problémákat, amiket meg akarsz oldani
-- **Személyre szabjad** a vizuális dizájnt az asszisztensed hangulatának megfelelően
-- **Írj** egy vonzó üdvözlő üzenetet, ami arra ösztönöz, hogy elkezdjenek csevegni veled
-- **Teszteld** az asszisztenst különféle kérdésekkel, hogy lásd, hogyan válaszol
+- **Válassz** egyedi nevet és személyiséget az AI-asszisztensednek – olyat, amely tükrözi az érdeklődésedet vagy a megoldani kívánt problémákat
+- **Szabd testre** a vizuális megjelenést úgy, hogy illeszkedjen az asszisztensed hangulatához
+- **Írj** meggyőző üdvözlőüzenetet, amely arra ösztönzi az embereket, hogy csevegni kezdjenek
+- **Teszteld** az asszisztensedet különböző típusú kérdésekkel, hogy lásd, hogyan válaszol
 
-### Fejlesztési ötletek (opcionális)
+### Továbbfejlesztési ötletek (nem kötelező)
 
-Szeretnéd továbbvinni a projektedet? Íme néhány szórakoztató ötlet a bővítéshez:
+Szeretnéd magasabb szintre emelni a projektedet? Íme néhány izgalmas ötlet, amelyet kipróbálhatsz:
 
-| Funkció | Leírás | Gyakorolt készségek |
+| Funkció | Leírás | Gyakorolható készségek |
 |---------|-------------|------------------------|
-| **Üzenet előzmények** | Megőrzi a beszélgetéseket oldalfrissítés után is | localStorage használat, JSON kezelés |
-| **Gépelési jelzők** | Megjeleníti, hogy „AI gépel...” várakozás alatt | CSS animációk, async programozás |
-| **Üzenet időbélyegek** | Megmutatja, mikor küldték az egyes üzeneteket | Dátum/idő formázás, UX tervezés |
-| **Csevegés exportálás** | A felhasználók letölthetik a beszélgetést | Fájlfeldolgozás, adat exportálás |
-| **Téma váltás** | Világos/sötét mód kapcsoló | CSS változók, felhasználói preferenciák |
-| **Hangalapú beviteli lehetőség** | Beszéd-szöveg funkció hozzáadása | Web API-k, akadálymentesség |
+| **Üzenetelőzmények** | A beszélgetések megőrzése az oldal frissítése után is | localStorage használata, JSON-kezelés |
+| **Gépelésjelzők** | Az „AI éppen gépel...” felirat megjelenítése a válaszra várakozás közben | CSS-animációk, aszinkron programozás |
+| **Üzenetek időbélyegei** | Annak megjelenítése, hogy mikor küldték az egyes üzeneteket | Dátum- és időformázás, UX-tervezés |
+| **Csevegés exportálása** | Lehetővé tenni a felhasználóknak a beszélgetés letöltését | Fájlkezelés, adatexportálás |
+| **Témaváltás** | Világos/sötét mód kapcsolója | CSS-változók, felhasználói beállítások |
+| **Hangbevitel** | Beszéd-szöveggé alakító funkció hozzáadása | Webes API-k, hozzáférhetőség |
 
 ### Tesztelés és dokumentáció
 
 **Minőségbiztosítás:**
-- **Teszteld** az alkalmazást különféle bemenetekkel és szélsőséges esetekkel
-- **Ellenőrizd** a reszponzív dizájn működését különböző képernyőméreteken
-- **Vizsgáld meg** az akadálymentességet billentyűzettel és képernyőolvasóval
-- **Validáld** az HTML és CSS szabványkövetésének megfelelését
+- **Teszteld** az alkalmazásodat különféle bemeneti típusokkal és szélső esetekkel
+- **Ellenőrizd**, hogy a reszponzív elrendezés különböző képernyőméreteken is működik
+- **Vizsgáld meg** a hozzáférhetőséget billentyűzetes navigációval és képernyőolvasókkal
+- **Ellenőrizd**, hogy a HTML és a CSS megfelel-e a szabványoknak
 
-**Dokumentáció követelmények:**
-- **Írj** README.md-et, amely elmagyarázza a projektedet és hogy hogyan kell futtatni
-- **Tartsd benne** a csevegőfelületed képernyőképeit működés közben
-- **Dokumentáld** bármilyen egyedi funkciót vagy személyre szabást, amit hozzáadtál
-- **Adj meg** világos telepítési útmutatót más fejlesztők számára
+**Dokumentációs követelmények:**
+- **Írj** egy README.md fájlt, amely bemutatja a projektedet és leírja az indítását
+- **Mellékelj** képernyőképeket a működő csevegőfelületedről
+- **Dokumentáld** az általad hozzáadott egyedi funkciókat vagy testreszabásokat
+- **Adj meg** világos beállítási útmutatót más fejlesztők számára
 
-### Beküldési irányelvek
+### Beadási útmutató
 
-**Projekt leadandók:**
-1. Teljes projekt könyvtár az összes forráskóddal
-2. README.md a projekt leírásával és telepítési útmutatóval
-3. Képernyőképek, amelyek bemutatják a csevegő asszisztenst működés közben
-4. Rövid reflexió arról, mit tanultál és milyen kihívásokkal szembesültél
+**A projekt leadandó elemei:**
+1. Teljes projektmappa az összes forráskóddal
+2. README.md fájl a projekt leírásával és a beállítási útmutatóval
+3. Képernyőképek, amelyek bemutatják működés közben a csevegőasszisztenst
+4. Rövid összefoglaló arról, hogy mit tanultál és milyen kihívásokkal szembesültél
 
 **Értékelési szempontok:**
-- **Funkcionalitás**: Működik-e a csevegő asszisztens a vártak szerint?
-- **Kódminőség**: Jól szervezett, kommentált és karbantartható-e a kód?
-- **Dizájn**: Vonzó és felhasználóbarát a felület?
-- **Kreativitás**: Mennyire egyedi és személyre szabott a megvalósítás?
-- **Dokumentáció**: Világosak és teljesek a telepítési instrukciók?
+- **Funkcionalitás**: A csevegőasszisztens az elvárásoknak megfelelően működik?
+- **Kódminőség**: A kód jól szervezett, kommentelt és karbantartható?
+- **Dizájn**: A felület látványos és felhasználóbarát?
+- **Kreativitás**: Mennyire egyedi és személyre szabott a megvalósításod?
+- **Dokumentáció**: Világos és teljes a beállítási útmutató?
 
-> 💡 **Siker tipp**: Kezdd az alapkövetelményekkel, majd adj hozzá fejlesztéseket, amikor minden működik. Először egy kifinomult magélményt hozz létre, aztán jöhetnek a haladó funkciók.
+> 💡 **Sikeres tipp**: Először az alapvető követelményekkel foglalkozz, majd adj hozzá fejlesztéseket, ha már minden működik. A fejlett funkciók hozzáadása előtt összpontosíts egy kiforrott alapélmény megteremtésére.
 
 ## Megoldás
 
-[Solution](./solution/README.md)
+[Megoldás](./solution/README.md)
 
-## Bónusz kihívások
+## Bónuszfeladatok
 
-Készen állsz arra, hogy a következő szintre emeld az AI asszisztensed? Próbáld ki a haladó kihívásokat, amelyek elmélyítik az AI integráció és a webfejlesztés ismereteidet.
+Készen állsz arra, hogy a következő szintre emeld az AI-asszisztensedet? Próbáld ki ezeket a haladó feladatokat, amelyek elmélyítik az AI-integrációval és a webfejlesztéssel kapcsolatos ismereteidet.
 
-### Személyiség testreszabás
+### A személyiség testreszabása
 
-Az igazi varázslat akkor történik, amikor az AI asszisztensed egyedi személyiséget kap. Kísérletezz különböző rendszerüzenetekkel, hogy speciális asszisztenseket hozz létre:
+Az igazi varázslat akkor kezdődik, amikor egyedi személyiséget adsz az AI-asszisztensednek. Kísérletezz különböző rendszerpromptokkal, hogy specializált asszisztenseket hozz létre:
 
-**Professzionális asszisztens példa:**
+**Példa professzionális asszisztensre:**
 ```python
 call_llm(message, "You are a professional business consultant with 20 years of experience. Provide structured, actionable advice with specific steps and considerations.")
 ```
 
-**Kreatív írás segéd példa:**
+**Példa kreatív írási segédre:**
 ```python
 call_llm(message, "You are an enthusiastic creative writing coach. Help users develop their storytelling skills with imaginative prompts and constructive feedback.")
 ```
 
-**Technikai mentor példa:**
+**Példa technikai mentorra:**
 ```python
 call_llm(message, "You are a patient senior developer who explains complex programming concepts using simple analogies and practical examples.")
 ```
 
-### Frontend fejlesztések
+### Frontend-fejlesztések
 
-Alakítsd át a csevegőfelületet ezekkel a vizuális és funkcionális fejlesztésekkel:
+Alakítsd át a csevegőfelületedet ezekkel a vizuális és funkcionális fejlesztésekkel:
 
-**Haladó CSS funkciók:**
-- **Valósíts meg** sima üzenet animációkat és átmeneteket
-- **Adj hozzá** egyedi csevegő buborék dizájnokat CSS formákkal és gradiensekkel
-- **Készíts** gépelő jelző animációt az AI „gondolkodik” állapotához
-- **Tervezd meg** az emoji reakciókat vagy az üzenet értékelési rendszert
+**Fejlett CSS-funkciók:**
+- **Valósíts meg** gördülékeny üzenetanimációkat és átmeneteket
+- **Adj hozzá** egyedi csevegőbuborék-dizájnt CSS-alakzatokkal és színátmenetekkel
+- **Készíts** gépelést jelző animációt arra az időre, amikor az AI „gondolkodik”
+- **Tervezz** emoji-reakciókat vagy üzenetértékelő rendszert
 
-**JavaScript fejlesztések:**
-- **Adj hozzá** billentyűparancsokat (Ctrl+Enter küldéshez, Escape a bevitel törléséhez)
-- **Implementálj** üzenet kereső és szűrő funkciót
-- **Készíts** beszélgetés exportáló funkciót (letöltés szövegként vagy JSON-ként)
-- **Add hozzá** az automatikus mentést localStorage-ba az üzenetvesztés elkerülésére
+**JavaScript-fejlesztések:**
+- **Adj hozzá** billentyűparancsokat (Ctrl+Enter az üzenet elküldéséhez, Escape a beviteli mező ürítéséhez)
+- **Valósíts meg** üzenetkeresési és -szűrési funkciókat
+- **Készíts** beszélgetésexportáló funkciót (letöltés szövegként vagy JSON-ként)
+- **Adj hozzá** automatikus mentést a localStorage-ba az üzenetek elvesztésének megelőzésére
 
-### Haladó AI integráció
+### Fejlett AI-integráció
 
-**Több AI személyiség:**
-- **Hozz létre** egy legördülő menüt az AI személyiségek közti váltáshoz
-- **Mentsd el** a felhasználó kedvenc személyiségét localStorage-ban
-- **Valósíts meg** kontextus váltást, amely megőrzi a beszélgetés folyamatosságát
+**Többféle AI-személyiség:**
+- **Készíts** legördülő menüt a különböző AI-személyiségek közötti váltáshoz
+- **Mentsd el** a felhasználó által előnyben részesített személyiséget a localStorage-ba
+- **Valósíts meg** kontextusváltást, amely megőrzi a beszélgetés menetét
 
 **Intelligens válaszfunkciók:**
-- **Adj hozzá** beszélgetési kontextus tudatosságot (az AI emlékszik korábbi üzenetekre)
-- **Valósíts meg** intelligens javaslatokat a beszélgetés témája alapján
-- **Hozz létre** gyors válasz gombokat gyakori kérdésekhez
+- **Adj hozzá** beszélgetési kontextus felismerését (az AI emlékszik a korábbi üzenetekre)
+- **Valósíts meg** a beszélgetés témáján alapuló intelligens javaslatokat
+- **Készíts** gyorsválasz-gombokat a gyakori kérdésekhez
 
-> 🎯 **Tanulási cél**: Ezek a bónusz kihívások segítenek megérteni a fejlett webfejlesztési mintákat és a mesterséges intelligencia integrációs technikáit, amelyeket termelési alkalmazásokban használnak.
+> 🎯 **Tanulási cél**: Ezek a bónuszfeladatok segítenek megérteni az éles alkalmazásokban használt fejlett webfejlesztési mintákat és AI-integrációs technikákat.
 
 ## Összefoglalás és következő lépések
 
-Gratulálunk! Sikeresen felépítettél egy teljesen AI-vezérelt chat asszisztenst a semmiből. Ez a projekt kézzel fogható tapasztalatot adott a modern webfejlesztési technológiákkal és az AI integrációval kapcsolatban – olyan készségeket, amelyek egyre értékesebbek a mai technológiai környezetben.
+Gratulálunk! Sikeresen felépítettél a semmiből egy teljes, AI-alapú csevegőasszisztenst. Ez a projekt gyakorlati tapasztalatot adott a modern webfejlesztési technológiák és az AI-integráció terén – ezek a készségek egyre értékesebbek a mai technológiai világban.
 
-### Amit elértél
+### Amit megvalósítottál
 
-A tanfolyam során elsajátítottál több kulcsfontosságú technológiát és koncepciót:
+A lecke során több kulcsfontosságú technológiát és fogalmat sajátítottál el:
 
-**Backend fejlesztés:**
-- **Integráltad** a GitHub Models API-t az AI funkciókhoz
-- **Felépítettél** egy RESTful API-t Flask segítségével megfelelő hibakezeléssel
-- **Megvalósítottál** biztonságos hitelesítést környezeti változókkal
-- **Beállítottad** a CORS-t frontend és backend közötti cross-origin kérésekhez
+**Backendfejlesztés:**
+- **Integráltál** egy AI-modellszolgáltatót (Microsoft Foundry vagy Ollama) az AI-funkciók biztosításához
+- **Készítettél** egy RESTful API-t FastAPI használatával, megfelelő hibakezeléssel
+- **Megvalósítottad** a biztonságos hitelesítést környezeti változók használatával
+- **Beállítottad** a CORS-t a frontend és a backend közötti, különböző eredetű kérésekhez
 
-**Frontend fejlesztés:**
-- **Készítettél** reszponzív chat felületet szemantikus HTML használatával
-- **Megvalósítottál** modern JavaScript-et async/await és osztály alapú architektúrával
-- **Megterveztél** egy vonzó felhasználói felületet CSS Grid, Flexbox és animációk használatával
-- **Hozzáadtál** hozzáférhetőségi funkciókat és reszponzív dizájn elveket
+**Frontendfejlesztés:**
+- **Létrehoztál** egy reszponzív csevegőfelületet szemantikus HTML használatával
+- **Megvalósítottad** a modern JavaScriptet async/awaittel és osztályalapú architektúrával
+- **Megterveztél** egy vonzó felhasználói felületet CSS Griddel, Flexboxszal és animációkkal
+- **Hozzáadtál** hozzáférhetőségi funkciókat és reszponzív tervezési alapelveket
 
 **Full-stack integráció:**
-- **Összekapcsoltad** a frontend és backend részeket HTTP API hívásokon keresztül
-- **Kezelted** valós idejű felhasználói interakciókat és aszinkron adatfolyamot
-- **Megvalósítottad** a hibakezelést és a felhasználói visszajelzést az egész alkalmazásban
-- **Letesztelted** az alkalmazás teljes munkafolyamatát a felhasználói bemenettől az AI válaszig
+- **Összekapcsoltad** a frontendet és a backendet HTTP API-hívásokkal
+- **Kezelted** a valós idejű felhasználói interakciókat és az aszinkron adatáramlást
+- **Megvalósítottad** a hibakezelést és a felhasználói visszajelzéseket az egész alkalmazásban
+- **Tesztelted** a teljes alkalmazás munkafolyamatát a felhasználói beviteltől az AI válaszáig
 
-### Fő tanulási eredmények
+### Főbb tanulási eredmények
 
 ```mermaid
 mindmap
-  root((AI Csevegőalkalmazás Készségek))
-    API Integráció
-      Hitelesítés
-      Hibakezelés
-      Aszinkron Programozás
-    Webfejlesztés
-      HTML5 Szemantika
+  root((AI Chat App Skills))
+    API Integration
+      Authentication
+      Error Handling
+      Async Programming
+    Web Development
+      HTML5 Semantics
       Modern CSS
       ES6+ JavaScript
-    Felhasználói Élmény
-      Reszponzív Dizájn
-      Hozzáférhetőség
-      Valós idejű Interakció
-    AI Megértés
-      Prompt Mérnökség
-      Modell Paraméterek
-      Beszélgetés Menete
+    User Experience
+      Responsive Design
+      Accessibility
+      Real-time Interaction
+    AI Understanding
+      Prompt Engineering
+      Model Parameters
+      Conversation Flow
 ```
-Ez a projekt bevezetést nyújtott az AI-vezérelt alkalmazások építésének alapjaiba, amelyek a webfejlesztés jövőjét képviselik. Most már érted, hogyan lehet AI-képességeket integrálni hagyományos webalkalmazásokba oly módon, hogy vonzó és intelligens, érzékeny felhasználói élmények jöjjenek létre.
+
+Ez a projekt bevezetett az AI-alapú alkalmazások készítésének alapjaiba, amelyek a webfejlesztés jövőjét jelentik. Most már érted, hogyan integrálhatók az AI-képességek hagyományos webalkalmazásokba, hogy intelligensnek és reszponzívnak tűnő, vonzó felhasználói élményeket hozz létre.
 
 ### Szakmai alkalmazások
 
-Az ebben a leckében megszerzett készségek közvetlenül alkalmazhatók a modern szoftverfejlesztési karrierekben:
+Az ebben a leckében elsajátított készségek közvetlenül hasznosíthatók a modern szoftverfejlesztői karrierben:
 
-- **Full-stack webfejlesztés** modern keretrendszerekkel és API-kkal
-- **AI integráció** webalkalmazásokban és mobilalkalmazásokban
-- **API tervezés és fejlesztés** mikroszolgáltatási architektúrákhoz
-- **Felhasználói felület fejlesztés** hozzáférhetőség és reszponzív dizájn szempontokkal
-- **DevOps gyakorlatok**, beleértve a környezet konfigurálását és telepítését
+- **Full-stack webfejlesztés** modern keretrendszerek és API-k használatával
+- **AI-integráció** webalkalmazásokban és mobilalkalmazásokban
+- **API-tervezés és -fejlesztés** mikroszolgáltatás-architektúrákhoz
+- **Felhasználói felületek fejlesztése**, a hozzáférhetőségre és a reszponzív megjelenésre összpontosítva
+- **DevOps-gyakorlatok**, beleértve a környezet konfigurálását és az üzembe helyezést
 
-### Folytasd az AI fejlesztői utadat
+### Folytasd az AI-fejlesztési utadat
 
-**Következő tanulási lépések:**
-- **Fedezd fel** az ennél fejlettebb AI modelleket és API-kat (GPT-4, Claude, Gemini)
-- **Tanulj** prompt tervezési technikákról a jobb AI válaszokért
-- **Ismerkedj meg** a beszélgetés tervezéssel és chatbot felhasználói élmény elveivel
-- **Vizsgáld meg** az AI biztonságát, etikáját és a felelős AI fejlesztési gyakorlatokat
-- **Építs** komplexebb alkalmazásokat beszélgetési memória és kontextusérzékenység használatával
+**A tanulás következő lépései:**
+- **Fedezz fel** fejlettebb AI-modelleket és API-kat (GPT-4, Claude, Gemini)
+- **Ismerd meg** a prompttervezési technikákat a jobb AI-válaszokért
+- **Tanulmányozd** a beszélgetéstervezés és a chatbotok felhasználói élményének alapelveit
+- **Vizsgáld meg** az AI-biztonságot, az etikát és a felelős AI-fejlesztési gyakorlatokat
+- **Építs** összetettebb alkalmazásokat beszélgetésmemóriával és kontextusfelismeréssel
 
-**Fejlett projekt ötletek:**
-- Többfelhasználós chat szobák AI moderációval
-- AI-vezérelt ügyfélszolgálati chatbotok
-- Oktatási tutor asszisztensek személyre szabott tanulással
-- Kreatív írói kollégák különféle AI személyiségekkel
-- Műszaki dokumentációs asszisztensek fejlesztőknek
+**Haladó projektötletek:**
+- Többfelhasználós csevegőszobák AI-alapú moderálással
+- AI-alapú ügyfélszolgálati chatbotok
+- Személyre szabott tanulást biztosító oktatási asszisztensek
+- Különböző AI-személyiségű kreatív írást segítő társak
+- Fejlesztőknek szánt műszaki dokumentációs asszisztensek
 
-## A GitHub Codespaces használata
+## Kezdés a GitHub Codespaces használatával
 
-Szeretnéd kipróbálni ezt a projektet egy felhő alapú fejlesztői környezetben? A GitHub Codespaces teljes fejlesztői környezetet biztosít a böngésződben, ideális az AI alkalmazásokkal való kísérletezéshez helyi beállítási követelmények nélkül.
+Szeretnéd kipróbálni ezt a projektet egy felhőalapú fejlesztői környezetben? A GitHub Codespaces teljes fejlesztői környezetet biztosít a böngésződben, így ideális AI-alkalmazások kipróbálásához helyi beállítások nélkül.
 
-### Fejlesztői környezet beállítása
+### A fejlesztői környezet beállítása
 
-**1. lépés: Készítés sablonból**
-- **Navigálj** a [Web Dev For Beginners repository](https://github.com/microsoft/Web-Dev-For-Beginners) oldalra
-- **Kattints** a jobb felső sarokban a "Use this template" gombra (győződj meg róla, hogy be vagy jelentkezve GitHub-ra)
+**1. lépés: Hozd létre a sablonból**
+- **Nyisd meg** a [Web Dev For Beginners tárolót](https://github.com/microsoft/Web-Dev-For-Beginners)
+- **Kattints** a jobb felső sarokban a „Sablon használata” gombra (győződj meg róla, hogy be vagy jelentkezve a GitHubra)
 
-![Create from template interface showing the green "Use this template" button](../../../translated_images/hu/template.67ad477109d29a2b.webp)
+![A sablonból való létrehozás felülete a zöld „Sablon használata” gombbal](../../../translated_images/hu/template.67ad477109d29a2b.webp)
 
-**2. lépés: Codespaces indítása**
-- **Nyisd meg** az újonnan létrehozott repository-t
-- **Kattints** a zöld "Code" gombra, és válaszd a "Codespaces" lehetőséget
-- **Válaszd** a "Create codespace on main" opciót a fejlesztői környezet indításához
+**2. lépés: Indítsd el a Codespaces szolgáltatást**
+- **Nyisd meg** az újonnan létrehozott tárolódat
+- **Kattints** a zöld „Code” gombra, majd válaszd a „Codespaces” lehetőséget
+- **Válaszd** a „Codespace létrehozása a main ágon” lehetőséget a fejlesztői környezet elindításához
 
-![Create codespace interface with options for launching cloud development environment](../../../translated_images/hu/codespace.bcecbdf5d2747d3d.webp)
+![A Codespace létrehozására szolgáló felület a felhőalapú fejlesztői környezet indítási lehetőségeivel](../../../translated_images/hu/codespace.bcecbdf5d2747d3d.webp)
 
-**3. lépés: Környezet beállítása**
-Amint betölt a Codespace, hozzáférést kapsz:
-- **Előre telepített** Python, Node.js és minden szükséges fejlesztői eszköz
-- **VS Code felület** bővítményekkel webfejlesztéshez
-- **Terminál hozzáférés** backend és frontend szerverek futtatásához
-- **Port továbbítás** az alkalmazások teszteléséhez
+**3. lépés: A környezet konfigurálása**
+A Codespace betöltése után hozzáférsz a következőkhöz:
+- **Előre telepítve:** Python, Node.js és minden szükséges fejlesztői eszköz
+- **VS Code-felület** webfejlesztési bővítményekkel
+- **Terminálhozzáférés** a backend- és frontendkiszolgálók futtatásához
+- **Porttovábbítás** az alkalmazások teszteléséhez
 
-**Mit nyújt a Codespaces:**
-- **Megszünteti** a helyi környezet telepítési és konfigurációs problémákat
-- **Konzisztens fejlesztői környezetet biztosít** különféle eszközök között
-- **Előre konfigurált eszközök és bővítmények** webfejlesztéshez
-- **Zökkenőmentes integrációt nyújt** a GitHub verziókezelés és együttműködés céljából
+**4. lépés: Add meg az AI-szolgáltató beállításait**
+A Codespaces nem biztosít számodra AI-kulcsot. Add hozzá az `LLM_BASE_URL`, az `LLM_API_KEY` és az `LLM_MODEL` értékeket [Codespaces-titkokként](https://docs.github.com/en/codespaces/managing-your-codespaces/managing-secrets-for-your-codespaces), vagy helyezd el őket a backend `.env` fájljában. Ha Ollamát használsz, annak a backendeddel azonos helyen kell futnia, ezért a Microsoft Foundry használata általában egyszerűbb egy Codespace-ben.
 
-> 🚀 **Pro Tipp**: A Codespaces tökéletes az AI alkalmazások tanulásához és prototípus készítéséhez, mert automatikusan kezeli a bonyolult környezetbeállításokat, így te az építésre és a tanulásra koncentrálhatsz ahelyett, hogy konfigurációs problémákkal bajlódnál.
+**Amit a Codespaces biztosít:**
+- **Kiküszöböli** a helyi környezet beállításával és konfigurálásával járó problémákat
+- **Egységes** fejlesztői környezetet biztosít különböző eszközökön
+- **Tartalmaz** előre konfigurált webfejlesztési eszközöket és bővítményeket
+- **Zökkenőmentes** GitHub-integrációt kínál a verziókezeléshez és az együttműködéshez
+
+> 🚀 **Profi tipp**: A Codespaces tökéletes AI-alkalmazások tanulásához és prototípus-készítéséhez, mivel automatikusan kezeli az összetett környezetbeállítást, így a konfigurációs problémák elhárítása helyett az építésre és a tanulásra összpontosíthatsz.
 
 ---
 
 <!-- CO-OP TRANSLATOR DISCLAIMER START -->
-**Jogi nyilatkozat**:  
-Ez a dokumentum az AI fordítási szolgáltatás, a [Co-op Translator](https://github.com/Azure/co-op-translator) segítségével készült. Bár a pontosságra törekszünk, kérjük, vegye figyelembe, hogy az automatikus fordítások hibákat vagy pontatlanságokat tartalmazhatnak. Az eredeti, anyanyelvi dokumentum tekintendő hiteles forrásnak. Fontos információk esetén javasolt szakmai, emberi fordítást igénybe venni. Nem vállalunk felelősséget a fordítás használatából eredő félreértésekért vagy hibás értelmezésekért.
+**Jogi nyilatkozat**:
+Ez a dokumentum az AI fordítási szolgáltatás, a [Co-op Translator](https://github.com/Azure/co-op-translator) segítségével készült. Bár az pontosságra törekszünk, kérjük, vegye figyelembe, hogy az automatikus fordítások hibákat vagy pontatlanságokat tartalmazhatnak. Az eredeti dokumentum az anyanyelvén tekintendő hiteles forrásnak. Fontos információk esetén professzionális emberi fordítást javasolunk. Nem vállalunk felelősséget semmilyen félreértésért vagy téves értelmezésért, amely ebből a fordításból ered.
 <!-- CO-OP TRANSLATOR DISCLAIMER END -->

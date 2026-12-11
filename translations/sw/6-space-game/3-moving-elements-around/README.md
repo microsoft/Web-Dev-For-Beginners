@@ -1,28 +1,29 @@
-# Tengeneza Mchezo wa Anga Sehemu ya 3: Kuongeza Mwelekeo
+# Jenga Mchezo wa Angani Sehemu ya 3: Kuongeza Mwendo
 
 ```mermaid
 journey
-    title Safari Yako ya Mchezo wa Vionjo
-    section Msingi wa Mwendo
-      Elewa kanuni za mwendo: 3: Student
-      Jifunze masasisho ya kuratibu: 4: Student
-      Tekeleza mwendo wa msingi: 4: Student
-    section Udhibiti wa Mchezaji
-      Shughulikia matukio ya kibodi: 4: Student
-      Zuia tabia za kimsingi: 5: Student
-      Tengeneza udhibiti unaojibu: 5: Student
-    section Mifumo ya Mchezo
-      Jenga mzunguko wa mchezo: 5: Student
-      Dhibiti maisha ya kitu: 5: Student
-      Tekeleza muundo wa pub/sub: 5: Student
+    title Your Game Animation Journey
+    section Movement Basics
+      Understand motion principles: 3: Student
+      Learn coordinate updates: 4: Student
+      Implement basic movement: 4: Student
+    section Player Controls
+      Handle keyboard events: 4: Student
+      Prevent default behaviors: 5: Student
+      Create responsive controls: 5: Student
+    section Game Systems
+      Build game loop: 5: Student
+      Manage object lifecycle: 5: Student
+      Implement pub/sub pattern: 5: Student
 ```
-Fikiria kuhusu michezo yako unayopendelea – kinachoyafanya kuvutia si tu graphics nzuri, ni jinsi kila kitu kinavyosonga na kujibu hatua zako. Hivi sasa, mchezo wako wa anga ni kama picha nzuri, lakini tutakuongeza harakati zinazoleta uhai.
 
-Wakati wahandisi wa NASA walipopanga kompyuta ya mwelekeo kwa misheni za Apollo, walikumbana na changamoto sawa: unafanyaje chombo cha anga kujibu maingizo ya rubani wakati kinadumisha mabadiliko ya mwelekeo moja kwa moja? Kanuni tutakazojifunza leo zinaakisi dhana hizo – kusimamia harakati zinazoendeshwa na mchezaji pamoja na tabia za mfumo wa moja kwa moja.
+Fikiria michezo unayoipenda zaidi – kinachoifanya ivutie si michoro mizuri tu, bali pia jinsi kila kitu kinavyosonga na kuitikia matendo yako. Kwa sasa, mchezo wako wa angani ni kama mchoro mzuri, lakini tunakaribia kuongeza mwendo utakaoifanya iwe hai.
 
-Katika somo hili, utajifunza jinsi ya kufanya meli za anga kusogea kwenye skrini, kujibu amri za mchezaji, na kuunda mifumo laini ya harakati. Tutavunjua kila kitu kuwa dhana ndogo ndogo zinazojenga moja baada ya nyingine kwa asili.
+Wahandisi wa NASA walipoprogramu kompyuta ya mwongozo kwa misheni za Apollo, walikabili changamoto inayofanana: unawezaje kufanya chombo cha angani kiitikie ingizo la rubani huku kikirekebisha njia yake kiotomatiki? Kanuni tutakazojifunza leo zinafanana na dhana hizo – kusimamia mwendo unaodhibitiwa na mchezaji pamoja na tabia za kiotomatiki za mfumo.
 
-Mwisho wa somo, utakuwa na wachezaji wanaruka meli yao shujaa kwenye skrini huku meli za maadui zikihamiria juu yao. Zaidi ya yote, utakuwa umeelewa kanuni msingi zinazoiendesha mifumo ya harakati katika mchezo.
+Katika somo hili, utajifunza jinsi ya kufanya vyombo vya angani viteleze kwenye skrini, kuitikia amri za mchezaji, na kuunda mifumo ya mwendo laini. Tutagawanya kila kitu katika dhana zinazoweza kueleweka na zinazojengana hatua kwa hatua.
+
+Mwishoni, wachezaji wataweza kurusha meli yao kuu kuzunguka skrini huku vyombo vya adui vikifanya doria juu. Muhimu zaidi, utaelewa kanuni kuu zinazoendesha mifumo ya mwendo katika michezo.
 
 ```mermaid
 mindmap
@@ -53,101 +54,103 @@ mindmap
       Message Passing
       Loose Coupling
 ```
-## Mtihani wa Kabla ya Somo
 
-[Mtihani wa kabla ya somo](https://ff-quizzes.netlify.app/web/quiz/33)
+## Jaribio la Kabla ya Somo
 
-## Kuelewa Harakati za Mchezo
+[Jaribio la kabla ya somo](https://ff-quizzes.netlify.app/web/quiz/33)
 
-Michezo huishi pindi mambo yanapoanza kusogea, na kuna njia mbili msingi za hili kutokea:
+## Kuelewa Mwendo katika Michezo
 
-- **Harakati zinazoendeshwa na mchezaji**: Unapobonyeza kitufe au kubofya panya, kitu kinaposogea. Hii ni uhusiano wa moja kwa moja kati yako na dunia ya mchezo wako.
-- **Harakati za moja kwa moja**: Mchezo wenyewe unapochagua kusogeza vitu – kama vile zile meli za maadui ambazo zinapaswa kuzunguka skrini iwe unafanya chochote au la.
+Michezo huwa hai vitu vinapoanza kusogea, na kimsingi kuna njia mbili za kufanya hivyo:
 
-Kufanya vitu visogee kwenye skrini ya kompyuta ni rahisi kuliko unavyofikiria. Kumbuka alama za x na y kutoka darasa la hesabu? Hizo ndizo hasa tunazotumia hapa. Wakati Galileo alipo fuatilia mwezi za Jupiter mwaka 1610, alikuwa akifanya kitu sawa kabisa – kupanga kila nafasi kwa wakati kuelewa mifumo ya mwelekeo.
+- **Mwendo unaodhibitiwa na mchezaji**: Unapobonyeza kitufe au kubofya kipanya, kitu husogea. Huu ndio muunganisho wa moja kwa moja kati yako na ulimwengu wa mchezo wako.
+- **Mwendo wa kiotomatiki**: Mchezo wenyewe unapoamua kusogeza vitu – kama vile meli za adui zinazopaswa kufanya doria kwenye skrini hata kama hufanyi chochote.
 
-Kusogeza vitu kwenye skrini ni kama kutengeneza michoro ya flipbook – unahitaji kufuata hatua hizi tatu rahisi:
+Kusogeza vitu kwenye skrini ya kompyuta ni rahisi kuliko unavyoweza kufikiri. Unakumbuka viwianishi vya x na y kutoka darasani la hesabu? Hivyo ndivyo tutakavyotumia hapa. Galileo alipofuatilia miezi ya Jupita mwaka 1610, kimsingi alikuwa akifanya jambo hilohilo – akipanga nafasi kwa muda ili kuelewa mifumo ya mwendo.
+
+Kusogeza vitu kwenye skrini ni kama kutengeneza uhuishaji wa kitabu cha kurasa zinazopinduliwa – unahitaji kufuata hatua hizi tatu rahisi:
 
 ```mermaid
 flowchart LR
-    A["Kifurushi N"] --> B["Sasisha Nafasi"]
-    B --> C["Futa Kanjia"]
-    C --> D["Chora Vitu"]
-    D --> E["Kifurushi N+1"]
-    E --> F{Endelea?}
-    F -->|Ndiyo| B
-    F -->|Hapana| G["Mchezo Umeisha"]
+    A["Frame N"] --> B["Update Positions"]
+    B --> C["Clear Canvas"]
+    C --> D["Draw Objects"]
+    D --> E["Frame N+1"]
+    E --> F{Continue?}
+    F -->|Yes| B
+    F -->|No| G["Game Over"]
     
-    subgraph "Mzunguko wa  Michoro"
-        H["1. Hesabu nafasi mpya"]
-        I["2. Futa kifurushi kilichopita"]
-        J["3. Weka kifurushi kipya"]
+    subgraph "Animation Cycle"
+        H["1. Calculate new positions"]
+        I["2. Erase previous frame"]
+        J["3. Render new frame"]
     end
     
     style B fill:#e1f5fe
     style C fill:#ffebee
     style D fill:#e8f5e8
 ```
-1. **Sasisha nafasi** – Badilisha mahali ambapo kitu chako kinapaswa kuwepo (labda kihamishe pixeli 5 upande wa kulia)
-2. **Futa fremu ya zamani** – Safisha skrini ili usione maandishi ya mzingo kila mahali
-3. **Chora fremu mpya** – Weka kitu chako mahali pake mpya
 
-Fanya hivi haraka vya kutosha, na boom! Utapata harakati laini zinazohisi kuwa halisi kwa wachezaji.
+1. **Sasisha nafasi** – Badilisha mahali ambapo kitu chako kinapaswa kuwa (labda kisogeze pikseli 5 kwenda kulia)
+2. **Futa fremu ya zamani** – Futa skrini ili usione mabaki yanayofanana na vivuli kila mahali
+3. **Chora fremu mpya** – Weka kitu chako katika nafasi yake mpya
 
-Hivi ndivyo inavyoweza kuonekana kwenye msimbo:
+Fanya hivi kwa kasi ya kutosha, na bam! Utapata mwendo laini unaohisi wa kawaida kwa wachezaji.
+
+Hivi ndivyo inavyoweza kuonekana katika msimbo:
 
 ```javascript
-// Weka eneo la shujaa
+// Set the hero's location
 hero.x += 5;
-// Futa mrabba unaomkaribisha shujaa
+// Clear the rectangle that hosts the hero
 ctx.clearRect(0, 0, canvas.width, canvas.height);
-// Chora upya mandhari ya mchezo na shujaa
+// Redraw the game background and hero
 ctx.fillRect(0, 0, canvas.width, canvas.height);
 ctx.fillStyle = "black";
 ctx.drawImage(heroImg, hero.x, hero.y);
 ```
 
 **Hivi ndivyo msimbo huu unavyofanya:**
-- **Husasisha** x-coordinate ya shujaa kwa pixeli 5 kuisogeza usawa
-- **Hufuta** eneo lote la turubai kuondoa fremu ya awali
-- **Huongeza** rangi ya nyuma ya turubai kuwa nyeusi
-- **Huchora upya** picha ya shujaa mahali pake mpya
+- **Husasisha** kiwianishi cha x cha mhusika mkuu kwa pikseli 5 ili kumsogeza mlalo
+- **Hufuta** eneo lote la turubai ili kuondoa fremu iliyotangulia
+- **Hujaza** turubai kwa rangi nyeusi ya mandharinyuma
+- **Huchora upya** picha ya mhusika mkuu katika nafasi yake mpya
 
-✅ Unaweza kufikiria sababu kwanini kuchora picha ya shujaa mara nyingi kwa sekunde kunaweza kuleta gharama za utendaji? Soma kuhusu [mbadala za muundo huu](https://developer.mozilla.org/en-US/docs/Web/API/Canvas_API/Tutorial/Optimizing_canvas).
+✅ Unaweza kufikiria sababu inayoweza kufanya kuchora upya mhusika wako mara nyingi kwa sekunde kugharimu utendaji? Soma kuhusu [njia mbadala za muundo huu](https://developer.mozilla.org/en-US/docs/Web/API/Canvas_API/Tutorial/Optimizing_canvas).
 
-## Shughulikia matukio ya kibodi
+## Shughulikia Matukio ya Kibodi
 
-Hapa ndipo tunavyounganisha maingizo ya mchezaji kwa hatua za mchezo. Mtu anapobonyeza spacebar kuwasha laser au kubonyeza mshale kuepuka asteroid, mchezo wako unahitaji kugundua na kujibu maingizo hayo.
+Hapa ndipo tunapounganisha ingizo la mchezaji na kitendo cha mchezo. Mtu anapogonga spacebar ili kurusha leza au kubonyeza kitufe cha mshale ili kukwepa asteroidi, mchezo wako unahitaji kutambua na kuitikia ingizo hilo.
 
-Matukio ya kibodi hutokea kwenye dirisha zima, ikimaanisha dirisha lako la kivinjari linasikiliza bonyeza kitufe chote. Kubofya panya, kwa upande mwingine, kunaweza kuhusishwa na vipengele maalum (kama kubonyeza kitufe). Kwa mchezo wetu wa anga, tutazingatia vidhibiti vya kibodi kwa kuwa hivyo ndicho kinachotoa hisia za arcade za mtaani.
+Matukio ya kibodi hutokea katika kiwango cha dirisha, kumaanisha kuwa dirisha lote la kivinjari husikiliza mibofyo hiyo ya vitufe. Kwa upande mwingine, mibofyo ya kipanya inaweza kuhusishwa na vipengele maalum (kama kubofya kitufe). Kwa mchezo wetu wa angani, tutazingatia vidhibiti vya kibodi kwa sababu ndivyo vinavyowapa wachezaji hisia ile ya kawaida ya michezo ya ukumbini.
 
-Hii inanikumbusha jinsi waendeshaji wa telegramu katika karne ya 1800 walilazimika kutafsiri maingizo ya code ya morse kuwa ujumbe wenye maana – tunafanya kitu kama hicho, kutafsiri bonyeza ya vitufe kuwa amri za mchezo.
+Hili linanikumbusha jinsi waendeshaji telegrafu katika miaka ya 1800 walivyolazimika kutafsiri ingizo la msimbo wa Morse kuwa ujumbe wenye maana – tunafanya jambo linalofanana, tukigeuza mibofyo ya vitufe kuwa amri za mchezo.
 
-Ili kushughulikia tukio unahitaji kutumia njia ya window ya `addEventListener()` na kuipatia vigezo viwili. Kigezo cha kwanza ni jina la tukio, kwa mfano `keyup`. Kigezo cha pili ni kazi inapaswa kuanzishwa kufuatia tukio hilo.
+Ili kushughulikia tukio, unahitaji kutumia `addEventListener()` mbinu ya dirisha na kuipatia vigezo viwili vya ingizo. Kigezo cha kwanza ni jina la tukio, kwa mfano `keyup`. Kigezo cha pili ni kitendakazi kinachopaswa kuitwa tukio hilo linapotokea.
 
-Hii ni mfano:
+Huu hapa mfano:
 
 ```javascript
 window.addEventListener('keyup', (evt) => {
-  // evt.key = uwakilishi wa mfululizo wa kitufe
+  // evt.key = string representation of the key
   if (evt.key === 'ArrowUp') {
-    // fanya kitu
+    // do something
   }
 });
 ```
 
-**Kuvunjwa kwa kinachotokea hapa:**
-- **Inasikiliza** matukio ya kibodi kwenye dirisha lote
-- **Inakamata** kitu cha tukio ambacho kina taarifa kuhusu kitufe kilichobonyezwa
-- **Hukagua** kama kitufe kilichobonyezwa kinahusiana na kitufe maalum (hapa hatupu mshale wa juu)
-- **Hutekeleza** msimbo pale masharti yanapokutana
+**Kuelewa kinachotokea hapa:**
+- **Husikiliza** matukio ya kibodi kwenye dirisha lote
+- **Hunasa** kitu cha tukio kilicho na maelezo kuhusu kitufe kilichobonyezwa
+- **Hukagua** ikiwa kitufe kilichobonyezwa kinalingana na kitufe maalum (katika hali hii, mshale wa juu)
+- **Hutekeleza** msimbo sharti linapotimizwa
 
-Kwa matukio ya kitufe kuna mali mbili kwenye tukio unaweza kutumia kuona ni kitufe gani kilibonyezwa:
+Kwa matukio ya vitufe, kuna sifa mbili za tukio unazoweza kutumia kuona ni kitufe gani kilichobonyezwa:
 
-- `key` - hii ni mwakilishi wa herufi ya kitufe kilichobonyezwa, kwa mfano `'ArrowUp'`
-- `keyCode` - hii ni mwakilishi wa nambari, kwa mfano `37`, inalingana na `ArrowLeft`
+- `key` - hii ni uwakilishi wa maandishi wa kitufe kilichobonyezwa, kwa mfano `'ArrowUp'`
+- `keyCode` - huu ni uwakilishi wa nambari, kwa mfano `37`, inalingana na `ArrowLeft`
 
-✅ Kuendesha matukio ya kitufe ni muhimu hata nje ya uundaji wa michezo. Unaweza kufikiria matumizi mengine ya mbinu hii?
+✅ Uendeshaji wa matukio ya vitufe ni muhimu hata nje ya utengenezaji wa michezo. Unaweza kufikiria matumizi gani mengine ya mbinu hii?
 
 ```mermaid
 sequenceDiagram
@@ -157,21 +160,22 @@ sequenceDiagram
     participant GameLogic
     participant Hero
     
-    User->>Browser: Bonyeza kitufe cha MshaleJuu
-    Browser->>EventSystem: tukio la keydown
+    User->>Browser: Presses ArrowUp key
+    Browser->>EventSystem: keydown event
     EventSystem->>EventSystem: preventDefault()
     EventSystem->>GameLogic: emit('KEY_EVENT_UP')
     GameLogic->>Hero: hero.y -= 5
-    Hero->>Hero: Sasisha nafasi
+    Hero->>Hero: Update position
     
-    Note over Browser,GameLogic: Mtiririko wa matukio unazuia mipangilio ya kivinjari
-    Note over GameLogic,Hero: Mfumo wa pub/sub unafanya mawasiliano kuwa safi
+    Note over Browser,GameLogic: Event flow prevents browser defaults
+    Note over GameLogic,Hero: Pub/sub pattern enables clean communication
 ```
-### Vitufe maalum: tahadhari!
 
-Baadhi ya vitufe vina tabia za kivinjari zilizo jengwa ndani ambazo zinaweza kuingilia mchezo wako. Vitufe vya mshale husogeza ukurasa na spacebar hufanya kuruka chini – tabia ambazo hutaki mtu akijaribu kuongoza meli yao ya anga.
+### Vitufe maalum: jambo la kuzingatia!
 
-Tunaweza kuzuia tabia hizi za chaguo-msingi na kuruhusu mchezo wetu kushughulikia maingizo badala yake. Hii ni sawa na jinsi watengenezaji wa kompyuta wa zamani walivyonakili interrupt za mfumo kuunda tabia za kipekee – sisi tunazifanya hii kwenye kiwango cha kivinjari. Hivi ndivyo:
+Baadhi ya vitufe vina tabia zilizojengewa ndani za kivinjari zinazoweza kuathiri mchezo wako. Vitufe vya mishale husogeza ukurasa na spacebar hushusha ukurasa chini – tabia ambazo hutaki wakati mtu anapojaribu kuendesha chombo chake cha angani.
+
+Tunaweza kuzuia tabia hizi chaguomsingi na kuruhusu mchezo wetu ushughulikie ingizo badala yake. Hili linafanana na jinsi watengenezaji wa awali wa programu za kompyuta walivyolazimika kubatilisha vihisishi vya mfumo ili kuunda tabia maalum – sisi tunafanya hivyo katika kiwango cha kivinjari tu. Hivi ndivyo:
 
 ```javascript
 const onKeyDown = function (e) {
@@ -180,83 +184,83 @@ const onKeyDown = function (e) {
     case 37:
     case 39:
     case 38:
-    case 40: // Mfunguo za mshale
+    case 40: // Arrow keys
     case 32:
       e.preventDefault();
-      break; // Nafasi
+      break; // Space
     default:
-      break; // usizuie funguo nyingine
+      break; // do not block other keys
   }
 };
 
 window.addEventListener('keydown', onKeyDown);
 ```
 
-**Kuelewa msimbo wa kuzuia huu:**
-- **Hukagua** nambari za vitufe maalum ambazo zinaweza kusababisha tabia mbaya ya kivinjari
-- **Huzuia** kitendo cha kivinjari cha chaguo-msingi kwa vitufe vya mshale na spacebar
-- **Humuruhusu** vitufe vingine kufanya kazi kawaida
-- **Inatumia** `e.preventDefault()` kuzuia tabia zilizojengewa kivinjari
+**Kuelewa msimbo huu wa kuzuia:**
+- **Hukagua** misimbo maalum ya vitufe inayoweza kusababisha tabia zisizotakiwa za kivinjari
+- **Huzuia** kitendo chaguomsingi cha kivinjari kwa vitufe vya mishale na spacebar
+- **Hurusu** vitufe vingine kufanya kazi kama kawaida
+- **Hutumia** `e.preventDefault()` kusimamisha tabia iliyojengewa ndani ya kivinjari
 
-### 🔄 **Ukaguzi wa Kifahamu**
-**Kuelewa Shughulikia Matukio**: Kabla ya kuhamia kwenye harakati za moja kwa moja, hakikisha unaweza:
-- ✅ Eleza tofauti kati ya matukio ya `keydown` na `keyup`
-- ✅ Elewa kwanini tunazuia tabia za kivinjari za asili
-- ✅ Eleza jinsi wasikilizaji wa matukio wanavyounganisha maingizo ya mtumiaji na mantiki ya mchezo
-- ✅ Tambua ni vitufe gani vinaweza kuingilia vikumbilio vya mchezo
+### 🔄 **Ukaguzi wa Ufundishaji**
+**Kuelewa Ushughulikiaji wa Matukio**: Kabla ya kuendelea na mwendo wa kiotomatiki, hakikisha unaweza:
+- ✅ Kueleza tofauti kati ya matukio ya `keydown` na `keyup` matukio
+- ✅ Kuelewa kwa nini tunazuia tabia chaguomsingi za kivinjari
+- ✅ Kueleza jinsi wasikilizaji wa matukio wanavyounganisha ingizo la mtumiaji na mantiki ya mchezo
+- ✅ Kutambua vitufe vinavyoweza kuathiri vidhibiti vya mchezo
 
-**Jaribio la Haraka:** Nini kingetokea kama usingezuia tabia za chaguo-msingi kwa vitufe vya mshale?
-*Jibu: Kivinjari kingesogeza ukurasa, kikiingilia harakati za mchezo*
+**Kujipima Haraka**: Nini kingetokea ikiwa usingezuia tabia chaguomsingi ya vitufe vya mishale?
+*Jibu: Kivinjari kingesogeza ukurasa, na kuathiri mwendo wa mchezo*
 
-**Msanifu wa Mfumo wa Matukio:** Sasa unaelewa:
-- **Kusikiliza kiwango cha dirisha**: Kukamata matukio kwa kiwango cha kivinjari
-- **Mali za kitu cha tukio**: Mfuatano wa `key` dhidi ya nambari za `keyCode`
-- **Kuzuia chaguo-msingi**: Kusimamisha tabia zisizotaka za kivinjari
-- **Mantiki ya masharti**: Kujibu mchanganyiko wa vitufe maalum
+**Muundo wa Mfumo wa Matukio**: Sasa unaelewa:
+- **Usikilizaji katika kiwango cha dirisha**: Kunaswa kwa matukio katika kiwango cha kivinjari
+- **Sifa za kitu cha tukio**: `key` maandishi dhidi ya `keyCode` nambari
+- **Kuzuia tabia chaguomsingi**: Kusimamisha tabia zisizotakiwa za kivinjari
+- **Mantiki ya masharti**: Kuitikia michanganyiko maalum ya vitufe
 
-## Harakati zinazosababishwa na mchezo
+## Mwendo unaosababishwa na mchezo
 
-Sasa tuzungumze kuhusu vitu vinavyosogea bila maingizo ya mchezaji. Fikiria meli za maadui zinazoelea kwenye skrini, risasi zinazopigwa kwa mstari wa moja kwa moja, au mawingu yanayotiririka nyuma. Harakati hizi za kujitegemea hufanya dunia ya mchezo wako ihisi kuwa hai hata mtu asipoghushi vidhibiti.
+Sasa tuzungumzie vitu vinavyosogea bila ingizo la mchezaji. Fikiria meli za adui zikisafiri kwenye skrini, risasi zikiruka kwenye mstari ulionyooka, au mawingu yakielea chinichini. Mwendo huu unaojitegemea hufanya ulimwengu wa mchezo wako uonekane hai hata wakati hakuna mtu anayegusa vidhibiti.
 
-Tunatumia vipima muda vilivyojengewa ndani ya JavaScript kusasisha nafasi kwa vipindi vya kawaida. Dhana hii ni sawa na namna saa za pendulum zinavyofanya kazi – kifaa cha kawaida kinachowasha vitendo vya wakati kwa wakati. Hivi ndivyo rahisi inaweza kuwa:
+Tunatumia vipima muda vilivyojengewa ndani vya JavaScript kusasisha nafasi katika vipindi vya kawaida. Dhana hii inafanana na jinsi saa za pendulum zinavyofanya kazi – utaratibu wa kawaida unaochochea vitendo vya wakati thabiti. Hivi ndivyo inavyoweza kuwa rahisi:
 
 ```javascript
 const id = setInterval(() => {
-  // Hamisha adui kwenye mhimili wa y
+  // Move the enemy on the y axis
   enemy.y += 10;
 }, 100);
 ```
 
-**Hivi ndivyo msimbo huu wa harakati unavyofanya:**
-- **Huunda** kipima muda kinachoendelea kila milisekunde 100
-- **Husasisha** y-coordinate ya adui kwa pixeli 10 kila mara
-- **Huhifadhi** kitambulisho cha kipindi ili tuweze kukizuia baadaye ikiwa inahitajika
-- **Hihamisha** adui chini kwenye skrini moja kwa moja
+**Hivi ndivyo msimbo huu wa mwendo unavyofanya:**
+- **Huunda** kipima muda kinachoendeshwa kila milisekunde 100
+- **Husasisha** kiwianishi cha y cha adui kwa pikseli 10 kila mara
+- **Huhifadhi** kitambulisho cha muda ili tuweze kukisimamisha baadaye ikihitajika
+- **Husogeza** adui kwenda chini kwenye skrini kiotomatiki
 
 ## Mzunguko wa mchezo
 
-Hii ni dhana inayounganisha kila kitu pamoja – mzunguko wa mchezo. Ikiwa mchezo wako ungetiwa filamu, mzunguko wa mchezo ungetiwa mradi wa sinema, unaoonyesha fremu kwa fremu kwa haraka sana kiasi kila kitu kinadhaniwa kusogea kwa usawa.
+Hii ndiyo dhana inayounganisha kila kitu – mzunguko wa mchezo. Kama mchezo wako ungekuwa filamu, mzunguko wa mchezo ungekuwa projekta ya filamu, ikionyesha fremu baada ya fremu kwa kasi sana hivi kwamba kila kitu kinaonekana kusogea kwa ulaini.
 
-Kila mchezo una mzunguko huu unavyofanya kazi nyuma ya pazia. Ni kazi inayosasisha vitu vyote vya mchezo, kuchora skrini upya, na kuirudia mchakato huu kwa mfululizo. Hii inasimamia shujaa wako, maadui wote, risasi yoyote inayoruka – hali nzima ya mchezo.
+Kila mchezo una mojawapo ya mizunguko hii inayoendelea chinichini. Ni kitendakazi kinachos更新isha vitu vyote vya mchezo, kuchora upya skrini, na kurudia mchakato huu bila kukoma. Hufuatilia mhusika wako mkuu, maadui wote, leza zozote zinazoruka huku na huko – hali nzima ya mchezo.
 
-Dhana hii inanikumbusha jinsi waharakati wa filamu wa zamani kama Walt Disney walilazimika kuchora tena wahusika fremu kwa fremu kuonyesha mwelekeo wa uhuishaji. Sisi tunafanya kitu kama hicho, lakini kwa msimbo badala ya kalamu.
+Dhana hii inaninikumbusha jinsi wachoraji wa awali wa filamu kama Walt Disney walivyolazimika kuchora upya wahusika fremu baada ya fremu ili kuunda dhana ya mwendo. Tunafanya jambo hilohilo, kwa kutumia msimbo badala ya penseli.
 
-Hivi ndivyo mzunguko wa mchezo unavyoweza kuonekana typicallly, ukielezwa kwa msimbo:
+Hivi ndivyo mzunguko wa mchezo unavyoweza kuonekana kwa kawaida, ukiwakilishwa kwa msimbo:
 
 ```mermaid
 flowchart TD
-    A["Anza Mzunguko wa Mchezo"] --> B["Futa Kifagio"]
-    B --> C["Jaza Mandhari"]
-    C --> D["Sasisha Vitu vya Mchezo"]
-    D --> E["Chora Shujaa"]
-    E --> F["Chora Wadau"]
-    F --> G["Chora Vipengele vya UI"]
-    G --> H["Subiri Fremu Ifuatayo"]
-    H --> I{Mchezo Unaendelea?}
-    I -->|Ndiyo| B
-    I -->|Hapana| J["Maliza Mchezo"]
+    A["Start Game Loop"] --> B["Clear Canvas"]
+    B --> C["Fill Background"]
+    C --> D["Update Game Objects"]
+    D --> E["Draw Hero"]
+    E --> F["Draw Enemies"]
+    F --> G["Draw UI Elements"]
+    G --> H["Wait for Next Frame"]
+    H --> I{Game Running?}
+    I -->|Yes| B
+    I -->|No| J["End Game"]
     
-    subgraph "Udhibiti wa Kiwango cha Fremu"
+    subgraph "Frame Rate Control"
         K["60 FPS = 16.67ms"]
         L["30 FPS = 33.33ms"]
         M["10 FPS = 100ms"]
@@ -267,6 +271,7 @@ flowchart TD
     style E fill:#e8f5e8
     style F fill:#e8f5e8
 ```
+
 ```javascript
 const gameLoopId = setInterval(() => {
   function gameLoop() {
@@ -282,27 +287,27 @@ const gameLoopId = setInterval(() => {
 ```
 
 **Kuelewa muundo wa mzunguko wa mchezo:**
-- **Hufuta** turubai yote kuondoa fremu ya awali
-- **Hujaaza** nyuma ya turubai kwa rangi imara
+- **Hufuta** turubai lote ili kuondoa fremu iliyotangulia
+- **Hujaza** mandharinyuma kwa rangi moja
 - **Huchora** vitu vyote vya mchezo katika nafasi zao za sasa
-- **Huirudia** mchakato huu kila milisekunde 200 ili kuunda uhuishaji laini
-- **Husimamia** kiwango cha fremu kwa kudhibiti muda wa mzunguko
+- **Hurudia** mchakato huu kila milisekunde 200 ili kuunda uhuishaji laini
+- **Hudhibiti** kiwango cha fremu kwa kudhibiti muda wa vipindi
 
-## Kuendeleza Mchezo wa Anga
+## Kuendelea na Mchezo wa Angani
 
-Sasa tutaongeza harakati kwa eneo tulilo jenga awali lisilosogea. Tutalibadilisha kuwa uzoefu wa kuingiliana. Tutafanya kazi hatua kwa hatua kuhakikisha kila kipande kinajengwa juu ya kile cha awali.
+Sasa tutaongeza mwendo kwenye mandhari tulivu uliyounda katika somo lililopita. Tutaibadilisha kutoka picha ya skrini kuwa tukio shirikishi. Tutapitia hatua hizi moja baada ya nyingine ili kuhakikisha kila sehemu inajengwa juu ya iliyotangulia.
 
-Chukua msimbo kutoka alikotuacha katika somo la awali (au anza na msimbo katika folda ya [Part II- starter](../../../../6-space-game/3-moving-elements-around/your-work) ikiwa unahitaji mwanzo mpya).
+Chukua msimbo tulipoishia katika somo lililopita (au anza na msimbo ulio kwenye [folda ya Part II- starter](../../../../6-space-game/3-moving-elements-around/your-work) ikiwa unahitaji kuanza upya).
 
-**Hivi ndivyo tunavyotengeneza leo:**
-- **Vidhibiti vya shujaa**: Vitufe vya mshale vitaongoza meli yako ya angani kwenye skrini
-- **Harakati za maadui**: Zile meli za kigeni zitaanza kusonga mbele
+**Hivi ndivyo tutakavyounda leo:**
+- **Vidhibiti vya mhusika mkuu**: Vitufe vya mishale vitaendesha chombo chako cha angani kuzunguka skrini
+- **Mwendo wa adui**: Meli hizo za wageni zitaanza kusonga mbele
 
 Tuanze kutekeleza vipengele hivi.
 
-## Hatua zilizopendekezwa
+## Hatua zinazopendekezwa
 
-Tafuta faili zilizo tengenezwa kwako kwenye folda ndogo `your-work`. Zinapaswa kuwa na yafuatayo:
+Tafuta faili ulizotengenezewa katika `your-work` folda ndogo. Inapaswa kuwa na yafuatayo:
 
 ```bash
 -| assets
@@ -313,27 +318,27 @@ Tafuta faili zilizo tengenezwa kwako kwenye folda ndogo `your-work`. Zinapaswa k
 -| package.json
 ```
 
-Unaanza mradi wako katika folda `your-work` kwa kuandika:
+Unaanza mradi wako ndani ya `your-work` folda kwa kuandika:
 
 ```bash
 cd your-work
 npm start
 ```
 
-**Hivi ndivyo amri hii inavyofanya:**
-- **Inapeleka** kwenye saraka ya mradi wako
-- **Inaanzisha** Server ya HTTP kwenye anwani `http://localhost:5000`
-- **Hutumikia** faili za mchezo wako ili uweze kujaribu kwenye kivinjari
+**Amri hii hufanya nini:**
+- **Huelekea** kwenye saraka ya mradi wako
+- **Huwasha** seva ya HTTP kwenye anwani `http://localhost:5000`
+- **Hutoa** faili za mchezo wako ili uweze kuzijaribu kwenye kivinjari
 
-Hapo juu itaanzisha Server ya HTTP kwenye anwani `http://localhost:5000`. Fungua kivinjari na ingiza anwani hiyo, sasa inapaswa kuonyesha shujaa na maadui wote; hakuna kinachosogea bado!
+Hayo yatawasha seva ya HTTP kwenye anwani `http://localhost:5000`. Fungua kivinjari na uweke anwani hiyo; kwa sasa inapaswa kuonyesha mhusika mkuu na maadui wote, lakini bado hakuna kinachosogea!
 
 ### Ongeza msimbo
 
-1. **Ongeza vitu vilivyotengwa** kwa ajili ya `hero` na `enemy` na `game object`, vinapaswa kuwa na mali za `x` na `y`. (Kumbuka sehemu ya [Urithi au muundo](../README.md)).
+1. **Ongeza vitu maalum** kwa ajili ya `hero`, `enemy` na `game object`. Vinapaswa kuwa na sifa za `x` na `y` . Pitia tena [utangulizi wa urithi na utunzi](../1-introduction/README.md) ikiwa unahitaji kukumbushwa.
 
-   *KIBWANA* `game object` inapaswa kuwa na `x` na `y` na uwezo wa kujichora kwenye turubai.
+   *DOKEZO* `game object` unapaswa kuwa ule wenye `x` na `y` pamoja na uwezo wa kujichora kwenye turubai.
 
-   > **Ushauri**: Anza kwa kuongeza darasa jipya la `GameObject` lenye muundaji umeainishwa kama ifuatavyo, kisha ulichore kwenye turubai:
+   > **Kidokezo**: Anza kwa kuongeza `GameObject` darasa jipya lenye kijenzi kilichoainishwa kama ilivyo hapa chini, kisha lichore kwenye turubai:
 
     ```javascript
     class GameObject {
@@ -354,48 +359,49 @@ Hapo juu itaanzisha Server ya HTTP kwenye anwani `http://localhost:5000`. Fungua
     ```
 
     **Kuelewa darasa hili la msingi:**
-    - **Lina** mali za kawaida ambazo vitu vyote vya mchezo hushirikiana nazo (nafasi, ukubwa, picha)
-    - **Linajumuisha** bendera ya `dead` kufuatilia ikiwa kitu kinapaswa kuondolewa
-    - **Linatoa** njia ya `draw()` inayochora kitu kwenye turubai
-    - **Linayeka** thamani za msingi kwa mali zote ambazo madarasa ya watoto yanaweza kuzibadilisha
+    - **Hufafanua** sifa za kawaida zinazoshirikiwa na vitu vyote vya mchezo (nafasi, ukubwa, picha)
+    - **Hujumuisha** bendera ya `dead` kufuatilia ikiwa kitu kinapaswa kuondolewa
+    - **Hutoa** mbinu ya `draw()` kuchora kitu kwenye turubai
+    - **Huweka** thamani chaguomsingi za sifa zote ambazo madarasa ya watoto yanaweza kubatilisha
 
-```mermaid
-classDiagram
-    class GameObject {
-        +x: nambari
-        +y: nambari
-        +dead: boolean
-        +type: string
-        +width: nambari
-        +height: nambari
-        +img: Image
-        +draw(ctx)
-    }
-    
-    class Hero {
-        +speed: nambari
-        +type: "Shujaa"
-        +width: 98
-        +height: 75
-    }
-    
-    class Enemy {
-        +type: "Adversary"
-        +width: 98
-        +height: 50
-        +setInterval()
-    }
-    
-    GameObject <|-- Hero
-    GameObject <|-- Enemy
-    
-    class EventEmitter {
-        +listeners: kitu
-        +on(message, listener)
-        +emit(message, payload)
-    }
-```
-    Sasa, panua `GameObject` huu kuunda `Hero` na `Enemy`:
+    ```mermaid
+    classDiagram
+        class GameObject {
+            +x: number
+            +y: number
+            +dead: boolean
+            +type: string
+            +width: number
+            +height: number
+            +img: Image
+            +draw(ctx)
+        }
+        
+        class Hero {
+            +speed: number
+            +type: "Hero"
+            +width: 98
+            +height: 75
+        }
+        
+        class Enemy {
+            +type: "Enemy"
+            +width: 98
+            +height: 50
+            +setInterval()
+        }
+        
+        GameObject <|-- Hero
+        GameObject <|-- Enemy
+        
+        class EventEmitter {
+            +listeners: object
+            +on(message, listener)
+            +emit(message, payload)
+        }
+    ```
+
+    Sasa, panua `GameObject` hili ili kuunda `Hero` na `Enemy`:
     
     ```javascript
     class Hero extends GameObject {
@@ -429,52 +435,52 @@ classDiagram
     ```
 
     **Dhana kuu katika madarasa haya:**
-    - **Linarithi** kutoka `GameObject` kwa kutumia neno `extends`
-    - **Lina** njia ya kuwaita muundaji wa mzazi `super(x, y)`
-    - **Lina** vipimo maalum na mali kwa kila aina ya kitu
-    - **Linatekeleza** harakati za moja kwa moja kwa maadui kwa kutumia `setInterval()`
+    - **Hurithi** kutoka kwa `GameObject` kwa kutumia neno muhimu `extends` la
+    - **Huita** kijenzi cha darasa kuu kwa kutumia `super(x, y)`
+    - **Huweka** vipimo na sifa maalum kwa kila aina ya kitu
+    - **Hutekeleza** mwendo wa kiotomatiki kwa maadui kwa kutumia `setInterval()`
 
-2. **Ongeza wasimamizi wa matukio ya kitufe** kushughulikia uongozaji wa kitufe (hamisha shujaa juu/chini kushoto/kulia)
+2. **Ongeza vishughulikiaji vya matukio ya vitufe** ili kushughulikia uelekezaji kwa vitufe (sogeza mhusika mkuu juu/chini kushoto/kulia)
 
-   *KUMBUKA* ni mfumo wa kiasili, juu-kushoto ni `0,0`. Pia kumbuka kuongeza msimbo wa kusimamisha *tabia ya asili*
+   *KUMBUKA* ni mfumo wa Cartesian, kona ya juu kushoto ni `0,0`. Pia kumbuka kuongeza msimbo wa kusimamisha *tabia chaguomsingi*
 
-   > **Ushauri**: Tengeneza kazi yako ya `onKeyDown` na uiunganishe na dirisha:
+   > **Kidokezo**: Unda kitendakazi chako cha `onKeyDown` na ukihusishe na dirisha:
 
    ```javascript
    const onKeyDown = function (e) {
      console.log(e.keyCode);
-     // Ongeza msimbo kutoka somo hapo juu kusimamisha tabia ya kawaida
+     // Add the code from the lesson above to stop default behavior
      switch (e.keyCode) {
        case 37:
        case 39:
        case 38:
-       case 40: // Mshale wa mwelekeo
+       case 40: // Arrow keys
        case 32:
          e.preventDefault();
-         break; // Nafasi
+         break; // Space
        default:
-         break; // usizui kWingineko funguo
+         break; // do not block other keys
      }
    };
 
    window.addEventListener("keydown", onKeyDown);
    ```
     
-   **Hivi ndivyo msimamizi wa tukio hili unavyofanya:**
+   **Kishughulikiaji hiki cha tukio hufanya nini:**
    - **Husikiliza** matukio ya keydown kwenye dirisha lote
-   - **Hurekodi** msimbo wa kitufe kusaidia kutatua matatizo
-   - **Huzuia** tabia za chaguo-msingi za kivinjari kwa vitufe vya mshale na spacebar
-   - **Humruhusu** vitufe vingine kufanya kazi kawaida
+   - **Hurekodi** msimbo wa kitufe ili kukusaidia kutatua hitilafu na kubaini vitufe vinavyobonyezwa
+   - **Huzuia** tabia chaguomsingi ya kivinjari kwa vitufe vya mishale na spacebar
+   - **Hurusu** vitufe vingine kufanya kazi kama kawaida
    
-   Angalia consola ya kivinjari sasa hivi, na tazama bonyeza vitufe vinavyorekodiwa.
+   Angalia konsoli ya kivinjari chako sasa, na ufuatilie mibofyo ya vitufe inayorekodiwa. 
 
-3. **Tekeleza** muundo wa [Pub sub](../README.md), huu utafanya msimbo wako usafi unapoendelea na sehemu zinazobaki.
+3. **Tekeleza** muundo wa [Uchapishaji na Usajili](../README.md), hii itafanya msimbo wako uwe safi unapofuata sehemu zilizosalia.
 
-   Muundo wa Publish-Subscribe husaidia kupanga msimbo wako kwa kutenganisha kugundua matukio na kushughulikia matukio. Hii hufanya msimbo wako kuwa wa modular na rahisi kudumisha.
+   Muundo wa Uchapishaji na Usajili husaidia kupanga msimbo wako kwa kutenganisha ugunduzi wa matukio na ushughulikiaji wa matukio. Hii hufanya msimbo wako uwe wa moduli zaidi na rahisi kudumisha.
 
-   Kufanya sehemu hii ya mwisho, unaweza:
+   Ili kukamilisha sehemu hii ya mwisho, unaweza:
 
-   1. **Ongeza msikilizaji wa tukio** kwenye dirisha:
+   1. **Ongeza kisikilizaji cha tukio** kwenye dirisha:
 
        ```javascript
        window.addEventListener("keyup", (evt) => {
@@ -490,34 +496,35 @@ classDiagram
        });
        ```
 
-   **Hivi ndivyo mfumo huu wa tukio unavyofanya:**
-   - **Hugundua** maingizo ya kibodi na kuyageuza kuwa matukio maalum ya mchezo
-   - **Hutenganisha** kugundua maingizo na mantiki ya mchezo
+   **Mfumo huu wa matukio hufanya nini:**
+   - **Hutambua** ingizo la kibodi na kulibadilisha kuwa matukio maalum ya mchezo
+   - **Hutenganisha** ugunduzi wa ingizo na mantiki ya mchezo
    - **Hufanya** iwe rahisi kubadilisha vidhibiti baadaye bila kuathiri msimbo wa mchezo
-   - **Humruhusu** mifumo mingi kujibu maingizo hayo hayo
+   - **Hurusu** mifumo mingi kuitikia ingizo hilohilo
 
-```mermaid
-flowchart TD
-    A["Ingizo la Kibodi"] --> B["Msikilizaji wa Tukio la Dirisha"]
-    B --> C["Mtawanyaji wa Tukio"]
-    C --> D["TUKIO_LA_KIFUNZO_UKURASA_JUU"]
-    C --> E["TUKIO_LA_KIFUNZO_UKURASA_CHINI"]
-    C --> F["TUKIO_LA_KIFUNZO_UKURASA_KUSHOTO"]
-    C --> G["TUKIO_LA_KIFUNZO_UKURASA_KULIA"]
-    
-    D --> H["Mwendo wa Shujaa"]
-    D --> I["Mfumo wa Sauti"]
-    D --> J["Athari za Visual"]
-    
-    E --> H
-    F --> H
-    G --> H
-    
-    style A fill:#e1f5fe
-    style C fill:#e8f5e8
-    style H fill:#fff3e0
-```
-   2. **Tengeneza darasa la EventEmitter** kwa kuchapisha na kujisajili kwa ujumbe:
+   ```mermaid
+   flowchart TD
+       A["Keyboard Input"] --> B["Window Event Listener"]
+       B --> C["Event Emitter"]
+       C --> D["KEY_EVENT_UP"]
+       C --> E["KEY_EVENT_DOWN"]
+       C --> F["KEY_EVENT_LEFT"]
+       C --> G["KEY_EVENT_RIGHT"]
+       
+       D --> H["Hero Movement"]
+       D --> I["Sound System"]
+       D --> J["Visual Effects"]
+       
+       E --> H
+       F --> H
+       G --> H
+       
+       style A fill:#e1f5fe
+       style C fill:#e8f5e8
+       style H fill:#fff3e0
+   ```
+
+   2. **Unda darasa la EventEmitter** ili kuchapisha na kujisajili kwa ujumbe:
 
        ```javascript
        class EventEmitter {
@@ -531,8 +538,16 @@ flowchart TD
            }
            this.listeners[message].push(listener);
          }
-       
-   3. **Ongeza constants** na usanidi wa EventEmitter:
+
+         emit(message, payload = null) {
+           if (this.listeners[message]) {
+             this.listeners[message].forEach(listener => listener(message, payload));
+           }
+         }
+       }
+       ```
+
+   3. **Ongeza viingilio** na usanidi EventEmitter:
 
        ```javascript
        const Messages = {
@@ -552,10 +567,10 @@ flowchart TD
        ```
 
    **Kuelewa usanidi:**
-   - **Lina** constants za ujumbe ili kuepuka makosa na kurahisisha marekebisho
-   - **Lintaja** vigezo kwa picha, muktadha wa turubai, na hali ya mchezo
-   - **Hutengeneza** event emitter ya dunia kwa mfumo wa pub-sub
-   - **Inaanzisha** safu ili kushikilia vitu vyote vya mchezo
+   - **Hufafanua** konstanti za ujumbe ili kuepuka makosa ya tahajia na kurahisisha urekebishaji wa msimbo
+   - **Hutangaza** vigeu vya picha, muktadha wa canvas na hali ya mchezo
+   - **Huunda** kipeleka matukio cha kimataifa kwa mfumo wa pub/sub
+   - **Huanzisha** mkusanyiko wa kuhifadhi vitu vyote vya mchezo
 
    4. **Anzisha mchezo**
 
@@ -576,10 +591,16 @@ flowchart TD
          eventEmitter.on(Messages.KEY_EVENT_LEFT, () => {
            hero.x -= 5;
          });
-       
-4. **Panga mzunguko wa mchezo**
 
-   Badilisha kazi ya `window.onload` kuanzisha mchezo na kupanga mzunguko wa mchezo kwa kipindi kizuri. Pia utaongeza miale ya laser:
+         eventEmitter.on(Messages.KEY_EVENT_RIGHT, () => {
+           hero.x += 5;
+         });
+       }
+       ```
+
+4. **Sanidi kitanzi cha mchezo**
+
+   Rekebisha upya `window.onload` chaguo za kukokotoa ili kuanzisha mchezo na kusanidi kitanzi cha mchezo chenye muda unaofaa kati ya marudio. Pia utaongeza boriti ya leza:
 
     ```javascript
     window.onload = async () => {
@@ -599,16 +620,16 @@ flowchart TD
     };
     ```
 
-   **Kuelewa mipangilio ya mchezo:**
-   - **Inasubiri** ukurasa upakuliwe kikamilifu kabla ya kuanza
-   - **Inapata** kipengele cha canvas na muktadha wake wa upigaji wa 2D
-   - **Inapakia** mali zote za picha kwa kutumia `await` kimya kimya
-   - **Inaendesha** mzunguko wa mchezo kwenye vipindi vya 100ms (10 FPS)
-   - **Inafuta** na kuchora tena skrini nzima kila fremu
+   **Kuelewa usanidi wa mchezo:**
+   - **Husubiri** ukurasa upakie kikamilifu kabla ya kuanza
+   - **Hupata** kipengele cha canvas na muktadha wake wa uchoraji wa 2D
+   - **Hupakia** rasilimali zote za picha bila kusubiri, kwa kutumia `await`
+   - **Huanzisha** kitanzi cha mchezo kikiendelea kwa vipindi vya milisekunde 100 (Fremu 10 kwa sekunde)
+   - **Hufuta** na kuchora upya skrini nzima katika kila fremu
 
-5. **Ongeza msimbo** kusogeza maadui kwa kipindi fulani
+5. **Ongeza msimbo** wa kusogeza maadui baada ya muda fulani
 
-    Badilisha kazi ya `createEnemies()` kuunda maadui na kuyaingiza katika darasa jipya la gameObjects:
+    Rekebisha upya `createEnemies()` chaguo la kukokotoa ili kuunda maadui na kuwaongeza kwenye darasa jipya la gameObjects:
 
     ```javascript
     function createEnemies() {
@@ -627,67 +648,11 @@ flowchart TD
     }
     ```
 
-    **Kile kinachofanywa na uundaji wa adui:**
-    - **Huhesabu** maeneo ya kuweka maadui katikati ya skrini
-    - **Hunda** rundo la maadui kwa kutumia mizunguko iliyotanda
-    - **Hugawa** picha ya adui kwa kila kitu cha adui
-    - **Huaongeza** kila adui katika safu ya vitu vya mchezo duniani
-    
-    na ongeza kazi ya `createHero()` kufanya mchakato kama huo kwa shujaa.
-    
-    ```javascript
-    function createHero() {
-      hero = new Hero(
-        canvas.width / 2 - 45,
-        canvas.height - canvas.height / 4
-      );
-      hero.img = heroImg;
-      gameObjects.push(hero);
-    }
-    ```
-
-    **Kile kinachofanywa na uundaji wa shujaa:**
-    - **Huweka** shujaa katikati chini ya skrini
-    - **Hugawa** picha ya shujaa kwa kitu cha shujaa
-    - **Huongeza** shujaa katika safu ya vitu vya mchezo kwa ajili ya kuchora
-
-    na mwisho, ongeza kazi ya `drawGameObjects()` kuanza kuchora:
-
-    ```javascript
-    function drawGameObjects(ctx) {
-      gameObjects.forEach(go => go.draw(ctx));
-    }
-    ```
-
-    **Kuelewa kazi ya kuchora:**
-    - **Inapitia** vitu vyote vya mchezo katika safu
-    - **Inaita** njia ya `draw()` kwa kila kitu
-    - **Hinukuu** muktadha wa canvas ili vitu viweze kujichora wenyewe
-
-    ### 🔄 **Angalia Mafunzo**
-    **Uelewa Kamili wa Mfumo wa Mchezo**: Thibitisha ustadi wako wa usanifu mzima:
-    - ✅ Je, urithi unawezaje kufanya Hero na Enemy washirikiane kwa mali za GameObject?
-    - ✅ Kwa nini muundo wa pub/sub unafanya msimbo wako uwe rahisi kudumishwa?
-    - ✅ Mzunguko wa mchezo unashika nafasi gani katika kuunda michoro laini?
-    - ✅ Wasikilizaji wa matukio huunganisha vipi ingizo la mtumiaji na tabia ya kitu cha mchezo?
-
-    **Uingizaji wa Mfumo**: Mchezo wako sasa unaonyesha:
-    - **Ubunifu wa vitu**: Madarasa ya msingi na urithi maalum
-    - **Muundo wa tukio**: Muundo wa pub/sub kwa unganisho mwepesi
-    - **Mfumo wa michoro**: Mzunguko wa mchezo kwa masasisho yanayoendelea
-    - **Udhibiti wa ingizo**: Matukio ya kibodi na kuzuia tabia ya default
-    - **Usimamizi wa mali**: Kupakia picha na michoro ya sprite
-
-    **Mifumo ya Kitaalamu**: Umetekeleza:
-    - **Utoaji wa majukumu**: Ingizo, mantiki, na michoro vimetengwa
-    - **Polymorphism**: Vitu vyote vya mchezo vinashirikiana kiolesura sawa cha kuchora
-    - **Ujumbe wa mawasiliano**: Mawasiliano safi kati ya vipengele
-    - **Usimamizi wa rasilimali**: Haraka katika sprite na michoro
-
-    Maadui wako wanapaswa kuanza kusogea kwenye meli yako ya shujaa!
-      }
-    }
-    ```
+    **Kazi ya kuunda maadui:**
+    - **Hukokotoa** nafasi za kuweka maadui katikati ya skrini
+    - **Huunda** gridi ya maadui kwa kutumia vitanzi vilivyopachikwa
+    - **Hukabidhi** picha ya adui kwa kila kitu cha adui
+    - **Huongeza** kila adui kwenye mkusanyiko wa kimataifa wa vitu vya mchezo
     
     and add a `createHero()` function to do a similar process for the hero.
     
@@ -702,7 +667,12 @@ flowchart TD
     }
     ```
 
-    na mwisho, ongeza kazi ya `drawGameObjects()` kuanza kuchora:
+    **Kazi ya kuunda shujaa:**
+    - **Huweka** shujaa katikati ya sehemu ya chini ya skrini
+    - **Hukabidhi** picha ya shujaa kwa kitu cha shujaa
+    - **Huongeza** shujaa kwenye mkusanyiko wa vitu vya mchezo ili achorwe
+
+    and finally, add a `drawGameObjects()` function to start the drawing:
 
     ```javascript
     function drawGameObjects(ctx) {
@@ -710,181 +680,207 @@ flowchart TD
     }
     ```
 
-    Maadui wako wanapaswa kuanza kusogea kwenye meli yako ya shujaa!
+    **Kuelewa chaguo la kukokotoa la kuchora:**
+    - **Hupitia** vitu vyote vya mchezo vilivyo kwenye mkusanyiko
+    - **Huita** mbinu ya `draw()` kila kitu
+    - **Hupitisha** muktadha wa canvas ili vitu viweze kujichora vyenyewe
+
+    **🔄 Pedagogical Check-in**
+    **Complete Game System Understanding**: Verify your mastery of the entire architecture:
+    - ✅ How does inheritance allow Hero and Enemy to share common GameObject properties?
+    - ✅ Why does the pub/sub pattern make your code more maintainable?
+    - ✅ What role does the game loop play in creating smooth animation?
+    - ✅ How do event listeners connect user input to game object behavior?
+
+    **System Integration**: Your game now demonstrates:
+    - **Object-Oriented Design**: Base classes with specialized inheritance
+    - **Event-Driven Architecture**: Pub/sub pattern for loose coupling
+    - **Animation Framework**: Game loop with consistent frame updates
+    - **Input Handling**: Keyboard events with default prevention
+    - **Asset Management**: Image loading and sprite rendering
+
+    **Professional Patterns**: You've implemented:
+    - **Separation of Concerns**: Input, logic, and rendering separated
+    - **Polymorphism**: All game objects share common drawing interface
+    - **Message Passing**: Clean communication between components
+    - **Resource Management**: Efficient sprite and animation handling
+
+    Your enemies should start advancing on your hero spaceship!
 
 ---
 
-## Changamoto ya Mwakilishi wa GitHub Copilot 🚀
+## Changamoto ya Wakala wa GitHub Copilot 🚀
 
-Hapa kuna changamoto itakayoimarisha ubora wa mchezo wako: kuongeza mipaka na udhibiti laini. Kwa sasa, shujaa wako anaweza kuruka nje ya skrini, na mwendo unaweza kuonekana usio sawa.
+Hii hapa changamoto itakayoboresha mwonekano wa mchezo wako: kuongeza mipaka na vidhibiti laini. Kwa sasa, shujaa wako anaweza kuruka nje ya skrini, na mwendo wake unaweza kuonekana wa kusitasita.
 
-**Lengo lako:** Fanya meli yako ya shujaa ihisi halisi zaidi kwa kutekeleza mipaka ya skrini na mwendo laini. Hii ni sawa na jinsi mifumo ya kudhibiti ndege ya NASA inavyozuia nafasi ya meli kurukwa zaidi ya vigezo salama.
+**Dhamira yako:** Fanya chombo chako cha angani kihisi kuwa halisi zaidi kwa kuweka mipaka ya skrini na mwendo laini. Hii inafanana na jinsi mifumo ya udhibiti wa safari za NASA inavyozuia vyombo vya angani kuvuka vigezo salama vya uendeshaji.
 
-**Hapa unachojenga:** Unda mfumo unaoweka meli yako ya shujaa ndani ya skrini, na ufanye udhibiti uhisi laini. Wakati wachezaji wanashikilia kitufe cha mshale, meli iendelee kusogea kwa urahisi badala ya hatua za kidurubini. Fikiria kuongeza mwangaza wa kuona wakati meli inafika mipaka ya skrini – labda mwelekeo mdogo unaonyesha ukingo wa eneo la mchezo.
+**Haya ndiyo utakayojenga:** Unda mfumo unaoweka chombo cha angani cha shujaa wako ndani ya skrini, na ufanye vidhibiti vihisi kuwa laini. Wachezaji wanaposhikilia kitufe cha mshale, chombo kinapaswa kuteleza mfululizo badala ya kusogea kwa hatua tofauti. Fikiria kuongeza mwitikio wa kuona chombo kinapofika kwenye mipaka ya skrini—labda athari hafifu inayoonyesha ukingo wa eneo la kuchezea.
 
-Jifunze zaidi kuhusu [agent mode](https://code.visualstudio.com/blogs/2025/02/24/introducing-copilot-agent-mode) hapa.
+Pata maelezo zaidi kuhusu [hali ya wakala](https://code.visualstudio.com/blogs/2025/02/24/introducing-copilot-agent-mode) hapa.
 
 ## 🚀 Changamoto
 
-Mpangilio wa msimbo unakuwa muhimu zaidi kadri miradi inavyokua. Unaweza kuwa umegundua faili lako lina msongamano wa kazi, mabadiliko, na madarasa yametanganywa pamoja. Hii inanifanya nikumbuke jinsi wahandisi walivyopanga msimbo wa misioni ya Apollo kuhifadhi mifumo wazi, inayoweza kudumishwa na timu nyingi kufanya kazi pamoja kwa wakati mmoja.
+Mpangilio wa msimbo huwa muhimu zaidi kadiri miradi inavyokua. Huenda umegundua kuwa faili lako limejaa chaguo za kukokotoa, vigeu na madarasa vilivyochanganywa pamoja. Hii inanikumbusha jinsi wahandisi waliopanga msimbo wa misheni ya Apollo walivyolazimika kuunda mifumo iliyo wazi na rahisi kudumisha, ambayo timu nyingi zingeweza kuifanyia kazi kwa wakati mmoja.
 
-**Lengo lako:**
-Fikiria kama mbunifu wa programu. Utaandaaje msimbo wako hata miezi sita baadaye, wewe (au mwenzako) mnajua kinachoendelea? Hata kama kila kitu kipo katika faili moja kwa sasa, unaweza kuunda mpangilio bora:
+**Dhamira yako:**
+Fikiri kama mbunifu wa programu. Ungepangaje msimbo wako ili baada ya miezi sita, (wewe au mwenzako wa timu) muweze kuelewa kinachoendelea? Hata kama kwa sasa kila kitu kitabaki kwenye faili moja, unaweza kupanga mambo vizuri zaidi:
 
-- **Kuunganisha kazi zinazohusiana** pamoja kwa vichwa vya maoni vya wazi
-- **Kutengwa kwa majukumu** - kuweka mantiki ya mchezo mbali na michoro
-- **Kutumia majina thabiti** kwa mabadiliko na kazi
-- **Kutengeneza moduli** au namespaces kupanga sehemu tofauti za mchezo wako
-- **Ongeza nyaraka** zinazofafanua kusudi la kila sehemu kuu
+- **Kuweka pamoja chaguo za kukokotoa zinazohusiana** pamoja na vichwa vya maelezo vilivyo wazi
+- **Kutenganisha majukumu** — weka mantiki ya mchezo tofauti na uchoroaji
+- **Kutumia majina thabiti** kwa vigeu na chaguo za kukokotoa
+- **Kuunda moduli** au nafasi za majina ili kupanga vipengele tofauti vya mchezo wako
+- **Kuongeza nyaraka** zinazoeleza madhumuni ya kila sehemu kuu
 
 **Maswali ya kutafakari:**
-- Ni sehemu gani za msimbo wako ni ngumu kueleweka unaporudiona?
-- Ungefanyaje kupanga msimbo wako ili kuwezesha mtu mwingine kuchangia kwa urahisi?
-- Je, itatokea nini ikiwa ungependa kuongeza vipengele kama power-ups au aina tofauti za maadui?
+- Ni sehemu zipi za msimbo wako ambazo ni vigumu zaidi kuelewa unaporudi kuziangalia?
+- Unawezaje kupanga msimbo wako ili iwe rahisi kwa mtu mwingine kuchangia?
+- Nini kingetokea kama ungetaka kuongeza vipengele vipya kama nyongeza za nguvu au aina tofauti za maadui?
 
-## Mtihani wa Baada ya Somo
+## Jaribio la Baada ya Somo
 
-[Mtihani wa baada ya somo](https://ff-quizzes.netlify.app/web/quiz/34)
+[Jaribio la baada ya somo](https://ff-quizzes.netlify.app/web/quiz/34)
 
-## Mapitio & Kujifunza Binafsi
+## Marudio na Kujisomea
 
-Tumekuwa tukijenga kila kitu kutoka mwanzo, jambo zuri kwa kujifunza, lakini hapa kuna siri kidogo – kuna mifumo mizuri ya JavaScript inayoweza kusimamia mengi ya mizigo kikubwa. Mara ukijisikia huru na msingi tuliofunza, inafaa [kuangalia kinachopatikana](https://github.com/collections/javascript-game-engines).
+Tumekuwa tukijenga kila kitu kuanzia mwanzo, jambo ambalo ni zuri sana kwa ajili ya kujifunza, lakini hii hapa siri ndogo—kuna mifumo mizuri sana ya JavaScript inayoweza kukufanyia kazi nyingi ngumu. Ukishajiamini kuhusu misingi tuliyojifunza, inafaa [kuchunguza mifumo iliyopo](https://github.com/collections/javascript-game-engines).
 
-Fikiria mifumo kama boksi la zana zenye vifaa vikamilifu badala ya kutengeneza kila chombo kwa mkono. Inaweza kutatua changamoto nyingi za kupanga msimbo tulizozungumzia, na pia kutoa vipengele vinavyochukua wiki kutengeneza mwenyewe.
+Fikiria mifumo kama kuwa na kisanduku cha zana kilichojaa vizuri badala ya kutengeneza kila zana kwa mkono. Inaweza kutatua changamoto nyingi za upangaji wa msimbo tulizozungumzia, na pia kutoa vipengele ambavyo vingekuchukua wiki kadhaa kuvijenga mwenyewe.
 
-**Vitu vya kuangalia zaidi:**
-- Jinsi injini za michezo zinavyopanga msimbo – utashangazwa na mifumo hodari wanayotumia
-- Mbinu za utendaji kwa kufanya michezo ya canvas isikate
-- Sifa za kisasa za JavaScript zinazoweza kufanya msimbo wako safi na rahisi kudumishwa
+**Mambo yanayofaa kuchunguza:**
+- Jinsi injini za michezo zinavyopanga msimbo—utastaajabishwa na mifumo bunifu wanayotumia
+- Mbinu za kuboresha utendaji ili michezo ya canvas iendeshe kwa ulaini mkubwa  
+- Vipengele vya kisasa vya JavaScript vinavyoweza kufanya msimbo wako uwe safi na rahisi kudumisha
 - Njia tofauti za kusimamia vitu vya mchezo na uhusiano wake
 
-## 🎯 Muda wa Utaalamu wa Michoro ya Mchezo Wako
+## 🎯 Ratiba Yako ya Umahiri wa Uhuishaji wa Mchezo
 
 ```mermaid
 timeline
-    title Mchakato wa Kujifunza Mchezo wa Uhuishaji & Mwingiliano
+    title Game Animation & Interaction Learning Progression
     
-    section Misingi ya Mwendo (dakika 20)
-        Kanuni za Uhuishaji: Uhuishaji wa msingi wa fremu
-                            : Sasisho la nafasi
-                            : Mifumo ya kuratibu
-                            : Mwendo mkamilifu
+    section Movement Fundamentals (20 minutes)
+        Animation Principles: Frame-based animation
+                            : Position updates
+                            : Coordinate systems
+                            : Smooth movement
         
-    section Mifumo ya Matukio (dakika 25)
-        Ingizo la Mtumiaji: Udhibiti wa tukio la kibodi
-                  : Kuzuia tabia ya msingi
-                  : Sifa za kitu cha tukio
-                  : Kusikiliza ngazi ya dirisha
+    section Event Systems (25 minutes)
+        User Input: Keyboard event handling
+                  : Default behavior prevention
+                  : Event object properties
+                  : Window-level listening
         
-    section Mizee ya Mchezo (dakika 30)
-        Ubunifu wa Kitu: Mifumo ya urithi
-                     : Uundaji wa darasa la msingi
-                     : Tabia maalum
-                     : Vifaa vya polymorphic
+    section Game Architecture (30 minutes)
+        Object Design: Inheritance patterns
+                     : Base class creation
+                     : Specialized behaviors
+                     : Polymorphic interfaces
         
-    section Mifumo ya Mawasiliano (dakika 35)
-        Utekelezaji wa Pub/Sub: Watangazaji wa matukio
-                              : Thamani za ujumbe
-                              : Uunganishaji mgevu
-                              : Uingiliano wa mfumo
+    section Communication Patterns (35 minutes)
+        Pub/Sub Implementation: Event emitters
+                              : Message constants
+                              : Loose coupling
+                              : System integration
         
-    section Ustadi wa Mzunguko wa Mchezo (dakika 40)
-        Mifumo ya Wakati Halisi: Udhibiti wa kiwango cha fremu
-                         : Mzunguko wa sasisho/uonyeshaji
-                         : Usimamizi wa hali
-                         : Uboreshaji wa utendaji
+    section Game Loop Mastery (40 minutes)
+        Real-time Systems: Frame rate control
+                         : Update/render cycle
+                         : State management
+                         : Performance optimization
         
-    section Mbinu za Juu (dakika 45)
-        Sifa za Kitaalamu: Ugunduzi wa mgongano
-                             : Mulinganisho wa fizikia
-                             : Mashine za hali
-                             : Mifumo ya vipengele
+    section Advanced Techniques (45 minutes)
+        Professional Features: Collision detection
+                             : Physics simulation
+                             : State machines
+                             : Component systems
         
-    section Dhana za Injini ya Mchezo (wiki 1)
-        Uelewa wa Mfumo: Mifumo ya vipengele vya kiumbe
-                               : Miti ya mandhari
-                               : Mipangilio ya mali
-                               : Uchanganuzi wa utendaji
+    section Game Engine Concepts (1 week)
+        Framework Understanding: Entity-component systems
+                               : Scene graphs
+                               : Asset pipelines
+                               : Performance profiling
         
-    section Ujuzi wa Uzalishaji (mwezi 1)
-        Maendeleo ya Kitaalamu: Upangaji wa msimbo
-                                : Ushirikiano wa timu
-                                : Mikakati ya upimaji
-                                : Uboreshaji wa usambazaji
+    section Production Skills (1 month)
+        Professional Development: Code organization
+                                : Team collaboration
+                                : Testing strategies
+                                : Deployment optimization
 ```
-### 🛠️ Muhtasari wa Zana za Maendeleo ya Mchezo Wako
 
-Baada ya kumaliza somo hili, sasa umemaster:
-- **Kanuni za michoro**: Mwendo wa fremu na mabadiliko laini
-- **Programu inayoendeshwa na matukio**: Udhibiti wa kibodi na usimamizi sahihi wa matukio
-- **Ubunifu wa vitu**: Mirongo ya urithi na kiolesura cha polymorphic
-- **Mifumo ya mawasiliano**: Muundo wa pub/sub kwa msimbo unaohifadhiwa
-- **Mzunguko wa mchezo**: Masasisho na michoro ya wakati halisi
-- **Mifumo ya ingizo**: Ramani za udhibiti na kuzuia tabia za default
-- **Usimamizi wa mali**: Kupakia sprite na mbinu za michoro ya ufanisi
+### 🛠️ Muhtasari wa Zana Zako za Uendelezaji wa Mchezo
+
+Baada ya kukamilisha somo hili, sasa umebobea katika:
+- **Kanuni za Uhuishaji**: Mwendo unaotegemea fremu na mabadiliko laini
+- **Upangaji Programu Unaoendeshwa na Matukio**: Udhibiti wa ingizo la kibodi kwa usimamizi sahihi wa matukio
+- **Muundo Unaolenga Vitu**: Madaraja ya urithi na violesura vya polimofiki
+- **Miundo ya Mawasiliano**: Usanifu wa pub/sub kwa msimbo unaodumishika
+- **Usanifu wa Kitanzi cha Mchezo**: Mizunguko ya masasisho na uchoroaji ya wakati halisi
+- **Mifumo ya Ingizo**: Ulinganishaji wa vidhibiti vya mtumiaji pamoja na kuzuia tabia chaguomsingi
+- **Usimamizi wa Rasilimali**: Upakiaji wa sprite na mbinu bora za uchoroaji
 
 ### ⚡ **Unachoweza Kufanya Katika Dakika 5 Zijazo**
-- [ ] Fungua console ya kivinjari na jaribu `addEventListener('keydown', console.log)` kuona matukio ya kibodi
-- [ ] Tengeneza kipengele rahisi cha div na ukisogeze kwa kutumia vitufe vya mshale
-- [ ] Jaribu `setInterval` kuunda mwendo wa kuendelea
-- [ ] Jaribu kuzuia tabia ya default kwa `event.preventDefault()`
+- [ ] Fungua dashibodi ya kivinjari na ujaribu `addEventListener('keydown', console.log)` ili kuona matukio ya kibodi
+- [ ] Unda kipengele rahisi cha div na ukisogeze kwa kutumia vitufe vya mishale
+- [ ] Jaribu kutumia `setInterval` ili kuunda mwendo endelevu
+- [ ] Jaribu kuzuia tabia chaguomsingi kwa kutumia `event.preventDefault()`
 
-### 🎯 **Unachoweza Kufanikisha Saa Hii**
-- [ ] Kamilisha mtihani wa baada ya somo na kuelewa programu inayoendeshwa na matukio
-- [ ] Tengeneza meli ya shujaa anayesogea na udhibiti kamili wa kibodi
+### 🎯 **Unachoweza Kufanikisha Katika Saa Hii**
+- [ ] Kamilisha jaribio la baada ya somo na uelewe upangaji programu unaoendeshwa na matukio
+- [ ] Jenga chombo cha angani cha shujaa kinachosogea kwa vidhibiti kamili vya kibodi
 - [ ] Tekeleza mifumo laini ya mwendo wa maadui
-- [ ] Ongeza mipaka kuzuia vitu vya mchezo kutoka kuondoka skrini
-- [ ] Tengeneza ufuatiliaji wa mgongano wa msingi kati ya vitu vya mchezo
+- [ ] Ongeza mipaka ili kuzuia vitu vya mchezo kutoka nje ya skrini
+- [ ] Unda utambuzi wa msingi wa migongano kati ya vitu vya mchezo
 
-### 📅 **Safari Yako ya Michoro ya Wiki Nzima**
-- [ ] Kamilisha mchezo kamili wa anga na mwendo ulioboreshwa na mwingiliano
-- [ ] Ongeza mifumo ya mwendo iliyoboreshwa kama miondoko, kuongezeka kwa kasi, na fizikia
-- [ ] Tekeleza mabadiliko laini na kazi za kupunguza kasi taratibu
-- [ ] Tengeneza athari za chembe na mifumo ya mrejesho wa kuona
-- [ ] Boresha utendaji wa mchezo kwa michezo laini ya 60fps
-- [ ] Ongeza udhibiti wa kugusa simu na muundo unaojibu
+### 📅 **Safari Yako ya Wiki Moja ya Uhuishaji**
+- [ ] Kamilisha mchezo mzima wa anga za juu wenye mwendo na mwingiliano ulioboreshwa
+- [ ] Ongeza mifumo ya hali ya juu ya mwendo kama mikunjo, kuongeza kasi na fizikia
+- [ ] Tekeleza mabadiliko laini na chaguo za kukokotoa za easing
+- [ ] Unda athari za chembe na mifumo ya mwitikio wa kuona
+- [ ] Boresha utendaji wa mchezo ili uchezaji uwe laini kwa 60fps
+- [ ] Ongeza vidhibiti vya mguso vya simu na muundo unaojibadilisha
 
-### 🌟 **Maendeleo Yako ya Mwezi Mmoja**
-- [ ] Jenga programu changamano za mwingiliano na mifumo ya michoro ya hali ya juu
-- [ ] Jifunze maktaba za michoro kama GSAP au tengeneza injini yako ya michoro 
-- [ ] Changia maendeleo ya michezo ya chanzo wazi na miradi ya michoro
-- [ ] Tambua utendaji wa picha kwa programu zinazochukua rasilimali nyingi
-- [ ] Tengeneza maudhui ya elimu kuhusu maendeleo ya michezo na michoro
-- [ ] Jenga wasifu unaoonyesha ustadi wa hali ya juu wa programu za mwingiliano
+### 🌟 **Uendelezaji Shirikishi wa Mwezi Mzima**
+- [ ] Jenga programu shirikishi changamano zenye mifumo ya hali ya juu ya uhuishaji
+- [ ] Jifunze maktaba za uhuishaji kama GSAP au unda injini yako ya uhuishaji
+- [ ] Changia katika miradi huria ya uendelezaji wa michezo na uhuishaji
+- [ ] Bobea katika uboreshaji wa utendaji kwa programu zinazotumia sana michoro
+- [ ] Unda maudhui ya kielimu kuhusu uendelezaji wa michezo na uhuishaji
+- [ ] Jenga jalada la kazi linaloonyesha ujuzi wa hali ya juu wa upangaji programu shirikishi
 
-**Matumizi Halisi**: Ustadi wako wa michoro ya mchezo unahusiana moja kwa moja na:
-- **Programu za wavuti zenye mwingiliano**: Dashibodi za kimuktadha na interfaz za wakati halisi
-- **Uwasilishaji wa data**: Chati zilizo na michoro na picha zenye mwingiliano
-- **Programu za elimu**: Mifano ya mwingiliano na zana za kujifunza
-- **Maendeleo ya simu**: Michezo ya kugusa na udhibiti wa ishara
-- **Programu za desktop**: Programu za Electron zenye michoro laini
-- **Michoro ya wavuti**: Maktaba za CSS na JavaScript za michoro
+**Matumizi Katika Ulimwengu Halisi**: Ujuzi wako wa uhuishaji wa michezo unatumika moja kwa moja katika:
+- **Programu Shirikishi za Wavuti**: Dashibodi zinazobadilika na violesura vya wakati halisi
+- **Uwasilishaji wa Data kwa Michoro**: Chati zilizohuishwa na michoro shirikishi
+- **Programu za Kielimu**: Mielekeo shirikishi na zana za kujifunzia
+- **Uendelezaji wa Programu za Simu**: Michezo inayotumia mguso na ushughulikiaji wa ishara
+- **Programu za Kompyuta**: Programu za Electron zenye uhuishaji laini
+- **Uhuishaji wa Wavuti**: Maktaba za uhuishaji za CSS na JavaScript
 
-**Ujuzi wa Kitaalamu Uliopatikana**: Sasa unaweza:
-- **Kubuni** mifumo inayoendeshwa na matukio inayokua kwa ugumu
-- **Kutekeleza** michoro laini kwa kutumia kanuni za kihisabati
-- **Kutatua matatizo** ya mifumo changamano kwa kutumia zana za maendeleo ya kivinjari
-- **Kuboresha** utendaji wa mchezo kwa vifaa na vivinjari mbalimbali
-- **Kubuni** miundo ya msimbo rahisi kudumishwa kwa kutumia mifumo iliyo thibitishwa
+**Ujuzi wa Kitaalamu Uliopata**: Sasa unaweza:
+- **Kubuni** mifumo inayoendeshwa na matukio inayoweza kupanuka kadiri ugumu unavyoongezeka
+- **Tekeleza** uhuishaji laini kwa kutumia kanuni za hisabati
+- **Tatua hitilafu za** mifumo changamano ya mwingiliano kwa kutumia zana za wasanidi wa kivinjari
+- **Boresha** utendaji wa mchezo kwa vifaa na vivinjari tofauti
+- **Buni** miundo ya msimbo inayodumishika kwa kutumia mifumo iliyothibitishwa
 
-**Mafunzo ya Maendeleo ya Mchezo Uliyopata**:
-- **Usimamizi wa kiwango cha fremu**: Kuelewa FPS na udhibiti wa muda
-- **Udhibiti wa ingizo**: Mifumo ya kivinjari na mtandao ya kibodi
-- **Mzunguko wa maisha ya kitu**: Mtindo wa uundaji, masasisho, na uharibifu
-- **Mfanano wa hali**: Kudumisha hali ya mchezo thabiti kwa fremu zote
-- **Miundo ya matukio**: Mawasiliano yaliyotengwa kati ya mifumo ya mchezo
+**Dhana za Uendelezaji wa Mchezo Ulizobobea**:
+- **Usimamizi wa Kiwango cha Fremu**: Kuelewa FPS na vidhibiti vya muda
+- **Ushughulikiaji wa Ingizo**: Mifumo ya kibodi na matukio inayofanya kazi katika majukwaa mbalimbali
+- **Mzunguko wa Maisha wa Kitu**: Miundo ya uundaji, usasishaji na uharibifu
+- **Usawazishaji wa Hali**: Kudumisha hali thabiti ya mchezo katika fremu zote
+- **Usanifu wa Matukio**: Mawasiliano yasiyounganisha mifumo ya mchezo kwa karibu
 
-**Ngazi Ifuatayo**: Uko tayari kuongeza ufuatiliaji wa mgongano, mifumo ya pointi, athari za sauti, au kuchunguza mifumo ya michezo ya kisasa kama Phaser au Three.js!
+**Hatua Inayofuata**: Uko tayari kuongeza utambuzi wa migongano, mifumo ya alama, athari za sauti, au kuchunguza mifumo ya kisasa ya michezo kama Phaser au Three.js!
 
-🌟 **Ufanisi Umefunguliwa**: Umetengeneza mfumo kamili wa mchezo wenye usanifu wa kitaalamu wenye mifumo ya hali ya juu!
+🌟 **Mafanikio Yamefunguliwa**: Umejenga mfumo kamili wa mchezo shirikishi kwa kutumia mifumo ya kitaalamu ya usanifu!
 
 ## Kazi ya Nyumbani
 
-[Maoni kwenye msimbo wako](assignment.md)
+[Toa maoni kwenye msimbo wako](assignment.md)
 
 ---
 
 <!-- CO-OP TRANSLATOR DISCLAIMER START -->
-**Hatutoi Dhamana**:
-Nyaraka hii imetafsiriwa kwa kutumia huduma ya tafsiri ya AI [Co-op Translator](https://github.com/Azure/co-op-translator). Ingawa tunajitahidi kwa usahihi, tafadhali fahamu kwamba tafsiri zilizotengenezwa kiotomatiki zinaweza kuwa na makosa au kutokukamilika. Nyaraka asili katika lugha yake ya asili inapaswa kuchukuliwa kama chanzo cha kuaminika. Kwa taarifa muhimu, tafsiri ya kitaalamu inayotolewa na binadamu inapendekezwa. Hatubeba dhamana kwa kutoelewana au tafsiri potofu zitokanazo na matumizi ya tafsiri hii.
+**Kionyozo**:
+Hati hii imetafsiriwa kwa kutumia huduma ya tafsiri ya AI [Co-op Translator](https://github.com/Azure/co-op-translator). Ingawa tunajitahidi kupata usahihi, tafadhali fahamu kwamba tafsiri za kiotomatiki zinaweza kuwa na makosa au upungufu wa usahihi. Hati ya asili katika lugha yake halisi inapaswa kuchukuliwa kama chanzo cha mamlaka. Kwa taarifa muhimu, tafsiri ya kitaalamu inayofanywa na binadamu inapendekezwa. Hatutojibu kwa kuelewa vibaya au tafsiri potofu zinazotokea kutokana na matumizi ya tafsiri hii.
 <!-- CO-OP TRANSLATOR DISCLAIMER END -->

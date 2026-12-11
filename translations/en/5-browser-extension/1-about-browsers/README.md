@@ -16,6 +16,7 @@ journey
       Debug issues: 4: Student
       Polish experience: 5: Student
 ```
+
 ![Browser sketchnote](../../../../translated_images/en/browser.60317c9be8b7f84a.webp)
 > Sketchnote by [Wassim Chegham](https://dev.to/wassimchegham/ever-wondered-what-happens-when-you-type-in-a-url-in-an-address-bar-in-a-browser-3dob)
 
@@ -60,6 +61,7 @@ mindmap
       Performance Monitor
       Extension Inspector
 ```
+
 ## Understanding Web Browsers
 
 A web browser is essentially a sophisticated document interpreter. When you type "google.com" into the address bar, the browser performs a complex series of operations - requesting content from servers worldwide, then parsing and rendering that code into the interactive web pages you see.
@@ -95,6 +97,7 @@ sequenceDiagram
     Browser->>User: Renders complete web page
     Extension->>User: Show extension UI updates
 ```
+
 **Here's what this process accomplishes:**
 - **Translates** the human-readable URL into a server IP address through DNS lookup
 - **Establishes** a secure connection with the web server using HTTP or HTTPS protocols
@@ -159,6 +162,7 @@ quadrantChart
     Time Trackers: [0.7, 0.6]
     Screenshot Tools: [0.4, 0.4]
 ```
+
 **Popular extension categories and their benefits:**
 - **Productivity Tools**: Task managers, note-taking apps, and time trackers that help you stay organized
 - **Security Enhancements**: Password managers, ad blockers, and privacy tools that protect your data
@@ -212,6 +216,7 @@ flowchart TD
     style I fill:#f3e5f5
     style J fill:#fff3e0
 ```
+
 ```bash
 # Step 1: Build your extension
 npm run build
@@ -252,15 +257,15 @@ This approach follows the principle of "learning by doing" that has proven effec
 
 Before beginning development, let's gather the required resources and dependencies:
 
-**Required API Access:**
-- **[CO2 Signal API key](https://www.co2signal.com/)**: Enter your email address to receive your free API key
-- **[Region code](http://api.electricitymap.org/v3/zones)**: Find your region code using the [Electricity Map](https://www.electricitymap.org/map) (for example, Boston uses 'US-NEISO')
+**Data source (free, no API key needed):**
+- **[Carbon Intensity API](https://carbon-intensity.github.io/api-definitions/)**: Run by Great Britain's National Energy System Operator (NESO). It reports how much CO₂ each region's electricity produces, updated every half hour. There's nothing to sign up for.
+- **A UK postcode area**: The first part of a postcode, for example `SW1A`, `RG41` or `TF8`. The API covers Great Britain only (England, Scotland and Wales, not Northern Ireland), so if you live elsewhere, use one of these examples.
 
 **Development Tools:**
-- **[Node.js and NPM](https://www.npmjs.com)**: Package management tool for installing project dependencies
+- **[Node.js and npm](https://nodejs.org/en/download)**: Install Node.js to get npm, the tool that installs this project's dependencies.
 - **[Starter code](../../../../5-browser-extension/start)**: Download the `start` folder to begin development
 
-✅ **Learn More**: Enhance your package management skills with this [comprehensive Learn module](https://docs.microsoft.com/learn/modules/create-nodejs-project-dependencies/?WT.mc_id=academic-77807-sagibbon)
+✅ **Learn More**: Enhance your package management skills with this [comprehensive Learn module](https://learn.microsoft.com/training/modules/create-nodejs-project-dependencies/?WT.mc_id=academic-77807-sagibbon)
 
 ### Understanding the Project Structure
 
@@ -286,9 +291,9 @@ project-root/
 - **`main.js`**: **Contains** the final bundled JavaScript after the build process
 - **`src/index.js`**: **Houses** your main development code that gets compiled into `main.js`
 
-> 💡 **Organization Tip**: Store your API key and region code in a secure note for easy reference during development. You'll need these values to test your extension's functionality.
+> 💡 **Organization Tip**: Pick the postcode area you'll test with, such as `SW1A`, and keep it handy. You'll type it into your extension to check that it works.
 
-✅ **Security Note**: Never commit API keys or sensitive credentials to your code repository. We'll show you how to handle these securely in the next steps.
+✅ **Security Note**: This API is open, so you don't need a key. Many APIs do need one. When they do, never commit API keys or other credentials to your code repository.
 
 ## Creating the Extension Interface
 
@@ -299,10 +304,10 @@ This follows the progressive disclosure principle used in interface design since
 ### Extension Views Overview
 
 **Setup View** - First-time user configuration:
-![screenshot of the completed extension open in a browser, displaying a form with inputs for region name and API key.](../../../../translated_images/en/1.b6da8c1394b07491.webp)
+![screenshot of the completed extension, displaying a form with an input for a UK postcode area.](../../../../translated_images/en/1.b6da8c1394b07491.webp)
 
 **Results View** - Carbon footprint data display:
-![screenshot of the completed extension displaying values for carbon usage and fossil fuel percentage for the US-NEISO region.](../../../../translated_images/en/2.1dae52ff08042246.webp)
+![screenshot of the completed extension displaying values for carbon usage and fossil fuel percentage for the London (SW1A) area.](../../../../translated_images/en/2.1dae52ff08042246.webp)
 
 ### Building the Configuration Form
 
@@ -316,12 +321,8 @@ In the `/dist/index.html` file, add this form structure:
         <h2>New? Add your Information</h2>
     </div>
     <div>
-        <label for="region">Region Name</label>
-        <input type="text" id="region" required class="region-name" />
-    </div>
-    <div>
-        <label for="api">Your API Key from tmrow</label>
-        <input type="text" id="api" required class="api-key" />
+        <label for="region">UK postcode area</label>
+        <input type="text" id="region" required class="region-name" placeholder="SW1A" />
     </div>
     <button class="search-btn">Submit</button>
 </form>
@@ -330,7 +331,8 @@ In the `/dist/index.html` file, add this form structure:
 **Here's what this form accomplishes:**
 - **Creates** a semantic form structure with proper labels and input associations
 - **Enables** browser autocomplete functionality for improved user experience
-- **Requires** both fields to be filled before submission using the `required` attribute
+- **Requires** the field to be filled before submission using the `required` attribute
+- **Shows** an example value with the `placeholder` attribute
 - **Organizes** inputs with descriptive class names for easy styling and JavaScript targeting
 - **Provides** clear instructions for users who are setting up the extension for the first time
 
@@ -378,90 +380,91 @@ npm install
 ### Testing Your Progress
 
 At this point, you can test your extension:
-1. **Run** the build command to compile your code  
-2. **Load** the extension into your browser using the developer mode  
-3. **Verify** that the form displays correctly and looks professional  
-4. **Check** that all form elements are properly aligned and functional  
 
-**What you've accomplished:**  
-- **Built** the foundational HTML structure for your extension  
-- **Created** both configuration and results interfaces with proper semantic markup  
-- **Set up** a modern development workflow using industry-standard tools  
-- **Prepared** the foundation for adding interactive JavaScript functionality  
+1. **Run** the build command to compile your code
+2. **Load** the extension into your browser using the developer mode
+3. **Verify** that the form displays correctly and looks professional
+4. **Check** that all form elements are properly aligned and functional
 
-### 🔄 **Pedagogical Check-in**  
-**Extension Development Progress**: Verify your understanding before continuing:  
-- ✅ Can you explain the purpose of each file in the project structure?  
-- ✅ Do you understand how the build process transforms your source code?  
-- ✅ Why do we separate configuration and results into different UI sections?  
-- ✅ How does the form structure support both usability and accessibility?  
+**What you've accomplished:**
+- **Built** the foundational HTML structure for your extension
+- **Created** both configuration and results interfaces with proper semantic markup
+- **Set up** a modern development workflow using industry-standard tools
+- **Prepared** the foundation for adding interactive JavaScript functionality
 
-**Development Workflow Understanding**: You should now be able to:  
-1. **Modify** HTML and CSS for your extension interface  
-2. **Run** the build command to compile your changes  
-3. **Reload** the extension in your browser to test updates  
-4. **Debug** issues using browser developer tools  
+### 🔄 **Pedagogical Check-in**
+**Extension Development Progress**: Verify your understanding before continuing:
+- ✅ Can you explain the purpose of each file in the project structure?
+- ✅ Do you understand how the build process transforms your source code?
+- ✅ Why do we separate configuration and results into different UI sections?
+- ✅ How does the form structure support both usability and accessibility?
 
-You've completed the first phase of browser extension development. Like how the Wright brothers first needed to understand aerodynamics before achieving flight, understanding these foundational concepts prepares you for building more complex interactive features in the next lesson.  
+**Development Workflow Understanding**: You should now be able to:
+1. **Modify** HTML and CSS for your extension interface
+2. **Run** the build command to compile your changes
+3. **Reload** the extension in your browser to test updates
+4. **Debug** issues using browser developer tools
 
-## GitHub Copilot Agent Challenge 🚀  
+You've completed the first phase of browser extension development. Like how the Wright brothers first needed to understand aerodynamics before achieving flight, understanding these foundational concepts prepares you for building more complex interactive features in the next lesson.
 
-Use the Agent mode to complete the following challenge:  
+## GitHub Copilot Agent Challenge 🚀
 
-**Description:** Enhance the browser extension by adding form validation and user feedback features to improve the user experience when entering API keys and region codes.  
+Use the Agent mode to complete the following challenge:
 
-**Prompt:** Create JavaScript validation functions that check if the API key field contains at least 20 characters and if the region code follows the correct format (like 'US-NEISO'). Add visual feedback by changing input border colors to green for valid inputs and red for invalid ones. Also add a toggle feature to show/hide the API key for security purposes.  
+**Description:** Enhance the browser extension by adding form validation and user feedback features to improve the user experience when entering a postcode area.
 
-Learn more about [agent mode](https://code.visualstudio.com/blogs/2025/02/24/introducing-copilot-agent-mode) here.  
+**Prompt:** Create a JavaScript validation function that checks if the postcode area field looks like the first part of a UK postcode: one or two letters, then a digit, then an optional letter or digit (like 'SW1A', 'RG41' or 'TF8'). Add visual feedback by changing the input border color to green for valid input and red for invalid input. Also show a short hint under the field with example postcode areas.
 
-## 🚀 Challenge  
+Learn more about [agent mode](https://code.visualstudio.com/blogs/2025/02/24/introducing-copilot-agent-mode) here.
 
-Take a look at a browser extension store and install one to your browser. You can examine its files in interesting ways. What do you discover?  
+## 🚀 Challenge
 
-## Post-Lecture Quiz  
+Take a look at a browser extension store and install one to your browser. You can examine its files in interesting ways. What do you discover?
 
-[Post-lecture quiz](https://ff-quizzes.netlify.app/web/quiz/24)  
+## Post-Lecture Quiz
 
-## Review & Self Study  
+[Post-lecture quiz](https://ff-quizzes.netlify.app/web/quiz/24)
 
-In this lesson you learned a little about the history of the web browser; take this opportunity to learn about how the inventors of the World Wide Web envisioned its use by reading more about its history. Some useful sites include:  
+## Review & Self Study
 
-[The History of Web Browsers](https://www.mozilla.org/firefox/browsers/browser-history/)  
+In this lesson you learned a little about the history of the web browser; take this opportunity to learn about how the inventors of the World Wide Web envisioned its use by reading more about its history. Some useful sites include:
 
-[History of the Web](https://webfoundation.org/about/vision/history-of-the-web/)  
+[The History of Web Browsers](https://www.mozilla.org/firefox/browsers/browser-history/)
 
-[An interview with Tim Berners-Lee](https://www.theguardian.com/technology/2019/mar/12/tim-berners-lee-on-30-years-of-the-web-if-we-dream-a-little-we-can-get-the-web-we-want)  
+[How the World Wide Web began and how it works](https://developer.mozilla.org/en-US/docs/Glossary/World_Wide_Web)
 
-### ⚡ **What You Can Do in the Next 5 Minutes**  
-- [ ] Open Chrome/Edge extensions page (chrome://extensions) and explore what you have installed  
-- [ ] Look at your browser's DevTools Network tab while loading a webpage  
-- [ ] Try viewing page source (Ctrl+U) to see HTML structure  
-- [ ] Inspect any webpage element and modify its CSS in DevTools  
+[An interview with Tim Berners-Lee](https://www.theguardian.com/technology/2019/mar/12/tim-berners-lee-on-30-years-of-the-web-if-we-dream-a-little-we-can-get-the-web-we-want)
 
-### 🎯 **What You Can Accomplish This Hour**  
-- [ ] Complete the post-lesson quiz and understand browser fundamentals  
-- [ ] Create a basic manifest.json file for a browser extension  
-- [ ] Build a simple "Hello World" extension that shows a popup  
-- [ ] Test loading your extension in developer mode  
-- [ ] Explore the browser extension documentation for your target browser  
+### ⚡ **What You Can Do in the Next 5 Minutes**
+- [ ] Open Chrome/Edge extensions page (chrome://extensions) and explore what you have installed
+- [ ] Look at your browser's DevTools Network tab while loading a webpage
+- [ ] Try viewing page source (Ctrl+U) to see HTML structure
+- [ ] Inspect any webpage element and modify its CSS in DevTools
 
-### 📅 **Your Week-Long Extension Journey**  
-- [ ] Complete a functional browser extension with real utility  
-- [ ] Learn about content scripts, background scripts, and popup interactions  
-- [ ] Master browser APIs like storage, tabs, and messaging  
-- [ ] Design user-friendly interfaces for your extension  
-- [ ] Test your extension across different websites and scenarios  
-- [ ] Publish your extension to the browser's extension store  
+### 🎯 **What You Can Accomplish This Hour**
+- [ ] Complete the post-lesson quiz and understand browser fundamentals
+- [ ] Create a basic manifest.json file for a browser extension
+- [ ] Build a simple "Hello World" extension that shows a popup
+- [ ] Test loading your extension in developer mode
+- [ ] Explore the browser extension documentation for your target browser
 
-### 🌟 **Your Month-Long Browser Development**  
-- [ ] Build multiple extensions solving different user problems  
-- [ ] Learn advanced browser APIs and security best practices  
-- [ ] Contribute to open source browser extension projects  
-- [ ] Master cross-browser compatibility and progressive enhancement  
-- [ ] Create extension development tools and templates for others  
-- [ ] Become a browser extension expert who helps other developers  
+### 📅 **Your Week-Long Extension Journey**
+- [ ] Complete a functional browser extension with real utility
+- [ ] Learn about content scripts, background scripts, and popup interactions
+- [ ] Master browser APIs like storage, tabs, and messaging
+- [ ] Design user-friendly interfaces for your extension
+- [ ] Test your extension across different websites and scenarios
+- [ ] Publish your extension to the browser's extension store
 
-## 🎯 Your Browser Extension Mastery Timeline  
+### 🌟 **Your Month-Long Browser Development**
+- [ ] Build multiple extensions solving different user problems
+- [ ] Learn advanced browser APIs and security best practices
+- [ ] Contribute to open source browser extension projects
+- [ ] Master cross-browser compatibility and progressive enhancement
+- [ ] Create extension development tools and templates for others
+- [ ] Become a browser extension expert who helps other developers
+
+## 🎯 Your Browser Extension Mastery Timeline
 
 ```mermaid
 timeline
@@ -513,28 +516,29 @@ timeline
                            : Security best practices
                            : Enterprise features
                            : Framework integration
-```  
-### 🛠️ Your Extension Development Toolkit Summary  
+```
 
-After completing this lesson, you now have:  
-- **Browser Architecture Knowledge**: Understanding of rendering engines, security models, and extension integration  
-- **Development Environment**: Modern toolchain with Webpack, NPM, and debugging capabilities  
-- **UI/UX Foundation**: Semantic HTML structure with progressive disclosure patterns  
-- **Security Awareness**: Understanding of browser permissions and safe development practices  
-- **Cross-Browser Concepts**: Knowledge of compatibility considerations and testing approaches  
-- **API Integration**: Foundation for working with external data sources  
-- **Professional Workflow**: Industry-standard development and testing procedures  
+### 🛠️ Your Extension Development Toolkit Summary
 
-**Real-World Applications**: These skills directly apply to:  
-- **Web Development**: Single-page applications and progressive web apps  
-- **Desktop Applications**: Electron and web-based desktop software  
-- **Mobile Development**: Hybrid apps and web-based mobile solutions  
-- **Enterprise Tools**: Internal productivity applications and workflow automation  
-- **Open Source**: Contributing to browser extension projects and web standards  
+After completing this lesson, you now have:
+- **Browser Architecture Knowledge**: Understanding of rendering engines, security models, and extension integration
+- **Development Environment**: Modern toolchain with Webpack, NPM, and debugging capabilities
+- **UI/UX Foundation**: Semantic HTML structure with progressive disclosure patterns
+- **Security Awareness**: Understanding of browser permissions and safe development practices
+- **Cross-Browser Concepts**: Knowledge of compatibility considerations and testing approaches
+- **API Integration**: Foundation for working with external data sources
+- **Professional Workflow**: Industry-standard development and testing procedures
 
-**Next Level**: You're ready to add interactive functionality, work with browser APIs, and create extensions that solve real user problems!  
+**Real-World Applications**: These skills directly apply to:
+- **Web Development**: Single-page applications and progressive web apps
+- **Desktop Applications**: Electron and web-based desktop software
+- **Mobile Development**: Hybrid apps and web-based mobile solutions
+- **Enterprise Tools**: Internal productivity applications and workflow automation
+- **Open Source**: Contributing to browser extension projects and web standards
 
-## Assignment  
+**Next Level**: You're ready to add interactive functionality, work with browser APIs, and create extensions that solve real user problems!
+
+## Assignment 
 
 [Restyle your extension](assignment.md)
 
@@ -542,5 +546,5 @@ After completing this lesson, you now have:
 
 <!-- CO-OP TRANSLATOR DISCLAIMER START -->
 **Disclaimer**:
-This document has been translated using the AI translation service [Co-op Translator](https://github.com/Azure/co-op-translator). While we strive for accuracy, please be aware that automated translations may contain errors or inaccuracies. The original document in its native language should be considered the authoritative source. For critical information, professional human translation is recommended. We are not liable for any misunderstandings or misinterpretations arising from the use of this translation.
+This document has been translated using AI translation service [Co-op Translator](https://github.com/Azure/co-op-translator). While we strive for accuracy, please be aware that automated translations may contain errors or inaccuracies. The original document in its native language should be considered the authoritative source. For critical information, professional human translation is recommended. We are not liable for any misunderstandings or misinterpretations arising from the use of this translation.
 <!-- CO-OP TRANSLATOR DISCLAIMER END -->

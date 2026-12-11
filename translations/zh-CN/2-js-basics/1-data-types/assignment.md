@@ -2,37 +2,37 @@
 
 ## 说明
 
-想象你正在构建一个现代的电子商务购物车系统。此作业将帮助你理解不同的 JavaScript 数据类型如何协同工作以创建真实世界的应用程序。
+想象一下，你正在构建一个现代电子商务购物车系统。本作业将帮助你了解不同的 JavaScript 数据类型如何协同工作，以创建真实世界的应用程序。
 
 ### 你的任务
 
-创建一个关于如何在购物车应用中使用 JavaScript 数据类型的全面分析。针对七种原始数据类型和对象，你需要：
+全面分析你会如何在购物车应用程序中使用 JavaScript 数据类型。对于七种原始数据类型和对象，你需要：
 
-1. **识别** 数据类型及其用途  
-2. **解释** 为什么这种数据类型是特定购物车功能的最佳选择  
-3. **提供** 展示该数据类型使用的真实代码示例  
-4. **描述** 这种数据类型如何与购物车的其他部分交互  
+1. <strong>识别</strong>数据类型及其用途
+2. <strong>解释</strong>为什么这种数据类型是特定购物车功能的最佳选择
+3. <strong>提供</strong>展示该数据类型实际应用的真实代码示例
+4. <strong>描述</strong>该数据类型如何与购物车的其他部分交互
 
 ### 需要涵盖的数据类型
 
-**原始数据类型：**  
-- **String**：产品名称、描述、用户信息  
-- **Number**：价格、数量、税费计算  
-- **Boolean**：商品可用性、用户偏好、购物车状态  
-- **Null**：有意为空的值（如缺失的折扣代码）  
-- **Undefined**：未初始化的值或缺失的数据  
-- **Symbol**：唯一标识符（高级用法）  
-- **BigInt**：大额财务计算（高级用法）  
+**原始数据类型：**
+- **String**：商品名称、描述、用户信息
+- **Number**：价格、数量、税费计算
+- **Boolean**：商品可用性、用户偏好、购物车状态
+- **Null**：有意设为空的值（例如缺失的折扣码）
+- **Undefined**：未初始化的值或缺失的数据
+- **Symbol**：唯一标识符（高级用法）
+- **BigInt**：大型财务计算（高级用法）
 
-**引用类型：**  
-- **Object**：产品详情、用户资料、购物车内容  
-- **Array**：产品列表、订单历史、分类  
+**引用类型：**
+- **Object**：商品详情、用户资料、购物车内容
+- **Array**：商品列表、订单历史、类别
 
 ### 每种数据类型的示例格式
 
-对于每个数据类型，按如下结构组织你的回应：
+对于每种数据类型，请按以下格式组织你的回答：
 
-```markdown
+````markdown
 ## [Data Type Name]
 
 **Purpose in Shopping Cart:** [Explain what this data type does]
@@ -43,52 +43,52 @@
 ```javascript
 // Your realistic code example here
 ```
-  
-**实际应用：** [描述该数据类型在实践中的工作方式]
 
-**交互关系：** [解释该数据类型如何与其他数据类型协作]  
-```
+**Real-world Usage:** [Describe how this would work in practice]
 
-### Bonus Challenges
+**Interactions:** [Explain how this data type works with others]
+````
 
-1. **Type Coercion**: Show an example where JavaScript automatically converts between data types in your shopping cart (e.g., string "5" + number 10)
+### 加分挑战
 
-2. **Data Validation**: Demonstrate how you would check if user input is the correct data type before processing
+1. <strong>类型强制转换</strong>：展示一个 JavaScript 在购物车中自动进行数据类型转换的示例（例如，字符串 "5" + 数字 10）
 
-3. **Performance Considerations**: Explain when you might choose one data type over another for performance reasons
+2. <strong>数据验证</strong>：演示在处理用户输入之前，如何检查其数据类型是否正确
 
-### Submission Guidelines
+3. <strong>性能考量</strong>：解释出于性能原因，你可能会在什么情况下选择一种数据类型而非另一种
 
-- Create a markdown document with clear headings for each data type
-- Include working JavaScript code examples
-- Use realistic e-commerce scenarios in your examples
-- Explain your reasoning clearly for beginners to understand
-- Test your code examples to ensure they work correctly
+### 提交指南
 
-## Rubric
+- 创建一份 Markdown 文档，为每种数据类型设置清晰的标题
+- 包含可运行的 JavaScript 代码示例
+- 在示例中使用真实的电子商务场景
+- 清楚地解释你的推理，让初学者能够理解
+- 测试你的代码示例，确保它们能够正常运行
 
-| Criteria | Exemplary (90-100%) | Proficient (80-89%) | Developing (70-79%) | Needs Improvement (Below 70%) |
+## 评分标准
+
+| 评估标准 | 优秀 (90-100%) | 熟练 (80-89%) | 发展中 (70-79%) | 需要改进 (低于 70%) |
 |----------|---------------------|---------------------|---------------------|------------------------------|
-| **Data Type Coverage** | All 7 primitive types and objects/arrays covered with detailed explanations | 6-7 data types covered with good explanations | 4-5 data types covered with basic explanations | Fewer than 4 data types or minimal explanations |
-| **Code Examples** | All examples are realistic, working, and well-commented | Most examples work and are relevant to e-commerce | Some examples work but may be generic | Code examples are incomplete or non-functional |
-| **Real-world Application** | Clearly connects each data type to practical shopping cart features | Good connection to e-commerce scenarios | Some connection to shopping cart context | Limited real-world application demonstrated |
-| **Technical Accuracy** | All technical information is correct and demonstrates deep understanding | Most technical information is accurate | Generally accurate with minor errors | Contains significant technical errors |
-| **Communication** | Explanations are clear, beginner-friendly, and well-organized | Good explanations that are mostly clear | Explanations are understandable but may lack clarity | Explanations are unclear or poorly organized |
-| **Bonus Elements** | Includes multiple bonus challenges with excellent execution | Includes one or more bonus challenges well done | Attempts bonus challenges with mixed success | No bonus challenges attempted |
+| <strong>数据类型覆盖范围</strong> | 涵盖全部 7 种原始类型以及对象/数组，并有详细说明 | 涵盖 6-7 种数据类型，并有较好的说明 | 涵盖 4-5 种数据类型，并有基本说明 | 涵盖少于 4 种数据类型，或说明很少 |
+| <strong>代码示例</strong> | 所有示例都真实、可运行且注释完善 | 大多数示例可运行，并且与电子商务相关 | 部分示例可运行，但可能比较笼统 | 代码示例不完整或无法运行 |
+| <strong>现实应用</strong> | 清楚地将每种数据类型与实用的购物车功能联系起来 | 与电子商务场景联系良好 | 与购物车场景有一定联系 | 展示的现实应用有限 |
+| <strong>技术准确性</strong> | 所有技术信息均准确，并体现出深入理解 | 大多数技术信息准确 | 总体准确，但有轻微错误 | 存在重大技术错误 |
+| <strong>表达</strong> | 说明清晰、适合初学者且组织有序 | 说明良好，大多清晰易懂 | 说明可以理解，但可能不够清晰 | 说明不清晰或组织不佳 |
+| <strong>加分项</strong> | 包含多个加分挑战，且完成出色 | 包含一个或多个完成良好的加分挑战 | 尝试了加分挑战，但完成情况参差不齐 | 未尝试任何加分挑战 |
 
-### Learning Objectives
+### 学习目标
 
-By completing this assignment, you will:
-- ✅ **Understand** the seven JavaScript primitive data types and their uses
-- ✅ **Apply** data types to real-world programming scenarios
-- ✅ **Analyze** when to choose specific data types for different purposes
-- ✅ **Create** working code examples that demonstrate data type usage
-- ✅ **Explain** technical concepts in beginner-friendly language
-- ✅ **Connect** fundamental programming concepts to practical applications
+完成本作业后，你将能够：
+- ✅ <strong>理解</strong>七种 JavaScript 原始数据类型及其用途
+- ✅ <strong>应用</strong>数据类型解决现实世界中的编程问题
+- ✅ <strong>分析</strong>在不同用途下何时选择特定数据类型
+- ✅ <strong>创建</strong>展示数据类型用法的可运行代码示例
+- ✅ <strong>解释</strong>适合初学者理解的技术概念
+- ✅ <strong>联系</strong>基础编程概念与实际应用
 
 ---
 
 <!-- CO-OP TRANSLATOR DISCLAIMER START -->
-**免责声明**：  
-本文件由 AI 翻译服务 [Co-op Translator](https://github.com/Azure/co-op-translator) 翻译完成。虽然我们力求准确，但请注意自动翻译可能存在错误或不准确之处。原始文件的母语版本应被视为权威来源。对于关键内容，建议使用专业人工翻译。因使用本翻译所引起的任何误解或误释，我们概不负责。
+**免责声明**：
+本文件由 AI 翻译服务 [Co-op Translator](https://github.com/Azure/co-op-translator) 翻译完成。尽管我们力求准确，但请注意，自动翻译可能包含错误或不准确之处。原始语言版文件应视为权威来源。对于重要信息，建议使用专业人工翻译。我们对因使用本翻译而产生的任何误解或误释不承担责任。
 <!-- CO-OP TRANSLATOR DISCLAIMER END -->

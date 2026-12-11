@@ -1,55 +1,55 @@
-# Crea un Sitio Web de Currículum Usando VSCode.dev
+# Crea un sitio web de currículum usando VSCode.dev
 
-Transforma tus perspectivas profesionales construyendo un sitio web profesional de currículum que muestre tus habilidades y experiencia en un formato interactivo y moderno. En lugar de enviar PDFs tradicionales, imagina proporcionar a los reclutadores un sitio web elegante y responsive que demuestre tanto tus calificaciones como tus capacidades de desarrollo web.
+Transforma tus perspectivas profesionales creando un sitio web de currículum profesional que muestre tus habilidades y experiencia en un formato interactivo y moderno. En lugar de enviar archivos PDF tradicionales, imagina ofrecer a los reclutadores un sitio web elegante y adaptable que demuestre tanto tus cualificaciones como tus capacidades de desarrollo web.
 
-Esta tarea práctica pone en práctica todas tus habilidades en VSCode.dev mientras creas algo genuinamente útil para tu carrera. Experimentarás el flujo completo de desarrollo web, desde la creación del repositorio hasta el despliegue, todo dentro de tu navegador.
+Esta tarea práctica pone en uso todas tus habilidades de VSCode.dev mientras creas algo realmente útil para tu carrera. Experimentarás el flujo de trabajo completo de desarrollo web —desde la creación del repositorio hasta la implementación— todo desde tu navegador.
 
-Al completar este proyecto, tendrás una presencia profesional en línea que puede ser fácilmente compartida con potenciales empleadores, actualizada a medida que crecen tus habilidades, y personalizada para coincidir con tu marca personal. Este es exactamente el tipo de proyecto práctico que demuestra habilidades reales de desarrollo web.
+Al completar este proyecto, tendrás una presencia profesional en línea que podrás compartir fácilmente con posibles empleadores, actualizar a medida que crezcan tus habilidades y personalizar para que coincida con tu marca personal. Este es exactamente el tipo de proyecto práctico que demuestra habilidades de desarrollo web aplicables al mundo real.
 
-## Objetivos de Aprendizaje
+## Objetivos de aprendizaje
 
 Después de completar esta tarea, podrás:
 
-- **Crear** y administrar un proyecto completo de desarrollo web usando VSCode.dev
-- **Estructurar** un sitio web profesional usando elementos semánticos de HTML
-- **Estilizar** diseños responsivos con técnicas modernas de CSS
-- **Implementar** características interactivas usando tecnologías web básicas
-- **Desplegar** un sitio web en vivo accesible mediante una URL compartible
-- **Demostrar** mejores prácticas de control de versiones durante todo el proceso de desarrollo
+- **Crear** y gestionar un proyecto completo de desarrollo web usando VSCode.dev
+- **Estructurar** un sitio web profesional usando elementos HTML semánticos
+- **Diseñar** diseños adaptables con técnicas CSS modernas
+- **Implementar** funciones interactivas usando tecnologías web básicas
+- **Implementar** un sitio web activo accesible mediante una URL para compartir
+- **Demostrar** las mejores prácticas de control de versiones durante todo el proceso de desarrollo
 
-## Prerrequisitos
+## Requisitos previos
 
 Antes de comenzar esta tarea, asegúrate de tener:
 
-- Una cuenta en GitHub (crea una en [github.com](https://github.com/) si es necesario)
-- Haber completado la lección de VSCode.dev que cubre navegación de interfaz y operaciones básicas
-- Comprensión básica de la estructura HTML y conceptos de estilo CSS
+- Una cuenta de GitHub (crea una en [github.com](https://github.com/) si la necesitas)
+- Haber completado la lección de VSCode.dev sobre navegación por la interfaz y operaciones básicas
+- Conocimientos básicos de la estructura HTML y los conceptos de estilo CSS
 
-## Configuración del Proyecto y Creación del Repositorio
+## Configuración del proyecto y creación del repositorio
 
-Comencemos estableciendo la base de tu proyecto. Este proceso refleja flujos de trabajo reales donde los proyectos comienzan con la inicialización adecuada del repositorio y la planificación de la estructura.
+Empecemos por sentar las bases de tu proyecto. Este proceso refleja los flujos de trabajo de desarrollo del mundo real, donde los proyectos comienzan con la inicialización adecuada del repositorio y la planificación de la estructura.
 
-### Paso 1: Crea Tu Repositorio en GitHub
+### Paso 1: Crea tu repositorio de GitHub
 
-Configurar un repositorio dedicado asegura que tu proyecto esté organizado adecuadamente y controlado en versiones desde el principio.
+Configurar un repositorio dedicado garantiza que tu proyecto esté correctamente organizado y bajo control de versiones desde el principio.
 
-1. **Navega** a [GitHub.com](https://github.com) e inicia sesión en tu cuenta
-2. **Haz clic** en el botón verde "New" o el icono "+" en la esquina superior derecha
-3. **Nombra** tu repositorio `my-resume` (o elige un nombre personalizado como `john-smith-resume`)
-4. **Agrega** una breve descripción: "Sitio web profesional de currículum construido con HTML y CSS"
-5. **Selecciona** "Public" para que tu currículum sea accesible a empleadores potenciales
+1. **Ve** a [GitHub.com](https://github.com) e inicia sesión en tu cuenta
+2. **Haz clic** en el botón verde "New" o en el icono "+" de la esquina superior derecha
+3. **Asigna** a tu repositorio el nombre `my-resume` (o elige un nombre personalizado como `john-smith-resume`)
+4. **Añade** una descripción breve: "Sitio web de currículum profesional creado con HTML y CSS"
+5. **Selecciona** "Public" para que los posibles empleadores puedan acceder a tu currículum
 6. **Marca** "Add a README file" para crear una descripción inicial del proyecto
 7. **Haz clic** en "Create repository" para finalizar la configuración
 
-> 💡 **Consejo para nombrar el repositorio**: Usa nombres descriptivos y profesionales que indiquen claramente el propósito del proyecto. Esto ayuda al compartirlo con empleadores o en revisiones de portafolio.
+> 💡 **Consejo para nombrar el repositorio**: Usa nombres descriptivos y profesionales que indiquen claramente el propósito del proyecto. Esto resulta útil al compartirlo con empleadores o durante las revisiones de portafolios.
 
-### Paso 2: Inicializa la Estructura del Proyecto
+### Paso 2: Inicializa la estructura del proyecto
 
 Como VSCode.dev requiere al menos un archivo para abrir un repositorio, crearemos nuestro archivo HTML principal directamente en GitHub antes de cambiar al editor web.
 
 1. **Haz clic** en el enlace "creating a new file" en tu nuevo repositorio
-2. **Escribe** `index.html` como el nombre del archivo
-3. **Agrega** esta estructura HTML inicial:
+2. **Escribe** `index.html` como nombre del archivo
+3. **Añade** esta estructura HTML inicial:
 
 ```html
 <!DOCTYPE html>
@@ -66,49 +66,50 @@ Como VSCode.dev requiere al menos un archivo para abrir un repositorio, crearemo
 </html>
 ```
 
-4. **Escribe** un mensaje para el commit: "Add initial HTML structure"
-5. **Haz clic** en "Commit new file" para guardar tus cambios
+4. **Escribe** un mensaje de confirmación: "Add initial HTML structure"
+5. **Haz clic** en "Commit new file" para guardar los cambios
 
-![Creando el archivo inicial en GitHub](../../../../translated_images/es/new-file-github.com.c886796d800e8056.webp)
+![Creación del archivo inicial en GitHub](../../../../translated_images/es/new-file-github.com.c886796d800e8056.webp)
 
-**Esto es lo que logra esta configuración inicial:**
-- **Establece** la estructura correcta del documento HTML5 con elementos semánticos
-- **Incluye** la meta etiqueta viewport para compatibilidad con diseño responsive
-- **Define** un título descriptivo de página que aparece en pestañas del navegador
-- **Crea** la base para una organización profesional del contenido
+**Esto es lo que consigue esta configuración inicial:**
+- **Establece** una estructura adecuada de documento HTML5 con elementos semánticos
+- **Incluye** la metaetiqueta viewport para la compatibilidad con el diseño adaptable
+- **Define** un título de página descriptivo que aparece en las pestañas del navegador
+- **Crea** los cimientos para una organización profesional del contenido
 
-## Trabajando en VSCode.dev
 
-Ahora que la base de tu repositorio está establecida, vamos a pasar a VSCode.dev para el trabajo principal de desarrollo. Este editor web proporciona todas las herramientas necesarias para el desarrollo profesional web.
+## Trabajar en VSCode.dev
 
-### Paso 3: Abre Tu Proyecto en VSCode.dev
+Ahora que ya sentaste las bases de tu repositorio, pasemos a VSCode.dev para realizar el trabajo principal de desarrollo. Este editor web ofrece todas las herramientas necesarias para el desarrollo web profesional.
 
-1. **Navega** a [vscode.dev](https://vscode.dev) en una nueva pestaña del navegador
+### Paso 3: Abre tu proyecto en VSCode.dev
+
+1. **Ve** a [vscode.dev](https://vscode.dev) en una nueva pestaña del navegador
 2. **Haz clic** en "Open Remote Repository" en la pantalla de bienvenida
 3. **Copia** la URL de tu repositorio desde GitHub y pégala en el campo de entrada
 
-   Formato: `https://github.com/tu-usuario/my-resume`
+   Formato: `https://github.com/your-username/my-resume`
    
-   *Sustituye `tu-usuario` por tu nombre real de usuario en GitHub*
+   *Reemplaza `your-username` con tu nombre de usuario real de GitHub*
 
-4. **Presiona** Enter para cargar tu proyecto
+4. **Pulsa** Enter para cargar tu proyecto
 
 ✅ **Indicador de éxito**: Deberías ver los archivos de tu proyecto en la barra lateral del Explorador y `index.html` disponible para editar en el área principal del editor.
 
 ![Proyecto cargado en VSCode.dev](../../../../translated_images/es/project-on-vscode.dev.e79815a9a95ee7fe.webp)
 
-**Qué verás en la interfaz:**
+**Lo que verás en la interfaz:**
 - **Barra lateral del Explorador**: **Muestra** los archivos y la estructura de carpetas de tu repositorio
-- **Área del editor**: **Muestra** el contenido de archivos seleccionados para editar
-- **Barra de actividad**: **Proporciona** acceso a funciones como Control de Código Fuente y Extensiones
-- **Barra de estado**: **Indica** el estado de conexión y la rama actual
+- **Área del editor**: **Muestra** el contenido de los archivos seleccionados para editarlos
+- **Barra de actividades**: **Proporciona** acceso a funciones como Control de código fuente y Extensiones
+- **Barra de estado**: **Indica** el estado de la conexión y la información de la rama actual
 
-### Paso 4: Construye el Contenido de Tu Currículum
+### Paso 4: Crea el contenido de tu currículum
 
-Reemplaza el contenido marcador de posición en `index.html` con una estructura completa de currículum. Este HTML brinda la base para una presentación profesional de tus cualificaciones.
+Reemplaza el contenido de ejemplo en `index.html` por una estructura de currículum completa. Este HTML proporciona la base para una presentación profesional de tus cualificaciones.
 
 <details>
-<summary><b>Estructura Completa del Currículum en HTML</b></summary>
+<summary><b>Estructura HTML completa del currículum</b></summary>
 
 ```html
 <!DOCTYPE html>
@@ -117,7 +118,7 @@ Reemplaza el contenido marcador de posición en `index.html` con una estructura 
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link href="style.css" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@7.3.1/css/all.min.css" integrity="sha512-QeR2VH+lsBE5LSAe1Q5EnTBbe7XTBubt8dG93Y7gidSgdMCr8nVqKcfKAMyN96SV8KDbZVTDXChatu5G2KQGzg==" crossorigin="anonymous" referrerpolicy="no-referrer">
     <title>Your Name - Professional Resume</title>
 </head>
 <body>
@@ -209,26 +210,26 @@ Reemplaza el contenido marcador de posición en `index.html` con una estructura 
 ```
 </details>
 
-**Guías para personalizar:**
-- **Reemplaza** todo texto de marcador con tu información real
+**Pautas de personalización:**
+- **Reemplaza** todo el texto de ejemplo con tu información real
 - **Ajusta** las secciones según tu nivel de experiencia y enfoque profesional
-- **Añade** o elimina secciones según sea necesario (ej. Certificaciones, Trabajo Voluntario, Idiomas)
+- **Añade** o elimina secciones según sea necesario (p. ej., certificaciones, trabajo voluntario, idiomas)
 - **Incluye** enlaces a tus perfiles y proyectos reales
 
-### Paso 5: Crea Archivos de Apoyo
+### Paso 5: Crea los archivos complementarios
 
-Los sitios web profesionales requieren estructuras de archivos organizadas. Crea la hoja de estilos CSS y archivos de configuración necesarios para un proyecto completo.
+Los sitios web profesionales requieren estructuras de archivos organizadas. Crea la hoja de estilos CSS y los archivos de configuración necesarios para completar el proyecto.
 
 1. **Pasa el cursor** sobre el nombre de la carpeta de tu proyecto en la barra lateral del Explorador
-2. **Haz clic** en el icono "Nuevo Archivo" (📄+) que aparece
-3. **Crea** estos archivos uno a la vez:
-   - `style.css` (para estilos y diseño)
+2. **Haz clic** en el icono "New File" (📄+) que aparece
+3. **Crea** estos archivos de uno en uno:
+   - `style.css` (para los estilos y el diseño)
    - `codeswing.json` (para la configuración de la extensión de vista previa)
 
-**Creando el archivo CSS (`style.css`):**
+**Creación del archivo CSS (`style.css`):**
 
 <details>
-<summary><b>Estilos CSS Profesionales</b></summary>
+<summary><b>Estilos CSS profesionales</b></summary>
 
 ```css
 /* Modern Resume Styling */
@@ -401,7 +402,7 @@ li:before {
 ```
 </details>
 
-**Creando el archivo de configuración (`codeswing.json`):**
+**Creación del archivo de configuración (`codeswing.json`):**
 
 ```json
 {
@@ -410,172 +411,173 @@ li:before {
 }
 ```
 
-**Características del CSS:**
-- **Usa** CSS Grid para una estructura de diseño responsivo y profesional
-- **Implementa** esquemas de color modernos con encabezados en degradado
-- **Incluye** efectos hover y transiciones suaves para interactividad
-- **Proporciona** diseño responsive que funciona en todos los tamaños de dispositivo
-- **Añade** estilos amigables para impresión para generación de PDF
+**Características de CSS:**
+- **Usa** CSS Grid para una estructura de diseño adaptable y profesional
+- **Implementa** esquemas de color modernos con encabezados degradados
+- **Incluye** efectos al pasar el cursor y transiciones suaves para la interactividad
+- **Ofrece** un diseño adaptable que funciona en dispositivos de todos los tamaños
+- **Añade** estilos aptos para impresión para generar archivos PDF
 
-### Paso 6: Instala y Configura Extensiones
 
-Las extensiones mejoran tu experiencia de desarrollo proporcionando capacidades de vista previa en vivo y herramientas de flujo de trabajo mejoradas. La extensión CodeSwing es particularmente útil para proyectos de desarrollo web.
+### Paso 6: Instala y configura extensiones
 
-**Instalando la Extensión CodeSwing:**
+Las extensiones mejoran tu experiencia de desarrollo al ofrecer capacidades de vista previa en vivo y herramientas de flujo de trabajo mejoradas. La extensión CodeSwing es especialmente útil para proyectos de desarrollo web.
 
-1. **Haz clic** en el icono de Extensiones (🧩) en la Barra de Actividad
-2. **Busca** "CodeSwing" en el cuadro de búsqueda del marketplace
-3. **Selecciona** la extensión CodeSwing en los resultados
+**Instalación de la extensión CodeSwing:**
+
+1. **Haz clic** en el icono de Extensiones (🧩) de la Barra de actividades
+2. **Busca** "CodeSwing" en el cuadro de búsqueda del mercado
+3. **Selecciona** la extensión CodeSwing en los resultados de búsqueda
 4. **Haz clic** en el botón azul "Install"
 
-![Instalando la extensión CodeSwing](../../../../8-code-editor/images/install-extension.gif)
+![Instalación de la extensión CodeSwing](../../../../8-code-editor/images/install-extension.gif)
 
 **Lo que ofrece CodeSwing:**
-- **Permite** vista previa en vivo de tu sitio web mientras editas
-- **Muestra** cambios en tiempo real sin necesidad de refresco manual
-- **Soporta** múltiples tipos de archivos incluyendo HTML, CSS y JavaScript
-- **Proporciona** una experiencia integrada como entorno de desarrollo
+- **Permite** ver una vista previa en vivo de tu sitio web mientras lo editas
+- **Muestra** los cambios en tiempo real sin necesidad de actualizar manualmente
+- **Admite** varios tipos de archivo, incluidos HTML, CSS y JavaScript
+- **Ofrece** una experiencia de entorno de desarrollo integrado
 
-**Resultados inmediatos tras la instalación:**
-Una vez instalado CodeSwing, verás una vista previa en vivo de tu sitio de currículum aparecer en el editor. Esto te permite ver exactamente cómo luce tu sitio conforme haces cambios.
+**Resultados inmediatos después de la instalación:**
+Una vez instalado CodeSwing, verás una vista previa en vivo de tu sitio web de currículum en el editor. Esto te permite ver exactamente cómo luce tu sitio a medida que haces cambios.
 
-![Extensión CodeSwing mostrando vista previa en vivo](../../../../translated_images/es/after-codeswing-extension-pb.0ebddddcf73b5509.webp)
+![Extensión CodeSwing que muestra una vista previa en vivo](../../../../translated_images/es/after-codeswing-extension-pb.0ebddddcf73b5509.webp)
 
-**Entendiendo la interfaz mejorada:**
-- **Vista dividida**: **Muestra** tu código a un lado y la vista previa en vivo al otro
-- **Actualizaciones en tiempo real**: **Refleja** los cambios inmediatamente al escribir
-- **Vista previa interactiva**: **Permite** probar enlaces e interacciones
-- **Simulación móvil**: **Ofrece** capacidades para testar diseño responsive
+**Cómo entender la interfaz mejorada:**
+- **Vista dividida**: **Muestra** tu código en un lado y la vista previa en vivo en el otro
+- **Actualizaciones en tiempo real**: **Refleja** los cambios de inmediato a medida que escribes
+- **Vista previa interactiva**: **Te permite** probar enlaces e interacciones
+- **Simulación móvil**: **Ofrece** capacidades para probar diseños adaptables
 
-### Paso 7: Control de Versiones y Publicación
+### Paso 7: Control de versiones y publicación
 
-Ahora que tu sitio web de currículum está completo, usa Git para guardar tu trabajo y ponerlo disponible en línea.
+Ahora que tu sitio web de currículum está completo, usa Git para guardar tu trabajo y ponerlo a disposición en línea.
 
-**Haciendo commit de tus cambios:**
+**Confirmar tus cambios:**
 
-1. **Haz clic** en el icono de Control de Código Fuente (🌿) en la Barra de Actividad
+1. **Haz clic** en el icono de Control de código fuente (🌿) de la Barra de actividades
 2. **Revisa** todos los archivos que has creado y modificado en la sección "Changes"
-3. **Prepara** tus cambios haciendo clic en el icono "+" al lado de cada archivo
-4. **Escribe** un mensaje descriptivo para el commit, por ejemplo:
+3. **Prepara** tus cambios haciendo clic en el icono "+" junto a cada archivo
+4. **Escribe** un mensaje de confirmación descriptivo, como:
    - "Add complete resume website with responsive design"
    - "Implement professional styling and content structure"
-5. **Haz clic** en la marca de verificación (✓) para hacer commit y push de tus cambios
+5. **Haz clic** en la marca de verificación (✓) para confirmar y subir tus cambios
 
-**Ejemplos efectivos de mensajes para commit:**
+**Ejemplos de mensajes de confirmación eficaces:**
 - "Add professional resume content and styling"
 - "Implement responsive design for mobile compatibility"
 - "Update contact information and project links"
 
-> 💡 **Consejo profesional**: Los buenos mensajes para commits ayudan a seguir la evolución del proyecto y demuestran atención al detalle – cualidades valoradas por empleadores.
+> 💡 **Consejo profesional**: Los buenos mensajes de confirmación ayudan a hacer un seguimiento de la evolución de tu proyecto y demuestran atención al detalle, cualidades que los empleadores valoran.
 
-**Accediendo a tu sitio publicado:**
-Una vez hecho commit, puedes volver a tu repositorio de GitHub usando el menú hamburguesa (☰) en la esquina superior izquierda. Tu sitio web de currículum ahora está controlado en versiones y listo para despliegue o compartir.
+**Acceso a tu sitio publicado:**
+Una vez confirmados los cambios, puedes volver a tu repositorio de GitHub usando el menú de hamburguesa (☰) de la esquina superior izquierda. Tu sitio web de currículum ya está bajo control de versiones y listo para implementarse o compartirse.
 
-## Resultados y Próximos Pasos
+## Resultados y próximos pasos
 
-**¡Felicitaciones! 🎉** Has creado exitosamente un sitio web profesional de currículum usando VSCode.dev. Tu proyecto demuestra:
+**¡Felicitaciones! 🎉** Has creado correctamente un sitio web de currículum profesional usando VSCode.dev. Tu proyecto demuestra:
 **Habilidades técnicas demostradas:**
-- **Gestión de repositorios**: Creaste y organizaste una estructura completa de proyecto
-- **Desarrollo web**: Construiste un sitio responsive usando HTML5 moderno y CSS3
-- **Control de versiones**: Implementaste un flujo de trabajo Git adecuado con commits significativos
-- **Dominio de herramientas**: Uso efectivo de la interfaz y el sistema de extensiones de VSCode.dev
+- **Gestión del repositorio**: Creaste y organizaste la estructura completa de un proyecto
+- **Desarrollo web**: Creaste un sitio web adaptable usando HTML5 y CSS3 modernos
+- **Control de versiones**: Implementaste un flujo de trabajo de Git adecuado con confirmaciones significativas
+- **Dominio de herramientas**: Usaste eficazmente la interfaz y el sistema de extensiones de VSCode.dev
 
-**Resultados profesionales logrados:**
-- **Presencia en línea**: Una URL compartible que muestra tus cualificaciones
-- **Formato moderno**: Una alternativa interactiva a currículums PDF tradicionales
-- **Habilidades demostrables**: Evidencia concreta de tus capacidades en desarrollo web
-- **Actualizaciones fáciles**: Una base que puedes mejorar y personalizar continuamente
+**Resultados profesionales alcanzados:**
+- **Presencia en línea**: Una URL para compartir que muestra tus cualificaciones
+- **Formato moderno**: Una alternativa interactiva a los currículums tradicionales en PDF
+- **Habilidades demostrables**: Pruebas concretas de tus capacidades de desarrollo web
+- **Actualizaciones sencillas**: Una base que puedes mejorar y personalizar continuamente
 
-### Opciones de Despliegue
+### Opciones de implementación
 
-Para hacer tu currículum accesible a empleadores, considera estas opciones de hosting:
+Para que los empleadores puedan acceder a tu currículum, considera estas opciones de alojamiento:
 
-**GitHub Pages (Recomendado):**
+**GitHub Pages (recomendado):**
 1. Ve a la configuración de tu repositorio en GitHub
-2. Desplázate a la sección "Pages"
-3. Selecciona "Deploy from a branch" y escoge "main"
-4. Tu sitio estará disponible en `https://tu-usuario.github.io/my-resume`
+2. Desplázate hasta la sección "Pages"
+3. Selecciona "Deploy from a branch" y elige "main"
+4. Tu sitio estará disponible en `https://your-username.github.io/my-resume`
 
 **Plataformas alternativas:**
-- **Netlify**: Despliegue automático con dominios personalizados
-- **Vercel**: Despliegue rápido con funcionalidades modernas de hosting
+- **Netlify**: Implementación automática con dominios personalizados
+- **Vercel**: Implementación rápida con funciones modernas de alojamiento
 - **GitHub Codespaces**: Entorno de desarrollo con vista previa integrada
 
-### Sugerencias de Mejora
+### Sugerencias de mejora
 
-Continúa desarrollando tus habilidades agregando estas funcionalidades:
+Sigue desarrollando tus habilidades añadiendo estas funciones:
 
 **Mejoras técnicas:**
-- **Interactividad con JavaScript**: Agrega desplazamiento suave o elementos interactivos
-- **Cambio de modo oscuro/clarito**: Implementa un selector de temas con transiciones suaves
-- **Formulario de contacto**: Permite comunicación directa de empleadores potenciales
-- **Optimización SEO**: Añade meta etiquetas y datos estructurados para mejor visibilidad en búsqueda
+- **Interactividad con JavaScript**: Añade desplazamiento fluido o elementos interactivos
+- **Alternancia del modo oscuro**: Implementa el cambio de tema según las preferencias del usuario
+- **Formulario de contacto**: Permite que los posibles empleadores se comuniquen directamente contigo
+- **Optimización SEO**: Añade metadatos y datos estructurados para mejorar la visibilidad en las búsquedas
 
-**Mejoras de contenido:**
+**Mejoras del contenido:**
 - **Portafolio de proyectos**: Enlaza a repositorios de GitHub y demostraciones en vivo
 - **Visualización de habilidades**: Crea barras de progreso o sistemas de calificación de habilidades
 - **Sección de testimonios**: Incluye recomendaciones de colegas o instructores
-- **Integración de blog**: Agrega una sección de blog para mostrar tu trayectoria de aprendizaje
+- **Integración de blog**: Añade una sección de blog para mostrar tu trayectoria de aprendizaje
 
-## Desafío con GitHub Copilot Agent 🚀
+## Desafío de GitHub Copilot Agent 🚀
 
 Usa el modo Agent para completar el siguiente desafío:
 
-**Descripción:** Mejora tu sitio web de currículum con características avanzadas que demuestren capacidades profesionales de desarrollo web y principios modernos de diseño.
+**Descripción:** Mejora tu sitio web de currículum con funciones avanzadas que demuestren capacidades profesionales de desarrollo web y principios de diseño modernos.
 
-**Indicaciones:** Basándote en tu sitio web actual, implementa estas características avanzadas:
-1. Añade un toggle modo oscuro/claro con transiciones suaves
+**Instrucción:** A partir del sitio web de currículum que ya tienes, implementa estas funciones avanzadas:
+1. Añade un selector de tema oscuro/claro con transiciones fluidas
 2. Crea una sección interactiva de habilidades con barras de progreso animadas
-3. Implementa un formulario de contacto con validación
-4. Añade una sección de portafolio con efectos hover y ventanas modales
-5. Incluye una sección de blog con al menos 3 publicaciones de ejemplo sobre tu aprendizaje
-6. Optimiza para SEO con meta tags apropiados, datos estructurados y rendimiento
-7. Despliega el sitio mejorado usando GitHub Pages o Netlify
-8. Documenta todas las nuevas características en tu README.md con capturas de pantalla
+3. Implementa un formulario de contacto con validación de datos
+4. Añade una sección de portafolio de proyectos con efectos al pasar el cursor y ventanas emergentes modales
+5. Incluye una sección de blog con al menos 3 publicaciones de ejemplo sobre tu trayectoria de aprendizaje
+6. Optimiza el SEO con metadatos adecuados, datos estructurados y mejoras de rendimiento
+7. Implementa el sitio mejorado usando GitHub Pages o Netlify
+8. Documenta todas las funciones nuevas en tu README.md con capturas de pantalla
 
-Tu sitio mejorado debe demostrar dominio de prácticas modernas de desarrollo web incluyendo diseño responsive, interactividad con JavaScript, y flujos profesionales de despliegue.
+Tu sitio web mejorado debe demostrar dominio de las prácticas modernas de desarrollo web, incluidos el diseño adaptable, la interactividad con JavaScript y los flujos de trabajo profesionales de implementación.
 
-## Extensión del Desafío
+## Ampliación del desafío
 
 ¿Listo para llevar tus habilidades más lejos? Prueba estos desafíos avanzados:
 
-**📱 Rediseño Móvil-Primero:** Reconstruye completamente tu sitio usando un enfoque mobile-first con CSS Grid y Flexbox
+**📱 Rediseño con prioridad para dispositivos móviles:** Reconstruye por completo tu sitio usando un enfoque que priorice los dispositivos móviles, con CSS Grid y Flexbox
 
-**🔍 Optimización SEO:** Implementa SEO completo incluyendo meta tags, datos estructurados y optimización de rendimiento
+**🔍 Optimización SEO:** Implementa un SEO completo que incluya metadatos, datos estructurados y optimización del rendimiento
 
-**🌐 Soporte Multilenguaje:** Añade características de internacionalización para soportar múltiples idiomas
+**🌐 Compatibilidad con varios idiomas:** Añade funciones de internacionalización para admitir varios idiomas
 
-**📊 Integración de Analítica:** Añade Google Analytics para rastrear el engagement de visitantes y optimizar tu contenido
+**📊 Integración de analíticas:** Añade Google Analytics para hacer un seguimiento de la interacción de los visitantes y optimizar tu contenido
 
-**🚀 Optimización de Rendimiento:** Logra puntuaciones perfectas en Lighthouse en todas las categorías
+**🚀 Optimización del rendimiento:** Consigue puntuaciones perfectas de Lighthouse en todas las categorías
 
-## Revisión y Autoestudio
+## Repaso y estudio autónomo
 
-Amplía tu conocimiento con estos recursos:
+Amplía tus conocimientos con estos recursos:
 
-**Características Avanzadas de VSCode.dev:**
-- [Documentación de VSCode.dev](https://code.visualstudio.com/docs/editor/vscode-web?WT.mc_id=academic-0000-alfredodeza) - Guía completa para edición basada en web
+**Funciones avanzadas de VSCode.dev:**
+- [Documentación de VSCode.dev](https://code.visualstudio.com/docs/editor/vscode-web?WT.mc_id=academic-0000-alfredodeza) - Guía completa para editar desde la web
 - [GitHub Codespaces](https://docs.github.com/en/codespaces) - Entornos de desarrollo en la nube
 
-**Mejores Prácticas en Desarrollo Web:**
-- **Diseño Responsive:** Estudia CSS Grid y Flexbox para diseños modernos
-- **Accesibilidad**: Aprende las directrices WCAG para un diseño web inclusivo
-- **Rendimiento**: Explora herramientas como Lighthouse para la optimización
+**Mejores prácticas de desarrollo web:**
+- **Diseño adaptable**: Estudia CSS Grid y Flexbox para crear diseños modernos
+- **Accesibilidad**: Aprende las pautas WCAG para un diseño web inclusivo
+- **Rendimiento**: Explora herramientas como Lighthouse para optimizar
 - **SEO**: Comprende los fundamentos de la optimización para motores de búsqueda
 
-**Desarrollo Profesional:**
-- **Creación de Portafolio**: Crea proyectos adicionales para mostrar habilidades diversas
-- **Código Abierto**: Contribuye a proyectos existentes para ganar experiencia en colaboración
-- **Redes de Contacto**: Comparte tu sitio web de currículum en comunidades de desarrolladores para recibir retroalimentación
-- **Aprendizaje Continuo**: Mantente actualizado con las tendencias y tecnologías del desarrollo web
+**Desarrollo profesional:**
+- **Creación de un portafolio**: Crea proyectos adicionales para mostrar diversas habilidades
+- **Código abierto**: Contribuye a proyectos existentes para adquirir experiencia colaborativa
+- **Networking**: Comparte tu sitio web de currículum en comunidades de desarrolladores para recibir comentarios
+- **Aprendizaje continuo**: Mantente al día con las tendencias y tecnologías del desarrollo web
 
 ---
 
-**Tus Próximos Pasos:** Comparte tu sitio web de currículum con amigos, familiares o mentores para recibir retroalimentación. Usa sus sugerencias para iterar y mejorar tu diseño. Recuerda, este proyecto no es solo un currículum – es una demostración de tu crecimiento como desarrollador web.
+**Tus próximos pasos:** Comparte tu sitio web de currículum con amigos, familiares o mentores para recibir comentarios. Usa sus sugerencias para iterar y mejorar tu diseño. Recuerda que este proyecto no es solo un currículum: ¡es una demostración de tu crecimiento como desarrollador web!
 
 ---
 
 <!-- CO-OP TRANSLATOR DISCLAIMER START -->
-**Aviso legal**:  
-Este documento ha sido traducido utilizando el servicio de traducción automática [Co-op Translator](https://github.com/Azure/co-op-translator). Aunque nos esforzamos por la precisión, tenga en cuenta que las traducciones automáticas pueden contener errores o inexactitudes. El documento original en su idioma nativo debe considerarse la fuente autorizada. Para información crítica, se recomienda la traducción profesional humana. No nos responsabilizamos por ningún malentendido o interpretación errónea derivada del uso de esta traducción.
+**Descargo de responsabilidad**:
+Este documento ha sido traducido utilizando el servicio de traducción automática [Co-op Translator](https://github.com/Azure/co-op-translator). Aunque nos esforzamos por la precisión, tenga en cuenta que las traducciones automatizadas pueden contener errores o inexactitudes. El documento original en su idioma nativo debe considerarse la fuente autorizada. Para información crítica, se recomienda una traducción profesional humana. No somos responsables de cualquier malentendido o interpretación errónea que surja del uso de esta traducción.
 <!-- CO-OP TRANSLATOR DISCLAIMER END -->

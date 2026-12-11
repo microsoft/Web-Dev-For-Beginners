@@ -1,89 +1,91 @@
-# Banki alkalmazás készítése 3. rész: Az adatok lekérésének és használatának módszerei
+# Banki alkalmazás készítése, 3. rész: Adatok lekérésének és használatának módszerei
 
-Gondolj az Enterprise számítógépére a Star Trekből – amikor Picard kapitány megkéri az állapotjelentést, az információ azonnal megjelenik anélkül, hogy az egész felület leállna és újraépülne. Pont ezt a zökkenőmentes adatáramlást építjük most dinamikus adatlekéréssel.
+Gondolj a Star Trek Enterprise-ának számítógépére – amikor Picard kapitány a hajó állapotáról kérdez, az információ azonnal megjelenik, anélkül, hogy a teljes felület leállna és újraépülne. Pontosan ilyen zökkenőmentes információáramlást hozunk létre itt dinamikus adatlekéréssel.
 
-Most a banki alkalmazásod olyan, mint egy nyomtatott újság – információgazdag, de statikus. Átalakítjuk olyanná, mint a NASA parancsnoki központja, ahol az adatok folyamatosan, valós időben frissülnek anélkül, hogy megzavarnák a felhasználó munkafolyamatát.
+Jelenleg a banki alkalmazásod olyan, mint egy nyomtatott újság – informatív, de statikus. Valami olyanná alakítjuk, ami inkább a NASA irányítóközpontjára hasonlít, ahol az adatok folyamatosan áramlanak és valós időben frissülnek, anélkül, hogy megszakítanák a felhasználó munkafolyamatát.
 
-Megtanulod, hogyan kommunikálj aszinkron módon a szerverrel, kezelni az eltérő időben érkező adatokat, és hogyan alakítsd át a nyers információt valami értékessé a felhasználók számára. Ez a különbség a demó és a gyártásra kész szoftver között.
+Megtanulod, hogyan kommunikálj aszinkron módon a szerverekkel, hogyan kezeld a különböző időpontokban érkező adatokat, és hogyan alakítsd át a nyers információkat a felhasználóid számára értékes tartalommá. Ez a különbség egy bemutató és az éles használatra kész szoftver között.
 
-## ⚡ Amit a következő 5 percben megtehetsz
+## ⚡ Mit végezhetsz el a következő 5 percben
 
-**Gyors indítás elfoglalt fejlesztőknek**
+**Gyors kezdési útvonal elfoglalt fejlesztőknek**
 
 ```mermaid
 flowchart LR
-    A[⚡ 5 perc] --> B[API szerver beállítása]
-    B --> C[Fetch tesztelése curl-lel]
-    C --> D[Bejelentkezési funkció létrehozása]
-    D --> E[Adatok működés közben]
+    A[⚡ 5 minutes] --> B[Set up API server]
+    B --> C[Test fetch with curl]
+    C --> D[Create login function]
+    D --> E[See data in action]
 ```
-- **1-2. perc**: Indítsd el az API szervert (`cd api && npm start`), és teszteld a kapcsolatot
-- **3. perc**: Hozz létre egy alap `getAccount()` függvényt fetch használatával
-- **4. perc**: Kapcsold össze a bejelentkező űrlapot az `action="javascript:login()"` attribútummal
-- **5. perc**: Teszteld a bejelentkezést, és figyeld meg, ahogy a fiókadatok megjelennek a konzolon
 
-**Gyors teszt parancsok**:
+- **1–2. perc**: Indítsd el az API-kiszolgálót (`cd api && npm start`), és teszteld a kapcsolatot
+- **3. perc**: Hozz létre egy alapvető `getAccount()` függvényt a fetch használatával
+- **4. perc**: Kapcsold össze a bejelentkezési űrlapot a `action="javascript:login()"` segítségével
+- **5. perc**: Teszteld a bejelentkezést, és figyeld, ahogy a fiókadatok megjelennek a konzolon
+
+**Gyors tesztparancsok**:
 ```bash
-# Ellenőrizze, hogy az API fut-e
+# Verify API is running
 curl http://localhost:5000/api
 
-# Tesztelje a fiókadatok lekérését
+# Test account data fetch
 curl http://localhost:5000/api/accounts/test
 ```
 
-**Miért fontos ez?** 5 perc alatt megtapasztalod az aszinkron adatlekérés varázsát, amely a modern webalkalmazások motorja. Ez az alapja annak, hogy az appok reszponzívnak és élőnek érezzék magukat.
+**Miért fontos ez**: 5 perc alatt megtapasztalhatod az aszinkron adatlekérés varázsát, amely minden modern webalkalmazás működésének alapja. Ez az az alap, amitől az alkalmazások reszponzívnak és élettelinek érződnek.
 
-## 🗺️ Tanulási utad adatvezérelt webalkalmazásokkal
+## 🗺️ Tanulási utad az adatvezérelt webalkalmazások világában
 
 ```mermaid
 journey
-    title Statikus lapoktól a dinamikus alkalmazásokig
-    section Az evolúció megértése
-      Hagyományos oldalfrissítések: 3: You
-      AJAX/SPA előnyeinek felfedezése: 5: You
-      Fetch API minták elsajátítása: 7: You
-    section Hitelesítés felépítése
-      Bejelentkező funkciók létrehozása: 4: You
-      Aszinkron műveletek kezelése: 6: You
-      Felhasználói munkamenetek kezelése: 8: You
-    section Dinamikus UI frissítések
-      DOM manipuláció tanulása: 5: You
-      Tranzakciós megjelenítések készítése: 7: You
-      Reszponzív irányítópultok létrehozása: 9: You
-    section Professzionális minták
-      Template alapú renderelés: 6: You
-      Hibakezelési stratégiák: 7: You
-      Teljesítmény optimalizálás: 8: You
+    title From Static Pages to Dynamic Applications
+    section Understanding the Evolution
+      Traditional page reloads: 3: You
+      Discover AJAX/SPA benefits: 5: You
+      Master Fetch API patterns: 7: You
+    section Building Authentication
+      Create login functions: 4: You
+      Handle async operations: 6: You
+      Manage user sessions: 8: You
+    section Dynamic UI Updates
+      Learn DOM manipulation: 5: You
+      Build transaction displays: 7: You
+      Create responsive dashboards: 9: You
+    section Professional Patterns
+      Template-based rendering: 6: You
+      Error handling strategies: 7: You
+      Performance optimization: 8: You
 ```
-**Utazásod célja**: A lecke végére megérted, hogyan kérnek le, dolgoznak fel és jelenítenek meg adatokat a modern webalkalmazások dinamikusan, létrehozva az általunk elvárt zökkenőmentes felhasználói élményeket.
+
+**Az utad célja**: A lecke végére megérted, hogyan kérnek le, dolgoznak fel és jelenítenek meg dinamikusan adatokat a modern webalkalmazások, létrehozva azokat a zökkenőmentes felhasználói élményeket, amelyeket a professzionális alkalmazásoktól elvárunk.
 
 ## Előzetes kvíz
 
-[Előadó előtti kvíz](https://ff-quizzes.netlify.app/web/quiz/45)
+[Előzetes kvíz](https://ff-quizzes.netlify.app/web/quiz/45)
 
 ### Előfeltételek
 
-Mielőtt belevágnál az adatlekérésbe, győződj meg róla, hogy ezek az összetevők készen állnak:
+Mielőtt belevágnál az adatlekérésbe, győződj meg arról, hogy a következő összetevők rendelkezésedre állnak:
 
-- **Előző lecke**: Készítsd el a [Bejelentkező és regisztrációs űrlapot](../2-forms/README.md) – erre építünk majd tovább
-- **Helyi szerver**: Telepítsd a [Node.js-t](https://nodejs.org) és [indítsd el az API szervert](../api/README.md), hogy szolgáltassa a fiókadatokat
-- **API kapcsolat**: Teszteld a szerver kapcsolatot ezzel a paranccsal:
+- **Előző lecke**: Végezze el a [Bejelentkezési és regisztrációs űrlap](../2-forms/README.md) leckét – erre az alapra építünk
+- **Helyi kiszolgáló**: Telepítsd a [Node.js](https://nodejs.org)-t, és [indítsd el a kiszolgáló API-ját](../api/README.md), hogy fiókadatokat szolgáltasson
+- **API-kapcsolat**: Teszteld a kiszolgálóval való kapcsolatot ezzel a paranccsal:
 
 ```bash
 curl http://localhost:5000/api
-# Várt válasz: "Bank API v1.0.0"
+# Expected response: "Bank API v1.0.0"
 ```
 
-Ez a gyors teszt biztosítja a kommunikációt:
-- Ellenőrzi, hogy a Node.js helyesen fut a gépeden
-- Megerősíti, hogy az API szerver aktív és válaszol
-- Érvényesíti, hogy az app eléri a szervert (mint rádiókapcsolat ellenőrzése a küldetés előtt)
+Ezzel a gyors teszttel meggyőződhetsz arról, hogy minden összetevő megfelelően kommunikál:
+- Ellenőrzi, hogy a Node.js megfelelően fut-e a rendszereden
+- Megerősíti, hogy az API-kiszolgáló aktív és válaszol
+- Ellenőrzi, hogy az alkalmazásod eléri-e a kiszolgálót (mint amikor egy küldetés előtt ellenőrizzük a rádiókapcsolatot)
 
-## 🧠 Adatkezelési rendszer áttekintése
+## 🧠 Az adatkezelési ökoszisztéma áttekintése
 
 ```mermaid
 mindmap
-  root((Adatkezelés))
+  root((Data Management))
     Authentication Flow
       Login Process
         Form Validation
@@ -121,19 +123,20 @@ mindmap
         Header Configuration
         Development Setup
 ```
-**Alapelvek**: A modern webalkalmazások adat-orchestrációs rendszerek – koordinálják a felhasználói felületet, a szerver API-kat és a böngésző biztonsági modelljét, hogy zökkenőmentes, reszponzív élményeket alkossanak.
+
+**Alapelv**: A modern webalkalmazások adatkoordinációs rendszerek – összehangolják a felhasználói felületek, a kiszolgáló-API-k és a böngésző biztonsági modelljei közötti működést, hogy zökkenőmentes, reszponzív élményt nyújtsanak.
 
 ---
 
 ## Az adatlekérés megértése a modern webalkalmazásokban
 
-Az elmúlt két évtizedben drámaian fejlődött, ahogyan a webalkalmazások kezelik az adatokat. Az evolúció megértése segít értékelni, miért olyan erőteljesek a mai AJAX és Fetch API technikák, és miért váltak elengedhetetlen eszközökké a fejlesztők számára.
+A webalkalmazások adatkezelési módszerei drámai változáson mentek keresztül az elmúlt két évtizedben. Ennek a fejlődésnek a megértése segít értékelni, miért olyan hatékonyak a modern technikák, például az AJAX és a Fetch API, és miért váltak nélkülözhetetlen eszközökké a webfejlesztők számára.
 
-Vizsgáljuk meg, hogyan működtek a hagyományos weboldalak a mai dinamikus, reszponzív alkalmazásokhoz képest.
+Nézzük meg, hogyan működtek a hagyományos webhelyek a ma épített dinamikus, reszponzív alkalmazásokhoz képest.
 
-### Hagyományos, sokoldalas alkalmazások (MPA)
+### Hagyományos többoldalas alkalmazások (MPA)
 
-A web korai napjaiban minden kattintás olyan volt, mint a tévécsatorna váltás – a képernyő elsötétült, majd lassan töltődött be az új tartalom. Ez volt a korai webalkalmazások valósága, ahol minden interakció az egész oldal teljes újraépítését jelentette.
+A web korai időszakában minden kattintás olyan volt, mint csatornát váltani egy régi televízión – a képernyő elsötétült, majd lassan ráhangolódott az új tartalomra. Ez volt a korai webalkalmazások valósága: minden interakció azt jelentette, hogy az egész oldalt teljesen elölről kellett felépíteni.
 
 ```mermaid
 sequenceDiagram
@@ -141,23 +144,24 @@ sequenceDiagram
     participant Browser
     participant Server
     
-    User->>Browser: Kattint a linkre vagy elküldi az űrlapot
-    Browser->>Server: Új HTML oldal kérése
-    Note over Browser: Az oldal üressé válik
-    Server->>Browser: Teljes HTML oldalt ad vissza
-    Browser->>User: Megjeleníti az új oldalt (villanás/újratöltés)
+    User->>Browser: Clicks link or submits form
+    Browser->>Server: Requests new HTML page
+    Note over Browser: Page goes blank
+    Server->>Browser: Returns complete HTML page
+    Browser->>User: Displays new page (flash/reload)
 ```
-![Frissítési folyamat sokoldalas alkalmazásban](../../../../translated_images/hu/mpa.7f7375a1a2d4aa77.webp)
 
-**Miért volt kényelmetlen ez az eljárás:**
-- Minden kattintás az egész oldal újraépítését jelentette
-- A felhasználók közbeszakadtak a gondolataikban a zavaró oldal-frissítések miatt
-- A netkapcsolat túlórázott, mert folyton letöltötte ugyanazt a fejlécet és láblécet
-- Az appok inkább fájlszekrények között való kattintgatáshoz hasonlítottak, mint szoftverhasználathoz
+![Frissítési munkafolyamat egy többoldalas alkalmazásban](../../../../translated_images/hu/mpa.7f7375a1a2d4aa77.webp)
 
-### Modern egylapos alkalmazások (SPA)
+**Miért tűnt nehézkesnek ez a megközelítés:**
+- Minden kattintás azt jelentette, hogy az egész oldalt elölről kellett felépíteni
+- A bosszantó oldalvillanások megszakították a felhasználók gondolatmenetét
+- Az internetkapcsolatod túlórázott, miközben újra és újra letöltötte ugyanazt a fejlécet és láblécet
+- Az alkalmazások inkább egy irattárban való kattintgatásnak tűntek, mint szoftverhasználatnak
 
-Az AJAX (Asynchronous JavaScript and XML) teljesen megváltoztatta ezt a paradigmát. Olyan, mint a Nemzetközi Űrállomás moduláris felépítése, ahol az asztronauták tudják cserélni az egyes részegységeket anélkül, hogy az egészet újraépítenék – az AJAX lehetővé teszi, hogy egy weboldal adott részeit frissítsük újratöltés nélkül. Az elnevezés XML-t említ, de ma főként JSON-t használunk, a lényeg az, hogy csak azt frissítjük, ami változott.
+### Modern egyoldalas alkalmazások (SPA)
+
+Az AJAX (Asynchronous JavaScript and XML) teljesen megváltoztatta ezt a paradigmát. A Nemzetközi Űrállomás moduláris felépítéséhez hasonlóan, ahol az űrhajósok az egész szerkezet újraépítése nélkül cserélhetnek ki egyes alkatrészeket, az AJAX lehetővé teszi, hogy egy weboldal bizonyos részeit frissítsük anélkül, hogy mindent újratöltenénk. Bár a név az XML-t említi, ma többnyire JSON-t használunk, de az alapelv ugyanaz marad: csak azt frissítsük, amin változtatni kell.
 
 ```mermaid
 sequenceDiagram
@@ -166,48 +170,49 @@ sequenceDiagram
     participant JavaScript
     participant Server
     
-    User->>Browser: Kapcsolódik az oldalhoz
-    Browser->>JavaScript: Eseménykezelő aktiválása
-    JavaScript->>Server: Csak a szükséges adatokat kéri le
-    Server->>JavaScript: JSON adatokat küld vissza
-    JavaScript->>Browser: Frissíti a konkrét oldal elemeket
-    Browser->>User: Megjeleníti a frissített tartalmat (újratöltés nélkül)
+    User->>Browser: Interacts with page
+    Browser->>JavaScript: Triggers event handler
+    JavaScript->>Server: Fetches only needed data
+    Server->>JavaScript: Returns JSON data
+    JavaScript->>Browser: Updates specific page elements
+    Browser->>User: Shows updated content (no reload)
 ```
-![Frissítési folyamat egylapos alkalmazásban](../../../../translated_images/hu/spa.268ec73b41f992c2.webp)
 
-**Miért jobb az SPA:**
-- Csak a ténylegesen változott részek frissülnek (okosan, ugye?)
-- Nincs több menet közbeni megszakítás – a felhasználók áramlásban maradnak
-- Kevesebb adat utazik, gyorsabb a betöltés
-- Minden gyors és reszponzív érzésű, mint a telefonodon futó appok
+![Frissítési munkafolyamat egy egyoldalas alkalmazásban](../../../../translated_images/hu/spa.268ec73b41f992c2.webp)
 
-### Az áttérés a modern Fetch API-ra
+**Miért sokkal jobb élmény az SPA-k használata:**
+- Csak azok a részek frissülnek, amelyek valóban megváltoztak (okos megoldás, ugye?)
+- Nincsenek többé zavaró megszakítások – a felhasználók zavartalanul folytathatják a munkájukat
+- Kevesebb adat utazik a hálózaton, így gyorsabb a betöltés
+- Minden gördülékenynek és reszponzívnak érződik, akár a telefonodon lévő alkalmazások
 
-A modern böngészők biztosítják a [`Fetch` API-t](https://developer.mozilla.org/docs/Web/API/Fetch_API), amely leváltotta a régebbi [`XMLHttpRequest`](https://developer.mozilla.org/docs/Web/API/XMLHttpRequest/Using_XMLHttpRequest) megoldást. Mint a távíró és az email különbsége, a Fetch ígéreteket használ a tisztább aszinkron kódért, és natívan kezeli a JSON-t.
+### A fejlődés a modern Fetch API-ig
 
-| Tulajdonság | XMLHttpRequest | Fetch API |
-|-------------|----------------|-----------|
-| **Szintaxis** | Bonyolult callback alapú | Tiszta promise alapú |
-| **JSON kezelés** | Kézi feldolgozás szükséges | Beépített `.json()` metódus |
-| **Hiba kezelés** | Korlátozott hibainformáció | Részletes hibakezelés |
-| **Modern támogatás** | Legacy kompatibilitás | ES6+ ígéretek és async/await |
+A modern böngészők biztosítják a [`Fetch` API-t](https://developer.mozilla.org/docs/Web/API/Fetch_API), amely felváltja a régebbi [`XMLHttpRequest`](https://developer.mozilla.org/docs/Web/API/XMLHttpRequest/Using_XMLHttpRequest) megoldást. A távíró kezeléséhez és az e-mailezéshez hasonló különbség, hogy a Fetch API promise-okat használ az átláthatóbb aszinkron kódhoz, és természetes módon kezeli a JSON-t.
 
-> 💡 **Böngésző kompatibilitás**: Jó hír – a Fetch API működik minden modern böngészőben! Ha kíváncsi vagy adott verziókra, [caniuse.com](https://caniuse.com/fetch) teljes kompatibilitási táblázatot nyújt.
->  
-**Összefoglalva:**
-- Jól működik Chrome-ban, Firefox-ban, Safari-ban és Edge-ben (ahol a felhasználóid is vannak)
-- Csak az Internet Explorer igényel plusz támogatást (Őszintén, ideje elengedni az IE-t)
-- Tökéletes alapot ad az elegáns async/await mintákhoz, amiket még látni fogunk
+| Szolgáltatás | XMLHttpRequest | Fetch API |
+|---------|----------------|----------|
+| **Szintaxis** | Összetett, visszahívásokon alapuló | Letisztult, promise-alapú |
+| **JSON kezelése** | Kézi elemzés szükséges | Beépített `.json()` metódus |
+| **Hibakezelés** | Korlátozott hibainformáció | Részletes hibainformációk |
+| **Modern támogatás** | Örökölt kompatibilitás | ES6+ promise-ok és async/await |
+
+> 💡 **Böngésző-kompatibilitás**: Jó hír – a Fetch API minden modern böngészőben működik! Ha kíváncsi vagy a konkrét verziókra, a [caniuse.com](https://caniuse.com/fetch) oldalon megtalálod a teljes kompatibilitási áttekintést.
+> 
+**A lényeg:**
+- Remekül működik Chrome-ban, Firefoxban, Safariban és Edge-ben (gyakorlatilag mindenhol, ahol a felhasználóid vannak)
+- Csak az Internet Explorernek van szüksége extra segítségre (és őszintén szólva, ideje elengedni az IE-t)
+- Tökéletes alapot biztosít az elegáns async/await mintákhoz, amelyeket később használunk
 
 ### Felhasználói bejelentkezés és adatlekérés megvalósítása
 
-Most valósítsuk meg a bejelentkező rendszert, amely a statikus megjelenítésből funkcionális alkalmazást varázsol. Mint a biztonságos katonai létesítmények hitelesítési protokolljai, ellenőrizzük a felhasználó adatait, majd hozzáférést adunk a személyes fiókadataihoz.
+Most valósítsuk meg azt a bejelentkezési rendszert, amely statikus felületből működő alkalmazássá alakítja a banki alkalmazásodat. A biztonságos katonai létesítményekben használt hitelesítési protokollokhoz hasonlóan ellenőrizzük a felhasználói hitelesítő adatokat, majd hozzáférést biztosítunk a felhasználó saját adataihoz.
 
-Fokozatosan építjük fel: először a hitelesítés, aztán az adatlekérés funkciókat.
+Lépésenként építjük fel: először az alapvető hitelesítést hozzuk létre, majd hozzáadjuk az adatlekérési képességeket.
 
-#### 1. lépés: A bejelentkező függvény alapja
+#### 1. lépés: A bejelentkezési függvény alapjainak létrehozása
 
-Nyisd meg az `app.js` fájlodat, és adj hozzá egy új `login` függvényt, amely kezeli a felhasználó hitelesítését:
+Nyisd meg a `app.js` fájlt, és adj hozzá egy új `login` függvényt. Ez kezeli majd a felhasználó hitelesítési folyamatát:
 
 ```javascript
 async function login() {
@@ -216,17 +221,17 @@ async function login() {
 }
 ```
 
-**Íme a bontás:**
-- Az `async` kulcsszó azt jelzi a JavaScriptnek, hogy várakoznia kellhet
-- Kikeressük az űrlapot az oldalon (semmi extra, csak az ID alapján)
-- Kiolvassuk a felhasználónév értékét
-- Egy praktikus trükk: bármely űrlapelemhez hozzáférhetsz a `name` attribútumán keresztül – nem kell plusz getElementById hívás!
+**Nézzük meg részletesebben:**
+- Az `async` kulcsszó azt jelzi a JavaScriptnek, hogy „hé, ennek a függvénynek várnia kellhet valamire”
+- Lekérjük az űrlapot az oldalról (semmi bonyolult, egyszerűen megkeressük az azonosítója alapján)
+- Ezután kiolvassuk a felhasználónévként beírt értéket
+- Íme egy ügyes trükk: az űrlap bármelyik bemeneti mezőjét elérheted a `name` attribútuma alapján – nincs szükség további getElementById-hívásokra!
 
-> 💡 **Űrlap elérési minta**: Minden űrlapvezérlőhöz hozzáférsz a `name` attribútum alapján, az űrlap elem tulajdonságaként. Ez átlátható, tiszta mód az adatkinyeréshez.
+> 💡 **Űrlapelérési minta**: Minden űrlapvezérlő elérhető a neve alapján (amelyet a HTML-ben a `name` attribútummal állítunk be), az űrlapelem tulajdonságaként. Így letisztult és jól olvasható módon férhetsz hozzá az űrlap adataihoz.
 
-#### 2. lépés: Az adatlekérő függvény létrehozása
+#### 2. lépés: A fiókadatokat lekérő függvény létrehozása
 
-Készítsünk egy külön függvényt a fiókadatok szerverről való lekérésére. Ez hasonló a regisztrációs funkcióhoz, de most az adatokat kérjük le:
+Ezután létrehozunk egy külön függvényt a fiókadatok kiszolgálóról való lekéréséhez. Ez ugyanazt a mintát követi, mint a regisztrációs függvényed, de az adatok lekérésére összpontosít:
 
 ```javascript
 async function getAccount(user) {
@@ -239,54 +244,55 @@ async function getAccount(user) {
 }
 ```
 
-**Mit csinál ez a kód:**
-- **Használ** modernebb `fetch` API-t az aszinkron adatlekéréshez
-- **Összerak** egy GET kérést a felhasználónév paraméterével
-- **Használja** az `encodeURIComponent()`-ot az URL speciális karaktereinek biztonságos kezelésére
-- **Átalakítja** a választ JSON formátummá az egyszerű adatkezelés miatt
-- **Kezeletlenül kezeli** a hibákat, hibaobjektummal tér vissza, nem omlik össze
+**Ezzel mit ér el ez a kód:**
+- **A modern** `fetch` API-t használja az adatok aszinkron lekérésére
+- **Összeállít** egy GET-kérést tartalmazó URL-t a felhasználónév paraméterrel
+- **Alkalmazza** az `encodeURIComponent()` függvényt az URL-ekben előforduló speciális karakterek biztonságos kezelésére
+- **JSON formátumúvá alakítja** a választ, így könnyen kezelhetők az adatok
+- **Kezeli** a hibákat: összeomlás helyett hibaobjektumot ad vissza
 
-> ⚠️ **Biztonsági megjegyzés**: Az `encodeURIComponent()` védi az URL-ben szereplő speciális karaktereket. Mint egy haditengerészeti kódolási rendszer, megakadályozza, hogy a `#` vagy `&` karakterek rossz értelmezést kapjanak.
->  
-**Miért fontos:**
-- Megakadályozza, hogy speciális karakterek tönkretegyék az URL-t
-- Védekezik az URL manipulációs támadások ellen
-- Biztosítja, hogy a szerver pontosan megkapja az adatot
-- Követi a biztonságos kódolási gyakorlatokat
+> ⚠️ **Biztonsági megjegyzés**: Az `encodeURIComponent()` függvény kezeli az URL-ekben előforduló speciális karaktereket. A haditengerészeti kommunikációban használt kódolási rendszerekhez hasonlóan biztosítja, hogy az üzenet pontosan a kívánt módon érkezzen meg, és megakadályozza az olyan karakterek félreértelmezését, mint a „#” vagy az „&”.
+> 
+**Miért fontos ez:**
+- Megakadályozza, hogy a speciális karakterek tönkretegyék az URL-eket
+- Véd az URL-manipulációs támadások ellen
+- Biztosítja, hogy a kiszolgáló a szándék szerinti adatokat kapja meg
+- Követi a biztonságos kódolás bevált gyakorlatait
 
-#### HTTP GET kérések megértése
+#### A HTTP GET-kérések megértése
 
-Valami, ami talán meglep: ha fetch-t használunk opciók nélkül, automatikusan egy [`GET`](https://developer.mozilla.org/docs/Web/HTTP/Methods/GET) kérést készít. Ez tökéletes arra, hogy megkérjük a szervert: „Mutasd a felhasználó fiókadatait!”
+Íme valami, ami talán meglep: ha a `fetch` függvényt további beállítások nélkül használod, automatikusan [`GET`](https://developer.mozilla.org/docs/Web/HTTP/Methods/GET) kérést hoz létre. Ez tökéletes arra, amit most csinálunk – megkérdezzük a kiszolgálótól: „Hé, megnézhetem ennek a felhasználónak a fiókadatait?”
 
-Gondolj a GET-re úgy, mintha udvariasan kölcsönkérnél egy könyvet a könyvtárból – már létező adatot kérsz. A POST (amit a regisztrációhoz használtunk) inkább új könyv beadásához hasonlít.
+Gondolj a GET-kérésekre úgy, mint amikor udvariasan kölcsönkérsz egy könyvet a könyvtárból – egy már létező dolgot szeretnél megtekinteni. A POST-kérések (amelyeket a regisztrációnál használtunk) inkább olyanok, mint amikor új könyvet ajánlasz fel a gyűjteménybe.
 
-| GET kérés | POST kérés |
-|-----------|------------|
-| **Cél** | Meglévő adat lekérése | Új adat elküldése a szerverre |
-| **Paraméterek** | URL-ben/kérdésben | Kérés törzsében |
-| **Gyorsítótár** | Böngésző gyorsítótárazhatja | Általában nem gyorsítótárazott |
-| **Biztonság** | Látható az URL-ben/naplókban | El van rejtve a kérés törzsében |
+| Szempont | GET-kérés | POST-kérés |
+|--------|-------------|-------------|
+| **Cél** | Meglévő adatok lekérése | Új adatok küldése a kiszolgálónak |
+| **Paraméterek** | Az URL útvonalában/lekérdezési karakterláncában | A kérés törzsében |
+| **Gyorsítótárazás** | A böngészők gyorsítótárazhatják | Általában nincs gyorsítótárazva |
+| **Biztonság** | Látható az URL-ben/naplókban | Rejtve van a kérés törzsében |
 
 ```mermaid
 sequenceDiagram
-    participant B as Böngésző
-    participant S as Szerver
+    participant B as Browser
+    participant S as Server
     
-    Note over B,S: GET Kérés (Adatlekérés)
+    Note over B,S: GET Request (Data Retrieval)
     B->>S: GET /api/accounts/test
-    S-->>B: 200 OK + Fiókadatok
+    S-->>B: 200 OK + Account Data
     
-    Note over B,S: POST Kérés (Adatbeküldés)
-    B->>S: POST /api/accounts + Új fiók adatai
-    S-->>B: 201 Created + Visszaigazolás
+    Note over B,S: POST Request (Data Submission)
+    B->>S: POST /api/accounts + New Account Data
+    S-->>B: 201 Created + Confirmation
     
-    Note over B,S: Hibakezelés
+    Note over B,S: Error Handling
     B->>S: GET /api/accounts/nonexistent
-    S-->>B: 404 Nem található + Hibaüzenet
+    S-->>B: 404 Not Found + Error Message
 ```
-#### 3. lépés: Összekapcsolás
 
-Most jön a lényeg: csatlakoztassuk a fiókadat lekérő függvényt a bejelentkezéshez. Itt áll össze minden:
+#### 3. lépés: Az egész összeállítása
+
+Most jön az igazán kielégítő rész – kapcsoljuk össze a fiókadatokat lekérő függvényt a bejelentkezési folyamattal. Itt kerül minden a helyére:
 
 ```javascript
 async function login() {
@@ -303,32 +309,32 @@ async function login() {
 }
 ```
 
-Ez a függvény világos sorrendet követ:
-- Kimenti a felhasználónevet az űrlapról
-- Lekéri a fiókadatokat a szerverről
-- Kezeli az esetleges hibákat
-- Siker esetén eltárolja az adatokat és a műszerfalra navigál
+A függvény egyértelmű sorrendet követ:
+- Kiolvassa a felhasználónevet az űrlap bemeneti mezőjéből
+- Lekéri a felhasználó fiókadatait a kiszolgálóról
+- Kezeli a folyamat során felmerülő hibákat
+- Siker esetén eltárolja a fiókadatokat, és a vezérlőpultra navigál
 
-> 🎯 **Async/Await minta**: Mivel `getAccount` aszinkron, használjuk az `await` kulcsszót, hogy várjon a válaszra, így ne folytassa a kódot nem definiált adatokkal.
+> 🎯 **Async/await minta**: Mivel a `getAccount` aszinkron függvény, az `await` kulcsszóval felfüggesztjük a végrehajtást, amíg a kiszolgáló nem válaszol. Így a kód nem folytatódik meghatározatlan adatokkal.
 
-#### 4. lépés: Hol tároljuk az adatokat?
+#### 4. lépés: Otthon készítése az adataidnak
 
-Az appnak kell valami „rövid távú memóriája”, ahol megtartja a beolvasott adatokat. Ezt helyezd az `app.js` tetejére:
+Az alkalmazásodnak szüksége van egy helyre, ahol megjegyezheti a fiókadatokat azok betöltése után. Gondolj erre úgy, mint az alkalmazásod rövid távú memóriájára – egy helyre, ahol kéznél tarthatja az aktuális felhasználó adatait. Add hozzá ezt a sort a `app.js` fájl elejéhez:
 
 ```javascript
-// Ez tárolja az aktuális felhasználó fiókadatait
+// This holds the current user's account data
 let account = null;
 ```
 
 **Miért van erre szükség:**
-- Mindenhol hozzáférhetővé teszi az aktuális adatokat
-- Kezdőérték `null`, ami azt jelenti: „még senki nincs bejelentkezve”
-- Frissítve lesz bejelentkezés vagy regisztráció után
-- Központi forrásként szolgál – egyértelmű, ki van bejelentkezve
+- Az alkalmazás bármely pontjáról elérhetővé teszi a fiókadatokat
+- A `null` érték azt jelenti, hogy „még senki sem jelentkezett be”
+- Sikeres bejelentkezés vagy regisztráció esetén frissül
+- Egyetlen hiteles adatforrásként működik – nincs bizonytalanság arról, hogy ki van bejelentkezve
 
-#### 5. lépés: Kapcsold be az űrlapot
+#### 5. lépés: Az űrlap összekapcsolása
 
-Most kösd össze az űrlapot az új login függvénnyel. Módosítsd az űrlap címkéjét:
+Most kapcsoljuk össze az új bejelentkezési függvényt a HTML-űrlappal. Frissítsd az űrlap címkéjét a következőképpen:
 
 ```html
 <form id="loginForm" action="javascript:login()">
@@ -336,128 +342,130 @@ Most kösd össze az űrlapot az új login függvénnyel. Módosítsd az űrlap 
 </form>
 ```
 
-**Mit tesz ez a kis módosítás:**
-- Meggátolja az űrlapot abban, hogy újratöltse az egész oldalt
-- Ezzel helyette a saját JavaScript függvényedet hívja meg
-- Minden simán, egylapos-alkalmazásszerűen történik
-- Teljes kontrollt ad, mi történjen a bejelentkezéskor
+**Mit tesz ez a kis változtatás:**
+- Megakadályozza, hogy az űrlap az alapértelmezett „teljes oldal újratöltése” viselkedést alkalmazza
+- Ehelyett meghívja az egyéni JavaScript-függvényt
+- Gördülékenyen, az egyoldalas alkalmazásokra jellemző módon tartja működésben az egészet
+- Teljes irányítást ad afölött, mi történik, amikor a felhasználók a „Bejelentkezés” gombra kattintanak
 
-#### 6. lépés: Regisztrációs funkció bővítése
+#### 6. lépés: A regisztrációs függvény továbbfejlesztése
 
-Az egységesség kedvéért frissítsd a `register` függvényt is, hogy eltárolja az adatokat és a műszerfalra navigáljon:
+Az egységesség érdekében frissítsd a `register` függvényt úgy, hogy az is eltárolja a fiókadatokat, és a vezérlőpultra navigáljon:
 
 ```javascript
-// Add hozzá ezeket a sorokat a register függvényed végéhez
+// Add these lines at the end of your register function
 account = result;
 navigate('/dashboard');
 ```
 
-**Ez a bővítés biztosítja:**
-- **Zökkenőmentes** átmenet regisztráció után a műszerfalra
-- **Egységes** felhasználói élmény bejelentkezés és regisztráció között
-- **Azonnali** hozzáférést a fiókadatokhoz sikeres regisztráció után
+**Ez a továbbfejlesztés a következőket biztosítja:**
+- **Zökkenőmentes** átmenet a regisztrációtól a vezérlőpulthoz
+- **Egységes** felhasználói élmény a bejelentkezési és regisztrációs folyamatok között
+- **Azonnali** hozzáférés a fiókadatokhoz a sikeres regisztráció után
 
-#### Teszteld az implementációt
+#### A megvalósítás tesztelése
 
 ```mermaid
 flowchart TD
-    A[Felhasználó megadja a hitelesítő adatokat] --> B[Bejelentkező függvény hívása]
-    B --> C[Fiókadatok lekérése a szerverről]
-    C --> D{Az adatok sikeresen megérkeztek?}
-    D -->|Igen| E[Fiókadatok globális tárolása]
-    D -->|Nem| F[Hibaüzenet megjelenítése]
-    E --> G[Átnavigálás a műszerfalra]
-    F --> H[Felhasználó a bejelentkező oldalon marad]
+    A[User enters credentials] --> B[Login function called]
+    B --> C[Fetch account data from server]
+    C --> D{Data received successfully?}
+    D -->|Yes| E[Store account data globally]
+    D -->|No| F[Display error message]
+    E --> G[Navigate to dashboard]
+    F --> H[User stays on login page]
 ```
-**Itt az idő kipróbálni:**
-1. Hozz létre új fiókot, hogy megbizonyosodj a működésről
-2. Jelentkezz be ezekkel az adatokkal
-3. Nézd meg a böngésző konzolt (F12), ha valami nem stimmel
-4. Ellenőrizd, hogy a sikeres bejelentkezés után a műszerfalra kerülsz-e
 
-Ha valami nem működik, ne ess pánikba! A legtöbb hibát elírás vagy az API szerver el nem indítása okozza.
+**Ideje kipróbálni:**
+1. Hozz létre egy új fiókot, hogy meggyőződj róla, minden működik
+2. Próbálj bejelentkezni ugyanazokkal a hitelesítő adatokkal
+3. Ha valami nem stimmel, nézd meg a böngésződ konzolját (F12)
+4. Sikeres bejelentkezés után ellenőrizd, hogy a vezérlőpultra jutsz-e
 
-#### Egy gyors szó a cross-origin varázslatról
+Ha valami nem működik, ne ess pánikba! A legtöbb problémát olyan egyszerű hibák okozzák, mint az elgépelés vagy az API-kiszolgáló elindításának elfelejtése.
 
-Lehet, hogy érdekel: "Hogy beszél a webalkalmazásom a másik porton futó API szerverrel?" Ez egy általános kérdés, ami minden webfejlesztőt előbb-utóbb foglalkoztat.
+#### Röviden a kereszt-eredetű varázslatról
 
-> 🔒 **Cross-Origin biztonság**: A böngészők “same-origin policy”-t alkalmaznak, hogy megelőzzék a jogosulatlan kommunikációt. Mint a Pentagon ellenőrző pontja, letesztelik, hogy engedélyezett-e az adatátvitel.
->  
-**A mi esetünkben:**
-- A webappod a `localhost:3000` címen fut (fejlesztői szerver)
-- Az API szerver a `localhost:5000` címen fut (backend)
-- Az API szerver CORS fejléceket alkalmaz, melyek engedélyezik a kommunikációt a webalkalmazásodtól
+Talán azon tűnődsz: „Hogyan kommunikál a webalkalmazásom ezzel az API-kiszolgálóval, ha különböző portokon futnak?” Remek kérdés! Ez egy olyan témát érint, amellyel előbb-utóbb minden webfejlesztő találkozik.
 
-Ez tükrözi a valós fejlesztői környezetet, ahol front- és backend külön szervereken fut.
+> 🔒 **Kereszt-eredetű biztonság**: A böngészők „azonos eredetű házirendet” alkalmaznak, hogy megakadályozzák a különböző tartományok közötti illetéktelen kommunikációt. A Pentagon ellenőrzőpont-rendszeréhez hasonlóan ellenőrzik, hogy a kommunikáció engedélyezett-e, mielőtt lehetővé tennék az adatátvitelt.
+> 
+**A mi beállításunkban:**
+- A webalkalmazásod a `localhost:3000` címen fut (fejlesztőkiszolgáló)
+- Az API-kiszolgálód a `localhost:5000` címen fut (háttérkiszolgáló)
+- Az API-kiszolgáló olyan [CORS-fejléceket](https://developer.mozilla.org/docs/Web/HTTP/CORS) tartalmaz, amelyek kifejezetten engedélyezik a webalkalmazásod felől érkező kommunikációt
 
-> 📚 **További tanulás**: Mélyedj el az API-k és adatlekérés témakörében a [Microsoft Learn részletes moduljában API-król](https://docs.microsoft.com/learn/modules/use-apis-discover-museum-art/?WT.mc_id=academic-77807-sagibbon).
+Ez a konfiguráció a való világban zajló fejlesztést tükrözi, ahol az előtér- és háttéralkalmazások jellemzően külön kiszolgálókon futnak.
 
-## Az adatok életre keltése HTML-ben
+> 📚 **Tudj meg többet**: Mélyedj el az API-k és az adatlekérés témájában ezzel az átfogó [Microsoft Learn API-modullal](https://learn.microsoft.com/training/modules/use-apis-discover-museum-art/?WT.mc_id=academic-77807-sagibbon).
 
-Most megjelenítjük a lekért adatokat a felhasználóknak a DOM manipuláció segítségével. Olyan, mintha a fényképeket kidolgoznánk a sötétkamrában – az eddig láthatatlan adatokat valami láthatóvá és használhatóvá alakítjuk.
-A DOM manipuláció az a technika, amely statikus weboldalakat dinamikus alkalmazásokká alakít, amelyek a felhasználói interakciók és a szerver válaszai alapján frissítik tartalmukat.
+## Tedd láthatóvá az adataidat HTML-ben
+
+Most a DOM manipulálásával láthatóvá tesszük a lekért adatokat a felhasználók számára. A sötétkamrában történő fényképkidolgozáshoz hasonlóan a láthatatlan adatokat olyan tartalommá alakítjuk, amelyet a felhasználók láthatnak és használhatnak.
+
+A DOM-manipuláció az a technika, amellyel a statikus weboldalakat dinamikus alkalmazásokká alakítjuk, amelyek a felhasználói interakciók és a szerver válaszai alapján frissítik a tartalmukat.
 
 ### A megfelelő eszköz kiválasztása a feladathoz
 
-Amikor a HTML-edet JavaScript-tel szeretnéd frissíteni, több lehetőséged van. Gondolj ezekre úgy, mint egy szerszámosládában lévő különféle szerszámokra – mindegyik tökéletes bizonyos feladatokhoz:
+Ha JavaScripttel szeretnéd frissíteni a HTML-t, több lehetőség közül választhatsz. Gondolj ezekre úgy, mint egy szerszámosláda különféle eszközeire: mindegyik más-más feladathoz ideális:
 
-| Módszer | Mire jó | Mikor használd | Biztonsági szint |
-|---------|---------|----------------|------------------|
-| `textContent` | Felhasználói adatok biztonságos megjelenítése | Bármikor, amikor szöveget jelenítesz meg | ✅ Sziklaszilárd |
-| `createElement()` + `append()` | Összetett elrendezések építése | Új szekciók/listák létrehozásához | ✅ Több sebből vérzik |
-| `innerHTML` | HTML tartalom beállítása | ⚠️ Próbáld meg kerülni | ❌ Kockázatos |
+| Módszer | Mire a legalkalmasabb | Mikor használd | Biztonsági szint |
+|--------|---------------------|----------------|--------------|
+| `textContent` | Felhasználói adatok biztonságos megjelenítése | Bármikor, amikor szöveget jelenítesz meg | ✅ Teljesen biztonságos |
+| `createElement()` + `append()` | Összetett elrendezések létrehozása | Új szakaszok létrehozása/listák | ✅ Rendkívül biztonságos |
+| `innerHTML` | HTML-tartalom beállítása | ⚠️ Ezt lehetőleg kerüld | ❌ Kockázatos |
 
 #### Szöveg biztonságos megjelenítése: textContent
 
-A [`textContent`](https://developer.mozilla.org/docs/Web/API/Node/textContent) tulajdonság a legjobb barátod, amikor felhasználói adatokat szeretnél megjeleníteni. Olyan, mint egy kidobó az oldaladon – semmi káros nem jut át:
+A [`textContent`](https://developer.mozilla.org/docs/Web/API/Node/textContent) tulajdonság a legjobb barátod, amikor felhasználói adatokat jelenítesz meg. Olyan, mint egy biztonsági őr a weboldaladon: semmi káros nem juthat át rajta:
 
 ```javascript
-// A szöveg biztonságos, megbízható frissítési módja
+// The safe, reliable way to update text
 const balanceElement = document.getElementById('balance');
 balanceElement.textContent = account.balance;
 ```
 
 **A textContent előnyei:**
-- Minden elemet egyszerű szövegként kezel (megakadályozza a szkriptek futtatását)
+- Mindent egyszerű szövegként kezel (megakadályozza a szkriptek futtatását)
 - Automatikusan törli a meglévő tartalmat
-- Hatékony egyszerű szövegfrissítéshez
-- Beépített védelem a rosszindulatú tartalom ellen
+- Hatékonyan használható egyszerű szöveges frissítésekhez
+- Beépített védelmet nyújt a rosszindulatú tartalmakkal szemben
 
-#### Dinamikus HTML elemek létrehozása
+#### Dinamikus HTML-elemek létrehozása
 
-Összetettebb tartalomhoz kombináld a [`document.createElement()`](https://developer.mozilla.org/docs/Web/API/Document/createElement) metódust az [`append()`](https://developer.mozilla.org/docs/Web/API/ParentNode/append) módszerrel:
+Összetettebb tartalom esetén kombináld a [`document.createElement()`](https://developer.mozilla.org/docs/Web/API/Document/createElement) metódussal: [`append()`](https://developer.mozilla.org/docs/Web/API/ParentNode/append) metódussal:
 
 ```javascript
-// Biztonságos módja új elemek létrehozásának
+// Safe way to create new elements
 const transactionItem = document.createElement('div');
 transactionItem.className = 'transaction-item';
 transactionItem.textContent = `${transaction.date}: ${transaction.description}`;
 container.append(transactionItem);
 ```
 
-**Az eljárás megértése:**
-- **Új** DOM elemeket hoz létre programozottan
-- **Teljes** kontrollt biztosít az elem attribútumai és tartalma felett
-- **Lehetővé** teszi összetett, egymásba ágyazott elemszerkezetek létrehozását
-- **Megőrzi** a biztonságot azáltal, hogy szétválasztja a szerkezetet a tartalomtól
+**A megközelítés lényege:**
+- **Létrehoz** új DOM-elemeket programozottan
+- **Biztosítja** az elemek attribútumai és tartalma feletti teljes irányítást
+- **Lehetővé teszi** összetett, egymásba ágyazott elemszerkezetek létrehozását
+- **Megőrzi** a biztonságot azáltal, hogy elkülöníti a szerkezetet a tartalomtól
 
-> ⚠️ **Biztonsági megfontolás**: Bár az [`innerHTML`](https://developer.mozilla.org/docs/Web/API/Element/innerHTML) sok oktatóanyagban előfordul, képes végrehajtani beágyazott szkripteket. Akárcsak a CERN biztonsági protokolljai, amelyek megakadályozzák az illetéktelen kódvégrehajtást, a `textContent` és `createElement` használata biztonságosabb alternatívákat nyújt.
+> ⚠️ **Biztonsági megfontolás**: Bár a [`innerHTML`](https://developer.mozilla.org/docs/Web/API/Element/innerHTML) sok oktatóanyagban szerepel, beágyazott szkripteket futtathat. Ahogyan a CERN biztonsági protokolljai megakadályozzák a jogosulatlan kódvégrehajtást, úgy a `textContent` és a `createElement` biztonságosabb alternatívát kínál.
 > 
 **Az innerHTML kockázatai:**
-- Végrehajt minden `<script>` taget a felhasználói adatokban
-- Kódinjekciós támadásokra sebezhető
-- Potenciális biztonsági réseket hoz létre
-- A használt biztonságosabb alternatívák egyenértékű funkciókat biztosítanak
+- Futtat bármilyen `<script>` címkét a felhasználói adatokban
+- Kódbefecskendezéses támadásokra sebezhető
+- Lehetséges biztonsági réseket hoz létre
+- Az általunk használt biztonságosabb alternatívák ugyanazt a funkcionalitást biztosítják
 
-### Hibaüzenetek felhasználóbaráttá tétele
+### Felhasználóbarát hibaüzenetek
 
-Jelenleg a bejelentkezési hibák csak a böngésző konzoljában jelennek meg, ami a felhasználók számára láthatatlan. Olyan ez, mint a pilóta belső diagnosztikája és az utasok tájékoztató rendszere között a különbség, fontos, hogy a megfelelő csatornán közöljük a fontos információkat.
+Jelenleg a bejelentkezési hibák csak a böngésző konzoljában jelennek meg, így a felhasználók nem látják őket. Ez olyan, mint a különbség a pilóta belső diagnosztikája és az utasokat tájékoztató rendszer között: a fontos információkat a megfelelő csatornán kell közölnünk.
 
-A látható hibaüzenetek megjelenítése azonnali visszajelzést ad a felhasználóknak arról, hogy mi siklott félre és hogyan tovább.
+A látható hibaüzenetek azonnali visszajelzést adnak a felhasználóknak arról, hogy mi történt, és hogyan léphetnek tovább.
 
-#### 1. lépés: Adj helyet a hibaüzeneteknek
+#### 1. lépés: Helyet biztosítunk a hibaüzeneteknek
 
-Először is adj a hibaüzeneteknek egy helyet a HTML-edben. Tedd ezt közvetlenül a bejelentkezés gomb elé, hogy a felhasználók természetesen lássák:
+Először adjunk helyet a hibaüzeneteknek a HTML-ben. Tedd ezt közvetlenül a bejelentkezési gomb elé, hogy a felhasználók természetesen észrevegyék:
 
 ```html
 <!-- This is where error messages will appear -->
@@ -465,15 +473,15 @@ Először is adj a hibaüzeneteknek egy helyet a HTML-edben. Tedd ezt közvetlen
 <button>Login</button>
 ```
 
-**Mi történik itt:**
-- Létrehozunk egy üres konténert, ami rejtve marad, amíg szükség nem lesz rá
-- Olyan helyen van, ahol a felhasználók természetesen néznek a "Bejelentkezés" gombra kattintás után
-- A `role="alert"` egy kedves extra a képernyőolvasóknak – jelzi a segédeszközöknek, hogy „hé, ez fontos!”
-- Az egyedi `id` könnyű célpontot ad a JavaScriptnek
+**Mi történik itt?:**
+- Létrehozunk egy üres tárolót, amely szükség esetén válik láthatóvá
+- Oda helyezzük, ahová a felhasználók természetesen odanéznek a „Bejelentkezés” gombra kattintás után
+- Ez a `role="alert"` képernyőolvasók számára is hasznos: jelzi a kisegítő technológiáknak, hogy „hé, ez fontos!"
+- Az egyedi `id` könnyen megcélozhatóvá teszi a JavaScript számára
 
-#### 2. lépés: Készíts egy hasznos segédfüggvényt
+#### 2. lépés: Készítsünk egy hasznos segédfüggvényt
 
-Készítsünk egy kis segédfunkciót, ami bármely elem szövegét frissíteni tudja. Ez egy "írj egyszer, használj mindenhol" fajta függvény, ami időt takarít meg:
+Készítsünk egy kis segédfüggvényt, amellyel bármely elem szövegét frissíthetjük. Ez az a fajta „egyszer írd meg, használd bárhol” függvény, amellyel időt takaríthatsz meg:
 
 ```javascript
 function updateElement(id, text) {
@@ -483,92 +491,92 @@ function updateElement(id, text) {
 ```
 
 **A függvény előnyei:**
-- Egyszerű interfész, csak az elem azonosítóját és a szöveget kell megadni
-- Biztonságosan megtalálja és frissíti a DOM elemeket
-- Újrahasznosítható mintázat, ami csökkenti a kódduplikációt
-- Konzisztens frissítési viselkedést tart fenn az alkalmazásban
+- Egyszerű felület, amelyhez csak egy elemazonosító és a szöveges tartalom szükséges
+- Biztonságosan megkeresi és frissíti a DOM-elemeket
+- Újrafelhasználható minta, amely csökkenti a kódismétlést
+- Az alkalmazás egészében egységes frissítési viselkedést biztosít
 
-#### 3. lépés: Mutasd a hibákat ott, ahol a felhasználók látják
+#### 3. lépés: Jelenítsük meg a hibákat a felhasználók számára
 
-Most cseréljük le a rejtett konzolüzenetet olyanra, amit a felhasználók ténylegesen láthatnak. Frissítsd a bejelentkező függvényed:
+Most cseréljük le a rejtett konzolüzenetet valamire, amit a felhasználók is láthatnak. Frissítsd a bejelentkezési függvényt:
 
 ```javascript
-// A konzolra való naplózás helyett mutasd meg a felhasználónak, mi a probléma
+// Instead of just logging to console, show the user what's wrong
 if (data.error) {
   return updateElement('loginError', data.error);
 }
 ```
 
 **Ez a kis változtatás nagy különbséget jelent:**
-- A hibaüzenetek ott jelennek meg, ahol a felhasználók néznek
-- Nincs több titokzatos csendes hiba
-- A felhasználók azonnali, cselekvésre ösztönző visszajelzést kapnak
-- Az alkalmazásod professzionálisnak és átgondoltnak tűnik
+- A hibaüzenetek közvetlenül ott jelennek meg, ahová a felhasználók néznek
+- Nincs több rejtélyes, csendes hiba
+- A felhasználók azonnali, hasznos visszajelzést kapnak
+- Az alkalmazásod professzionálisabbnak és figyelmesebbnek hat
 
-Most, ha hibás fiókkal próbálkozol, egy segítőkész hibaüzenetet fogsz látni az oldalon!
+Mostantól, ha érvénytelen fiókkal próbálkozol, hasznos hibaüzenet jelenik meg közvetlenül az oldalon!
 
 ![Képernyőkép a bejelentkezés közben megjelenő hibaüzenetről](../../../../translated_images/hu/login-error.416fe019b36a6327.webp)
 
-#### 4. lépés: Legyél befogadó az akadálymentesítéssel
+#### 4. lépés: Gondoljunk a hozzáférhetőségre
 
-Valami menő az előbb hozzáadott `role="alert"` attribútumban – nem csak dísznek van ott! Ez az apró jelző létrehoz egy úgynevezett [élő régiót (Live Region)](https://developer.mozilla.org/docs/Web/Accessibility/ARIA/ARIA_Live_Regions), ami azonnal közli a változásokat a képernyőolvasókkal:
+Van még valami klassz a korábban hozzáadott `role="alert"` résszel kapcsolatban: ez nem pusztán díszítés! Ez a kis attribútum egy úgynevezett [élő régiót](https://developer.mozilla.org/docs/Web/Accessibility/ARIA/ARIA_Live_Regions) hoz létre, amely azonnal bejelenti a változásokat a képernyőolvasóknak:
 
 ```html
 <div id="loginError" role="alert"></div>
 ```
 
-**Miért fontos ez:**
-- A képernyőolvasót használók azonnal meghallják a hibaüzenetet amint megjelenik
+**Miért fontos ez?:**
+- A képernyőolvasót használók azonnal hallják a hibaüzenetet, amint megjelenik
 - Mindenki ugyanazt a fontos információt kapja, függetlenül attól, hogyan navigál
-- Egyszerű módja annak, hogy az app több ember számára is használható legyen
-- Megmutatja, hogy törődsz a befogadó élmények létrehozásával
+- Egyszerű módja annak, hogy az alkalmazásod több ember számára legyen használható
+- Megmutatja, hogy fontosnak tartod a befogadó élmények létrehozását
 
-Az ilyen apró részletek különböztetik meg a jó fejlesztőket a kiválóaktól!
+Az ilyen apró figyelmességek különböztetik meg a jó fejlesztőket a kiválóaktól!
 
-### 🎯 Pedagógiai ellenőrzőpont: Hitelesítési minták
+### 🎯 Tanulási ellenőrzőpont: Hitelesítési minták
 
-**Állj meg és gondolkodj**: Most fejezted be egy teljes hitelesítési folyamat megvalósítását. Ez az alapminták egyike a webfejlesztésben.
+**Állj meg, és gondold át**: Most valósítottál meg egy teljes hitelesítési folyamatot. Ez a webfejlesztés egyik alapvető mintája.
 
-**Gyors önértékelés**:
-- El tudod magyarázni, miért használunk async/await-et API hívásokhoz?
-- Mi történne, ha elfelejtenénk az `encodeURIComponent()` függvényt?
-- Hogyan javítja a hiba kezelés a felhasználói élményt?
+**Gyors önellenőrzés**:
+- El tudod magyarázni, miért használjuk az async/és az await kulcsszavakat API-hívásokhoz?
+- Mi történne, ha elfelejtenénk a `encodeURIComponent()` függvényt?
+- Hogyan javítja a hibakezelés a felhasználói élményt?
 
-**Kapcsolódás a valósághoz**: Az itt tanult minták (async adatlekérés, hiba kezelés, felhasználói visszajelzés) minden nagyobb webalkalmazásban előfordulnak, a közösségi médiától az e-kereskedelmi oldalakig. Gyakorlatilag éles környezethez szükséges készségeket fejlesztesz!
+**Kapcsolat a való világgal**: Az itt megismert mintákat (aszinkron adatlekérést, hibakezelést és felhasználói visszajelzést) minden jelentős webalkalmazás használja a közösségi platformoktól az e-kereskedelmi oldalakig. Most már éles környezetben hasznosítható készségeket sajátítasz el!
 
-**Kihívás kérdés**: Hogyan módosítanád ezt a hitelesítési rendszert több felhasználói szerepkör (ügyfél, admin, pénztáros) kezelésére? Gondolj az adatstruktúrára és a felhasználói felület változtatásaira.
+**Kihívást jelentő kérdés**: Hogyan módosítanád ezt a hitelesítési rendszert több felhasználói szerepkör kezeléséhez (ügyfél, rendszergazda, pénztáros)? Gondold át, milyen adatstruktúra- és felhasználói felületbeli változtatásokra lenne szükség.
 
-#### 5. lépés: Alkalmazd ugyanazt a mintát a regisztrációra is
+#### 5. lépés: Alkalmazzuk ugyanezt a mintát a regisztrációra
 
-Az egységesség érdekében valósítsd meg ugyanazt a hiba kezelési mintát a regisztrációs űrlapban is:
+Az egységesség érdekében valósítsd meg ugyanezt a hibakezelést a regisztrációs űrlapon is:
 
-1. **Adj hozzá** egy hiba megjelenítő elemet a regisztráció HTML-jéhez:
+1. **Adj** egy hibaüzenet-megjelenítő elemet a regisztráció HTML-kódjához:
 ```html
 <div id="registerError" role="alert"></div>
 ```
 
-2. **Frissítsd** a regisztrációs függvényt, hogy ugyanazt a hiba megjelenítési mintát használja:
+2. **Frissítsd** a regisztrációs függvényt, hogy ugyanezt a hibaüzenet-megjelenítési mintát használja:
 ```javascript
 if (data.error) {
   return updateElement('registerError', data.error);
 }
 ```
 
-**Az egységes hiba kezelés előnyei:**
-- **Biztosít** egységes felhasználói élményt az összes űrlapon
-- **Csökkenti** a kognitív terhelést ismerős minták használatával
-- **Egyszerűsíti** a karbantartást újrahasznosítható kóddal
-- **Garantálja** az akadálymentességi szabványok betartását az egész alkalmazásban
+**Az egységes hibakezelés előnyei:**
+- **Biztosítja** az egységes felhasználói élményt az összes űrlapon
+- **Csökkenti** a megszokott minták használatával a kognitív terhelést
+- **Egyszerűsíti** az újrafelhasználható kód karbantartását
+- **Biztosítja** a hozzáférhetőségi szabványok betartását az alkalmazás egészében
 
-## Dinamikus irányítópult készítése
+## Dinamikus irányítópult létrehozása
 
-Most átalakítjuk a statikus irányítópultodat egy olyan dinamikus felületté, amely valós fiókadatokat mutat. Olyan ez, mint a nyomtatott menetrend és az élő indulási táblák a reptereken; a statikus információról az azonnali, válaszképes megjelenítésre lépünk.
+Most statikus irányítópultodat dinamikus felületté alakítjuk, amely valós fiókadatokat jelenít meg. Olyan ez, mint a különbség egy nyomtatott menetrend és a repülőterek élő indulási táblái között: statikus információkról valós idejű, dinamikusan frissülő megjelenítésre váltunk.
 
-A korábban tanult DOM manipulációs technikák segítségével egy irányítópultot hozunk létre, ami automatikusan frissül az aktuális fiókinformációkkal.
+A megtanult DOM-manipulációs technikákkal olyan irányítópultot hozunk létre, amely automatikusan frissül a fiók aktuális adataival.
 
-### Ismerkedj az adataiddal
+### Ismerkedés az adatokkal
 
-Mielőtt elkezdenénk építeni, kukkantsunk bele, milyen adatokat küld vissza a szerver. Amikor valaki sikeresen bejelentkezik, ezt a kincsesládát kapod munkára:
+Mielőtt nekilátunk az építésnek, nézzük meg, milyen adatokat küld vissza a szerver. Sikeres bejelentkezéskor a következő rengeteg információ áll majd rendelkezésedre:
 
 ```json
 {
@@ -584,45 +592,46 @@ Mielőtt elkezdenénk építeni, kukkantsunk bele, milyen adatokat küld vissza 
 }
 ```
 
-**Ez az adatstruktúra tartalmazza:**
-- **`user`**: Személyre szabott élményhez ("Üdv újra, Sarah!")
-- **`currency`**: Pontosan mutatja a pénznemeket
-- **`description`**: Barátságos név a fiókhoz
-- **`balance`**: A legfontosabb aktuális egyenleg
-- **`transactions`**: Teljes tranzakciós történet minden részlettel
+**Ez az adatstruktúra a következőket teszi lehetővé::**
+- **`user`**: Tökéletes az élmény személyre szabásához („Üdv újra, Sarah!”!")
+- **`currency`**: Gondoskodik a pénzösszegek helyes megjelenítéséről
+- **`description`**: A fiók könnyen felismerhető neve
+- **`balance`**: A jelenlegi egyenleg, amely mindig fontos
+- **`transactions`**: A teljes tranzakciós előzmény minden részlettel együtt
 
-Minden, amire szükséged van egy professzionális kinézetű banki irányítópult felépítéséhez!
+Minden adott egy professzionális megjelenésű banki irányítópult létrehozásához!
 
 ```mermaid
 flowchart TD
-    A[Felhasználó bejelentkezése] --> B[Fiókadatok lekérése]
-    B --> C{Az adatok érvényesek?}
-    C -->|Igen| D[Globális változóba mentés]
-    C -->|Nem| E[Hibaüzenet megjelenítése]
-    D --> F[Ugrás a műszerfalra]
-    F --> G[Felhasználói felület elemeinek frissítése]
-    G --> H[Egyszerűség megjelenítése]
-    G --> I[Leírás megjelenítése]
-    G --> J[Ügyletek megjelenítése]
-    J --> K[Tábla sorainak létrehozása]
-    K --> L[Pénznem formázása]
-    L --> M[A felhasználó élő adatokat lát]
+    A[User Login] --> B[Fetch Account Data]
+    B --> C{Data Valid?}
+    C -->|Yes| D[Store in Global Variable]
+    C -->|No| E[Show Error Message]
+    D --> F[Navigate to Dashboard]
+    F --> G[Update UI Elements]
+    G --> H[Display Balance]
+    G --> I[Show Description]
+    G --> J[Render Transactions]
+    J --> K[Create Table Rows]
+    K --> L[Format Currency]
+    L --> M[User Sees Live Data]
 ```
-> 💡 **Pro tipp**: Szeretnéd az irányítópultodat azonnal működés közben látni? Használd a `test` felhasználónevet a bejelentkezéskor – előre betöltött mintaadatokkal érkezik, így anélkül is láthatod a működést, hogy előzetesen tranzakciókat hoznál létre.
+
+> 💡 **Profi tipp**: Szeretnéd azonnal működés közben látni az irányítópultot? Bejelentkezéskor használd a `test` felhasználónevet: ehhez előre betöltött mintadatok tartoznak, így már azelőtt láthatod, hogyan működik minden, hogy tranzakciókat hoznál létre.
 > 
-**Miért hasznos a tesztfiók:**
-- Már valósághű mintaadatokkal érkezik
-- Tökéletes arra, hogy lásd, hogyan jelennek meg a tranzakciók
-- Jól használható az irányítópult funkcióinak teszteléséhez
-- Megspórolja, hogy kézzel kelljen hamis adatokat létrehoznod
+**Miért hasznos a tesztfiók?:**
+- Előre betöltött, valósághű mintadatokkal rendelkezik
+- Tökéletes annak megtekintésére, hogyan jelennek meg a tranzakciók
+- Nagyszerű az irányítópult funkcióinak tesztelésére
+- Megkímél a tesztadatok kézi létrehozásától
 
-### Az irányítópult megjelenítő elemeinek létrehozása
+### Az irányítópult megjelenítési elemeinek létrehozása
 
-Építsük fel lépésről lépésre az irányítópult felületét, először a fiók összefoglaló információival, majd haladjunk tovább az összetettebb funkciók, mint a tranzakciós listák felé.
+Építsük fel lépésről lépésre az irányítópult felületét: először a fiók összesítő adataival, majd az olyan összetettebb elemekkel, mint a tranzakciólista.
 
-#### 1. lépés: Frissítsd a HTML szerkezetet
+#### 1. lépés: Frissítsd a HTML-struktúrát
 
-Először cseréld le a statikus "Egyenleg" részt dinamikus helyőrző elemekre, amelyeket a JavaScripted majd kitölt:
+Először cseréld le a statikus „Egyenleg” részt dinamikus helyőrző elemekre, amelyeket a JavaScript tölthet fel:
 
 ```html
 <section>
@@ -630,23 +639,23 @@ Először cseréld le a statikus "Egyenleg" részt dinamikus helyőrző elemekre
 </section>
 ```
 
-Ezután adj hozzá egy szekciót a fiók leírásának megjelenítésére. Mivel ez szolgál az irányítópult tartalmának címeként, használj szemantikus HTML-t:
+Ezután adj hozzá egy részt a fiók leírásának. Mivel ez az irányítópult tartalmának címeként szolgál, használj szemantikus HTML-t:
 
 ```html
 <h2 id="description"></h2>
 ```
 
-**A HTML szerkezet megértése:**
-- **Külön `<span>` elemeket használ** az egyenleghez és a pénznemhez, egyéni vezérlésért
-- **Egyedi azonosítókat alkalmaz** minden elemnél, hogy a JavaScript hivatkozhasson rájuk
-- **Szemantikus HTML-t követ** a fiókleíráshoz `<h2>` használatával
-- **Logikus hierarchiát hoz létre** a képernyőolvasók és a SEO számára
+**A HTML-struktúra megértése:**
+- **Külön** használ `<span>` elemeket az egyenleghez és a pénznemhez, így külön-külön kezelhetők
+- **Egyedi** azonosítókat ad minden elemnek, hogy a JavaScript megcélozhassa őket
+- **Követi** a szemantikus HTML előírásait, és a fiók leírásához a `<h2>` elemet használja
+- **Létrehoz** egy logikus hierarchiát a képernyőolvasók és a keresőoptimalizálás számára
 
-> ✅ **Akadálymentességi megjegyzés**: A fiókleírás az irányítópult tartalmának címe, ezért szerepel szemantikusan címsorként. Tudj meg többet arról, hogyan befolyásolja a [címsor struktúra](https://www.nomensa.com/blog/2017/how-structure-headings-web-accessibility) az akadálymentességet. Tudsz az oldaladon más elemeket is azonosítani, amelyeknek hasznos lenne a címsor használata?
+> ✅ **Hozzáférhetőségi tipp**: A fiók leírása az irányítópult tartalmának címeként szolgál, ezért szemantikusan címsorként jelöljük meg. Tudj meg többet arról, hogyan befolyásolja a [címsorok szerkezete](https://webaim.org/techniques/semanticstructure/) a hozzáférhetőséget. Találsz más elemeket is az oldaladon, amelyeknél hasznos lehet címsorcímkét használni?
 
-#### 2. lépés: Készítsd el az irányítópult frissítő függvényét
+#### 2. lépés: Hozzuk létre az irányítópult frissítőfüggvényét
 
-Most hozz létre egy függvényt, amely valódi fiókadatokkal tölti fel az irányítópultot:
+Most hozz létre egy függvényt, amely valós fiókadatokkal tölti fel az irányítópultot:
 
 ```javascript
 function updateDashboard() {
@@ -660,20 +669,20 @@ function updateDashboard() {
 }
 ```
 
-**Lépésről lépésre, mit csinál ez a függvény:**
-- **Ellenőrzi**, hogy vannak-e fiókadatok mielőtt folytatná
-- **Átirányítja** a nem hitelesített felhasználókat vissza a bejelentkezési oldalra
-- **Frissíti** a fiókleírást az újrahasznosítható `updateElement` függvénnyel
+**Íme, mit csinál a függvény lépésről lépésre:**
+- **Ellenőrzi** hogy léteznek-e fiókadatok, mielőtt folytatná
+- **Visszairányítja** a be nem jelentkezett felhasználókat a bejelentkezési oldalra
+- **Frissíti** a fiók leírását az újrafelhasználható `updateElement` függvény segítségével
 - **Formázza** az egyenleget úgy, hogy mindig két tizedesjegyet mutasson
-- **Megjeleníti** a megfelelő pénznemsimbólumot
+- **Megjeleníti** a megfelelő pénznemszimbólumot
 
-> 💰 **Pénzformázás**: Az a [`toFixed(2)`](https://developer.mozilla.org/docs/Web/JavaScript/Reference/Global_Objects/Number/toFixed) metódus igazi segítség! Ez biztosítja, hogy az egyenleg mindig úgy nézzen ki, mint valódi pénz – „75.00” és ne csak „75”. A felhasználóid értékelni fogják, hogy ismerős formátumot látnak.
+> 💰 **Pénzösszegek formázása**: Ez a [`toFixed(2)`](https://developer.mozilla.org/docs/Web/JavaScript/Reference/Global_Objects/Number/toFixed) metódus valóságos életmentő! Biztosítja, hogy az egyenleg mindig valódi pénzösszegnek tűnjön – „75.00” legyen, ne csupán „75”. A felhasználók értékelni fogják az ismerős pénznemformátumot.
 
-#### 3. lépés: Biztosítsd, hogy az irányítópultod frissüljön
+#### 3. lépés: Gondoskodjunk az irányítópult frissítéséről
 
-Annak érdekében, hogy az irányítópultod minden alkalommal frissüljön, amikor valaki meglátogatja, be kell horgonyoznunk a navigációs rendszeredbe. Ha elvégezted a [1. leckében kapott feladatot](../1-template-route/assignment.md), ez ismerős lesz. Ha nem, ne aggódj – itt van, amire szükséged van:
+Ahhoz, hogy az irányítópult minden látogatáskor az aktuális adatokkal frissüljön, össze kell kapcsolnunk a navigációs rendszerrel. Ha elvégezted az [1. leckéhez tartozó feladatot](../1-template-route/assignment.md), ez ismerősnek tűnhet. Ha nem, ne aggódj – íme, amit tenned kell:
 
-Add ezt a `updateRoute()` függvény végére:
+Add hozzá ezt a `updateRoute()` függvény végéhez:
 
 ```javascript
 if (typeof route.init === 'function') {
@@ -681,7 +690,7 @@ if (typeof route.init === 'function') {
 }
 ```
 
-Majd frissítsd az útvonalakat, hogy tartalmazzák az irányítópult inicializációját:
+Ezután frissítsd az útvonalakat, hogy azok tartalmazzák az irányítópult inicializálását:
 
 ```javascript
 const routes = {
@@ -690,57 +699,59 @@ const routes = {
 };
 ```
 
-**Mit csinál ez az ügyes megoldás:**
-- Ellenőrzi, van-e speciális inicializációs kód az adott útvonalhoz
+**Mit csinál ez az ügyes megoldás?:**
+- Ellenőrzi, hogy tartozik-e speciális inicializáló kód egy útvonalhoz
 - Automatikusan lefuttatja ezt a kódot az útvonal betöltésekor
-- Biztosítja, hogy az irányítópult mindig friss, aktuális adatokat mutasson
-- Tisztán és rendezetten tartja a routing logikát
+- Biztosítja, hogy az irányítópult mindig friss, aktuális adatokat jelenítsen meg
+- Tisztán és rendezetten tartja az útválasztási logikát
 
 #### Az irányítópult tesztelése
 
-Miután bevezetted ezeket a változtatásokat, teszteld az irányítópultot:
+A módosítások megvalósítása után teszteld az irányítópultot:
 
 1. **Jelentkezz be** egy tesztfiókkal
-2. **Ellenőrizd**, hogy átirányít a műszerfalra
-3. **Győződj meg róla**, hogy a fiókleírás, egyenleg és pénznem jól jelenik meg
-4. **Próbálj kijelentkezni, majd újra bejelentkezni**, hogy meggyőződj, az adatok frissülnek rendesen
+2. **Ellenőrizd** hogy átirányít-e az irányítópultra
+3. **Nézd meg** hogy helyesen jelenik-e meg a fiók leírása, az egyenleg és a pénznem
+4. **Próbálj kijelentkezni, majd újra bejelentkezni** hogy megbizonyosodj róla, az adatok megfelelően frissülnek
 
-Most az irányítópult dinamikus fiókinformációkat jelenít meg, amelyek a bejelentkezett felhasználó adatai alapján frissülnek!
+Az irányítópultnak mostantól dinamikus fiókadatokat kell megjelenítenie, amelyek a bejelentkezett felhasználó adatai alapján frissülnek!
 
-## Okos tranzakciós listák készítése sablonokkal
+## Intelligens tranzakciólisták létrehozása sablonokkal
 
-Ahelyett, hogy kézzel hoznánk létre HTML-t minden tranzakcióhoz, sablonokat használunk, amely automatikusan generál egységes formázást. Olyan ez, mint az űrhajógyártás szabványos alkatrészei: a sablonok biztosítják, hogy minden tranzakciós sor azonos szerkezetet és megjelenést kapjon.
+Ahelyett, hogy minden tranzakcióhoz kézzel készítenénk HTML-kódot, sablonokkal automatikusan, egységes formázással állítjuk elő őket. A sablonok – az űrjármű-gyártás szabványosított alkatrészeihez hasonlóan – gondoskodnak arról, hogy minden tranzakciósor ugyanazt a szerkezetet és megjelenést kövesse.
 
-Ez a technika hatékonyan skálázódik néhány tranzakciótól akár több ezerig, miközben egyenletes teljesítményt és megjelenítést biztosít.
+Ez a technika néhány tranzakciótól akár több ezerig is hatékonyan skálázható, miközben megőrzi a teljesítmény és a megjelenítés egységességét.
 
 ```mermaid
 graph LR
-    A[HTML sablon] --> B[JavaScript klón]
-    B --> C[Adatok feltöltése]
-    C --> D[Hozzáadás a fragmenthez]
-    D --> E[Tömeges beszúrás a DOM-ba]
+    A[HTML Template] --> B[JavaScript Clone]
+    B --> C[Populate with Data]
+    C --> D[Add to Fragment]
+    D --> E[Batch Insert to DOM]
     
-    subgraph "Teljesítmény előnyei"
-        F[Egyszeri DOM frissítés]
-        G[Egységes formázás]
-        H[Újrafelhasználható minta]
+    subgraph "Performance Benefits"
+        F[Single DOM Update]
+        G[Consistent Formatting]
+        H[Reusable Pattern]
     end
     
     E --> F
     E --> G
     E --> H
 ```
+
 ```mermaid
 flowchart LR
-    A[Tranzakciós Adatok] --> B[HTML Sablon]
-    B --> C[Sablon Klónozása]
-    C --> D[Kitöltés Adatokkal]
-    D --> E[Hozzáadás a DOM-hoz]
-    E --> F[Ismétlés Minden Tranzakcióra]
+    A[Transaction Data] --> B[HTML Template]
+    B --> C[Clone Template]
+    C --> D[Populate with Data]
+    D --> E[Add to DOM]
+    E --> F[Repeat for Each Transaction]
 ```
-### 1. lépés: Hozd létre a tranzakciós sablont
 
-Először adj hozzá egy újrahasznosítható sablont a tranzakciós sorokhoz a HTML `<body>` részében:
+### 1. lépés: Hozd létre a tranzakciósablont
+
+Először adj hozzá egy újrafelhasználható sablont a tranzakciósorokhoz a HTML-ben `<body>`:
 
 ```html
 <template id="transaction">
@@ -752,28 +763,28 @@ Először adj hozzá egy újrahasznosítható sablont a tranzakciós sorokhoz a 
 </template>
 ```
 
-**Az HTML sablon megértése:**
-- **Meghatározza** egyetlen táblázatsor szerkezetét
-- **Láthatatlan** marad, amíg JavaScript klónozza és kitölti
-- **Három cellát tartalmaz** a dátum, leírás és összeg számára
-- **Újrahasznosítható mintázatot biztosít** az egységes formázáshoz
+**A HTML-sablonok megértése:**
+- **Meghatározza** egy táblázatsor szerkezetét
+- **Láthatatlan marad** amíg JavaScripttel le nem másoljuk és fel nem töltjük tartalommal
+- **Három cellát tartalmaz** a dátum, a leírás és az összeg számára
+- **Újrafelhasználható mintát biztosít** az egységes formázáshoz
 
-### 2. lépés: Készülj fel a táblázat dinamikus tartalmára
+### 2. lépés: Készítsd elő a táblázatot a dinamikus tartalomhoz
 
-Ezután adj az asztal törzsének (`tbody`) egy `id` attribútumot, hogy a JavaScript könnyen megtalálja:
+Ezután adj hozzá egy `id` elemet a táblázat törzséhez, hogy a JavaScript könnyen megcélozhassa:
 
 ```html
 <tbody id="transactions"></tbody>
 ```
 
-**Mit érünk el ezzel:**
-- **Egy tiszta célt teremtünk** a tranzakciós sorok beszúrásához
-- **Elválasztjuk** a táblázat szerkezetét a dinamikus tartalomtól
-- **Lehetővé tesszük az egyszerű törlést és újratöltést** a tranzakciós adatoknak
+**Mit érünk el ezzel?:**
+- **Létrehoz** egy egyértelmű célt a tranzakciósorok beszúrásához
+- **Elkülöníti** a táblázat szerkezetét a dinamikus tartalomtól
+- **Lehetővé teszi** a tranzakciós adatok egyszerű törlését és újbóli feltöltését
 
-### 3. lépés: Építsd meg a tranzakciós sor gyártó függvényt
+### 3. lépés: Hozd létre a tranzakciósorokat előállító függvényt
 
-Most készíts egy függvényt, amely a tranzakciós adatokat HTML elemmé alakítja:
+Most hozz létre egy függvényt, amely a tranzakciós adatokat HTML-elemekké alakítja:
 
 ```javascript
 function createTransactionRow(transaction) {
@@ -787,17 +798,17 @@ function createTransactionRow(transaction) {
 }
 ```
 
-**A gyártó függvény részletezése:**
-- **Megkeresi a sablon elemet** azonosító alapján
-- **Klónozza a sablon tartalmát**, így biztonságosan dolgozik vele
-- **Kiválasztja** a táblázatsort a klónozott tartalmon belül
-- **Kitölti** az egyes cellákat a tranzakciós adatokkal
-- **Formázza** az összeget megfelelő tizedesjegyekkel
-- **Visszaadja** a kész sort, amely készen áll a beszúrásra
+**A sorokat előállító függvény részei:**
+- **Lekéri** a sablonelemet az azonosítója alapján
+- **Lemásolja** a sablon tartalmát a biztonságos módosítás érdekében
+- **Kiválasztja** a táblázatsort a lemásolt tartalomban
+- **Feltölti** az egyes cellákat tranzakciós adatokkal
+- **Formázza** az összeget a megfelelő tizedesjegyekkel
+- **Visszaadja** a kész sort, amely már beszúrható
 
-### 4. lépés: Több tranzakciós sor hatékony generálása
+### 4. lépés: Több tranzakciósor hatékony létrehozása
 
-Add hozzá ezt a kódot az `updateDashboard()` függvényedhez, hogy megjelenítse az összes tranzakciót:
+Add hozzá ezt a kódot a `updateDashboard()` függvényhez az összes tranzakció megjelenítéséhez:
 
 ```javascript
 const transactionsRows = document.createDocumentFragment();
@@ -808,142 +819,144 @@ for (const transaction of account.transactions) {
 updateElement('transactions', transactionsRows);
 ```
 
-**Az eredmény hatékony megközelítése:**
-- **Létrehoz egy dokumentum töredéket** a DOM műveletek csoportosításához
-- **Végigiterál** az összes tranzakción a fiókadatokban
-- **Generál** egy-egy sor minden tranzakcióra a gyártó függvény segítségével
-- **Összegyűjti** az összes sort a töredékben, mielőtt a DOM-ba illesztené
-- **Egyszeri DOM frissítést hajt végre**, nem pedig több külön beszúrást
-> ⚡ **Teljesítményoptimalizálás**: A [`document.createDocumentFragment()`](https://developer.mozilla.org/docs/Web/API/Document/createDocumentFragment) olyan, mint a Boeing összeszerelő folyamata – az alkatrészeket a fő vonaltól távol készítik elő, majd teljes egységként szerelik össze. Ez a csoportosítás csökkenti a DOM újrarajzolásokat azáltal, hogy egyetlen beszúrást hajt végre több különálló művelet helyett.
+**Ennek a hatékony megközelítésnek a lényege:**
+- **Létrehoz** egy dokumentumtöredéket a DOM-műveletek csoportosításához
+- **Végighalad** a fiók összes tranzakcióján
+- **Létrehoz** minden tranzakcióhoz egy sort a sorokat előállító függvény segítségével
+- **Összegyűjti** az összes sort a töredékben, mielőtt hozzáadná őket a DOM-hoz
+- **Végez** egyetlen DOM-frissítést több különálló beszúrás helyett
 
-### 5. lépés: Frissítő függvény fejlesztése vegyes tartalomhoz
+> ⚡ **Teljesítményoptimalizálás**: [`document.createDocumentFragment()`](https://developer.mozilla.org/docs/Web/API/Document/createDocumentFragment) úgy működik, mint a Boeing összeszerelési folyamata: az alkatrészeket a fő gyártósoron kívül készítik elő, majd egyetlen egységként szerelik be. Ez a kötegelési megközelítés minimalizálja a DOM újrarajzolásait azzal, hogy több külön művelet helyett egyetlen beszúrást hajt végre.
 
-Az `updateElement()` függvényed jelenleg csak szöveges tartalmat kezel. Frissítsd úgy, hogy mind szöveggel, mind DOM csomópontokkal működjön:
+### 5. lépés: A frissítőfüggvény bővítése vegyes tartalom kezelésére
+
+A `updateElement()` függvényed jelenleg csak szöveges tartalmat kezel. Módosítsd úgy, hogy szöveggel és DOM-csomópontokkal is működjön:
 
 ```javascript
 function updateElement(id, textOrNode) {
   const element = document.getElementById(id);
-  element.textContent = ''; // Minden gyerekelemet eltávolít
+  element.textContent = ''; // Removes all children
   element.append(textOrNode);
 }
 ```
 
-**A frissítés kulcsfontosságú fejlesztései:**
-- **Kitörli** a meglévő tartalmat, mielőtt új tartalmat ad hozzá
-- **Elfogad** paraméterként szöveges stringeket vagy DOM csomópontokat
-- **A [`append()`](https://developer.mozilla.org/docs/Web/API/ParentNode/append) metódust használja a rugalmasság érdekében
-- **Megőrzi** a korábbi, szövegalapú használattal való visszafelé kompatibilitást
+**A frissítés főbb fejlesztései:**
+- **Törli** a meglévő tartalmat, mielőtt új tartalmat ad hozzá
+- **Elfogad** paraméterként szöveges karakterláncokat és DOM-csomópontokat egyaránt
+- **Használja** a [`append()`](https://developer.mozilla.org/docs/Web/API/ParentNode/append) metódust a rugalmasság érdekében
+- **Fenntartja** a meglévő, szövegalapú használattal való visszamenőleges kompatibilitást
 
-### Próbáld ki a dashboardodat
+### Próbáld ki az irányítópultodat
 
-Elérkezett az igazság pillanata! Nézzük meg, hogyan működik a dinamikus dashboardod:
+Eljött az igazság pillanata! Nézzük meg működés közben a dinamikus irányítópultodat:
 
-1. Jelentkezz be a `test` fiókkal (ez előre feltöltött mintaadatokat tartalmaz)
-2. Navigálj a dashboardodra
-3. Ellenőrizd, hogy a tranzakciós sorok megjelennek-e megfelelő formázással
-4. Győződj meg róla, hogy a dátumok, leírások és összegek mind rendben vannak-e
+1. Jelentkezz be a `test` fiókkal (amely már tartalmaz mintaadatokat)
+2. Lépj az irányítópultodra
+3. Ellenőrizd, hogy a tranzakciós sorok megfelelő formázással jelennek-e meg
+4. Győződj meg róla, hogy a dátumok, leírások és összegek mind megfelelően jelennek meg
 
-Ha minden működik, egy teljesen működő tranzakciós listát kell látnod a dashboardodon! 🎉
+Ha minden működik, az irányítópultodon egy teljesen használható tranzakciólista jelenik meg! 🎉
 
-**Amit elértél:**
-- Egy olyan dashboardot építettél, amely bármennyi adatra skálázódik
-- Újrahasználható sablonokat hoztál létre egységes formázáshoz
-- Hatékony DOM manipulációs technikákat alkalmaztál
-- Olyan funkcionalitást fejlesztettél, ami összevethető egy éles banki alkalmazással
+**Amit megvalósítottál:**
+- Olyan irányítópultot készítettél, amely bármennyi adathoz alkalmazkodik
+- Újrafelhasználható sablonokat készítettél az egységes formázáshoz
+- Hatékony DOM-manipulációs technikákat alkalmaztál
+- A produkciós banki alkalmazásokéhoz mérhető funkcionalitást fejlesztettél
 
-Sikeresen egy statikus weboldalt alakítottál át dinamikus webalkalmazássá.
+Sikeresen alakítottál át egy statikus weboldalt dinamikus webalkalmazássá.
 
-### 🎯 Pedagógiai állomás: Dinamikus tartalom generálás
+### 🎯 Pedagógiai visszatekintés: Dinamikus tartalomgenerálás
 
-**Architektúra megértése**: Egy kifinomult adat–UI csővezeték rendszert valósítottál meg, amely tükrözi a React, Vue és Angular keretrendszerekben használt mintákat.
+**Az architektúra megértése**: Egy kifinomult adat–felhasználói felület folyamatot valósítottál meg, amely a React, Vue és Angular keretrendszerekben használt mintákat követi.
 
-**Főbb elsajátított fogalmak**:
-- **Sablonalapú renderelés**: Újrahasználható UI komponensek létrehozása
-- **Dokumentumfragementumok**: A DOM teljesítményének optimalizálása
-- **Biztonságos DOM manipuláció**: Biztonsági rések megelőzése
-- **Adat transzformáció**: Szerveroldali adatok átalakítása felhasználói felületté
+**Elsajátított alapfogalmak**:
+- **Sablonalapú megjelenítés**: Újrafelhasználható felhasználói felületi komponensek létrehozása
+- **Dokumentumtöredékek**: A DOM teljesítményének optimalizálása
+- **Biztonságos DOM-manipuláció**: Biztonsági rések megelőzése
+- **Adatátalakítás**: Szerveradatok átalakítása felhasználói felületté
 
-**Ipari összefüggés**: Ezek a technikák képezik a modern frontend keretrendszerek alapját. A React virtuális DOM-ja, a Vue sablonrendszere és az Angular komponens architektúrája is ezekre az alapokra épít.
+**Kapcsolódás az iparághoz**: Ezek a technikák képezik a modern frontend-keretrendszerek alapját. A React virtuális DOM-ja, a Vue sablonrendszere és az Angular komponensarchitektúrája egyaránt ezekre az alapfogalmakra épül.
 
-**Elmélkedő kérdés**: Hogyan bővítenéd ki ezt a rendszert valós idejű frissítések kezelésére (például új tranzakciók automatikus megjelenése)? Gondolkodj WebSocketeken vagy Server-Sent Eventeken.
+**Gondolatébresztő kérdés**: Hogyan bővítenéd ezt a rendszert valós idejű frissítések kezelésével (például új tranzakciók automatikus megjelenítésével)? Gondolj a WebSocketekre vagy a Server-Sent Eventsre.
 
 ---
 
-## 📈 Az adataid kezelésének mesterszintű idővonala
+## 📈 Az adatkezelési készségeid fejlődésének mérföldkövei
 
 ```mermaid
 timeline
-    title Adatvezérelt Fejlesztési Utazás
+    title Data-Driven Development Journey
     
-    section Alapok Kiépítése
-        API Beállítás & Tesztelés
-            : Értsük meg a kliens-szerver kommunikációt
-            : Sajátítsuk el a HTTP kérés/válasz ciklust
-            : Tanuljuk meg a hibakeresési technikákat
+    section Foundation Building
+        API Setup & Testing
+            : Understand client-server communication
+            : Master HTTP request/response cycle
+            : Learn debugging techniques
     
-    section Hitelesítés Mesterfokon
-        Aszinkron Függvény Minták
-            : Írjunk tiszta async/await kódot
-            : Kezeljük hatékonyan a promise-okat
-            : Valósítsunk meg hibahatárokat
-        Felhasználói Munkamenet Kezelés
-            : Hozzunk létre globális állapot mintákat
-            : Építsünk navigációs őröket
-            : Tervezzünk felhasználói visszacsatolási rendszereket
+    section Authentication Mastery
+        Async Function Patterns
+            : Write clean async/await code
+            : Handle promises effectively
+            : Implement error boundaries
+        User Session Management
+            : Create global state patterns
+            : Build navigation guards
+            : Design user feedback systems
     
-    section Dinamikus UI Fejlesztés
-        Biztonságos DOM Manipuláció
-            : Előzzük meg az XSS sebezhetőségeket
-            : Használjuk a textContent-et az innerHTML helyett
-            : Készítsünk akadálymentes barát felületeket
-        Sablon Rendszerek
-            : Építsünk újrahasználható UI komponenseket
-            : Optimalizáljuk a teljesítményt fragmentekkel
-            : Skálázzuk nagy adathalmazok kezelésére
+    section Dynamic UI Development
+        Safe DOM Manipulation
+            : Prevent XSS vulnerabilities
+            : Use textContent over innerHTML
+            : Create accessibility-friendly interfaces
+        Template Systems
+            : Build reusable UI components
+            : Optimize performance with fragments
+            : Scale to handle large datasets
     
-    section Professzionális Minták
-        Gyártásra Kész Kód
-            : Valósítsunk meg átfogó hiba kezelést
-            : Kövessük a biztonsági legjobb gyakorlatokat
-            : Hozzunk létre fenntartható architektúrákat
-        Modern Web Szabványok
-            : Sajátítsuk el a Fetch API mintákat
-            : Értsük meg a CORS konfigurációkat
-            : Építsünk reszponzív, akadálymentes UI-kat
+    section Professional Patterns
+        Production-Ready Code
+            : Implement comprehensive error handling
+            : Follow security best practices
+            : Create maintainable architectures
+        Modern Web Standards
+            : Master Fetch API patterns
+            : Understand CORS configurations
+            : Build responsive, accessible UIs
 ```
-**🎓 Diplomaszerzési mérföldkő**: Sikeresen elkészítettél egy teljes adatvezérelt webalkalmazást modern JavaScript minták segítségével. Ezek a képességek közvetlenül alkalmazhatók olyan keretrendszereknél, mint a React, Vue vagy Angular.
 
-**🔄 A következő szint képességei**:
-- Készen állsz, hogy további frontend keretrendszereket fedezz fel, amelyek ezen koncepciókra épülnek
-- Felkészült vagy valós idejű funkciók megvalósítására WebSocketekkel
-- Képes vagy offline képességekkel rendelkező Progresszív Webalkalmazások (PWA) fejlesztésére
-- Megvan az alapod a fejlett állapotkezelő minták elsajátításához
+**🎓 A képzés mérföldköve**: Sikeresen elkészítettél egy teljes, adatvezérelt webalkalmazást modern JavaScript-minták használatával. Ezek a készségek közvetlenül hasznosíthatók a React, Vue vagy Angular keretrendszerekkel végzett munkában.
 
-## GitHub Copilot Ügynök kihívás 🚀
+**🔄 Következő szintű képességek**:
+- Készen állsz olyan frontend-keretrendszerek felfedezésére, amelyek ezekre az alapelvekre épülnek
+- Felkészültél valós idejű funkciók megvalósítására WebSocketekkel
+- Felvértezve a kapcsolat nélküli működésre is képes progresszív webalkalmazások készítéséhez szükséges tudással
+- Megteremtetted az alapokat a haladó állapotkezelési minták elsajátításához
 
-Használd az Ügynök módot a következő kihívás teljesítéséhez:
+## GitHub Copilot Agent-kihívás 🚀
 
-**Leírás:** Fejleszd a banki alkalmazást tranzakciókereső és szűrő funkcióval, amely lehetővé teszi a felhasználók számára, hogy dátum intervallum, összeg vagy leírás alapján keressenek konkrét tranzakciókat.
+Az Agent mód használatával teljesítsd a következő kihívást:
 
-**Kérés:** Készíts kereső funkciót a banki alkalmazáshoz, amely tartalmazza: 1) egy kereső űrlapot, amely ad mezőket a dátum intervallumhoz (tól-ig), a minimum/maximum összeghez és a tranzakció leírás kulcsszavaihoz, 2) egy `filterTransactions()` függvényt, amely az `account.transactions` tömböt szűri a keresési feltételek alapján, 3) frissítsd az `updateDashboard()` függvényt a szűrt eredmények megjelenítésére, és 4) adj egy "Szűrők törlése" gombot a nézet visszaállításához. Használj modern JavaScript tömbmetódusokat, mint a `filter()`, és kezeld az üres keresési feltételek speciális esetét.
+**Leírás:** Bővítsd a banki alkalmazást olyan tranzakciókeresési és -szűrési funkcióval, amellyel a felhasználók dátumtartomány, összeg vagy leírás alapján kereshetnek konkrét tranzakciókat.
 
-Tudj meg többet az [ügynök módról](https://code.visualstudio.com/blogs/2025/02/24/introducing-copilot-agent-mode) itt.
+**Utasítás:** Hozz létre keresési funkciót a banki alkalmazáshoz, amely tartalmazza a következőket: 1) Keresőűrlap dátumtartományhoz tartozó beviteli mezőkkel (ettől/eddig), minimum/és maximum összeghez, valamint a tranzakció leírásának kulcsszavaihoz, 2) Egy `filterTransactions()` függvény, amely a keresési feltételek alapján szűri az account.transactions tömböt, 3) Módosítsd a `updateDashboard()` függvényt úgy, hogy a szűrt eredményeket jelenítse meg, és 4) Adj hozzá egy „Szűrők törlése” gombot a nézet alaphelyzetbe állításához. Használj modern JavaScript-tömbmetódusokat, például a `filter()` metódust, és kezeld az üres keresési feltételek szélső eseteit.
+
+Tudj meg többet az [Agent módról](https://code.visualstudio.com/blogs/2025/02/24/introducing-copilot-agent-mode) itt.
 
 ## 🚀 Kihívás
 
-Készen állsz, hogy a banki alkalmazásodat a következő szintre emeld? Tegyük olyan élményessé és megjelenésűvé, amit valóban használni szeretnél. Íme néhány ötlet, hogy beindítsuk a kreativitásodat:
+Készen állsz, hogy a következő szintre emeld a banki alkalmazásodat? Tegyük olyan megjelenésűvé és működésűvé, amit valóban szívesen használnál. Íme néhány ötlet, amely beindíthatja a kreativitásodat:
 
-**Tedd szépé**: Adj CSS stílusokat, hogy a működő dashboardod vizuálisan is vonzó legyen. Gondolj letisztult vonalakra, jó térközökre, és akár finom animációkra is.
+**Tedd széppé**: Adj hozzá CSS-stílusokat, hogy a működő irányítópultod látványosabb legyen. Törekedj letisztult vonalakra, megfelelő térközökre, és akár néhány visszafogott animációt is használhatsz.
 
-**Legyen reszponzív**: Próbáld ki a [media queries](https://developer.mozilla.org/docs/Web/CSS/Media_Queries) használatát, hogy egy [reszponzív dizájnt](https://developer.mozilla.org/docs/Web/Progressive_web_apps/Responsive/responsive_design_building_blocks) hozz létre, ami jól működik telefonon, tableten és asztali gépen is. A felhasználóid hálásak lesznek!
+**Tedd reszponzívvá**: Próbáld ki a [médialekérdezéseket](https://developer.mozilla.org/docs/Web/CSS/Media_Queries) egy olyan [reszponzív dizájn](https://developer.mozilla.org/docs/Web/Progressive_web_apps/Responsive/responsive_design_building_blocks) kialakításához, amely telefonon, táblagépen és asztali gépen is remekül működik. A felhasználóid hálásak lesznek érte!
 
-**Adj egy kis csavart**: Gondolkodj színezett tranzakciókon (zöld a bevétel, piros a kiadás), ikonokon, vagy hover effekteken, melyek interaktívabbá teszik a felületet.
+**Tegyél bele egy kis egyediséget**: Fontold meg a tranzakciók színkódolását (zölddel a bevételeket, pirossal a kiadásokat), ikonok hozzáadását vagy olyan rámutatási effektusok létrehozását, amelyek interaktívabbá teszik a felületet.
 
-Így nézhet ki egy kidolgozott dashboard:
+Így nézhet ki egy igényesen kialakított irányítópult:
 
-![Screenshot of an example result of the dashboard after styling](../../../../translated_images/hu/screen2.123c82a831a1d14a.webp)
+![A stílusokkal ellátott irányítópult egy lehetséges végeredményének képernyőképe](../../../../translated_images/hu/screen2.123c82a831a1d14a.webp)
 
-Nem kell pontosan ezt másolnod – használd inspirációnak és alakítsd saját ízlésed szerint!
+Nem kell pontosan ezt lemásolnod – tekints rá inspirációként, és alakítsd a saját ízlésed szerint!
 
 ## Előadás utáni kvíz
 
@@ -951,11 +964,11 @@ Nem kell pontosan ezt másolnod – használd inspirációnak és alakítsd saj�
 
 ## Feladat
 
-[Kódod refaktorálása és kommentelése](assignment.md)
+[Refaktoráld és kommentáld a kódodat](assignment.md)
 
 ---
 
 <!-- CO-OP TRANSLATOR DISCLAIMER START -->
-**Jogi nyilatkozat**:  
-Ezt a dokumentumot az AI fordítási szolgáltatás [Co-op Translator](https://github.com/Azure/co-op-translator) segítségével fordítottuk le. Bár a pontosságra törekszünk, kérjük, vegye figyelembe, hogy az automatikus fordítások hibákat vagy pontatlanságokat tartalmazhatnak. Az eredeti dokumentum az anyanyelvén tekintendő hivatalos forrásnak. Fontos információk esetén professzionális, emberi fordítást javaslunk. Nem vállalunk felelősséget a fordítás használatából eredő félreértésekért vagy téves értelmezésekért.
+**Jogi nyilatkozat**:
+Ez a dokumentum az AI fordítási szolgáltatás, a [Co-op Translator](https://github.com/Azure/co-op-translator) segítségével készült. Bár az pontosságra törekszünk, kérjük, vegye figyelembe, hogy az automatikus fordítások hibákat vagy pontatlanságokat tartalmazhatnak. Az eredeti dokumentum az anyanyelvén tekintendő hiteles forrásnak. Fontos információk esetén professzionális emberi fordítást javasolunk. Nem vállalunk felelősséget semmilyen félreértésért vagy téves értelmezésért, amely ebből a fordításból ered.
 <!-- CO-OP TRANSLATOR DISCLAIMER END -->

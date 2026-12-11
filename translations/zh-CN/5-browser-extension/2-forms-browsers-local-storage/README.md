@@ -1,38 +1,39 @@
-# 浏览器扩展项目第二部分：调用 API，使用本地存储
+# 浏览器扩展项目第 2 部分：调用 API、使用本地存储
 
 ```mermaid
 journey
-    title 你的 API 集成与存储旅程
-    section 基础
-      设置 DOM 引用: 3: Student
-      添加事件监听器: 4: Student
-      处理表单提交: 4: Student
-    section 数据管理
-      实现本地存储: 4: Student
-      构建 API 调用: 5: Student
-      处理异步操作: 5: Student
-    section 用户体验
-      添加错误处理: 5: Student
-      创建加载状态: 4: Student
-      优化交互: 5: Student
+    title Your API Integration & Storage Journey
+    section Foundation
+      Setup DOM references: 3: Student
+      Add event listeners: 4: Student
+      Handle form submission: 4: Student
+    section Data Management
+      Implement local storage: 4: Student
+      Build API calls: 5: Student
+      Handle async operations: 5: Student
+    section User Experience
+      Add error handling: 5: Student
+      Create loading states: 4: Student
+      Polish interactions: 5: Student
 ```
+
 ## 课前测验
 
 [课前测验](https://ff-quizzes.netlify.app/web/quiz/25)
 
-## 介绍
+## 简介
 
-还记得你刚开始构建的浏览器扩展吗？现在你拥有一个看起来很不错的表单，但它本质上是静态的。今天我们将通过连接真实数据并赋予它记忆功能来让它变得生动。
+还记得你开始构建的那个浏览器扩展吗？现在你已经有了一个外观不错的表单，但它基本上还是静态的。今天，我们将通过连接真实数据并为它添加记忆功能，让它活起来。
 
-想想阿波罗任务控制计算机——它们不仅仅展示固定信息。它们不断与航天器通信，更新遥测数据，并记住关键的任务参数。这就是我们今天要构建的动态行为。你的扩展将连接互联网，抓取真实的环境数据，并记住你下次的设置。
+想想阿波罗任务控制中心的计算机——它们不会只显示固定信息，而是持续与航天器通信、更新遥测数据，并记住关键任务参数。今天我们要构建的就是这种动态行为。你的扩展将连接互联网，获取真实的环境数据，并记住你的设置，供下次使用。
 
-API 集成听起来可能很复杂，但实际上就是教你的代码如何与其他服务通信。无论你是在获取天气数据、社交媒体信息流，还是像今天一样获取碳足迹信息，关键都是建立这些数字连接。我们还将探讨浏览器如何持久保存信息——类似于图书馆如何使用卡片目录来记住书本位置。
+API 集成听起来可能很复杂，但实际上只是教你的代码如何与其他服务通信。无论是获取天气数据、社交媒体动态，还是像我们今天要做的碳足迹信息，核心都是建立这些数字连接。我们还将探索浏览器如何持久保存信息——这类似于图书馆如何使用卡片目录来记住书籍的位置。
 
-完成本课后，你将拥有一个能够获取真实数据、保存用户偏好设置并提供流畅体验的浏览器扩展。让我们开始吧！
+完成本课后，你将拥有一个能够获取真实数据、存储用户偏好并提供流畅体验的浏览器扩展。让我们开始吧!
 
 ```mermaid
 mindmap
-  root((动态扩展))
+  root((Dynamic Extensions))
     DOM Manipulation
       Element Selection
       Event Handling
@@ -45,7 +46,7 @@ mindmap
       User Preferences
     API Integration
       HTTP Requests
-      Authentication
+      URL Building
       Data Parsing
       Error Handling
     Async Programming
@@ -59,47 +60,45 @@ mindmap
       Smooth Transitions
       Data Validation
 ```
-✅ 按照对应文件中的编号段落知道在哪里放置你的代码
 
-## 设置扩展中要操作的元素
+✅ 按照相应文件中的编号部分，了解应将代码放在哪里
 
-在你的 JavaScript 操作界面之前，需要先获取特定的 HTML 元素引用。就像望远镜需要对准特定的星星一样——伽利略研究木星的卫星前必须先定位并聚焦于木星。
+## 设置要在扩展中操作的元素
 
-在你的 `index.js` 文件中，我们将创建 `const` 变量来捕获每个重要表单元素的引用。这类似于科学家给他们的设备贴标签——这样他们不必每次都在整个实验室中搜索，就可以直接访问需要的东西。
+在 JavaScript 操作界面之前，需要先获取特定 HTML 元素的引用。这就像望远镜需要对准特定的星星一样——伽利略研究木星的卫星之前，必须先找到木星并将其对准焦点。
+
+在你的 `index.js` 文件中，我们将创建 `const` 一些变量，用来保存对每个重要表单元素的引用。这类似于科学家给设备贴标签——他们不必每次都在整个实验室里寻找，只需直接访问所需设备。
 
 ```mermaid
 flowchart LR
-    A[JavaScript 代码] --> B[document.querySelector]
-    B --> C[CSS 选择器]
-    C --> D[HTML 元素]
+    A[JavaScript Code] --> B[document.querySelector]
+    B --> C[CSS Selectors]
+    C --> D[HTML Elements]
     
     D --> E[".form-data"]
     D --> F[".region-name"]
-    D --> G[".api-key"]
     D --> H[".loading"]
     D --> I[".errors"]
     D --> J[".result-container"]
     
-    E --> K[表单元素]
-    F --> L[输入字段]
-    G --> M[输入字段]
-    H --> N[UI 元素]
-    I --> O[UI 元素]
-    J --> P[UI 元素]
+    E --> K[Form Element]
+    F --> L[Input Field]
+    H --> N[UI Element]
+    I --> O[UI Element]
+    J --> P[UI Element]
     
     style A fill:#e1f5fe
     style D fill:#e8f5e8
     style K fill:#fff3e0
     style L fill:#fff3e0
-    style M fill:#fff3e0
 ```
+
 ```javascript
-// 表单字段
+// form fields
 const form = document.querySelector('.form-data');
 const region = document.querySelector('.region-name');
-const apiKey = document.querySelector('.api-key');
 
-// 结果
+// results
 const errors = document.querySelector('.errors');
 const loading = document.querySelector('.loading');
 const results = document.querySelector('.result-container');
@@ -109,16 +108,16 @@ const myregion = document.querySelector('.my-region');
 const clearBtn = document.querySelector('.clear-btn');
 ```
 
-**这段代码的作用：**
-- **捕获** 表单元素，使用 `document.querySelector()` 结合 CSS 类选择器
-- **创建** 了区域名称和 API 密钥输入字段的引用
-- **建立** 结果显示元素的连接，用于展示碳使用相关数据
-- **设置** 访问 UI 元素，如加载指示器和错误信息
-- **存储** 每个元素引用在 `const` 变量中，便于代码中反复使用
+**以下是这段代码的作用:**
+- <strong>获取</strong> 表单元素，使用 `document.querySelector()` 和 CSS 类选择器
+- <strong>创建</strong> 对邮政编码区域输入框的引用
+- <strong>建立</strong> 与碳用量数据结果显示元素的连接
+- <strong>设置</strong> 对加载指示器和错误消息等 UI 元素的访问
+- <strong>将</strong> 每个元素的引用存储在 `const` 变量中，以便在代码中轻松重复使用
 
 ## 添加事件监听器
 
-现在我们让你的扩展响应用户操作。事件监听器是你的代码监控用户交互的方式。想象早期电话交换机的操作员——他们监听来电，当有人想要通话时连接正确的线路。
+现在，我们将让扩展响应用户操作。事件监听器是代码监控用户交互的方式。可以把它们想象成早期电话交换机的接线员——他们监听来电，并在人们想要接通时连接相应的线路。
 
 ```mermaid
 sequenceDiagram
@@ -128,69 +127,69 @@ sequenceDiagram
     participant API
     participant Storage
     
-    User->>Form: 填写区域/API密钥
-    User->>Form: 点击提交
-    Form->>JavaScript: 触发提交事件
+    User->>Form: Fills out postcode area
+    User->>Form: Clicks submit
+    Form->>JavaScript: Triggers submit event
     JavaScript->>JavaScript: handleSubmit(e)
-    JavaScript->>Storage: 保存用户偏好
-    JavaScript->>API: 获取碳数据
-    API->>JavaScript: 返回数据
-    JavaScript->>Form: 用结果更新界面
+    JavaScript->>Storage: Save user preferences
+    JavaScript->>API: Fetch carbon data
+    API->>JavaScript: Returns data
+    JavaScript->>Form: Update UI with results
     
-    User->>Form: 点击清除按钮
-    Form->>JavaScript: 触发点击事件
-    JavaScript->>Storage: 清除保存的数据
-    JavaScript->>Form: 重置到初始状态
+    User->>Form: Clicks clear button
+    Form->>JavaScript: Triggers click event
+    JavaScript->>Storage: Clear saved data
+    JavaScript->>Form: Reset to initial state
 ```
+
 ```javascript
 form.addEventListener('submit', (e) => handleSubmit(e));
 clearBtn.addEventListener('click', (e) => reset(e));
 init();
 ```
 
-**理解这些概念：**
-- **绑定** 表单提交事件监听器，当用户按下回车或点击提交时触发
-- **连接** 清除按钮的点击监听器，用于重置表单
-- **传递** 事件对象 `(e)` 给处理函数以实现额外控制
-- **立即调用** `init()` 函数，用于设置扩展的初始状态
+**理解这些概念:**
+- <strong>为</strong> 表单添加提交监听器，用户按 Enter 键或点击提交按钮时会触发
+- <strong>为</strong> 清除按钮添加点击监听器，以重置表单
+- <strong>将</strong> 事件对象 `(e)` 传递给处理函数，以便进行额外控制
+- <strong>调用</strong> 该 `init()` 函数，立即设置扩展的初始状态
 
-✅ 注意这里使用的箭头函数简写语法。这种现代 JavaScript 写法比传统函数表达式更简洁，不过两者都有效！
+✅ 注意这里使用的箭头函数简写语法。这种现代 JavaScript 写法比传统函数表达式更简洁，但两种方式都同样有效!
 
-### 🔄 **教学检查点**
-**事件处理理解**：在进行初始化之前，请确保你能：
+### 🔄 <strong>教学检查</strong>
+<strong>理解事件处理</strong>: 在进行初始化之前，请确保你能够：
 - ✅ 解释 `addEventListener` 如何将用户操作连接到 JavaScript 函数
-- ✅ 理解为何要将事件对象 `(e)` 传给处理函数
-- ✅ 认识 `submit` 和 `click` 事件的区别
-- ✅ 描述 `init()` 函数何时运行及其原因
+- ✅ 理解为什么要将事件对象 `(e)` 传递给处理函数
+- ✅ 识别 `submit` 和 `click` 事件之间的区别
+- ✅ 描述 `init()` 函数何时运行以及原因
 
-**快速自测**：如果忘记在表单提交时调用 `e.preventDefault()` 会怎么样？
-*答案：页面会重新加载，所有 JavaScript 状态丢失，用户体验中断*
+<strong>快速自测</strong>: 如果你在表单提交时忘记了 `e.preventDefault()` ，会发生什么？
+*答案：页面会重新加载，导致所有 JavaScript 状态丢失，并打断用户体验*
 
 ## 构建初始化和重置函数
 
-让我们创建扩展的初始化逻辑。`init()` 函数就像船舶的导航系统检查仪器——它判断当前状态并相应调整界面。它会检查用户是否之前使用过你的扩展，并加载他们之前的设置。
+现在，我们来为扩展创建初始化逻辑。 `init()` 函数就像船舶导航系统检查仪器一样——它会确定当前状态，并相应地调整界面。它会检查用户之前是否使用过扩展，并加载其之前保存的设置。
 
-`reset()` 函数则为用户提供一个重新开始的机会——类似科学家在实验间隙重置仪器以保证数据清洁。
+这个 `reset()` 函数能让用户重新开始——类似于科学家在实验之间重置仪器，以确保数据干净。
 
 ```javascript
 function init() {
-	// 检查用户是否之前保存过API凭证
-	const storedApiKey = localStorage.getItem('apiKey');
+	// Check if the user has already saved a postcode area
 	const storedRegion = localStorage.getItem('regionName');
 
-	// 将扩展图标设置为通用绿色（未来课程的占位符）
-	// 待办事项：在下一课实现图标更新
+	// Set extension icon to generic green (placeholder for future lesson)
+	// TODO: Implement icon update in next lesson
 
-	if (storedApiKey === null || storedRegion === null) {
-		// 初次使用者：显示设置表单
+	if (storedRegion === null) {
+		// First-time user: show the setup form
 		form.style.display = 'block';
 		results.style.display = 'none';
 		loading.style.display = 'none';
 		clearBtn.style.display = 'none';
 		errors.textContent = '';
 	} else {
-		// 回访用户：自动加载他们保存的数据
-		displayCarbonUsage(storedApiKey, storedRegion);
+		// Returning user: load their saved data automatically
+		displayCarbonUsage(storedRegion);
 		results.style.display = 'none';
 		form.style.display = 'none';
 		clearBtn.style.display = 'block';
@@ -199,287 +198,329 @@ function init() {
 
 function reset(e) {
 	e.preventDefault();
-	// 清除存储的区域以允许用户选择新位置
+	// Clear stored region to allow user to choose a new location
 	localStorage.removeItem('regionName');
-	// 重新启动初始化过程
+	// Restart the initialization process
 	init();
 }
 ```
 
-**这里发生的事情分解：**
-- **从浏览器本地存储获取** 保存的 API 密钥和区域数据
-- **检测** 是否为首次使用（无存储凭据）或是回访用户
-- **为新用户显示** 设置表单，并隐藏其他界面元素
-- **为回访用户自动加载** 保存的数据并显示重置选项
-- **基于是否有数据** 管理用户界面的状态
+**下面分解一下这里发生的事情:**
+- <strong>从浏览器本地存储中</strong> 获取保存的邮政编码区域
+- <strong>检查</strong> 用户是否是首次使用 (尚无存储内容) 还是回访用户
+- <strong>为新用户</strong> 显示设置表单，并隐藏其他界面元素
+- <strong>为回访用户</strong> 自动加载已保存的数据，并显示重置选项
+- <strong>根据可用数据</strong> 管理用户界面状态
 
-**关于本地存储的关键概念：**
-- **数据持久保存**，跨浏览器会话有效（与会话存储不同）
-- **以键值对方式保存**，使用 `getItem()` 和 `setItem()`
-- **当指定键无数据时返回** `null`
-- **提供简单方式** 存储用户偏好和设置
+**关于 Local Storage 的关键概念:**
+- <strong>可在不同浏览器会话之间</strong> 持久保存数据 (与会话存储不同)
+- <strong>使用</strong> 键值对存储数据，通过 `getItem()` 和 `setItem()`
+- <strong>在</strong> `null` 指定键没有对应数据时返回
+- <strong>提供</strong> 一种简单的方式来记住用户偏好和设置
 
-> 💡 **理解浏览器存储**：[LocalStorage](https://developer.mozilla.org/docs/Web/API/Window/localStorage) 就像赋予你的扩展持久记忆。想象古代亚历山大图书馆如何保存卷轴——信息在学者离开再回来时依然可用。
+> 💡 <strong>了解浏览器存储</strong>: [LocalStorage](https://developer.mozilla.org/docs/Web/API/Window/localStorage) 就像为扩展赋予了持久记忆。想想古代亚历山大图书馆如何保存卷轴——即使学者离开后再回来，信息仍然可以获取。
 >
-> **关键特点：**
-> - **关闭浏览器后依然保存数据**
-> - **重启计算机和浏览器崩溃后数据依然存在**
-> - **提供丰富存储空间保存用户偏好**
-> - **无需网络延迟即可即时访问**
+> **主要特征:**
+> - **即使关闭浏览器后，数据仍会** 持久保存
+> - **电脑重启或浏览器崩溃后，数据依然** 保留
+> - <strong>提供</strong> 充足的空间来存储用户偏好
+> - <strong>可</strong> 即时访问，无需等待网络
 
-> **重要提示**：你的浏览器扩展有自己的独立本地存储，独立于普通网页。这保证了安全且避免与其他网站冲突。
+> <strong>重要提示</strong>: 你的浏览器扩展拥有独立隔离的本地存储，与普通网页的存储相互分离。这有助于保障安全，并避免与其他网站发生冲突。
 
-你可以通过打开浏览器开发者工具（F12），进入 **Application** 选项卡，展开 **Local Storage** 部分查看存储的数据。
+你可以通过打开浏览器开发者工具 (F12)，然后导航到 **Application** 标签页并展开 **Local Storage** 部分，查看已存储的数据。
 
 ```mermaid
 stateDiagram-v2
-    [*] --> CheckStorage: 扩展启动
-    CheckStorage --> FirstTime: 无存储数据
-    CheckStorage --> Returning: 发现数据
+    [*] --> CheckStorage: Extension starts
+    CheckStorage --> FirstTime: No stored data
+    CheckStorage --> Returning: Data found
     
-    FirstTime --> ShowForm: 显示设置表单
-    ShowForm --> UserInput: 用户输入数据
-    UserInput --> SaveData: 存储到 localStorage
-    SaveData --> FetchAPI: 获取碳数据
+    FirstTime --> ShowForm: Display setup form
+    ShowForm --> UserInput: User enters data
+    UserInput --> SaveData: Store in localStorage
+    SaveData --> FetchAPI: Get carbon data
     
-    Returning --> LoadData: 从 localStorage 读取
-    LoadData --> FetchAPI: 获取碳数据
+    Returning --> LoadData: Read from localStorage
+    LoadData --> FetchAPI: Get carbon data
     
-    FetchAPI --> ShowResults: 显示数据
-    ShowResults --> UserAction: 用户交互
+    FetchAPI --> ShowResults: Display data
+    ShowResults --> UserAction: User interacts
     
-    UserAction --> Reset: 点击清除按钮
-    UserAction --> ShowResults: 查看数据
+    UserAction --> Reset: Clear button clicked
+    UserAction --> ShowResults: View data
     
-    Reset --> ClearStorage: 删除保存的数据
-    ClearStorage --> FirstTime: 返回设置
+    Reset --> ClearStorage: Remove saved data
+    ClearStorage --> FirstTime: Back to setup
 ```
-![本地存储面板](../../../../translated_images/zh-CN/localstorage.472f8147b6a3f8d1.webp)
 
-> ⚠️ **安全注意事项**：在生产环境中，将 API 密钥存储在 LocalStorage 存在安全风险，因为 JavaScript 代码可以访问这些数据。学习用途这样做可以，但实际应用应使用安全的服务器端存储敏感凭证。
+提交后 `SW1A`， **Local Storage** 部分会显示扩展中的一条记录：
+
+| 键 | 值 |
+|---|---|
+| `regionName` | `SW1A` |
+
+> ⚠️ <strong>安全注意事项</strong>: 邮政编码区域并非秘密信息，因此 LocalStorage 很适合存储它。不过，许多 API 需要 API 密钥，而页面上运行的任何 JavaScript 都能读取 LocalStorage。实际应用会将密钥和其他凭据保存在安全的服务器端存储中。
 
 ## 处理表单提交
 
-接下来我们处理用户提交表单时的行为。默认情况下，浏览器表单提交会重新加载页面，但我们要拦截这种行为，使体验更加流畅。
+现在，我们来处理用户提交表单时发生的事情。默认情况下，浏览器会在表单提交时重新加载页面，但我们将拦截这种行为，以提供更流畅的体验。
 
-这种做法类似任务控制对航天器通信的处理——不是每次传输都重置整个系统，而是持续运行同时处理新信息。
+这种做法类似于任务控制中心处理航天器通信——他们不会因每次传输都重置整个系统，而是在处理新信息的同时保持持续运行。
 
-创建一个函数，捕获表单提交事件并提取用户输入内容：
+创建一个函数来捕获表单提交事件并提取用户输入：
 
 ```javascript
 function handleSubmit(e) {
 	e.preventDefault();
-	setUpUser(apiKey.value, region.value);
+	// Tidy the input: " sw1a " becomes "SW1A"
+	const postcodeArea = region.value.trim().toUpperCase();
+	setUpUser(postcodeArea);
 }
 ```
 
-**以上我们做了：**
-- **阻止** 表单默认提交行为避免刷新页面
-- **提取** 用户在 API 密钥和区域字段中的输入值
-- **将** 表单数据传递给 `setUpUser()` 函数进行处理
-- **保持** 单页面应用行为，避免页面重新加载
+**在上面的代码中，我们:**
+- <strong>阻止</strong> 默认的表单提交行为，避免页面刷新
+- <strong>整理</strong> 邮政编码区域输入框中的值： `trim()` 去除多余空格并 `toUpperCase()` 将字母转换为大写
+- <strong>将</strong> 表单数据传递给 `setUpUser()` 函数进行处理
+- **通过避免页面重新加载，** 保持单页应用的行为
 
-✅ 请记得你的 HTML 表单字段带有 `required` 属性，所以浏览器会自动验证用户必须填写 API 密钥和区域后，才会执行此函数。
+✅ 请记住，你的 HTML 表单字段包含 `required` 属性，因此浏览器会在此函数运行之前自动检查用户是否输入了邮政编码区域。
 
 ## 设置用户偏好
 
-`setUpUser` 函数负责保存用户凭据并启动第一次 API 调用。这样实现从设置到展示结果的平滑过渡。
+这个 `setUpUser` 函数负责保存用户的邮政编码区域，并发起首次 API 调用。这样就能从设置界面平滑过渡到结果显示。
 
 ```javascript
-function setUpUser(apiKey, regionName) {
-	// 保存用户凭证以供将来会话使用
-	localStorage.setItem('apiKey', apiKey);
+function setUpUser(regionName) {
+	// Save the postcode area for future sessions
 	localStorage.setItem('regionName', regionName);
 	
-	// 更新界面以显示加载状态
+	// Update UI to show loading state
 	loading.style.display = 'block';
 	errors.textContent = '';
 	clearBtn.style.display = 'block';
 	
-	// 使用用户凭证获取碳排放使用数据
-	displayCarbonUsage(apiKey, regionName);
+	// Fetch carbon usage data for that area
+	displayCarbonUsage(regionName);
 }
 ```
 
-**一步步过程为：**
-- **保存** API 密钥和区域名到本地存储以便未来使用
-- **显示** 加载指示器告知用户正在获取数据
-- **清除** 任何先前显示的错误信息
-- **显示** 清除按钮，供用户以后重置设置
-- **发起** API 调用获取真实的碳使用数据
+**下面逐步说明发生了什么:**
+- <strong>将</strong> 邮政编码区域保存到本地存储，以供日后使用
+- <strong>显示</strong> 加载指示器，告知用户正在获取数据
+- <strong>清除</strong> 显示区域中的所有旧错误消息
+- <strong>显示</strong> 清除按钮，供用户稍后重置设置
+- <strong>发起</strong> API 调用，以获取真实的碳用量数据
 
-这个函数通过协调数据持久化和界面更新，创造了无缝的用户体验。
+此函数通过协调管理数据持久化和用户界面更新，带来无缝的用户体验。
 
-## 显示碳使用数据
+## 显示碳用量数据
 
-现在我们将扩展连接到外部数据源，通过 API 获取数据。这使你的扩展从独立工具变成可以访问互联网上实时信息的应用。
+现在，我们将通过 API 将扩展连接到外部数据源。这样，你的扩展就不再是独立工具，而是能够访问互联网上实时信息的应用。
 
-**理解 API**
+**了解 API**
 
-[API](https://www.webopedia.com/TERM/A/API.html) 是不同应用间通信的方式。可以把它想象成 19 世纪连接远距离城市的电报系统——操作员会向远方电报站发送请求，并收取返回的信息。每次你查看社交媒体、问语音助手问题、或用送货应用时，都离不开 API 帮助完成数据交换。
+[API](https://developer.mozilla.org/en-US/docs/Glossary/API) 是不同应用之间相互通信的方式。可以把它们想象成 19 世纪连接远方城市的电报系统——操作员向远方站点发送请求，并接收包含所需信息的响应。每当你查看社交媒体、向语音助手提问或使用配送应用时，API 都在促成这些数据交换。
 
 ```mermaid
 flowchart TD
-    A[您的扩展] --> B[HTTP 请求]
-    B --> C[CO2 信号 API]
-    C --> D{请求有效吗?}
-    D -->|是| E[查询数据库]
-    D -->|否| F[返回错误]
-    E --> G[碳排放数据]
-    G --> H[JSON 响应]
-    H --> I[您的扩展]
+    A[Your Extension] --> B[HTTP Request]
+    B --> C[Carbon Intensity API]
+    C --> D{Valid Request?}
+    D -->|Yes| E[Query Database]
+    D -->|No| F[Return Error]
+    E --> G[Carbon Data]
+    G --> H[JSON Response]
+    H --> I[Your Extension]
     F --> I
-    I --> J[更新界面]
+    I --> J[Update UI]
     
-    subgraph "API 请求"
-        K[请求头: auth-token]
-        L[参数: countryCode]
-        M[方法: GET]
+    subgraph "API Request"
+        K["Path: /regional/postcode/SW1A"]
+        L["Header: Accept: application/json"]
+        M[Method: GET]
     end
     
-    subgraph "API 响应"
-        N[碳强度]
-        O[化石燃料百分比]
-        P[时间戳]
+    subgraph "API Response"
+        N[Carbon Intensity]
+        O[Generation Mix]
+        P[Time Period]
     end
     
     style C fill:#e8f5e8
     style G fill:#fff3e0
     style I fill:#e1f5fe
 ```
-**关于 REST API 的关键概念：**
-- **REST** 表示“表述性状态转移”
-- **使用** 标准 HTTP 方法 （GET、POST、PUT、DELETE）来操作数据
-- **返回** 通常是 JSON 这类可预测格式的数据
-- **提供** 对不同请求的一致 URL 端点
 
-✅ 我们使用的 [CO2 Signal API](https://www.co2signal.com/) 提供全球电网的实时碳强度数据。帮助用户了解用电对环境的影响！
+**REST API 的关键概念:**
+- **REST** 是“表述性状态转移”（Representational State Transfer）的缩写
+- <strong>使用</strong> 标准 HTTP 方法 (GET、POST、PUT、DELETE) 与数据交互
+- **以可预测的格式（通常为 JSON）** 返回数据
+- **针对不同类型的请求，提供** 一致的、基于 URL 的端点
 
-> 💡 **理解异步 JavaScript**：[`async` 关键字](https://developer.mozilla.org/docs/Web/JavaScript/Reference/Statements/async_function) 让你的代码同时处理多个操作。当你向服务器请求数据时，不希望整个扩展卡住——那就像空中交通管制在等待一架飞机响应时停止所有操作。
+✅ 我们将使用的 [Carbon Intensity API](https://carbon-intensity.github.io/api-definitions/) 由英国国家能源系统运营商运营 (NESO)。它免费使用，无需 API 密钥，可提供大不列颠各地区的碳强度和发电燃料构成数据，每半小时更新一次。这有助于用户了解其用电对环境的影响!
+
+> 💡 **了解异步 JavaScript**: 这个 [`async` 关键字](https://developer.mozilla.org/docs/Web/JavaScript/Reference/Statements/async_function) 可让代码同时处理多个操作。当你向服务器请求数据时，不希望整个扩展都冻结——那就像空中交通管制在等待一架飞机响应时停止所有操作一样。
 >
-> **主要好处：**
-> - **保持** 扩展在数据加载期间依然响应
-> - **允许** 在网络请求时执行其他代码
-> - **提升** 代码可读性，相较传统回调模式更易懂
-> - **支持** 网络异常时优雅错误处理
+> **主要优势:**
+> - <strong>在加载数据时保持扩展</strong> 响应灵敏
+> - <strong>允许</strong> 网络请求期间其他代码继续执行
+> - **与传统回调模式相比，提升** 代码可读性
+> - <strong>支持</strong> 对网络问题进行妥善的错误处理
 
-这里有个关于 `async` 的视频：
+这里有一个关于 `async`:
 
-[![管理 Promise 的 Async 和 Await](https://img.youtube.com/vi/YwmlRkrxvkk/0.jpg)](https://youtube.com/watch?v=YwmlRkrxvkk "管理 Promise 的 Async 和 Await")
+[![使用 Async 和 Await 管理 Promise](https://img.youtube.com/vi/YwmlRkrxvkk/0.jpg)](https://youtube.com/watch?v=YwmlRkrxvkk "Async and Await for managing promises")
 
-> 🎥 点击上图观看 async/await 相关视频。
+> 🎥 点击上方图片，观看有关 async/await 的视频。
 
-### 🔄 **教学检查点**
-**异步编程理解**：开始写 API 函数之前，请确认你理解：
-- ✅ 为什么使用 `async/await`，而非阻塞整个扩展
-- ✅ `try/catch` 块如何优雅处理网络错误
-- ✅ 同步与异步操作的区别
-- ✅ API 调用失败时会发生什么，如何应对
+### 🔄 <strong>教学检查</strong>
+<strong>理解异步编程</strong>: 在深入了解 API 函数之前，请确认你理解以下内容：
+- ✅ 为什么我们使用 `async/await` 而不是阻塞整个扩展
+- ✅ 如何通过 `try/catch` 块妥善处理网络错误
+- ✅ 同步操作与异步操作的区别
+- ✅ API 调用为什么会失败，以及如何处理这些失败
 
-**现实生活的异步连接：**
-- **点外卖**：你不会一直待在厨房旁边，会拿到收据后继续其他活动
-- **发邮件**：发送时应用不会卡死，你可以继续写邮件
-- **网页加载**：图片边加载边显示，你已经可以看文本了
+<strong>现实生活中的联系</strong>: 想想这些日常异步操作示例：
+- <strong>点餐</strong>: 你不必一直守在厨房旁——你会拿到收据，然后继续做其他事情
+- <strong>发送电子邮件</strong>: 发送邮件时，邮件应用不会冻结——你可以继续撰写其他邮件
+- <strong>加载网页</strong>: 图片逐步加载，而你已经可以开始阅读文字
 
-**API 认证流程**：
+**API 请求流程**:
 ```mermaid
 sequenceDiagram
-    participant Ext as 扩展
-    participant API as CO2 信号 API
-    participant DB as 数据库
+    participant Ext as Extension
+    participant API as Carbon Intensity API
+    participant DB as Database
     
-    Ext->>API: 使用认证令牌请求
-    API->>API: 验证令牌
-    API->>DB: 查询碳数据
-    DB->>API: 返回数据
-    API->>Ext: JSON 响应
-    Ext->>Ext: 更新界面
+    Ext->>API: GET /regional/postcode/SW1A
+    API->>API: Look up the region for SW1A
+    API->>DB: Query carbon data
+    DB->>API: Return data
+    API->>Ext: JSON response
+    Ext->>Ext: Update UI
 ```
-创建获取并展示碳使用数据的函数：
+
+创建用于获取并显示碳用量数据的函数：
 
 ```javascript
-// 现代的 fetch API 方法（不需要外部依赖）
-async function displayCarbonUsage(apiKey, region) {
+// Modern fetch API approach (no external dependencies needed)
+async function displayCarbonUsage(regionName) {
 	try {
-		// 从 CO2 Signal API 获取碳强度数据
-		const response = await fetch('https://api.co2signal.com/v1/latest', {
-			method: 'GET',
-			headers: {
-				'auth-token': apiKey,
-				'Content-Type': 'application/json'
-			},
-			// 添加特定区域的查询参数
-			...new URLSearchParams({ countryCode: region }) && {
-				url: `https://api.co2signal.com/v1/latest?countryCode=${region}`
-			}
-		});
+		// Fetch carbon intensity data for the postcode area (no API key needed)
+		const response = await fetch(
+			`https://api.carbonintensity.org.uk/regional/postcode/${encodeURIComponent(regionName)}`,
+			{ headers: { Accept: 'application/json' } }
+		);
 
-		// 检查 API 请求是否成功
+		// Check if the API request was successful
 		if (!response.ok) {
 			throw new Error(`API request failed: ${response.status}`);
 		}
 
 		const data = await response.json();
-		const carbonData = data.data;
+		// The region and its latest reading are the first items in two arrays
+		const regionData = data.data[0];
+		const reading = regionData.data[0];
 
-		// 计算四舍五入的碳强度值
-		const carbonIntensity = Math.round(carbonData.carbonIntensity);
+		const carbonIntensity = reading.intensity.forecast;
+		// Add up the share of electricity made from gas and coal
+		const fossilFuelPercentage = reading.generationmix
+			.filter((source) => source.fuel === 'gas' || source.fuel === 'coal')
+			.reduce((total, source) => total + source.perc, 0);
 
-		// 使用获取到的数据更新用户界面
+		// Update the user interface with fetched data
 		loading.style.display = 'none';
 		form.style.display = 'none';
-		myregion.textContent = region.toUpperCase();
+		myregion.textContent = `${regionData.shortname} (${regionName})`;
 		usage.textContent = `${carbonIntensity} grams (grams CO₂ emitted per kilowatt hour)`;
-		fossilfuel.textContent = `${carbonData.fossilFuelPercentage.toFixed(2)}% (percentage of fossil fuels used to generate electricity)`;
+		fossilfuel.textContent = `${fossilFuelPercentage.toFixed(2)}% (percentage of electricity made from gas and coal)`;
 		results.style.display = 'block';
 
-		// 待办：calculateColor(carbonIntensity) - 在下一节课中实现
+		// TODO: calculateColor(carbonIntensity) - implement in next lesson
 
 	} catch (error) {
 		console.error('Error fetching carbon data:', error);
 		
-		// 显示用户友好的错误信息
+		// Show user-friendly error message
 		loading.style.display = 'none';
 		results.style.display = 'none';
-		errors.textContent = 'Sorry, we couldn\'t fetch data for that region. Please check your API key and region code.';
+		errors.textContent = 'Sorry, we couldn\'t fetch data for that area. Please check the postcode area, for example SW1A.';
 	}
 }
 ```
 
-**详细解析：**
-- **使用** 现代的 `fetch()` API，替代外部库如 Axios，代码更简洁且无依赖
-- **实现** 使用 `response.ok` 做适当错误检查，及早捕捉 API 失败
-- **通过** `async/await` 处理异步操作，使代码流程更易读
-- **使用** `auth-token` 头部进行 CO2 Signal API 认证
-- **解析** JSON 响应数据并提取碳强度信息
-- **更新** 多个 UI 元素，格式化显示环保数据
-- **提供** 当 API 调用失败时易理解的错误提示
+以下是 API 在 `SW1A` 2026 年 12 月 9 日返回的 JSON 示例。数值每半小时都会变化：
 
-**示例中展示的现代 JavaScript 技巧：**
-- **模板字符串** 用 `${}` 语法，更清晰字符串格式化
-- **try/catch 错误处理** 让应用更健壮
-- **async/await 异步模式** 优雅调用网络接口
-- **对象解构** 提取 API 响应中需要的数据
-- **链式方法调用** 实现多步 DOM 操作
+```json
+{
+  "data": [
+    {
+      "regionid": 13,
+      "dnoregion": "UKPN London",
+      "shortname": "London",
+      "postcode": "SW1A",
+      "data": [
+        {
+          "from": "2026-12-09T13:00Z",
+          "to": "2026-12-09T13:30Z",
+          "intensity": { "forecast": 224, "index": "high" },
+          "generationmix": [
+            { "fuel": "biomass", "perc": 4.4 },
+            { "fuel": "coal", "perc": 0 },
+            { "fuel": "imports", "perc": 6.2 },
+            { "fuel": "gas", "perc": 48.1 },
+            { "fuel": "nuclear", "perc": 8.7 },
+            { "fuel": "other", "perc": 0 },
+            { "fuel": "hydro", "perc": 0.1 },
+            { "fuel": "solar", "perc": 4.3 },
+            { "fuel": "wind", "perc": 28.2 }
+          ]
+        }
+      ]
+    }
+  ]
+}
+```
 
-✅ 这个函数展示了多个重要的网页开发概念——与外部服务器通信，认证处理，数据解析，界面更新，以及错误管理。这些是专业开发者日常使用的基础技能。
+燃气和煤炭合计占 48.1%，因此扩展会显示伦敦的化石燃料占比为 48.10%。 `index` 是 API 自带的评级，范围从“非常低”到“非常高”。
+
+**下面分解一下这里发生的事情:**
+- <strong>使用</strong> 现代的 `fetch()` API，而非 Axios 等外部库，从而让代码更简洁且无需依赖
+- <strong>通过</strong> 实现适当的错误检查，以便及早捕获 API 故障 `response.ok` 实现
+- <strong>使用</strong> 处理异步操作，让代码流程更易读 `async/await` 处理
+- **根据邮政编码区域构建请求 URL，使用模板字符串，并通过** 确保该值可以安全地放入 URL `encodeURIComponent()` 确保该值可以安全地放入 URL
+- <strong>解析</strong> JSON 响应数据并提取碳强度信息
+- <strong>使用</strong> 将发电构成中的燃气和煤炭占比相加 `filter()` 和 `reduce()`
+- <strong>更新</strong> 多个 UI 元素，显示格式化后的环境数据
+- **在 API 调用失败时提供** 便于用户理解的错误消息
+
+**展示的现代 JavaScript 关键概念:**
+- <strong>模板字符串</strong> 使用 `${}` 语法，让字符串格式化更加简洁
+- <strong>错误处理</strong> 使用 try/catch 块构建可靠的应用
+- **Async/await** 模式可妥善处理网络请求
+- <strong>数组方法</strong> 例如 `filter()` 和 `reduce()` 用于处理数据列表
+- <strong>方法链式调用</strong> 可用于执行多项 DOM 操作
+
+✅ 此函数展示了多个重要的 Web 开发概念——与外部服务器通信、处理数据、更新界面以及妥善管理错误。这些都是专业开发人员经常使用的基础技能。
 
 ```mermaid
 flowchart TD
-    A[开始 API 调用] --> B[获取请求]
-    B --> C{网络成功？}
-    C -->|否| D[网络错误]
-    C -->|是| E{响应正常？}
-    E -->|否| F[API 错误]
-    E -->|是| G[解析 JSON]
-    G --> H{数据有效？}
-    H -->|否| I[数据错误]
-    H -->|是| J[更新界面]
+    A[Start API Call] --> B[Fetch Request]
+    B --> C{Network Success?}
+    C -->|No| D[Network Error]
+    C -->|Yes| E{Response OK?}
+    E -->|No| F[API Error]
+    E -->|Yes| G[Parse JSON]
+    G --> H{Valid Data?}
+    H -->|No| I[Data Error]
+    H -->|Yes| J[Update UI]
     
-    D --> K[显示错误信息]
+    D --> K[Show Error Message]
     F --> K
     I --> K
-    J --> L[隐藏加载]
+    J --> L[Hide Loading]
     K --> L
     
     style A fill:#e1f5fe
@@ -487,51 +528,52 @@ flowchart TD
     style K fill:#ffebee
     style L fill:#f3e5f5
 ```
-### 🔄 **教学检查点**
-**完整系统理解**：确认你掌握整个流程：
-- ✅ DOM 引用为什么能让 JavaScript 控控界面
-- ✅ 本地存储如何实现跨浏览器会话的数据持久化
-- ✅ async/await 如何让 API 调用不冻结扩展
-- ✅ API 请求失败时会怎样，以及如何处理异常
-- ✅ 用户体验为何包含加载状态和错误提示
 
-🎉 **你已经完成了：** 
-一个浏览器扩展，它：
-- **连接** 互联网，获取真实环保数据
-- **持久保存** 用户设置跨会话
-- **优雅处理** 错误，避免崩溃
-- **提供** 流畅且专业的用户体验
+### 🔄 <strong>教学检查</strong>
+<strong>完整系统理解</strong>: 确认你已掌握整个流程：
+- ✅ DOM 引用如何让 JavaScript 控制界面
+- ✅ 为什么本地存储能让数据在不同浏览器会话之间持久保存
+- ✅ API 调用如何通过 async/await 实现而不冻结扩展程序
+- ✅ API 调用失败时会发生什么，以及如何处理错误
+- ✅ 为什么用户体验包括加载状态和错误消息
 
-通过运行 `npm run build` 并刷新浏览器扩展测试你的成果。你现在拥有一个功能齐全的碳足迹追踪器。下一课将添加动态图标功能，完善此扩展。
+🎉 **你已完成的内容:** 你创建了一个浏览器扩展，它可以：
+- <strong>连接</strong> 互联网并获取真实的环境数据
+- <strong>保留</strong> 不同会话之间的用户设置
+- <strong>妥善处理</strong> 错误，而不是崩溃
+- <strong>提供</strong> 流畅、专业的用户体验
+
+运行 `npm run build` 并在浏览器中刷新扩展程序，以测试你的成果。现在你已经有了一个可正常使用的碳足迹跟踪器。下一课将添加动态图标功能，完成这个扩展程序。
 
 ---
 
 ## GitHub Copilot Agent 挑战 🚀
 
 使用 Agent 模式完成以下挑战：
-**描述：** 通过添加错误处理改进和用户体验功能来增强浏览器扩展。本挑战将帮助你练习使用现代 JavaScript 模式进行 API 调用、本地存储和 DOM 操作。
 
-**提示：** 创建一个增强版的 displayCarbonUsage 函数，包含：1) 失败 API 调用的指数退避重试机制，2) 调用 API 前对区域代码的输入验证，3) 带有进度指示器的加载动画，4) 在 localStorage 中缓存 API 响应及过期时间戳（缓存时长30分钟），及 5) 显示先前 API 调用历史数据的功能。同时为所有函数参数和返回类型添加适当的 TypeScript 风格 JSDoc 注释。
+**说明:** 通过添加错误处理改进和用户体验功能来增强浏览器扩展程序。本挑战将帮助你练习使用现代 JavaScript 模式处理 API、本地存储和 DOM 操作。
 
-在[此处](https://code.visualstudio.com/blogs/2025/02/24/introducing-copilot-agent-mode)了解更多关于 agent 模式的信息。
+**提示:** 创建一个增强版的 displayCarbonUsage 函数，其中包含：1) 为失败的 API 调用添加带指数退避的重试机制，2) 在发起 API 调用前验证区域代码输入，3) 添加带进度指示器的加载动画，4) 在 localStorage 中缓存 API 响应，并设置过期时间戳 (缓存 30 分钟)，以及 5) 添加一项功能，用于显示以往 API 调用的历史数据。另外，添加规范的 TypeScript 风格 JSDoc 注释，记录所有函数参数和返回类型。
+
+详细了解 [Agent 模式](https://code.visualstudio.com/blogs/2025/02/24/introducing-copilot-agent-mode) 请点击此处。
 
 ## 🚀 挑战
 
-通过探索大量浏览器 API，扩展你对 API 的理解，选择以下浏览器 API 之一并构建一个小示范：
+探索丰富的浏览器 API，拓展你对 API 的理解。选择以下某个浏览器 API，并制作一个小型演示：
 
-- [Geolocation API](https://developer.mozilla.org/docs/Web/API/Geolocation_API) - 获取用户当前位置信息
+- [Geolocation API](https://developer.mozilla.org/docs/Web/API/Geolocation_API) - 获取用户的当前位置
 - [Notification API](https://developer.mozilla.org/docs/Web/API/Notifications_API) - 发送桌面通知
-- [HTML Drag and Drop API](https://developer.mozilla.org/docs/Web/API/HTML_Drag_and_Drop_API) - 创建交互式拖放界面
-- [Web Storage API](https://developer.mozilla.org/docs/Web/API/Web_Storage_API) - 高级本地存储技巧
+- [HTML Drag and Drop API](https://developer.mozilla.org/docs/Web/API/HTML_Drag_and_Drop_API) - 创建可交互的拖放界面
+- [Web Storage API](https://developer.mozilla.org/docs/Web/API/Web_Storage_API) - 掌握高级本地存储技巧
 - [Fetch API](https://developer.mozilla.org/docs/Web/API/Fetch_API) - XMLHttpRequest 的现代替代方案
 
-**研究问题：**
-- 该 API 解决了哪些现实世界的问题？
-- API 如何处理错误和边界情况？
-- 使用该 API 有哪些安全考虑？
-- 该 API 在不同浏览器中的支持程度如何？
+**可以思考的研究问题:**
+- 这个 API 解决了哪些现实问题？
+- 这个 API 如何处理错误和边缘情况？
+- 使用这个 API 时有哪些安全注意事项？
+- 这个 API 在不同浏览器中的支持程度如何？
 
-研究后，确定一个 API 具备哪些特性才是开发者友好且可靠的。
+完成研究后，找出哪些特征能让 API 对开发者友好且可靠。
 
 ## 课后测验
 
@@ -539,117 +581,118 @@ flowchart TD
 
 ## 复习与自学
 
-本课你学习了 LocalStorage 和 API，这两者对专业 web 开发人员都非常有用。你能想到这两者是如何协同工作的吗？思考如何架构一个网站，该网站会存储供 API 使用的项目。
+本课中你学习了 LocalStorage 和 API，它们对专业 Web 开发者都非常有用。你能想想这两者如何协同工作吗？思考一下，如何设计一个网站来存储供 API 使用的项目。
 
-### ⚡ **你在接下来的 5 分钟内可以做什么**
-- [ ] 打开开发者工具中的 Application 标签，探索任意网站的 localStorage
-- [ ] 创建一个简单的 HTML 表单，测试浏览器的表单验证
-- [ ] 尝试在浏览器控制台中存储和检索 localStorage 数据
-- [ ] 使用 Network 标签检查提交的表单数据
+### ⚡ **接下来 5 分钟可以做什么**
+- [ ] 打开开发者工具的 Application 标签页，探索任意网站上的 localStorage
+- [ ] 创建一个简单的 HTML 表单，并在浏览器中测试表单验证
+- [ ] 尝试在浏览器控制台中使用 localStorage 存储和读取数据
+- [ ] 使用 Network 标签页检查正在提交的表单数据
 
-### 🎯 **你在本小时内可以完成的任务**
+### 🎯 <strong>这一小时内可以完成什么</strong>
 - [ ] 完成课后测验并理解表单处理概念
-- [ ] 构建一个保存用户偏好的浏览器扩展表单
-- [ ] 实现带有友好错误提示的客户端表单验证
-- [ ] 练习使用 chrome.storage API 持久化扩展数据
-- [ ] 创建响应已保存用户设置的用户界面
+- [ ] 构建一个能保存用户偏好的浏览器扩展表单
+- [ ] 实现客户端表单验证，并提供有帮助的错误消息
+- [ ] 练习使用 chrome.storage API 持久保存扩展程序数据
+- [ ] 创建一个能根据已保存用户设置作出响应的用户界面
 
-### 📅 **你一周的扩展开发计划**
-- [ ] 完成一个具备表单功能的完整浏览器扩展
-- [ ] 掌握不同存储选项：本地、同步和会话存储
-- [ ] 实现高级表单功能，如自动完成和验证
-- [ ] 添加用户数据的导入/导出功能
-- [ ] 跨不同浏览器彻底测试你的扩展
-- [ ] 优化扩展的用户体验和错误处理机制
+### 📅 <strong>为期一周的扩展程序构建计划</strong>
+- [ ] 完成一个功能齐全、带有表单功能的浏览器扩展程序
+- [ ] 掌握不同的存储选项：本地存储、同步存储和会话存储
+- [ ] 实现自动补全和验证等高级表单功能
+- [ ] 添加导入/和导出用户数据的功能
+- [ ] 在不同浏览器中全面测试你的扩展程序
+- [ ] 完善扩展程序的用户体验和错误处理
 
-### 🌟 **你一个月的 Web API 掌握计划**
-- [ ] 使用多种浏览器存储 API 构建复杂应用
-- [ ] 学习离线优先开发模式
-- [ ] 参与开源项目，推动数据持久化
-- [ ] 掌握隐私保护开发和 GDPR 合规
-- [ ] 创建用于表单处理和数据管理的可重用库
-- [ ] 分享关于 Web API 和扩展开发的知识
+### 🌟 **为期一个月的 Web API 精通计划**
+- [ ] 使用各种浏览器存储 API 构建复杂应用
+- [ ] 了解离线优先开发模式
+- [ ] 为涉及数据持久化的开源项目做贡献
+- [ ] 掌握注重隐私的开发方式并遵守 GDPR
+- [ ] 创建可复用的表单处理和数据管理库
+- [ ] 分享关于 Web API 和扩展程序开发的知识
 
-## 🎯 你的扩展开发大师时间线
+## 🎯 扩展程序开发精进时间表
 
 ```mermaid
 timeline
-    title API 集成与存储学习进度
+    title API Integration & Storage Learning Progression
     
-    section DOM 基础 (15 分钟)
-        元素引用: querySelector 掌握
-                  : 事件监听器设置
-                  : 状态管理基础
+    section DOM Fundamentals (15 minutes)
+        Element References: querySelector mastery
+                          : Event listener setup
+                          : State management basics
         
-    section 本地存储 (20 分钟)
-        数据持久化: 键值存储
-                  : 会话管理
-                  : 用户偏好处理
-                  : 存储检查工具
+    section Local Storage (20 minutes)
+        Data Persistence: Key-value storage
+                        : Session management
+                        : User preference handling
+                        : Storage inspection tools
         
-    section 表单处理 (25 分钟)
-        用户输入: 表单验证
-                : 事件阻止
-                : 数据提取
-                : UI 状态切换
+    section Form Handling (25 minutes)
+        User Input: Form validation
+                  : Event prevention
+                  : Data extraction
+                  : UI state transitions
         
-    section API 集成 (35 分钟)
-        外部通信: HTTP 请求
-                : 认证模式
-                : JSON 数据解析
-                : 响应处理
+    section API Integration (35 minutes)
+        External Communication: HTTP requests
+                              : Building request URLs
+                              : JSON data parsing
+                              : Response handling
         
-    section 异步编程 (40 分钟)
-        现代 JavaScript: Promise 处理
-                       : Async/await 模式
-                       : 错误管理
-                       : 非阻塞操作
+    section Async Programming (40 minutes)
+        Modern JavaScript: Promise handling
+                         : Async/await patterns
+                         : Error management
+                         : Non-blocking operations
         
-    section 错误处理 (30 分钟)
-        稳健应用: Try/catch 块
-                 : 用户友好信息
-                 : 优雅降级
-                 : 调试技术
+    section Error Handling (30 minutes)
+        Robust Applications: Try/catch blocks
+                           : User-friendly messages
+                           : Graceful degradation
+                           : Debugging techniques
         
-    section 高级模式 (1 周)
-        专业发展: 缓存策略
-                : 速率限制
-                : 重试机制
-                : 性能优化
+    section Advanced Patterns (1 week)
+        Professional Development: Caching strategies
+                                : Rate limiting
+                                : Retry mechanisms
+                                : Performance optimization
         
-    section 生产技能 (1 个月)
-        企业功能: 安全最佳实践
-                 : API 版本管理
-                 : 监控与日志
-                 : 可扩展架构
+    section Production Skills (1 month)
+        Enterprise Features: Security best practices
+                           : API versioning
+                           : Monitoring & logging
+                           : Scalable architecture
 ```
-### 🛠️ 你的全栈开发工具包总结
 
-完成本课后，你已经具备：
-- **DOM 精通**：精确定位和操作元素
-- **存储专长**：使用 localStorage 进行持久化数据管理
-- **API 集成**：实时数据获取和认证
-- **异步编程**：使用现代 JavaScript 实现非阻塞操作
-- **错误处理**：构建稳健且能优雅处理失败的应用
-- **用户体验**：加载状态、验证及流畅交互
-- **现代模式**：fetch API、async/await 和 ES6+ 特性
+### 🛠️ 全栈开发工具包总结
 
-**获得的专业技能**：你已实现以下模式：
-- **Web 应用**：单页应用并连接外部数据源
-- **移动开发**：具备离线能力的 API 驱动应用
-- **桌面软件**：带持久存储的 Electron 应用
-- **企业系统**：认证、缓存和错误处理
-- **现代框架**：React/Vue/Angular 数据管理模式
+完成本课后，你现在掌握了：
+- **DOM 精通**: 精准定位和操作元素
+- <strong>存储专长</strong>: 使用 localStorage 管理持久化数据
+- **API 集成**: 实时获取数据并解析 JSON
+- <strong>异步编程</strong>: 使用现代 JavaScript 实现非阻塞操作
+- <strong>错误处理</strong>: 构建能够妥善处理故障的健壮应用
+- <strong>用户体验</strong>: 加载状态、验证和流畅的交互
+- <strong>现代模式</strong>: fetch API、async/await 和 ES6+ 特性
 
-**下一个阶段**：你已准备好探索高级主题，如缓存策略、实时 WebSocket 连接或复杂状态管理！
+<strong>获得的专业技能</strong>: 你已经实现了以下领域中常用的模式：
+- **Web 应用**: 包含外部数据源的单页应用
+- <strong>移动开发</strong>: 具备离线功能的 API 驱动型应用
+- <strong>桌面软件</strong>: 带持久化存储的 Electron 应用
+- <strong>企业系统</strong>: 身份验证、缓存和错误处理
+- <strong>现代框架</strong>: React/Vue/Angular 数据管理模式
 
-## 任务
+<strong>下一步</strong>: 你已准备好探索缓存策略、实时 WebSocket 连接或复杂状态管理等高级主题!
 
-[采用一个 API](assignment.md)
+## 作业
+
+[使用一个 API](assignment.md)
 
 ---
 
 <!-- CO-OP TRANSLATOR DISCLAIMER START -->
 **免责声明**：
-本文件由人工智能翻译服务[Co-op Translator](https://github.com/Azure/co-op-translator)翻译完成。虽然我们力求准确，但请注意自动翻译可能包含错误或不准确之处。原文文件的母语版本应被视为权威来源。对于重要信息，建议采用专业人工翻译。对于因使用本翻译而产生的任何误解或误释，我们概不负责。
+本文件由 AI 翻译服务 [Co-op Translator](https://github.com/Azure/co-op-translator) 翻译完成。尽管我们力求准确，但请注意，自动翻译可能包含错误或不准确之处。原始语言版文件应视为权威来源。对于重要信息，建议使用专业人工翻译。我们对因使用本翻译而产生的任何误解或误释不承担责任。
 <!-- CO-OP TRANSLATOR DISCLAIMER END -->

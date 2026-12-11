@@ -16,6 +16,7 @@ journey
       Manage object lifecycle: 5: Student
       Implement pub/sub pattern: 5: Student
 ```
+
 Think about your favorite games – what makes them captivating isn't just pretty graphics, it's the way everything moves and responds to your actions. Right now, your space game is like a beautiful painting, but we're about to add movement that brings it to life.
 
 When NASA's engineers programmed the guidance computer for the Apollo missions, they faced a similar challenge: how do you make a spacecraft respond to pilot input while automatically maintaining course corrections? The principles we'll learn today echo those same concepts – managing player-controlled movement alongside automatic system behaviors.
@@ -53,6 +54,7 @@ mindmap
       Message Passing
       Loose Coupling
 ```
+
 ## Pre-Lecture Quiz
 
 [Pre-lecture quiz](https://ff-quizzes.netlify.app/web/quiz/33)
@@ -88,6 +90,7 @@ flowchart LR
     style C fill:#ffebee
     style D fill:#e8f5e8
 ```
+
 1. **Update the position** – Change where your object should be (maybe move it 5 pixels to the right)
 2. **Erase the old frame** – Clear the screen so you don't see ghostly trails everywhere
 3. **Draw the new frame** – Put your object in its new spot
@@ -167,6 +170,7 @@ sequenceDiagram
     Note over Browser,GameLogic: Event flow prevents browser defaults
     Note over GameLogic,Hero: Pub/sub pattern enables clean communication
 ```
+
 ### Special keys: a heads up!
 
 Some keys have built-in browser behaviors that can interfere with your game. Arrow keys scroll the page and spacebar jumps down – behaviors you don't want when someone is trying to pilot their spaceship.
@@ -267,6 +271,7 @@ flowchart TD
     style E fill:#e8f5e8
     style F fill:#e8f5e8
 ```
+
 ```javascript
 const gameLoopId = setInterval(() => {
   function gameLoop() {
@@ -329,7 +334,7 @@ The above will start a HTTP Server on address `http://localhost:5000`. Open up a
 
 ### Add code
 
-1. **Add dedicated objects** for `hero` and `enemy` and `game object`, they should have `x` and `y` properties. (Remember the portion on [Inheritance or composition](../README.md)).
+1. **Add dedicated objects** for `hero`, `enemy` and `game object`. They should have `x` and `y` properties. Revisit the [introduction to inheritance and composition](../1-introduction/README.md) if you need a refresher.
 
    *HINT* `game object` should be the one with `x` and `y` and the ability to draw itself to a canvas.
 
@@ -359,42 +364,43 @@ The above will start a HTTP Server on address `http://localhost:5000`. Open up a
     - **Provides** a `draw()` method that renders the object on the canvas
     - **Sets** default values for all properties that child classes can override
 
-```mermaid
-classDiagram
-    class GameObject {
-        +x: number
-        +y: number
-        +dead: boolean
-        +type: string
-        +width: number
-        +height: number
-        +img: Image
-        +draw(ctx)
-    }
-    
-    class Hero {
-        +speed: number
-        +type: "Hero"
-        +width: 98
-        +height: 75
-    }
-    
-    class Enemy {
-        +type: "Enemy"
-        +width: 98
-        +height: 50
-        +setInterval()
-    }
-    
-    GameObject <|-- Hero
-    GameObject <|-- Enemy
-    
-    class EventEmitter {
-        +listeners: object
-        +on(message, listener)
-        +emit(message, payload)
-    }
-```
+    ```mermaid
+    classDiagram
+        class GameObject {
+            +x: number
+            +y: number
+            +dead: boolean
+            +type: string
+            +width: number
+            +height: number
+            +img: Image
+            +draw(ctx)
+        }
+        
+        class Hero {
+            +speed: number
+            +type: "Hero"
+            +width: 98
+            +height: 75
+        }
+        
+        class Enemy {
+            +type: "Enemy"
+            +width: 98
+            +height: 50
+            +setInterval()
+        }
+        
+        GameObject <|-- Hero
+        GameObject <|-- Enemy
+        
+        class EventEmitter {
+            +listeners: object
+            +on(message, listener)
+            +emit(message, payload)
+        }
+    ```
+
     Now, extend this `GameObject` to create the `Hero` and `Enemy`:
     
     ```javascript
@@ -496,27 +502,28 @@ classDiagram
    - **Makes** it easy to change controls later without affecting game code
    - **Allows** multiple systems to respond to the same input
 
-```mermaid
-flowchart TD
-    A["Keyboard Input"] --> B["Window Event Listener"]
-    B --> C["Event Emitter"]
-    C --> D["KEY_EVENT_UP"]
-    C --> E["KEY_EVENT_DOWN"]
-    C --> F["KEY_EVENT_LEFT"]
-    C --> G["KEY_EVENT_RIGHT"]
-    
-    D --> H["Hero Movement"]
-    D --> I["Sound System"]
-    D --> J["Visual Effects"]
-    
-    E --> H
-    F --> H
-    G --> H
-    
-    style A fill:#e1f5fe
-    style C fill:#e8f5e8
-    style H fill:#fff3e0
-```
+   ```mermaid
+   flowchart TD
+       A["Keyboard Input"] --> B["Window Event Listener"]
+       B --> C["Event Emitter"]
+       C --> D["KEY_EVENT_UP"]
+       C --> E["KEY_EVENT_DOWN"]
+       C --> F["KEY_EVENT_LEFT"]
+       C --> G["KEY_EVENT_RIGHT"]
+       
+       D --> H["Hero Movement"]
+       D --> I["Sound System"]
+       D --> J["Visual Effects"]
+       
+       E --> H
+       F --> H
+       G --> H
+       
+       style A fill:#e1f5fe
+       style C fill:#e8f5e8
+       style H fill:#fff3e0
+   ```
+
    2. **Create an EventEmitter class** to publish and subscribe to messages:
 
        ```javascript
@@ -531,7 +538,15 @@ flowchart TD
            }
            this.listeners[message].push(listener);
          }
-       
+
+         emit(message, payload = null) {
+           if (this.listeners[message]) {
+             this.listeners[message].forEach(listener => listener(message, payload));
+           }
+         }
+       }
+       ```
+
    3. **Add constants** and set up the EventEmitter:
 
        ```javascript
@@ -558,6 +573,7 @@ flowchart TD
    - **Initializes** an array to hold all game objects
 
    4. **Initialize the game**
+
        ```javascript
        function initGame() {
          gameObjects = [];
@@ -575,7 +591,13 @@ flowchart TD
          eventEmitter.on(Messages.KEY_EVENT_LEFT, () => {
            hero.x -= 5;
          });
-       
+
+         eventEmitter.on(Messages.KEY_EVENT_RIGHT, () => {
+           hero.x += 5;
+         });
+       }
+       ```
+
 4. **Setup the game loop**
 
    Refactor the `window.onload` function to initialize the game and set up a game loop on a good interval. You'll also add a laser beam:
@@ -663,7 +685,7 @@ flowchart TD
     - **Calls** the `draw()` method on each object
     - **Passes** the canvas context so objects can render themselves
 
-    ### 🔄 **Pedagogical Check-in**
+    **🔄 Pedagogical Check-in**
     **Complete Game System Understanding**: Verify your mastery of the entire architecture:
     - ✅ How does inheritance allow Hero and Enemy to share common GameObject properties?
     - ✅ Why does the pub/sub pattern make your code more maintainable?
@@ -682,32 +704,6 @@ flowchart TD
     - **Polymorphism**: All game objects share common drawing interface
     - **Message Passing**: Clean communication between components
     - **Resource Management**: Efficient sprite and animation handling
-
-    Your enemies should start advancing on your hero spaceship!
-      }
-    }
-    ```
-    
-    and add a `createHero()` function to do a similar process for the hero.
-    
-    ```javascript
-    function createHero() {
-      hero = new Hero(
-        canvas.width / 2 - 45,
-        canvas.height - canvas.height / 4
-      );
-      hero.img = heroImg;
-      gameObjects.push(hero);
-    }
-    ```
-
-    and finally, add a `drawGameObjects()` function to start the drawing:
-
-    ```javascript
-    function drawGameObjects(ctx) {
-      gameObjects.forEach(go => go.draw(ctx));
-    }
-    ```
 
     Your enemies should start advancing on your hero spaceship!
 
@@ -811,6 +807,7 @@ timeline
                                 : Testing strategies
                                 : Deployment optimization
 ```
+
 ### 🛠️ Your Game Development Toolkit Summary
 
 After completing this lesson, you now have mastered:
@@ -885,5 +882,5 @@ After completing this lesson, you now have mastered:
 
 <!-- CO-OP TRANSLATOR DISCLAIMER START -->
 **Disclaimer**:
-This document has been translated using the AI translation service [Co-op Translator](https://github.com/Azure/co-op-translator). While we strive for accuracy, please note that automated translations may contain errors or inaccuracies. The original document in its native language should be considered the authoritative source. For critical information, a professional human translation is recommended. We are not responsible for any misunderstandings or misinterpretations resulting from the use of this translation.
+This document has been translated using AI translation service [Co-op Translator](https://github.com/Azure/co-op-translator). While we strive for accuracy, please be aware that automated translations may contain errors or inaccuracies. The original document in its native language should be considered the authoritative source. For critical information, professional human translation is recommended. We are not liable for any misunderstandings or misinterpretations arising from the use of this translation.
 <!-- CO-OP TRANSLATOR DISCLAIMER END -->

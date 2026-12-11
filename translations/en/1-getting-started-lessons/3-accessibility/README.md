@@ -19,8 +19,9 @@ journey
       Form Accessibility: 4: You
       Real-world Testing: 5: You
 ```
+
 ## Pre-Lecture Quiz
-[Pre-lecture quiz](https://ff-quizzes.netlify.app/web/)
+[Pre-lecture quiz](https://ff-quizzes.netlify.app/web/quiz/5)
 
 > The power of the Web is in its universality. Access by everyone regardless of disability is an essential aspect.
 >
@@ -58,7 +59,8 @@ mindmap
       User feedback
       Real assistive tech
 ```
-> You can take this lesson on [Microsoft Learn](https://docs.microsoft.com/learn/modules/web-development-101/accessibility/?WT.mc_id=academic-77807-sagibbon)!
+
+> You can take this lesson on [Microsoft Learn](https://learn.microsoft.com/training/modules/web-development-101/accessibility/?WT.mc_id=academic-77807-sagibbon)!
 
 ## Understanding Assistive Technologies
 
@@ -73,7 +75,7 @@ Assistive technologies are pretty amazing tools that help people with disabiliti
 I like to think of a screen reader as having a really smart narrator reading a book to you. It reads content aloud in a logical order, announces interactive elements like "button" or "link," and provides keyboard shortcuts for jumping around a page. But here's the thing—screen readers can only work their magic if we build websites with proper structure and meaningful content. That's where you come in as a developer!
 
 **Popular screen readers across platforms:**
-- **Windows**: [NVDA](https://www.nvaccess.org/about-nvda/) (free and most popular), [JAWS](https://webaim.org/articles/jaws/), [Narrator](https://support.microsoft.com/windows/complete-guide-to-narrator-e4397a0d-ef4f-b386-d8ae-c172f109bdb1/?WT.mc_id=academic-77807-sagibbon) (built-in)
+- **Windows**: [NVDA](https://www.nvaccess.org/about-nvda/) (free and most popular), [JAWS](https://webaim.org/articles/jaws/), [Narrator](https://support.microsoft.com/en-us/accessibility/windows/narrator/complete-guide-to-narrator) (built-in)
 - **macOS/iOS**: [VoiceOver](https://support.apple.com/guide/voiceover/welcome/10) (built-in and very capable)
 - **Android**: [TalkBack](https://support.google.com/accessibility/android/answer/6283677) (built-in)
 - **Linux**: [Orca](https://wiki.gnome.org/Projects/Orca) (free and open-source)
@@ -117,6 +119,7 @@ flowchart TD
     style H fill:#fce4ec
     style J fill:#e8eaf6
 ```
+
 **Step-by-step testing checklist:**
 1. **Keyboard navigation**: Use only Tab, Shift+Tab, Enter, Space, and Arrow keys
 2. **Screen reader testing**: Enable NVDA, VoiceOver, or Narrator and navigate with eyes closed
@@ -206,6 +209,7 @@ pie title "Accessibility Issues Caught by Different Methods"
     "Manual Testing" : 40
     "User Feedback" : 25
 ```
+
 > **Confidence booster**: Professional accessibility testers use this exact combination of methods. You're learning industry-standard practices!
 
 ## Building Accessibility from the Ground Up
@@ -236,6 +240,7 @@ flowchart LR
     style C fill:#fff3e0
     style D fill:#f3e5f5
 ```
+
 **🔍 Perceivable**: Information must be presentable in ways users can perceive through their available senses
 
 - Provide text alternatives for non-text content (images, videos, audio)
@@ -261,6 +266,7 @@ flowchart LR
 - Organize content with logical reading order and information hierarchy
 
 **💪 Robust**: Content must work reliably across different technologies and assistive devices
+
 - **Use valid, semantic HTML as your foundation**
 - **Ensure compatibility with current and future assistive technologies**
 - **Follow web standards and best practices for markup**
@@ -291,6 +297,7 @@ quadrantChart
     ARIA Complex: [0.8, 0.7]
     Screen Reader Testing: [0.7, 0.6]
 ```
+
 > **Remember**: Start with high-impact, low-effort improvements. Semantic HTML and alt text give you the biggest accessibility boost for the least effort!
 
 ## Creating Accessible Visual Design
@@ -415,6 +422,7 @@ flowchart TD
     style D fill:#f3e5f5
     style E fill:#e0f2f1
 ```
+
 **Building blocks of accessible page structure:**
 
 ```html
@@ -514,6 +522,7 @@ stateDiagram-v2
         Efficient browsing
     end note
 ```
+
 > **Pro insight**: Good semantic HTML solves about 70% of accessibility issues automatically. Master this foundation and you're well on your way!
 
 ✅ **Audit your semantic structure**: Use the Accessibility panel in your browser's DevTools to view the accessibility tree and ensure your markup creates a logical structure.
@@ -854,6 +863,7 @@ ARIA is powerful, but with power comes responsibility. Incorrect ARIA can make a
 - You're unsure how to implement it correctly
 - It duplicates information already provided by semantic HTML
 - You haven't tested with actual assistive technology
+
 > 🎯 **ARIA Golden Rule**: "Don't change semantics unless you absolutely have to, ensure keyboard accessibility always, and test with real assistive technology."
 
 **The five categories of ARIA:**
@@ -978,6 +988,7 @@ flowchart TD
     style G fill:#fff3e0
     style H fill:#f3e5f5
 ```
+
 1. **Semantic HTML first**: Always prefer `<button>` over `<div role="button">`
 2. **Don't break semantics**: Never override existing HTML meaning (avoid `<h1 role="button">`)
 3. **Maintain keyboard accessibility**: All interactive ARIA elements must be fully keyboard accessible
@@ -997,6 +1008,7 @@ graph TD
     F -->|No| H[Implementation complete]
     G --> B
 ```
+
 **🚫 Common ARIA mistakes to avoid:**
 
 - **Conflicting information**: Don't contradict HTML semantics
@@ -1005,7 +1017,7 @@ graph TD
 - **Untested implementations**: ARIA that works in theory but fails in practice
 - **Missing keyboard support**: ARIA roles without corresponding keyboard interactions
 
-> 💡 **Testing Resources**: Use tools like [accessibility-checker](https://www.npmjs.com/package/accessibility-checker) for automated ARIA validation, but always test with real screen readers for the complete experience.
+> 💡 **Testing Resources**: Use tools like IBM's [accessibility checker](https://github.com/IBMa/equal-access) for automated ARIA validation, but always test with real screen readers for the complete experience.
 
 ### 🎭 **ARIA Skills Check: Ready for Complex Interactions?**
 
@@ -1021,6 +1033,7 @@ pie title "Common ARIA Usage Patterns"
     "Widget States" : 20
     "Complex Controls" : 15
 ```
+
 > **Key insight**: Most ARIA usage is for labeling and describing elements. Complex widget patterns are much less common than you might think!
 
 ✅ **Learn from experts**: Study the [ARIA Authoring Practices Guide](https://w3c.github.io/aria-practices/) for battle-tested patterns and implementations of complex interactive widgets.
@@ -1039,12 +1052,12 @@ Every image on your website serves a purpose. Understanding that purpose helps y
 
 **Informative images** - convey important information:
 ```html
-<img src="../../../../translated_images/en/chart.31c7eb0eb5c4450d.webp" alt="Sales increased 25% from Q1 to Q2 2024">
+<img src="chart.png" alt="Sales increased 25% from Q1 to Q2 2024">
 ```
 
 **Decorative images** - purely visual with no informational value:
 ```html
-<img src="../../../../translated_images/en/decorative-border.b2f3c4d6634fb79d.webp" alt="" role="presentation">
+<img src="decorative-border.png" alt="" role="presentation">
 ```
 
 **Functional images** - serve as buttons or controls:
@@ -1056,7 +1069,7 @@ Every image on your website serves a purpose. Understanding that purpose helps y
 
 **Complex images** - charts, diagrams, infographics:
 ```html
-<img src="../../../../translated_images/en/complex-chart.c831f461a363b446.webp" alt="Quarterly sales data" aria-describedby="chart-description">
+<img src="complex-chart.png" alt="Quarterly sales data" aria-describedby="chart-description">
 <div id="chart-description">
   <p>Detailed description: Sales data shows a steady increase across all quarters...</p>
 </div>
@@ -1096,7 +1109,7 @@ Every image on your website serves a purpose. Understanding that purpose helps y
 <picture>
   <source media="(min-width: 800px)" srcset="large-chart.png">
   <source media="(min-width: 400px)" srcset="medium-chart.png">
-  <img src="../../../../translated_images/en/small-chart.c50c7b1bbcce43d8.webp" alt="Website traffic increased 40% after accessibility improvements">
+  <img src="small-chart.png" alt="Website traffic increased 40% after accessibility improvements">
 </picture>
 ```
 
@@ -1124,6 +1137,7 @@ flowchart LR
     style D fill:#f3e5f5
     style E fill:#e0f2f1
 ```
+
 ### Essential keyboard navigation patterns
 
 **Standard keyboard interactions:**
@@ -1207,7 +1221,7 @@ function trapFocus(element) {
     }
   });
   
-  // Focus the first element when the modal opens
+  // Focus first element when modal opens
   firstElement.focus();
 }
 ```
@@ -1412,7 +1426,7 @@ Take this HTML and rewrite it to be as accessible as possible, given the strateg
 - Structured footer content with proper landmarks
 
 ## Post-Lecture Quiz
-[Post-lecture quiz](https://ff-quizzes.netlify.app/web/en/)
+[Post-lecture quiz](https://ff-quizzes.netlify.app/web/quiz/6)
 
 ## Review & Self Study
 
@@ -1481,11 +1495,12 @@ journey
       Leading: 5: You
       Inclusive by Default: 5: You
 ```
+
 > 🌍 **You're now an accessibility champion!** You understand that great web experiences work for everyone, regardless of how they access the web. Every accessible feature you build makes the internet more inclusive. The web needs developers like you who see accessibility not as a constraint, but as an opportunity to create better experiences for all users. Welcome to the movement! 🎉
 
 ---
 
 <!-- CO-OP TRANSLATOR DISCLAIMER START -->
 **Disclaimer**:
-This document has been translated using the AI translation service [Co-op Translator](https://github.com/Azure/co-op-translator). While we strive for accuracy, please be aware that automated translations may contain errors or inaccuracies. The original document in its native language should be considered the authoritative source. For critical information, professional human translation is recommended. We are not liable for any misunderstandings or misinterpretations arising from the use of this translation.
+This document has been translated using AI translation service [Co-op Translator](https://github.com/Azure/co-op-translator). While we strive for accuracy, please be aware that automated translations may contain errors or inaccuracies. The original document in its native language should be considered the authoritative source. For critical information, professional human translation is recommended. We are not liable for any misunderstandings or misinterpretations arising from the use of this translation.
 <!-- CO-OP TRANSLATOR DISCLAIMER END -->

@@ -1,18 +1,40 @@
-# Endesha kod
+# Endesha msimbo
 
-## Kuandaa
+## Sanidi
 
-Unda mazingira ya kawaida
+Tumia Python 3.12 au toleo jipya zaidi. Fungua terminali katika folda hii na uunde mazingira pepe. Kwenye macOS au Linux:
 
 ```sh
-python -m venv venv
+python3 -m venv venv
 source ./venv/bin/activate
 ```
 
-## Sakinisha mahitaji
+Kwenye Windows, endesha `py -3 -m venv venv`, kisha `.\venv\Scripts\Activate.ps1` katika PowerShell au `venv\Scripts\activate.bat` katika Command Prompt.
+
+## Sakinisha vitegemezi
 
 ```sh
-pip install openai fastapi uvicorn python-dotenv
+python -m pip install openai fastapi uvicorn python-dotenv
+```
+
+## Chagua mtoa huduma wa modeli ya AI
+
+Unda faili ya `.env` katika folda hii yenye mipangilio ya mtoa huduma wako. Tazama [Kuchagua mtoa huduma wa modeli ya AI](../../../README.md#choosing-an-ai-model-provider) ili kujua jinsi ya kuipata. Ili kujaribu kiolesura cha mbele na cha nyuma bila usajili au kupakua modeli, fuata [zoezi la mwangwi wa ndani](../../../../10-ai-framework-project/solution/README.md#practice-without-a-model) na utumie thamani zake tatu za mazoezi badala yake.
+
+Microsoft Foundry:
+
+```sh
+LLM_BASE_URL=https://<your-resource-name>.services.ai.azure.com/openai/v1/
+LLM_API_KEY=<your-foundry-api-key>
+LLM_MODEL=gpt-5-mini
+```
+
+Ollama (bila malipo, huendeshwa kwenye kompyuta yako):
+
+```sh
+LLM_BASE_URL=http://localhost:11434/v1/
+LLM_API_KEY=ollama
+LLM_MODEL=gemma4:e4b
 ```
 
 ## Endesha API
@@ -27,27 +49,15 @@ uvicorn api:app --host 0.0.0.0 --port 5000 --reload
 
 ## Jaribu API
 
-Tembelea nyaraka za API zinazotumika kwenye: `http://localhost:5000/docs`
+Tembelea nyaraka shirikishi za API hapa: `http://localhost:5000/docs`
 
-## Endesha sehemu ya mbele
+## Endesha kiolesura cha mbele
 
-Hakikisha uko kwenye folda ya frontend
-
-Tafuta *app.js*, badilisha `BASE_URL` kuwa URL ya backend yako
-
-Iendeshe
-
-```
-npx http-server -p 8000
-```
-
-Jaribu kuandika ujumbe kwenye mazungumzo, unapaswa kuona jibu (ikiwa unaendesha hii kwenye Codespace au umeweka tokeni ya ufikiaji).
-
-## Weka tokeni ya ufikiaji (ikiwa huendeshi hii kwenye Codespace)
-
-Tazama [Weka PAT](https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/managing-your-personal-access-tokens)
+Acha sehemu ya nyuma ikiendelea kufanya kazi na ufuate [maagizo ya kiolesura cha mbele](../../frontend/README.md) katika terminali ya pili. Kwa milango ya ndani chaguomsingi, huhitaji kuhariri JavaScript yoyote.
 
 ---
 
-**Kanusho**:  
-Hati hii imetafsiriwa kwa kutumia huduma ya kutafsiri ya AI [Co-op Translator](https://github.com/Azure/co-op-translator). Ingawa tunajitahidi kwa usahihi, tafadhali fahamu kuwa tafsiri za kiotomatiki zinaweza kuwa na makosa au kutokuwa sahihi. Hati asilia katika lugha yake ya asili inapaswa kuzingatiwa kama chanzo cha mamlaka. Kwa taarifa muhimu, tafsiri ya kitaalamu ya binadamu inapendekezwa. Hatutawajibika kwa kutoelewana au tafsiri zisizo sahihi zinazotokana na matumizi ya tafsiri hii.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Kionyozo**:
+Hati hii imetafsiriwa kwa kutumia huduma ya tafsiri ya AI [Co-op Translator](https://github.com/Azure/co-op-translator). Ingawa tunajitahidi kupata usahihi, tafadhali fahamu kwamba tafsiri za kiotomatiki zinaweza kuwa na makosa au upungufu wa usahihi. Hati ya asili katika lugha yake halisi inapaswa kuchukuliwa kama chanzo cha mamlaka. Kwa taarifa muhimu, tafsiri ya kitaalamu inayofanywa na binadamu inapendekezwa. Hatutojibu kwa kuelewa vibaya au tafsiri potofu zinazotokea kutokana na matumizi ya tafsiri hii.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

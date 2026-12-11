@@ -17,21 +17,23 @@ flowchart LR
     C --> D[Send first prompt]
     D --> E[See framework power]
 ```
+
 - **Minute 1**: Install LangChain: `pip install langchain langchain-openai`
-- **Minute 2**: Set up your GitHub token and import the ChatOpenAI client
+- **Minute 2**: Set `LLM_BASE_URL`, `LLM_API_KEY` and `LLM_MODEL` for your model provider (see [Connecting to an AI model](#connecting-to-an-ai-model)) and import the ChatOpenAI client
 - **Minute 3**: Create a simple conversation with system and human messages
 - **Minute 4**: Add a basic tool (like an add function) and see AI tool calling
 - **Minute 5**: Experience the difference between raw API calls and framework abstraction
 
 **Quick Test Code**:
 ```python
+import os
 from langchain_openai import ChatOpenAI
 from langchain_core.messages import SystemMessage, HumanMessage
 
 llm = ChatOpenAI(
-    api_key=os.environ["GITHUB_TOKEN"],
-    base_url="https://models.github.ai/inference",
-    model="openai/gpt-4o-mini"
+    api_key=os.environ["LLM_API_KEY"],
+    base_url=os.environ["LLM_BASE_URL"],
+    model=os.environ["LLM_MODEL"]
 )
 
 response = llm.invoke([
@@ -62,7 +64,7 @@ graph TD
     A[Your Application] --> B[AI Framework]
     B --> C[OpenAI GPT]
     B --> D[Anthropic Claude]
-    B --> E[GitHub Models]
+    B --> E[Microsoft Foundry]
     B --> F[Local Models]
     
     B --> G[Built-in Tools]
@@ -71,6 +73,7 @@ graph TD
     G --> J[Function Calling]
     G --> K[Error Handling]
 ```
+
 **Why frameworks matter:**
 - **Unifies** multiple AI providers under one interface
 - **Handles** conversation memory automatically
@@ -104,6 +107,7 @@ journey
       Handle error scenarios: 8: You
       Deploy complete systems: 9: You
 ```
+
 **Your Journey Destination**: By the end of this lesson, you'll have mastered AI framework development and be able to build sophisticated, production-ready AI applications that rival commercial AI assistants.
 
 ## Introduction
@@ -164,24 +168,64 @@ mindmap
         Performance
         Security
 ```
+
 **Core Principle**: AI frameworks abstract complexity while providing powerful abstractions for conversation management, tool integration, and document processing, enabling developers to build sophisticated AI applications with clean, maintainable code.
 
 ## Your first AI prompt
 
 Let's start with the fundamentals by creating your first AI application that sends a question and gets an answer back. Like Archimedes discovering the principle of displacement in his bath, sometimes the simplest observations lead to the most powerful insights - and frameworks make these insights accessible.
 
-### Setting up LangChain with GitHub Models
+### Connecting to an AI model
 
-We're going to use LangChain to connect to GitHub Models, which is pretty sweet because it gives you free access to various AI models. The best part? You only need a few simple configuration parameters to get started:
+LangChain's `ChatOpenAI` class works with any service that speaks the OpenAI API, so you choose where your model runs and tell the code with three environment variables:
+
+| Variable | What it holds |
+|----------|---------------|
+| `LLM_BASE_URL` | The address of the model service |
+| `LLM_API_KEY` | The key that proves you're allowed to use it |
+| `LLM_MODEL` | Which model to talk to |
+
+Use Python 3.12 or newer. If you don't have a subscription or enough disk space for an Ollama model, start with the [local echo exercise](./solution/README.md#practice-without-a-model). You can try requests and conversation history without a GPU or API key. To generate new answers or let a model choose a tool, use one of the providers below.
+
+> ℹ️ This lesson used to use GitHub Models. [GitHub retired GitHub Models on July 30, 2026](https://blog.github.com/changelog/2026-07-01-github-models-is-being-fully-retired-on-july-30-2026/) and recommends Microsoft Foundry instead.
+
+**Option 1: Microsoft Foundry (cloud).** You need an Azure subscription, and model usage may be billed, so check pricing and quotas for the model you deploy.
+
+1. Go to [Microsoft Foundry](https://ai.azure.com/) and create (or open) a project.
+2. Open the [model catalog](https://ai.azure.com/catalog/models) and deploy a chat model, for example `gpt-5-mini`.
+3. On the project's **Overview** page, copy the **endpoint** and **API key**.
+4. Set the variables. Use your resource name in the URL and your deployment name as the model:
+
+   ```bash
+   export LLM_BASE_URL="https://<your-resource-name>.services.ai.azure.com/openai/v1/"
+   export LLM_API_KEY="<your-foundry-api-key>"
+   export LLM_MODEL="gpt-5-mini"
+   ```
+
+**Option 2: Ollama (free, runs on your computer).** No account or key is needed, but your computer does the work, so replies are slower on machines without a strong GPU.
+
+1. Install [Ollama](https://ollama.com/).
+2. Download a model that supports tool calling: `ollama pull gemma4:e4b`
+3. Set the variables. Ollama ignores the key, but the client still needs one:
+
+   ```bash
+   export LLM_BASE_URL="http://localhost:11434/v1/"
+   export LLM_API_KEY="ollama"
+   export LLM_MODEL="gemma4:e4b"
+   ```
+
+On Windows PowerShell, use `$env:LLM_MODEL="gemma4:e4b"` (and so on) instead of `export`. In GitHub Codespaces, you can save them as [Codespaces secrets](https://docs.github.com/en/codespaces/managing-your-codespaces/managing-secrets-for-your-codespaces) so they're set every time.
+
+Now that the variables are set, you only need a few lines to start chatting:
 
 ```python
 from langchain_openai import ChatOpenAI
 import os
 
 llm = ChatOpenAI(
-    api_key=os.environ["GITHUB_TOKEN"],
-    base_url="https://models.github.ai/inference",
-    model="openai/gpt-4o-mini",
+    api_key=os.environ["LLM_API_KEY"],
+    base_url=os.environ["LLM_BASE_URL"],
+    model=os.environ["LLM_MODEL"],
 )
 
 # Send a simple prompt
@@ -191,12 +235,12 @@ print(response.content)
 
 **Let's break down what's happening here:**
 - **Creates** a LangChain client using the `ChatOpenAI` class - this is your gateway to AI!
-- **Configures** the connection to GitHub Models with your authentication token
-- **Specifies** which AI model to use (`gpt-4o-mini`) - think of this as choosing your AI assistant
+- **Configures** the connection to your model provider with your API key, read from an environment variable so it never appears in your code
+- **Specifies** which AI model to use (`LLM_MODEL`, such as `gpt-5-mini`) - think of this as choosing your AI assistant
 - **Sends** your question using the `invoke()` method - this is where the magic happens
 - **Extracts** and displays the response - and voilà, you're chatting with AI!
 
-> 🔧 **Setup Note**: If you're using GitHub Codespaces, you're in luck - the `GITHUB_TOKEN` is already set up for you! Working locally? No worries, you'll just need to create a personal access token with the right permissions.
+> 🔧 **Setup Note**: If you see `KeyError: 'LLM_API_KEY'` (or another `LLM_` name), that variable isn't set in the terminal you're using. Set it again as shown in [Connecting to an AI model](#connecting-to-an-ai-model).
 
 **Expected output:**
 ```text
@@ -207,16 +251,17 @@ The capital of France is Paris.
 sequenceDiagram
     participant App as Your Python App
     participant LC as LangChain
-    participant GM as GitHub Models
-    participant AI as GPT-4o-mini
+    participant MP as Model provider
+    participant AI as AI model
     
     App->>LC: llm.invoke("What's the capital of France?")
-    LC->>GM: HTTP request with prompt
-    GM->>AI: Process prompt
-    AI->>GM: Generated response
-    GM->>LC: Return response
+    LC->>MP: HTTP request with prompt
+    MP->>AI: Process prompt
+    AI->>MP: Generated response
+    MP->>LC: Return response
     LC->>App: response.content
 ```
+
 ## Building conversational AI
 
 That first example demonstrates the basics, but it's just a single exchange - you ask a question, get an answer, and that's it. In real applications, you want your AI to remember what you've been discussing, like how Watson and Holmes built their investigative conversations over time.
@@ -257,9 +302,9 @@ from langchain_openai import ChatOpenAI
 import os
 
 llm = ChatOpenAI(
-    api_key=os.environ["GITHUB_TOKEN"],
-    base_url="https://models.github.ai/inference",
-    model="openai/gpt-4o-mini",
+    api_key=os.environ["LLM_API_KEY"],
+    base_url=os.environ["LLM_BASE_URL"],
+    model=os.environ["LLM_MODEL"],
 )
 
 messages = [
@@ -291,9 +336,9 @@ from langchain_openai import ChatOpenAI
 import os
 
 llm = ChatOpenAI(
-    api_key=os.environ["GITHUB_TOKEN"],
-    base_url="https://models.github.ai/inference",
-    model="openai/gpt-4o-mini",
+    api_key=os.environ["LLM_API_KEY"],
+    base_url=os.environ["LLM_BASE_URL"],
+    model=os.environ["LLM_MODEL"],
 )
 
 messages = [
@@ -351,6 +396,7 @@ sequenceDiagram
     LangChain->>App: New AIMessage
     App->>User: Display contextual response
 ```
+
 I'll take that as a maybe ;)
 
 ## Streaming responses
@@ -364,9 +410,9 @@ from langchain_openai import ChatOpenAI
 import os
 
 llm = ChatOpenAI(
-    api_key=os.environ["GITHUB_TOKEN"],
-    base_url="https://models.github.ai/inference",
-    model="openai/gpt-4o-mini",
+    api_key=os.environ["LLM_API_KEY"],
+    base_url=os.environ["LLM_BASE_URL"],
+    model=os.environ["LLM_MODEL"],
     streaming=True
 )
 
@@ -511,9 +557,9 @@ Let's see how we call the LLM with this tool next:
 
 ```python
 llm = ChatOpenAI(
-    api_key=os.environ["GITHUB_TOKEN"],
-    base_url="https://models.github.ai/inference",
-    model="openai/gpt-4o-mini",
+    api_key=os.environ["LLM_API_KEY"],
+    base_url=os.environ["LLM_BASE_URL"],
+    model=os.environ["LLM_MODEL"],
 )
 
 llm_with_tools = llm.bind_tools(tools)
@@ -555,9 +601,9 @@ functions = {
 }
 
 llm = ChatOpenAI(
-    api_key=os.environ["GITHUB_TOKEN"],
-    base_url="https://models.github.ai/inference",
-    model="openai/gpt-4o-mini",
+    api_key=os.environ["LLM_API_KEY"],
+    base_url=os.environ["LLM_BASE_URL"],
+    model=os.environ["LLM_MODEL"],
 )
 
 llm_with_tools = llm.bind_tools(tools)
@@ -585,6 +631,7 @@ print("TOOL CALL: ", functions[tool["name"]](../../../10-ai-framework-project/**
 ```
 
 ### A more interesting tool that calls a web API
+
 Adding numbers demonstrates the concept, but real tools typically perform more complex operations, like calling web APIs. Let's expand our example to have the AI fetch content from the internet - similar to how telegraph operators once connected distant locations:
 
 ```python
@@ -643,6 +690,7 @@ flowchart TD
     F --> N
     G --> M
 ```
+
 Here's the code in its entirety:
 
 ```python
@@ -678,9 +726,9 @@ functions = {
 }
 
 llm = ChatOpenAI(
-    api_key=os.environ["GITHUB_TOKEN"],
-    base_url="https://models.github.ai/inference",
-    model="openai/gpt-4o-mini",
+    api_key=os.environ["LLM_API_KEY"],
+    base_url=os.environ["LLM_BASE_URL"],
+    model=os.environ["LLM_MODEL"],
 )
 
 llm_with_tools = llm.bind_tools(tools)
@@ -709,9 +757,9 @@ from langchain.text_splitter import CharacterTextSplitter
 
 # Initialize embeddings
 embeddings = OpenAIEmbeddings(
-    api_key=os.environ["GITHUB_TOKEN"],
-    base_url="https://models.github.ai/inference",
-    model="text-embedding-3-small"
+    api_key=os.environ["LLM_API_KEY"],
+    base_url=os.environ["LLM_BASE_URL"],
+    model="text-embedding-3-small"  # the name of an embedding model your provider serves
 )
 
 # Load and split documents
@@ -785,6 +833,7 @@ flowchart LR
     G --> J
     G --> K
 ```
+
 ## Building a complete AI application
 
 Now we'll integrate everything you've learned into a comprehensive application - a coding assistant that can answer questions, use tools, and maintain conversation memory. Like how the printing press combined existing technologies (movable type, ink, paper, and pressure) into something transformative, we'll combine our AI components into something practical and useful.
@@ -803,9 +852,9 @@ import requests
 class CodingAssistant:
     def __init__(self):
         self.llm = ChatOpenAI(
-            api_key=os.environ["GITHUB_TOKEN"],
-            base_url="https://models.github.ai/inference",
-            model="openai/gpt-4o-mini"
+            api_key=os.environ["LLM_API_KEY"],
+            base_url=os.environ["LLM_BASE_URL"],
+            model=os.environ["LLM_MODEL"]
         )
         
         self.conversation_history = [
@@ -893,6 +942,7 @@ graph TD
     H --> I[User Interface]
     H --> C
 ```
+
 **Key features we've implemented:**
 - **Remembers** your entire conversation for context continuity
 - **Performs actions** through tool calling, not just conversation
@@ -933,6 +983,8 @@ graph TD
 ```bash
 pip install langchain langchain-openai
 ```
+
+Then set `LLM_BASE_URL`, `LLM_API_KEY` and `LLM_MODEL` as described in [Connecting to an AI model](#connecting-to-an-ai-model).
 
 **Step 2: Basic chat functionality**
 - Create a `StudyAssistant` class
@@ -1039,6 +1091,7 @@ timeline
             : Implement monitoring
             : Build deployment strategies
 ```
+
 **🎓 Graduation Milestone**: You've successfully mastered AI framework development using the same tools and patterns that power modern AI applications. These skills represent the cutting edge of AI application development and prepare you for building enterprise-grade intelligent systems.
 
 **🔄 Next Level Capabilities**:
@@ -1092,6 +1145,7 @@ flowchart TD
     G --> K[LangChain basic chat]
     H --> L[LangChain with tools, memory, agents]
 ```
+
 ### Where do you go from here?
 
 **Start building right now:**
@@ -1107,7 +1161,7 @@ flowchart TD
 
 **Join the community:**
 - The LangChain community is fantastic for staying up-to-date and learning best practices
-- GitHub Models gives you access to cutting-edge AI capabilities - perfect for experimenting
+- Microsoft Foundry's model catalog gives you access to cutting-edge AI models, and Ollama lets you experiment locally for free
 - Keep practicing with different use cases - each project will teach you something new
 
 You now have the knowledge to build intelligent, conversational applications that can help people solve real problems. Like the Renaissance craftsmen who combined artistic vision with technical skill, you can now merge AI capabilities with practical application. The question is: what will you create? 🚀
@@ -1133,5 +1187,5 @@ Learn more about [agent mode](https://code.visualstudio.com/blogs/2025/02/24/int
 
 <!-- CO-OP TRANSLATOR DISCLAIMER START -->
 **Disclaimer**:
-This document has been translated using the AI translation service [Co-op Translator](https://github.com/Azure/co-op-translator). While we strive for accuracy, please be aware that automated translations may contain errors or inaccuracies. The original document in its native language should be considered the authoritative source. For critical information, professional human translation is recommended. We are not liable for any misunderstandings or misinterpretations arising from the use of this translation.
+This document has been translated using AI translation service [Co-op Translator](https://github.com/Azure/co-op-translator). While we strive for accuracy, please be aware that automated translations may contain errors or inaccuracies. The original document in its native language should be considered the authoritative source. For critical information, professional human translation is recommended. We are not liable for any misunderstandings or misinterpretations arising from the use of this translation.
 <!-- CO-OP TRANSLATOR DISCLAIMER END -->

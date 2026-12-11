@@ -1,41 +1,24 @@
-Este es un proyecto de [Next.js](https://nextjs.org) creado con [`create-next-app`](https://github.com/vercel/next.js/tree/canary/packages/create-next-app).
+# Juego de memoria
 
-## Comenzando
+Voltea dos cartas a la vez. Si coinciden, se quedan visibles; si no, recuerda dónde las viste e inténtalo de nuevo. Empieza con un tablero de 2 × 2 y luego prueba con una cuadrícula par más grande.
 
-Primero, ejecuta el servidor de desarrollo:
+## Ejecutar el juego
+
+Instala [Node.js](https://nodejs.org/) 26. Desde la raíz del repositorio:
 
 ```bash
+cd memory-game
+npm ci
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Abre [http://localhost:3000](http://localhost:3000) en tu navegador para ver el resultado.
+Abre `http://localhost:3000` (o la dirección que aparece en tu terminal). Para probar la versión de producción, detén el servidor de desarrollo con Ctrl+C, ejecuta `npm run build` y luego `npm start`.
 
-Puedes comenzar a editar la página modificando `app/page.js`. La página se actualiza automáticamente mientras editas el archivo.
-
-Este proyecto utiliza [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) para optimizar y cargar automáticamente [Geist](https://vercel.com/font), una nueva familia tipográfica de Vercel.
-
-## Aprende Más
-
-Para aprender más sobre Next.js, consulta los siguientes recursos:
-
-- [Documentación de Next.js](https://nextjs.org/docs) - aprende sobre las características y la API de Next.js.
-- [Aprende Next.js](https://nextjs.org/learn) - un tutorial interactivo de Next.js.
-
-Puedes echar un vistazo al [repositorio de GitHub de Next.js](https://github.com/vercel/next.js) - ¡tus comentarios y contribuciones son bienvenidos!
-
-## Despliega en Vercel
-
-La forma más sencilla de desplegar tu aplicación de Next.js es utilizando la [Plataforma Vercel](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) de los creadores de Next.js.
-
-Consulta nuestra [documentación sobre despliegue de Next.js](https://nextjs.org/docs/app/building-your-application/deploying) para más detalles.
+El [componente del juego](../../../memory-game/components/MemoryGame.jsx) usa los arreglos y controladores de eventos presentados en [Conceptos básicos de JavaScript](../2-js-basics/README.md). Intenta seguir lo que sucede con el arreglo de cartas volteadas después del segundo clic. La [guía de pruebas del curso](../tests/README.md) explica cómo ejecutar las comprobaciones de coincidencia y de repetición.
 
 ---
 
-**Descargo de responsabilidad**:  
-Este documento ha sido traducido utilizando el servicio de traducción automática [Co-op Translator](https://github.com/Azure/co-op-translator). Aunque nos esforzamos por garantizar la precisión, tenga en cuenta que las traducciones automatizadas pueden contener errores o imprecisiones. El documento original en su idioma nativo debe considerarse como la fuente autorizada. Para información crítica, se recomienda una traducción profesional realizada por humanos. No nos hacemos responsables de malentendidos o interpretaciones erróneas que puedan surgir del uso de esta traducción.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Descargo de responsabilidad**:
+Este documento ha sido traducido utilizando el servicio de traducción automática [Co-op Translator](https://github.com/Azure/co-op-translator). Aunque nos esforzamos por la precisión, tenga en cuenta que las traducciones automatizadas pueden contener errores o inexactitudes. El documento original en su idioma nativo debe considerarse la fuente autorizada. Para información crítica, se recomienda una traducción profesional humana. No somos responsables de cualquier malentendido o interpretación errónea que surja del uso de esta traducción.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

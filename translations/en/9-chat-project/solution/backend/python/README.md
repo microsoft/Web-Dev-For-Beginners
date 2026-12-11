@@ -2,17 +2,39 @@
 
 ## Set up
 
-Create virtual environment
+Use Python 3.12 or newer. Open a terminal in this folder and create a virtual environment. On macOS or Linux:
 
 ```sh
-python -m venv venv
+python3 -m venv venv
 source ./venv/bin/activate
 ```
+
+On Windows, run `py -3 -m venv venv`, then `.\venv\Scripts\Activate.ps1` in PowerShell or `venv\Scripts\activate.bat` in Command Prompt.
 
 ## Install dependencies
 
 ```sh
-pip install openai fastapi uvicorn python-dotenv
+python -m pip install openai fastapi uvicorn python-dotenv
+```
+
+## Choose an AI model provider
+
+Create a `.env` file in this folder with the settings for your provider. See [Choosing an AI model provider](../../../README.md#choosing-an-ai-model-provider) for how to get them. To try the frontend and backend without a subscription or model download, follow the [local echo exercise](../../../../10-ai-framework-project/solution/README.md#practice-without-a-model) and use its three practice values instead.
+
+Microsoft Foundry:
+
+```sh
+LLM_BASE_URL=https://<your-resource-name>.services.ai.azure.com/openai/v1/
+LLM_API_KEY=<your-foundry-api-key>
+LLM_MODEL=gpt-5-mini
+```
+
+Ollama (free, runs on your computer):
+
+```sh
+LLM_BASE_URL=http://localhost:11434/v1/
+LLM_API_KEY=ollama
+LLM_MODEL=gemma4:e4b
 ```
 
 ## Run API
@@ -31,25 +53,11 @@ Visit the interactive API documentation at: `http://localhost:5000/docs`
 
 ## Run frontend
 
-Make sure you stand in the frontend folder
-
-Locate *app.js*, change `BASE_URL` to that of your backend URL
-
-Run it
-
-```
-npx http-server -p 8000
-```
-
-Try typing a message in the chat, you should see a response (providing you're running this in a Codespace or have set up a access token).
-
-## Set up access token (if you don't run this in a Codespace)
-
-See [Set up PAT](https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/managing-your-personal-access-tokens)
+Leave the backend running and follow the [frontend instructions](../../frontend/README.md) in a second terminal. With the default local ports, you don't need to edit any JavaScript.
 
 ---
 
 <!-- CO-OP TRANSLATOR DISCLAIMER START -->
 **Disclaimer**:
-This document has been translated using the AI translation service [Co-op Translator](https://github.com/Azure/co-op-translator). While we strive for accuracy, please be aware that automated translations may contain errors or inaccuracies. The original document in its native language should be considered the authoritative source. For critical information, professional human translation is recommended. We are not liable for any misunderstandings or misinterpretations arising from the use of this translation.
+This document has been translated using AI translation service [Co-op Translator](https://github.com/Azure/co-op-translator). While we strive for accuracy, please be aware that automated translations may contain errors or inaccuracies. The original document in its native language should be considered the authoritative source. For critical information, professional human translation is recommended. We are not liable for any misunderstandings or misinterpretations arising from the use of this translation.
 <!-- CO-OP TRANSLATOR DISCLAIMER END -->

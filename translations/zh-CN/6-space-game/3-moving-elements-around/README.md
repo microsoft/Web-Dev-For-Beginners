@@ -1,32 +1,33 @@
-# 构建太空游戏 第3部分：添加运动
+# 制作太空游戏第 3 部分：添加移动
 
 ```mermaid
 journey
-    title 你的游戏动画之旅
-    section 运动基础
-      理解运动原理: 3: Student
-      学习坐标更新: 4: Student
-      实现基本移动: 4: Student
-    section 玩家控制
-      处理键盘事件: 4: Student
-      阻止默认行为: 5: Student
-      创建响应式控件: 5: Student
-    section 游戏系统
-      构建游戏循环: 5: Student
-      管理对象生命周期: 5: Student
-      实现发布/订阅模式: 5: Student
+    title Your Game Animation Journey
+    section Movement Basics
+      Understand motion principles: 3: Student
+      Learn coordinate updates: 4: Student
+      Implement basic movement: 4: Student
+    section Player Controls
+      Handle keyboard events: 4: Student
+      Prevent default behaviors: 5: Student
+      Create responsive controls: 5: Student
+    section Game Systems
+      Build game loop: 5: Student
+      Manage object lifecycle: 5: Student
+      Implement pub/sub pattern: 5: Student
 ```
-想想你最喜欢的游戏——让它们吸引人不仅仅是漂亮的图形，而是所有东西如何移动并响应你的操作。现在，你的太空游戏就像一幅美丽的画，但我们马上要添加使其充满活力的动作。
 
-当 NASA 工程师为阿波罗任务编写导航计算机程序时，他们面临着类似的挑战：如何让航天器在自动保持航向校正的同时响应飞行员的指令？我们今天要学习的原理正是这些——管理玩家控制的运动和自动系统行为协同工作。
+想想你最喜欢的游戏——让它们引人入胜的，不只是漂亮的画面，还有万物的运动方式以及对你操作的响应。现在，你的太空游戏就像一幅精美的画作，但我们即将为它加入动作，让它活起来。
 
-本课中，你将学习如何让飞船在屏幕上滑行，响应玩家命令，创建流畅的移动模式。我们会将所有内容拆解成易于理解且自然递进的概念。
+NASA 的工程师为阿波罗任务编写制导计算机程序时，也面临着类似的挑战：如何让航天器响应飞行员的输入，同时自动进行航向修正？今天我们将学习的原理与这些概念如出一辙——管理由玩家控制的移动，同时兼顾系统的自动行为。
 
-最后，你将拥有一个那样的游戏：玩家可以驾驶英雄飞船在屏幕上飞行，而敌舰在头顶巡逻。更重要的是，你将理解驱动游戏运动系统的核心原理。
+本课将教你如何让宇宙飞船在屏幕上滑行、响应玩家指令，并实现平滑的移动模式。我们会把内容拆分成易于掌握的概念，让它们循序渐进、相互衔接。
+
+课程结束时，玩家就能驾驶自己的英雄飞船在屏幕上移动，同时敌方飞船会在上方巡逻。更重要的是，你将了解游戏移动系统的核心原理。
 
 ```mermaid
 mindmap
-  root((游戏动画))
+  root((Game Animation))
     Movement Types
       Player Controlled
       Automatic Motion
@@ -53,101 +54,103 @@ mindmap
       Message Passing
       Loose Coupling
 ```
+
 ## 课前测验
 
 [课前测验](https://ff-quizzes.netlify.app/web/quiz/33)
 
-## 理解游戏运动
+## 了解游戏中的移动
 
-当游戏中的元素开始移动时，游戏才会真正生动起来，基本上有两种运动方式：
+物体开始移动时，游戏世界就鲜活起来了。从根本上说，这有两种实现方式：
 
-- **玩家控制的运动**：当你按下一个键或点击鼠标时，某事物会移动。这是你与游戏世界之间的直接联系。
-- **自动运动**：游戏本身决定移动某些东西——比如那些无论你是否操作都在屏幕上巡逻的敌舰。
+- <strong>玩家控制的移动</strong>: 按下按键或点击鼠标时，某个物体就会移动。这是你与游戏世界之间的直接联系。
+- <strong>自动移动</strong>: 游戏自行决定移动物体——比如敌方飞船需要在屏幕上巡逻，不管你是否正在操作。
 
-在计算机屏幕上移动物体其实没你想的复杂。还记得数学课上的 x 和 y 坐标吗？这正是我们现在使用的。1610年，当伽利略追踪木星的卫星时，实际上也是在做同样事情——随着时间绘制位置以理解运动规律。
+让物体在电脑屏幕上移动，其实比你想象的简单。还记得数学课上学过的 x 和 y 坐标吗？我们要用的正是它们。伽利略在 1610 年追踪木星的卫星时，本质上做的也是同一件事——记录位置随时间的变化，从而了解运动规律。
 
-屏幕上移动事物就像制作翻页动画——你需要遵循以下三个简单步骤：
+让物体在屏幕上移动，就像制作翻页动画一样——你需要遵循以下三个简单步骤：
 
 ```mermaid
 flowchart LR
-    A["第 N 帧"] --> B["更新位置"]
-    B --> C["清除画布"]
-    C --> D["绘制对象"]
-    D --> E["第 N+1 帧"]
-    E --> F{继续？}
-    F -->|是| B
-    F -->|否| G["游戏结束"]
+    A["Frame N"] --> B["Update Positions"]
+    B --> C["Clear Canvas"]
+    C --> D["Draw Objects"]
+    D --> E["Frame N+1"]
+    E --> F{Continue?}
+    F -->|Yes| B
+    F -->|No| G["Game Over"]
     
-    subgraph "动画循环"
-        H["1. 计算新位置"]
-        I["2. 擦除上一帧"]
-        J["3. 渲染新帧"]
+    subgraph "Animation Cycle"
+        H["1. Calculate new positions"]
+        I["2. Erase previous frame"]
+        J["3. Render new frame"]
     end
     
     style B fill:#e1f5fe
     style C fill:#ffebee
     style D fill:#e8f5e8
 ```
-1. **更新位置**——改变物体应该所在的位置（比如向右移动5像素）
-2. **擦除旧帧**——清除屏幕防止出现鬼影尾迹
-3. **绘制新帧**——将物体放到新位置
 
-做得够快，砰！你就拥有顺滑且自然的运动效果。
+1. <strong>更新位置</strong> – 更改物体应处的位置 (比如向右移动 5 个像素)
+2. <strong>擦除旧帧</strong> – 清除屏幕，避免到处留下重影
+3. <strong>绘制新帧</strong> – 将物体放到新位置
 
-下面是代码中的表现：
+只要足够快地重复这些步骤，瞬间! 你就能实现平滑的移动，让玩家感觉自然。
+
+代码中可以这样实现：
 
 ```javascript
-// 设置英雄的位置
+// Set the hero's location
 hero.x += 5;
-// 清除英雄所在的矩形区域
+// Clear the rectangle that hosts the hero
 ctx.clearRect(0, 0, canvas.width, canvas.height);
-// 重新绘制游戏背景和英雄
+// Redraw the game background and hero
 ctx.fillRect(0, 0, canvas.width, canvas.height);
 ctx.fillStyle = "black";
 ctx.drawImage(heroImg, hero.x, hero.y);
 ```
 
-**这段代码的作用是：**
-- **更新**英雄的 x 坐标，加5像素，实现水平移动
-- **清空**整个画布区域，移除上一帧
-- **填充**画布黑色背景
-- **重绘**英雄图片于新位置
+**这段代码的作用:**
+- <strong>将</strong> 英雄的 x 坐标增加 5 个像素，使其水平移动
+- <strong>清除</strong> 整个画布区域，以移除上一帧
+- <strong>将</strong> 画布填充为黑色背景
+- <strong>在</strong> 新位置重新绘制英雄图像
 
-✅ 你能想出为什么每秒多次重绘英雄可能导致性能开销吗？阅读关于[这种模式的替代方案](https://developer.mozilla.org/en-US/docs/Web/API/Canvas_API/Tutorial/Optimizing_canvas)。
+✅ 你能想到为什么每秒多次重绘英雄可能会增加性能开销吗？请阅读 [这种模式的替代方案](https://developer.mozilla.org/en-US/docs/Web/API/Canvas_API/Tutorial/Optimizing_canvas).
 
 ## 处理键盘事件
 
-这里是我们将玩家输入连接到游戏动作的地方。当有人按下空格键开火激光或点击方向键躲避小行星时，你的游戏需要检测到并响应这些输入。
+这里要将玩家输入与游戏动作联系起来。有人按下空格键发射激光，或按下方向键躲避小行星时，游戏需要检测并响应这些输入。
 
-键盘事件发生在 window 级别，也就是说整个浏览器窗口都在监听键盘按下。鼠标点击可以绑定到特定元素（如按钮）。对于我们的太空游戏，我们专注键盘控制——这赋予玩家经典街机的感觉。
+键盘事件发生在 window 级别，也就是说，整个浏览器窗口都会监听按键。另一方面，鼠标点击可以关联到特定元素， (例如点击按钮)。对于我们的太空游戏，我们将专注于键盘控制，因为它能带来经典的街机体验。
 
-这让我想到1800年代电报操作员如何将莫尔斯电码翻译成有意义的信息——我们也正做类似事情，将按键转成游戏指令。
+这让我想起 19 世纪的电报操作员，他们必须把摩斯电码输入转换成有意义的信息——我们在做类似的事，把按键转换成游戏指令。
 
-处理事件需要使用 window 的 `addEventListener()` 方法，传入两个参数。第一个是事件名，例如 `keyup`；第二个是事件触发时调用的函数。
+要处理事件，你需要使用 window 的 `addEventListener()` 方法，并向其提供两个输入参数。第一个参数是事件名称，例如 `keyup`。第二个参数是事件发生时要调用的函数。
 
-示例：
+示例如下：
 
 ```javascript
 window.addEventListener('keyup', (evt) => {
-  // evt.key = 键的字符串表示
+  // evt.key = string representation of the key
   if (evt.key === 'ArrowUp') {
-    // 做某事
+    // do something
   }
 });
 ```
 
-**这里发生了什么：**
-- **监听**整个窗口的键盘事件
-- **捕获**事件对象，包含按了哪个键的信息
-- **检查**按键是否匹配特定键（这里是向上箭头）
-- **满足条件时**执行相应代码
+**这段代码的作用:**
+- <strong>监听</strong> 整个窗口中的键盘事件
+- <strong>获取</strong> 事件对象，其中包含有关按下了哪个按键的信息
+- <strong>检查</strong> 按下的按键是否与特定按键匹配 (本例中是向上箭头键)
+- <strong>执行</strong> 满足条件时运行代码
 
-键盘事件可通过以下属性判断按了什么键：
+对于键盘事件，可以通过事件对象中的两个属性查看按下了哪个按键：
 
-- `key` —— 字符串形式，比如 `'ArrowUp'`
-- `keyCode` —— 数字形式，比如 `37`，对应 `ArrowLeft`
+- `key` - 这是按下按键的字符串表示，例如 `'ArrowUp'`
+- `keyCode` - 这是按下按键的数字表示，例如 `37`，对应于 `ArrowLeft`
 
-✅ 键盘事件处理适用游戏开发外的场景，你还能想到哪些用途？
+✅ 键盘事件处理在游戏开发之外也很有用。你能想到这种技术还有哪些用途吗？
 
 ```mermaid
 sequenceDiagram
@@ -157,21 +160,22 @@ sequenceDiagram
     participant GameLogic
     participant Hero
     
-    User->>Browser: 按下 ArrowUp 键
-    Browser->>EventSystem: keydown 事件
+    User->>Browser: Presses ArrowUp key
+    Browser->>EventSystem: keydown event
     EventSystem->>EventSystem: preventDefault()
     EventSystem->>GameLogic: emit('KEY_EVENT_UP')
     GameLogic->>Hero: hero.y -= 5
-    Hero->>Hero: 更新位置
+    Hero->>Hero: Update position
     
-    Note over Browser,GameLogic: 事件流阻止浏览器默认行为
-    Note over GameLogic,Hero: 发布/订阅模式实现清晰通信
+    Note over Browser,GameLogic: Event flow prevents browser defaults
+    Note over GameLogic,Hero: Pub/sub pattern enables clean communication
 ```
-### 特殊键：须知！
 
-部分按键默认行为会影响游戏体验。箭头键会滚动页面，空格键会跳到页面下方——当玩家驾驶飞船时，这些行为当然不希望发生。
+### 特殊按键：请注意!
 
-我们可以阻止这些默认行为，让游戏自行处理输入。这类似早期程序员覆盖系统中断实现自定义行为——我们这次是浏览器层面的操作。方法如下：
+某些按键具有内置的浏览器行为，可能会干扰游戏。方向键会滚动页面，空格键会向下跳转——当玩家试图驾驶宇宙飞船时，你肯定不希望发生这些情况。
+
+我们可以阻止这些默认行为，让游戏来处理输入。这类似于早期的计算机程序员重写系统中断以实现自定义行为——只不过我们是在浏览器层面进行操作。方法如下：
 
 ```javascript
 const onKeyDown = function (e) {
@@ -180,86 +184,86 @@ const onKeyDown = function (e) {
     case 37:
     case 39:
     case 38:
-    case 40: // 方向键
+    case 40: // Arrow keys
     case 32:
       e.preventDefault();
-      break; // 空格键
+      break; // Space
     default:
-      break; // 不阻塞其他按键
+      break; // do not block other keys
   }
 };
 
 window.addEventListener('keydown', onKeyDown);
 ```
 
-**理解这段阻止代码：**
-- **检查**可能引起问题的键码
-- **阻止**箭头键和空格键的默认浏览器行为
-- **允许**其他键正常工作
-- **使用** `e.preventDefault()` 阻止浏览器默认动作
+**了解这段阻止默认行为的代码:**
+- <strong>检查</strong> 可能导致不必要浏览器行为的特定按键代码
+- <strong>阻止</strong> 方向键和空格键触发浏览器的默认操作
+- <strong>允许</strong> 其他按键正常工作
+- <strong>使用</strong> `e.preventDefault()` 来停止浏览器的内置行为
 
-### 🔄 **教学确认**
-**事件处理理解点**：转入自动运动前，确保你能：
-- ✅ 解释 `keydown` 和 `keyup` 事件的区别
-- ✅ 理解为何需要防止默认浏览器行为
-- ✅ 描述事件监听器如何连接用户输入与游戏逻辑
-- ✅ 识别哪些键可能会干扰游戏操作
+### 🔄 <strong>学习进度检查</strong>
+<strong>事件处理理解情况</strong>: 在学习自动移动之前，请确保你能够：
+- ✅ 解释 `keydown` 事件与 `keyup` 事件之间的区别
+- ✅ 理解为什么要阻止浏览器的默认行为
+- ✅ 描述事件监听器如何将用户输入与游戏逻辑联系起来
+- ✅ 确定哪些按键可能会干扰游戏控制
 
-**快速自测**：如果你不阻止箭头键的默认行为会怎样？
-*答：浏览器会滚动页面，影响游戏运动*
+<strong>快速自测</strong>: 如果不阻止方向键的默认行为，会发生什么？
+*答案：浏览器会滚动页面，干扰游戏中的移动*
 
-**事件系统架构**：你现在理解了：
-- **窗口级监听**：在浏览器层捕获事件
-- **事件对象属性**：`key` 字符串与 `keyCode` 数字
-- **默认阻止**：防止不想要的浏览器行为
-- **条件逻辑**：针对特定按键做响应
+<strong>事件系统架构</strong>: 现在你已经了解：
+- **在 window 级别监听**: 在浏览器层面捕获事件
+- <strong>事件对象属性</strong>: `key` 字符串与 `keyCode` 数字
+- <strong>阻止默认行为</strong>: 停止不需要的浏览器行为
+- <strong>条件逻辑</strong>: 响应特定的按键组合
 
-## 游戏引导的运动
+## 游戏驱动的移动
 
-接下来聊聊无需玩家输入也会运动的物体。想想敌舰在屏幕上巡航，子弹直线飞行，背景云朵飘过。这种自主运动让游戏世界即使无人操作也充满生命力。
+接下来我们来聊聊不需要玩家输入就会移动的物体。想想在屏幕上巡航的敌舰、沿直线飞行的子弹，或是在背景中飘动的云朵。这种自动移动能让游戏世界充满生气，即使没人操作控制器也是如此。
 
-我们使用 JavaScript 内置计时器，定时更新位置。这就像钟摆时钟——定期触发动作。示例如下：
+我们使用 JavaScript 内置的计时器，以固定间隔更新位置。这与摆钟的工作原理类似——通过规律的机制触发稳定、定时的动作。实现起来很简单：
 
 ```javascript
 const id = setInterval(() => {
-  // 在y轴上移动敌人
+  // Move the enemy on the y axis
   enemy.y += 10;
 }, 100);
 ```
 
-**这段运动代码的作用：**
-- **创建**一个每100毫秒运行一次的定时器
-- **每次**更新敌人 y 坐标，下移10像素
-- **存储**定时器ID以备后续停止
-- **自动**将敌人往屏幕下方移动
+**这段移动代码的作用:**
+- <strong>创建</strong> 每 100 毫秒运行一次的计时器
+- <strong>更新</strong> 每次将敌人的 y 坐标增加 10 个像素
+- <strong>保存</strong> 间隔 ID，以便在需要时停止计时器
+- <strong>让</strong> 敌人在屏幕上自动向下移动
 
 ## 游戏循环
 
-这是贯穿全局的核心机制——游戏循环。把游戏比作电影，游戏循环就是放映机，快速播放一帧又一帧，营造顺畅运动感。
+下面这个概念将所有内容串联起来——游戏循环。如果把游戏比作电影，游戏循环就像电影放映机，一帧接一帧地快速播放，让一切看起来都在平滑移动。
 
-每款游戏背后都有一个这样的循环。它持续更新所有游戏对象，重绘屏幕，重复进行。追踪英雄、所有敌人及飞行的激光——保持整局游戏状态同步。
+每个游戏都会在后台运行一个这样的循环。它是一个函数，会更新所有游戏对象、重绘屏幕，并持续重复这一过程。它会追踪你的英雄、所有敌人、飞行中的激光，以及整个游戏状态。
 
-这让我想起早期动画师如华特·迪士尼，逐帧重绘角色制造运动假象。我们同理，不过用代码替代铅笔。
+这让我想起早期的电影动画师，例如沃尔特·迪士尼，他们必须逐帧重绘角色，才能营造出运动的错觉。我们做的也是同一件事，只不过用的是代码，而不是铅笔。
 
-一般的游戏循环代码如下：
+游戏循环通常可以用代码表示如下：
 
 ```mermaid
 flowchart TD
-    A["开始游戏循环"] --> B["清除画布"]
-    B --> C["填充背景"]
-    C --> D["更新游戏对象"]
-    D --> E["绘制英雄"]
-    E --> F["绘制敌人"]
-    F --> G["绘制界面元素"]
-    G --> H["等待下一帧"]
-    H --> I{游戏运行中?}
-    I -->|是| B
-    I -->|否| J["结束游戏"]
+    A["Start Game Loop"] --> B["Clear Canvas"]
+    B --> C["Fill Background"]
+    C --> D["Update Game Objects"]
+    D --> E["Draw Hero"]
+    E --> F["Draw Enemies"]
+    F --> G["Draw UI Elements"]
+    G --> H["Wait for Next Frame"]
+    H --> I{Game Running?}
+    I -->|Yes| B
+    I -->|No| J["End Game"]
     
-    subgraph "帧率控制"
-        K["60帧每秒 = 16.67毫秒"]
-        L["30帧每秒 = 33.33毫秒"]
-        M["10帧每秒 = 100毫秒"]
+    subgraph "Frame Rate Control"
+        K["60 FPS = 16.67ms"]
+        L["30 FPS = 33.33ms"]
+        M["10 FPS = 100ms"]
     end
     
     style B fill:#ffebee
@@ -267,6 +271,7 @@ flowchart TD
     style E fill:#e8f5e8
     style F fill:#e8f5e8
 ```
+
 ```javascript
 const gameLoopId = setInterval(() => {
   function gameLoop() {
@@ -281,28 +286,28 @@ const gameLoopId = setInterval(() => {
 }, 200);
 ```
 
-**理解游戏循环结构：**
-- **清空**画布，移除上一帧
-- **填充**背景色
-- **绘制**所有游戏对象当前位置
-- **每隔200毫秒**重复上述过程，产生流畅动画
-- **控制**帧率通过定时间隔
+**了解游戏循环的结构:**
+- <strong>清除</strong> 整个画布，以移除上一帧
+- <strong>填充</strong> 纯色背景
+- <strong>绘制</strong> 处于当前位置的所有游戏对象
+- <strong>每隔</strong> 200 毫秒重复这一过程，以实现平滑动画
+- <strong>通过控制时间间隔来管理</strong> 帧速率
 
-## 继续构建太空游戏
+## 继续制作太空游戏
 
-现在给你之前搭建的静态场景添加运动。把它从一张静态截图变成交互体验。我们逐步完成，确保每个部分自然衔接。
+现在，我们要为你之前制作的静态场景添加移动效果。我们将把它从一张截图变成可交互的体验。我们会一步一步地完成，确保每个部分都建立在前一个部分的基础上。
 
-从上一课结束的代码开始，或者如果需要全新开始，请使用 [Part II- starter](../../../../6-space-game/3-moving-elements-around/your-work) 文件夹里的代码。
+获取上一课结束时的代码 (或者从 [Part II- starter](../../../../6-space-game/3-moving-elements-around/your-work) 文件夹中的代码开始，以便从头开始).
 
-**今天要做的是：**
-- **英雄控制**：用箭头键驾驶飞船在屏幕内移动
-- **敌人运动**：外星舰开始进攻
+**今天要构建的内容:**
+- <strong>英雄控制</strong>: 使用方向键驾驶宇宙飞船在屏幕上移动
+- <strong>敌人移动</strong>: 这些外星飞船将开始推进
 
-我们开始实现这些特性。
+让我们开始实现这些功能。
 
-## 推荐步骤
+## 建议步骤
 
-找到为你准备好的文件，位于 `your-work` 子文件夹。里面应包含：
+找到为你创建的文件，它们位于 `your-work` 子文件夹中。该文件夹应包含以下内容：
 
 ```bash
 -| assets
@@ -313,27 +318,27 @@ const gameLoopId = setInterval(() => {
 -| package.json
 ```
 
-在 `your-work` 文件夹启动项目，运行：
+在 `your-work` 文件夹中输入以下命令来启动项目：
 
 ```bash
 cd your-work
 npm start
 ```
 
-**此命令做了什么：**
-- **切换**到项目目录
-- **启动**HTTP服务器，地址为 `http://localhost:5000`
-- **托管**你的游戏文件，可以用浏览器测试
+**此命令的作用:**
+- <strong>切换</strong> 到项目目录
+- <strong>在地址</strong> 上启动 HTTP 服务器 `http://localhost:5000`
+- <strong>提供</strong> 游戏文件，以便你在浏览器中进行测试
 
-以上会在地址 `http://localhost:5000` 启动HTTP服务器。打开浏览器访问它，当前应看到英雄和所有敌机；但暂时还没有运动！
+以上命令会在地址 `http://localhost:5000`上启动 HTTP 服务器。打开浏览器并输入该地址；此时应该能看到英雄和所有敌人，但它们还不会移动。!
 
 ### 添加代码
 
-1. **新增独立对象** `hero`，`enemy` 和 `game object`，它们应有 `x` 和 `y` 属性。（回想[继承或组合](../README.md)部分）
+1. <strong>添加专用对象</strong> 用于 `hero`, `enemy` 和 `game object`。它们应该具有 `x` 和 `y` 属性。如果需要复习，请重新查看 [继承与组合的介绍](../1-introduction/README.md) 。
 
-   *提示* `game object` 应是拥有 `x` 和 `y`，能在画布上自绘的基础类。
+   <em>提示</em> `game object` 应该是包含 `x` 和 `y` 属性，并能够将自身绘制到画布上的那个类。
 
-   > **提示**：先新增一个 `GameObject` 类，构造函数如下，后续在画布上绘制它：
+   > <strong>提示</strong>: 首先添加一个新的 `GameObject` 类，并按下面所示定义它的构造函数，然后将它绘制到画布上：
 
     ```javascript
     class GameObject {
@@ -353,49 +358,50 @@ npm start
     }
     ```
 
-    **理解此基础类：**
-    - **定义**所有游戏对象共享的通用属性（位置、尺寸、图片）
-    - **包含**一个 `dead` 标记，跟踪对象是否应移除
-    - **提供**一个 `draw()` 方法，在画布绘制对象
-    - **默认设置**所有属性值，子类可覆盖
+    **了解这个基类:**
+    - <strong>定义</strong> 所有游戏对象共有的属性 (位置、尺寸、图像)
+    - <strong>包含</strong> 一个 `dead` 标志，用于追踪是否应该移除该对象
+    - <strong>提供</strong> 一个 `draw()` 方法，用于在画布上渲染对象
+    - <strong>为</strong> 所有属性设置默认值，子类可以覆盖这些值
 
-```mermaid
-classDiagram
-    class GameObject {
-        +x: number
-        +y: number
-        +dead: boolean
-        +type: string
-        +width: number
-        +height: number
-        +img: Image
-        +draw(ctx)
-    }
-    
-    class Hero {
-        +speed: number
-        +type: "英雄"
-        +width: 98
-        +height: 75
-    }
-    
-    class Enemy {
-        +type: "敌人"
-        +width: 98
-        +height: 50
-        +setInterval()
-    }
-    
-    GameObject <|-- Hero
-    GameObject <|-- Enemy
-    
-    class EventEmitter {
-        +listeners: object
-        +on(message, listener)
-        +emit(message, payload)
-    }
-```
-    现在，继承该 `GameObject` 创建 `Hero` 和 `Enemy`：
+    ```mermaid
+    classDiagram
+        class GameObject {
+            +x: number
+            +y: number
+            +dead: boolean
+            +type: string
+            +width: number
+            +height: number
+            +img: Image
+            +draw(ctx)
+        }
+        
+        class Hero {
+            +speed: number
+            +type: "Hero"
+            +width: 98
+            +height: 75
+        }
+        
+        class Enemy {
+            +type: "Enemy"
+            +width: 98
+            +height: 50
+            +setInterval()
+        }
+        
+        GameObject <|-- Hero
+        GameObject <|-- Enemy
+        
+        class EventEmitter {
+            +listeners: object
+            +on(message, listener)
+            +emit(message, payload)
+        }
+    ```
+
+    现在，继承这个 `GameObject` 来创建 `Hero` 和 `Enemy`:
     
     ```javascript
     class Hero extends GameObject {
@@ -428,53 +434,53 @@ classDiagram
     }
     ```
 
-    **这些类的关键点：**
-    - **通过** `extends` 关键字继承 `GameObject`
-    - **用** `super(x, y)` 调用父类构造函数
-    - **设置**各自的尺寸与属性
-    - **使用** `setInterval()` 实现敌人的自动移动
+    **这些类中的关键概念:**
+    - <strong>从</strong> 继承 `GameObject` 并使用 `extends` 关键字
+    - <strong>调用</strong> 父类构造函数，并传入 `super(x, y)`
+    - <strong>为每种对象类型设置</strong> 特定的尺寸和属性
+    - <strong>实现</strong> 使用自动移动敌人 `setInterval()`
 
-2. **添加键盘事件处理器**，监听按键实现导航（控制英雄上下左右移动）
+2. <strong>添加键盘事件处理程序</strong> 以处理按键导航 (让英雄向上移动/向下和向左移动/向右移动)
 
-   *记住* 是笛卡尔坐标系，左上角是 `0,0`。别忘了添加代码阻止 *默认行为*。
+   <em>记住</em> 这是一个笛卡尔坐标系，左上角为 `0,0`。另外，记得添加代码来阻止 <em>默认行为</em>
 
-   > **提示**：创建你的 `onKeyDown` 函数并绑定到 window：
+   > <strong>提示</strong>: 创建你的 `onKeyDown` 函数并将其关联到 window：
 
    ```javascript
    const onKeyDown = function (e) {
      console.log(e.keyCode);
-     // 添加上面课文中的代码以阻止默认行为
+     // Add the code from the lesson above to stop default behavior
      switch (e.keyCode) {
        case 37:
        case 39:
        case 38:
-       case 40: // 方向键
+       case 40: // Arrow keys
        case 32:
          e.preventDefault();
-         break; // 空格键
+         break; // Space
        default:
-         break; // 不阻止其他按键
+         break; // do not block other keys
      }
    };
 
    window.addEventListener("keydown", onKeyDown);
    ```
     
-   **事件处理器作用：**
-   - **监听**整个窗口的键盘按下事件
-   - **记录**按下的键码，方便调试
-   - **阻止**箭头键和空格键的默认行为
-   - **允许**其他按键正常工作
+   **这个事件处理程序的作用:**
+   - <strong>监听</strong> 整个窗口中的 keydown 事件
+   - <strong>记录</strong> 按键代码，帮助你调试当前按下的是哪些按键
+   - <strong>阻止</strong> 方向键和空格键触发浏览器的默认行为
+   - <strong>允许</strong> 其他按键正常工作
    
-   此时查看浏览器控制台，观察键击日志。
+   现在查看浏览器控制台，观察记录下来的按键。 
 
-3. **实现**[发布-订阅模式](../README.md)，使代码保持整洁，便于后续扩展。
+3. <strong>实现</strong> 该 [发布-订阅模式](../README.md)，这样在完成接下来的部分时，代码就能保持整洁。
 
-   发布-订阅模式帮助组织代码，将事件检测与事件处理分开，使代码模块化，更易维护。
+   发布-订阅模式通过将事件检测与事件处理分离，帮助你组织代码。这样可以让代码更加模块化，也更容易维护。
 
-   要执行这最后一步，可以：
+   要完成最后这部分，你可以：
 
-   1. **在 window 上添加事件监听器**：
+   1. <strong>添加一个事件监听器</strong> 到 window 上：
 
        ```javascript
        window.addEventListener("keyup", (evt) => {
@@ -490,34 +496,35 @@ classDiagram
        });
        ```
 
-   **事件系统作用：**
-   - **检测**键盘输入，转换为自定义游戏事件
-   - **分离**输入检测与游戏逻辑
-   - **便于**后续更改控制方式，不影响游戏代码
-   - **支持**多个系统响应同一输入
+   **这个事件系统的作用:**
+   - <strong>检测</strong> 键盘输入，并将其转换为自定义游戏事件
+   - <strong>分离</strong> 输入检测与游戏逻辑
+   - <strong>使</strong> 你可以轻松地在之后更改控制方式，而不影响游戏代码
+   - <strong>允许</strong> 多个系统响应同一输入
 
-```mermaid
-flowchart TD
-    A["键盘输入"] --> B["窗口事件监听器"]
-    B --> C["事件发射器"]
-    C --> D["KEY_EVENT_UP"]
-    C --> E["KEY_EVENT_DOWN"]
-    C --> F["KEY_EVENT_LEFT"]
-    C --> G["KEY_EVENT_RIGHT"]
-    
-    D --> H["英雄移动"]
-    D --> I["声音系统"]
-    D --> J["视觉效果"]
-    
-    E --> H
-    F --> H
-    G --> H
-    
-    style A fill:#e1f5fe
-    style C fill:#e8f5e8
-    style H fill:#fff3e0
-```
-   2. **创建 EventEmitter 类**发布和订阅消息：
+   ```mermaid
+   flowchart TD
+       A["Keyboard Input"] --> B["Window Event Listener"]
+       B --> C["Event Emitter"]
+       C --> D["KEY_EVENT_UP"]
+       C --> E["KEY_EVENT_DOWN"]
+       C --> F["KEY_EVENT_LEFT"]
+       C --> G["KEY_EVENT_RIGHT"]
+       
+       D --> H["Hero Movement"]
+       D --> I["Sound System"]
+       D --> J["Visual Effects"]
+       
+       E --> H
+       F --> H
+       G --> H
+       
+       style A fill:#e1f5fe
+       style C fill:#e8f5e8
+       style H fill:#fff3e0
+   ```
+
+   2. **创建一个 EventEmitter 类** 以发布和订阅消息：
 
        ```javascript
        class EventEmitter {
@@ -531,8 +538,16 @@ flowchart TD
            }
            this.listeners[message].push(listener);
          }
-       
-   3. **添加常量**，初始化 EventEmitter：
+
+         emit(message, payload = null) {
+           if (this.listeners[message]) {
+             this.listeners[message].forEach(listener => listener(message, payload));
+           }
+         }
+       }
+       ```
+
+   3. <strong>添加常量</strong> 并设置 EventEmitter：
 
        ```javascript
        const Messages = {
@@ -551,13 +566,13 @@ flowchart TD
            eventEmitter = new EventEmitter();
        ```
 
-   **理解此配置：**
-   - **定义**消息常量，避免拼写错误，便于重构
-   - **声明**图像变量、画布上下文及游戏状态
-   - **创建**全局事件发射器用于发布-订阅系统
-   - **初始化**一个数组以保存所有游戏对象
+   **了解设置:**
+   - <strong>定义</strong> 消息常量，以避免拼写错误并简化重构
+   - <strong>声明</strong> 用于图像、画布上下文和游戏状态的变量
+   - <strong>创建</strong> 用于发布/订阅系统的全局事件发射器
+   - <strong>初始化</strong> 用于保存所有游戏对象的数组
 
-   4. **初始化游戏**
+   4. <strong>初始化游戏</strong>
 
        ```javascript
        function initGame() {
@@ -576,10 +591,16 @@ flowchart TD
          eventEmitter.on(Messages.KEY_EVENT_LEFT, () => {
            hero.x -= 5;
          });
-       
-4. **设置游戏循环**
 
-   重构 `window.onload` 函数以初始化游戏并以合适的间隔设置游戏循环。同时，你还将添加一个激光束：
+         eventEmitter.on(Messages.KEY_EVENT_RIGHT, () => {
+           hero.x += 5;
+         });
+       }
+       ```
+
+4. <strong>设置游戏循环</strong>
+
+   重构 `window.onload` 函数，以初始化游戏并以合适的间隔设置游戏循环。你还将添加一束激光：
 
     ```javascript
     window.onload = async () => {
@@ -599,16 +620,16 @@ flowchart TD
     };
     ```
 
-   **理解游戏设置：**
-   - **等待**页面完全加载后开始
-   - **获取**画布元素及其2D渲染上下文
-   - **异步加载**所有图像资源，使用 `await`
-   - **启动**以100毫秒间隔（10 FPS）运行的游戏循环
-   - **每帧**清除并重新绘制整个屏幕
+   **了解游戏设置:**
+   - <strong>等待</strong> 页面完全加载后再启动
+   - <strong>获取</strong> 画布元素及其 2D 渲染上下文
+   - <strong>加载</strong> 使用异步方式加载所有图像资源 `await`
+   - <strong>启动</strong> 让游戏循环以 100 毫秒的间隔运行 (10 FPS)
+   - <strong>清除</strong> 并在每一帧重新绘制整个屏幕
 
-5. **添加代码**以在一定间隔移动敌人
+5. <strong>添加代码</strong> 让敌人按一定间隔移动
 
-    重构 `createEnemies()` 函数以创建敌人并将它们推入新的 gameObjects 类里：
+    重构 `createEnemies()` 函数，以创建敌人并将其推入新的 gameObjects 类：
 
     ```javascript
     function createEnemies() {
@@ -627,67 +648,11 @@ flowchart TD
     }
     ```
 
-    **敌人创建做了什么：**
-    - **计算**位置以使敌人居中显示
-    - **使用嵌套循环**创建敌人网格
-    - **给每个敌人对象**赋予敌人图像
-    - **将每个敌人**添加到全局游戏对象数组中
-    
-    并添加一个 `createHero()` 函数对英雄执行类似操作。
-    
-    ```javascript
-    function createHero() {
-      hero = new Hero(
-        canvas.width / 2 - 45,
-        canvas.height - canvas.height / 4
-      );
-      hero.img = heroImg;
-      gameObjects.push(hero);
-    }
-    ```
-
-    **英雄创建做了什么：**
-    - **将英雄定位**在屏幕底部中央
-    - **赋予英雄对象**英雄图像
-    - **将英雄添加**到用于渲染的游戏对象数组中
-
-    最后，添加一个 `drawGameObjects()` 函数开始绘制：
-
-    ```javascript
-    function drawGameObjects(ctx) {
-      gameObjects.forEach(go => go.draw(ctx));
-    }
-    ```
-
-    **理解绘制函数：**
-    - **遍历**数组中所有游戏对象
-    - **调用**每个对象的 `draw()` 方法
-    - **传入**画布上下文让对象自我渲染
-
-    ### 🔄 **教学检查点**
-    **完整游戏系统理解**：验证你对整个架构的掌握：
-    - ✅ 继承如何让 Hero 和 Enemy 共享通用的 GameObject 属性？
-    - ✅ pub/sub 模式为何能让代码更易维护？
-    - ✅ 游戏循环在创建流畅动画中起什么作用？
-    - ✅ 事件监听器如何将用户输入连接到游戏对象行为？
-
-    **系统集成**：你的游戏现已展示：
-    - **面向对象设计**：基类及专门继承
-    - **事件驱动架构**：松耦合的 pub/sub 模式
-    - **动画框架**：拥有稳定帧更新的游戏循环
-    - **输入处理**：带默认预防的键盘事件
-    - **资源管理**：图像加载与精灵渲染
-
-    **专业模式**：你已实现：
-    - **关注点分离**：输入、逻辑与渲染分开
-    - **多态性**：所有游戏对象共享绘图接口
-    - **消息传递**：组件间干净通信
-    - **资源管理**：高效的精灵和动画处理
-
-    你的敌人应该开始向你的英雄飞船推进！
-      }
-    }
-    ```
+    **敌人创建函数的作用:**
+    - <strong>计算</strong> 位置，使敌人在屏幕上居中
+    - <strong>创建</strong> 使用嵌套循环生成敌人网格
+    - <strong>将</strong> 敌人图像分配给每个敌人对象
+    - <strong>添加</strong> 每个敌人到全局游戏对象数组中
     
     and add a `createHero()` function to do a similar process for the hero.
     
@@ -702,7 +667,12 @@ flowchart TD
     }
     ```
 
-    最后，添加一个 `drawGameObjects()` 函数开始绘制：
+    **英雄创建函数的作用:**
+    - <strong>将</strong> 英雄放置在屏幕底部中央
+    - <strong>将</strong> 英雄图像分配给英雄对象
+    - <strong>添加</strong> 英雄到游戏对象数组中，以便进行渲染
+
+    and finally, add a `drawGameObjects()` function to start the drawing:
 
     ```javascript
     function drawGameObjects(ctx) {
@@ -710,181 +680,207 @@ flowchart TD
     }
     ```
 
-    你的敌人应该开始向你的英雄飞船推进！
+    **了解绘制函数:**
+    - <strong>遍历</strong> 数组中的所有游戏对象
+    - <strong>调用</strong> 对象上的 `draw()` 方法
+    - <strong>传递</strong> 画布上下文，以便对象能够自行渲染
+
+    **🔄 Pedagogical Check-in**
+    **Complete Game System Understanding**: Verify your mastery of the entire architecture:
+    - ✅ How does inheritance allow Hero and Enemy to share common GameObject properties?
+    - ✅ Why does the pub/sub pattern make your code more maintainable?
+    - ✅ What role does the game loop play in creating smooth animation?
+    - ✅ How do event listeners connect user input to game object behavior?
+
+    **System Integration**: Your game now demonstrates:
+    - **Object-Oriented Design**: Base classes with specialized inheritance
+    - **Event-Driven Architecture**: Pub/sub pattern for loose coupling
+    - **Animation Framework**: Game loop with consistent frame updates
+    - **Input Handling**: Keyboard events with default prevention
+    - **Asset Management**: Image loading and sprite rendering
+
+    **Professional Patterns**: You've implemented:
+    - **Separation of Concerns**: Input, logic, and rendering separated
+    - **Polymorphism**: All game objects share common drawing interface
+    - **Message Passing**: Clean communication between components
+    - **Resource Management**: Efficient sprite and animation handling
+
+    Your enemies should start advancing on your hero spaceship!
 
 ---
 
 ## GitHub Copilot Agent 挑战 🚀
 
-这里有一个挑战，将提升你的游戏精细度：添加屏幕边界和流畅控制。目前，你的英雄可以飞出屏幕，移动可能会感觉不连贯。
+这里有一个能让你的游戏更加完善的挑战：添加边界和流畅的控制。目前，你的英雄可以飞出屏幕，而且移动可能会感觉卡顿。
 
-**你的任务：** 通过实现屏幕边界和流畅移动，让你的飞船感觉更真实。这类似于 NASA 的飞行控制系统防止航天器超过安全操作参数。
+**你的任务:** 通过实现屏幕边界和流畅移动，让你的宇宙飞船显得更加真实。这类似于 NASA 的飞行控制系统，能够防止航天器超出安全运行参数。
 
-**你要构建：** 创建一个系统保持你的英雄飞船在屏幕内，并让控制感觉顺滑。当玩家按住方向键时，飞船应连续滑动，而不是离散移动。考虑在飞船触及屏幕边界时添加视觉反馈——或许是微妙的效果提醒玩家已到达游戏区边缘。
+**需要构建的内容:** 创建一个系统，让你的英雄飞船保持在屏幕内，并让控制手感更加流畅。玩家按住方向键时，飞船应连续滑行，而不是分步移动。可以考虑在飞船到达屏幕边界时添加视觉反馈——例如，用微妙的效果提示游戏区域的边缘。
 
-了解更多关于 [agent 模式](https://code.visualstudio.com/blogs/2025/02/24/introducing-copilot-agent-mode)。
+详细了解 [智能体模式](https://code.visualstudio.com/blogs/2025/02/24/introducing-copilot-agent-mode) 。
 
 ## 🚀 挑战
 
-随着项目增长，代码组织变得越来越重要。你可能已经注意到文件被函数、变量和类混在一起挤满了。这让我想到阿波罗任务的工程师们，他们必须创建清晰、可维护的系统，让多个团队能够同时协作开发。
+随着项目不断发展，代码组织会变得越来越重要。你可能已经注意到，文件中混杂着函数、变量和类，变得越来越臃肿。这让我想起了负责整理阿波罗任务代码的工程师：他们必须创建清晰、易维护的系统，以便多个团队能够同时开展工作。
 
-**你的使命：**
-像软件架构师一样思考。你会如何组织代码，以便六个月后，无论是你还是队友，都能理解发生了什么？即使暂时所有代码都在一个文件中，也可以更好地组织：
+**你的任务:**
+像软件架构师一样思考。你会如何组织代码，以便六个月后 (或队友) 能够理解其中发生了什么？即使目前所有内容仍放在一个文件中，你也可以让代码结构更加清晰：
 
-- **将相关函数分组**，并用清晰的注释标题
-- **分离关注点** — 保持游戏逻辑和渲染分开
-- **使用一致命名** 规范给变量和函数命名
-- **创建模块**或命名空间组织游戏不同部分
-- **添加文档**解释每个主要部分的目的
+- <strong>将相关函数</strong> 归类在一起，并使用清晰的注释标题
+- <strong>分离关注点</strong> - 将游戏逻辑与渲染分开
+- <strong>使用一致的命名</strong> 约定来命名变量和函数
+- <strong>创建模块</strong> 或命名空间，以组织游戏的不同部分
+- <strong>添加文档</strong> 说明每个主要部分的用途
 
-**反思问题：**
-- 回头看时，代码中哪些部分最难理解？
-- 如何组织代码让其他人更容易贡献？
-- 如果想添加道具或不同敌人类型，会发生什么？
+**思考问题:**
+- 重新查看代码时，哪些部分最难理解？
+- 你可以如何组织代码，让其他人更容易参与开发？
+- 如果你想添加强化道具或不同类型的敌人等新功能，会发生什么？
 
 ## 课后测验
 
 [课后测验](https://ff-quizzes.netlify.app/web/quiz/34)
 
-## 复习与自学
+## 复习与自主学习
 
-我们一直从零开始构建，这对学习非常棒，但这里有个小秘密——有一些了不起的 JavaScript 框架能帮你处理大量繁重工作。掌握我们覆盖的基础后，值得去 [探索现有资源](https://github.com/collections/javascript-game-engines)。
+我们一直在从头开始构建所有内容，这对学习来说非常棒。不过，这里有个小秘密——有一些很棒的 JavaScript 框架可以帮你完成许多繁重的工作。熟悉我们讲过的基础知识后，值得 [探索一下有哪些选择](https://github.com/collections/javascript-game-engines).
 
-把框架看作是工具箱里现成的工具，而不是手工制造每个工具。它们能解决许多代码组织难题，还提供需要几周才能自己写出的功能。
+可以把框架想象成一个配备齐全的工具箱，而不是每件工具都要自己动手制作。它们不仅能解决我们讨论过的许多代码组织难题，还能提供一些需要你花数周时间才能自行构建的功能。
 
-**值得探索的内容：**
-- 游戏引擎如何组织代码——你会惊讶于它们巧妙的模式
-- 提升画布游戏性能的小技巧
-- 现代 JavaScript 特性如何让代码更简洁易维护
+**值得探索的内容:**
+- 游戏引擎如何组织代码——它们使用的巧妙模式会让你惊叹不已
+- 让 Canvas 游戏运行极其流畅的性能技巧  
+- 能让代码更简洁、更易维护的现代 JavaScript 特性
 - 管理游戏对象及其关系的不同方法
 
-## 🎯 你的游戏动画掌握时间表
+## 🎯 游戏动画精通路线图
 
 ```mermaid
 timeline
-    title 游戏动画与交互学习进程
+    title Game Animation & Interaction Learning Progression
     
-    section 运动基础（20分钟）
-        动画原理: 基于帧的动画
-                 : 位置更新
-                 : 坐标系统
-                 : 平滑移动
+    section Movement Fundamentals (20 minutes)
+        Animation Principles: Frame-based animation
+                            : Position updates
+                            : Coordinate systems
+                            : Smooth movement
         
-    section 事件系统（25分钟）
-        用户输入: 键盘事件处理
-                 : 默认行为阻止
-                 : 事件对象属性
-                 : 窗口级监听
+    section Event Systems (25 minutes)
+        User Input: Keyboard event handling
+                  : Default behavior prevention
+                  : Event object properties
+                  : Window-level listening
         
-    section 游戏架构（30分钟）
-        对象设计: 继承模式
-                 : 基类创建
-                 : 专用行为
-                 : 多态接口
+    section Game Architecture (30 minutes)
+        Object Design: Inheritance patterns
+                     : Base class creation
+                     : Specialized behaviors
+                     : Polymorphic interfaces
         
-    section 通信模式（35分钟）
-        发布/订阅实现: 事件触发器
-                      : 消息常量
-                      : 松耦合
-                      : 系统集成
+    section Communication Patterns (35 minutes)
+        Pub/Sub Implementation: Event emitters
+                              : Message constants
+                              : Loose coupling
+                              : System integration
         
-    section 游戏循环精通（40分钟）
-        实时系统: 帧率控制
-                 : 更新/渲染循环
-                 : 状态管理
-                 : 性能优化
+    section Game Loop Mastery (40 minutes)
+        Real-time Systems: Frame rate control
+                         : Update/render cycle
+                         : State management
+                         : Performance optimization
         
-    section 高级技巧（45分钟）
-        专业特性: 碰撞检测
-                 : 物理模拟
-                 : 状态机
-                 : 组件系统
+    section Advanced Techniques (45 minutes)
+        Professional Features: Collision detection
+                             : Physics simulation
+                             : State machines
+                             : Component systems
         
-    section 游戏引擎概念（一周）
-        框架理解: 实体组件系统
-                 : 场景图
-                 : 资源流水线
-                 : 性能分析
+    section Game Engine Concepts (1 week)
+        Framework Understanding: Entity-component systems
+                               : Scene graphs
+                               : Asset pipelines
+                               : Performance profiling
         
-    section 生产技能（一月）
-        专业发展: 代码组织
-                 : 团队协作
-                 : 测试策略
-                 : 部署优化
+    section Production Skills (1 month)
+        Professional Development: Code organization
+                                : Team collaboration
+                                : Testing strategies
+                                : Deployment optimization
 ```
-### 🛠️ 你的游戏开发工具包总结
+
+### 🛠️ 游戏开发工具包总结
 
 完成本课后，你已经掌握了：
-- **动画原理**：基于帧的运动和平滑过渡
-- **事件驱动编程**：键盘输入处理及事件管理
-- **面向对象设计**：继承层次和多态接口
-- **通信模式**：易维护的 pub/sub 架构
-- **游戏循环架构**：实时更新和渲染周期
-- **输入系统**：用户控制映射及默认行为预防
-- **资源管理**：精灵加载和高效渲染技术
+- <strong>动画原理</strong>: 基于帧的移动和平滑过渡
+- <strong>事件驱动编程</strong>: 通过恰当的事件管理处理键盘输入
+- <strong>面向对象设计</strong>: 继承层次结构和多态接口
+- <strong>通信模式</strong>: 发布//订阅架构，让代码更易维护
+- <strong>游戏循环架构</strong>: 实时更新和渲染循环
+- <strong>输入系统</strong>: 通过阻止默认行为来映射用户控制
+- <strong>资源管理</strong>: 精灵图加载和高效渲染技术
 
-### ⚡ **你接下来5分钟能做的事**
-- [ ] 打开浏览器控制台，试试 `addEventListener('keydown', console.log)` 观察键盘事件
-- [ ] 创建一个简单的 div，并用箭头键移动它
-- [ ] 试用 `setInterval` 实现持续移动
-- [ ] 尝试用 `event.preventDefault()` 阻止默认行为
+### ⚡ **接下来 5 分钟内可以做什么**
+- [ ] 打开浏览器控制台并尝试 `addEventListener('keydown', console.log)` 查看键盘事件
+- [ ] 创建一个简单的 div 元素，并使用方向键移动它
+- [ ] 尝试使用 `setInterval` 实现连续移动
+- [ ] 尝试使用 preventDefault() 阻止默认行为 `event.preventDefault()`
 
-### 🎯 **你这一小时能完成的任务**
-- [ ] 完成课后测验，理解事件驱动编程
-- [ ] 构建带完整键盘控制的移动英雄飞船
+### 🎯 <strong>这一小时内可以完成的事</strong>
+- [ ] 完成课后测验并理解事件驱动编程
+- [ ] 构建可通过完整键盘控制移动的英雄飞船
 - [ ] 实现流畅的敌人移动模式
-- [ ] 添加边界，防止游戏对象离开屏幕
-- [ ] 创建基本的游戏对象碰撞检测
+- [ ] 添加边界，防止游戏对象移出屏幕
+- [ ] 在游戏对象之间实现基本的碰撞检测
 
-### 📅 **你的为期一周的动画旅程**
-- [ ] 完成带精细移动和互动的完整太空游戏
-- [ ] 添加高级移动模式，如曲线、加速和物理效果
+### 📅 <strong>为期一周的动画之旅</strong>
+- [ ] 完成完整的太空游戏，并完善移动和交互效果
+- [ ] 添加曲线、加速度和物理效果等高级移动模式
 - [ ] 实现平滑过渡和缓动函数
 - [ ] 创建粒子效果和视觉反馈系统
-- [ ] 优化游戏性能，实现流畅60fps体验
-- [ ] 添加手机触控控制和响应式设计
+- [ ] 优化游戏性能，实现流畅的 60fps 游戏体验
+- [ ] 添加移动端触控操作和响应式设计
 
-### 🌟 **你的为期一个月的交互开发**
-- [ ] 构建带高级动画系统的复杂交互应用
-- [ ] 学习动画库如 GSAP 或自己创建动画引擎
+### 🌟 <strong>为期一个月的交互开发之旅</strong>
+- [ ] 使用高级动画系统构建复杂的交互式应用
+- [ ] 学习 GSAP 等动画库，或创建自己的动画引擎
 - [ ] 参与开源游戏开发和动画项目
 - [ ] 掌握图形密集型应用的性能优化
-- [ ] 创建关于游戏开发和动画的教育内容
+- [ ] 创建有关游戏开发和动画的教育内容
 - [ ] 构建展示高级交互编程技能的作品集
 
-**现实应用场景**：你的游戏动画技能直接应用于：
-- **交互式网页应用**：动态仪表盘与实时界面
-- **数据可视化**：动画图表和互动图形
-- **教育软件**：交互式仿真和学习工具
-- **移动开发**：基于触摸的游戏和手势处理
-- **桌面应用**：带流畅动画的 Electron 应用
-- **网页动画**：CSS 和 JavaScript 动画库
+<strong>实际应用</strong>: 你的游戏动画技能可以直接应用于：
+- **交互式 Web 应用**: 动态仪表板和实时界面
+- <strong>数据可视化</strong>: 动画图表和交互式图形
+- <strong>教育软件</strong>: 交互式模拟和学习工具
+- <strong>移动开发</strong>: 触控游戏和手势处理
+- <strong>桌面应用</strong>: 带有流畅动画的 Electron 应用
+- **Web 动画**: CSS 和 JavaScript 动画库
 
-**获得的专业技能**：
-- **架构设计**可扩展的事件驱动系统
-- **实现**基于数学原理的平滑动画
-- **调试**复杂交互系统，使用浏览器开发者工具
-- **优化**不同设备和浏览器的游戏性能
-- **设计**使用成熟模式的可维护代码结构
+<strong>获得的专业技能</strong>: 现在你可以：
+- <strong>设计架构</strong> 能够随复杂度增长而扩展的事件驱动系统
+- <strong>实现</strong> 基于数学原理的流畅动画
+- <strong>使用浏览器开发者工具调试</strong> 复杂的交互系统
+- <strong>优化</strong> 游戏在不同设备和浏览器上的性能
+- <strong>设计</strong> 基于成熟模式、易于维护的代码结构
 
-**掌握的游戏开发概念**：
-- **帧率管理**：理解 FPS 和时序控制
-- **输入处理**：跨平台键盘和事件系统
-- **对象生命周期**：创建、更新与销毁模式
-- **状态同步**：保持游戏状态在帧间一致
-- **事件架构**：游戏系统间解耦通信
+<strong>已掌握的游戏开发概念</strong>:
+- <strong>帧率管理</strong>: 理解 FPS 和计时控制
+- <strong>输入处理</strong>: 跨平台键盘和事件系统
+- <strong>对象生命周期</strong>: 创建、更新和销毁模式
+- <strong>状态同步</strong>: 确保游戏状态在各帧之间保持一致
+- <strong>事件架构</strong>: 游戏系统之间的解耦通信
 
-**下一步**：你已准备好添加碰撞检测、得分系统、音效，或探索现代游戏框架如 Phaser 或 Three.js！
+<strong>更进一步</strong>: 你已经准备好添加碰撞检测、计分系统、音效，或探索 Phaser、Three.js 等现代游戏框架了!
 
-🌟 **成就解锁**：你已经构建了一个完整的交互游戏系统，采用了专业的架构模式！
+🌟 <strong>成就解锁</strong>: 你已使用专业架构模式构建了完整的交互式游戏系统!
 
-## 任务
+## 作业
 
-[给你的代码添加注释](assignment.md)
+[为代码添加注释](assignment.md)
 
 ---
 
 <!-- CO-OP TRANSLATOR DISCLAIMER START -->
-**免责声明**：  
-本文档采用AI翻译服务[Co-op Translator](https://github.com/Azure/co-op-translator)进行翻译。尽管我们力求准确，但请注意自动翻译可能存在错误或不准确之处。原始语言版本的文档应被视为权威来源。对于关键信息，建议使用专业人工翻译。对于因使用本翻译而产生的任何误解或误释，我们概不负责。
+**免责声明**：
+本文件由 AI 翻译服务 [Co-op Translator](https://github.com/Azure/co-op-translator) 翻译完成。尽管我们力求准确，但请注意，自动翻译可能包含错误或不准确之处。原始语言版文件应视为权威来源。对于重要信息，建议使用专业人工翻译。我们对因使用本翻译而产生的任何误解或误释不承担责任。
 <!-- CO-OP TRANSLATOR DISCLAIMER END -->

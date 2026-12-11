@@ -1,85 +1,87 @@
-# Terrárium Projekt 1. rész: Bevezetés az HTML-be
+# Terráriumprojekt, 1. rész: Bevezetés a HTML-be
 
 ```mermaid
 journey
-    title Az Ön HTML tanulási útja
-    section Alapok
+    title Your HTML Learning Journey
+    section Foundation
       Create HTML file: 3: Student
       Add DOCTYPE: 4: Student
       Structure document: 5: Student
-    section Tartalom
+    section Content
       Add metadata: 4: Student
       Include images: 5: Student
       Organize layout: 5: Student
-    section Szemantika
+    section Semantics
       Use proper tags: 4: Student
       Enhance accessibility: 5: Student
       Build terrarium: 5: Student
 ```
-![Bevezetés az HTML-be](../../../../translated_images/hu/webdev101-html.4389c2067af68e98.webp)
-> Sketchnote készítette [Tomomi Imura](https://twitter.com/girlie_mac)
 
-Az HTML, vagyis a HyperText Markup Language, minden általad valaha látogatott weboldal alapja. Gondolj az HTML-re úgy, mint a weboldalak vázára – ez határozza meg, hogy hová kerül a tartalom, hogyan van szervezve, és mit jelképez minden egyes elem. Míg a CSS később „felöltözteti” az HTML-t színekkel és elrendezéssel, és a JavaScript életre kelti interaktivitással, az HTML biztosítja azt az alapvető szerkezetet, amely minden mást lehetővé tesz.
+![Bevezetés a HTML-be](../../../../translated_images/hu/webdev101-html.4389c2067af68e98.webp)
+> Sketchnote: [Tomomi Imura](https://twitter.com/girlie_mac)
 
-Ebben a leckében elkészíted egy virtuális terrárium felületének HTML szerkezetét. Ez a gyakorlati projekt megtanítja az alapvető HTML fogalmakat, miközben valami vizuálisan vonzó dolgot építesz. Megtanulod, hogyan szervezz tartalmat szemantikus elemek segítségével, hogyan dolgozz képekkel, és hogyan hozd létre az interaktív webalkalmazás alapját.
+A HTML, vagyis a HyperText Markup Language minden általad meglátogatott webhely alapja. Gondolj a HTML-re úgy, mint egy vázra, amely szerkezetet ad a weboldalaknak: meghatározza, hová kerül a tartalom, hogyan rendeződik el, és mit jelentenek az egyes részei. A CSS később színekkel és elrendezésekkel „öltözteti fel” a HTML-t, a JavaScript pedig interaktivitással kelti életre, de a HTML biztosítja azt az alapvető szerkezetet, amely mindezt lehetővé teszi.
 
-A lecke végére rendelkezel majd egy működő HTML oldallal, amely növényképeket jelenít meg rendezett oszlopokban, készen a következő leckében történő stílusozásra. Ne aggódj, ha elsőre egyszerűnek tűnik – pontosan ilyennek kell lennie az HTML-nek, mielőtt a CSS ráteszi a vizuális fényét.
+Ebben a leckében egy virtuális terrárium felületének HTML-szerkezetét fogod létrehozni. Ezzel a gyakorlatias projekttel megtanulod a HTML alapfogalmait, miközben valami látványosat építesz. Megtanulod szemantikus elemekkel rendszerezni a tartalmat, képekkel dolgozni, és megteremteni egy interaktív webalkalmazás alapját.
+
+A lecke végére lesz egy működő HTML-oldalad, amely rendezett oszlopokban jeleníti meg a növények képeit, és készen áll a következő leckében történő stílusozásra. Ne aggódj, ha elsőre egyszerűnek tűnik – a HTML pontosan ezt teszi, mielőtt a CSS csinosítana rajta.
 
 ```mermaid
 mindmap
-  root((HTML Alapok))
+  root((HTML Fundamentals))
     Structure
-      DOCTYPE Deklaráció
-      HTML Elem
-      Fejléc Szakasz
-      Törzs Tartalom
+      DOCTYPE Declaration
+      HTML Element
+      Head Section
+      Body Content
     Elements
-      Címkék & Attribútumok
-      Önállóan lezáró címkék
-      Beágyazott elemek
-      Blokk vs Inline
+      Tags & Attributes
+      Self-closing Tags
+      Nested Elements
+      Block vs Inline
     Content
-      Szöveges elemek
-      Képek
-      Konténerek (div)
-      Listák
+      Text Elements
+      Images
+      Containers (div)
+      Lists
     Semantics
-      Jelentőségteljes címkék
-      Akadálymentesség
-      Képernyőolvasók
-      SEO Előnyök
+      Meaningful Tags
+      Accessibility
+      Screen Readers
+      SEO Benefits
     Best Practices
-      Helyes beágyazás
-      Érvényes jelölés
-      Leíró Alt szöveg
-      Rendezett struktúra
+      Proper Nesting
+      Valid Markup
+      Descriptive Alt Text
+      Organized Structure
 ```
-## Előadás előtti kvíz
 
-[Előadás előtti kvíz](https://ff-quizzes.netlify.app/web/quiz/15)
+## Lecke előtti kvíz
 
-> 📺 **Nézd meg és tanulj**: Nézd meg ezt a hasznos videós összefoglalót
+[Lecke előtti kvíz](https://ff-quizzes.netlify.app/web/quiz/15)
+
+> 📺 **Nézd meg és tanulj**: Nézd meg ezt a hasznos videós áttekintést
 > 
-> [![HTML alapok videó](https://img.youtube.com/vi/1TvxJKBzhyQ/0.jpg)](https://www.youtube.com/watch?v=1TvxJKBzhyQ)
+> [![Videó a HTML alapjairól](https://img.youtube.com/vi/1TvxJKBzhyQ/0.jpg)](https://www.youtube.com/watch?v=1TvxJKBzhyQ)
 
-## A projekt beállítása
+## A projekt előkészítése
 
-Mielőtt belevágnánk az HTML kódba, állítsuk be a megfelelő munkakörnyezetet a terrárium projektedhez. Egy rendezett fájlszerkezet létrehozása már az elejétől fogva egy fontos szokás, amely jól fog szolgálni a webfejlesztési utadon.
+Mielőtt belevágnánk a HTML-kódba, készítsünk megfelelő munkakörnyezetet a terráriumprojektedhez. A rendezett fájlstruktúra kialakítása már a kezdetektől fontos szokás, amely jól fog szolgálni a webfejlesztői utad során.
 
-### Feladat: Készítsd el a projekt szerkezetét
+### Feladat: Hozd létre a projektstruktúrát
 
-Létrehozol egy külön mappát a terrárium projekthez, és hozzáadod az első HTML fájlodat. Két megközelítést használhatsz:
+Hozz létre egy külön mappát a terráriumprojektednek, és add hozzá az első HTML-fájlodat. Kétféleképpen is megteheted:
 
 **1. lehetőség: Visual Studio Code használata**
 1. Nyisd meg a Visual Studio Code-ot
-2. Kattints a „Fájl” → „Mappa megnyitása” vagy használd a `Ctrl+K, Ctrl+O` (Windows/Linux) vagy `Cmd+K, Cmd+O` (Mac) billentyűkombinációt
-3. Hozz létre egy új mappát `terrarium` néven, és válaszd ki
-4. Az Explorer panelen kattints az „Új fájl” ikonra
-5. Nevezd el a fájlt `index.html`-nek
+2. Kattints a „File” → „Open Folder” lehetőségre, vagy használd a következőt: `Ctrl+K, Ctrl+O` (Windows/Linux) vagy `Cmd+K, Cmd+O` (Mac)
+3. Hozz létre egy új mappát a következő néven: `terrarium` és válaszd ki
+4. Az Explorer panelen kattints az „New File” ikonra
+5. Nevezd el a fájlodat `index.html`
 
-![VS Code Explorer új fájl létrehozása](../../../../translated_images/hu/vs-code-index.e2986cf919471eb9.webp)
+![A VS Code Explorer ablaka az új fájl létrehozásával](../../../../translated_images/hu/vs-code-index.e2986cf919471eb9.webp)
 
-**2. lehetőség: Parancssoros parancsok használata**
+**2. lehetőség: Terminálparancsok használata**
 ```bash
 mkdir terrarium
 cd terrarium
@@ -87,73 +89,76 @@ touch index.html
 code index.html
 ```
 
-**Ezek a parancsok a következőket végzik el:**
-- **Létrehoz** egy új könyvtárat `terrarium` néven a projekthez
-- **Belép** a terrarium könyvtárba
+**A parancsok a következőket hajtják végre:**
+- **Létrehoz** egy új, ilyen nevű könyvtárat `terrarium` a projektedhez
+- **Belép** a terrárium könyvtárába 
 - **Létrehoz** egy üres `index.html` fájlt
 - **Megnyitja** a fájlt szerkesztésre a Visual Studio Code-ban
 
-> 💡 **Pro tipp**: Az `index.html` fájlnév különleges a webfejlesztésben. Amikor valaki meglátogat egy weboldalt, a böngészők automatikusan keresik az `index.html` fájlt, mint az alapértelmezett megjelenítendő oldalt. Ez azt jelenti, hogy egy olyan URL, mint `https://mysite.com/projects/`, automatikusan az `index.html` fájlt szolgálja ki a `projects` mappából anélkül, hogy a fájlnevet meg kellene adni az URL-ben.
+> Windows rendszeren a `touch` nem érhető el a PowerShellben vagy a Parancssorban. Használd helyette ezt: `New-Item index.html` a PowerShellben, vagy ezt: `type nul > index.html` a Parancssorban.
 
-## Az HTML dokumentum szerkezetének megértése
+> 💡 **Pro tipp**: A fájlnév `index.html` különleges szerepet tölt be a webfejlesztésben. Amikor valaki meglátogat egy webhelyet, a böngészők automatikusan ezt keresik alapértelmezett oldalként. `index.html` Ez azt jelenti, hogy egy ilyen URL `https://mysite.com/projects/` automatikusan a `index.html` fájlt szolgálja ki a `projects` mappából, így nem kell megadni a fájlnevet az URL-ben.
 
-Minden HTML dokumentum egy meghatározott szerkezetet követ, amelyet a böngészőknek érteniük kell a helyes megjelenítés érdekében. Gondolj erre a szerkezetre úgy, mint egy hivatalos levélre – vannak előírt elemek meghatározott sorrendben, amelyek segítik a címzettet (jelen esetben a böngészőt) a tartalom helyes feldolgozásában.
+## A HTML-dokumentum szerkezetének megértése
+
+Minden HTML-dokumentum meghatározott szerkezetet követ, amelyet a böngészőknek ismerniük kell ahhoz, hogy helyesen jelenítsék meg. Gondolj erre úgy, mint egy hivatalos levélre: meghatározott sorrendben tartalmaz bizonyos kötelező elemeket, amelyek segítenek a címzettnek (jelen esetben a böngészőnek) megfelelően feldolgozni a tartalmat.
 
 ```mermaid
 flowchart TD
     A["<!DOCTYPE html>"] --> B["<html>"]
     B --> C["<head>"]
     C --> D["<title>"]
-    C --> E["<meta karakterkészlet>"]
-    C --> F["<meta nézetablak>"]
+    C --> E["<meta charset>"]
+    C --> F["<meta viewport>"]
     B --> G["<body>"]
-    G --> H["<h1> Főcím"]
-    G --> I["<div> Konténerek"]
-    G --> J["<img> Képek"]
+    G --> H["<h1> Heading"]
+    G --> I["<div> Containers"]
+    G --> J["<img> Images"]
     
     style A fill:#e1f5fe
     style B fill:#f3e5f5
     style C fill:#fff3e0
     style G fill:#e8f5e8
 ```
-Kezdjük az alapvető alapokkal, amelyek minden HTML dokumentumnak szükségesek.
+
+Kezdjük azzal, hogy hozzáadjuk minden HTML-dokumentum nélkülözhetetlen alapjait.
 
 ### A DOCTYPE deklaráció és a gyökérelem
 
-Egy HTML fájl első két sora a dokumentum „bevezetője” a böngésző számára:
+Bármely HTML-fájl első két sora a dokumentum „bemutatkozásaként” szolgál a böngésző számára:
 
 ```html
 <!DOCTYPE html>
 <html></html>
 ```
 
-**Mit is csinál ez a kód?**
-- **Deklarálja** a dokumentum típusát HTML5-ként a `<!DOCTYPE html>` használatával
-- **Létrehozza** a gyökér `<html>` elemet, amely tartalmazza az összes oldaltartalmat
-- **Megteremti** a modern webes sztenderdeket a helyes böngészői megjelenítéshez
-- **Biztosítja** a konzisztens megjelenést különböző böngészőkben és eszközökön
+**A kód működésének megértése:**
+- **Deklarálja** a dokumentum típusát HTML5-ként, a következő használatával: `<!DOCTYPE html>`
+- **Létrehozza** a gyökér `<html>` elemet, amely az oldal összes tartalmát tartalmazza
+- **Biztosítja** a megfelelő böngészőmegjelenítéshez szükséges modern webes szabványok alkalmazását
+- **Gondoskodik** a következetes megjelenítésről a különböző böngészőkön és eszközökön
 
-> 💡 **VS Code tipp**: Ha az egérrel fölé viszed az egymelyik HTML címkének a VS Code-ban, akkor hasznos információkat láthatsz az MDN Web Docs-ból, köztük használati példákat és böngésző kompatibilitási adatokat.
+> 💡 **VS Code-tipp**: Mutass rá bármelyik HTML-címkére a VS Code-ban, és hasznos információkat láthatsz az MDN Web Docsból, például használati példákat és a böngészőkkel való kompatibilitást.
 
-> 📚 **Tudj meg többet**: A DOCTYPE deklaráció megakadályozza, hogy a böngészők „quirks mode”-ba lépjenek, amelyet nagyon régi weboldalak támogatására használtak. A modern webfejlesztés az egyszerű `<!DOCTYPE html>` deklarációt használja az [szabványkövető megjelenítés](https://developer.mozilla.org/docs/Web/HTML/Quirks_Mode_and_Standards_Mode) biztosítására.
+> 📚 **További információ**: A DOCTYPE deklaráció megakadályozza, hogy a böngészők „quirks módba” lépjenek, amelyet a nagyon régi webhelyek támogatására használtak. A modern webfejlesztés az egyszerű `<!DOCTYPE html>` deklarációt használja, hogy biztosítsa a [szabványoknak megfelelő megjelenítést](https://developer.mozilla.org/docs/Web/HTML/Quirks_Mode_and_Standards_Mode).
 
 ### 🔄 **Pedagógiai ellenőrzőpont**
-**Állj meg és gondold át**: Mielőtt folytatnád, győződj meg róla, hogy érted:
-- ✅ Miért van szükség minden HTML dokumentumban a DOCTYPE deklarációra
+**Állj meg, és gondold át**: Folytatás előtt győződj meg róla, hogy érted:
+- ✅ Miért van szüksége minden HTML-dokumentumnak DOCTYPE deklarációra
 - ✅ Mit tartalmaz a `<html>` gyökérelem
-- ✅ Hogyan segíti ez a szerkezet a böngészők helyes oldaltervezését
+- ✅ Hogyan segíti ez a szerkezet a böngészőket az oldalak helyes megjelenítésében
 
-**Gyors önellenőrzés**: Tudnád saját szavaiddal elmagyarázni, mit jelent a „szabványkövető megjelenítés”?
+**Gyors önellenőrzés**: El tudod magyarázni a saját szavaiddal, mit jelent a „szabványoknak megfelelő megjelenítés”?
 
-## Alapvető dokumentum metaadatok hozzáadása
+## Alapvető dokumentum-metaadatok hozzáadása
 
-Egy HTML dokumentum `<head>` része tartalmazza azokat a fontos információkat, amelyekre a böngészőknek és keresőmotoroknak szükségük van, de amelyeket a látogatók nem látnak közvetlenül az oldalon. Gondolj rá úgy, mint a „kulisszák mögötti” információra, amely segíti az oldalad helyes működését és megjelenését különféle eszközökön és platformokon.
+A HTML-dokumentum `<head>` szakasza olyan fontos információkat tartalmaz, amelyekre a böngészőknek és a keresőmotoroknak szükségük van, a látogatók viszont közvetlenül nem látják az oldalon. Gondolj rá úgy, mint a weboldal „kulisszák mögötti” adataira, amelyek segítik a megfelelő működést és a különböző eszközökön, illetve platformokon való helyes megjelenést.
 
-Ez a metaadat megmondja a böngészőknek, hogyan jelenítsék meg az oldalt, milyen karakterkódolást használjanak, és hogyan kezeljék a különböző képernyőméreteket – ezek mind elengedhetetlenek a professzionális, elérhető weboldalak létrehozásához.
+Ezek a metaadatok tájékoztatják a böngészőket arról, hogyan jelenítsék meg az oldalt, milyen karakterkódolást használjanak, és hogyan kezeljék a különböző képernyőméreteket – mindez elengedhetetlen a professzionális és akadálymentes weboldalak létrehozásához.
 
-### Feladat: Add hozzá a dokumentum fejlécét
+### Feladat: Add hozzá a dokumentum fejlécrészét
 
-Helyezd be ezt a `<head>` részt az `<html>` nyitó és záró címkék közé:
+Illeszd be ezt a `<head>` szakaszt a nyitó és a záró `<html>` címke közé:
 
 ```html
 <head>
@@ -164,28 +169,28 @@ Helyezd be ezt a `<head>` részt az `<html>` nyitó és záró címkék közé:
 </head>
 ```
 
-**Mit csinálnak ezek az elemek?**
-- **Beállítja** az oldal címét, amely a böngészőfülekben és keresési találatokban megjelenik
-- **Megadja** az UTF-8 karakterkódolást a szövegek helyes megjelenítéséhez világszerte
-- **Biztosítja** a kompatibilitást a modern Internet Explorer verziókkal
-- **Konfigurálja** a reszponzív dizájnt úgy, hogy a nézetablak illeszkedjen az eszköz szélességéhez
+**Az egyes elemek feladatának részletes bemutatása:**
+- **Beállítja** az oldal címét, amely a böngészőlapokon és a keresési találatok között jelenik meg
+- **Megadja** az UTF-8 karakterkódolást a szöveg világos megjelenítéséhez
+- **Biztosítja** a kompatibilitást az Internet Explorer modern verzióival
+- **Beállítja** a reszponzív elrendezést úgy, hogy a nézetablak szélessége igazodjon az eszköz szélességéhez
 - **Szabályozza** a kezdeti nagyítási szintet, hogy a tartalom természetes méretben jelenjen meg
 
-> 🤔 **Gondolkodj el rajta**: Mi történne, ha ezt a viewport meta taget állítanád be: `<meta name="viewport" content="width=600">`? Ez arra kényszerítené az oldalt, hogy mindig 600 pixeles szélességű legyen, ami megtöri a reszponzív tervezést! Tudj meg többet a [helyes viewport beállításról](https://developer.mozilla.org/docs/Web/HTML/Viewport_meta_tag).
+> 🤔 **Gondold át**: Mi történne, ha így állítanál be egy viewport metacímkét: `<meta name="viewport" content="width=600">`? Ezzel az oldal mindig 600 képpont szélességű lenne, ami tönkretenné a reszponzív elrendezést! Tudj meg többet a [megfelelő viewport-beállításról](https://developer.mozilla.org/docs/Web/HTML/Viewport_meta_tag).
 
 ## A dokumentum törzsének felépítése
 
-A `<body>` elem tartalmaz minden látható tartalmat az oldalon – mindent, amit a felhasználók meglátnak és amellyel interakcióba lépnek. Míg a `<head>` rész utasításokat adott a böngészőnek, a `<body>` rész tartalmazza a tényleges tartalmat: szövegeket, képeket, gombokat és egyéb elemeket, amelyek létrehozzák a felhasználói felületet.
+A HTML-dokumentum `<body>` eleme tartalmazza a weboldal összes látható tartalmát – mindent, amit a felhasználók látnak és amivel kapcsolatba léphetnek. Míg a `<head>` szakasz utasításokat adott a böngészőnek, a `<body>` szakasz a tényleges tartalmat tartalmazza: szövegeket, képeket, gombokat és más, a felhasználói felületet alkotó elemeket.
 
-Adjunk hozzá a törzs szerkezetét, és értsük meg, hogyan működnek az HTML címkék együtt a jelentésteli tartalmak létrehozásához.
+Adjuk hozzá a törzs szerkezetét, és nézzük meg, hogyan működnek együtt a HTML-címkék a jelentéssel bíró tartalom létrehozásában.
 
-### Az HTML címke szerkezet megértése
+### A HTML-címkék felépítésének megértése
 
-Az HTML párosított címkéket használ az elemek meghatározásához. A legtöbb címke egy nyitó címkéből áll, pl. `<p>`, és egy záró címkéből, pl. `</p>`, közrefogva a tartalmat: `<p>Hello, világ!</p>`. Ez egy bekezdés elemet hoz létre a "Hello, világ!" szöveggel.
+A HTML páros címkékkel határozza meg az elemeket. A legtöbb címkének van egy nyitó címkéje, például `<p>` és egy záró címkéje, például `</p>`, köztük pedig a tartalom: `<p>Hello, world!</p>`. Így jön létre egy bekezdéselem, amely a „Hello, world” szöveget tartalmazza!".
 
-### Feladat: Add hozzá a törzs elemet
+### Feladat: Add hozzá a body elemet
 
-Frissítsd az HTML fájlodat úgy, hogy tartalmazza a `<body>` elemet:
+Frissítsd a HTML-fájlt, és add hozzá a `<body>` elemet:
 
 ```html
 <!DOCTYPE html>
@@ -200,132 +205,132 @@ Frissítsd az HTML fájlodat úgy, hogy tartalmazza a `<body>` elemet:
 </html>
 ```
 
-**Ez a teljes szerkezet a következőt biztosítja:**
-- **Létrehozza** az alapvető HTML5 dokumentum keretet
-- **Tartalmazza** a szükséges metaadatokat a helyes böngészői megjelenítéshez
-- **Létrehoz** egy üres törzset, készen a látható tartalomhoz
-- **Követi** a modern webfejlesztési jó gyakorlatokat
+**Ez a teljes szerkezet a következőket biztosítja:**
+- **Létrehozza** az alapvető HTML5-dokumentumvázat
+- **Tartalmazza** a megfelelő böngészőmegjelenítéshez szükséges metaadatokat
+- **Létrehoz** egy üres törzset, amely készen áll a látható tartalom befogadására
+- **Követi** a modern webfejlesztés bevált gyakorlatait
 
-Most készen állsz hozzáadni a terrárium látható elemeit. `<div>` elemeket fogunk konténerekként használni a tartalom különböző részeinek szervezéséhez, és `<img>` elemeket a növényképek megjelenítéséhez.
+Most már készen állsz arra, hogy hozzáadd a terrárium látható elemeit. A `<div>` elemeket a tartalom különböző részeinek rendszerezésére szolgáló tárolóként, a `<img>` elemeket pedig a növények képeinek megjelenítésére használjuk.
 
-### Képek és elrendezési konténerek használata
+### Képek és elrendezéstárolók használata
 
-A képek speciálisak az HTML-ben, mert „önzáró” címkéket használnak. Ellentétben például a `<p></p>`, amelyek körülveszik a tartalmat, az `<img>` címke az összes szükséges információt magában hordozza a címkében attribútumok segítségével, mint például a `src` a kép fájlútvonalához és az `alt` az akadálymentesség miatt.
+A képek különlegesek a HTML-ben, mert „önlezáró” címkéket használnak. Az olyan elemekkel ellentétben, mint a `<p></p>` , amelyek körbeveszik a tartalmat, a `<img>` címke minden szükséges információt magában foglal, a címkén belüli attribútumok, például a fájl elérési útját megadó `src` és az akadálymentességet biztosító `alt` segítségével.
 
-Mielőtt képeket adnál a HTML-hez, megfelelően kell szervezned a projekt fájlokat azáltal, hogy létrehozol egy képek mappát és belehelyezed a növény grafikai fájlokat.
+Mielőtt képeket adnál a HTML-kódhoz, megfelelően rendszerezned kell a projektfájlokat: hozz létre egy images mappát, és tedd bele a növények grafikáit.
 
-**Elsőként állítsd be a képeket:**
-1. Hozz létre egy `images` nevű mappát a terrárium projekt mappájában
-2. Töltsd le a növény képeket a [megoldás mappából](../../../../3-terrarium/solution/images) (összesen 14 növénykép)
-3. Másolj át minden növényképet az új `images` mappádba
+**Először készítsd elő a képeket:**
+1. Hozz létre egy ilyen nevű mappát: `images` a terrárium projektmappáján belül
+2. Töltsd le a növények képeit a [megoldásokat tartalmazó mappából](../../../../3-terrarium/solution/images) (Összesen 14 növénykép)
+3. Másold az összes növényképet az új `images` mappádba
 
-### Feladat: Hozd létre a növény megjelenítő elrendezést
+### Feladat: Hozd létre a növények megjelenítési elrendezését
 
-Most add hozzá a növény képeket, rendszerezve két oszlopba a `<body></body>` címkék között:
+Most add hozzá a növények képeit két oszlopban, a következők közé: `<body></body>` címkék:
 
 ```html
 <div id="page">
 	<div id="left-container" class="container">
 		<div class="plant-holder">
-			<img class="plant" alt="plant" id="plant1" src="../../../../translated_images/hu/plant1.d87946a2ca70cc43.png" />
+			<img class="plant" alt="plant" id="plant1" src="./images/plant1.png" />
 		</div>
 		<div class="plant-holder">
-			<img class="plant" alt="plant" id="plant2" src="../../../../translated_images/hu/plant2.8daa1606c9c1ad89.png" />
+			<img class="plant" alt="plant" id="plant2" src="./images/plant2.png" />
 		</div>
 		<div class="plant-holder">
-			<img class="plant" alt="plant" id="plant3" src="../../../../translated_images/hu/plant3.8b0d484381a2a2a7.png" />
+			<img class="plant" alt="plant" id="plant3" src="./images/plant3.png" />
 		</div>
 		<div class="plant-holder">
-			<img class="plant" alt="plant" id="plant4" src="../../../../translated_images/hu/plant4.656e16ae1df37be2.png" />
+			<img class="plant" alt="plant" id="plant4" src="./images/plant4.png" />
 		</div>
 		<div class="plant-holder">
-			<img class="plant" alt="plant" id="plant5" src="../../../../translated_images/hu/plant5.2b41b9355f11ebcc.png" />
+			<img class="plant" alt="plant" id="plant5" src="./images/plant5.png" />
 		</div>
 		<div class="plant-holder">
-			<img class="plant" alt="plant" id="plant6" src="../../../../translated_images/hu/plant6.3d1827d03b656994.png" />
+			<img class="plant" alt="plant" id="plant6" src="./images/plant6.png" />
 		</div>
 		<div class="plant-holder">
-			<img class="plant" alt="plant" id="plant7" src="../../../../translated_images/hu/plant7.8152c302ac97f621.png" />
+			<img class="plant" alt="plant" id="plant7" src="./images/plant7.png" />
 		</div>
 	</div>
 	<div id="right-container" class="container">
 		<div class="plant-holder">
-			<img class="plant" alt="plant" id="plant8" src="../../../../translated_images/hu/plant8.38d6428174ffa850.png" />
+			<img class="plant" alt="plant" id="plant8" src="./images/plant8.png" />
 		</div>
 		<div class="plant-holder">
-			<img class="plant" alt="plant" id="plant9" src="../../../../translated_images/hu/plant9.f0e38d3327c37fc2.png" />
+			<img class="plant" alt="plant" id="plant9" src="./images/plant9.png" />
 		</div>
 		<div class="plant-holder">
-			<img class="plant" alt="plant" id="plant10" src="../../../../translated_images/hu/plant10.b159d6d6e985595f.png" />
+			<img class="plant" alt="plant" id="plant10" src="./images/plant10.png" />
 		</div>
 		<div class="plant-holder">
-			<img class="plant" alt="plant" id="plant11" src="../../../../translated_images/hu/plant11.2a03a1c2ec8ea84e.png" />
+			<img class="plant" alt="plant" id="plant11" src="./images/plant11.png" />
 		</div>
 		<div class="plant-holder">
-			<img class="plant" alt="plant" id="plant12" src="../../../../translated_images/hu/plant12.60e9b53e538fbaf3.png" />
+			<img class="plant" alt="plant" id="plant12" src="./images/plant12.png" />
 		</div>
 		<div class="plant-holder">
-			<img class="plant" alt="plant" id="plant13" src="../../../../translated_images/hu/plant13.07a51543c820bcf5.png" />
+			<img class="plant" alt="plant" id="plant13" src="./images/plant13.png" />
 		</div>
 		<div class="plant-holder">
-			<img class="plant" alt="plant" id="plant14" src="../../../../translated_images/hu/plant14.6e486371ba7d36ba.png" />
+			<img class="plant" alt="plant" id="plant14" src="./images/plant14.png" />
 		</div>
 	</div>
 </div>
 ```
 
-**Lépésenként ez történik a kódban:**
-- **Létrehoz** egy fő oldal konténert `id="page"` az összes tartalom tárolására
-- **Létrehoz** két oszlop konténert: `left-container` és `right-container`
-- **Szervez** 7 növényt a bal oldali oszlopba és 7 növényt a jobb oldali oszlopba
-- **Befoglal** minden egyes növény képet egy `plant-holder` divbe az egyedi pozícionáláshoz
-- **Alkalmaz** egységes osztályneveket a CSS stilizáláshoz a következő leckében
-- **Hozzárendel** egyedi azonosítókat minden növény képhez a JavaScript interakciókhoz később
-- **Tartalmaz** helyes fájlútvonalakat, amelyek a képek mappára mutatnak
+**Lépésről lépésre: ezt csinálja a kód:**
+- **Létrehoz** egy főoldali tárolót, amelynek `id="page"` attribútuma az összes tartalmat befogadja
+- **Létrehoz** két oszloptárolót: `left-container` és `right-container`
+- **Elrendezi** a 7 növényt a bal oldali, a másik 7-et pedig a jobb oldali oszlopban
+- **Körbeveszi** az egyes növényképeket egy `plant-holder` elemmel az egyenkénti pozicionáláshoz
+- **Alkalmaz** egységes osztályneveket, amelyeket a következő leckében CSS-stílusozásra használunk
+- **Egyedi azonosítókat rendel** az egyes növényképekhez, hogy később JavaScriptből lehessen velük műveleteket végezni
+- **Tartalmaz** az images mappára mutató helyes fájlelérési utakat
 
-> 🤔 **Gondold át**: Észrevetted, hogy minden képnek jelenleg ugyanaz az alt szövege: „plant”? Ez nem ideális az akadálymentesség szempontjából. A képernyőolvasó használók négyszer hallanák a „plant” szót anélkül, hogy tudnák, melyik konkrét növényt mutatja az adott kép. Tudsz jobb, leíróbb alt szöveget kitalálni minden képhez?
+> 🤔 **Gondold át**: Figyeld meg, hogy jelenleg minden képhez ugyanaz az alt szöveg tartozik: „plant”. Ez nem ideális az akadálymentesség szempontjából. A képernyőolvasót használók 14-szer hallanák a „plant” szót anélkül, hogy megtudnák, pontosan melyik növényt ábrázolja az adott kép. Tudsz jobb, leíróbb alt szöveget kitalálni az egyes képekhez?
 
-> 📝 **HTML elem típusok**: A `<div>` elemek „blokkszintűek” és teljes szélességet foglalnak el, míg a `<span>` elemek „inline” jellegűek és csak a szükséges szélességet foglalják el. Mit gondolsz, mi történne, ha az összes `<div>` címkét `<span>`-re változtatnád?
+> 📝 **HTML-elemtípusok**: `<div>` elemek „blokk szintűek”, és a teljes szélességet elfoglalják, míg az `<span>` elemek „soron belüliek”, és csak a szükséges szélességet veszik igénybe. Szerinted mi történne, ha az összes ilyen `<div>` címkét erre cserélnéd: `<span>` címkék?
 
 ### 🔄 **Pedagógiai ellenőrzőpont**
-**Szerkezet megértése**: Szánj egy pillanatot az HTML szerkezet átnézésére:
-- ✅ Fel tudod ismerni a fő konténereket az elrendezésedben?
-- ✅ Megérted, miért kap minden kép egyedi azonosítót?
-- ✅ Hogyan írnád le a `plant-holder` div-ek szerepét?
+**A szerkezet megértése**: Szánj egy percet a HTML-szerkezeted áttekintésére:
+- ✅ Fel tudod ismerni az elrendezés fő tárolóelemeit?
+- ✅ Érted, miért van minden képnek egyedi azonosítója?
+- ✅ Hogyan írnád le a `plant-holder` elemek szerepét?
 
-**Vizuális ellenőrzés**: Nyisd meg az HTML fájlt egy böngészőben. Látnod kell:
-- Egy egyszerű listát a növényképekből
-- A képeket két oszlopba rendezve
-- Egyszerű, stílus nélküli elrendezést
+**Szemrevételezés**: Nyisd meg a HTML-fájlt egy böngészőben. A következőket kell látnod:
+- A növényképek egyszerű listáját
+- Két oszlopba rendezett képeket
+- Egyszerű, stílusozatlan elrendezést
 
-**Ne feledd**: Ez a letisztult megjelenés pontosan olyan, amilyennek az HTML-nek lennie kell, mielőtt a CSS hozzáteszi a stílust!
+**Ne feledd**: Ez az egyszerű megjelenés pontosan olyan, amilyennek a HTML-nek a CSS-stílusozás előtt lennie kell!
 
-Ezzel a jelöléssel megjelennek majd a növények, bár még nem lesznek csinosak – erre való a következő leckében a CSS! Egyelőre egy stabil HTML alapot kaptál, amely megfelelően szervezi a tartalmaidat és követi az akadálymentességi jó gyakorlatokat.
+A jelölőnyelv hozzáadása után a növények megjelennek a képernyőn, bár még nem lesznek csinosak – erre szolgál a következő leckében a CSS! Egyelőre szilárd HTML-alapot teremtettél, amely megfelelően rendszerezi a tartalmat, és követi az akadálymentesség bevált gyakorlatait.
 
 ## Szemantikus HTML használata az akadálymentességért
 
-A szemantikus HTML azt jelenti, hogy az elemeket jelentésük és céljuk szerint választjuk, nem pusztán a megjelenésük alapján. Ha szemantikus jelölést használsz, akkor a weboldalad szerkezetét és jelentését kommunikálod a böngészők, keresőmotorok és segítő technológiák, például képernyőolvasók felé.
+Szemantikus HTML esetén a HTML-elemeket a jelentésük és a rendeltetésük alapján választjuk ki, nem csupán a megjelenésük szerint. Ha szemantikus jelölést használsz, a tartalmad szerkezetét és jelentését közvetíted a böngészők, a keresőmotorok és a kisegítő technológiák, például a képernyőolvasók felé.
 
 ```mermaid
 flowchart TD
-    A[Tartalomhoz hozzá kell adni valamit?] --> B{Milyen típusút?}
-    B -->|Főcím| C["<h1>"]
-    B -->|Alcím| D["<h2>, <h3>, stb."]
-    B -->|Bekezdés| E["<p>"]
-    B -->|Lista| F["<ul>, <ol>"]
-    B -->|Navigáció| G["<nav>"]
-    B -->|Cikk| H["<article>"]
-    B -->|Szakasz| I["<section>"]
-    B -->|Általános tároló| J["<div>"]
+    A[Need to add content?] --> B{What type?}
+    B -->|Main heading| C["<h1>"]
+    B -->|Subheading| D["<h2>, <h3>, etc."]
+    B -->|Paragraph| E["<p>"]
+    B -->|List| F["<ul>, <ol>"]
+    B -->|Navigation| G["<nav>"]
+    B -->|Article| H["<article>"]
+    B -->|Section| I["<section>"]
+    B -->|Generic container| J["<div>"]
     
-    C --> K[Képernyőolvasók főcímként jelölik]
-    D --> L[Helyes címsor-hierarchiát hoz létre]
-    E --> M[Megfelelő szövegközöket biztosít]
-    F --> N[Listanavigációs gyorsbillentyűket engedélyez]
-    G --> O[Navigációs tájékozódási pontokat azonosít]
-    H --> P[Önálló tartalmat jelöl]
-    I --> Q[Kapcsolódó tartalmak csoportosítása]
-    J --> R[Csak akkor használja, ha nincs megfelelősémantikai címke]
+    C --> K[Screen readers announce as main title]
+    D --> L[Creates proper heading hierarchy]
+    E --> M[Provides proper text spacing]
+    F --> N[Enables list navigation shortcuts]
+    G --> O[Identifies navigation landmarks]
+    H --> P[Marks standalone content]
+    I --> Q[Groups related content]
+    J --> R[Use only when no semantic tag fits]
     
     style C fill:#4caf50
     style D fill:#4caf50
@@ -336,43 +341,44 @@ flowchart TD
     style I fill:#2196f3
     style J fill:#ff9800
 ```
-Ez a megközelítés webhelyeidet hozzáférhetőbbé teszi mozgáskorlátozott felhasználók számára, és segíti a keresőmotorokat a tartalom jobb megértésében. Ez a modern webfejlesztés alapelve, amely jobb élményeket teremt mindenkinek.
 
-### Semantikus oldal cím hozzáadása
+Ez a megközelítés akadálymentesebbé teszi a webhelyeidet a fogyatékossággal élő felhasználók számára, és segít a keresőmotoroknak jobban megérteni a tartalmadat. A modern webfejlesztés alapelve, amely mindenki számára jobb élményt nyújt.
 
-Adjunk hozzá egy megfelelő címet a terrárium oldaladhoz. Illeszd be ezt a sort közvetlenül a `<body>` nyitó címke után:
+### Szemantikus oldal címének hozzáadása
+
+Adjunk megfelelő címsort a terráriumoldalhoz. Illeszd be ezt a sort közvetlenül a nyitó `<body>` címke után:
 
 ```html
 <h1>My Terrarium</h1>
 ```
 
-**Miért fontos a szemantikus jelölés:**
-- **Segíti** a képernyőolvasókat az oldal szerkezetének navigálásában és megértésében
-- **Javítja** a keresőoptimalizálást (SEO) a tartalmi hierarchia tisztázásával
-- **Fokozza** az akadálymentességet látássérült vagy kognitív különbségekkel élő felhasználók számára
-- **Jobb felhasználói élményt teremt** minden eszközön és platformon
-- **Követi** a webes szabványokat és a szakmai fejlesztési legjobb gyakorlatokat
+**Miért fontos a szemantikus jelölés?:**
+- **Segít** a képernyőolvasóknak az oldal szerkezetének megértésében és az azon való tájékozódásban
+- **Javítja** a keresőoptimalizálást ((SEO)) a tartalom hierarchiájának egyértelművé tételével
+- **Növeli** a látássérült vagy kognitív eltéréssel élő felhasználók akadálymentes hozzáférését
+- **Jobb felhasználói élményt** teremt minden eszközön és platformon
+- **Követi** a webes szabványokat és a professzionális fejlesztés bevált gyakorlatait
 
-**Példák szemantikus és nem szemantikus választásokra:**
+**Példák szemantikus és nem szemantikus megoldásokra:**
 
-| Cél | ✅ Szemantikus választás | ❌ Nem szemantikus választás |
+| Rendeltetés | ✅ Szemantikus megoldás | ❌ Nem szemantikus megoldás |
 |---------|-------------------|------------------------|
-| Főcím | `<h1>Title</h1>` | `<div class="big-text">Title</div>` |
+| Fő címsor | `<h1>Title</h1>` | `<div class="big-text">Title</div>` |
 | Navigáció | `<nav><ul><li></li></ul></nav>` | `<div class="menu"><div></div></div>` |
 | Gomb | `<button>Click me</button>` | `<span onclick="...">Click me</span>` |
 | Cikk tartalma | `<article><p></p></article>` | `<div class="content"><div></div></div>` |
 
-> 🎥 **Lásd működés közben**: Nézd meg, hogyan navigálnak a képernyőolvasók a weboldalakon [itt](https://www.youtube.com/watch?v=OUDV1gqs9GA), hogy megértsd, miért kulcsfontosságú a szemantikus jelölés az akadálymentességhez. Figyeld meg, hogyan segít a megfelelő HTML szerkezet a felhasználóknak a hatékony navigációban.
+> 🎥 **Nézd meg működés közben**: Nézd meg, [hogyan használják a képernyőolvasók a weboldalakat](https://www.youtube.com/watch?v=OUDV1gqs9GA) hogy megértsd, miért kulcsfontosságú a szemantikus jelölés az akadálymentesség szempontjából. Figyeld meg, hogyan segíti a megfelelő HTML-szerkezet a hatékony tájékozódást.
 
-## A terrárium konténer létrehozása
+## A terrárium tárolójának létrehozása
 
-Most adjuk hozzá a terrárium HTML szerkezetét – az üvegburát, ahová a növények majd elhelyezésre kerülnek. Ez a szakasz egy fontos fogalmat mutat be: az HTML biztosítja a szerkezetet, de CSS stílus nélkül ezek az elemek még nem lesznek láthatóak.
+Most adjuk hozzá magának a terráriumnak a HTML-szerkezetét – azt az üvegtárolót, amelybe később a növények kerülnek. Ez a rész egy fontos fogalmat mutat be: a HTML szerkezetet ad, de CSS-stílusozás nélkül ezek az elemek még nem lesznek láthatók.
 
-A terrárium jelölés leíró osztályneveket használ, amelyek a következő leckében intuitív és könnyen karbantartható CSS stílusokat tesznek lehetővé.
+A terrárium jelölése leíró osztályneveket használ, amelyek a következő leckében egyszerűvé és karbantarthatóvá teszik a CSS-stílusozást.
 
 ### Feladat: Add hozzá a terrárium szerkezetét
 
-Illeszd be ezt a jelölést az utolsó `</div>` címke elé (az oldal konténer záró címkéje előtt):
+Illeszd be ezt a jelölést az utolsó `</div>` címke fölé (az oldaltároló záró címkéje elé):
 
 ```html
 <div id="terrarium">
@@ -386,200 +392,204 @@ Illeszd be ezt a jelölést az utolsó `</div>` címke elé (az oldal konténer 
 </div>
 ```
 
-**A terrárium szerkezetét érthetően:**
-- **Létrehoz** egy fő terrárium konténert egyedi azonosítóval a stílusozáshoz
-- **Meghatározza** a különálló elemeket minden vizuális komponenshez (felső rész, falak, föld, alsó rész)
-- **Tartalmaz** beágyazott elemeket az üveg tükröződési hatásaihoz (fényes elemek)
-- **Használ** leíró osztályneveket, amelyek egyértelműen jelzik az egyes elemek célját
-- **Előkészíti** a szerkezetet a CSS stílushoz, ami megteremti az üveg terrárium megjelenését
+**Ennek a terráriumstruktúrának a megértése:**
+- **Létrehoz** egy fő terráriumtárolót egy egyedi azonosítóval a stílusozáshoz
+- **Meghatároz** különálló elemeket minden vizuális összetevőhöz (tető, falak, föld, alj)
+- **Tartalmaz** beágyazott elemeket az üveg tükröződési effektusaihoz (fényes elemek)
+- **Leíró osztályneveket használ**, amelyek egyértelműen jelzik az egyes elemek célját
+- **Előkészíti** a struktúrát a CSS-stílusozáshoz, amely létrehozza az üvegterrárium megjelenését
 
-> 🤔 **Észrevettél valamit?**: Bár hozzáadtad ezt a jelölést, mégsem látsz semmi újat az oldalon! Ez tökéletesen szemlélteti, hogy a HTML a szerkezetet adja, míg a CSS a megjelenést biztosítja. Ezek az `<div>` elemek léteznek, de még nincs hozzájuk vizuális stílus – az a következő leckében érkezik!
+> 🤔 **Észrevettél valamit?**: Annak ellenére, hogy hozzáadtad ezt a jelölést, nem látsz semmi újat az oldalon! Ez tökéletesen szemlélteti, hogy a HTML biztosítja a struktúrát, míg a CSS a megjelenést. Ezek a `<div>` elemek léteznek, de még nincs vizuális stílusuk – ez a következő leckében következik!
 
 ```mermaid
 flowchart TD
-    A[HTML Dokumentum] --> B[Dokumentum Fejléc]
-    A --> C[Dokumentum Törzs]
-    B --> D[Cím Element]
+    A[HTML Document] --> B[Document Head]
+    A --> C[Document Body]
+    B --> D[Title Element]
     B --> E[Meta Charset]
     B --> F[Meta Viewport]
-    C --> G[Fő Címsor]
-    C --> H[Oldal Konténer]
-    H --> I[Balin Konténer 7 növénnyel]
-    H --> J[Jobb Konténer 7 növénnyel]
-    H --> K[Terrárium Szerkezet]
+    C --> G[Main Heading]
+    C --> H[Page Container]
+    H --> I[Left Container with 7 plants]
+    H --> J[Right Container with 7 plants]
+    H --> K[Terrarium Structure]
     
     style A fill:#e1f5fe
     style B fill:#fff3e0
     style C fill:#e8f5e8
     style H fill:#f3e5f5
 ```
-### 🔄 **Pedagógiai ellenőrzés**
-**HTML szerkezet elsajátítása**: Mielőtt továbblépnél, bizonyosodj meg, hogy tudod:
-- ✅ Elmagyarázni a különbséget a HTML szerkezete és a vizuális megjelenés között
-- ✅ Meghatározni a szemantikus és nem szemantikus HTML elemeket
-- ✅ Leírni, hogyan segíti a megfelelő jelölés a hozzáférhetőséget
-- ✅ Felismerni a teljes dokumentumfán alapuló szerkezetet
 
-**Tudásod tesztelése**: Próbáld meg megnyitni az HTML fájlodat egy JavaScript nélküli, CSS nélküli böngészőben. Ez megmutatja a létrehozott tiszta szemantikus szerkezetet!
+### 🔄 **Pedagógiai ellenőrző pont**
+**A HTML-struktúra elsajátítása**: Mielőtt továbblépnél, győződj meg arról, hogy képes vagy:
+- ✅ Elmagyarázni a HTML-struktúra és a vizuális megjelenés közötti különbséget
+- ✅ Megkülönböztetni a szemantikus és a nem szemantikus HTML-elemeket
+- ✅ Leírni, hogyan segíti a megfelelő jelölés a hozzáférhetőséget
+- ✅ Felismerni a teljes dokumentumfa-struktúrát
+
+**Tudásod ellenőrzése**: Próbáld megnyitni a HTML-fájlodat egy böngészőben letiltott JavaScripttel és eltávolított CSS-sel. Így láthatod az általad létrehozott tisztán szemantikus struktúrát!
 
 ---
 
-## GitHub Copilot ügynök kihívás
+## GitHub Copilot-ügynöki kihívás
 
-Használd az Agent módot a következő kihívás megoldásához:
+Az alábbi kihívás teljesítéséhez használd az Agent módot:
 
-**Leírás:** Hozz létre egy szemantikus HTML szerkezetet egy növénygondozási útmutató szakaszhoz, amit hozzá lehet adni a terrárium projekthez.
+**Leírás:** Hozz létre egy szemantikus HTML-struktúrát egy növénygondozási útmutató szakaszhoz, amely hozzáadható a terráriumprojekthez.
 
-**Utasítás:** Készíts egy szemantikus HTML szakaszt, amely tartalmaz egy főcímet "Növénygondozási útmutató", három alrészt a "Öntözés", "Fényigény" és "Talajápolás" címmel, mindegyikben egy-egy bekezdéssel növénygondozási információkkal. Használj megfelelő szemantikus HTML címkéket, mint a `<section>`, `<h2>`, `<h3>`, és `<p>`, hogy helyesen strukturáld a tartalmat.
+**Utasítás:** Hozz létre egy szemantikus HTML-szakaszt, amely tartalmaz egy „Növénygondozási útmutató” főcímet és három alcímmel ellátott alfejezetet: „Öntözés”, „Fényigény” és „Talaj gondozása”; mindegyik tartalmazzon egy bekezdésnyi növénygondozási információt. A tartalom megfelelő strukturálásához használj megfelelő szemantikus HTML-címkéket, például `<section>`, `<h2>`, `<h3>` és `<p>` elemeket.
 
-További információ az [agent mód használatáról](https://code.visualstudio.com/blogs/2025/02/24/introducing-copilot-agent-mode).
+További információ az [ügynöki módról](https://code.visualstudio.com/blogs/2025/02/24/introducing-copilot-agent-mode) itt található.
 
-## HTML történet kihívás
+## Kihívás: Fedezd fel a HTML történetét
 
-**Tanulás a web fejlődéséről**
+**Ismerkedés a web fejlődésével**
 
-A HTML jelentősen fejlődött, mióta Tim Berners-Lee 1990-ben elkészítette az első böngészőt a CERN-ben. Néhány régebbi címke, mint a `<marquee>`, már elavult, mert nem illeszkedik jól a modern hozzáférhetőségi szabványokhoz és reszponzív tervezési elvekhez.
+A HTML jelentős fejlődésen ment keresztül azóta, hogy Tim Berners-Lee 1990-ben létrehozta az első webböngészőt a CERN-ben. Néhány régebbi címke, például a `<marquee>`, mára elavulttá vált, mivel nem működik jól a modern akadálymentességi szabványokkal és reszponzív tervezési alapelvekkel.
 
 **Próbáld ki ezt a kísérletet:**
-1. Ideiglenesen csomagold be a `<h1>` címed egy `<marquee>` címkébe: `<marquee><h1>My Terrarium</h1></marquee>`
-2. Nyisd meg az oldaladat egy böngészőben, és figyeld meg a gördülő hatást
-3. Gondolkodj el azon, miért vált elavulttá ez a címke (tipp: gondolj a felhasználói élményre és a hozzáférhetőségre)
+1. Ideiglenesen vedd körül a `<h1>` címet egy `<marquee>` címkével: `<marquee><h1>My Terrarium</h1></marquee>`
+2. Nyisd meg az oldalt egy böngészőben, és figyeld meg a görgető effektust
+3. Gondold át, miért vált elavulttá ez a címke (tipp: gondolj a felhasználói élményre és a hozzáférhetőségre)
 4. Távolítsd el a `<marquee>` címkét, és térj vissza a szemantikus jelöléshez
 
-**Elmélkedő kérdések:**
-- Hogyan befolyásolhat egy gördülő címke látássérült vagy mozgásérzékeny felhasználókat?
-- Milyen modern CSS technikákkal érhető el hasonló vizuális hatás hozzáférhetőbb módon?
-- Miért fontos a jelenlegi webes szabványok használata az elavult elemek helyett?
+**Gondolatébresztő kérdések:**
+- Hogyan hathat egy gördülő cím a látássérült vagy a mozgásra érzékeny felhasználókra?
+- Milyen modern CSS-technikákkal lehetne hasonló vizuális hatásokat elérni hozzáférhetőbb módon?
+- Miért fontos az aktuális webes szabványok használata az elavult elemek helyett?
 
-Ismerd meg jobban az [elavult és elvetett HTML elemeket](https://developer.mozilla.org/docs/Web/HTML/Element#Obsolete_and_deprecated_elements), hogy megértsd, hogyan fejlődnek a webes szabványok a jobb felhasználói élményért.
+Fedezz fel többet az [elavult és kivezetett HTML-elemekről](https://developer.mozilla.org/docs/Web/HTML/Element#Obsolete_and_deprecated_elements), hogy megértsd, hogyan fejlődnek a webes szabványok a felhasználói élmény javítása érdekében.
 
-## Előadás utáni kvíz
 
-[Előadás utáni kvíz](https://ff-quizzes.netlify.app/web/quiz/16)
+## Lecke utáni kvíz
+
+[Lecke utáni kvíz](https://ff-quizzes.netlify.app/web/quiz/16)
 
 ## Áttekintés és önálló tanulás
 
-**Mélységes HTML-ismeretek**
+**Mélyítsd el HTML-ismereteidet**
 
-A HTML több mint 30 éve a web alapja, fejlődve az egyszerű dokumentumjelölő nyelvtől egy fejlett, interaktív alkalmazások építését támogató platformig. Ennek az evolúciónak az ismerete segít megérteni a modern webes szabványokat, és jobb fejlesztési döntéseket hozni.
+A HTML több mint 30 éve a web alapja. Az egyszerű dokumentumjelölő nyelvből az interaktív alkalmazások építésére szolgáló kifinomult platformmá fejlődött. Ennek a fejlődésnek a megértése segít értékelni a modern webes szabványokat, és jobb fejlesztési döntéseket hozni.
 
 **Ajánlott tanulási útvonalak:**
 
-1. **HTML története és fejlődése**
-   - Tanulmányozd az HTML 1.0-tól az HTML5-ig terjedő idővonalat
-   - Fedezd fel, miért váltak elavulttá bizonyos címkék (hozzáférhetőség, mobilbarát tervezés, karbantarthatóság)
-   - Vizsgáld meg a felmerülő HTML funkciókat és javaslatokat
+1. **A HTML története és fejlődése**
+   - Kutass az HTML 1.0-tól a HTML5-ig tartó idővonal után
+   - Járj utána, miért vezettek ki bizonyos címkéket (hozzáférhetőség, mobilbarát működés, karbantarthatóság)
+   - Vizsgáld meg a megjelenő HTML-funkciókat és javaslatokat
 
-2. **Szemantikus HTML mélyebben**
-   - Tanulmányozd a [HTML5 szemantikus elemek teljes listáját](https://developer.mozilla.org/docs/Web/HTML/Element)
-   - Gyakorold, mikor használj `<article>`, `<section>`, `<aside>`, és `<main>` elemeket
-   - Ismerd meg az ARIA attribútumokat a jobb hozzáférhetőségért
+2. **A szemantikus HTML alapos megismerése**
+   - Tanulmányozd a [HTML5 szemantikus elemeinek](https://developer.mozilla.org/docs/Web/HTML/Element) teljes listáját
+   - Gyakorold annak felismerését, mikor használd a `<article>`, `<section>`, `<aside>` és `<main>` elemeket
+   - Ismerd meg a hozzáférhetőséget javító ARIA-attribútumokat
 
 3. **Modern webfejlesztés**
-   - Fedezd fel a [reszponzív weboldalak készítését](https://docs.microsoft.com/learn/modules/build-simple-website/?WT.mc_id=academic-77807-sagibbon) a Microsoft Learn oldalán
-   - Értsd meg a HTML, CSS és JavaScript együttműködését
-   - Tanulj webes teljesítményoptimalizálást és SEO legjobb gyakorlatokat
+   - Fedezd fel, hogyan lehet [reszponzív webhelyeket készíteni](https://learn.microsoft.com/training/modules/build-simple-website/?WT.mc_id=academic-77807-sagibbon) a Microsoft Learn segítségével
+   - Értsd meg, hogyan integrálódik a HTML a CSS-sel és a JavaScripttel
+   - Ismerd meg a webes teljesítmény és a SEO bevált gyakorlatait
 
-**Elmélkedő kérdések:**
-- Mely elavult HTML címkéket fedezted fel, és miért távolították el őket?
-- Milyen új HTML funkciók vannak javaslat alatt a jövőbeni verziókhoz?
-- Hogyan segít a szemantikus HTML a web hozzáférhetőségében és SEO-jában?
+**Gondolatébresztő kérdések:**
+- Milyen elavult HTML-címkékre bukkantál, és miért vezették ki őket?
+- Milyen új HTML-funkciókat javasolnak a jövőbeli verziókhoz?
+- Hogyan járul hozzá a szemantikus HTML a webes hozzáférhetőséghez és a SEO-hoz?
 
-### ⚡ **Mit tehetsz a következő 5 percben**
-- [ ] Nyisd meg a DevTools-t (F12), és vizsgáld meg kedvenc weboldalad HTML szerkezetét
-- [ ] Hozz létre egy egyszerű HTML fájlt alapvető címkékkel: `<h1>`, `<p>`, és `<img>`
-- [ ] Ellenőrizd HTML-edet a W3C HTML Validator online eszközével
-- [ ] Próbálj kommentárt hozzáadni HTML-hez `<!-- comment -->` szintaxissal
+### ⚡ **Amit a következő 5 percben megtehetsz**
+- [ ] Nyisd meg a fejlesztői eszközöket (F12), és vizsgáld meg kedvenc webhelyed HTML-struktúráját
+- [ ] Hozz létre egy egyszerű HTML-fájlt alapvető címkékkel: `<h1>`, `<p>` és `<img>`
+- [ ] Ellenőrizd a HTML-edet a W3C HTML Validator online eszközével
+- [ ] Próbálj meg megjegyzést hozzáadni a HTML-edhez a `<!-- comment -->` használatával
 
-### 🎯 **Mit érhetsz el ezalatt az órában**
-- [ ] Teljesítsd az előadás utáni kvízt és ismételd át a szemantikus HTML fogalmakat
-- [ ] Készíts egy egyszerű személyes weboldalt megfelelő HTML szerkezettel
-- [ ] Kísérletezz különböző címszintekkel és szövegformázó címkékkel
-- [ ] Adj hozzá képeket és linkeket a multimédia integráció gyakorlásához
-- [ ] Kutass HTML5 funkciókat, amelyeket még nem próbáltál
+### 🎯 **Amit egy óra alatt elérhetsz**
+- [ ] Töltsd ki a lecke utáni kvízt, és ismételd át a szemantikus HTML fogalmait
+- [ ] Készíts egy egyszerű weboldalt magadról, megfelelő HTML-struktúrával
+- [ ] Kísérletezz különböző címsorszintekkel és szövegformázó címkékkel
+- [ ] Adj hozzá képeket és hivatkozásokat a multimédiás integráció gyakorlásához
+- [ ] Nézz utána olyan HTML5-funkcióknak, amelyeket még nem próbáltál ki
 
-### 📅 **HTML heted: egyhetes tanulmányi terv**
-- [ ] Fejezd be a terrárium projektet szemantikus jelöléssel
-- [ ] Készíts elérhető weboldalt ARIA címkékkel és szerepekkel
-- [ ] Gyakorold az űrlapok készítését különféle beviteli típusokkal
+### 📅 **Egyhetes HTML-kalandod**
+- [ ] Fejezd be a terráriumprojekt feladatát szemantikus jelöléssel
+- [ ] Készíts akadálymentes weboldalt ARIA-címkék és -szerepkörök használatával
+- [ ] Gyakorold az űrlapkészítést különböző beviteli típusokkal
 - [ ] Fedezd fel a HTML5 API-kat, például a localStorage-t vagy a geolokációt
-- [ ] Tanulmányozd a reszponzív HTML mintákat és a mobile-first tervezést
-- [ ] Tekintsd át más fejlesztők HTML kódját a legjobb gyakorlatokért
+- [ ] Tanulmányozd a reszponzív HTML-mintákat és a mobilközpontú tervezést
+- [ ] Tekintsd át más fejlesztők HTML-kódját, és keresd a bevált gyakorlatokat
 
-### 🌟 **HTML hónapod: egyhónapos alapok**
-- [ ] Építs portfólió weboldalt, amely bemutatja HTML tudásodat
-- [ ] Tanulj meg HTML sablonozást egy keretrendszerrel, mint a Handlebars
-- [ ] Vegyél részt nyílt forráskódú projektekben HTML dokumentáció fejlesztésével
-- [ ] Sajátítsd el a haladó HTML fogalmakat, például az egyedi elemeket
-- [ ] Integráld a HTML-t CSS keretrendszerekkel és JavaScript könyvtárakkal
-- [ ] Légy mentor mások számára, akik a HTML alapjait tanulják
+### 🌟 **Egy hónapos webes alapozásod**
+- [ ] Készíts portfólió-webhelyet, amely bemutatja HTML-tudásodat
+- [ ] Ismerd meg a HTML-sablonozást egy olyan keretrendszerrel, mint a Handlebars
+- [ ] Járulj hozzá nyílt forráskódú projektekhez a HTML-dokumentáció javításával
+- [ ] Sajátítsd el a haladó HTML-fogalmakat, például az egyéni elemeket
+- [ ] Integráld a HTML-t CSS-keretrendszerekkel és JavaScript-könyvtárakkal
+- [ ] Segíts másoknak elsajátítani a HTML alapjait
 
-## 🎯 A HTML-mesteri idővonalad
+## 🎯 A HTML elsajátításának idővonala
 
 ```mermaid
 timeline
-    title HTML Tanulási Előrehaladás
+    title HTML Learning Progression
     
-    section Alapok (5 perc)
-        Dokumentum Szerkezet: DOCTYPE deklaráció
-                         : HTML gyökérelem
-                         : Fej és Test megértése
+    section Foundation (5 minutes)
+        Document Structure: DOCTYPE declaration
+                         : HTML root element
+                         : Head vs Body understanding
         
-    section Metaadatok (10 perc)
-        Alapvető Meta Címkék: Karakterkódolás
-                           : Nézetablak beállítás
-                           : Böngésző kompatibilitás
+    section Metadata (10 minutes)
+        Essential Meta Tags: Character encoding
+                           : Viewport configuration
+                           : Browser compatibility
         
-    section Tartalom Készítés (15 perc)
-        Kép Beillesztése: Helyes fájl elérési utak
-                         : Alternatív szöveg fontossága
-                         : Önzáró címkék
+    section Content Creation (15 minutes)
+        Image Integration: Proper file paths
+                         : Alt text importance
+                         : Self-closing tags
         
-    section Elrendezés Szervezés (20 perc)
-        Konténer Stratégiája: Div elemek a szerkezethez
-                          : Osztály és ID elnevezés
-                          : Beágyazott elem hierarchia
+    section Layout Organization (20 minutes)
+        Container Strategy: Div elements for structure
+                          : Class and ID naming
+                          : Nested element hierarchy
         
-    section Szemantikai Jártasság (30 perc)
-        Jelentőségteljes Jelölés: Címsor hierarchia
-                         : Képernyőolvasó navigáció
-                         : Akadálymentesítési legjobb gyakorlatok
+    section Semantic Mastery (30 minutes)
+        Meaningful Markup: Heading hierarchy
+                         : Screen reader navigation
+                         : Accessibility best practices
         
-    section Haladó Fogalmak (1 óra)
-        HTML5 Jellemzők: Modern szemantikai elemek
-                      : ARIA attribútumok
-                      : Teljesítmény szempontok
+    section Advanced Concepts (1 hour)
+        HTML5 Features: Modern semantic elements
+                      : ARIA attributes
+                      : Performance considerations
         
-    section Szakmai Készségek (1 hét)
-        Kód Szervezés: Fájlszerkezet minták
-                         : Karbantartható jelölés
-                         : Csapatmunka
+    section Professional Skills (1 week)
+        Code Organization: File structure patterns
+                         : Maintainable markup
+                         : Team collaboration
         
-    section Szakértői Szint (1 hónap)
-        Modern Web Szabványok: Progresszív fejlesztés
-                            : Böngészők közötti kompatibilitás
-                            : HTML szabványfrissítések
+    section Expert Level (1 month)
+        Modern Web Standards: Progressive enhancement
+                            : Cross-browser compatibility
+                            : HTML specification updates
 ```
-### 🛠️ HTML eszköztárad összefoglalója
 
-A lecke elvégzése után most a kezedben van:
-- **Dokumentum szerkezet**: Teljes HTML5 alap megfelelő DOCTYPE használattal
-- **Szemantikus jelölés**: Értelmes címkék, amik javítják a hozzáférhetőséget és SEO-t
-- **Képintegráció**: Megfelelő fájlszervezés és alt szöveg használat
-- **Elrendezési konténerek**: Stratégiai div használat leíró osztálynevekkel
-- **Hozzáférhetőségi tudatosság**: Képernyőolvasó navigációjának megértése
-- **Modern szabványok**: Jelenlegi HTML5 gyakorlatok és elavult címkék ismerete
-- **Projekt alapja**: Szilárd alap a CSS stílushoz és JavaScript interaktivitáshoz
+### 🛠️ A HTML-eszköztárad összefoglalója
 
-**Következő lépések**: HTML szerkezeted készen áll a CSS stílusozásra! Az általad felépített szemantikus alap megkönnyíti a következő lecke megértését.
+A lecke elvégzésével most már rendelkezel a következőkkel:
+- **Dokumentumstruktúra**: Teljes HTML5-alap a megfelelő DOCTYPE deklarációval
+- **Szemantikus jelölés**: A hozzáférhetőséget és a SEO-t javító, jelentéssel bíró címkék
+- **Képintegráció**: Megfelelő fájlrendszerezés és alt szövegezési gyakorlat
+- **Elrendezési tárolók**: A div elemek tudatos használata leíró osztálynevekkel
+- **Hozzáférhetőségi tudatosság**: A képernyőolvasós navigáció megértése
+- **Modern szabványok**: Aktuális HTML5-gyakorlatok és az elavult címkék ismerete
+- **Projektalap**: Stabil alap a CSS-stílusozáshoz és a JavaScript-interaktivitáshoz
+
+**Következő lépések**: A HTML-struktúrád készen áll a CSS-stílusozásra! Az általad felépített szemantikus alap sokkal könnyebben érthetővé teszi a következő leckét.
+
 
 ## Feladat
 
-[Gyakorold a HTML-ed: készíts blog-makettet](assignment.md)
+[Gyakorold a HTML-t: készíts egy blogmakettet](assignment.md)
 
 ---
 
 <!-- CO-OP TRANSLATOR DISCLAIMER START -->
-**Jogi Nyilatkozat**:
-Ezt a dokumentumot az AI alapú fordító szolgáltatás, a [Co-op Translator](https://github.com/Azure/co-op-translator) segítségével fordítottuk. Bár a pontosságra törekszünk, kérjük, vegye figyelembe, hogy az automatikus fordítások hibákat vagy pontatlanságokat tartalmazhatnak. Az eredeti dokumentum anyanyelvén tekintendő hiteles forrásnak. Fontos információk esetén javasolt professzionális emberi fordítást igénybe venni. Nem vállalunk felelősséget a fordítás használatából eredő félreértésekért vagy téves értelmezésekért.
+**Jogi nyilatkozat**:
+Ez a dokumentum az AI fordítási szolgáltatás, a [Co-op Translator](https://github.com/Azure/co-op-translator) segítségével készült. Bár az pontosságra törekszünk, kérjük, vegye figyelembe, hogy az automatikus fordítások hibákat vagy pontatlanságokat tartalmazhatnak. Az eredeti dokumentum az anyanyelvén tekintendő hiteles forrásnak. Fontos információk esetén professzionális emberi fordítást javasolunk. Nem vállalunk felelősséget semmilyen félreértésért vagy téves értelmezésért, amely ebből a fordításból ered.
 <!-- CO-OP TRANSLATOR DISCLAIMER END -->

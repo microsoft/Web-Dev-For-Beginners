@@ -1,46 +1,47 @@
-# Jenga Programu ya Benki Sehemu ya 1: Violezo vya HTML na Njia katika Programu ya Mtandao
+# Kuunda Programu ya Benki Sehemu ya 1: Violezo vya HTML na Njia katika Programu ya Wavuti
 
 ```mermaid
 journey
-    title Safari Yako ya Maendeleo ya App ya Benki
-    section Misingi ya SPA
-      Elewa apps za ukurasa mmoja: 3: Student
-      Jifunze dhana za templeti: 4: Student
-      Fuzu udhibiti wa DOM: 4: Student
-    section Mifumo ya Routing
-      Tekeleza routing upande wa mteja: 4: Student
-      Dhibiti historia ya kivinjari: 5: Student
-      Unda mifumo ya urambazaji: 5: Student
-    section Mifumo ya Kitaalamu
-      Jenga usanifu wa moduli: 5: Student
-      Tumia mbinu bora: 5: Student
-      Unda uzoefu wa mtumiaji: 5: Student
+    title Your Banking App Development Journey
+    section SPA Fundamentals
+      Understand single-page apps: 3: Student
+      Learn template concepts: 4: Student
+      Master DOM manipulation: 4: Student
+    section Routing Systems
+      Implement client-side routing: 4: Student
+      Handle browser history: 5: Student
+      Create navigation systems: 5: Student
+    section Professional Patterns
+      Build modular architecture: 5: Student
+      Apply best practices: 5: Student
+      Create user experiences: 5: Student
 ```
-Wakati kompyuta ya uongozi ya Apollo 11 ilipoelekeza kwenda mwezi mwaka 1969, ilikuwa inabidi kubadilisha kati ya programu tofauti bila kuanzisha tena mfumo mzima. Programu za wavuti za kisasa hufanya kazi kwa njia sawa – hubadilisha unachokiona bila kupakia tena kila kitu kuanzia mwanzo. Hii huunda uzoefu laini na unaojibu haraka unaotarajiwa na watumiaji leo.
 
-Tofauti na tovuti za jadi ambazo hupakia kurasa nzima kwa kila mwingiliano, programu za wavuti za kisasa huboresha sehemu tu zinazohitaji kubadilishwa. Njia hii, kama vile ikolojia ya misheni hubadilisha kati ya maonyesho tofauti huku ikidumisha mawasiliano thabiti, huunda uzoefu huo laini ambao tumekuwa tukitarajia.
+Kompyuta ya mwongozo ya Apollo 11 ilipoielekeza safari hadi mwezini mwaka wa 1969, ililazimika kubadilisha kati ya programu tofauti bila kuwasha upya mfumo mzima. Programu za kisasa za wavuti hufanya kazi kwa namna inayofanana – hubadilisha unachokiona bila kupakia kila kitu upya kuanzia mwanzo. Hii huleta uzoefu laini na unaoitikia haraka ambao watumiaji wanatarajia leo.
 
-Hii ndiyo kinachofanya tofauti iwe kubwa:
+Tofauti na tovuti za jadi zinazopakia upya kurasa nzima kwa kila mwingiliano, programu za kisasa za wavuti husasisha tu sehemu zinazohitaji kubadilishwa. Mbinu hii, kama vile jinsi udhibiti wa misheni hubadilisha kati ya skrini tofauti huku ukiendeleza mawasiliano ya mara kwa mara, huleta ule uzoefu unaobadilika ambao tumezoea kutarajia.
 
-| Programu za Kurasa Nyingi za Kiasili | Programu za Ukurasa Mmoja za Kisasa |
-|-------------------------------------|-------------------------------------|
-| **Uelekezaji** | Kupakia tena kurasa nzima kwa kila skrini | Kubadilisha maudhui papo hapo |
-| **Utendaji** | Polepole kutokana na upakuaji kamili wa HTML | Haraka kwa masasisho sehemu fulani |
-| **Uzoefu wa Mtumiaji** | Mwangaza wa kurasa unaosumbua | Mabadiliko laini, kama app |
-| **Kushirikiana Data** | Gumu kati ya kurasa | Usimamizi rahisi wa hali |
-| **Maendeleo** | Faili nyingi za HTML za kudumisha | HTML moja yenye violezo vya mabadiliko |
+Hivi ndivyo vinavyofanya tofauti hiyo iwe kubwa sana:
+
+| Kipengele | Programu za Jadi za Kurasa Nyingi | Programu za Kisasa za Ukurasa Mmoja |
+|--------|----------------------------|-------------------------|
+| **Urambazaji** | Kupakia upya ukurasa mzima kwa kila skrini | Kubadilisha maudhui papo hapo |
+| **Utendaji** | Polepole kwa sababu ya upakuaji kamili wa HTML | Haraka kwa masasisho ya sehemu |
+| **Uzoefu wa Mtumiaji** | Kurasa kumweka ghafla | Mabadiliko laini, kama ya programu |
+| **Kushiriki Data** | Vigumu kati ya kurasa | Usimamizi rahisi wa hali |
+| **Uundaji** | Faili nyingi za HTML za kudumisha | HTML moja yenye violezo vinavyobadilika |
 
 **Kuelewa mageuzi:**
-- **Programu za jadi** zinahitaji maombi ya seva kwa kila hatua ya uelekezaji
-- **SPA za kisasa** hupakia mara moja na huboresha maudhui kwa JavaScript
-- **Matakwa ya watumiaji** sasa yanapendelea mwingiliano wa papo hapo na usio na katikati
-- **Faida za utendaji** ni pamoja na kupunguza upendeleo na majibu ya haraka
+- **Programu za jadi** huhitaji maombi ya seva kwa kila tendo la urambazaji
+- **SPA za kisasa** hupakia mara moja na kusasisha maudhui kwa nguvu kwa kutumia JavaScript
+- **Matarajio ya watumiaji** sasa yanapendelea mwingiliano wa papo hapo na usio na usumbufu
+- **Manufaa ya utendaji** ni pamoja na kupunguza matumizi ya kipimo data na majibu ya haraka zaidi
 
-Katika somo hili, tutajenga programu ya benki yenye skrini nyingi zinazofuatana kwa usawa. Kama vile wanasayansi wanavyotumia vifaa vya moduli vinavyoweza kubadilishwa kwa majaribio tofauti, tutatumia violezo vya HTML kama vipengele vinavyoweza kutumika tena vinavyoweza kuonyeshwa inapobidi.
+Katika somo hili, tutaunda programu ya benki yenye skrini nyingi zinazoungana kwa urahisi. Kama vile wanasayansi wanavyotumia vifaa vya moduli vinavyoweza kupangwa upya kwa majaribio tofauti, tutatumia violezo vya HTML kama vipengele vinavyoweza kutumiwa tena na kuonyeshwa inapohitajika.
 
-Utashughulikia violezo vya HTML (ramani za matumizi tena kwa skrini tofauti), njia za JavaScript (mfumo unaobadilisha kati ya skrini), na API ya historia ya kivinjari (inayo dhamini kitufe cha nyuma kinavyofanya kazi kama ilivyo tarajiwa). Hizi ni mbinu za msingi zinazotumiwa na fremu kama React, Vue, na Angular.
+Utafanya kazi na violezo vya HTML (michoro ya msingi inayoweza kutumiwa tena kwa skrini tofauti), uelekezaji wa JavaScript (mfumo unaobadilisha kati ya skrini), na API ya historia ya kivinjari (inayohakikisha kitufe cha kurudi nyuma kinafanya kazi inavyotarajiwa). Hizi ndizo mbinu kuu zinazotumiwa na mifumo kama React, Vue, na Angular.
 
-Mwisho wa somo, utakuwa na programu ya benki inayofanya kazi inayoonyesha kanuni za kitaalamu za programu moja ya ukurasa.
+Mwishoni, utakuwa na programu ya benki inayofanya kazi na inayoonyesha kanuni za kitaalamu za programu za ukurasa mmoja.
 
 ```mermaid
 mindmap
@@ -61,27 +62,28 @@ mindmap
       Navigation Logic
       Browser Integration
     User Experience
-      Haraka Kuendesha
-      Mabadiliko Laini
-      Hali Imara
-      Mwingiliano wa Kisasa
+      Fast Navigation
+      Smooth Transitions
+      Consistent State
+      Modern Interactions
     Performance
-      Kupunguza Maombi kwa Server
-      Mabadiliko ya Ukurasa Haraka
-      Matumizi Bora ya Rasilimali
-      Uwezo wa Kujibu Bora
+      Reduced Server Requests
+      Faster Page Transitions
+      Efficient Resource Usage
+      Better Responsiveness
 ```
-## Mtihani wa Kabla ya Mihadhara
 
-[Mtihani wa kabla ya mihadhara](https://ff-quizzes.netlify.app/web/quiz/41)
+## Jaribio la Kabla ya Somo
 
-### Unachohitaji
+[Jaribio la kabla ya somo](https://ff-quizzes.netlify.app/web/quiz/41)
 
-Tutahitaji seva ya wavuti ya ndani kujaribu programu yetu ya benki – usijali, ni rahisi zaidi kuliko inavyosikika! Ikiwa bado hujajiandaa, ingiza [Node.js](https://nodejs.org) na endesha `npx lite-server` kutoka kwenye folda ya mradi wako. Amri hii rahisi huanzisha seva ya ndani na kufungua programu yako moja kwa moja kwenye kivinjari.
+### Vitu Utakavyohitaji
+
+Tutahitaji seva ya wavuti ya ndani ili kujaribu programu yetu ya benki. Sakinisha [Node.js](https://nodejs.org) na uendeshe `npx http-server . -a localhost -p 3000 --proxy "http://localhost:3000?"` kutoka kwenye folda iliyo na `index.html` yako. Fungua `http://localhost:3000` kwenye kivinjari chako. Chaguo la proksi huwezesha programu yako kutumika hata ukipakia upya njia kama vile `/login`.
 
 ### Maandalizi
 
-Kwenye kompyuta yako, tengeneza folda iitwayo `bank` yenye faili iitwayo `index.html` ndani yake. Tutaanza na boilerplate hii ya HTML [boilerplate](https://en.wikipedia.org/wiki/Boilerplate_code):
+Kwenye kompyuta yako, tengeneza folda inayoitwa `bank` yenye faili inayoitwa `index.html` ndani yake. Tutaanza na [msimbo msingi](https://en.wikipedia.org/wiki/Boilerplate_code) huu wa HTML:
 
 ```html
 <!DOCTYPE html>
@@ -97,16 +99,16 @@ Kwenye kompyuta yako, tengeneza folda iitwayo `bank` yenye faili iitwayo `index.
 </html>
 ```
 
-**Hivi ndivyo boilerplate hii inavyotoa:**
-- **Inaweka** muundo wa hati ya HTML5 na tangazo sahihi la DOCTYPE
-- **Inapanga** usimbaji wa herufi kama UTF-8 kwa msaada wa maandishi ya kimataifa
-- **Inawezesha** usanifu unaojibika kwa kutumia tagi ya meta ya viewport kwa ufanisi wa simu
-- **Inaweka** kichwa cha maelezo kinachoonekana kwenye kichupo cha kivinjari
-- **Inaunda** sehemu safi ya mwili ambapo tutajenga programu yetu
+**Hivi ndivyo msimbo huu msingi unavyotoa:**
+- **Huunda** muundo wa hati ya HTML5 wenye tamko sahihi la DOCTYPE
+- **Huweka** usimbaji wa herufi kuwa UTF-8 ili kusaidia maandishi ya lugha mbalimbali
+- **Huwezesha** muundo unaojirekebisha kwa kuweka meta tag ya viewport ili ulingane na simu za mkononi
+- **Huweka** kichwa kinachoeleza maudhui na kinachoonekana kwenye kichupo cha kivinjari
+- **Huunda** sehemu safi ya body ambapo tutajenga programu yetu
 
 > 📁 **Muhtasari wa Muundo wa Mradi**
 > 
-> **Mwisho wa somo hili, mradi wako uta kuwa na:**
+> **Mwishoni mwa somo hili, mradi wako utakuwa na:**
 > ```
 > bank/
 > ├── index.html      <!-- Main HTML with templates -->
@@ -116,58 +118,59 @@ Kwenye kompyuta yako, tengeneza folda iitwayo `bank` yenye faili iitwayo `index.
 > 
 > **Majukumu ya faili:**
 > - **index.html**: Ina violezo vyote na hutoa muundo wa programu
-> - **app.js**: Inasimamia njia, uelekezaji, na usimamizi wa violezo
-> - **Templates**: Hufafanua mtazamo wa kuingia, dashibodi, na skrini nyingine
+> - **app.js**: Hudhibiti uelekezaji, urambazaji, na usimamizi wa violezo
+> - **Violezo**: Hufafanua kiolesura cha mtumiaji cha kuingia, dashibodi, na skrini nyingine
 
 ---
 
 ## Violezo vya HTML
 
-Violezo hutatua tatizo msingi katika maendeleo ya wavuti. Wakati Gutenberg alibuni uchapishaji wa aina inayoelea miaka ya 1440, alitambua kuwa badala ya kuchonga kurasa zote, anaweza kutengeneza vitalu vya herufi vya matumizi tena na kwa kupanga kama inavyotakiwa. Violezo vya HTML hufanya kazi kwa kanuni sawa – badala ya kutengeneza faili za HTML tofauti kwa kila skrini, unafafanua miundo inayoweza kutumika tena inayoweza kuonyeshwa inapobidi.
+Violezo hutatua tatizo la msingi katika uundaji wa wavuti. Gutenberg alipobuni uchapishaji wa herufi zinazohamishika katika miaka ya 1440, alitambua kwamba badala ya kuchonga kurasa nzima, angeweza kuunda vipande vya herufi vinavyoweza kutumiwa tena na kuvipanga inavyohitajika. Violezo vya HTML hufanya kazi kwa kanuni hiyo hiyo – badala ya kuunda faili tofauti za HTML kwa kila skrini, unafafanua miundo inayoweza kutumiwa tena na kuonyeshwa inapohitajika.
 
 ```mermaid
 flowchart TD
-    A["📋 Ufafanuzi wa Kiolezo"] --> B["💬 Fichwa katika DOM"]
-    B --> C["🔍 JavaScript Inatafuta Kiolezo"]
-    C --> D["📋 Nakili Yaliyomo ya Kiolezo"]
-    D --> E["🔗 Ambatanisha kwenye DOM Inayoonekana"]
-    E --> F["👁️ Mtumiaji Anaona Yaliyomo"]
+    A["📋 Template Definition"] --> B["💬 Hidden in DOM"]
+    B --> C["🔍 JavaScript Finds Template"]
+    C --> D["📋 Clone Template Content"]
+    D --> E["🔗 Attach to Visible DOM"]
+    E --> F["👁️ User Sees Content"]
     
-    G["Kiolezo cha Kuingia"] --> A
-    H["Kiolezo cha Dashibodi"] --> A
-    I["Violezo vya Baadaye"] --> A
+    G["Login Template"] --> A
+    H["Dashboard Template"] --> A
+    I["Future Templates"] --> A
     
     style A fill:#e3f2fd
     style D fill:#e8f5e8
     style F fill:#fff3e0
     style B fill:#f3e5f5
 ```
-Fikiria violezo kama ramani za matumizi kwa sehemu tofauti za programu yako. Kama vile mbunifu anavyotengeneza ramani moja na kuitumia mara kadhaa badala ya kuchora vyumba visivyo tofauti, sisi tunaunda violezo mara moja na kuvitumia inapobidi. Kivinjari huweka violezo hivi visivyoonekana hadi JavaScript ianze kuvitumia.
 
-Ikiwa unataka kutengeneza skrini nyingi kwa ukurasa wa wavuti, suluhisho moja litakuwa kutengeneza faili moja ya HTML kwa kila skrini unayotaka kuonyesha. Hata hivyo, suluhisho hili lina usumbufu kadhaa:
+Fikiria violezo kama michoro ya msingi ya sehemu mbalimbali za programu yako. Kama vile mbunifu wa majengo anavyounda mchoro mmoja wa msingi na kuutumia mara nyingi badala ya kuchora upya vyumba vinavyofanana, sisi huunda violezo mara moja na kuvianzisha inapohitajika. Kivinjari huweka violezo hivi vikiwa vimefichwa hadi JavaScript itakapoviwezesha.
 
-- Unapaswa kupakia tena HTML nzima unapotumia kubadilisha skrini, jambo ambalo linaweza kuwa polepole.
-- Ni vigumu kushirikiana data kati ya skrini tofauti.
+Ikiwa ungependa kuunda skrini nyingi za ukurasa wa wavuti, suluhisho moja ni kuunda faili moja ya HTML kwa kila skrini unayotaka kuonyesha. Hata hivyo, suluhisho hili lina baadhi ya usumbufu:
 
-Njia nyingine ni kuwa na faili moja tu ya HTML, na kufafanua violezo vingi vya [HTML templates](https://developer.mozilla.org/docs/Web/HTML/Element/template) kwa kutumia kipengele cha `<template>`. Kiolezo ni kipande cha HTML kinachoweza kutumika tena ambacho hakionyeshwi na kivinjari, na kinahitaji kuanzishwa wakati wa utekelezaji kwa kutumia JavaScript.
+- Lazima upakie upya HTML yote unapobadilisha skrini, jambo ambalo linaweza kuwa polepole.
+- Ni vigumu kushiriki data kati ya skrini tofauti.
 
-### Hebu Tujenge
+Mbinu nyingine ni kuwa na faili moja tu ya HTML, na kufafanua [violezo vingi vya HTML](https://developer.mozilla.org/docs/Web/HTML/Element/template) kwa kutumia kipengele cha `<template>`. Kiolezo ni sehemu ya HTML inayoweza kutumiwa tena ambayo haionyeshwi na kivinjari, na inahitaji kuanzishwa wakati wa utekelezaji kwa kutumia JavaScript.
 
-Tutaunda programu ya benki yenye skrini mbili kuu: ukurasa wa kuingia na dashibodi. Kwanza, tuongeze kipengele cha mahali pangi katika mwili wa HTML – hapa ndipo skrini zetu zote tofauti zitaonekana:
+### Tujenge
+
+Tutaunda programu ya benki yenye skrini kuu mbili: ukurasa wa kuingia na dashibodi. Kwanza, tuongeze kipengele cha kishikilia nafasi kwenye body ya HTML yetu – hapa ndipo skrini zetu zote tofauti zitaonekana:
 
 ```html
 <div id="app">Loading...</div>
 ```
 
-**Kuelewa mahali pango hili:**
-- **Inaweka** chombo chenye ID "app" ambacho skrini zote zitaonyeshwa ndani yake
-- **Inaonyesha** ujumbe wa kuja hadi JavaScript ianzishe skrini ya kwanza
-- **Inatoa** sehemu moja ya kuingilia kwenye maudhui yetu yanayobadilika
-- **Inawezesha** upatikanaji rahisi kutoka JavaScript kwa kutumia `document.getElementById()`
+**Kuelewa kishikilia nafasi hiki:**
+- **Huunda** kontena lenye ID "app" ambamo skrini zote zitaonyeshwa
+- **Huonyesha** ujumbe wa kupakia hadi JavaScript ianzishe skrini ya kwanza
+- **Hutoa** sehemu moja ya kupachika maudhui yetu yanayobadilika
+- **Huwezesha** kulenga kwa urahisi kutoka JavaScript kwa kutumia `document.getElementById()`
 
-> 💡 **Ushauri wa Pro**: Kwa kuwa maudhui ya kipengele hiki yatabadilishwa, tunaweza kuweka ujumbe wa kuja au kiashiria kitakachoonyeshwa wakati programu inapakuja.
+> 💡 **Dokezo la Kitaalamu**: Kwa kuwa maudhui ya kipengele hiki yatabadilishwa, tunaweza kuweka ujumbe au kiashiria cha kupakia kitakachoonyeshwa programu inapopakia.
 
-Ifuatayo, tuongeze chini ya kiolezo cha HTML kwa ukurasa wa kuingia. Kwa sasa tutajumuisha kichwa na sehemu yenye kiungo ambacho tutatumia kufanya uelekezaji.
+Kisha, tuongeze kiolezo cha HTML cha ukurasa wa kuingia hapa chini. Kwa sasa tutaweka tu kichwa na sehemu iliyo na kiungo tutakachotumia kutekeleza urambazaji.
 
 ```html
 <template id="login">
@@ -178,17 +181,17 @@ Ifuatayo, tuongeze chini ya kiolezo cha HTML kwa ukurasa wa kuingia. Kwa sasa tu
 </template>
 ```
 
-**Kuvunja kiolezo hiki cha kuingia:**
-- **Hufafanua** kiolezo chenye kitambulisho cha kipekee "login" kwa ajili ya uelekezaji wa JavaScript
-- **Inajumuisha** kichwa kuu kinachotambulisha chapa ya programu
-- **Ina sehemu** ya `<section>` ya maana kuweka maudhui yanayohusiana pamoja
-- **Inatoa** kiungo cha uelekezaji kitakachompeleka mtumiaji kwenye dashibodi
+**Kuelewa vipengele vya kiolezo hiki cha kuingia:**
+- **Hufafanua** kiolezo chenye kitambulisho cha kipekee "login" cha kulengwa na JavaScript
+- **Hujumuisha** kichwa kikuu kinachoweka utambulisho wa chapa ya programu
+- **Huambatanisha** kipengele cha kisemantiki `<section>` ili kuweka pamoja maudhui yanayohusiana
+- **Hutoa** kiungo cha urambazaji kitakachowapeleka watumiaji kwenye dashibodi
 
-Kisha tutaongeza kiolezo kingine cha HTML kwa ukurasa wa dashibodi. Ukurasa huu utajumuisha sehemu tofauti:
+Kisha tutaongeza kiolezo kingine cha HTML cha ukurasa wa dashibodi. Ukurasa huu utakuwa na sehemu tofauti:
 
-- Kichwa chenye kichwa kidogo na kiungo cha kutoka
+- Kichwa chenye jina na kiungo cha kutoka
 - Salio la sasa la akaunti ya benki
-- Orodha ya miamala, inaonyeshwa kwenye meza
+- Orodha ya miamala inayoonyeshwa kwenye jedwali
 
 ```html
 <template id="dashboard">
@@ -215,88 +218,89 @@ Kisha tutaongeza kiolezo kingine cha HTML kwa ukurasa wa dashibodi. Ukurasa huu 
 </template>
 ```
 
-**Hebu kuelewa kila sehemu ya dashibodi hii:**
-- **Inaweka muundo** wa ukurasa kwa kipengele cha `<header>` chenye uelekezaji
-- **Inaonyesha** kichwa cha programu kwa usahihi kwa chapa kwenye skrini zote
-- **Inatoa** kiungo cha kutoka kinachompeleka mtu tena kwenye ukurasa wa kuingia
-- **Inaonyesha** salio la akaunti sasa kwa sehemu maalum
-- **Inaandaa** data ya miamala kwa kutumia meza ya HTML yenye muundo mzuri
-- **Hufafanua** vichwa vya meza kwa Siku, Kitu, na Kiasi
-- **Inaacha** mwili wa meza wazi kwa kuingiza maudhui ya mabadiliko baadaye
+**Tuelewe kila sehemu ya dashibodi hii:**
+- **Hupanga** ukurasa kwa kipengele cha kisemantiki `<header>` chenye urambazaji
+- **Huonyesha** jina la programu kwa uthabiti kwenye skrini zote ili kuimarisha utambulisho wa chapa
+- **Hutoa** kiungo cha kutoka kinachorudi kwenye skrini ya kuingia
+- **Huonyesha** salio la sasa la akaunti katika sehemu maalum
+- **Hupanga** data ya miamala kwa kutumia jedwali la HTML lenye muundo ufaao
+- **Hufafanua** vichwa vya jedwali vya safu wima za Tarehe, Kitu, na Kiasi
+- **Huacha** mwili wa jedwali ukiwa tupu ili maudhui yaongezwe kwa nguvu baadaye
 
-> 💡 **Ushauri wa Pro**: Unapotengeneza violezo vya HTML, ikiwa ungependa kuona ni kama inaonekana vipi, unaweza kutaja mstari wa `<template>` na `</template>` kwa kuziweka ndani ya `<!-- -->`.
+> 💡 **Dokezo la Kitaalamu**: Unapounda violezo vya HTML, ukitaka kuona vitakavyofanana, unaweza kuweka alama za maoni kwenye mistari ya `<template>` na `</template>` kwa kuifunga kwa `<!-- -->`.
 
-### 🔄 **Ukaguzi wa Kielekezi**
+### 🔄 **Tathmini ya Kifundishaji**
 **Kuelewa Mfumo wa Violezo**: Kabla ya kutekeleza JavaScript, hakikisha unaelewa:
-- ✅ Violezo vinatofautianaje na vipengele vya kawaida vya HTML
-- ✅ Kwa nini violezo hubaki visivyoonekana hadi vianzishwe na JavaScript
-- ✅ Umuhimu wa muundo wa maana wa HTML katika violezo
-- ✅ Jinsi violezo vinavyowawezesha vipengele vya UI vinavyoweza kutumika tena
+- ✅ Jinsi violezo vinavyotofautiana na vipengele vya kawaida vya HTML
+- ✅ Kwa nini violezo hubaki vimefichwa hadi JavaScript ivianzishe
+- ✅ Umuhimu wa muundo wa HTML wa kisemantiki katika violezo
+- ✅ Jinsi violezo vinavyowezesha vipengele vya kiolesura vinavyoweza kutumiwa tena
 
-**Jaribio la Haraka Binafsi**: Nini hutokea ikiwa utaondoa lebo za `<template>` kutoka kwenye HTML yako?
-*Jibu: Maudhui yanakuwa yanaonekana mara moja na hupoteza kazi ya kiolezo*
+**Jaribio la Haraka la Kujipima**: Nini hutokea ukiondoa tagi za `<template>` zinazozunguka HTML yako?
+*Jibu: Maudhui huonekana mara moja na kupoteza utendaji wake wa kiolezo*
 
-**Faida za Usanifu**: Violezo vinatoa:
-- **Matumizi tena**: Ufafanuzi mmoja, matukio mengi
-- **Utendaji**: Hakuna uchambuzi wa ziada wa HTML
-- **Usimamizi**: Muundo wa UI ulio katikati
-- **Ubunifu**: Kubadilisha maudhui kwa urahisi
+**Manufaa ya Usanifu**: Violezo hutoa:
+- **Uwezo wa kutumiwa tena**: Ufafanuzi mmoja, nakala nyingi
+- **Utendaji**: Hakuna uchanganuzi wa HTML unaojirudia bila sababu
+- **Urahisi wa kudumisha**: Muundo wa kiolesura umewekwa pamoja
+- **Unyumbufu**: Kubadilisha maudhui kwa nguvu
 
-✅ Kwa nini unadhani tunatumia sifa za `id` kwenye violezo? Je, tungeweza kutumia kitu kingine kama madarasa?
+✅ Unafikiri kwa nini tunatumia sifa za `id` kwenye violezo? Je, tunaweza kutumia kitu kingine kama vile class?
 
-## Kuleta Violezo Kuwa Hai kwa JavaScript
+## Kufanya Violezo Viwe Hai kwa JavaScript
 
-Sasa tunahitaji kufanya violezo vyetu viwe na kazi. Kama vile printa ya 3D inavyochukua ramani ya kidijitali na kutengeneza kitu halisi, JavaScript huchukua violezo vilivyo fichwa na vinafanya vipengele vinaweza kuonekana, vinavyointerakti vinavyoonekana na vinavyotumiwa na watumiaji.
+Sasa tunahitaji kufanya violezo vyetu vifanye kazi. Kama vile printa ya 3D inavyotumia mchoro wa kidijitali kuunda kitu halisi, JavaScript huchukua violezo vyetu vilivyofichwa na kuunda vipengele vinavyoonekana na kuingiliana navyo ambavyo watumiaji wanaweza kuona na kutumia.
 
-Mchakato unafuata hatua tatu thabiti zinazotengeneza msingi wa maendeleo ya wavuti za kisasa. Ukielewa muundo huu, utaona mfano huu katika fremu na maktaba nyingi.
+Mchakato huu hufuata hatua tatu thabiti zinazounda msingi wa uundaji wa kisasa wa wavuti. Ukishaelewa muundo huu, utauona katika mifumo na maktaba nyingi.
 
-Ikiwa uta jaribu faili yako ya HTML katika kivinjari, utaona kwamba inakaa kuonyesha `Loading...`. Hii ni kwa sababu tunahitaji kuongeza sehemu ya JavaScript ili kuanzisha na kuonyesha violezo vya HTML.
+Ukijaribu faili yako ya sasa ya HTML kwenye kivinjari, utaona kwamba inakwama ikionyesha `Loading...`. Hii ni kwa sababu tunahitaji kuongeza msimbo wa JavaScript ili kuanzisha na kuonyesha violezo vya HTML.
 
-Kuanza kiolezo kawaida hufanywa kwa hatua 3:
+Kuanzisha kiolezo kwa kawaida hufanywa kwa hatua 3:
 
-1. Pata kipengele cha kiolezo kwenye DOM, kwa mfano kwa kutumia [`document.getElementById`](https://developer.mozilla.org/docs/Web/API/Document/getElementById).
+1. Pata kipengele cha kiolezo katika DOM, kwa mfano kwa kutumia [`document.getElementById`](https://developer.mozilla.org/docs/Web/API/Document/getElementById).
 2. Nakili kipengele cha kiolezo, kwa kutumia [`cloneNode`](https://developer.mozilla.org/docs/Web/API/Node/cloneNode).
-3. Ambatisha kwenye DOM chini ya kipengele kinachoonekana, kwa mfano kwa kutumia [`appendChild`](https://developer.mozilla.org/docs/Web/API/Node/appendChild).
+3. Kiambatishe kwenye DOM chini ya kipengele kinachoonekana, kwa mfano kwa kutumia [`appendChild`](https://developer.mozilla.org/docs/Web/API/Node/appendChild).
 
 ```mermaid
 flowchart TD
-    A[🔍 Hatua 1: Tafuta Kiolezo] --> B[📋 Hatua 2: Nakili Kiolezo]
-    B --> C[🔗 Hatua 3: Ambatisha kwenye DOM]
+    A[🔍 Step 1: Find Template] --> B[📋 Step 2: Clone Template]
+    B --> C[🔗 Step 3: Attach to DOM]
     
     A1["document.getElementById('login')"] --> A
     B1["template.content.cloneNode(true)"] --> B  
     C1["app.appendChild(view)"] --> C
     
-    C --> D[👁️ Kiolezo Kinaonekana kwa Mtumiaji]
+    C --> D[👁️ Template Visible to User]
     
     style A fill:#e1f5fe
     style B fill:#f3e5f5
     style C fill:#e8f5e8
     style D fill:#fff3e0
 ```
-**Maelezo ya mchakato kwa picha:**
-- **Hatua 1** inapata kiolezo kilichofichwa ndani ya muundo wa DOM
-- **Hatua 2** inaunda nakala inayoweza kuhaririwa salama
-- **Hatua 3** inaingiza nakala kwenye eneo la ukurasa linaloonekana
-- **Matokeo** ni skrini inayofanya kazi ambayo watumiaji wanaweza kuingiliana nayo
 
-✅ Kwa nini tunahitaji kunakili kiolezo kabla ya kukibandika kwenye DOM? Unadhani ni nini kingetokea ikiwa tungeacha hatua hii?
+**Muhtasari wa hatua kwa picha:**
+- **Hatua ya 1** hutafuta kiolezo kilichofichwa katika muundo wa DOM
+- **Hatua ya 2** huunda nakala inayoweza kurekebishwa kwa usalama
+- **Hatua ya 3** huingiza nakala hiyo katika eneo la ukurasa linaloonekana
+- **Matokeo** ni skrini inayofanya kazi na ambayo watumiaji wanaweza kuingiliana nayo
+
+✅ Kwa nini tunahitaji kunakili kiolezo kabla ya kukiambatisha kwenye DOM? Unafikiri nini kingetokea tukiruka hatua hii?
 
 ### Kazi
 
-Tengeneza faili mpya iitwayo `app.js` katika folda ya mradi wako na ingiza faili hiyo kwenye sehemu ya `<head>` ya HTML yako:
+Unda faili mpya inayoitwa `app.js` kwenye folda ya mradi wako na uingize faili hiyo katika sehemu ya `<head>` ya HTML yako:
 
 ```html
 <script src="app.js" defer></script>
 ```
 
-**Kuelewa uingizaji wa script hii:**
-- **Inaunganisha** faili ya JavaScript na hati yetu ya HTML
-- **Inatumia** sifa ya `defer` kuhakikisha script inaenda baada ya uchambuzi wa HTML kukamilika
-- **Inaruhusu** upatikanaji wa vipengele vyote vya DOM kwa sababu viko tayari kabla ya utekelezaji wa script
-- **Inafuata** mbinu bora za kisasa za kupakia script na utendaji
+**Kuelewa uingizaji wa hati hii:**
+- **Huunganisha** faili ya JavaScript na hati yetu ya HTML
+- **Hutumia** sifa ya `defer` kuhakikisha hati inaendeshwa baada ya uchanganuzi wa HTML kukamilika
+- **Huwezesha** kufikia vipengele vyote vya DOM kwa kuwa vimepakiwa kikamilifu kabla ya utekelezaji wa hati
+- **Hufuata** mbinu bora za kisasa za upakiaji wa hati na utendaji
 
-Sasa katika `app.js`, tutaunda kazi mpya iitwayo `updateRoute`:
+Sasa katika `app.js`, tutaunda kitendakazi kipya `updateRoute`:
 
 ```js
 function updateRoute(templateId) {
@@ -308,71 +312,73 @@ function updateRoute(templateId) {
 }
 ```
 
-**Hatua kwa hatua, hivi ndivyo inavyotokea:**
-- **Inapata** kipengele cha kiolezo kwa kutumia ID yake ya kipekee
-- **Inatengeneza** nakala halisi ya maudhui ya kiolezo kwa kutumia `cloneNode(true)`
-- **Inatafuta** kontena ya programu ambapo maudhui yataonyeshwa
-- **Inatakata** maudhui yoyote yaliyopo kwenye kontena ya programu
-- **Inaingiza** maudhui ya kiolezo kilichonakiliwa kwenye DOM inayoonekana
+**Hatua kwa hatua, hivi ndivyo vinavyotokea:**
+- **Hutafuta** kipengele cha kiolezo kwa kutumia kitambulisho chake cha kipekee
+- **Huunda** nakala ya kina ya maudhui ya kiolezo kwa kutumia `cloneNode(true)`
+- **Hupata** kontena la programu ambamo maudhui yataonyeshwa
+- **Hufuta** maudhui yoyote yaliyopo kwenye kontena la programu
+- **Huingiza** maudhui ya kiolezo kilichonakiliwa katika DOM inayoonekana
 
-Sasa itaje kazi hii na kiolezo kimoja na uangalie matokeo.
+Sasa ita kitendakazi hiki kwa kutumia kiolezo kimoja na uangalie matokeo.
 
 ```js
 updateRoute('login');
 ```
 
-**Kazi ya wito huu wa kazi:**
-- **Inaamsha** kiolezo cha kuingia kwa kupitisha ID yake kama vigezo
-- **Inaonyesha** jinsi ya kubadilisha skrini za programu kwa mpangilio wa programu
-- **Inaonyesha** skrini ya kuingia badala ya ujumbe wa "Loading..."
+**Kile ambacho mwito huu wa kitendakazi hutimiza:**
+- **Huwasha** kiolezo cha kuingia kwa kupitisha kitambulisho chake kama kigezo
+- **Huonyesha** jinsi ya kubadilisha kati ya skrini tofauti za programu kwa njia ya programu
+- **Huonyesha** skrini ya kuingia badala ya ujumbe wa "Inapakia..."
 
-✅ Kusudi la msimbo huu `app.innerHTML = '';` ni nini? Nini hutokea bila huo?
+✅ Msimbo huu `app.innerHTML = '';` una madhumuni gani? Nini hutokea usipoujumuisha?
 
-## Kutengeneza Njia
+## Kuunda Njia
 
-Routing lina maana ya kuunganisha URLs na maudhui sahihi. Fikiria jinsi waendeshaji wa simu wa zamani walivyotumia meza za kuwasilisha simu – walichukua ombi la kuingia na kulielekeza mahali sahihi. Routing ya wavuti hufanya kazi kwa njia sawa, inachukua ombi la URL na kuamua ni maudhui gani yaonyeshwe.
+Kimsingi, uelekezaji ni kuhusu kuunganisha URL na maudhui yanayofaa. Fikiria jinsi waendeshaji simu wa zamani walivyotumia mbao za kubadilishia simu kuunganisha simu – walipokea ombi linaloingia na kulielekeza kwenye lengwa sahihi. Uelekezaji wa wavuti hufanya kazi kwa namna inayofanana, hupokea ombi la URL na kubaini maudhui ya kuonyesha.
 
 ```mermaid
 flowchart LR
-    A["🌐 Njia ya URL<br/>/dashboard"] --> B["🗺️ Kitu cha Nyanja<br/>Uchunguzi"]
-    B --> C["🎯 Kitambulisho cha Kiolezo<br/>'dashboard'"]
-    C --> D["📌 Tafuta Kiolezo<br/>pataElementById"]
-    D --> E["👁️ Onyesha Skrini<br/>Nakili & Ongeza"]
+    A["🌐 URL Path<br/>/dashboard"] --> B["🗺️ Routes Object<br/>Lookup"]
+    B --> C["🎯 Template ID<br/>'dashboard'"]
+    C --> D["📌 Find Template<br/>getElementById"]
+    D --> E["👁️ Display Screen<br/>Clone & Append"]
     
     F["📍 /login"] --> G["🎯 'login'"]
-    H["📍 /unknown"] --> I["❌ Haipatikani"]
-    I --> J["🔄 Elekeza tena kwenda /login"]
+    H["📍 /unknown"] --> I["❌ Not Found"]
+    I --> J["🔄 Redirect to /login"]
     
     style B fill:#e3f2fd
     style E fill:#e8f5e8
     style I fill:#ffebee
     style J fill:#fff3e0
 ```
-Kiasa, seva za wavuti zilishughulikia hili kwa kuhudumia faili tofauti za HTML kwa URLs tofauti. Kwa kuwa tunajenga programu moja ya ukurasa, tunahitaji kushughulikia routing hii wenyewe kwa JavaScript. Njia hii inatupa udhibiti zaidi juu ya uzoefu wa mtumiaji na utendaji.
+
+Kijadi, seva za wavuti zilishughulikia hili kwa kutoa faili tofauti za HTML kwa URL tofauti. Kwa kuwa tunaunda programu ya ukurasa mmoja, tunahitaji kushughulikia uelekezaji huu wenyewe kwa kutumia JavaScript. Mbinu hii hutupatia udhibiti zaidi wa uzoefu wa mtumiaji na utendaji.
 
 ```mermaid
 flowchart LR
-    A["🌐 Njia ya URL<br/>/dashboard"] --> B["🗺️ Kitu cha Njia<br/>Kagua"]
-    B --> C["🎯 Kitambulisho cha Kiolezi<br/>'dashboard'"]
-    C --> D["📄 Tafuta Kiolezi<br/>getElementById"]
-    D --> E["👁️ Onyesha Skrini<br/>Nakili & Ambatisha"]
+    A["🌐 URL Path<br/>/dashboard"] --> B["🗺️ Routes Object<br/>Lookup"]
+    B --> C["🎯 Template ID<br/>'dashboard'"]
+    C --> D["📄 Find Template<br/>getElementById"]
+    D --> E["👁️ Display Screen<br/>Clone & Append"]
     
     F["📍 /login"] --> G["🎯 'login'"]
-    H["📍 /unknown"] --> I["❌ Haipatikani"]
-    I --> J["🔄 Elekeza tena kwenda /login"]
+    H["📍 /unknown"] --> I["❌ Not Found"]
+    I --> J["🔄 Redirect to /login"]
     
     style B fill:#e3f2fd
     style E fill:#e8f5e8
     style I fill:#ffebee
     style J fill:#fff3e0
 ```
-**Kuelewa mtiririko wa routing:**
-- **Mabadiliko ya URL** husababisha utafutaji kwenye usanidi wa njia zetu
-- **Njia halali** zinaelekezwa kwenye template maalum za uonyesaji
-- **Njia zisizo halali** husababisha tabia ya badiliko ili kuzuia hali za kuvunjika
-- **Uonyesaji wa template** unafuata mchakato wa hatua tatu tuliyo nayo awali
 
-Tunapozungumzia programu ya mtandao, tunaita *Routing* kama nia ya kubainisha **URL** kwa skrini maalum zinazosuguliwa kuonyeshwa. Kwenye tovuti yenye faili nyingi za HTML, hili hufanyika moja kwa moja kwani njia za faili zinaonekana kwenye URL. Kwa mfano, ikiwa una faili hizi katika folda ya mradi wako:
+**Kuelewa mtiririko wa uelekezaji:**
+- **Mabadiliko ya URL** huanzisha utafutaji katika usanidi wa njia zetu
+- **Njia halali** huunganishwa na vitambulisho maalum vya violezo kwa ajili ya uwasilishaji
+- **Njia zisizohalali** huanzisha tabia mbadala ili kuzuia hali zisizofanya kazi
+- **Uwasilishaji wa kiolezo** hufuata mchakato wa hatua tatu tuliojifunza awali
+
+Tunapozungumzia programu ya wavuti, tunaita *Uelekezaji* nia ya kuhusisha **URL** na skrini maalum zinazopaswa kuonyeshwa. Kwenye tovuti yenye faili nyingi za HTML, hili hufanyika kiotomatiki kwa kuwa njia za faili huonyeshwa kwenye URL. Kwa mfano, tukiwa na faili hizi kwenye folda ya mradi wako:
 
 ```
 mywebsite/index.html
@@ -380,7 +386,7 @@ mywebsite/login.html
 mywebsite/admin/index.html
 ```
 
-Ikiwa unaanzisha seva ya wavuti na `mywebsite` kama mzizi, ramani ya URL itakuwa:
+Ukiunda seva ya wavuti yenye `mywebsite` kama mzizi, ulinganifu wa URL utakuwa:
 
 ```
 https://site.com            --> mywebsite/index.html
@@ -388,7 +394,7 @@ https://site.com/login.html --> mywebsite/login.html
 https://site.com/admin/     --> mywebsite/admin/index.html
 ```
 
-Hata hivyo, kwa programu yetu ya wavuti tunatumia faili moja la HTML lenye skrini zote, hivyo tabia hii ya msingi haitatupatia msaada. Tunapaswa kutengeneza ramani hii kwa mkono na kufanya sasisho la template inayoonyeshwa kwa kutumia JavaScript.
+Hata hivyo, kwa programu yetu ya wavuti tunatumia faili moja ya HTML iliyo na skrini zote, kwa hiyo tabia hii ya kawaida haitatusaidia. Lazima tuunde ramani hii wenyewe na tusasishe kiolezo kinachoonyeshwa kwa kutumia JavaScript.
 
 ### Kazi
 
@@ -402,11 +408,12 @@ const routes = {
 ```
 
 **Kuelewa usanidi huu wa njia:**
-- **Hufafanua** ramani kati ya njia za URL na kitambulisho cha template
-- **Inatumia** muundo wa kitu ambapo funguo ni njia za URL na thamani ni taarifa za template
-- **Inaruhusu** urahisi wa kutafuta kiolezo cha kuonyesha kwa URL yoyote
-- **Inatoa** muundo unaoweza kupanuka kwa kuongeza njia mpya siku zijazo
-Sasa hebu tubadilishe kidogo kazi ya `updateRoute`. Badala ya kupeana moja kwa moja `templateId` kama hoja, tunataka kuipata kwa kuangalia kwanza URL ya sasa, kisha tutumie ramani yetu kupata thamani inayolingana ya template ID. Tunaweza kutumia [`window.location.pathname`](https://developer.mozilla.org/docs/Web/API/Location/pathname) kupata sehemu ya njia kutoka kwenye URL pekee.
+- **Hufafanua** ulinganifu kati ya njia za URL na vitambulisho vya violezo
+- **Hutumia** sintaksia ya kitu ambapo funguo ni njia za URL na thamani zina maelezo ya violezo
+- **Huwezesha** kutafuta kwa urahisi kiolezo cha kuonyesha kwa URL yoyote
+- **Hutoa** muundo unaoweza kupanuliwa kwa kuongeza njia mpya baadaye
+
+Sasa hebu tubadilishe kidogo kazi ya `updateRoute`. Badala ya kupitisha moja kwa moja `templateId` kama hoja, tunataka kuipata kwa kuangalia kwanza URL ya sasa, kisha tutumie ramani yetu kupata thamani inayolingana ya kitambulisho cha kiolezo. Tunaweza kutumia [`window.location.pathname`](https://developer.mozilla.org/docs/Web/API/Location/pathname) kupata tu sehemu ya njia kutoka kwenye URL.
 
 ```js
 function updateRoute() {
@@ -421,22 +428,22 @@ function updateRoute() {
 }
 ```
 
-**Kuvunja kile kinachotokea hapa:**
-- **Inachukua** njia ya sasa kutoka kwenye URL ya kibrowza kwa kutumia `window.location.pathname`
-- **Inaangalia** usanidi wa njia unaolingana kwenye kengele letu la routes
-- **Inapata** template ID kutoka kwenye usanidi wa njia
-- **Inafuata** mchakato ule ule wa kuonyesha template kama hapo awali
-- **Inaunda** mfumo unaobadilika unaojibu mabadiliko ya URL
+**Kufafanua kinachotokea hapa:**
+- **Hutoa** njia ya sasa kutoka kwenye URL ya kivinjari kwa kutumia `window.location.pathname`
+- **Hutafuta** usanidi wa njia unaolingana katika kitu chetu cha routes
+- **Hupata** kitambulisho cha kiolezo kutoka kwenye usanidi wa njia
+- **Hufuata** mchakato uleule wa uonyeshaji wa violezo kama hapo awali
+- **Huunda** mfumo unaojibu mabadiliko ya URL
 
-Hapa tumerondoa njia tulizotangaza kwa template inayolingana. Unaweza kujaribu kuona kama inafanya kazi ipasavyo kwa kubadilisha URL kwa mkono katika kivinjari chako.
+Hapa tulipangia njia tulizotangaza kwa violezo vinavyolingana. Unaweza kujaribu kuthibitisha kuwa inafanya kazi ipasavyo kwa kubadilisha URL mwenyewe kwenye kivinjari chako.
 
-✅ Nini kinatokea ikiwa utaingiza njia isiyotambulika kwenye URL? Tunawezaje kutatua hili?
+✅ Nini hutokea ukiingiza njia isiyojulikana kwenye URL? Tunawezaje kutatua hili?
 
-## Kuongeza Uelekezaji (Navigation)
+## Kuongeza Urambazaji
 
-Baada ya kuweka routing, watumiaji wanahitaji njia ya kuvinjari ndani ya app. Tovuti za kawaida hurudisha kurasa zote zozote wanapobofya viungo, lakini sisi tunataka kusasisha URL na maudhui bila kupakia ukurasa upya. Hii huunda uzoefu laini kama vile programu za desktop zinavyobadilisha kati ya maoni tofauti.
+Baada ya kuweka mfumo wa uelekezaji, watumiaji wanahitaji njia ya kuvinjari programu. Tovuti za kawaida hupakia upya kurasa nzima unapobofya viungo, lakini tunataka kusasisha URL na maudhui bila kuonyesha upya ukurasa. Hii huleta utumiaji laini zaidi, unaofanana na jinsi programu za kompyuta za mezani zinavyobadilisha kati ya mionekano tofauti.
 
-Tunahitaji kuratibu vitu viwili: kusasisha URL ya kivinjari ili watumiaji waweze kuweka alama kurasa na kushiriki viungo, na kuonyesha maudhui yanayofaa. Ikiwa itatekelezwa ipasavyo, hii huunda uelekezaji usio na mshono ambao watumiaji wanatarajia kutoka kwa programu za kisasa.
+Tunahitaji kuratibu mambo mawili: kusasisha URL ya kivinjari ili watumiaji waweze kuhifadhi kurasa kwenye alamisho na kushiriki viungo, na kuonyesha maudhui yanayofaa. Utekelezaji ukiwa sahihi, hili huunda urambazaji usio na mshono ambao watumiaji wanatarajia kutoka kwa programu za kisasa.
 
 ```mermaid
 sequenceDiagram
@@ -445,76 +452,77 @@ sequenceDiagram
     participant App
     participant Template
     
-    User->>Browser: Kubofya kiungo "Ingia"
-    Browser->>App: tukio la onclick limeanzishwa
+    User->>Browser: Clicks "Login" link
+    Browser->>App: onclick event triggered
     App->>App: preventDefault() & navigate('/dashboard')
     App->>Browser: history.pushState('/dashboard')
-    Browser->>Browser: URL inasasishwa kuwa /dashboard
-    App->>App: updateRoute() imeitwa
-    App->>Template: Tafuta & nakili templeti ya dashibodi
-    Template->>App: Rejesha yaliyokopiwa
-    App->>Browser: Badilisha maudhui ya app na templeti
-    Browser->>User: Onyesha skrini ya dashibodi
+    Browser->>Browser: URL updates to /dashboard
+    App->>App: updateRoute() called
+    App->>Template: Find & clone dashboard template
+    Template->>App: Return cloned content
+    App->>Browser: Replace app content with template
+    Browser->>User: Display dashboard screen
     
-    Note over User,Template: Mtumiaji anabonyeza kitufe cha nyuma cha kivinjari
+    Note over User,Template: User clicks browser back button
     
-    User->>Browser: Kubofya kitufe cha nyuma
-    Browser->>Browser: Historia inarudi nyuma hadi /login
-    Browser->>App: tukio la popstate limeanzishwa
-    App->>App: updateRoute() imeitwa kwa kiotomatiki
-    App->>Template: Tafuta & nakili templeti ya kuingia
-    Template->>App: Rejesha yaliyokopiwa
-    App->>Browser: Badilisha maudhui ya app na templeti
-    Browser->>User: Onyesha skrini ya kuingia
+    User->>Browser: Clicks back button
+    Browser->>Browser: History moves back to /login
+    Browser->>App: popstate event fired
+    App->>App: updateRoute() called automatically
+    App->>Template: Find & clone login template
+    Template->>App: Return cloned content
+    App->>Browser: Replace app content with template
+    Browser->>User: Display login screen
 ```
-### 🔄 **Ukaguzi wa Kipekee wa Kitaalamu**
-**Msimbo wa Programu ya Ukurasa Mmoja**: Hakiki ufahamu wako wa mfumo mzima:
-- ✅ Routing upande wa mteja ni tofauti vipi na routing za kawaida upande wa seva?
-- ✅ Kwa nini History API ni muhimu kwa uelekezaji mzuri wa SPA?
-- ✅ Template zinawezaje kufanya maudhui ya mabadiliko bila kupakia ukurasa upya?
-- ✅ Nini nafasi ya kushughulikia matukio katika kukamata uelekezaji?
 
-**Muungano wa Mfumo**: SPA yako inaonyesha:
-- **Usimamizi wa Template**: Vipengele vinavyoweza kutumika tena vya UI vyenye maudhui yanayobadilika
-- **Routing Upande wa Mteja**: Usimamizi wa URL bila maombi ya seva
-- **Mali Zilizotokana na Matukio**: Uelekezaji na mwingiliano wa mtumiaji unaojibu haraka
-- **Muungano wa Kivinjari**: Historia na usaidizi wa vitufe vya nyuma/juu
-- **Uboreshaji wa Utendaji**: Mabadiliko ya kasi na kupunguza mzigo wa seva
+### 🔄 **Ukaguzi wa Uelewa**
+**Muundo wa Programu ya Ukurasa Mmoja**: Thibitisha uelewa wako wa mfumo mzima:
+- ✅ Uelekezaji wa upande wa mteja unatofautianaje na uelekezaji wa kawaida wa upande wa seva?
+- ✅ Kwa nini History API ni muhimu kwa urambazaji sahihi wa SPA?
+- ✅ Violezo huwezeshaje maudhui yanayobadilika bila kupakia upya ukurasa?
+- ✅ Ushughulikiaji wa matukio una jukumu gani katika kunasa urambazaji?
 
-**Mifumo ya Kitaalamu**: Umetekeleza:
-- **Utofauti wa Mfano na Mwonekano**: Template ziko mbali na mantiki ya programu
-- **Usimamizi wa Hali**: Hali ya URL inalingana na maudhui yanayoonyeshwa
-- **Maboresho ya Polepole**: JavaScript huongeza uwezo wa msingi wa HTML
-- **Uzoefu wa Mtumiaji**: Uelekezaji laini, kama programu, bila upakiaji upya wa ukurasa
+**Ujumuishaji wa Mfumo**: SPA yako inaonyesha:
+- **Usimamizi wa Violezo**: Vipengele vya kiolesura vinavyoweza kutumiwa tena na maudhui yanayobadilika
+- **Uelekezaji wa Upande wa Mteja**: Usimamizi wa URL bila maombi ya seva
+- **Muundo Unaotegemea Matukio**: Urambazaji unaojibu na mwingiliano wa mtumiaji
+- **Ujumuishaji wa Kivinjari**: Utendaji ufaao wa historia na vitufe vya kurudi/mbele
+- **Uboreshaji wa Utendaji**: Mabadiliko ya haraka na kupunguza mzigo wa seva
 
-> � **Maarifa ya Msingi wa Miundo**: Vipengele vya Mfumo wa Uelekezaji
+**Miundo ya Kitaalamu**: Umetekeleza:
+- **Utenganishaji wa Model-View**: Violezo vimetenganishwa na mantiki ya programu
+- **Usimamizi wa Hali**: Hali ya URL imesawazishwa na maudhui yanayoonyeshwa
+- **Uboreshaji Endelevu**: JavaScript huboresha utendaji wa msingi wa HTML
+- **Utumiaji wa Mtumiaji**: Urambazaji laini kama wa programu bila kuonyesha upya kurasa
+
+> � **Dokezo la Muundo**: Vipengele vya Mfumo wa Urambazaji
 >
-> **Unavyojenga:**
-> - **🔄 Usimamizi wa URL**: Husasisha bar ya anwani ya kivinjari bila upakiaji upya
-> - **📋 Mfumo wa Template**: Hubadilisha maudhui kulingana na njia ya sasa  
-> - **📚 Muungano wa Historia**: Huhifadhi vitufe vya kivinjari vya nyuma/juu
-> - **🛡️ Kushughulikia Makosa**: Mikakati ya kurejesha hali wakati njia si halali
+> **Unachounda:**
+> - **🔄 Usimamizi wa URL**: Husasisha upau wa anwani wa kivinjari bila kupakia upya kurasa
+> - **📋 Mfumo wa Violezo**: Hubadilisha maudhui kulingana na njia ya sasa  
+> - **📚 Ujumuishaji wa Historia**: Huhifadhi utendaji wa vitufe vya kurudi/mbele vya kivinjari
+> - **🛡️ Ushughulikiaji wa Hitilafu**: Njia mbadala zinazofaa kwa njia zisizo sahihi au zinazokosekana
 >
-> **Vipengele hus働ana vipi:**
-> - **Husikiliza** matukio ya uelekezaji (kubofya, mabadiliko ya historia)
+> **Jinsi vipengele vinavyofanya kazi pamoja:**
+> - **Husikiliza** matukio ya urambazaji (mibofyo, mabadiliko ya historia)
 > - **Husasisha** URL kwa kutumia History API
-> - **Hutoa** template inayofaa kwa njia mpya
-> - **Huhakikisha** uzoefu usio na mshono kwa mtumiaji wote
+> - **Hutoa** kiolezo kinachofaa kwa njia mpya
+> - **Hudumisha** utumiaji usio na mshono kwa mtumiaji katika mchakato mzima
 
-Hatua inayofuata kwa app yetu ni kuweza kuvinjari kati ya kurasa bila kubadilisha URL kwa mkono. Hii inamaanisha vitu viwili:
+Hatua inayofuata ya programu yetu ni kuongeza uwezekano wa kuvinjari kati ya kurasa bila kubadilisha URL mwenyewe. Hili linahusisha mambo mawili:
 
   1. Kusasisha URL ya sasa
-  2. Kusasisha template inayotolewa kulingana na URL mpya
+  2. Kusasisha kiolezo kinachoonyeshwa kulingana na URL mpya
 
-Tumejadili sehemu ya pili kwa kazi ya `updateRoute`, sasa tunapaswa kubaini jinsi ya kusasisha URL ya sasa.
+Tayari tumeshughulikia sehemu ya pili kwa kutumia kazi ya `updateRoute`, kwa hiyo tunahitaji kutafuta jinsi ya kusasisha URL ya sasa.
 
-Tutahitaji kutumia JavaScript na hasa [`history.pushState`](https://developer.mozilla.org/docs/Web/API/History/pushState) ambayo huruhusu kusasisha URL na kuunda rekodi mpya katika historia ya kuvinjari, bila kupakia upya HTML.
+Tutahitaji kutumia JavaScript, na hasa [`history.pushState`](https://developer.mozilla.org/docs/Web/API/History/pushState), inayowezesha kusasisha URL na kuunda ingizo jipya katika historia ya kuvinjari bila kupakia upya HTML.
 
-> ⚠️ **Kumbuka Muhimu**: Ingawa kipengele cha kiungo cha HTML [`<a href>`](https://developer.mozilla.org/docs/Web/HTML/Element/a) kinaweza kutumika peke yake kuunda viungo vya URL tofauti, kivinjari kitafanya kupakia upya HTML kwa kawaida. Ni muhimu kuzuia tabia hii wakati wa kushughulikia routing kwa javascript ya kawaida, kwa kutumia preventDefault() kwenye tukio la kubofya.
+> ⚠️ **Dokezo Muhimu**: Ingawa kipengele cha nanga cha HTML [`<a href>`](https://developer.mozilla.org/docs/Web/HTML/Element/a) kinaweza kutumiwa chenyewe kuunda viungo vya URL tofauti, kwa chaguomsingi kitasababisha kivinjari kipakie upya HTML. Ni muhimu kuzuia tabia hii tunaposhughulikia uelekezaji kwa JavaScript maalum, kwa kutumia kazi ya preventDefault() kwenye tukio la kubofya.
 
 ### Kazi
 
-Hebu tengeneze kazi mpya tunayoweza kutumia kuvinjari ndani ya app yetu:
+Hebu tuunde kazi mpya tunayoweza kutumia kuvinjari ndani ya programu yetu:
 
 ```js
 function navigate(path) {
@@ -523,15 +531,15 @@ function navigate(path) {
 }
 ```
 
-**Kuelewa kazi hii ya uelekezaji:**
-- **Husasisha** URL ya kivinjari hadi njia mpya kwa kutumia `history.pushState`
-- **Inaongeza** rekodi mpya kwenye orodha ya historia ya kivinjari kwa usaidizi wa vitufe vya nyuma/juu
-- **Inachochea** kazi ya `updateRoute()` kuonyesha template inayofaa
-- **Huhakikisha** uzoefu wa programu ya ukurasa mmoja bila kupakia upya kurasa
+**Kuelewa kazi hii ya urambazaji:**
+- **Husasisha** URL ya kivinjari iwe njia mpya kwa kutumia `history.pushState`
+- **Huongeza** ingizo jipya kwenye orodha ya historia ya kivinjari ili vitufe vya kurudi/mbele vifanye kazi ipasavyo
+- **Huwasha** kazi ya `updateRoute()` ili kuonyesha kiolezo kinacholingana
+- **Hudumisha** utumiaji wa programu ya ukurasa mmoja bila kupakia upya kurasa
 
-Njia hii kwanza husasisha URL ya sasa kulingana na njia iliyopewa, kisha husasisha template. Mali `window.location.origin` hurudisha mzizi wa URL, ikiruhusu kujenga URL kamili kutoka njia iliyotolewa.
+Mbinu hii kwanza husasisha URL ya sasa kulingana na njia iliyotolewa, kisha husasisha kiolezo. Sifa ya `window.location.origin` hurejesha mzizi wa URL, na kutuwezesha kuunda upya URL kamili kutoka kwa njia iliyotolewa.
 
-Sasa tunayo kazi hii, tunaweza kushughulikia tatizo la ikiwa njia haipatikani kwenye njia zilizotangazwa. Tutabadilisha kazi ya `updateRoute` kwa kuongeza njia mbadala ya moja ya njia zilizopo ikiwa hatuwezi kupata mechi.
+Sasa kwa kuwa tuna kazi hii, tunaweza kutatua tatizo la njia kutolingana na njia yoyote iliyofafanuliwa. Tutarekebisha kazi ya `updateRoute` kwa kuongeza njia mbadala ya kuelekeza kwenye mojawapo ya njia zilizopo ikiwa hatutapata inayolingana.
 
 ```js
 function updateRoute() {
@@ -551,14 +559,14 @@ function updateRoute() {
 ```
 
 **Mambo muhimu ya kukumbuka:**
-- **Huhakiki** kama njia ipo kwa njia ya sasa
-- **Huelekeza tena** kwenda ukurasa wa login wakati njia isiyoruhusiwa imetumika
-- **Hutoa** njia mbadala inayozuia uelekezaji kuharibika
-- **Huhakikisha** watumiaji daima wanaona skrini halali, hata kwa URL zisizo sahihi
+- **Huangalia** kama kuna njia ya URL ya sasa
+- **Huelekeza upya** hadi ukurasa wa kuingia panapofikiwa njia isiyo sahihi
+- **Hutoa** utaratibu mbadala unaozuia urambazaji kuvunjika
+- **Huhakikisha** watumiaji wanaona skrini halali kila wakati, hata URL zinapokuwa si sahihi
 
-Kama njia haipatikani, sasa tutamwelekeza tena kwenye ukurasa wa `login`.
+Ikiwa njia haiwezi kupatikana, sasa tutaelekeza upya hadi ukurasa wa `login`.
 
-Sasa hebu tengeneze kazi ya kupata URL wakati kiungo kinapobofiwa, na kuzuia tabia ya kawaida ya kivinjari:
+Sasa hebu tuunde kazi ya kupata URL kiungo kinapobofya na kuzuia tabia chaguomsingi ya kiungo ya kivinjari:
 
 ```js
 function onLinkClick(event) {
@@ -567,11 +575,11 @@ function onLinkClick(event) {
 }
 ```
 
-**Kuvunja mtunzi wa kubofya huu:**
-- **Huzuia** tabia ya kawaida ya kivinjari kwa kutumia `preventDefault()`
-- **Inachukua** URL ya sehemu inayolengwa kutoka kwenye kipengele kilichobofiwa
-- **Inaita** kazi yetu ya uelekezaji badala ya kupakia ukurasa upya
-- **Huhakikisha** uzoefu laini wa programu ya ukurasa mmoja
+**Kufafanua kidhibiti hiki cha mibofyo:**
+- **Huzuia** tabia chaguomsingi ya kiungo ya kivinjari kwa kutumia `preventDefault()`
+- **Hutoa** URL lengwa kutoka kwenye kipengele cha kiungo kilichobofya
+- **Huita** kazi yetu maalum ya navigate badala ya kupakia upya ukurasa
+- **Hudumisha** utumiaji laini wa programu ya ukurasa mmoja
 
 ```html
 <a href="/dashboard" onclick="onLinkClick(event)">Login</a>
@@ -579,23 +587,23 @@ function onLinkClick(event) {
 <a href="/login" onclick="onLinkClick(event)">Logout</a>
 ```
 
-**Kifungo hiki cha onclick kinachofanikisha:**
-- **Huhusisha** kila kiungo na mfumo wetu wa uelekezaji wa desturi
-- **Hupeleka** tukio la kubofya kwa kazi yetu `onLinkClick` kwa usindikaji
-- **Huiruhusu** uelekezaji laini bila upakiaji wa kurasa
-- **Huhakikisha** muundo sahihi wa URL ambao watumiaji wanaweza kuweka alama au kushiriki
+**Kazi ya ufungamanishaji huu wa onclick:**
+- **Huunganisha** kila kiungo na mfumo wetu maalum wa urambazaji
+- **Hupitisha** tukio la kubofya kwenye kazi yetu ya `onLinkClick` ili lishughulikiwe
+- **Huwezesha** urambazaji laini bila kupakia upya kurasa
+- **Hudumisha** muundo sahihi wa URL ambao watumiaji wanaweza kuhifadhi kwenye alamisho au kushiriki
 
-Sifa ya [`onclick`](https://developer.mozilla.org/docs/Web/API/GlobalEventHandlers/onclick) huunganisha tukio la `click` kwenye msimbo wa JavaScript, hapa ni wito kwa kazi ya `navigate()`.
+Sifa ya [`onclick`](https://developer.mozilla.org/docs/Web/API/GlobalEventHandlers/onclick) hufungamanisha tukio la `click` na msimbo wa JavaScript; hapa, ni mwito wa kazi ya `navigate()`.
 
-Jaribu kubofya viungo hivi, sasa unapaswa kuwa na uwezo wa kuvinjari kati ya skrini tofauti za app yako.
+Jaribu kubofya viungo hivi; sasa unapaswa kuweza kuvinjari kati ya skrini tofauti za programu yako.
 
-✅ Njia ya `history.pushState` ni sehemu ya viwango vya HTML5 na imetekelezwa katika [vinjari vyote vya kisasa](https://caniuse.com/?search=pushState). Ikiwa unajenga app ya wavuti kwa vivinjari vya zamani, kuna mbinu unayoweza kutumia badala ya API hii: kutumia [alama ya hash (`#`)](https://en.wikipedia.org/wiki/URI_fragment) kabla ya njia unaweza kutekeleza routing inayofanya kazi na uelekezaji wa kawaida wa kiungo na haipakii ukurasa upya, kwa sababu yake ilikuwa ni kuunda viungo vya ndani ndani ya ukurasa.
+✅ Mbinu ya `history.pushState` ni sehemu ya kiwango cha HTML5 na imetekelezwa katika [vivinjari vyote vya kisasa](https://caniuse.com/?search=pushState). Ikiwa unaunda programu ya wavuti kwa vivinjari vya zamani, kuna mbinu unayoweza kutumia badala ya API hii: ukitumia [hash (`#`)](https://en.wikipedia.org/wiki/URI_fragment) kabla ya njia, unaweza kutekeleza uelekezaji unaofanya kazi na urambazaji wa kawaida wa nanga na haupakii upya ukurasa, kwa kuwa kusudi lake lilikuwa kuunda viungo vya ndani ndani ya ukurasa.
 
-## Kufanya Vitufe vya Nyuma na Mbele Kifanye Kazi
+## Kufanya Vitufe vya Kurudi na Mbele Vifanye Kazi
 
-Vitufe vya nyuma na mbele ni muhimu sana katika kuvinjari wavuti, kama vile wasimamizi wa mashinikizo ya NASA wanavyoweza kupitia hali za zamani za mfumo wakati wa misheni za anga. Watumiaji wanatarajia vitufe hivi kufanya kazi, na wakati havifanyi kazi, hupunguza uzoefu wa kupiga kivinjari.
+Vitufe vya kurudi na mbele ni muhimu sana katika kuvinjari wavuti, sawa na jinsi vidhibiti wa misheni wa NASA wanavyoweza kukagua hali za awali za mfumo wakati wa safari za anga za juu. Watumiaji wanatarajia vitufe hivi vifanye kazi, na visipofanya hivyo, hali inayotarajiwa ya kuvinjari huharibika.
 
-App yetu ya ukurasa mmoja inahitaji usanidi ziada kuunga mkono hili. Kivinjari huwa na orodha ya historia ya kuvinjari (ambayo tumekuwa tukiongeza na `history.pushState`), lakini wakati watumiaji wanapovinjari kupitia historia hii, app yetu inahitaji kujibu kwa kusasisha maudhui yanayoonyeshwa ipasavyo.
+Programu yetu ya ukurasa mmoja inahitaji usanidi wa ziada ili kusaidia hili. Kivinjari hudumisha orodha ya historia (ambayo tumekuwa tukiiongezea kwa kutumia `history.pushState`), lakini watumiaji wanapopitia historia hii, programu yetu inahitaji kujibu kwa kusasisha maudhui yanayoonyeshwa ipasavyo.
 
 ```mermaid
 sequenceDiagram
@@ -604,220 +612,222 @@ sequenceDiagram
     participant App
     participant Template
     
-    User->>Browser: Anabonyeza kiungo "Ingia"
-    Browser->>App: tukio la onclick limetekelezwa
+    User->>Browser: Clicks "Login" link
+    Browser->>App: onclick event triggered
     App->>App: preventDefault() & navigate('/dashboard')
     App->>Browser: history.pushState('/dashboard')
-    Browser->>Browser: URL inasasishwa kuwa /dashboard
-    App->>App: updateRoute() imeitwa
-    App->>Template: Tafuta & nakili kiolezo cha dashibodi
-    Template->>App: Rejesha yaliyoko yaliyopakuliwa
-    App->>Browser: Badilisha yaliyomo ya app na kiolezo
-    Browser->>User: Onyesha skrini ya dashibodi
+    Browser->>Browser: URL updates to /dashboard
+    App->>App: updateRoute() called
+    App->>Template: Find & clone dashboard template
+    Template->>App: Return cloned content
+    App->>Browser: Replace app content with template
+    Browser->>User: Display dashboard screen
     
-    Note over User,Template: Mtumiaji anabonyeza kitufe cha nyuma cha kivinjari
+    Note over User,Template: User clicks browser back button
     
-    User->>Browser: Anabonyeza kitufe cha nyuma
-    Browser->>Browser: Historia inarudi nyuma hadi /login
-    Browser->>App: tukio la popstate limetekelezwa
-    App->>App: updateRoute() imeitwa moja kwa moja
-    App->>Template: Tafuta & nakili kiolezo cha kuingia
-    Template->>App: Rejesha yaliyoko yaliyopakuliwa
-    App->>Browser: Badilisha yaliyomo ya app na kiolezo
-    Browser->>User: Onyesha skrini ya kuingia
+    User->>Browser: Clicks back button
+    Browser->>Browser: History moves back to /login
+    Browser->>App: popstate event fired
+    App->>App: updateRoute() called automatically
+    App->>Template: Find & clone login template
+    Template->>App: Return cloned content
+    App->>Browser: Replace app content with template
+    Browser->>User: Display login screen
 ```
-**Mambo muhimu ya kuingiliana:**
-- **Matendo ya mtumiaji** huchochea uelekezaji kwa kubofya au kutumia vitufe vya kivinjari
-- **App hukamata** bofya viungo ili kuzuia upakiaji wa ukurasa upya
-- **History API** inasimamia mabadiliko ya URL na orodha ya historia ya kivinjari
-- **Templates** hutoa muundo wa maudhui kwa kila skrini
-- **Wasikilizaji wa matukio** huhakikisha app inajibu aina zote za uelekezaji
 
-Kutumia `history.pushState` huunda rekodi mpya kwenye historia ya uelekezaji ya kivinjari. Unaweza kuona hili kwa kushikilia *kitufe cha nyuma* cha kivinjari chako, kinapaswa kuonyesha kitu kama hiki:
+**Mambo muhimu ya mwingiliano:**
+- **Vitendo vya mtumiaji** huanzisha urambazaji kupitia mibofyo au vitufe vya kivinjari
+- **Programu hunasa** mibofyo ya viungo ili kuzuia ukurasa kupakiwa upya
+- **History API** hudhibiti mabadiliko ya URL na orodha ya historia ya kivinjari
+- **Violezo** hutoa muundo wa maudhui kwa kila skrini
+- **Visikilizaji vya matukio** huhakikisha programu inajibu aina zote za urambazaji
 
-![Screenshot of navigation history](../../../../translated_images/sw/history.7fdabbafa521e064.webp)
+Kutumia `history.pushState` huunda maingizo mapya kwenye historia ya urambazaji ya kivinjari. Unaweza kuthibitisha hilo kwa kubonyeza na kushikilia *kitufe cha kurudi* cha kivinjari chako; kinapaswa kuonyesha kitu kama hiki:
 
-Ikiwa utajaribu kubofya kitufe cha nyuma mara kadhaa, utaona URL ya sasa inabadilika na historia inasasishwa, lakini template ile ile inaendelea kuonyeshwa.
+![Picha ya skrini ya historia ya urambazaji](../../../../translated_images/sw/history.7fdabbafa521e064.webp)
 
-Hii ni kwa sababu programu haijui kuwa tunahitaji kuita `updateRoute()` kila wakati historia inapo badilika. Ikiwa utaangalia maelezo ya [`history.pushState`](https://developer.mozilla.org/docs/Web/API/History/pushState), utaona kuwa kama hali (state) itabadilika - maana tumebadilika kwenda URL tofauti - tukio la [`popstate`](https://developer.mozilla.org/docs/Web/API/Window/popstate_event) linaamuliwa. Tutatumia hili kutatua tatizo hilo.
+Ukijaribu kubofya kitufe cha kurudi mara chache, utaona kuwa URL ya sasa inabadilika na historia inasasishwa, lakini kiolezo kilekile kinaendelea kuonyeshwa.
+
+Hii ni kwa sababu programu haijui kwamba tunahitaji kuita `updateRoute()` kila mara historia inapobadilika. Ukiangalia [nyaraka za `history.pushState`](https://developer.mozilla.org/docs/Web/API/History/pushState), utaona kuwa hali ikibadilika—yaani, tunapohamia URL tofauti—tukio la [`popstate`](https://developer.mozilla.org/docs/Web/API/Window/popstate_event) huanzishwa. Tutatumia hilo kutatua tatizo hili.
 
 ### Kazi
 
-Ili kuhakikisha template inayoonyeshwa inasasishwa wakati historia ya kivinjari inabadilika, tutafunga kazi mpya inayaita `updateRoute()`. Tufanye hivyo mwishoni mwa faili yetu ya `app.js`:
+Ili kuhakikisha kiolezo kinachoonyeshwa kinasasishwa historia ya kivinjari inapobadilika, tutaunganisha kazi mpya inayoita `updateRoute()`. Tutafanya hivyo chini kabisa mwa faili yetu ya `app.js`:
 
 ```js
 window.onpopstate = () => updateRoute();
 updateRoute();
 ```
 
-**Kuelewa muunganiko huu wa historia:**
-- **Husikiliza** matukio ya `popstate` yanayotokea wakati watumiaji wanapovinjari kwa vitufe vya kivinjari
-- **Inatumia** kazi ya mshale (arrow function) kwa msimbo mfupi wa mshughulikia tukio
-- **Huita** `updateRoute()` moja kwa moja kila wakati hali ya historia inapo badilika
-- **Huanzisha** app kwa kuita `updateRoute()` wakati ukurasa unapopakuliwa mara ya kwanza
-- **Huhakikisha** template sahihi inaonyeshwa popote watumiaji walipovinjari
+**Kuelewa ujumuishaji huu wa historia:**
+- **Husikiliza** matukio ya `popstate` yanayotokea watumiaji wanapovinjari kwa kutumia vitufe vya kivinjari
+- **Hutumia** kazi ya mshale kwa sintaksia fupi ya kidhibiti cha tukio
+- **Huita** `updateRoute()` kiotomatiki kila hali ya historia inapobadilika
+- **Huanzisha** programu kwa kuita `updateRoute()` ukurasa unapopakiwa mara ya kwanza
+- **Huhakikisha** kiolezo sahihi kinaonyeshwa bila kujali jinsi watumiaji wanavyovinjari
 
-> 💡 **Kidokezo cha Mtaalam**: Tumetumia [kazi ya mshale](https://developer.mozilla.org/docs/Web/JavaScript/Reference/Functions/Arrow_functions) hapa kutangaza mshughulikiaji wa tukio la `popstate` kwa msimbo mfupi, lakini kazi ya kawaida ingefanya kazi sawa.
+> 💡 **Dokezo la Kitaalamu**: Tumetumia [kazi ya mshale](https://developer.mozilla.org/docs/Web/JavaScript/Reference/Functions/Arrow_functions) hapa kutangaza kidhibiti chetu cha tukio la `popstate` kwa ufupi, lakini kazi ya kawaida ingefanya kazi vivyo hivyo.
 
-Hapa kuna video fupi kuhusu kazi za mshale:
+Hii hapa video ya kukumbusha kuhusu kazi za mishale:
 
-[![Arrow Functions](https://img.youtube.com/vi/OP6eEbOj2sc/0.jpg)](https://youtube.com/watch?v=OP6eEbOj2sc "Arrow Functions")
+[![Kazi za Mishale](https://img.youtube.com/vi/OP6eEbOj2sc/0.jpg)](https://youtube.com/watch?v=OP6eEbOj2sc "Arrow Functions")
 
-> 🎥 Bonyeza picha hapo juu kwa video kuhusu kazi za mshale.
+> 🎥 Bofya picha iliyo juu ili kutazama video kuhusu kazi za mishale.
 
-Sasa jaribu kutumia vitufe vya nyuma na mbele vya kivinjari chako, na angalia kuwa njia inayonyeshwa imesasishwa ipasavyo mara hii.
+Sasa jaribu kutumia vitufe vya kurudi na mbele vya kivinjari chako, na uhakikishe kuwa njia inayoonyeshwa imesasishwa ipasavyo safari hii.
 
-### ⚡ **Kitu Unachoweza Kufanya Katika Dakika 5 Zijazo**
-- [ ] Jaribu uelekezaji wa app yako ya benki ukitumia vitufe vya kivinjari vya nyuma/juu
-- [ ] Jaribu kuandika URL tofauti kwa mkono kwenye bar ya anwani ili kupima routing
-- [ ] Fungua DevTools za kivinjari na kagua jinsi template zinavyotengenezwa nakala ndani ya DOM
-- [ ] Jaribu kuongeza taarifa za console.log kufuatilia mtiririko wa routing
+### ⚡ **Unachoweza Kufanya Katika Dakika 5 Zijazo**
+- [ ] Jaribu urambazaji wa programu yako ya benki kwa kutumia vitufe vya kurudi/mbele vya kivinjari
+- [ ] Jaribu kuandika URL tofauti mwenyewe kwenye upau wa anwani ili kujaribu uelekezaji
+- [ ] Fungua DevTools za kivinjari na ukague jinsi violezo vinavyonakiliwa kwenye DOM
+- [ ] Jaribu kuongeza taarifa za console.log ili kufuatilia mtiririko wa uelekezaji
 
-### 🎯 **Kitu Unachoweza Kufanikisha Katika Saa Hii**
-- [ ] Maliza mtihani wa baada ya somo na uelewe dhana za usanifu wa SPA
-- [ ] Ongeza mitindo ya CSS kufanya template za app yako ya benki zionekane kitaalamu
-- [ ] Tekeleza ukurasa wa kosa 404 na ushughulikiaji sahihi wa makosa
-- [ ] Unda changamoto ya ukurasa wa mikopo na utendaji wa routing ziada
-- [ ] Ongeza hali za upakiaji na mabadiliko kati ya mabadiliko ya template
+### 🎯 **Unachoweza Kukamilisha Katika Saa Hii**
+- [ ] Kamilisha jaribio la baada ya somo na uelewe dhana za muundo wa SPA
+- [ ] Ongeza mitindo ya CSS ili violezo vya programu yako ya benki vionekane vya kitaalamu
+- [ ] Tekeleza changamoto ya ukurasa wa hitilafu wa 404 kwa ushughulikiaji ufaao wa hitilafu
+- [ ] Unda changamoto ya ukurasa wa sifa kwa kuongeza utendaji wa uelekezaji
+- [ ] Ongeza hali za upakiaji na mabadiliko kati ya violezo
 
-### 📅 **Safari Yako ya Maendeleo ya SPA ya Wiki Moja**
-- [ ] Maliza app kamili ya benki yenye fomu, usimamizi wa data, na uhifadhi
-- [ ] Ongeza vipengele vya routing vya hali ya juu kama vigezo vya njia na njia zilizojikita
-- [ ] Tekeleza walinzi wa uelekezaji na routing inayotumia uthibitisho
-- [ ] Unda vipengele vya template vinavyoweza kutumika tena na maktaba ya vipengele
-- [ ] Ongeza michoro na mabadiliko kwa uzoefu wa mtumiaji laini
-- [ ] Sambaza SPA yako kwenye jukwaa la mwenyeji na usanidi sahihi wa routing
+### 📅 **Safari Yako ya Wiki Moja ya Uundaji wa SPA**
+- [ ] Kamilisha programu nzima ya benki kwa fomu, usimamizi wa data na uhifadhi
+- [ ] Ongeza vipengele vya hali ya juu vya uelekezaji kama vile vigezo vya njia na njia zilizopachikwa
+- [ ] Tekeleza vidhibiti vya urambazaji na uelekezaji unaotegemea uthibitishaji
+- [ ] Unda vipengele vya violezo vinavyoweza kutumiwa tena na maktaba ya vipengele
+- [ ] Ongeza uhuishaji na mabadiliko kwa utumiaji laini zaidi
+- [ ] Sambaza SPA yako kwenye jukwaa la upangishaji na usanidi uelekezaji ipasavyo
 
-### 🌟 **Utaalamu Wako wa Miundo ya Mbele wa Mwezi Mmoja**
-- [ ] Jenga SPA tata kutumia mifumo ya kisasa kama React, Vue, au Angular
-- [ ] Jifunze mifumo ya hali ya juu ya usimamizi wa hali na maktaba
-- [ ] Tawala zana za kujenga na mtiririko wa maendeleo wa SPA
-- [ ] Tekeleza vipengele vya Progressive Web App na utendaji wa mtandao wa offline
+### 🌟 **Umahiri Wako wa Muundo wa Frontend wa Mwezi Mzima**
+- [ ] Unda SPA changamano kwa kutumia mifumo ya kisasa kama React, Vue au Angular
+- [ ] Jifunze miundo na maktaba za hali ya juu za usimamizi wa hali
+- [ ] Fahamu vizuri zana za ujenzi na mitiririko ya kazi ya uundaji wa SPA
+- [ ] Tekeleza vipengele vya Programu za Wavuti Zinazoendelea na utendaji wa nje ya mtandao
 - [ ] Jifunze mbinu za uboreshaji wa utendaji kwa SPA kubwa
-- [ ] Changia miradi ya open source ya SPA na shiriki maarifa yako
+- [ ] Changia katika miradi ya SPA ya chanzo huria na ushiriki maarifa yako
 
-## 🎯 Muda wa Utaalamu Wako wa Programu ya Ukurasa Mmoja
+## 🎯 Ratiba Yako ya Kufikia Umahiri wa Programu za Ukurasa Mmoja
 
 ```mermaid
 timeline
-    title Mchakato wa Kujifunza Maendeleo ya SPA & Miundombinu ya Wavuti ya Kisasa
+    title SPA Development & Modern Web Architecture Learning Progression
     
-    section Msingi (dakika 20)
-        Mifumo ya Template: vipengele vya template vya HTML
-                        : Uendeshaji wa DOM
-                        : Kunakili maudhui
-                        : Uchoraji wa nguvu
+    section Foundation (20 minutes)
+        Template Systems: HTML template elements
+                        : DOM manipulation
+                        : Content cloning
+                        : Dynamic rendering
         
-    section Misingi ya Usanidi (dakika 30)
-        Uelekezaji wa Mteja: Usimamizi wa URL
-                              : API ya Historia
-                              : Ramani ya njia
-                              : Usimamizi wa Matukio
+    section Routing Basics (30 minutes)
+        Client-side Navigation: URL management
+                              : History API
+                              : Route mapping
+                              : Event handling
         
-    section Uzoefu wa Mtumiaji (dakika 40)
-        Kuimarisha Uelekezaji: Uunganisho wa kivinjari
-                         : Msaada wa kitufe cha nyuma
-                         : Usimamizi wa makosa
-                         : Mabadiliko laini
+    section User Experience (40 minutes)
+        Navigation Polish: Browser integration
+                         : Back button support
+                         : Error handling
+                         : Smooth transitions
         
-    section Mifumo ya Ubunifu (dakika 50)
-        SPA za Kitaalamu: Mifumo ya vipengele
-                         : Usimamizi wa hali
-                         : Uboreshaji wa utendaji
-                         : Mipaka ya makosa
+    section Architecture Patterns (50 minutes)
+        Professional SPAs: Component systems
+                         : State management
+                         : Performance optimization
+                         : Error boundaries
         
-    section Mbinu Zaidi (wiki 1)
-        Uunganisho wa Mfumo: React Router
+    section Advanced Techniques (1 week)
+        Framework Integration: React Router
                              : Vue Router
                              : Angular Router
-                             : Maktaba za hali
+                             : State libraries
         
-    section Ujuzi wa Uzalishaji (mwezi 1)
-        Maendeleo ya Biashara: Mifumo ya kujenga
-                              : Mikakati ya majaribio
-                              : Mifereji ya usambazaji
-                              : Ufuatiliaji wa utendaji
+    section Production Skills (1 month)
+        Enterprise Development: Build systems
+                              : Testing strategies
+                              : Deployment pipelines
+                              : Performance monitoring
 ```
-### 🛠️ Muhtasari wa Zana za Maendeleo ya SPA Yako
 
-Baada ya kumaliza somo hili, sasa umefikia ujuzi wa:
-- **Muundo wa Template**: Vipengele vya HTML vinavyoweza kutumika tena vya kuonyesha maudhui ya mabadiliko
-- **Routing Upande wa Mteja**: Usimamizi wa URL na uelekezaji bila upakiaji kurasa upya
-- **Muungano wa Kivinjari**: Matumizi ya History API na usaidizi wa vitufe vya nyuma/juu
-- **Mifumo ya Matukio**: Usimamizi wa uelekezaji na mwingiliano wa mtumiaji
-- **Usimamizi wa DOM**: Nakala za template, kubadilisha maudhui, na usimamizi wa vipengele
-- **Kushughulikia Makosa**: Njia za kurejesha hali ipasavyo kwa njia au maudhui yasiyopatikana
-- **Mfumo wa Utendaji**: Mikakati ya kupakia na kuonyesha maudhui kwa ufanisi
+### 🛠️ Muhtasari wa Zana za Uundaji wa SPA Yako
 
-**Matumizi Halisi ya Dunia**: Ujuzi wako wa maendeleo ya SPA hutumika moja kwa moja kwa:
-- **Programu za Wavuti za Kisasa**: React, Vue, Angular, na maendeleo mengine ya mifumo
-- **Programu za Wavuti zinazopitisha hatua (Progressive Web Apps)**: Programu zinazofanya kazi offline na uzoefu kama app
-- **Dashibodi za Biashara**: Programu ngumu za biashara zenye maoni mengi
-- **Majukwaa ya Biashara Mtandaoni**: Katalogi za bidhaa, vikapu vya ununuzi, na michakato ya malipo
-- **Usimamizi wa Maudhui**: Uundaji na uhariri wa maudhui ya mabadiliko
-- **Maendeleo ya Simu**: Programu mseto zinazotumia teknolojia za wavuti
+Baada ya kukamilisha somo hili, sasa umefahamu vizuri:
+- **Muundo wa Violezo**: Vipengele vya HTML vinavyoweza kutumiwa tena na uonyeshaji wa maudhui yanayobadilika
+- **Uelekezaji wa Upande wa Mteja**: Usimamizi wa URL na urambazaji bila kupakia upya kurasa
+- **Ujumuishaji wa Kivinjari**: Matumizi ya History API na usaidizi wa vitufe vya kurudi/mbele
+- **Mifumo Inayotegemea Matukio**: Ushughulikiaji wa urambazaji na usimamizi wa mwingiliano wa mtumiaji
+- **Udhibiti wa DOM**: Kunakili violezo, kubadilisha maudhui na kusimamia vipengele
+- **Ushughulikiaji wa Hitilafu**: Njia mbadala zinazofaa kwa njia zisizo sahihi na maudhui yanayokosekana
+- **Miundo ya Utendaji**: Mikakati bora ya upakiaji na uonyeshaji wa maudhui
+
+**Matumizi ya Ulimwengu Halisi**: Ujuzi wako wa uundaji wa SPA unatumika moja kwa moja katika:
+- **Programu za Kisasa za Wavuti**: Uundaji wa programu kwa React, Vue, Angular na mifumo mingine
+- **Programu za Wavuti Zinazoendelea**: Programu zinazoweza kufanya kazi nje ya mtandao na zenye utumiaji kama wa programu
+- **Dashibodi za Biashara**: Programu changamano za biashara zenye mionekano mingi
+- **Mifumo ya Biashara ya Kielektroniki**: Katalogi za bidhaa, mikokoteni ya ununuzi na hatua za kulipia
+- **Usimamizi wa Maudhui**: Violesura vya kuunda na kuhariri maudhui yanayobadilika
+- **Uundaji wa Programu za Simu**: Programu mseto zinazotumia teknolojia za wavuti
 
 **Ujuzi wa Kitaalamu Uliopatikana**: Sasa unaweza:
-- **Sanifu** programu za ukurasa mmoja kwa mgawanyiko sahihi wa masuala
-- **Tekeleza** mifumo ya njia za upande wa mteja inayokua na ugumu wa programu
-- **Fafanua hitilafu** za migezo tata ya urambazaji kwa kutumia zana za msanidi wa kivinjari
-- **Boresha** utendaji wa programu kupitia usimamizi mzuri wa templeti
-- **Buni** uzoefu wa mtumiaji unaohisi kuwa wa asili na wa haraka kujibu
+- **Kubuni** programu za ukurasa mmoja zenye mgawanyo unaofaa wa majukumu
+- **Tekeleza** mifumo ya uelekezaji wa upande wa mteja inayoweza kukua kadiri programu inavyozidi kuwa changamano
+- **Tafuta na kurekebisha** matatizo katika mtiririko changamano wa urambazaji kwa kutumia zana za msanidi za kivinjari
+- **Boresha** utendaji wa programu kupitia usimamizi bora wa violezo
+- **Buni** tajriba za watumiaji zinazoonekana kuwa za asili na zinazojibadilisha
 
-**Dhana za Maendeleo ya Sehemu ya Mbele Zilizopata Ustadi**:
-- **Mikakati ya Sehemu**: Mifumo ya UI inayoweza kutumika tena na templeti
-- **Ulinganifu wa Hali**: Usimamizi wa hali ya URL na historia ya kivinjari
-- **Programu Inayotegemea Matukio**: Kushughulikia mwingiliano wa mtumiaji na urambazaji
-- **Uboreshaji wa Utendaji**: Udhibiti wa DOM kwa ufanisi na upakiaji wa maudhui
-- **Ubunifu wa Uzoefu wa Mtumiaji**: Mabadiliko laini na urambazaji wa kitaalamu
+**Dhana za Uendelezaji wa Frontend Zilizobobea**:
+- **Usanifu wa Vipengele**: Miundo ya UI inayoweza kutumika tena na mifumo ya violezo
+- **Usawazishaji wa Hali**: Usimamizi wa hali ya URL na historia ya kivinjari
+- **Upangaji Programu Unaotegemea Matukio**: Kushughulikia mwingiliano wa watumiaji na urambazaji
+- **Uboreshaji wa Utendaji**: Udhibiti bora wa DOM na upakiaji wa maudhui
+- **Usanifu wa Tajriba ya Mtumiaji**: Mabadiliko laini na urambazaji angavu
 
-**Ngazi Ifuatayo**: Uko tayari kuchunguza mifumo ya kisasa ya mbele, usimamizi wa hali wa hali ya juu, au kujenga programu tata za mashirika!
+**Kiwango Kinachofuata**: Uko tayari kuchunguza mifumo ya kisasa ya frontend, usimamizi wa hali wa kina, au kujenga programu changamano za biashara!
 
-🌟 **Mafanikio Yamefunguliwa**: Umejenga msingi wa kitaalamu wa programu ya ukurasa mmoja kwa mifumo ya kisasa ya muundo wa wavuti!
+🌟 **Mafanikio Yamefunguliwa**: Umejenga msingi wa kitaalamu wa programu ya ukurasa mmoja kwa kutumia miundo ya kisasa ya usanifu wa wavuti!
 
 ---
 
 ## Changamoto ya Wakala wa GitHub Copilot 🚀
 
-Tumia hali ya Wakala kukamilisha changamoto ifuatayo:
+Tumia hali ya Agent kukamilisha changamoto ifuatayo:
 
-**Maelezo:** Boresha programu ya benki kwa kutekeleza usimamizi wa makosa na templeti ya ukurasa wa 404 kwa njia zisizokubalika, kuboresha uzoefu wa mtumiaji anapovuka kwa kurasa zisizoipo.
+**Maelezo:** Boresha programu ya benki kwa kutekeleza ushughulikiaji wa hitilafu na kiolezo cha ukurasa wa 404 kwa njia zisizo sahihi, ili kuboresha tajriba ya mtumiaji anapoelekeza kwenye kurasa zisizokuwepo.
 
-**Mwongozo:** Unda templeti mpya ya HTML yenye kitambulisho "not-found" inayonyesha ukurasa wa makosa ya 404 rafiki kwa mtumiaji yenye mtindo. Kisha badilisha mantiki ya njia ya JavaScript ili kuonyesha templeti hii watumiaji wanapobonyeza URL zisizokubalika, na ongeza kitufe cha "Rudi Nyumbani" kinachorejesha kwenye ukurasa wa kuingia.
+**Agizo:** Unda kiolezo kipya cha HTML chenye id "not-found" kinachoonyesha ukurasa wa hitilafu wa 404 ulio na muundo mzuri na unaomwelekeza mtumiaji. Kisha rekebisha mantiki ya uelekezaji ya JavaScript ili kuonyesha kiolezo hiki watumiaji wanapoelekeza kwenye URL zisizo sahihi, na uongeze kitufe cha "Rudi Nyumbani" kinachorudi kwenye ukurasa wa kuingia.
 
 Jifunze zaidi kuhusu [hali ya wakala](https://code.visualstudio.com/blogs/2025/02/24/introducing-copilot-agent-mode) hapa.
 
 ## 🚀 Changamoto
 
-Ongeza templeti mpya na njia kwa ukurasa wa tatu unaoonyesha majina ya waliotoa mchango kwa programu hii.
+Ongeza kiolezo na njia mpya kwa ukurasa wa tatu unaoonyesha shukrani za programu hii.
 
-**Malengo ya Changamoto:**
-- **Unda** templeti mpya ya HTML yenye muundo sahihi wa maudhui
-- **Ongeza** njia mpya kwenye kitu cha usanidi wa njia zako
-- **Jumuisha** viungo vya urambazaji kwenda na kutoka kwenye ukurasa wa majina
-- **Jaribu** kuwa urambazaji wote unafanya kazi vizuri na historia ya kivinjari
+**Malengo ya changamoto:**
+- **Unda** kiolezo kipya cha HTML chenye muundo unaofaa wa maudhui
+- **Ongeza** njia mpya kwenye kipengee cha usanidi wa njia zako
+- **Jumuisha** viungo vya urambazaji kwenda na kutoka kwenye ukurasa wa shukrani
+- **Jaribu** kuhakikisha kuwa urambazaji wote unafanya kazi ipasavyo pamoja na historia ya kivinjari
 
-## Mtihani wa Baada ya Mhadhara
+## Jaribio la Baada ya Somo
 
-[Mtihani wa baada ya mhadhara](https://ff-quizzes.netlify.app/web/quiz/42)
+[Jaribio la baada ya somo](https://ff-quizzes.netlify.app/web/quiz/42)
 
-## Mapitio & Kujifunza Binafsi
+## Mapitio na Kujisomea
 
-Urambazaji ni moja ya sehemu zinazoweza kujuakwa ngumu za maendeleo ya wavuti, hasa wakati wavuti inapoelekea kutoka kwenye tabia za upya wa ukurasa hadi upya wa ukurasa wa Programu za Ukurasa Mmoja. Soma kidogo kuhusu [jinsi huduma ya Azure Static Web App](https://docs.microsoft.com/azure/static-web-apps/routes/?WT.mc_id=academic-77807-sagibbon) inavyoshughulikia urambazaji. Je, unaweza kueleza kwa nini baadhi ya maamuzi yaliyotajwa katika hati hiyo ni muhimu?
+Uelekezaji ni mojawapo ya sehemu ngumu kwa namna ya kushangaza katika uendelezaji wa wavuti, hasa wavuti inapohama kutoka kwa tabia ya kuonyesha upya kurasa hadi kwa kuonyesha upya kurasa za Programu za Ukurasa Mmoja. Soma kidogo kuhusu [jinsi huduma ya Azure Static Web App](https://learn.microsoft.com/azure/static-web-apps/configuration?WT.mc_id=academic-77807-sagibbon) inavyoshughulikia uelekezaji. Je, unaweza kueleza kwa nini baadhi ya maamuzi yaliyoelezwa kwenye hati hiyo ni muhimu?
 
-**Rasilimali za ziada za kujifunza:**
-- **Chunguza** jinsi mifumo maarufu kama React Router na Vue Router zinavyotekeleza urambazaji wa upande wa mteja
-- **Fanya utafiti** juu ya tofauti kati ya urambazaji unaotegemea hash na urambazaji wa historia API
-- **Jifunze** kuhusu utoaji wa upande wa seva (SSR) na jinsi unavyoathiri mikakati ya urambazaji
-- **Chunguza** jinsi Programu za Wavuti Zinazoendelea (PWAs) zinavyoshughulikia urambazaji na mizunguko
+**Nyenzo za ziada za kujifunzia:**
+- **Chunguza** jinsi mifumo maarufu kama React Router na Vue Router inavyotekeleza uelekezaji wa upande wa mteja
+- **Fanya utafiti** kuhusu tofauti kati ya uelekezaji unaotegemea hash na uelekezaji wa History API
+- **Jifunze** kuhusu uwasilishaji wa upande wa seva (SSR) na jinsi unavyoathiri mikakati ya uelekezaji
+- **Chunguza** jinsi Programu za Wavuti Zinazoendelea (PWAs) zinavyoshughulikia uelekezaji na urambazaji
 
-## Kazi ya Nyuma
+## Jukumu
 
-[Boresha urambazaji](assignment.md)
+[Boresha uelekezaji](assignment.md)
 
 ---
 
 <!-- CO-OP TRANSLATOR DISCLAIMER START -->
-**Kauli ya Hukumu**:
-Nyaraka hii imetafsiriwa kwa kutumia huduma ya tafsiri ya AI [Co-op Translator](https://github.com/Azure/co-op-translator). Ingawa tunajitahidi kuhakikisha usahihi, tafadhali fahamu kwamba tafsiri za moja kwa moja zinaweza kuwa na makosa au upotovu. Nyaraka asili katika lugha yake ya asili inapaswa kuzingatiwa kama chanzo cha mamlaka. Kwa taarifa muhimu, tafsiri ya mtaalamu wa binadamu inapendekezwa. Hatubebei mzigo wa dhana potofu au tafsiri batili zinazotokana na matumizi ya tafsiri hii.
+**Kionyozo**:
+Hati hii imetafsiriwa kwa kutumia huduma ya tafsiri ya AI [Co-op Translator](https://github.com/Azure/co-op-translator). Ingawa tunajitahidi kupata usahihi, tafadhali fahamu kwamba tafsiri za kiotomatiki zinaweza kuwa na makosa au upungufu wa usahihi. Hati ya asili katika lugha yake halisi inapaswa kuchukuliwa kama chanzo cha mamlaka. Kwa taarifa muhimu, tafsiri ya kitaalamu inayofanywa na binadamu inapendekezwa. Hatutojibu kwa kuelewa vibaya au tafsiri potofu zinazotokea kutokana na matumizi ya tafsiri hii.
 <!-- CO-OP TRANSLATOR DISCLAIMER END -->

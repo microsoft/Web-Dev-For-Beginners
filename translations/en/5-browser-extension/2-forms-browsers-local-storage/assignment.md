@@ -12,9 +12,9 @@ Select an API from this curated [list of free public APIs](https://github.com/pu
 **Popular options for beginners:**
 - **Entertainment**: [Dog CEO API](https://dog.ceo/dog-api/) for random dog pictures
 - **Weather**: [OpenWeatherMap](https://openweathermap.org/api) for current weather data
-- **Quotes**: [Quotable API](https://quotable.io/) for inspirational quotes
+- **Quotes**: [DummyJSON Quotes](https://dummyjson.com/docs/quotes) for random quotes
 - **News**: [NewsAPI](https://newsapi.org/) for current headlines
-- **Fun Facts**: [Numbers API](http://numbersapi.com/) for interesting number facts
+- **Fun Facts**: [Useless Facts API](https://uselessfacts.jsph.pl/) for random fun facts
 
 ### Step 2: Plan Your Extension
 Before coding, answer these planning questions:
@@ -96,5 +96,5 @@ Have fun building something useful and creative! 🚀
 
 <!-- CO-OP TRANSLATOR DISCLAIMER START -->
 **Disclaimer**:
-This document has been translated using the AI translation service [Co-op Translator](https://github.com/Azure/co-op-translator). While we strive for accuracy, please be aware that automated translations may contain errors or inaccuracies. The original document in its native language should be considered the authoritative source. For critical information, professional human translation is recommended. We are not liable for any misunderstandings or misinterpretations arising from the use of this translation.
+This document has been translated using AI translation service [Co-op Translator](https://github.com/Azure/co-op-translator). While we strive for accuracy, please be aware that automated translations may contain errors or inaccuracies. The original document in its native language should be considered the authoritative source. For critical information, professional human translation is recommended. We are not liable for any misunderstandings or misinterpretations arising from the use of this translation.
 <!-- CO-OP TRANSLATOR DISCLAIMER END -->

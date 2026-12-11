@@ -1,7 +1,7 @@
 {
   "1-getting-started-lessons/1-intro-to-programming-languages/README.md": {
-    "original_hash": "d5eeb6e975b5864d8da52d4a41941f8d",
-    "translation_date": "2026-03-27T19:42:12+00:00",
+    "original_hash": "d6690ea17fe960aab0a8165d8cd7e666",
+    "translation_date": "2026-12-11T00:51:45+00:00",
     "source_file": "1-getting-started-lessons/1-intro-to-programming-languages/README.md",
     "language_code": "cs"
   },
@@ -18,8 +18,8 @@
     "language_code": "cs"
   },
   "1-getting-started-lessons/3-accessibility/README.md": {
-    "original_hash": "7f2c48e04754724123ea100a822765e5",
-    "translation_date": "2026-01-07T04:08:45+00:00",
+    "original_hash": "3e087f2dc0ccb9e5a1f0f1aff6279e75",
+    "translation_date": "2026-12-11T00:51:49+00:00",
     "source_file": "1-getting-started-lessons/3-accessibility/README.md",
     "language_code": "cs"
   },
@@ -30,38 +30,38 @@
     "language_code": "cs"
   },
   "1-getting-started-lessons/README.md": {
-    "original_hash": "770d9f83dddc841c19f210dee5fe0712",
-    "translation_date": "2025-10-03T13:29:12+00:00",
+    "original_hash": "b963ca74ac54bcae52b2304d3a2b8f95",
+    "translation_date": "2026-12-11T00:52:08+00:00",
     "source_file": "1-getting-started-lessons/README.md",
     "language_code": "cs"
   },
   "10-ai-framework-project/README.md": {
-    "original_hash": "3925b6a1c31c60755eaae4d578232c25",
-    "translation_date": "2026-01-07T03:20:41+00:00",
+    "original_hash": "9a129a542a15931169096ca6b531e228",
+    "translation_date": "2026-12-11T00:52:10+00:00",
     "source_file": "10-ai-framework-project/README.md",
     "language_code": "cs"
   },
   "10-ai-framework-project/solution/README.md": {
-    "original_hash": "d41d8cd98f00b204e9800998ecf8427e",
-    "translation_date": "2026-01-29T18:56:50+00:00",
+    "original_hash": "e632ec9a8812d313128bb15b02525a3d",
+    "translation_date": "2026-12-11T00:51:52+00:00",
     "source_file": "10-ai-framework-project/solution/README.md",
     "language_code": "cs"
   },
   "2-js-basics/1-data-types/README.md": {
-    "original_hash": "672b0bb6e8b431075f3bdb7130590d2d",
-    "translation_date": "2026-01-07T03:30:34+00:00",
+    "original_hash": "6b9f31bd1e521354d915618c19095d62",
+    "translation_date": "2026-12-11T01:01:38+00:00",
     "source_file": "2-js-basics/1-data-types/README.md",
     "language_code": "cs"
   },
   "2-js-basics/1-data-types/assignment.md": {
-    "original_hash": "6fd645e97c48cd5eb5a3d290815ec8b5",
-    "translation_date": "2025-10-24T20:41:27+00:00",
+    "original_hash": "26c6b75041dbcfa5c0fc5cbc9236fc81",
+    "translation_date": "2026-12-11T00:51:36+00:00",
     "source_file": "2-js-basics/1-data-types/assignment.md",
     "language_code": "cs"
   },
   "2-js-basics/2-functions-methods/README.md": {
-    "original_hash": "71f7d7dafa1c7194d79ddac87f669ff9",
-    "translation_date": "2026-01-07T03:29:03+00:00",
+    "original_hash": "9a5cfc2e78e10567612be0fa1998b220",
+    "translation_date": "2026-12-11T01:02:00+00:00",
     "source_file": "2-js-basics/2-functions-methods/README.md",
     "language_code": "cs"
   },
@@ -72,8 +72,8 @@
     "language_code": "cs"
   },
   "2-js-basics/3-making-decisions/README.md": {
-    "original_hash": "c688385d15dd3645e924ea0ffee8967f",
-    "translation_date": "2026-01-07T03:32:23+00:00",
+    "original_hash": "5f514baa575720c54bc0f187ff3843bc",
+    "translation_date": "2026-12-11T00:51:36+00:00",
     "source_file": "2-js-basics/3-making-decisions/README.md",
     "language_code": "cs"
   },
@@ -84,8 +84,8 @@
     "language_code": "cs"
   },
   "2-js-basics/4-arrays-loops/README.md": {
-    "original_hash": "1710a50a519a6e4a1b40a5638783018d",
-    "translation_date": "2026-01-07T03:34:12+00:00",
+    "original_hash": "77c079bb651d91df55fcc5c8ce62d7be",
+    "translation_date": "2026-12-11T00:51:35+00:00",
     "source_file": "2-js-basics/4-arrays-loops/README.md",
     "language_code": "cs"
   },
@@ -96,14 +96,14 @@
     "language_code": "cs"
   },
   "2-js-basics/README.md": {
-    "original_hash": "cc9e70a2f096c67389c8acff1521fc27",
-    "translation_date": "2025-08-28T04:04:03+00:00",
+    "original_hash": "e45aeac950300d79998cf87631a14b36",
+    "translation_date": "2026-12-11T00:51:58+00:00",
     "source_file": "2-js-basics/README.md",
     "language_code": "cs"
   },
   "3-terrarium/1-intro-to-html/README.md": {
-    "original_hash": "3fcfa99c4897e051b558b5eaf1e8cc74",
-    "translation_date": "2026-01-07T04:03:11+00:00",
+    "original_hash": "e6fe06e14bbba59ddba4c4fbc6982e67",
+    "translation_date": "2026-12-11T01:03:24+00:00",
     "source_file": "3-terrarium/1-intro-to-html/README.md",
     "language_code": "cs"
   },
@@ -114,14 +114,14 @@
     "language_code": "cs"
   },
   "3-terrarium/2-intro-to-css/README.md": {
-    "original_hash": "e39f3a4e3bcccf94639e3af1248f8a4d",
-    "translation_date": "2026-01-07T04:07:04+00:00",
+    "original_hash": "cdf9dffa7e25ed76aeab073f99018326",
+    "translation_date": "2026-12-11T01:03:50+00:00",
     "source_file": "3-terrarium/2-intro-to-css/README.md",
     "language_code": "cs"
   },
   "3-terrarium/2-intro-to-css/assignment.md": {
-    "original_hash": "bee6762d4092a13fc7c338814963f980",
-    "translation_date": "2025-10-24T21:00:09+00:00",
+    "original_hash": "f20140e2e6509f1bad8ea01d9e0b0fda",
+    "translation_date": "2026-12-11T00:51:38+00:00",
     "source_file": "3-terrarium/2-intro-to-css/assignment.md",
     "language_code": "cs"
   },
@@ -156,14 +156,14 @@
     "language_code": "cs"
   },
   "4-typing-game/solution/README.md": {
-    "original_hash": "068cbb9b3c10a96d503f6cdd6c9ace8c",
-    "translation_date": "2025-08-28T04:28:51+00:00",
+    "original_hash": "6852ebd3bb038f542c0520b01c5bbdaf",
+    "translation_date": "2026-12-11T00:51:38+00:00",
     "source_file": "4-typing-game/solution/README.md",
     "language_code": "cs"
   },
   "4-typing-game/typing-game/README.md": {
-    "original_hash": "da8bc72041a2bb3826a54654ee1a8844",
-    "translation_date": "2026-01-07T04:01:19+00:00",
+    "original_hash": "bae44aad0666928b08c16b9f2335eef6",
+    "translation_date": "2026-12-11T00:51:38+00:00",
     "source_file": "4-typing-game/typing-game/README.md",
     "language_code": "cs"
   },
@@ -174,8 +174,8 @@
     "language_code": "cs"
   },
   "5-browser-extension/1-about-browsers/README.md": {
-    "original_hash": "00aa85715e1efd4930c17a23e3012e69",
-    "translation_date": "2026-01-07T03:50:28+00:00",
+    "original_hash": "93b368b576b649b0f0dc8f33e5f468d4",
+    "translation_date": "2026-12-11T01:05:08+00:00",
     "source_file": "5-browser-extension/1-about-browsers/README.md",
     "language_code": "cs"
   },
@@ -186,20 +186,20 @@
     "language_code": "cs"
   },
   "5-browser-extension/2-forms-browsers-local-storage/README.md": {
-    "original_hash": "2b6203a48c48d8234e0948353b47d84e",
-    "translation_date": "2026-01-07T03:47:03+00:00",
+    "original_hash": "d255d90749ccf37eb55366818793ab53",
+    "translation_date": "2026-12-11T00:51:34+00:00",
     "source_file": "5-browser-extension/2-forms-browsers-local-storage/README.md",
     "language_code": "cs"
   },
   "5-browser-extension/2-forms-browsers-local-storage/assignment.md": {
-    "original_hash": "25b8d28b8531352d4eb67291fd7824c4",
-    "translation_date": "2025-10-24T21:13:59+00:00",
+    "original_hash": "a2adf1be6f8d2e2091df19f1679af402",
+    "translation_date": "2026-12-11T00:51:33+00:00",
     "source_file": "5-browser-extension/2-forms-browsers-local-storage/assignment.md",
     "language_code": "cs"
   },
   "5-browser-extension/3-background-tasks-and-performance/README.md": {
-    "original_hash": "b275fed2c6fc90d2b9b6661a3225faa2",
-    "translation_date": "2026-01-07T03:48:42+00:00",
+    "original_hash": "f16480aa52c115f35eabeb9dcbccead3",
+    "translation_date": "2026-12-11T00:51:33+00:00",
     "source_file": "5-browser-extension/3-background-tasks-and-performance/README.md",
     "language_code": "cs"
   },
@@ -210,14 +210,14 @@
     "language_code": "cs"
   },
   "5-browser-extension/README.md": {
-    "original_hash": "b121a279a6ab39878491f3e572673515",
-    "translation_date": "2025-08-28T03:38:54+00:00",
+    "original_hash": "3effd6f7e491781b136d00d9c8edfe1b",
+    "translation_date": "2026-12-11T00:51:58+00:00",
     "source_file": "5-browser-extension/README.md",
     "language_code": "cs"
   },
   "5-browser-extension/solution/README.md": {
-    "original_hash": "fab4e6b4f0efcd587a9029d82991f597",
-    "translation_date": "2025-08-28T03:45:50+00:00",
+    "original_hash": "c9ae172a9a2c5701d776ef912f64b011",
+    "translation_date": "2026-12-11T00:51:34+00:00",
     "source_file": "5-browser-extension/solution/README.md",
     "language_code": "cs"
   },
@@ -258,14 +258,14 @@
     "language_code": "cs"
   },
   "5-browser-extension/start/README.md": {
-    "original_hash": "26fd39046d264ba185dcb086d3a8cf3e",
-    "translation_date": "2025-08-28T03:45:19+00:00",
+    "original_hash": "e47bdeb0f5a037bbadf242e891092d81",
+    "translation_date": "2026-12-11T00:51:33+00:00",
     "source_file": "5-browser-extension/start/README.md",
     "language_code": "cs"
   },
   "6-space-game/1-introduction/README.md": {
-    "original_hash": "a6332a7bb4d0be3bfd24199c83993777",
-    "translation_date": "2026-01-07T03:43:24+00:00",
+    "original_hash": "b8c0b735835dd582804a755ec884dd96",
+    "translation_date": "2026-12-11T00:51:40+00:00",
     "source_file": "6-space-game/1-introduction/README.md",
     "language_code": "cs"
   },
@@ -276,8 +276,8 @@
     "language_code": "cs"
   },
   "6-space-game/2-drawing-to-canvas/README.md": {
-    "original_hash": "7994743c5b21fdcceb36307916ef249a",
-    "translation_date": "2026-01-07T03:39:19+00:00",
+    "original_hash": "1642e7a94552909953b71d7b013f52e4",
+    "translation_date": "2026-12-11T00:51:41+00:00",
     "source_file": "6-space-game/2-drawing-to-canvas/README.md",
     "language_code": "cs"
   },
@@ -288,8 +288,8 @@
     "language_code": "cs"
   },
   "6-space-game/3-moving-elements-around/README.md": {
-    "original_hash": "8c55a2bd4bc0ebe4c88198fd563a9e09",
-    "translation_date": "2026-01-07T03:45:08+00:00",
+    "original_hash": "8f1655dd12e29c7c0b488c76f5ae8deb",
+    "translation_date": "2026-12-11T01:05:16+00:00",
     "source_file": "6-space-game/3-moving-elements-around/README.md",
     "language_code": "cs"
   },
@@ -312,14 +312,14 @@
     "language_code": "cs"
   },
   "6-space-game/4-collision-detection/solution/README.md": {
-    "original_hash": "068cbb9b3c10a96d503f6cdd6c9ace8c",
-    "translation_date": "2025-08-28T03:58:31+00:00",
+    "original_hash": "939260c67d8226c24e21baba9a0313c8",
+    "translation_date": "2026-12-11T00:51:39+00:00",
     "source_file": "6-space-game/4-collision-detection/solution/README.md",
     "language_code": "cs"
   },
   "6-space-game/4-collision-detection/your-work/README.md": {
-    "original_hash": "068cbb9b3c10a96d503f6cdd6c9ace8c",
-    "translation_date": "2025-08-28T03:58:45+00:00",
+    "original_hash": "31ff39c7fb652e3335086c9c1b8830c0",
+    "translation_date": "2026-12-11T00:51:39+00:00",
     "source_file": "6-space-game/4-collision-detection/your-work/README.md",
     "language_code": "cs"
   },
@@ -336,14 +336,14 @@
     "language_code": "cs"
   },
   "6-space-game/5-keeping-score/solution/README.md": {
-    "original_hash": "068cbb9b3c10a96d503f6cdd6c9ace8c",
-    "translation_date": "2025-08-28T03:56:00+00:00",
+    "original_hash": "a3f898d50943eaa52c715290275201da",
+    "translation_date": "2026-12-11T00:51:39+00:00",
     "source_file": "6-space-game/5-keeping-score/solution/README.md",
     "language_code": "cs"
   },
   "6-space-game/5-keeping-score/your-work/README.md": {
-    "original_hash": "068cbb9b3c10a96d503f6cdd6c9ace8c",
-    "translation_date": "2025-08-28T03:56:13+00:00",
+    "original_hash": "3042090320a317eb044b0565e00c9daa",
+    "translation_date": "2026-12-11T00:51:39+00:00",
     "source_file": "6-space-game/5-keeping-score/your-work/README.md",
     "language_code": "cs"
   },
@@ -360,14 +360,14 @@
     "language_code": "cs"
   },
   "6-space-game/6-end-condition/solution/README.md": {
-    "original_hash": "068cbb9b3c10a96d503f6cdd6c9ace8c",
-    "translation_date": "2025-08-28T04:01:57+00:00",
+    "original_hash": "fff0e7602bc1d66c06085245515225e1",
+    "translation_date": "2026-12-11T00:51:39+00:00",
     "source_file": "6-space-game/6-end-condition/solution/README.md",
     "language_code": "cs"
   },
   "6-space-game/6-end-condition/your-work/README.md": {
-    "original_hash": "068cbb9b3c10a96d503f6cdd6c9ace8c",
-    "translation_date": "2025-08-28T04:02:12+00:00",
+    "original_hash": "2b3f7abb39e0863306bb3d27be564f6e",
+    "translation_date": "2026-12-11T00:51:39+00:00",
     "source_file": "6-space-game/6-end-condition/your-work/README.md",
     "language_code": "cs"
   },
@@ -378,14 +378,14 @@
     "language_code": "cs"
   },
   "6-space-game/solution/README.md": {
-    "original_hash": "068cbb9b3c10a96d503f6cdd6c9ace8c",
-    "translation_date": "2025-08-28T03:56:26+00:00",
+    "original_hash": "fdb8cfeca922662869be46548181a229",
+    "translation_date": "2026-12-11T00:51:41+00:00",
     "source_file": "6-space-game/solution/README.md",
     "language_code": "cs"
   },
   "7-bank-project/1-template-route/README.md": {
-    "original_hash": "351678bece18f07d9daa987a881fb062",
-    "translation_date": "2026-01-07T03:54:25+00:00",
+    "original_hash": "af7beccbf49577ecbcbd7b339c3e5b79",
+    "translation_date": "2026-12-11T00:51:56+00:00",
     "source_file": "7-bank-project/1-template-route/README.md",
     "language_code": "cs"
   },
@@ -396,8 +396,8 @@
     "language_code": "cs"
   },
   "7-bank-project/2-forms/README.md": {
-    "original_hash": "7cbdbd132d39a2bb493e85bc2a9387cc",
-    "translation_date": "2026-01-07T03:52:11+00:00",
+    "original_hash": "8e131bcddbf2a5531690e3b986554a11",
+    "translation_date": "2026-12-11T00:51:54+00:00",
     "source_file": "7-bank-project/2-forms/README.md",
     "language_code": "cs"
   },
@@ -408,8 +408,8 @@
     "language_code": "cs"
   },
   "7-bank-project/3-data/README.md": {
-    "original_hash": "86ee5069f27ea3151389d8687c95fac9",
-    "translation_date": "2026-01-07T03:56:48+00:00",
+    "original_hash": "6d8f578034da3f317c9f1b706b74a2dd",
+    "translation_date": "2026-12-11T00:51:58+00:00",
     "source_file": "7-bank-project/3-data/README.md",
     "language_code": "cs"
   },
@@ -444,8 +444,8 @@
     "language_code": "cs"
   },
   "7-bank-project/solution/README.md": {
-    "original_hash": "461aa4fc74c6b1789c3a13b5d82c0cd9",
-    "translation_date": "2025-08-28T03:28:22+00:00",
+    "original_hash": "b033ee001cc812d8b8a9b07fd3a57376",
+    "translation_date": "2026-12-11T00:51:58+00:00",
     "source_file": "7-bank-project/solution/README.md",
     "language_code": "cs"
   },
@@ -456,20 +456,20 @@
     "language_code": "cs"
   },
   "8-code-editor/1-using-a-code-editor/assignment.md": {
-    "original_hash": "effe56ba51c38d7bdfad1ea38288666b",
-    "translation_date": "2025-10-24T20:44:12+00:00",
+    "original_hash": "5f8d28bb3a7dfc4dc8bc2d5bae39d7a5",
+    "translation_date": "2026-12-11T00:51:39+00:00",
     "source_file": "8-code-editor/1-using-a-code-editor/assignment.md",
     "language_code": "cs"
   },
   "9-chat-project/README.md": {
-    "original_hash": "2066c17078e9d18b5e309f31d8e8bc24",
-    "translation_date": "2026-01-07T03:24:03+00:00",
+    "original_hash": "05fc77b7cfa58326aceabf6bd9ecd6e1",
+    "translation_date": "2026-12-11T00:52:08+00:00",
     "source_file": "9-chat-project/README.md",
     "language_code": "cs"
   },
   "9-chat-project/solution/README.md": {
-    "original_hash": "cb549dcad8eea3221cb89793aeaa3bb3",
-    "translation_date": "2025-09-01T15:37:28+00:00",
+    "original_hash": "267cb488f8c2f969fb543d180a225469",
+    "translation_date": "2026-12-11T00:51:39+00:00",
     "source_file": "9-chat-project/solution/README.md",
     "language_code": "cs"
   },
@@ -480,21 +480,27 @@
     "language_code": "cs"
   },
   "9-chat-project/solution/backend/python/README.md": {
-    "original_hash": "0aaa930f076f2d83cc872ad157f8ffd3",
-    "translation_date": "2025-10-24T20:57:32+00:00",
+    "original_hash": "233c9011c2dfa81950bed2baabcce63f",
+    "translation_date": "2026-12-11T00:51:39+00:00",
     "source_file": "9-chat-project/solution/backend/python/README.md",
     "language_code": "cs"
   },
   "9-chat-project/solution/frontend/README.md": {
-    "original_hash": "7746a470be8fc7f736eb1b43ebb710ee",
-    "translation_date": "2025-09-01T15:53:26+00:00",
+    "original_hash": "1e3f8bd2908e85c033f4e08218fe27da",
+    "translation_date": "2026-12-11T00:51:39+00:00",
     "source_file": "9-chat-project/solution/frontend/README.md",
     "language_code": "cs"
   },
   "AGENTS.md": {
-    "original_hash": "a362efd06d64d4134a0cfe8515a86d34",
-    "translation_date": "2026-04-24T11:44:14+00:00",
+    "original_hash": "f043f55ee9482a387506420d4fc16f24",
+    "translation_date": "2026-12-11T00:51:32+00:00",
     "source_file": "AGENTS.md",
+    "language_code": "cs"
+  },
+  "CHANGELOG.md": {
+    "original_hash": "7af01c9f5bf11a6743959d08c6eacc35",
+    "translation_date": "2026-12-11T00:51:29+00:00",
+    "source_file": "CHANGELOG.md",
     "language_code": "cs"
   },
   "CODE_OF_CONDUCT.md": {
@@ -504,8 +510,8 @@
     "language_code": "cs"
   },
   "CONTRIBUTING.md": {
-    "original_hash": "777400e9f0336c7ee2f9a1200a88478f",
-    "translation_date": "2025-08-28T03:21:19+00:00",
+    "original_hash": "7332d44830452e08829677cfe75396db",
+    "translation_date": "2026-12-11T00:52:10+00:00",
     "source_file": "CONTRIBUTING.md",
     "language_code": "cs"
   },
@@ -516,8 +522,8 @@
     "language_code": "cs"
   },
   "README.md": {
-    "original_hash": "b1766b45123e043ef2c72612f28b86dd",
-    "translation_date": "2026-04-24T11:39:50+00:00",
+    "original_hash": "bda8735dde320d199ffc5cf6294a3b0d",
+    "translation_date": "2026-12-11T00:52:11+00:00",
     "source_file": "README.md",
     "language_code": "cs"
   },
@@ -528,8 +534,8 @@
     "language_code": "cs"
   },
   "SECURITY.md": {
-    "original_hash": "4ecc3bf2e27983d4c780be6f26ee6228",
-    "translation_date": "2025-08-28T03:21:59+00:00",
+    "original_hash": "7f844b76dfd16b6b70827f78bd9f0a7b",
+    "translation_date": "2026-12-11T00:52:10+00:00",
     "source_file": "SECURITY.md",
     "language_code": "cs"
   },
@@ -539,6 +545,12 @@
     "source_file": "SUPPORT.md",
     "language_code": "cs"
   },
+  "VALIDATION_REPORT.md": {
+    "original_hash": "d9554795d19d8060ba8c872281d82902",
+    "translation_date": "2026-12-11T01:09:20+00:00",
+    "source_file": "VALIDATION_REPORT.md",
+    "language_code": "cs"
+  },
   "_404.md": {
     "original_hash": "ea9f0804bd62f46d9808e953ec7fc459",
     "translation_date": "2025-08-28T03:20:59+00:00",
@@ -546,8 +558,8 @@
     "language_code": "cs"
   },
   "docs/_navbar.md": {
-    "original_hash": "3bd2f51ecf4ac9b39277cba748943793",
-    "translation_date": "2025-08-28T04:12:03+00:00",
+    "original_hash": "555d931989233bd29e93f41c52c6e62d",
+    "translation_date": "2026-12-11T00:51:59+00:00",
     "source_file": "docs/_navbar.md",
     "language_code": "cs"
   },
@@ -576,15 +588,21 @@
     "language_code": "cs"
   },
   "memory-game/README.md": {
-    "original_hash": "ff47271e53637b2ba6ba72ad2b70f6d7",
-    "translation_date": "2025-10-03T11:58:27+00:00",
+    "original_hash": "4e9c188df748ed006c1b65493e71c259",
+    "translation_date": "2026-12-11T00:52:10+00:00",
     "source_file": "memory-game/README.md",
     "language_code": "cs"
   },
   "quiz-app/README.md": {
-    "original_hash": "5301875c55bb305e6046bed3a4fd06d2",
-    "translation_date": "2025-08-28T04:21:53+00:00",
+    "original_hash": "c76d4451a654c45f08c558397dd50d87",
+    "translation_date": "2026-12-11T00:52:10+00:00",
     "source_file": "quiz-app/README.md",
+    "language_code": "cs"
+  },
+  "tests/README.md": {
+    "original_hash": "4157d6bc915edb64c6a1ba563bc05802",
+    "translation_date": "2026-12-11T00:51:29+00:00",
+    "source_file": "tests/README.md",
     "language_code": "cs"
   }
 }

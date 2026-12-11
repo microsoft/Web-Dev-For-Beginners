@@ -1,33 +1,34 @@
-# Jenga Msaidizi wa Chat kwa AI
+# Jenga Msaidizi wa Mazungumzo kwa AI
 
-Kumbuka kwenye Star Trek wanapotumia mazungumzo ya kawaida na kompyuta ya meli, wakimuuliza maswali magumu na kupata majibu yenye fikira? Kinachokuwa kama hadithi ya sayansi katika miaka ya 1960 sasa ni kitu ambacho unaweza kujenga kwa kutumia teknolojia za wavuti unazozijua tayari.
+Unakumbuka katika Star Trek jinsi wahudumu wa chombo hicho walivyoweza kuzungumza tu na kompyuta ya chombo, wakiuliza maswali changamano na kupata majibu yenye umakini? Kitu kilichoonekana kuwa hadithi za kisayansi tu katika miaka ya 1960 sasa ni kitu unachoweza kujenga kwa kutumia teknolojia za wavuti ambazo tayari unazijua.
 
-Katika somo hili, tutaunda msaidizi wa AI wa mazungumzo kwa kutumia HTML, CSS, JavaScript, na muunganisho wa nyuma. Utagundua jinsi ujuzi ule ule ambao umekuwa ukijifunza unaweza kuunganishwa na huduma zenye nguvu za AI ambazo zinaweza kuelewa muktadha na kutoa majibu yenye maana.
+Katika somo hili, tutaunda msaidizi wa mazungumzo ya AI kwa kutumia HTML, CSS, JavaScript na muunganisho fulani wa upande wa nyuma. Utagundua jinsi ujuzi uleule ambao umekuwa ukijifunza unavyoweza kuunganishwa na huduma za AI zenye uwezo wa kuelewa muktadha na kutoa majibu yenye maana.
 
-Fikiria AI kama kuwa na upatikanaji wa maktaba kubwa ambayo si tu inatafuta taarifa bali pia inaunda majibu yaliyo na maelezo yaliyounganishwa na maswali yako maalum. Badala ya kutafuta kupitia maelfu ya kurasa, unapata majibu ya moja kwa moja na yenye muktadha.
+Fikiria AI kama kuwa na ufikiaji wa maktaba kubwa ambayo haiwezi tu kupata taarifa bali pia kuzichanganua na kuzigeuza kuwa majibu yenye mantiki yanayolenga maswali yako mahususi. Badala ya kutafuta katika maelfu ya kurasa, unapata majibu ya moja kwa moja yanayozingatia muktadha.
 
-Muunganisho hufanyika kupitia teknolojia za wavuti zinazojulikana zinazofanya kazi pamoja. HTML huunda kiolesura cha mazungumzo, CSS hushughulikia muundo wa kuona, JavaScript inasimamia mwingiliano wa mtumiaji, na API ya nyuma inaunganisha kila kitu na huduma za AI. Hii ni sawa na jinsi sehemu tofauti za orkesta zinavyofanya kazi pamoja kuunda sinfonia.
+Muunganisho huu hutokea kupitia teknolojia za wavuti unazozifahamu zikifanya kazi pamoja. HTML huunda kiolesura cha mazungumzo, CSS hushughulikia muundo wa mwonekano, JavaScript hudhibiti mwingiliano wa watumiaji, na API ya upande wa nyuma huunganisha kila kitu na huduma za AI. Ni sawa na jinsi sehemu mbalimbali za okestra zinavyofanya kazi pamoja kuunda simfoni.
 
-Kwa msingi, tunajenga daraja kati ya mawasiliano ya asili ya binadamu na usindikaji wa mashine. Utajifunza utekelezaji wa kiufundi wa muunganisho wa huduma za AI na mifumo ya muundo inayofanya mwingiliano hisike kwa njia ya asili.
+Kimsingi tunajenga daraja kati ya mawasiliano ya kawaida ya binadamu na uchakataji wa mashine. Utajifunza utekelezaji wa kiufundi wa kuunganisha huduma za AI na mifumo ya usanifu inayofanya mwingiliano uhisi kuwa wa kueleweka.
 
-Mwisho wa somo hili, muunganisho wa AI utakuhisi si kama mchakato wa ajabu bali kama API nyingine unayoweza kutumia. Utatafuta mifumo ya msingi inayochochea programu kama ChatGPT na Claude, ukitumia kanuni zile zile za maendeleo ya wavuti ulizojifunza.
+Mwishoni mwa somo hili, muunganisho wa AI hautaonekana tena kama mchakato wa ajabu bali kama API nyingine unayoweza kutumia. Utaelewa mifumo ya msingi inayowezesha programu kama ChatGPT na Claude, kwa kutumia kanuni zilezile za uendelezaji wa wavuti ambazo umekuwa ukijifunza.
 
-## ⚡ Unaweza Kufanya Nini Katika Dakika 5 Zijazo
+## ⚡ Unachoweza Kufanya Katika Dakika 5 Zijazo
 
-**Njia ya Kuanzisha Haraka kwa Waendelezaji Walioko Mbusy**
+**Njia ya Kuanza Haraka kwa Waendelezaji Wenye Shughuli Nyingi**
 
 ```mermaid
 flowchart LR
-    A[⚡ Dakika 5] --> B[Pata tokeni ya GitHub]
-    B --> C[Jaribu uwanja wa michezo wa AI]
-    C --> D[Nakili msimbo wa Python]
-    D --> E[Tazama majibu ya AI]
+    A[⚡ 5 minutes] --> B[Pick a model provider]
+    B --> C[Set LLM settings]
+    C --> D[Save Python code]
+    D --> E[See AI responses]
 ```
-- **Dakika 1**: Tembelea [GitHub Models Playground](https://github.com/marketplace/models/azure-openai/gpt-4o-mini/playground) na tengeneza tokeni ya upatikanaji binafsi
-- **Dakika 2**: Jaribu mwingiliano wa AI moja kwa moja kwenye kiolesura cha playground
-- **Dakika 3**: Bonyeza kichupo cha "Code" na nakili kipande cha Python
-- **Dakika 4**: Endesha msimbo kwa ndani kwa kutumia tokeni yako: `GITHUB_TOKEN=your_token python test.py`
-- **Dakika 5**: Tazama jibu lako la kwanza la AI likiundwa kutoka kwa msimbo wako mwenyewe
+
+- **Dakika ya 1**: Chagua mtoa huduma wa modeli: sambaza modeli katika [Microsoft Foundry](https://ai.azure.com/) au sakinisha [Ollama](https://ollama.com/) (tazama [Kuchagua mtoa huduma wa modeli ya AI](#choosing-an-ai-model-provider))
+- **Dakika ya 2**: Weka vigeu vya mazingira vya `LLM_BASE_URL`, `LLM_API_KEY` na `LLM_MODEL` kwa mtoa huduma huyo (`export LLM_MODEL="gpt-5-mini"` kwenye macOS/Linux, `$env:LLM_MODEL="gpt-5-mini"` katika PowerShell)
+- **Dakika ya 3**: Hifadhi msimbo ulio hapa chini kama `test.py`
+- **Dakika ya 4**: Uendeshe: `python test.py`
+- **Dakika ya 5**: Tazama jibu lako la kwanza la AI likitolewa kutoka kwa msimbo wako mwenyewe
 
 **Msimbo wa Jaribio la Haraka**:
 ```python
@@ -35,100 +36,136 @@ import os
 from openai import OpenAI
 
 client = OpenAI(
-    base_url="https://models.github.ai/inference",
-    api_key="your_token_here"
+    base_url=os.environ["LLM_BASE_URL"],
+    api_key=os.environ["LLM_API_KEY"]
 )
 
 response = client.chat.completions.create(
     messages=[{"role": "user", "content": "Hello AI!"}],
-    model="openai/gpt-4o-mini"
+    model=os.environ["LLM_MODEL"]
 )
 
 print(response.choices[0].message.content)
 ```
 
-**Kwa Nini Hii ni Muhimu**: Ndani ya dakika 5, utaona uchawi wa mwingiliano wa AI kwa programu. Hii inaonyesha kizuizi cha msingi kinachochochea kila programu ya AI unayotumia.
+**Kwa Nini Hili Ni Muhimu**: Katika dakika 5, utashuhudia uchawi wa kuingiliana na AI kwa kutumia programu. Huu ndio msingi muhimu unaowezesha kila programu ya AI unayotumia.
 
-Hivi ndivyo mradi wako utakavyoonekana umemalizika:
+Hivi ndivyo mradi wako utakaokamilika utakavyoonekana:
 
-![Chat app interface showing conversation between user and AI assistant](../../../translated_images/sw/screenshot.0a1ee0d123df681b.webp)
+![Kiolesura cha programu ya mazungumzo kinachoonyesha mazungumzo kati ya mtumiaji na msaidizi wa AI](../../../translated_images/sw/screenshot.0a1ee0d123df681b.webp)
 
-## 🗺️ Safari Yako ya Kujifunza Kupitia Maendeleo ya Programu za AI
+## 🗺️ Safari Yako ya Kujifunza Uendelezaji wa Programu za AI
 
 ```mermaid
 journey
-    title Kutoka Maendeleo ya Wavuti hadi Muunganiko wa AI
-    section Kuelewa Misingi ya AI
-      Gundua dhana za AI inayotengeneza: 4: You
-      Chunguza jukwaa la Models la GitHub: 6: You
-      Kamilisha vigezo na maagizo ya AI: 8: You
-    section Muunganiko wa Backend
-      Jenga seva ya API ya Python: 5: You
-      Tekeleza simu za kazi za AI: 7: You
-      Shughulikia shughuli zisizo za wakati mmoja: 8: You
-    section Maendeleo ya Mbele (Frontend)
-      Tengeneza interface ya mazungumzo ya kisasa: 6: You
-      Kamilisha mwingiliano wa wakati halisi: 8: You
-      Jenga uzoefu wa mtumiaji unaojibu: 9: You
-    section Maombi ya Kitaalamu
-      Tumia mfumo kamili wa AI: 7: You
-      Boresha mifumo ya utendaji: 8: You
-      Tengeneza app inayostahili uzalishaji: 9: You
+    title From Web Development to AI Integration
+    section Understanding AI Foundations
+      Discover generative AI concepts: 4: You
+      Connect to an AI model provider: 6: You
+      Master AI parameters and prompts: 8: You
+    section Backend Integration
+      Build Python API server: 5: You
+      Implement AI function calls: 7: You
+      Handle async operations: 8: You
+    section Frontend Development
+      Create modern chat interface: 6: You
+      Master real-time interactions: 8: You
+      Build responsive user experience: 9: You
+    section Professional Application
+      Deploy complete AI system: 7: You
+      Optimize performance patterns: 8: You
+      Create production-ready app: 9: You
 ```
-**Hatua Yako ya Mwisho**: Mwisho wa somo hili, utakuwa umejenga programu kamilifu inayotumia AI kwa kutumia teknolojia na mifumo ileile inayochochea wasaidizi wa AI wa kisasa kama ChatGPT, Claude, na Google Bard.
 
-## Kuelewa AI: Kutoka Shaka hadi Utaalamu
+**Unakoelekea Katika Safari Yako**: Mwishoni mwa somo hili, utakuwa umejenga programu kamili inayotumia AI kwa kutumia teknolojia na mifumo ileile inayowezesha wasaidizi wa kisasa wa AI kama ChatGPT, Claude na Google Bard.
 
-Kabla ya kuingia kwenye msimbo, hebu kuelewa tunafanya kazi na nini. Ikiwa umewahi kutumia API hapo awali, unajua muundo wa msingi: tuma ombi, pokea jibu.
+## Kuielewa AI: Kutoka Fumbo Hadi Umahiri
 
-API za AI hufuata muundo ule ule, lakini badala ya kupata data iliyohifadhiwa tayari kutoka kwa hifadhidata, zinatengeneza majibu mapya kulingana na mifumo iliyojifunza kutoka kwa maandishi mengi sana. Fikiria kama tofauti kati ya mfumo wa katalogi wa maktaba na mkutubi mwenye maarifa anayeweza kuchanganya taarifa kutoka vyanzo vingi.
+Kabla ya kuingia kwenye msimbo, tuelewe tunachoshughulikia. Ikiwa umewahi kutumia API, unajua muundo wa msingi: tuma ombi, pokea jibu.
 
-### Nini Ni "AI Inayozalisha" Kweli?
+API za AI hufuata muundo unaofanana, lakini badala ya kupata data iliyohifadhiwa awali kwenye hifadhidata, huzalisha majibu mapya kulingana na mifumo iliyojifunza kutoka kwa kiasi kikubwa cha maandishi. Fikiria tofauti yake kama ilivyo kati ya mfumo wa katalogi ya maktaba na mhudumu wa maktaba mwenye ujuzi anayeweza kuchanganua na kuunganisha taarifa kutoka vyanzo mbalimbali.
 
-Fikiria jinsi Jiwe la Rosetta lilivyoruhusu wataalamu kuelewa hieroglyphics za Misri kwa kutafuta mifumo kati ya lugha zinazoeleweka na zisizoeleweka. Mifano ya AI hufanya jambo kama hilo – huita patterns kutoka kwa maandishi mengi kuelewa jinsi lugha inavyofanya kazi, halafu hutumia mifano hiyo kutengeneza majibu yanayofaa kwa maswali mapya.
+### "AI Zalishi" Ni Nini Hasa?
 
-**Hebu niifafanue kwa kulinganisha rahisi:**
-- **Hifadhidata ya kawaida**: Kama kuomba cheti chako cha kuzaliwa – unapata hati ile ile kila wakati
-- **Mfumo wa utafutaji**: Kama kumuomba mkutubi kupata vitabu kuhusu paka – wanaonyesha kinachopatikana
-- **AI Inayozalisha**: Kama kumuuliza rafiki mwenye maarifa kuhusu paka – wanakuambia mambo ya kuvutia kwa maneno yao wenyewe, yaliyobinafsishwa kwa kile unachotaka kujua
+Fikiria jinsi Jiwe la Rosetta lilivyowawezesha wasomi kuelewa maandishi ya kale ya Kimisri kwa kutafuta mifumo inayofanana kati ya lugha zilizojulikana na zisizojulikana. Modeli za AI hufanya kazi kwa namna inayofanana – hutafuta mifumo katika kiasi kikubwa cha maandishi ili kuelewa jinsi lugha inavyofanya kazi, kisha hutumia mifumo hiyo kutoa majibu yanayofaa kwa maswali mapya.
+
+**Acha nieleze hili kwa kulinganisha rahisi:**
+- **Hifadhidata ya kawaida**: Ni kama kuomba cheti chako cha kuzaliwa – kila mara unapata hati ileile kabisa
+- **Injini ya utafutaji**: Ni kama kumwomba mhudumu wa maktaba atafute vitabu kuhusu paka – anakuonyesha vilivyopo
+- **AI zalishi**: Ni kama kumwuliza rafiki mwenye ujuzi kuhusu paka – anakueleza mambo ya kuvutia kwa maneno yake mwenyewe, akiyalenga yale unayotaka kujua
 
 ```mermaid
 graph LR
-    A[Swali Lako] --> B[Mfano wa AI]
-    B --> C[Utambuzi wa Mifumo]
-    C --> D[Uundaji wa Yaliyomo]
-    D --> E[Jibu la Muktadha]
+    A[Your Question] --> B[AI Model]
+    B --> C[Pattern Recognition]
+    C --> D[Content Generation]
+    D --> E[Contextual Response]
     
-    F[Data ya Mafunzo<br/>Vitabu, Makala, Tovuti] --> B
+    F[Training Data<br/>Books, Articles, Web] --> B
 ```
-### Jinsi Mifano ya AI Hujifunza (Toleo Rahisi)
 
-Mifano ya AI hujifunza kupitia kufundishwa na seti kubwa za data zinazojumuisha maandishi kutoka vitabu, makala, na mazungumzo. Kupitia mchakato huu, hutambua mifumo katika:
-- Jinsi mawazo yanavyopangwa katika mawasiliano yaliyoandikwa
-- Ni maneno gani yanayotokea pamoja mara kwa mara
-- Jinsi mazungumzo huendelea kawaida
-- Tofauti za muktadha kati ya mawasiliano rasmi na yasiyo rasmi
+### Jinsi Modeli za AI Zinavyojifunza (Toleo Rahisi)
 
-**Hii ni sawa na jinsi wanasayansi wa kale wanavyofasiri lugha za zamani**: huchambua maelfu ya mifano kuelewa sarufi, msamiati, na muktadha wa kitamaduni, na hatimaye kuwa na uwezo wa kutafsiri maandishi mapya kwa kutumia mifumo hiyo iliyojifunza.
+Modeli za AI hujifunza kwa kufichuliwa kwa seti kubwa sana za data zenye maandishi kutoka vitabuni, makala na mazungumzoni. Kupitia mchakato huu, hutambua mifumo katika:
+- Jinsi mawazo yanavyopangwa katika mawasiliano ya maandishi
+- Maneno gani kwa kawaida hujitokeza pamoja
+- Jinsi mazungumzo kwa kawaida yanavyoendelea
+- Tofauti za kimuktadha kati ya mawasiliano rasmi na yasiyo rasmi
 
-### Kwa Nini GitHub Models?
+**Ni sawa na jinsi wanaakiolojia wanavyofasiri lugha za kale**: huchanganua maelfu ya mifano ili kuelewa sarufi, msamiati na muktadha wa kitamaduni, na hatimaye kuweza kutafsiri maandishi mapya kwa kutumia mifumo hiyo waliyojifunza.
 
-Tunatumia GitHub Models kwa sababu ya kiutendaji – inatupa upatikanaji wa AI ya viwango vya biashara bila kuanzisha miundombinu yetu ya AI (ambayo, niamini, hutaki kufanya sasa hivi!). Fikiria kama kutumia API ya hali ya hewa badala ya kujaribu kutabiri hali ya hewa mwenyewe kwa kuweka vituo vya hali ya hewa kila mahali.
+### Kuchagua mtoa huduma wa modeli ya AI
 
-Hii ni "AI kama Huduma," na sehemu nzuri ni kwamba ni bure kuanza, hivyo unaweza kujaribu bila wasiwasi wa gharama kubwa.
+Tunatumia modeli ya AI iliyo tayari kwa sababu inayotumika sana – inatupa ufikiaji wa AI yenye uwezo mkubwa bila kulazimika kusanidi miundombinu yetu wenyewe ya AI (amini, hutaki kufanya hivyo sasa hivi!). Fikiria kama kutumia API ya hali ya hewa badala ya kujaribu kutabiri hali ya hewa mwenyewe kwa kusanidi vituo vya hali ya hewa kila mahali.
+
+Kimsingi ni "AI kama Huduma." Msimbo wetu hutumia maktaba ya OpenAI ya Python, inayofanya kazi na mtoa huduma yeyote anayetoa API inayooana na OpenAI, kwa hiyo unaweza kubadili watoa huduma kwa kubadilisha mipangilio mitatu badala ya msimbo wako.
+
+> ℹ️ Somo hili lilikuwa likitumia GitHub Models. [GitHub ilisitisha GitHub Models tarehe 30 Julai 2026](https://blog.github.com/changelog/2026-07-01-github-models-is-being-fully-retired-on-july-30-2026/) na inapendekeza kutumia Microsoft Foundry badala yake.
 
 ```mermaid
 graph LR
-    A[UI ya Chat ya Mbele] --> B[API Yako ya Backend]
-    B --> C[API za Mfano wa GitHub]
-    C --> D[Usindikaji wa Mfano wa AI]
+    A[Frontend Chat UI] --> B[Your Backend API]
+    B --> C[AI Provider API]
+    C --> D[AI Model Processing]
     D --> C
     C --> B
     B --> A
 ```
-Tutatumia GitHub Models kwa muunganisho wetu wa nyuma, inayotoa upatikanaji wa uwezo wa AI wa kiwango cha kitaalamu kupitia kiolesura kinachopendelewa na waendelezaji. [GitHub Models Playground](https://github.com/marketplace/models/azure-openai/gpt-4o-mini/playground) ni mazingira ya majaribio ambapo unaweza kujaribu mifano tofauti ya AI na kuelewa uwezo wake kabla ya kuitekeleza katika msimbo.
 
-## 🧠 Mfumo wa Maendeleo ya Programu za AI
+Ikiwa unataka kujizoeza kutuma ujumbe bila akaunti au kupakua modeli, tumia [zoezi la mwangwi wa ndani](../10-ai-framework-project/solution/README.md#practice-without-a-model). Hurudia ujumbe wako badala ya kutoa jibu. Ili kupata majibu yanayozalishwa, chagua mmoja wa watoa huduma hawa:
+
+| | Microsoft Foundry | Ollama |
+|---|---|---|
+| **Mahali modeli inapoendeshwa** | Kwenye wingu | Kwenye kompyuta yako mwenyewe |
+| **Unachohitaji** | Usajili wa Azure (matumizi ya modeli yanaweza kutozwa, kwa hiyo angalia bei na vikomo) | Kompyuta yenye nafasi ya kutosha kwenye diski na kumbukumbu ili kuendesha modeli |
+| **Inafaa zaidi kwa** | Majibu ya haraka na modeli za hivi karibuni | Majaribio ya bila malipo na bila intaneti |
+
+#### Chaguo la 1: Microsoft Foundry
+
+1. Nenda kwenye [Microsoft Foundry](https://ai.azure.com/) na uunde (au ufungue) mradi.
+2. Fungua [katalogi ya modeli](https://ai.azure.com/catalog/models) na usambaze modeli ya mazungumzo, kwa mfano `gpt-5-mini`.
+3. Kwenye ukurasa wa **Muhtasari** wa mradi, nakili **endpoint** na **ufunguo wa API**.
+4. Tumia mipangilio hii (utaiweka kwenye faili la `.env` [baadaye katika somo hili](#setting-up-your-environment-file)). Tumia jina la rasilimali yako kwenye URL na jina la usambazaji wako kama modeli:
+
+   ```bash
+   LLM_BASE_URL=https://<your-resource-name>.services.ai.azure.com/openai/v1/
+   LLM_API_KEY=<your-foundry-api-key>
+   LLM_MODEL=gpt-5-mini
+   ```
+
+#### Chaguo la 2: Ollama (bila malipo, huendeshwa ndani ya kompyuta)
+
+1. Sakinisha [Ollama](https://ollama.com/).
+2. Pakua modeli: `ollama pull gemma4:e4b`
+3. Tumia mipangilio hii. Ollama hupuuza ufunguo, lakini maktaba ya OpenAI bado inahitaji mmoja:
+
+   ```bash
+   LLM_BASE_URL=http://localhost:11434/v1/
+   LLM_API_KEY=ollama
+   LLM_MODEL=gemma4:e4b
+   ```
+
+## 🧠 Mfumo Ikolojia wa Uendelezaji wa Programu za AI
 
 ```mermaid
 mindmap
@@ -146,7 +183,7 @@ mindmap
         System Prompts
     Backend Architecture
       API Integration
-        GitHub Models
+        Model Providers
         Authentication
         Request Handling
         Error Management
@@ -178,27 +215,23 @@ mindmap
         Accessibility
         Testing Strategies
 ```
-**Kanuni Msingi**: Maendeleo ya programu za AI yanachanganya ujuzi wa maendeleo ya wavuti wa kawaida na muunganisho wa huduma za AI, kuunda programu za akili zinazohisi kuwa za asili na zinazojibu watumiaji vizuri.
 
-![GitHub Models AI Playground interface with model selection and testing area](../../../translated_images/sw/playground.d2b927122224ff8f.webp)
+**Kanuni ya Msingi**: Uendelezaji wa programu za AI huunganisha ujuzi wa jadi wa uendelezaji wa wavuti na muunganisho wa huduma za AI, na hivyo kuunda programu mahiri zinazowavutia watumiaji na kujibu kwa urahisi.
 
-**Hapa ni kinachofanya playground kuwa muhimu:**
-- **Jaribu** mifano tofauti ya AI kama GPT-4o-mini, Claude, na mingine (zote ni bure!)
-- **Testi** mawazo yako na maelekezo kabla hujaandika msimbo wowote
-- **Pata** vipande vya msimbo vinavyotumika moja kwa moja kwa lugha unayopendelea ya programu
-- **Boresha** mipangilio kama kiwango cha ubunifu na urefu wa jibu kuona jinsi zinavyoathiri matokeo
+**Jaribu modeli yako kabla ya kuandika msimbo.** Mtoa huduma yeyote uliyemchagua, utafaidika kwa kufanya majaribio kwanza:
+- **Jaribu** mawazo na maelekezo yako kabla ya kuandika msimbo wowote
+- **Linganisha** jinsi modeli mbalimbali zinavyojibu swali lilelile
+- **Rekebisha** mipangilio kama kiwango cha ubunifu na urefu wa jibu ili kuona jinsi inavyoathiri matokeo
 
-Baada ya kucheza kidogo, bonyeza kichupo cha "Code" na chagua lugha yako ya programu kupata msimbo wa utekelezaji utakao hitajiwa.
+Katika Microsoft Foundry, fungua usambazaji wako kwenye sehemu ya majaribio ya portal. Kwa Ollama, endesha `ollama run gemma4:e4b` ili kuzungumza na modeli kwenye terminal yako.
 
-![Playground choice showing code generation options for different programming languages](../../../translated_images/sw/playground-choice.1d23ba7d407f4758.webp)
+## Kusanidi Muunganisho wa Upande wa Nyuma wa Python
 
-## Kuanzisha Muunganisho wa Backend wa Python
-
-Sasa tutaweka muunganisho wa AI kwa kutumia Python. Python ni nzuri kwa programu za AI kwa sababu ya sarufi yake rahisi na maktaba zenye nguvu. Tutaanza na msimbo kutoka GitHub Models playground kisha tuurekebishe ili kuwa kazi inayoweza kutumika tena na tayari kwa uzalishaji.
+Sasa tutatekeleza muunganisho wa AI kwa kutumia Python. Python ni bora kwa programu za AI kutokana na sintaksia yake rahisi na maktaba zake zenye uwezo mkubwa. Tutaanza na hati fupi inayopiga simu kwa modeli yako, kisha tutaibadilisha kuwa chaguo la kukokotoa linaloweza kutumika tena na lililo tayari kwa matumizi ya uzalishaji.
 
 ### Kuelewa Utekelezaji wa Msingi
 
-Unapopata msimbo wa Python kutoka playground, utapata kitu kinachofanana na hiki. Usijali kama kinaonekana kuwa kingi mwanzoni – tuitakaye kidogo kidogo:
+Hii hapa hati ya kuanzia. Usijali ikiwa inaonekana kuwa na mengi mwanzoni – tuipitie hatua kwa hatua:
 
 ```python
 """Run this model in Python
@@ -208,11 +241,10 @@ Unapopata msimbo wa Python kutoka playground, utapata kitu kinachofanana na hiki
 import os
 from openai import OpenAI
 
-# Ili kuthibitisha na modeli utahitaji kuunda tokeni ya upatikanaji binafsi (PAT) kwenye mipangilio yako ya GitHub.
-# Unda tokeni yako ya PAT kwa kufuata maelekezo hapa: https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/managing-your-personal-access-tokens
+# Read the provider settings you chose in "Choosing an AI model provider"
 client = OpenAI(
-    base_url="https://models.github.ai/inference",
-    api_key=os.environ["GITHUB_TOKEN"],
+    base_url=os.environ["LLM_BASE_URL"],
+    api_key=os.environ["LLM_API_KEY"],
 )
 
 response = client.chat.completions.create(
@@ -226,26 +258,23 @@ response = client.chat.completions.create(
             "content": "What is the capital of France?",
         }
     ],
-    model="openai/gpt-4o-mini",
-    temperature=1,
-    max_tokens=4096,
-    top_p=1
+    model=os.environ["LLM_MODEL"],
 )
 
 print(response.choices[0].message.content)
 ```
 
-**Hivi ndivyo msimbo unavyofanya:**
-- **Tunachukua** zana tunazohitaji: `os` kusoma mazingira ya mabadiliko na `OpenAI` kuzungumza na AI
-- **Tunaanzisha** mteja wa OpenAI kuelekea seva za AI za GitHub badala ya OpenAI moja kwa moja
-- **Tunathibitisha** kwa kutumia tokeni maalum ya GitHub (zaidi kuhusu hayo baadae!)
-- **Tunapanga** mazungumzo yetu na "maudhi" tofauti – fikiria kama kuweka onyesho kwa tamthilia
-- **Tunatuma** ombi letu kwa AI na baadhi ya vigezo vya kufinyanga
-- **Tunachukua** maandishi halisi ya jibu kutoka kwenye data yote inayorudi
+**Hivi ndivyo kinachotokea katika msimbo huu:**
+- **Tunaingiza** zana tunazohitaji: `os` kwa kusoma vigeu vya mazingira na `OpenAI` kwa kuwasiliana na AI
+- **Tunaseti** mteja wa OpenAI aelekezwe kwa mtoa huduma uliyemchagua (`LLM_BASE_URL`) badala ya OpenAI moja kwa moja
+- **Tunathibitisha utambulisho** kwa kutumia ufunguo wa API wa mtoa huduma wako (tutaeleza zaidi kuhusu kuulinda baada ya muda mfupi!)
+- **Tunaunda muundo** wa mazungumzo yetu kwa kutumia "majukumu" mbalimbali – fikiria kama kuweka mandhari ya mchezo wa kuigiza
+- **Tunatuma** ombi letu kwa modeli iliyotajwa katika `LLM_MODEL`
+- **Tunatoa** maandishi halisi ya jibu kutoka kwenye data yote inayorejeshwa
 
-### Kuelewa Nafasi za Ujumbe: Mfumo wa Mazungumzo wa AI
+### Kuelewa Majukumu ya Ujumbe: Mfumo wa Mazungumzo ya AI
 
-Mazungumzo ya AI hutumia muundo maalum wenye “maudhi” tofauti yenye majukumu tofauti:
+Mazungumzo ya AI hutumia muundo mahususi wenye "majukumu" mbalimbali yanayotimiza madhumuni tofauti:
 
 ```python
 messages=[
@@ -260,97 +289,99 @@ messages=[
 ]
 ```
 
-**Fikiria kama kuongoza tamthilia:**
-- **Nafasi ya mfumo**: Kama maelekezo ya jukwaani kwa mhusika – inamuambia AI jinsi ya tabia, utu wake, na jinsi ya kujibu
-- **Nafasi ya mtumiaji**: Swali halisi au ujumbe kutoka kwa mtu anayetumia programu yako
-- **Nafasi ya msaidizi**: Jibu la AI (huli tuma, lakini linaonekana katika historia ya mazungumzo)
+**Fikiria kama kuelekeza mchezo wa kuigiza:**
+- **Jukumu la mfumo**: Kama maelekezo ya jukwaani kwa mwigizaji – huiambia AI jinsi ya kutenda, iwe na haiba gani na jinsi ya kujibu
+- **Jukumu la mtumiaji**: Swali au ujumbe halisi kutoka kwa mtu anayetumia programu yako
+- **Jukumu la msaidizi**: Jibu la AI (hutumi ujumbe huu, lakini huonekana katika historia ya mazungumzo)
 
-**Mfano wa maisha halisi**: Fikiria unamtambulisha rafiki kwa mtu kwenye karamu:
-- **Ujumbe wa mfumo**: "Huyu ni rafiki yangu Sarah, ni daktari mzuri wa kuelezea dhana za matibabu kwa maneno rahisi"
-- **Ujumbe wa mtumiaji**: "Unaweza kufafanua jinsi chanjo zinavyofanya kazi?"
-- **Jibu la msaidizi**: Sarah anajibu kama daktari mkarimu, si kama mwanasheria au mpishi
+**Mfano wa maisha halisi**: Fikiria unamtambulisha rafiki yako kwa mtu kwenye sherehe:
+- **Ujumbe wa mfumo**: "Huyu ni rafiki yangu Sarah, ni daktari anayejua kueleza dhana za kitabibu kwa lugha rahisi"
+- **Ujumbe wa mtumiaji**: "Unaweza kueleza jinsi chanjo zinavyofanya kazi?"
+- **Jibu la msaidizi**: Sarah anajibu kama daktari mwenye urafiki, si kama wakili au mpishi
 
-### Kuelewa Vigezo vya AI: Kufinyanga Tabia ya Jibu
+### Kuelewa Vigezo vya AI: Kurekebisha Tabia ya Majibu
 
-Vigezo vya nambari katika API za AI vinadhibiti jinsi mfano unavyotengeneza majibu. Mipangilio hii inakuwezesha kurekebisha tabia ya AI kwa matumizi tofauti:
+Vigezo vya nambari katika miito ya API za AI hudhibiti jinsi modeli inavyozalisha majibu. Mipangilio hii hukuruhusu kurekebisha tabia ya AI kwa matumizi mbalimbali:
 
-#### Joto (0.0 hadi 2.0): Diali ya Ubunifu
+> ⚠️ **Si kila modeli inayokubali mipangilio hii.** Modeli za kufikiri kama `gpt-5-mini` hukataa `temperature`, `top_p` na `max_tokens`. Ili kufanya majaribio nazo, tumia modeli inayozikubali, kama modeli ya Ollama au `Llama-3.3-70B-Instruct` kutoka katalogi ya modeli za Foundry. Ndiyo maana chaguo la kukokotoa la `call_llm` lililokamilika hutuma tu mipangilio unayoipitisha.
 
-**Inafanya nini**: Inadhibiti ni kiasi gani majibu ya AI yatakuwa ya ubunifu au yanayoweza kutabirika.
+#### Temperature (0.0 hadi 2.0): Kigeuza Ubunifu
 
-**Fikiria kama kiwango cha kuigiza kwa mwanamuziki wa jazz:**
-- **Joto = 0.1**: Kuimba melodi ile ile kila mara (inayoweza kutabirika sana)
-- **Joto = 0.7**: Kuongeza mabadiliko ya ladha huku ukibaki waeleweke (uwezo wa ubunifu wa wastani)
-- **Joto = 1.5**: Jazz ya majaribio kamili yenye miondoko isiyotabirika (ubunifu mkubwa)
+**Kazi yake**: Hudhibiti jinsi majibu ya AI yatakavyokuwa ya ubunifu au yanayotabirika.
+
+**Fikiria kama kiwango cha ubunifu wa mwanamuziki wa jazz:**
+- **Temperature = 0.1**: Kupiga melodi ileile kabisa kila wakati (inatabirika sana)
+- **Temperature = 0.7**: Kuongeza mabadiliko machache yenye ladha nzuri huku melodi ikiendelea kutambulika (ubunifu ulio sawia)
+- **Temperature = 1.5**: Jazz ya majaribio kabisa yenye mabadiliko yasiyotarajiwa (haitabiriki sana)
 
 ```python
-# Majibu yanayoweza kutabirika sana (mzuri kwa maswali ya ukweli)
+# Very predictable responses (good for factual questions)
 response = client.chat.completions.create(
     messages=[{"role": "user", "content": "What is 2+2?"}],
-    temperature=0.1  # Takriban kila mara atasema "4"
+    temperature=0.1  # Will almost always say "4"
 )
 
-# Majibu ya ubunifu (mzuri kwa kuibua mawazo)
+# Creative responses (good for brainstorming)
 response = client.chat.completions.create(
     messages=[{"role": "user", "content": "Write a creative story opening"}],
-    temperature=1.2  # Atatengeneza hadithi za kipekee, zisizotarajiwa
+    temperature=1.2  # Will generate unique, unexpected stories
 )
 ```
 
-#### Juu ya Tokens (1 hadi 4096+): Kidhibiti cha Urefu wa Jibu
+#### Max Tokens (1 hadi 4096+): Kidhibiti cha Urefu wa Jibu
 
-**Inafanya nini**: Inaweka kikomo juu ya urefu wa jibu la AI.
+**Kazi yake**: Huweka kikomo cha urefu wa jibu la AI.
 
-**Fikiria tokens kama maneno kwa takriban** (kati ya token moja = karibu maneno 0.75 kwa Kiingereza):
+**Fikiria tokeni kuwa takribani sawa na maneno** (takribani tokeni 1 = maneno 0.75 kwa Kiingereza):
 - **max_tokens=50**: Fupi na tamu (kama ujumbe mfupi)
-- **max_tokens=500**: Aya nzuri au mbili
-- **max_tokens=2000**: Maelezo ya kina yenye mifano
+- **max_tokens=500**: Aya moja au mbili nzuri
+- **max_tokens=2000**: Ufafanuzi wa kina wenye mifano
 
 ```python
-# Majibu mafupi na ya wazi
+# Short, concise answers
 response = client.chat.completions.create(
     messages=[{"role": "user", "content": "Explain JavaScript"}],
-    max_tokens=100  # Inalazimisha maelezo mafupi
+    max_tokens=100  # Forces a brief explanation
 )
 
-# Majibu ya kina na ya kina
+# Detailed, comprehensive answers  
 response = client.chat.completions.create(
     messages=[{"role": "user", "content": "Explain JavaScript"}],
-    max_tokens=1500  # Inaruhusu maelezo ya kina pamoja na mifano
+    max_tokens=1500  # Allows for detailed explanations with examples
 )
 ```
 
-#### Top_p (0.0 hadi 1.0): Kigezo cha Kuzingatia
+#### Top_p (0.0 hadi 1.0): Kigezo cha Umakini
 
-**Inafanya nini**: Inadhibiti jinsi AI inavyolingania na majibu yanayoweza kutokea zaidi.
+**Kazi yake**: Hudhibiti jinsi AI inavyolenga majibu yanayowezekana zaidi.
 
-**Picha inaonyesha AI akiwa na msamiati mkubwa, umesawazishwa kwa uwezekano wa kila neno:**
-- **top_p=0.1**: Inazingatia maneno 10% ya juu yenye uwezekano mkubwa zaidi (ilenye makini sana)
-- **top_p=0.9**: Inazingatia 90% ya maneno yanayowezekana (zaidi ya ubunifu)
-- **top_p=1.0**: Inazingatia yote (tofauti kubwa zaidi)
+**Wazia AI ikiwa na msamiati mkubwa, uliopangwa kulingana na uwezekano wa kila neno kutumika:**
+- **top_p=0.1**: Huzingatia tu asilimia 10 ya maneno yanayowezekana zaidi (hulenga sana)
+- **top_p=0.9**: Huzingatia asilimia 90 ya maneno yanayowezekana (ubunifu zaidi)
+- **top_p=1.0**: Huzingatia kila kitu (anuwai ya juu kabisa)
 
-**Kwa mfano**: Ukiuliza "Anga ni kawaida..."
-- **Top_p ya chini**: Kusema "buluu" kabisa bila shaka
-- **Top_p ya juu**: Inaweza kusema "buluu", "mawingu", "kubwa", "kubadilika", "mzuri", n.k.
+**Kwa mfano**: Ukiuliza "Kwa kawaida anga huwa..."
+- **Low top_p**: Karibu bila shaka husema "blue"
+- **High top_p**: Huenda ikasema "blue", "cloudy", "vast", "changing", "beautiful", n.k.
 
-### Kuunganisha Pamoja: Mchanganyiko wa Vigezo kwa Matumizi Tofauti
+### Kuunganisha Kila Kitu: Mchanganyiko wa Vigezo kwa Matumizi Tofauti
 
 ```python
-# Kwa majibu ya kweli, ya kuzingatia (kama roboti wa hati)
+# For factual, consistent answers (like a documentation bot)
 factual_params = {
     "temperature": 0.2,
     "max_tokens": 300,
     "top_p": 0.3
 }
 
-# Kwa msaada wa uandishi wa ubunifu
+# For creative writing assistance
 creative_params = {
     "temperature": 1.1,
     "max_tokens": 1000,
     "top_p": 0.9
 }
 
-# Kwa majibu ya mazungumzo, yenye msaada (yenye uwiano)
+# For conversational, helpful responses (balanced)
 conversational_params = {
     "temperature": 0.7,
     "max_tokens": 500,
@@ -360,14 +391,14 @@ conversational_params = {
 
 ```mermaid
 quadrantChart
-    title Mkataba wa Uboreshaji wa Vigezo vya AI
-    x-axis Ubunifu Mdogo --> Ubunifu Mkubwa
-    y-axis Jibu Fupi --> Jibu Refu
+    title AI Parameter Optimization Matrix
+    x-axis Low Creativity --> High Creativity
+    y-axis Short Response --> Long Response
     
-    quadrant-1 Maudhui ya Ubunifu
-    quadrant-2 Uchambuzi wa Kina
-    quadrant-3 Taarifa za Haraka
-    quadrant-4 AI ya Mazungumzo
+    quadrant-1 Creative Content
+    quadrant-2 Detailed Analysis
+    quadrant-3 Quick Facts
+    quadrant-4 Conversational AI
     
     Documentation Bot: [0.2, 0.3]
     Customer Service: [0.4, 0.4]
@@ -375,32 +406,24 @@ quadrantChart
     Creative Writer: [0.9, 0.9]
     Brainstorming Tool: [0.8, 0.8]
 ```
-**Kuelewa kwa nini vigezo hivi ni muhimu**: Programu tofauti zinahitaji aina tofauti za majibu. Bot wa huduma kwa wateja anatakiwa kuwa thabiti na wa ukweli (joto la chini), wakati msaidizi wa uandishi wa ubunifu anatakiwa kuwa wa mawazo na mabadiliko (joto la juu). Kuelewa vigezo hivi kunakupa udhibiti juu ya utu na mtindo wa jibu wa AI yako.
-```
 
-**Here's what's happening in this code:**
-- **We import** the tools we need: `os` for reading environment variables and `OpenAI` for talking to the AI
-- **We set up** the OpenAI client to point to GitHub's AI servers instead of OpenAI directly
-- **We authenticate** using a special GitHub token (more on that in a minute!)
-- **We structure** our conversation with different "roles" – think of it like setting the scene for a play
-- **We send** our request to the AI with some fine-tuning parameters
-- **We extract** the actual response text from all the data that comes back
+**Kuelewa kwa nini vigezo hivi ni muhimu**: Programu mbalimbali zinahitaji aina tofauti za majibu. Boti ya huduma kwa wateja inapaswa kuwa thabiti na kutoa taarifa sahihi (temperature ya chini), ilhali msaidizi wa uandishi bunifu anapaswa kuwa na mawazo mengi na kutoa majibu ya aina mbalimbali (temperature ya juu). Kuelewa vigezo hivi hukupa udhibiti wa haiba na mtindo wa majibu ya AI yako.
 
-> 🔐 **Security Note**: Never hardcode API keys in your source code! Always use environment variables to store sensitive credentials like your `GITHUB_TOKEN`.
+> 🔐 **Dokezo la Usalama**: Usiweke kamwe funguo za API moja kwa moja kwenye msimbo wako wa chanzo! Tumia vigeu vya mazingira kila wakati kuhifadhi taarifa nyeti za uthibitishaji kama `LLM_API_KEY` yako.
 
-### Creating a Reusable AI Function
+### Kuunda Chaguo la Kukokotoa la AI Linaloweza Kutumika Tena
 
-Let's refactor this code into a clean, reusable function that we can easily integrate into our web application:
+Hifadhi mfano ufuatao kama `llm.py`, katika folda ileile na faili ya `api.py` utakayounda baadaye. Endpoint ya wavuti itaingiza `call_llm` kutoka kwenye moduli hii.
 
 ```python
 import asyncio
+import logging
+import os
+from dotenv import load_dotenv
 from openai import AsyncOpenAI
 
-# Use AsyncOpenAI for better performance
-client = AsyncOpenAI(
-    base_url="https://models.github.ai/inference",
-    api_key=os.environ["GITHUB_TOKEN"],
-)
+load_dotenv()
+logger = logging.getLogger(__name__)
 
 async def call_llm_async(prompt: str, system_message: str = "You are a helpful assistant."):
     """
@@ -414,23 +437,17 @@ async def call_llm_async(prompt: str, system_message: str = "You are a helpful a
         str: The AI's response to the prompt
     """
     try:
-        response = await client.chat.completions.create(
-            messages=[
-                {
-                    "role": "system",
-                    "content": system_message,
-                },
-                {
-                    "role": "user",
-                    "content": prompt,
-                }
-            ],
-            model="openai/gpt-4o-mini",
-            temperature=1,
-            max_tokens=4096,
-            top_p=1
-        )
-        return response.choices[0].message.content
+        async with AsyncOpenAI(
+            base_url=os.environ["LLM_BASE_URL"], api_key=os.environ["LLM_API_KEY"]
+        ) as client:
+            response = await client.chat.completions.create(
+                messages=[
+                    {"role": "system", "content": system_message},
+                    {"role": "user", "content": prompt},
+                ],
+                model=os.environ["LLM_MODEL"],
+            )
+            return response.choices[0].message.content
     except Exception as e:
         logger.error(f"AI API error: {str(e)}")
         return "I'm sorry, I'm having trouble processing your request right now."
@@ -441,48 +458,48 @@ def call_llm(prompt: str, system_message: str = "You are a helpful assistant."):
     return asyncio.run(call_llm_async(prompt, system_message))
 ```
 
-**Kuelewa kazi hii iliyoboreshwa:**
-- **Inakubali** vigezo viwili: maelekezo ya mtumiaji na ujumbe wa mfumo wa hiari
-- **Inatoa** ujumbe wa mfumo wa msingi kwa tabia ya msaidizi kwa ujumla
-- **Inatumia** aina za Python kwa usahihi kwa ajili ya nyaraka bora za msimbo
-- **Inajumuisha** maelezo ya kina ya kazi na vigezo vyake
-- **Inarejesha** maudhui ya jibu tu, kufanya iwe rahisi kutumia katika API yetu ya wavuti
-- **Inadumisha** vigezo vile vile vya mfano kwa tabia thabiti ya AI
+**Kuelewa kipengele hiki kilichoboreshwa:**
+- **Hupokea** vigezo viwili: kidokezo cha mtumiaji na ujumbe wa hiari wa mfumo
+- **Hutoa** ujumbe chaguomsingi wa mfumo kwa ajili ya tabia ya jumla ya msaidizi
+- **Hutumia** vidokezo sahihi vya aina za Python kwa ajili ya uwekaji nyaraka bora wa msimbo
+- **Hujumuisha** docstring ya kina inayoeleza madhumuni na vigezo vya kipengele
+- **Hurejesha** maudhui ya jibu pekee, na kurahisisha matumizi yake katika API yetu ya wavuti
+- **Hutumia** mipangilio ileile ya mtoa huduma (`LLM_BASE_URL`, `LLM_API_KEY` na `LLM_MODEL`) kama hati ya mwanzo
 
-### Uchawi wa Maelekezo ya Mfumo: Kuprogramu Utu wa AI
+### Uchawi wa Vidokezo vya Mfumo: Kuprogramu Haiba ya AI
 
-Ikiwa vigezo vinadhibiti jinsi AI inavyofikiria, maelekezo ya mfumo yanadhibiti ni nani AI anayejiamini kuwa. Hii ni mojawapo ya sehemu za kuvutia zaidi za kufanya kazi na AI – unampa AI utu kamili, kiwango cha utaalamu, na mtindo wa mawasiliano.
+Ikiwa vigezo hudhibiti jinsi AI inavyofikiri, vidokezo vya mfumo hudhibiti AI inavyojiona kuwa. Kwa kweli, hii ni mojawapo ya sehemu nzuri zaidi za kufanya kazi na AI – kimsingi unaipa AI haiba kamili, kiwango cha utaalamu na mtindo wa mawasiliano.
 
-**Fikiria maelekezo ya mfumo kama kung'oa wauigizaji tofauti kwa majukumu tofauti**: Badala ya kuwa na msaidizi mmoja wa kawaida, unaweza kuunda wataalamu maalum kwa hali tofauti. Unahitaji mwalimu mvumilivu? Mshirika wa ubunifu? Mshauri wa biashara asiye na upotovu? Badilisha tu maelekezo ya mfumo!
+**Fikiria vidokezo vya mfumo kama kuchagua waigizaji tofauti kwa nafasi tofauti**: Badala ya kuwa na msaidizi mmoja wa jumla, unaweza kuunda wataalamu waliobobea kwa hali tofauti. Unahitaji mwalimu mvumilivu? Mshirika mbunifu wa kujadiliana mawazo? Mshauri wa biashara anayesema mambo waziwazi? Badilisha tu kidokezo cha mfumo!
 
-#### Kwa Nini Maelekezo ya Mfumo Ni Yenye Nguvu
+#### Kwa Nini Vidokezo vya Mfumo vina Nguvu Sana
 
-Sehemu ya kuvutia: mifano ya AI imetengenezwa kwa mazungumzo mengi ambapo watu hukumbatia majukumu na viwango vya utaalamu tofauti. Unapompa AI jukumu maalum, ni kama kuwasha swichi inayochochea mifumo yote hiyo iliyojifunza.
+Hapa ndipo penye kuvutia: Miundo ya AI imefunzwa kwa mazungumzo mengi sana ambamo watu huchukua nafasi na viwango tofauti vya utaalamu. Unapoipa AI nafasi mahususi, ni kama kuwasha swichi inayowezesha mifumo yote hiyo iliyojifunzwa.
 
-**Ni kama utendaji wa kina kwa AI**: Mwambie mwigizaji "wewe ni profesa mzee mwenye busara" na uone jinsi wanavyobadilisha mkao, msamiati, na tabia zao. AI hufanya kitu kinachofanana sana na mifumo ya lugha.
+**Ni kama uigizaji wa mbinu kwa AI**: Mwambie mwigizaji "wewe ni profesa mzee mwenye hekima" kisha uangalie jinsi anavyorekebisha mkao, msamiati na mienendo yake moja kwa moja. AI hufanya jambo linalofanana ajabu kupitia mifumo ya lugha.
 
-#### Kuunda Maelekezo Bora ya Mfumo: Sanaa na Sayansi
+#### Kuunda Vidokezo Bora vya Mfumo: Sanaa na Sayansi
 
-**Muundo wa maelekezo bora ya mfumo:**
-1. **Jukumu/Utu**: AI ni nani?
-2. **Utaalamu**: Anajua nini?
-3. **Mtindo wa mawasiliano**: Anazungumza vipi?
-4. **Maelekezo maalum**: Angalau atazingatia nini?
+**Muundo wa kidokezo bora cha mfumo:**
+1. **Nafasi/Utambulisho**: AI ni nani?
+2. **Utaalamu**: Inajua nini?
+3. **Mtindo wa mawasiliano**: Inazungumzaje?
+4. **Maelekezo mahususi**: Inapaswa kuzingatia nini?
 
 ```python
-# ❌ Amri ya mfumo isiyoeleweka
+# ❌ Vague system prompt
 "You are helpful."
 
-# ✅ Amri ya mfumo yenye maelezo, yenye ufanisi
+# ✅ Detailed, effective system prompt
 "You are Dr. Sarah Chen, a senior software engineer with 15 years of experience at major tech companies. You explain programming concepts using real-world analogies and always provide practical examples. You're patient with beginners and enthusiastic about helping them understand complex topics."
 ```
 
-#### Mifano ya Maelekezo ya Mfumo kwa Muktadha
+#### Mifano ya Vidokezo vya Mfumo Yenye Muktadha
 
-Tuwone jinsi maelekezo tofauti ya mfumo yanavyounda utu tofauti kabisa wa AI:
+Hebu tuone jinsi vidokezo tofauti vya mfumo vinavyounda haiba tofauti kabisa za AI:
 
 ```python
-# Mfano 1: Mwalimu Muvumilivu
+# Example 1: The Patient Teacher
 teacher_prompt = """
 You are an experienced programming instructor who has taught thousands of students. 
 You break down complex concepts into simple steps, use analogies from everyday life, 
@@ -490,7 +507,7 @@ and always check if the student understands before moving on. You're encouraging
 and never make students feel bad for not knowing something.
 """
 
-# Mfano 2: Mshirikishi Mbunifu
+# Example 2: The Creative Collaborator  
 creative_prompt = """
 You are a creative writing partner who loves brainstorming wild ideas. You're 
 enthusiastic, imaginative, and always build on the user's ideas rather than 
@@ -498,7 +515,7 @@ replacing them. You ask thought-provoking questions to spark creativity and
 offer unexpected perspectives that make stories more interesting.
 """
 
-# Mfano 3: Mshauri Mkakati wa Biashara
+# Example 3: The Strategic Business Advisor
 business_prompt = """
 You are a strategic business consultant with an MBA and 20 years of experience 
 helping startups scale. You think in frameworks, provide structured advice, 
@@ -507,34 +524,34 @@ probing questions to understand the full business context before giving advice.
 """
 ```
 
-#### Kuona Maelekezo ya Mfumo Kazi
+#### Kuona Vidokezo vya Mfumo Vikifanya Kazi
 
-Tujaribu swali lile lile na maelekezo tofauti ya mfumo kuona tofauti kubwa:
+Hebu tujaribu swali lilelile kwa vidokezo tofauti vya mfumo ili kuona tofauti kubwa:
 
-**Swali**: "Ninawezaje kushughulikia uthibitishaji wa mtumiaji katika app yangu ya wavuti?"
+**Swali**: "Ninawezaje kushughulikia uthibitishaji wa watumiaji katika programu yangu ya wavuti?"
 
 ```python
-# Kwa maelekezo ya mwalimu:
+# With teacher prompt:
 teacher_response = call_llm(
     "How do I handle user authentication in my web app?",
     teacher_prompt
 )
-# Jibu la kawaida: "Swali zuri! Hebu tugawanye uthibitishaji katika hatua rahisi.
-# Fikiria kama mlinzi wa klabu ya usiku anayeangalia kitambulisho..."
+# Typical response: "Great question! Let's break authentication down into simple steps. 
+# Think of it like a nightclub bouncer checking IDs..."
 
-# Kwa maelekezo ya biashara:
+# With business prompt:
 business_response = call_llm(
     "How do I handle user authentication in my web app?", 
     business_prompt
 )
-# Jibu la kawaida: "Kwa mtazamo wa kimkakati, uthibitishaji ni muhimu kwa
-# imani ya mtumiaji na uzingatiaji wa sheria. Acha nitoe muundo ukizingatia usalama,
-# uzoefu wa mtumiaji, na uwezekano wa kupanuka..."
+# Typical response: "From a strategic perspective, authentication is crucial for user 
+# trust and regulatory compliance. Let me outline a framework considering security, 
+# user experience, and scalability..."
 ```
 
-#### Mbinu Zinazopiga Kufika za Maelekezo ya Mfumo
+#### Mbinu za Kina za Vidokezo vya Mfumo
 
-**1. Kuweka Muktadha**: Mpa AI taarifa za awali
+**1. Kuweka Muktadha**: Ipe AI maelezo ya usuli
 ```python
 system_prompt = """
 You are helping a junior developer who just started their first job at a startup. 
@@ -543,7 +560,7 @@ Be encouraging and explain things step-by-step without being condescending.
 """
 ```
 
-**2. Kupangilia Matokeo**: Mwambie AI jinsi ya kupanga majibu
+**2. Uumbizaji wa Matokeo**: Iambie AI jinsi ya kupanga majibu
 ```python
 system_prompt = """
 You are a technical mentor. Always structure your responses as:
@@ -555,7 +572,7 @@ You are a technical mentor. Always structure your responses as:
 """
 ```
 
-**3. Kuweka Vizingiti**: Eleza kile ambacho AI haipaswi kufanya
+**3. Kuweka Vikwazo**: Bainisha mambo ambayo AI HAIPASWI kufanya
 ```python
 system_prompt = """
 You are a coding tutor focused on teaching best practices. Never write complete 
@@ -564,129 +581,132 @@ learn by doing. Always explain the 'why' behind coding decisions.
 """
 ```
 
-#### Kwa Nini Hii Inahusu Msaidizi Wako wa Chat
+#### Kwa Nini Hili Ni Muhimu kwa Msaidizi Wako wa Mazungumzo
 
-Kuelewa maelekezo ya mfumo kunakupa nguvu kubwa ya kuunda wasaidizi maalum wa AI:
-- **Bot ya huduma kwa wateja**: Msaidizi, mvumilivu, anayejuwa sera
-- **Mwalimu wa kujifunza**: Anayehimiza, hatua kwa hatua, anathibitisha kuelewa
-- **Mshirika mbunifu**: Mzuri katika kufikiria, huongeza mawazo, huuliza "je, vipi?"
-- **Mtaalamu wa kiufundi**: Sahihi, ana maelezo, anayeangalia usalama
+Kuelewa vidokezo vya mfumo hukupa uwezo mkubwa wa kuunda wasaidizi wa AI waliobobea:
+- **Boti ya huduma kwa wateja**: Msaada, mvumilivu na anayefahamu sera
+- **Mkufunzi wa kujifunza**: Anayetia moyo, anayeeleza hatua kwa hatua na anayekagua uelewa
+- **Mshirika mbunifu**: Mwenye mawazo mapya, anayojenga juu ya mawazo na kuuliza "vipi ikiwa?"
+- **Mtaalamu wa kiufundi**: Sahihi, mwenye maelezo mengi na anayezingatia usalama
 
-**Mwelekeo muhimu**: Haujui tu kuwaita API ya AI – unaunda utu maalum wa AI unaotumikia matumizi yako maalum. Hii ndiyo inayofanya programu za kisasa za AI kuonekana zimebinafsishwa na zikiwa na manufaa badala ya za kawaida.
+**Ufahamu muhimu**: Hupigi simu tu kwa API ya AI – unaunda haiba maalum ya AI inayohudumia matumizi yako mahususi. Hiki ndicho kinachofanya programu za kisasa za AI zionekane zimeundwa mahususi na zinafaa, badala ya kuwa za jumla.
 
-### 🎯 Ukaguzi wa Kitaalamu: Kuprogramu Utu wa AI
+### 🎯 Tathmini ya Kujifunza: Kuprogramu Haiba ya AI
 
-**Acha na Fikiria**: Umejifunza programu za utu wa AI kupitia maelekezo ya mfumo. Hii ni ujuzi wa msingi katika maendeleo ya programu za kisasa za AI.
+**Simama na Tafakari**: Umejifunza hivi punde kuprogramu haiba za AI kupitia vidokezo vya mfumo. Huu ni ujuzi wa msingi katika uundaji wa programu za kisasa za AI.
 
-**Tathmini Haraka ya Kibinafsi**:
-- Je, unaweza kueleza tofauti kati ya maelekezo ya mfumo na ujumbe wa kawaida wa mtumiaji?
-- Je, tofauti kati ya vigezo vya joto na top_p ni ipi?
-- Je, ungeundaje maelekezo ya mfumo kwa matumizi maalum (kama mwalimu wa kupanga programu)?
+**Kujitathmini kwa Haraka**:
+- Je, unaweza kueleza jinsi vidokezo vya mfumo vinavyotofautiana na ujumbe wa kawaida wa watumiaji?
+- Kuna tofauti gani kati ya vigezo vya temperature na top_p?
+- Ungeundaje kidokezo cha mfumo kwa matumizi mahususi (kama vile mkufunzi wa upangaji programu)?
 
-**Uhusiano wa Dunia halisi**: Mbinu za maelekezo ya mfumo ulizojifunza hutumika katika kila programu kuu ya AI - kuanzia msaada wa uandishi wa GitHub Copilot hadi kiolesura cha mazungumzo cha ChatGPT. Unatambua mifumo ile ile inayotumiwa na timu za bidhaa za AI katika makampuni makubwa ya teknolojia.
+**Uhusiano na Ulimwengu Halisi**: Mbinu za vidokezo vya mfumo ulizojifunza hutumiwa katika kila programu kuu ya AI - kuanzia usaidizi wa upangaji programu wa GitHub Copilot hadi kiolesura cha mazungumzo cha ChatGPT. Unajifunza mifumo ileile inayotumiwa na timu za bidhaa za AI katika kampuni kuu za teknolojia.
 
-**Swali la Changamoto**: Unawezaje kubuni utu tofauti wa AI kwa aina tofauti za watumiaji (mwanzo dhidi ya mtaalamu)? Fikiria jinsi mfano huo huo wa AI unavyoweza kuhudumia hadhira tofauti kupitia uhandisi wa maelekezo.
+**Swali la Changamoto**: Unawezaje kubuni haiba tofauti za AI kwa aina tofauti za watumiaji (wanaoanza dhidi ya wataalamu)? Fikiria jinsi muundo uleule wa msingi wa AI unavyoweza kuhudumia hadhira tofauti kupitia uhandisi wa vidokezo.
 
-## Kujenga Web API kwa FastAPI: Kituo chako cha Mawasiliano ya AI ya Ufanisi Mno
+## Kujenga API ya Wavuti kwa FastAPI: Kitovu Chako cha Mawasiliano cha AI chenye Utendaji wa Juu
 
-Sasa tuanze kujenga backend inayounganisha frontend yako na huduma za AI. Tutatumia FastAPI, fremu ya kisasa ya Python inayobobea katika ujenzi wa API za programu za AI.
+Sasa hebu tujenge programu ya nyuma inayounganisha kiolesura chako cha mbele na huduma za AI. Tutatumia FastAPI, mfumo wa kisasa wa Python unaofaa sana kwa kujenga API za programu za AI.
 
-FastAPI inatoa faida kadhaa kwa mradi huu: msaada wa async ukiwezesha kushughulikia maombi mengi sambamba, utengenezaji wa moja kwa moja wa nyaraka za API, na utendaji bora. Server yako ya FastAPI inafanya kazi kama mpatanishi anayepokea maombi kutoka frontend, kuwasiliana na huduma za AI, na kurudisha majibu yaliyopangwa.
+FastAPI ina faida kadhaa kwa aina hii ya mradi: usaidizi wa async uliojengewa ndani wa kushughulikia maombi yanayotokea kwa wakati mmoja, utengenezaji wa nyaraka za API kiotomatiki na utendaji bora. Seva yako ya FastAPI hufanya kazi kama mpatanishi anayepokea maombi kutoka kwenye kiolesura cha mbele, kuwasiliana na huduma za AI na kurejesha majibu yaliyopangiliwa.
 
-### Kwa Nini FastAPI Kwa Programu za AI?
+### Kwa Nini FastAPI kwa Programu za AI?
 
-Huenda unajiuliza: "Siwezi tu kuitwa AI moja kwa moja kutoka JavaScript ya frontend yangu?" au "Kwa nini FastAPI badala ya Flask au Django?" Maswali mazuri!
+Huenda unajiuliza: "Siwezi tu kuita AI moja kwa moja kutoka kwenye JavaScript ya kiolesura changu cha mbele?" au "Kwa nini FastAPI badala ya Flask au Django?" Maswali mazuri!
 
-**Hapa ndio sababu FastAPI ni bora kwa tunachojenga:**
-- **Async kwa default**: Inaweza kushughulikia maombi mengi ya AI kwa wakati mmoja bila kuziba
-- **Nyaraka moja kwa moja**: Tembelea `/docs` upate ukurasa mzuri wa nyaraka za API zenye mwingiliano bure
+**Hizi ndizo sababu zinazofanya FastAPI iwe bora kabisa kwa tunachojenga:**
+- **Async kwa chaguomsingi**: Inaweza kushughulikia maombi mengi ya AI kwa wakati mmoja bila kukwama
+- **Nyaraka za kiotomatiki**: Tembelea `/docs` upate ukurasa mzuri na shirikishi wa nyaraka za API bila malipo
 - **Uthibitishaji uliojengewa ndani**: Hugundua makosa kabla hayajasababisha matatizo
-- **Haraka sana**: Moja ya fremu za Python zenye kasi zaidi
-- **Python ya kisasa**: Inatumia vipengele vyote vya hivi karibuni vya Python
+- **Haraka sana**: Ni mojawapo ya mifumo ya Python yenye kasi zaidi
+- **Python ya kisasa**: Hutumia vipengele vyote vipya na bora zaidi vya Python
 
-**Na hapa ndio kwanini tunahitaji backend kabisa:**
+**Na hizi ndizo sababu zinazotufanya tuhitaji programu ya nyuma:**
 
-**Usalama**: Ufunguo wako wa API ya AI ni kama nenosiri – ukiuweka kwenye JavaScript ya frontend, mtu yeyote anayehakikisha chanzo cha tovuti yako anaweza kuiba na kutumia mikopo yako ya AI. Backend huhifadhi habari nyeti salama.
+**Usalama**: Ufunguo wako wa API ya AI ni kama nenosiri – ukiuweka kwenye JavaScript ya kiolesura cha mbele, mtu yeyote anayetazama msimbo wa chanzo wa tovuti yako anaweza kuuiba na kutumia salio lako la AI. Programu ya nyuma hulinda taarifa nyeti za kuingia.
 
-**Kudhibiti Kasi na Udhibiti**: Backend inakusaidia kudhibiti mara ngapi watumiaji wanaweza kutuma maombi, kutekeleza uthibitishaji wa watumiaji, na kuongeza rejista ya matumizi.
+**Udhibiti wa Kiwango cha Maombi**: Programu ya nyuma hukuwezesha kudhibiti mara ambazo watumiaji wanaweza kutuma maombi, kutekeleza uthibitishaji wa watumiaji na kuongeza kumbukumbu za matumizi.
 
-**Usindikaji Data**: Huenda unataka kuhifadhi mazungumzo, kuchuja maudhui yasiyofaa, au kuunganisha huduma nyingi za AI. Backend ndio mahali hii mantiki inakuwa.
+**Uchakataji wa Data**: Huenda ukataka kuhifadhi mazungumzo, kuchuja maudhui yasiyofaa au kuchanganya huduma nyingi za AI. Mantiki hii huwekwa kwenye programu ya nyuma.
 
-**Muundo unafanana na mfano wa mteja-serveri:**
-- **Frontend**: Tabaka la kiolesura cha mtumiaji kwa mwingiliano
-- **Backend API**: Tabaka la usindikaji wa maombi na kupitisha
-- **Huduma ya AI**: Utambuzi wa nje na uzalishaji wa majibu
-- **Mabadiliko ya Mazingira**: Usanidi salama na uhifadhi wa nyaraka za siri
+**Muundo huu unafanana na modeli ya mteja-seva:**
+- **Kiolesura cha mbele**: Tabaka la kiolesura cha mtumiaji kwa ajili ya mawasiliano
+- **API ya programu ya nyuma**: Tabaka la uchakataji na uelekezaji wa maombi
+- **Huduma ya AI**: Uchakataji wa nje na utengenezaji wa majibu
+- **Vigezo vya mazingira**: Hifadhi salama ya usanidi na taarifa za kuingia
 
-### Kuelewa Mtiririko wa Ombi-Jibu
+### Kuelewa Mtiririko wa Ombi na Jibu
 
-Tufuate kinachoendelea wakati mtumiaji anapotuma ujumbe:
+Hebu tufuate kinachotokea mtumiaji anapotuma ujumbe:
 
 ```mermaid
 sequenceDiagram
-    participant User as 👤 Mtumiaji
-    participant Frontend as 🌐 Mbele ya Mbele
-    participant API as 🔧 Seva ya FastAPI
-    participant AI as 🤖 Huduma ya AI
+    participant User as 👤 User
+    participant Frontend as 🌐 Frontend
+    participant API as 🔧 FastAPI Server
+    participant AI as 🤖 AI Service
     
-    User->>Frontend: Andika "Hello AI!"
+    User->>Frontend: Types "Hello AI!"
     Frontend->>API: POST /hello {"message": "Hello AI!"}
-    Note over API: Inathibitisha ombi<br/>Inaongeza kiito mfumo
-    API->>AI: Inatuma ombi lililopangwa
-    AI->>API: Inarudisha jibu la AI
-    Note over API: Inachakata jibu<br/>Inaandika mazungumzo
-    API->>Frontend: {"response": "Hello! Naweza kusaidia vipi?"}
-    Frontend->>User: Inaonyesha ujumbe wa AI
+    Note over API: Validates request<br/>Adds system prompt
+    API->>AI: Sends formatted request
+    AI->>API: Returns AI response
+    Note over API: Processes response<br/>Logs conversation
+    API->>Frontend: {"response": "Hello! How can I help?"}
+    Frontend->>User: Displays AI message
 ```
-**Kuelewa kila hatua:**
-1. **Mwingiliano wa mtumiaji**: Mtu anaandika katika kiolesura cha mazungumzo
-2. **Usindikaji wa frontend**: JavaScript inachukua maingizo na kuyaweka katika muundo wa JSON
-3. **Uthibitishaji wa API**: FastAPI inathibitisha maombi moja kwa moja kwa kutumia mifano ya Pydantic
-4. **Uingizaji wa AI**: Backend inaongeza muktadha (maelekezo ya mfumo) na kuita huduma ya AI
-5. **Ushughulikiaji wa jibu**: API inapokea jibu la AI na inaweza kulibadilisha kama ni lazima
-6. **Onyesho la frontend**: JavaScript inaonyesha jibu kwenye kiolesura cha mazungumzo
 
-### Kuelewa Muundo wa API
+**Kuelewa kila hatua:**
+1. **Mwingiliano wa mtumiaji**: Mtu anaandika kwenye kiolesura cha mazungumzo
+2. **Uchakataji wa kiolesura cha mbele**: JavaScript hunasa ingizo na kuliumbiza kama JSON
+3. **Uthibitishaji wa API**: FastAPI huthibitisha ombi kiotomatiki kwa kutumia modeli za Pydantic
+4. **Muunganisho wa AI**: Programu ya nyuma huongeza muktadha (kidokezo cha mfumo) na kuita huduma ya AI
+5. **Ushughulikiaji wa jibu**: API hupokea jibu la AI na inaweza kulibadilisha ikihitajika
+6. **Onyesho la kiolesura cha mbele**: JavaScript huonyesha jibu kwenye kiolesura cha mazungumzo
+
+### Kuelewa Usanifu wa API
 
 ```mermaid
 sequenceDiagram
     participant Frontend
     participant FastAPI
     participant AI Function
-    participant GitHub Models
+    participant AI Provider
     
-    Frontend->>FastAPI: POST /hello {"message": "Hujambo AI!"}
+    Frontend->>FastAPI: POST /hello {"message": "Hello AI!"}
     FastAPI->>AI Function: call_llm(message, system_prompt)
-    AI Function->>GitHub Models: Ombi la API
-    GitHub Models->>AI Function: Jibu la AI
-    AI Function->>FastAPI: maandishi ya jibu
-    FastAPI->>Frontend: {"response": "Hujambo! Naweza kusaidia vipi?"}
+    AI Function->>AI Provider: API request
+    AI Provider->>AI Function: AI response
+    AI Function->>FastAPI: response text
+    FastAPI->>Frontend: {"response": "Hello! How can I help?"}
 ```
+
 ```mermaid
 flowchart TD
-    A[Ingizo la Mtumiaji] --> B[Uthibitishaji wa Mbele]
-    B --> C[Ombi la HTTP POST]
-    C --> D[Router ya FastAPI]
-    D --> E[Uthibitishaji wa Pydantic]
-    E --> F[Simu ya Kazi ya AI]
-    F --> G[API za Modeli za GitHub]
-    G --> H[Usindikaji wa Majibu]
-    H --> I[Jibu la JSON]
-    I --> J[Usasishaji wa Mbele]
+    A[User Input] --> B[Frontend Validation]
+    B --> C[HTTP POST Request]
+    C --> D[FastAPI Router]
+    D --> E[Pydantic Validation]
+    E --> F[AI Function Call]
+    F --> G[AI Provider API]
+    G --> H[Response Processing]
+    H --> I[JSON Response]
+    I --> J[Frontend Update]
     
-    subgraph "Tabaka la Usalama"
-        K[Kati ya CORS]
-        L[Hali za Mazingira]
-        M[Ushughulikiaji wa Makosa]
+    subgraph "Security Layer"
+        K[CORS Middleware]
+        L[Environment Variables]
+        M[Error Handling]
     end
     
     D --> K
     F --> L
     H --> M
 ```
+
 ### Kuunda Programu ya FastAPI
 
-Tujenge API yetu hatua kwa hatua. Tengeneza faili liitwalo `api.py` na msimbo unaofuata wa FastAPI:
+Hebu tujenge API yetu hatua kwa hatua. Unda faili iitwayo `api.py` yenye msimbo ufuatao wa FastAPI:
 
 ```python
 # api.py
@@ -696,27 +716,27 @@ from pydantic import BaseModel
 from llm import call_llm
 import logging
 
-# Sanidi uandikishaji logi
+# Configure logging
 logging.basicConfig(level=logging.INFO)
 logger = logging.getLogger(__name__)
 
-# Unda programu ya FastAPI
+# Create FastAPI application
 app = FastAPI(
     title="AI Chat API",
     description="A high-performance API for AI-powered chat applications",
     version="1.0.0"
 )
 
-# Sanidi CORS
+# Configure CORS
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["*"],  # Sanidi ipasavyo kwa ajili ya uzalishaji
+    allow_origins=["*"],  # Configure appropriately for production
     allow_credentials=True,
     allow_methods=["*"],
     allow_headers=["*"],
 )
 
-# Mifano ya Pydantic kwa uthibitishaji wa ombi/jibu
+# Pydantic models for request/response validation
 class ChatMessage(BaseModel):
     message: str
 
@@ -738,18 +758,16 @@ async def health_check():
     return {"status": "healthy", "service": "ai-chat-api"}
 
 @app.post("/hello", response_model=ChatResponse)
-async def chat_endpoint(chat_message: ChatMessage):
+def chat_endpoint(chat_message: ChatMessage):
     """Main chat endpoint that processes messages and returns AI responses."""
     try:
-        # Toa na thibitisha ujumbe
+        # Extract and validate message
         message = chat_message.message.strip()
         if not message:
             raise HTTPException(status_code=400, detail="Message cannot be empty")
         
-        logger.info(f"Processing message: {message[:50]}...")
-        
-        # Piga huduma ya AI (kumbuka: call_llm inapaswa kufanywa async kwa utendaji bora)
-        ai_response = await call_llm_async(message, "You are a helpful and friendly assistant.")
+        logger.info("Processing chat message")
+        ai_response = call_llm(message, "You are a helpful and friendly assistant.")
         
         logger.info("AI response generated successfully")
         return ChatResponse(response=ai_response)
@@ -762,239 +780,231 @@ async def chat_endpoint(chat_message: ChatMessage):
 
 if __name__ == "__main__":
     import uvicorn
-    uvicorn.run(app, host="0.0.0.0", port=5000, reload=True)
+    # reload=True needs the app as an import string: "file_name:variable_name"
+    uvicorn.run("api:app", host="0.0.0.0", port=5000, reload=True)
 ```
 
 **Kuelewa utekelezaji wa FastAPI:**
-- **Inaagiza** FastAPI kwa utendaji wa fremu ya wavuti ya kisasa na Pydantic kwa uthibitishaji wa data
-- **Inaunda** nyaraka za API moja kwa moja (zinapatikana kwenye `/docs` wakati server inapoanza)
-- **Inawezeshwa** CORS middleware kuruhusu maombi ya frontend kutoka asili tofauti
-- **Inaeleza** mifano ya Pydantic kwa uthibitishaji wa maombi/majibu na nyaraka za moja kwa moja
-- **Inatumia** maeneo async kwa utendaji bora na maombi mengi sambamba
-- **Inatekeleza** misimbo sahihi ya hali za HTTP na usimamizi wa makosa kwa HTTPException
-- **Inajumuisha** uandikishaji uliopangwa kwa ajili ya ufuatiliaji na utatuzi wa matatizo
-- **Inatoa** sehemu ya ukaguzi wa afya kwa kufuatilia hali ya huduma
+- **Huleta** FastAPI kwa ajili ya utendaji wa mfumo wa kisasa wa wavuti na Pydantic kwa uthibitishaji wa data
+- **Huunda** nyaraka za API kiotomatiki (zinapatikana kwenye `/docs` seva inapoendeshwa)
+- **Huwasha** programu ya kati ya CORS kuruhusu maombi kutoka kwenye violesura vya mbele vyenye asili tofauti
+- **Hufafanua** modeli za Pydantic kwa ajili ya uthibitishaji na uwekaji nyaraka wa maombi na majibu kiotomatiki
+- **Hutumia** endpoint ya kawaida ya mazungumzo ya `def` ili FastAPI iendeshe msaidizi sawazishi wa `call_llm` kwenye nyuzi ya kazi
+- **Hutekeleza** misimbo sahihi ya hali ya HTTP na ushughulikiaji wa makosa kwa kutumia HTTPException
+- **Hujumuisha** kumbukumbu zilizopangiliwa kwa ajili ya ufuatiliaji na utatuzi wa hitilafu
+- **Hutoa** endpoint ya ukaguzi wa afya kwa ajili ya kufuatilia hali ya huduma
 
-**Faida kuu za FastAPI dhidi ya fremu za kawaida:**
-- **Uthibitishaji moja kwa moja**: Mifano ya Pydantic huhakikisha usahihi wa data kabla ya usindikaji
-- **Nyaraka zenye mwingiliano**: Tembelea `/docs` kupata nyaraka za API zinazotengenezwa na zinaweza kujaribiwa
-- **Usalama wa aina**: Vidokezo vya aina za Python hupunguza makosa ya wakati wa utekelezaji na kuboresha ubora wa msimbo
-- **Msaada wa async**: Hudumia maombi mengi ya AI kwa wakati mmoja bila kuziba
-- **Utendaji**: Usindikaji wa maombi kwa kasi kubwa kwa programu zinazotegemea wakati halisi
+**Faida kuu za FastAPI dhidi ya mifumo ya jadi:**
+- **Uthibitishaji wa kiotomatiki**: Modeli za Pydantic huhakikisha uadilifu wa data kabla ya uchakataji
+- **Nyaraka shirikishi**: Tembelea `/docs` upate nyaraka za API zilizotengenezwa kiotomatiki na zinazoweza kujaribiwa
+- **Usalama wa aina**: Vidokezo vya aina za Python huzuia makosa ya wakati wa utekelezaji na kuboresha ubora wa msimbo
+- **Usaidizi wa Async**: Shughulikia maombi mengi ya AI kwa wakati mmoja bila kuzuia utekelezaji
+- **Utendaji**: Uchakataji wa maombi ni wa haraka zaidi kwa kiasi kikubwa kwa programu za wakati halisi
 
 ### Kuelewa CORS: Mlinzi wa Usalama wa Wavuti
 
-CORS (Cross-Origin Resource Sharing) ni kama mlinzi wa usalama kwenye jengo ambaye hakuangalia kama wageni wanaruhusiwa kuingia. Tuelewe kwa nini hii ni muhimu na jinsi inavyoathiri programu yako.
+CORS (Cross-Origin Resource Sharing) ni kama mlinzi wa usalama kwenye jengo anayekagua ikiwa wageni wanaruhusiwa kuingia. Hebu tuelewe kwa nini hili ni muhimu na jinsi linavyoathiri programu yako.
 
 #### CORS ni Nini na Kwa Nini Ipo?
 
-**Tatizo**: Fikiria kama tovuti yoyote ingekuwa na uwezo wa kutuma maombi kwenye tovuti ya benki yako kwa niaba yako bila idhini yako. Hii ingekuwa shida kubwa ya usalama! Vivinjari huzuia hili kwa kutumia "Sera ya Asili Ileile."
+**Tatizo**: Fikiria kama tovuti yoyote ingeweza kutuma maombi kwenye tovuti ya benki yako kwa niaba yako bila ruhusa yako. Hilo lingekuwa janga la usalama! Vivinjari huzuia hili kwa chaguomsingi kupitia "Sera ya Asili Ileile."
 
-**Sera ya Asili Ileile**: Vivinjari huruhusu kuruhusu kuruka maombi kutoka kwenye tovuti zenye eneo, bandari, na itifaki ile ile waliyoanzia kupakiwa.
+**Sera ya asili ileile**: Kwa kawaida, kivinjari huzuia JavaScript kwenye asili moja kusoma jibu kutoka asili nyingine. Asili ni mchanganyiko wa itifaki, jina la seva pangishi na mlango. CORS huwezesha seva kuiambia kivinjari ni asili zipi nyingine zinaweza kusoma majibu yake.
 
-**Mfano wa dunia halisi**: Ni kama usalama wa nyumba ya ghorofa – wakazi tu (asilimia ile ile) wanaruhusiwa kuingia. Ukitaka kuruhusu rafiki (asilimia tofauti) kutembelea, lazima umwambie mlinzi waziwazi ni sawa.
+**Mfano wa maisha halisi**: Ni kama usalama wa jengo la ghorofa – kwa chaguomsingi, wakazi pekee (asili ileile) ndio wanaoweza kuingia kwenye jengo. Ukitaka rafiki (asili tofauti) akutembelee, unahitaji kumwambia waziwazi mlinzi kuwa ni sawa.
 
-#### CORS Katika Mazingira Yako ya Maendeleo
+#### CORS katika Mazingira Yako ya Uendelezaji
 
-Wakati wa maendeleo, frontend na backend zako zinafanya kazi katika bandari tofauti:
-- Frontend: `http://localhost:3000` (au file:// ikiwa unafungua HTML moja kwa moja)
-- Backend: `http://localhost:5000`
+Wakati wa uendelezaji, kiolesura chako cha mbele na programu yako ya nyuma huendeshwa kwenye milango tofauti:
+- Kiolesura cha mbele: `http://localhost:3000` (au file:// ukifungua HTML moja kwa moja)
+- Programu ya nyuma: `http://localhost:5000`
 
-Hizi zinachukuliwa kuwa "asilimia tofauti" ingawa ziko kwenye kompyuta ile ile!
+Hizi huchukuliwa kuwa "asili tofauti" ingawa ziko kwenye kompyuta moja!
 
 ```python
 from fastapi.middleware.cors import CORSMiddleware
 
-app = FastAPI(__name__)
-CORS(app)   # Hii inawaambia vivinjari: "Ni sawa kwa asili nyingine kuomba huduma kwa API hii"
+# Replace the middleware block in api.py; do not create a second app.
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=["http://localhost:3000"],
+    allow_methods=["POST"],
+    allow_headers=["Content-Type"],
+)
 ```
 
-**Kifanikio cha usanidi wa CORS kwa vitendo:**
-- **Inaongeza** vichwa maalum vya HTTP kwenye majibu ya API vinavyoambia vivinjari "ombi hili la asili tofauti linaruhusiwa"
-- **Inashughulikia** maombi ya "preflight" (vivinjari mara nyingine huchunguza ruhusa kabla ya kutuma ombi halisi)
-- **Inazuia** kosa la "kuzuia sera ya CORS" ambalo linapotokea kwenye koni ya kivinjari chako
+**Madhara ya usanidi wa CORS kwa vitendo:**
+- **Huongeza** vichwa maalum vya HTTP kwenye majibu ya API vinavyoambia vivinjari "ombi hili la asili tofauti linaruhusiwa"
+- **Hushughulikia** maombi ya "preflight" (wakati mwingine vivinjari hukagua ruhusa kabla ya kutuma ombi halisi)
+- **Huzuia** kosa la kuogopwa la "limezuiwa na sera ya CORS" kwenye kiweko cha kivinjari chako
 
-#### Usalama wa CORS: Maendeleo vs Uzalishaji
+#### Usalama wa CORS: Uendelezaji dhidi ya Uzalishaji
 
-```python
-# 🚨 Maendeleo: Inaruhusu vyanzo vyote (rahisi lakini hatari)
-CORS(app)
+Tumia anwani ambayo kwa kweli unatumia kuwasilisha kiolesura cha mbele katika `allow_origins`. Kwa kiolesura cha mbele kilichosambazwa, hiyo inamaanisha asili yake ya HTTPS badala ya `localhost`. CORS si uthibitishaji: haizuii mteja asiye kivinjari kuita API yako. Weka mradi huu wa kujifunza kuwa wa faragha.
 
-# ✅ Uzalishaji: Ruhusu tu eneo lako la frontend lililobainishwa
-CORS(app, origins=["https://yourdomain.com", "https://www.yourdomain.com"])
-
-# 🔒 Kiwango cha juu: Vyanzo tofauti kwa mazingira tofauti
-if app.debug:  # Hali ya maendeleo
-    CORS(app, origins=["http://localhost:3000", "http://127.0.0.1:3000"])
-else:  # Hali ya uzalishaji
-    CORS(app, origins=["https://yourdomain.com"])
-```
-
-**Kwa nini hii ni muhimu**: Katika maendeleo, `CORS(app)` ni kama kuacha mlango wa mbele wazi – ndio rahisi lakini si salama. Katika uzalishaji, unataka kutaja ni tovuti gani hasa zinaweza kuongea na API yako.
-
-#### Hali za Kawaida za CORS na Suluhisho
+#### Hali za Kawaida za CORS na Suluhisho Zake
 
 | Hali | Tatizo | Suluhisho |
 |----------|---------|----------|
-| **Maendeleo ya Ndani (Local Development)** | Frontend haiwezi kufikia backend | Ongeza CORSMiddleware kwenye FastAPI |
-| **GitHub Pages + Heroku** | Frontend iliyowekwa haitumii API | Ongeza URL ya GitHub Pages kwenye asili za CORS |
-| **Domeni Maalum** | Makosa ya CORS uzalishaji | Sasisha asili za CORS kulingana na domeni yako |
-| **Programu ya Simu** | Programu haiwezi kufikia API ya wavuti | Ongeza domeni ya programu yako au tumia `*` kwa uangalifu |
+| **Uendelezaji wa Ndani** | Kiolesura cha mbele hakiwezi kufikia programu ya nyuma | Ongeza CORSMiddleware kwenye FastAPI |
+| **GitHub Pages + Heroku** | Kiolesura cha mbele kilichosambazwa hakiwezi kufikia API | Ongeza URL ya GitHub Pages yako kwenye asili za CORS |
+| **Kikoa Maalum** | Makosa ya CORS katika uzalishaji | Sasisha asili za CORS zilingane na kikoa chako |
+| **Programu ya Simu** | Programu haiwezi kufikia API ya wavuti | Ongeza kikoa cha programu yako au tumia `*` kwa uangalifu |
 
-**Ushauri mzuri**: Unaweza kuangalia vichwa vya CORS kwenye zana za Watengenezaji wa kivinjari chako chini ya kichupo cha Mtandao. Tafuta vichwa kama `Access-Control-Allow-Origin` kwenye jibu.
+**Dokezo bora**: Unaweza kuangalia vichwa vya CORS kwenye Zana za Wasanidi Programu za kivinjari chako, chini ya kichupo cha Network. Tafuta vichwa kama `Access-Control-Allow-Origin` kwenye jibu.
 
 ### Ushughulikiaji wa Makosa na Uthibitishaji
 
-Angalia jinsi API yetu inavyoshughulikia makosa kwa usahihi:
+Angalia jinsi API yetu inavyojumuisha ushughulikiaji sahihi wa makosa:
 
 ```python
-# Thibitisha kwamba tumepokea ujumbe
+# Validate that we received a message
 if not message:
-    return jsonify({"error": "Message field is required"}), 400
+    raise HTTPException(status_code=400, detail="Message cannot be empty")
 ```
 
-**Kanuni kuu za uthibitishaji:**
-- **Huthibitisha** viwanja muhimu kabla ya kusindika maombi
+**Kanuni muhimu za uthibitishaji:**
+- **Hukagua** sehemu zinazohitajika kabla ya kuchakata maombi
 - **Hurejesha** ujumbe wa makosa wenye maana katika muundo wa JSON
-- **Inatumia** misimbo sahihi ya hali ya HTTP (400 kwa maombi mabaya)
-- **Hutoa** mrejesho wazi kusaidia waendelezaji wa frontend kutatua matatizo
+- **Hutumia** misimbo inayofaa ya hali ya HTTP (400 kwa maombi yasiyo sahihi)
+- **Hutoa** maoni wazi ya kuwasaidia wasanidi wa kiolesura cha mbele kutatua matatizo
 
-## Kuweka na Kuendesha Backend Yako
+## Kusanidi na Kuendesha Programu Yako ya Nyuma
 
-Sasa tunapokuwa na uingizaji wetu wa AI na server ya FastAPI tayari, tuanzishe kila kitu kilicho tayari. Mchakato wa usanikishaji unahusisha kusakinisha maktaba za Python, kusanidi mabadiliko ya mazingira, na kuanzisha server yako ya maendeleo.
+Sasa kwa kuwa muunganisho wetu wa AI na seva ya FastAPI viko tayari, hebu tuendeshe kila kitu. Mchakato wa usanidi unahusisha kusakinisha vitegemezi vya Python, kusanidi vigezo vya mazingira na kuwasha seva yako ya uendelezaji.
 
-### Kuanzisha Mazingira ya Python
+### Usanidi wa Mazingira ya Python
 
-Tuwashie mazingira ya maendeleo ya Python. Mazingira ya virtual ni kama mpango wa Manhattan uliogawanywa sehemu – kila mradi unapata nafasi yake pekee ya pekee yenye zana maalum na utegemezi, kuzuia migongano kati ya miradi tofauti.
+Tumia Python 3.12 au toleo jipya zaidi. Mazingira pepe hutenganisha vifurushi vya mradi huu na miradi yako mingine ya Python. Kwenye macOS au Linux:
 
 ```bash
-# Elekea kwenye saraka yako ya nyuma
-cd backend
+# From the repository root, to run the supplied solution:
+cd 9-chat-project/solution/backend/python
 
-# Unda mazingira ya kweli (kama kuunda chumba safi kwa mradi wako)
-python -m venv venv
+# Create a virtual environment (like creating a clean room for your project)
+python3 -m venv venv
 
-# Iwasha (Linux/Mac)
+# Activate it (Linux/Mac)
 source ./venv/bin/activate
 
-# Kwenye Windows, tumia:
-# venv\Scripts\activate
-
-# Sakinisha vitu vizuri
-pip install openai fastapi uvicorn python-dotenv
+python -m pip install openai fastapi uvicorn python-dotenv
 ```
 
-**Tulichofanya sasa hivi:**
-- **Tumeunda** povu yetu ndogo ya Python ambapo tunaweza kusakinisha maktaba bila kuathiri vingine
-- **Tumezikwa** ili terminal yetu ijue kutumia mazingira haya maalum
-- **Tumefunga** muhimu: OpenAI kwa uchawi wa AI, FastAPI kwa API yetu ya wavuti, Uvicorn kuendesha server, na python-dotenv kwa usimamizi wa siri salama
+Kwenye Windows, fungua PowerShell na utumie:
 
-**Marekebisho muhimu yaliyoelezwa:**
-- **FastAPI**: Fremu ya kisasa, yenye kasi ya wavuti na nyaraka za API za moja kwa moja
-- **Uvicorn**: Server ya ASGI yenye kasi mno inayochukua na kuendesha programu za FastAPI
-- **OpenAI**: Maktaba rasmi kwa modeli za GitHub na API ya OpenAI
-- **python-dotenv**: Kubeba mabadiliko ya mazingira kwa usalama kutoka kwa faili `.env`
+```powershell
+cd 9-chat-project/solution/backend/python
+py -3 -m venv venv
+.\venv\Scripts\Activate.ps1
+python -m pip install openai fastapi uvicorn python-dotenv
+```
 
-### Usanidi wa Mazingira: Kuzingatia Siri Salama
+Kwenye Command Prompt, iwashe kwa kutumia `venv\Scripts\activate.bat` badala yake.
 
-Kabla hatujaanza API yetu, tunahitaji kujadili moja ya masomo muhimu zaidi katika maendeleo ya wavuti: jinsi ya kuweka siri zako kweli zisiwe wazi. Mabadiliko ya mazingira ni kama sefeli salama ambayo programu yako tu inaweza kufikia.
+**Yaliyofanyika hivi punde:**
+- **Tuliunda** mazingira yetu madogo ya Python ambamo tunaweza kusakinisha vifurushi bila kuathiri kitu kingine chochote
+- **Tuliyawezesha** ili terminal yetu ijue kutumia mazingira haya mahususi
+- **Tulisakinisha** vitu muhimu: OpenAI kwa uchawi wa AI, FastAPI kwa API yetu ya wavuti, Uvicorn ili kuiendesha, na python-dotenv kwa usimamizi salama wa siri
 
-#### Mabadiliko ya Mazingira ni Nini?
+**Maelezo ya vitegemezi muhimu:**
+- **FastAPI**: Mfumo wa kisasa na wa haraka wa wavuti wenye nyaraka za API za kiotomatiki
+- **Uvicorn**: Seva ya ASGI yenye kasi sana inayoendesha programu za FastAPI
+- **OpenAI**: Maktaba rasmi ya OpenAI, inayofanya kazi pia na watoa huduma wanaotangamana na OpenAI kama Microsoft Foundry na Ollama
+- **python-dotenv**: Upakiaji salama wa vigezo vya mazingira kutoka kwenye faili za .env
 
-**Fikiria mabadiliko ya mazingira kama sanduku la amana salama** – unailaza vitu vyako vya thamani humo, na wewe tu (na programu yako) una funguo la kuipata. Badala ya kuandika taarifa nyeti moja kwa moja kwenye msimbo wako (ambapo mtu yeyote anaweza kuiona), unahifadhi kwa usalama katika mazingira.
+### Usanidi wa Mazingira: Kulinda Siri
 
-**Hii ndio tofauti:**
-- **Njia mbaya**: Kuandika nenosiri lako kwenye karatasi na kuiweka kwenye skrini yako ya kompyuta
-- **Njia sahihi**: Kuweka nenosiri lako kwenye meneja wa nenosiri salama unayemiliki wewe peke yako
+Kabla hatujaanza API yetu, tunahitaji kuzungumzia mojawapo ya masomo muhimu zaidi katika uendelezaji wa wavuti: jinsi ya kuhakikisha kuwa siri zako zinabaki kuwa siri. Vigezo vya mazingira ni kama hifadhi salama ambayo programu yako pekee ndiyo inayoweza kufikia.
 
-#### Kwa Nini Mabadiliko ya Mazingira Ni Muhimu
+#### Vigezo vya Mazingira ni Nini?
+
+**Fikiria vigeu vya mazingira kama kisanduku cha kuhifadhia vitu vya thamani** – unaweka vitu vyako vya thamani humo, na ni wewe tu (na programu yako) mwenye ufunguo wa kuvitoa. Badala ya kuandika taarifa nyeti moja kwa moja kwenye msimbo wako (ambapo kihalisi mtu yeyote anaweza kuziona), unazihifadhi salama kwenye mazingira.
+
+**Hii ndiyo tofauti:**
+- **Njia isiyo sahihi**: Kuandika nenosiri lako kwenye karatasi yenye gundi na kuibandika kwenye kifuatiliaji chako
+- **Njia sahihi**: Kuhifadhi nenosiri lako katika kidhibiti salama cha manenosiri ambacho ni wewe tu unayeweza kukifikia
+
+#### Kwa Nini Vigeu vya Mazingira Ni Muhimu
 
 ```python
-# 🚨 USIFANYE HIVYO - Fikira la API linaonekana kwa kila mtu
+# 🚨 NEVER DO THIS - API key visible to everyone
 client = OpenAI(
-    api_key="ghp_1234567890abcdef...",  # Mtu yeyote anaweza kuiba hii!
-    base_url="https://models.github.ai/inference"
+    api_key="my-secret-key-1234567890",  # Anyone can steal this!
+    base_url="https://my-resource.services.ai.azure.com/openai/v1/"
 )
 
-# ✅ FANYA HIVYO - Fikira la API lihifadhiwe kwa usalama
+# ✅ DO THIS - API key stored securely
 client = OpenAI(
-    api_key=os.environ["GITHUB_TOKEN"],  # Ni programu yako tu inaweza kufikia hii
-    base_url="https://models.github.ai/inference"
+    api_key=os.environ["LLM_API_KEY"],  # Only your app can access this
+    base_url=os.environ["LLM_BASE_URL"]
 )
 ```
 
-**Kinachotokea ukiandika siri moja kwa moja:**
-1. **Ufunuo kwa usimamizi wa toleo**: Yeyote aliye na ufikiaji wa hifadhi yako ya Git anaona ufunguo wako wa API
-2. **Hifadhi za umma**: Ukiweka kwenye GitHub, ufunguo wako unaonekana kwa kila mtu mtandaoni
-3. **Kushirikiana kwa timu**: Waendelezaji wengine kwenye mradi wako wanapata ufunguo wako wa API binafsi
-4. **Uvunjaji wa usalama**: Ikiwa mtu ataiba ufunguo wako wa API, anaweza kutumia mikopo yako ya AI
+**Kinachotokea unapoweka siri moja kwa moja kwenye msimbo:**
+1. **Kufichuka kwenye udhibiti wa matoleo**: Mtu yeyote anayeweza kufikia hazina yako ya Git anaweza kuona ufunguo wako wa API
+2. **Hazina za umma**: Ukisukuma msimbo wako kwenye GitHub, ufunguo wako unaonekana kwa watu wote kwenye intaneti
+3. **Kushiriki na timu**: Wasanidi programu wengine wanaofanya kazi kwenye mradi wako wanapata ufikiaji wa ufunguo wako binafsi wa API
+4. **Uvunjaji wa usalama**: Mtu akiiba ufunguo wako wa API, anaweza kutumia salio lako la AI
 
-#### Kuunda Faili Yako la Mazingira `.env`
+#### Kuweka Faili Yako ya Mazingira
 
-Tengeneza faili `.env` katika saraka ya backend yako. Faili hii huhifadhi siri zako ndani ya kompyuta:
-
-```bash
-# Faili la .env - Hili HAUWASHWI kamwe kupelekwa kwenye Git
-GITHUB_TOKEN=your_github_personal_access_token_here
-FASTAPI_DEBUG=True
-ENVIRONMENT=development
-```
-
-**Kuelewa faili la .env:**
-- **Siri moja kwa mstari** katika muundo wa `KEY=value`
-- **Hakuna nafasi** karibu na alama ya sawa
-- **Hakuna nukuu** zinahitajika kwenye thamani (kawaida)
-- **Maoni** huanza na `#`
-
-#### Kuunda Tokeni Yako Binafsi ya Kufikia GitHub
-
-Tokeni yako ya GitHub ni kama nenosiri maalum linaloruhusu programu yako kutumia huduma za AI za GitHub:
-
-**Hatua kwa hatua kuunda tokeni:**
-1. **Nenda kwenye Mipangilio ya GitHub** → Mipangilio ya mtengenezaji → Tokeni za huduma binafsi → Tokeni (classic)
-2. **Bonyeza "Generate new token (classic)"**
-3. **Weka muda wa kumalizika** (siku 30 kwa majaribio, muda mrefu kwa uzalishaji)
-4. **Chagua wigo**: Angalia "repo" na ruhusa zingine unazohitaji
-5. **Tengeneza tokeni** na uibandike mara moja (hauna tena ruhusa ya kuiona!)
-6. **Mweka kwenye faili lako la .env**
+Unda faili ya `.env` kwenye saraka yako ya backend. Faili hii huhifadhi siri zako kwenye kompyuta yako:
 
 ```bash
-# Mfano wa jinsi tokeni yako inavyoonekana (hii ni feki!)
-GITHUB_TOKEN=ghp_1A2B3C4D5E6F7G8H9I0J1K2L3M4N5O6P7Q8R
+# .env file - This should NEVER be committed to Git
+LLM_BASE_URL=https://<your-resource-name>.services.ai.azure.com/openai/v1/
+LLM_API_KEY=your_api_key_here
+LLM_MODEL=gpt-5-mini
 ```
 
-#### Kupakia Mabadiliko ya Mazingira katika Python
+Unatumia Ollama? Tumia thamani za Ollama kutoka [Kuchagua mtoa huduma wa modeli ya AI](#choosing-an-ai-model-provider) kwa mistari mitatu ya `LLM_` badala yake.
+
+**Kuelewa faili ya .env:**
+- **Siri moja kwa kila mstari** katika umbizo la `KEY=value`
+- **Hakuna nafasi** kuzunguka alama ya sawa
+- **Hakuna alama za kunukuu** zinazohitajika kuzunguka thamani (kwa kawaida)
+- **Maoni** huanza kwa `#`
+
+#### Kupata Ufunguo Wako wa API
+
+Ufunguo wako wa API ni kama nenosiri maalum linaloipa programu yako ruhusa ya kutumia modeli za AI za mtoa huduma wako:
+
+- **Microsoft Foundry**: nakili ufunguo kutoka kwenye ukurasa wa **Muhtasari** wa mradi wako (tazama [Chaguo la 1: Microsoft Foundry](#option-1-microsoft-foundry)) na ubandike kwenye faili yako ya `.env`. Uichukulie kama nenosiri na usiwahi kuishiriki.
+- **Ollama**: huendeshwa kwenye kompyuta yako mwenyewe na haikagua funguo, kwa hiyo thamani yoyote kama `ollama` itafanya kazi.
+
+#### Kupakia Vigeu vya Mazingira katika Python
 
 ```python
 import os
 from dotenv import load_dotenv
+from openai import OpenAI
 
-# Pakia mabadiliko ya mazingira kutoka kwa faili la .env
+# Load environment variables from .env file
 load_dotenv()
 
-# Sasa unaweza kuyafikia kwa usalama
-api_key = os.environ.get("GITHUB_TOKEN")
+# Now you can access them securely
+api_key = os.environ.get("LLM_API_KEY")
 if not api_key:
-    raise ValueError("GITHUB_TOKEN not found in environment variables!")
+    raise ValueError("LLM_API_KEY not found in environment variables!")
 
 client = OpenAI(
     api_key=api_key,
-    base_url="https://models.github.ai/inference"
+    base_url=os.environ["LLM_BASE_URL"]
 )
 ```
 
-**Msimbo huu unafanya:**
-- **Unapakia** faili lako la .env na kufanya mabadiliko kupatikana kwa Python
-- **Huthibitisha** kama tokeni muhimu ipo (ushughulikiaji mzuri wa makosa!)
-- **Hutoa** kosa la wazi ikiwa tokeni haipo
-- **Inatumia** tokeni kwa usalama bila kuionyesha kwenye msimbo
+**Msimbo huu hufanya nini:**
+- **Hupakia** faili yako ya .env na kufanya vigeu vipatikane kwa Python
+- **Hukagua** ikiwa ufunguo unaohitajika upo (ushughulikiaji mzuri wa hitilafu!)
+- **Hutoa** hitilafu iliyo wazi ikiwa ufunguo haupo
+- **Hutumia** ufunguo kwa usalama bila kuufichua kwenye msimbo
 
-#### Usalama wa Git: Faili la .gitignore
+#### Usalama wa Git: Faili ya .gitignore
 
-Faili lako la `.gitignore` linaambia Git ni faili gani isizotakwa kufuatiliwa au kupakiwa:
+Faili yako ya `.gitignore` huiambia Git ni faili zipi zisizopaswa kufuatiliwa au kupakiwa kamwe:
 
 ```bash
-# .gitignore - Ongeza mistari hii
+# .gitignore - Add these lines
 .env
 *.env
 .env.local
@@ -1004,56 +1014,57 @@ venv/
 .vscode/
 ```
 
-**Kwa nini hii ni muhimu**: Mara tu unapoongeza `.env` kwenye `.gitignore`, Git itapuuzia faili lako la mazingira, ikuzuia kupakia siri zako kwa bahati mbaya kwenye GitHub.
+**Kwa nini hili ni muhimu sana**: Ukishaongeza `.env` kwenye `.gitignore`, Git itapuuza faili yako ya mazingira, na kukuzuia kupakia siri zako kwenye GitHub kwa bahati mbaya.
 
 #### Mazingira Tofauti, Siri Tofauti
 
 Programu za kitaalamu hutumia funguo tofauti za API kwa mazingira tofauti:
 
 ```bash
-# .env.kuendeleza
-GITHUB_TOKEN=your_development_token
+# .env.development
+LLM_API_KEY=your_development_key
 DEBUG=True
 
-# .env.utengenezaji
-GITHUB_TOKEN=your_production_token
+# .env.production  
+LLM_API_KEY=your_production_key
 DEBUG=False
 ```
 
-**Kwa nini hii ni muhimu**: Hutaki majaribio ya maendeleo kuathiri msamaha wako wa matumizi ya AI wa uzalishaji, na unataka viwango tofauti vya usalama kwa mazingira tofauti.
+**Kwa nini hili ni muhimu**: Hutaki majaribio yako ya usanidi yaathiri kiwango chako cha matumizi ya AI kwenye mazingira ya uzalishaji, na unataka viwango tofauti vya usalama kwa mazingira tofauti.
 
-### Kuanzisha Server ya Maendeleo: Kuleta FastAPI Yako Kuishi
-Sasa inakuja wakati wa kusisimua – kuanzisha seva yako ya maendeleo ya FastAPI na kuona muunganisho wako wa AI ukiamka hai! FastAPI hutumia Uvicorn, seva ya ASGI yenye mwendo wa mwanga ambayo imeundwa mahsusi kwa programu za Python async.
+### Kuanzisha Seva Yako ya Usanidi: Kuifanya FastAPI Yako Ianze Kufanya Kazi
+
+Sasa wakati wa kusisimua umefika – kuanzisha seva yako ya usanidi ya FastAPI na kuona muunganisho wako wa AI ukiwa hai! FastAPI hutumia Uvicorn, seva ya ASGI yenye kasi ya ajabu iliyoundwa mahususi kwa programu za Python zinazotumia async.
 
 #### Kuelewa Mchakato wa Kuanzisha Seva ya FastAPI
 
 ```bash
-# Njia 1: Utekelezaji wa moja kwa moja wa Python (inajumuisha upya-ziada wa moja kwa moja)
+# Method 1: Direct Python execution (includes auto-reload)
 python api.py
 
-# Njia 2: Kutumia Uvicorn moja kwa moja (udhibiti zaidi)
+# Method 2: Using Uvicorn directly (more control)
 uvicorn api:app --host 0.0.0.0 --port 5000 --reload
 ```
 
-Unapoendesha amri hii, hapa ndilo linatokea nyuma ya pazia:
+Unapoendesha amri hii, haya ndiyo yanayotokea kwa nyuma ya pazia:
 
-**1. Python inapakia programu yako ya FastAPI**:
-- Inaingiza maktaba zote muhimu (FastAPI, Pydantic, OpenAI, n.k.)
-- Inapakia mabadiliko ya mazingira kutoka kwa faili yako `.env`
-- Inatengeneza mfano wa programu ya FastAPI na nyaraka za moja kwa moja
+**1. Python hupakia programu yako ya FastAPI**:
+- Huingiza maktaba zote zinazohitajika (FastAPI, Pydantic, OpenAI, n.k.)
+- Hupakia vigeu vya mazingira kutoka kwenye faili yako ya `.env`
+- Huunda kiolezo cha programu ya FastAPI chenye nyaraka za kiotomatiki
 
-**2. Uvicorn huandaa seva ya ASGI**:
-- Inajihusisha na bandari 5000 na uwezo wa kushughulikia maombi async
-- Inaweka njia za kuongoza maombi na uhakikisho wa moja kwa moja
-- Inawezeshwa upya moja kwa moja kwa maendeleo (huanzisha upya faili zinapobadilika)
-- Inazalisha nyaraka za API zenye mwingiliano
+**2. Uvicorn husanidi seva ya ASGI**:
+- Hufungamana na lango la 5000 na uwezo wa kushughulikia maombi ya async
+- Huseti uelekezaji wa maombi wenye uthibitishaji wa kiotomatiki
+- Huwasha upakiaji upya wa papo hapo kwa ajili ya usanidi (huanza upya faili zinapobadilika)
+- Huzalisha nyaraka shirikishi za API
 
-**3. Seva inaanza kusikiliza**:
-- Terminal yako inaonyesha: `INFO: Uvicorn running on http://0.0.0.0:5000`
-- Seva inaweza kushughulikia maombi mengi ya AI sambamba
-- API yako iko tayari na nyaraka za moja kwa moja kwenye `http://localhost:5000/docs`
+**3. Seva huanza kusikiliza**:
+- Kituo chako cha amri huonyesha: `INFO: Uvicorn running on http://0.0.0.0:5000`
+- Seva inaweza kushughulikia maombi mengi ya AI kwa wakati mmoja
+- API yako iko tayari, ikiwa na nyaraka za kiotomatiki kwenye `http://localhost:5000/docs`
 
-#### Unapaswa Kuona Nini Wakati Kila Kitu Kinafanya Kazi
+#### Unachopaswa Kuona Kila Kitu Kinapofanya Kazi
 
 ```bash
 $ python api.py
@@ -1066,45 +1077,44 @@ INFO:     Application startup complete.
 ```
 
 **Kuelewa matokeo ya FastAPI:**
-- **Itatazama mabadiliko**: Auto-reload imewezeshwa kwa maendeleo
-- **Uvicorn inafanya kazi**: Seva ya ASGI yenye utendaji mkubwa inatumika
-- **Mchakato wa reloader umeanzishwa**: Mtafiti wa faili kwa kuanzisha upya moja kwa moja
-- **Mwanzo wa programu umekamilika**: App ya FastAPI imezinduliwa kwa mafanikio
-- **Nyaraka za mwingiliano zinapatikana**: Tembelea `/docs` kwa nyaraka za API za moja kwa moja
+- **Itatazama mabadiliko**: Upakiaji upya wa kiotomatiki umewashwa kwa ajili ya usanidi
+- **Uvicorn inaendesha**: Seva ya ASGI yenye utendaji wa juu inatumika
+- **Mchakato wa kipakiaji upya umeanzishwa**: Kifuatiliaji faili cha kuanzisha upya kiotomatiki
+- **Uanzishaji wa programu umekamilika**: Programu ya FastAPI imeanzishwa kwa mafanikio
+- **Nyaraka shirikishi zinapatikana**: Tembelea `/docs` kwa nyaraka za API za kiotomatiki
 
-#### Kupima FastAPI Yako: Njia Nyingi Zenye Nguvu
+#### Kujaribu FastAPI Yako: Mbinu Mbalimbali Zenye Nguvu
 
-FastAPI hutoa njia kadhaa rahisi za kupima API yako, ikiwa ni pamoja na nyaraka za mwingiliano za moja kwa moja:
+FastAPI hutoa njia kadhaa rahisi za kujaribu API yako, ikijumuisha nyaraka shirikishi za kiotomatiki:
 
-**Njia 1: Nyaraka za Mwingiliano za API (Inapendekezwa)**
-1. Fungua kivinjari chako na nenda `http://localhost:5000/docs`
-2. Utaona Swagger UI na mwisho wote wako umeandikwa
-3. Bonyeza `/hello` → "Try it out" → Andika ujumbe wa majaribio → "Execute"
-4. Tazama jibu moja kwa moja kwenye kivinjari kwa muundo sahihi
+**Mbinu ya 1: Nyaraka Shirikishi za API (Inapendekezwa)**
+1. Fungua kivinjari chako na uende kwenye `http://localhost:5000/docs`
+2. Utaona Swagger UI ikiwa na ncha zako zote zimeandikwa
+3. Bofya `/hello` → "Ijaribu" → Weka ujumbe wa jaribio → "Tekeleza"
+4. Tazama jibu moja kwa moja kwenye kivinjari likiwa na umbizo linalofaa
 
-**Njia 2: Jaribio la Kivinjari la Msingi**
-1. Nenda `http://localhost:5000` kwa mwisho wa mzizi
-2. Nenda `http://localhost:5000/health` kuangalia afya ya seva
-3. Hii inathibitisha seva yako ya FastAPI inafanya kazi vizuri
+**Mbinu ya 2: Jaribio Rahisi la Kivinjari**
+1. Nenda kwenye `http://localhost:5000` kwa ncha ya msingi
+2. Nenda kwenye `http://localhost:5000/health` kuangalia hali ya seva
+3. Hii inathibitisha kwamba seva yako ya FastAPI inafanya kazi ipasavyo
 
-**Njia 2: Jaribio la Line ya Amri (Zaidi)**
+**Mbinu ya 3: Jaribio la Mstari wa Amri (La Kina)**
 ```bash
-# Jaribu kwa kutumia curl (ikiwa inapatikana)
+# Test with curl (if available)
 curl -X POST http://localhost:5000/hello \
   -H "Content-Type: application/json" \
   -d '{"message": "Hello AI!"}'
 
-# Jibu linalotarajiwa:
-# {"response": "Habari! Mimi ni msaidizi wako wa AI. Naweza kukusaidiaje leo?"}
+# Expected response:
+# {"response": "Hello! I'm your AI assistant. How can I help you today?"}
 ```
 
-**Njia 3: Skripti ya Jaribio la Python**
+**Mbinu ya 4: Hati ya Jaribio ya Python** (sakinisha `requests` kwenye mazingira yako pepe kwanza)
 ```python
-# test_api.py - Unda faili hili kupima API yako
+# test_api.py - Create this file to test your API
 import requests
-import json
 
-# Pima mwisho wa API
+# Test the API endpoint
 url = "http://localhost:5000/hello"
 data = {"message": "Tell me a joke about programming"}
 
@@ -1116,125 +1126,76 @@ else:
     print("Error:", response.status_code, response.text)
 ```
 
-#### Kutatua Tatizo la Kawaida la Mwanzo
+#### Kutatua Matatizo ya Kawaida ya Uanzishaji
 
-| Ujumbe wa Hitilafu | Kinachomaanisha | Jinsi ya Kurekebisha |
+| Ujumbe wa Hitilafu | Maana Yake | Jinsi ya Kurekebisha |
 |---------------|---------------|------------|
-| `ModuleNotFoundError: No module named 'fastapi'` | FastAPI haijasakinishwa | Endesha `pip install fastapi uvicorn` kwenye mazingira yako ya virtual |
-| `ModuleNotFoundError: No module named 'uvicorn'` | Seva ya ASGI haijasakinishwa | Endesha `pip install uvicorn` kwenye mazingira yako ya virtual |
-| `KeyError: 'GITHUB_TOKEN'` | Kigezo cha mazingira hakipatikani | Angalia faili yako `.env` na mwito wa `load_dotenv()` |
-| `Address already in use` | Bandari 5000 inatumika | Funga mchakato mwingine unaotumia bandari 5000 au badilisha bandari |
-| `ValidationError` | Data ya ombi hailingani na mfano wa Pydantic | Angalia muundo wa ombi lako unaendana na skimu inayotarajiwa |
-| `HTTPException 422` | Kiumbe kisichoshughulikiwa | Uhakiki wa ombi umefaulu, angalia `/docs` kwa muundo sahihi |
-| `OpenAI API error` | Huduma ya AI imeshindwa kuthibitishwa | Hakikisha tokeni yako ya GitHub ni sahihi na ina ruhusa sahihi |
+| `ModuleNotFoundError: No module named 'fastapi'` | FastAPI haijasakinishwa | Endesha `pip install fastapi uvicorn` kwenye mazingira yako pepe |
+| `ModuleNotFoundError: No module named 'uvicorn'` | Seva ya ASGI haijasakinishwa | Endesha `pip install uvicorn` kwenye mazingira yako pepe |
+| `OSError: Missing environment variable(s): LLM_API_KEY` | Kigeu cha mazingira hakijapatikana | Hakikisha faili yako ya `.env` ina `LLM_BASE_URL`, `LLM_API_KEY` na `LLM_MODEL`, na iko kwenye folda sawa na `api.py` |
+| `Address already in use` | Lango la 5000 linatumika | Simamisha michakato mingine inayotumia lango la 5000 au badilisha lango |
+| `ValidationError` | Data ya ombi hailingani na modeli ya Pydantic | Hakikisha umbizo la ombi lako linalingana na muundo unaotarajiwa |
+| `HTTPException 422` | Huluki haiwezi kuchakatwa | Uthibitishaji wa ombi umeshindwa, angalia `/docs` kwa umbizo sahihi |
+| `OpenAI API error` | Uthibitishaji wa huduma ya AI umeshindwa | Hakikisha `LLM_BASE_URL`, `LLM_API_KEY` na `LLM_MODEL` zinalingana na mtoa huduma wako (kwa Microsoft Foundry, `LLM_MODEL` ni jina la deployment yako) |
 
-#### Miongozo Bora ya Maendeleo
+#### Mbinu Bora za Usanidi
 
-**Upakiaji Moto**: FastAPI na Uvicorn hutoa upakiaji wa moja kwa moja unapohifadhi mabadiliko kwenye faili zako za Python. Hii inamaanisha unaweza kubadilisha msimbo na kupima mara moja bila kuanzisha upya kwa mkono.
+**Kupakia Upya Kiotomatiki**: FastAPI pamoja na Uvicorn hupakia upya kiotomatiki unapohifadhi mabadiliko kwenye faili zako za Python. Hii inamaanisha unaweza kurekebisha msimbo wako na kuujaribu mara moja bila kuanzisha upya wewe mwenyewe.
 
 ```python
-# Wezesha upakiaji wa moto kwa uwazi
+# Enable hot reloading explicitly
 if __name__ == "__main__":
-    app.run(host="0.0.0.0", port=5000, debug=True)  # debug=True inaruhusu upakiaji wa moto
+    import uvicorn
+    uvicorn.run("api:app", host="127.0.0.1", port=5000, reload=True)
 ```
 
-**Kuinua kumbukumbu kwa Maendeleo**: Ongeza kumbukumbu ili kuelewa kinachoendelea:
+**Kuweka kumbukumbu kwa ajili ya usanidi**: Ili kuangalia hatua gani umefikia, ongeza ingizo la kumbukumbu ndani ya kishughulikiaji kilichopo cha `/hello`. Weka kumbukumbu ya tukio badala ya ujumbe wa mtu, jibu la modeli au ufunguo wa API.
 
 ```python
-import logging
-
-# Weka upigaji taarifa
-logging.basicConfig(level=logging.INFO)
-logger = logging.getLogger(__name__)
-
-@app.route("/hello", methods=["POST"])
-def hello():
-    data = request.get_json()
-    message = data.get("message", "")
-    
-    logger.info(f"Received message: {message}")
-    
-    if not message:
-        logger.warning("Empty message received")
-        return jsonify({"error": "Message field is required"}), 400
-    
-    try:
-        response = call_llm(message, "You are a helpful and friendly assistant.")
-        logger.info(f"AI response generated successfully")
-        return jsonify({"response": response})
-    except Exception as e:
-        logger.error(f"AI API error: {str(e)}")
-        return jsonify({"error": "AI service temporarily unavailable"}), 500
+logger.info("Chat request validated")
 ```
 
-**Kwa nini kumbukumbu husaidia**: Wakati wa maendeleo, unaweza kuona hasa maombi yanayokuja, AI inajibu vipi, na mahali pa kutokea kwa makosa. Hii hufanya utambuzi wa hitilafu kuwa wa kasi zaidi.
+### Kusanidi kwa GitHub Codespaces: Usanidi wa Wingu Umerahisishwa
 
-### Kusanidi kwa GitHub Codespaces: Maendeleo ya Wingu Yaliyorahisishwa
-
-GitHub Codespaces ni kama kuwa na kompyuta yenye nguvu ya maendeleo kwenye wingu unayoweza kufikia kutoka kivinjari chochote. Ikiwa unafanya kazi ndani ya Codespaces, kuna hatua chache za ziada za kufanya backend yako ipatikane kwa frontend yako.
+GitHub Codespaces ni kama kuwa na kompyuta yenye nguvu ya usanidi kwenye wingu unayoweza kufikia kutoka kwenye kivinjari chochote. Ikiwa unafanya kazi kwenye Codespaces, kuna hatua chache za ziada za kufanya backend yako ipatikane kwa frontend yako.
 
 #### Kuelewa Mtandao wa Codespaces
 
-Katika mazingira ya maendeleo ya ndani, kila kitu kinaendeshwa kwenye kompyuta ile ile:
+Katika mazingira ya usanidi wa ndani, kila kitu huendeshwa kwenye kompyuta moja:
 - Backend: `http://localhost:5000`
 - Frontend: `http://localhost:3000` (au file://)
 
-Katika Codespaces, mazingira yako ya maendeleo yanaendeshwa kwenye seva za GitHub, hivyo "localhost" ina maana tofauti. GitHub hutengeneza URL za umma kwa huduma zako kwa moja, lakini unahitaji kuziweka ipasavyo.
+Kwenye Codespaces seva huendeshwa kwenye mashine ya mbali, huku kivinjari chako kikifanya kazi kwenye kompyuta yako. Usambazaji wa faragha wa lango huunganisha vitu hivyo viwili. Acha mwonekano wa lango ukiwa **Faragha**: mfano huu hauna kuingia kwa akaunti wala kikomo cha matumizi ya backend.
 
-#### Usaidizi wa Hatua kwa Hatua wa Codespaces
+#### Usanidi wa Codespaces Hatua kwa Hatua
 
-**1. Anzisha seva yako ya backend**:
+**1. Anzisha seva hizo mbili ndani ya codespace.** Fuata [usanidi wa backend](./solution/backend/python/README.md) kwanza. Kutoka kwenye folda yake, huku mazingira yako pepe yakiwa yamewashwa:
 ```bash
-cd backend
 python api.py
 ```
 
-Utaona ujumbe wa kuanzisha FastAPI/Uvicorn unaofahamika, lakini ukumbuke iko ndani ya mazingira ya Codespace.
+Kwenye kituo cha pili cha codespace, toa [frontend](./solution/frontend/README.md) kwenye lango la 3000.
 
-**2. Sanidi uonekano wa bandari**:
-- Tafuta kichupo cha "Ports" kwenye paneli ya chini ya VS Code
-- Tafuta bandari 5000 kwenye orodha
-- Bonyeza kulia kwenye bandari 5000
-- Chagua "Port Visibility" → "Public"
+**2. Unganisha kutoka kwenye kompyuta yako.** Kwenye kituo cha amri **kwenye kompyuta yako mwenyewe**, ingia kwenye GitHub CLI (`gh auth login`), kisha endesha amri ifuatayo. Ukiulizwa, chagua codespace ileile na uache amri ikiendelea kufanya kazi:
 
-**Kwa nini kuweka umma?** Kwa kawaida, bandari za Codespace ni za faragha (zinapatikana kwako tu). Kuweka umma kunaruhusu frontend yako (inayoendesha kwenye kivinjari) kuwasiliana na backend yako.
-
-**3. Pata URL yako ya umma**:
-Baada ya kuweka bandari kuwa umma, utaona URL kama hii:
-```
-https://your-codespace-name-5000.app.github.dev
+```bash
+gh codespace ports forward 5000:5000 3000:3000
 ```
 
-**4. Sasisha usanidi wa frontend yako**:
-```javascript
-// Katika app.js ya frontend yako, sasisha BASE_URL:
-this.BASE_URL = "https://your-codespace-name-5000.app.github.dev";
-```
+[Amri ya usambazaji](https://cli.github.com/manual/gh_codespace_ports_forward) hufungamana na loopback kwa chaguo-msingi. Fungua `http://localhost:3000` kwenye kompyuta yako. Frontend inaweza kutumia anwani yake ya backend iliyopo ya `http://localhost:5000` bila kuchapisha lango lolote kati ya hayo mawili.
 
-#### Kuelewa URL za Codespace
-
-URL za Codespace zina muundo unaotabirika:
-```
-https://[codespace-name]-[port].app.github.dev
-```
-
-**Kuvunja haya:**
-- `codespace-name`: Kitambulisho cha kipekee kwa Codespace yako (kawaida kina jina la mtumiaji wako)
-- `port`: Nambari ya bandari huduma yako inayoendeshwa (5000 kwa app yetu ya FastAPI)
-- `app.github.dev`: Kikoa cha GitHub kwa programu za Codespace
-
-#### Kupima Usanidi wako wa Codespace
+#### Kujaribu Usanidi Wako wa Codespace
 
 **1. Jaribu backend moja kwa moja**:
-Fungua URL yako ya umma kwa kichupo kipya cha kivinjari. Unapaswa kuona:
-```
-Welcome to the AI Chat API. Send POST requests to /hello with JSON payload containing 'message' field.
+Fungua `http://localhost:5000/health` kwenye kichupo kipya cha kivinjari. Unapaswa kuona:
+```json
+{"status":"healthy","service":"ai-chat-api"}
 ```
 
-**2. Jaribu na zana za mende wa kivinjari**:
+**2. Jaribu kwa kutumia zana za msanidi za kivinjari**:
 ```javascript
-// Fungua console ya kivinjari na jaribu API yako
-fetch('https://your-codespace-name-5000.app.github.dev/hello', {
+// Open browser console and test your API
+fetch('http://localhost:5000/hello', {
   method: 'POST',
   headers: {'Content-Type': 'application/json'},
   body: JSON.stringify({message: 'Hello from Codespaces!'})
@@ -1243,64 +1204,63 @@ fetch('https://your-codespace-name-5000.app.github.dev/hello', {
 .then(data => console.log(data));
 ```
 
-#### Codespaces dhidi ya Maendeleo ya Ndani
+#### Codespaces dhidi ya Usanidi wa Ndani
 
-| Kipengele | Maendeleo ya Ndani | GitHub Codespaces |
+| Kipengele | Usanidi wa Ndani | GitHub Codespaces |
 |--------|-------------------|-------------------|
-| **Muda wa Usanidi** | Mrefu (sasisha Python, utegemezi) | Mara moja (mazingira tayari yamesanidiwa) |
-| **Upatikanaji wa URL** | `http://localhost:5000` | `https://xyz-5000.app.github.dev` |
-| **Usanidi wa Bandari** | Moja kwa moja | Mikono (weka bandari kuwa za umma) |
-| **Uendelevu wa Faili** | Kompyuta ya ndani | Rejesta ya GitHub |
-| **Ushirikiano** | Gumu kushiriki mazingira | Rahisi kushiriki kiungo cha Codespace |
-| **Utegemezi wa Intaneti** | Kwa maombi ya API ya AI pekee | Inahitajika kwa kila kitu |
+| **Mategemezi** | Sakinisha kwenye mazingira pepe | Sakinisha kwenye mazingira pepe ndani ya codespace |
+| **Anwani ya backend kwenye kivinjari chako** | `http://localhost:5000` | `http://localhost:5000` wakati usambazaji wa faragha unaendelea |
+| **Mahali mabadiliko yanapohifadhiwa** | Saraka yako ya ndani ya kazi | Codespace hadi uyakabidhi na kuyasukuma |
+| **Utegemezi wa Intaneti** | Kwa ajili ya maombi ya API ya AI pekee | Unahitajika kwa kila kitu |
 
-#### Vidokezo vya Maendeleo ya Codespace
+#### Vidokezo vya Usanidi wa Codespace
 
-**Mabadiliko ya Mazingira katika Codespaces**:
-Faili yako `.env` inafanya kazi sawa ndani ya Codespaces, lakini pia unaweza kuweka vigezo vya mazingira moja kwa Codespace:
+**Vigeu vya Mazingira katika Codespaces**:
+Faili yako ya `.env` hufanya kazi vivyo hivyo katika Codespaces, lakini pia unaweza kuweka vigeu vya mazingira moja kwa moja kwenye Codespace:
 
 ```bash
-# Weka thamani ya mazingira kwa kikao cha sasa
-export GITHUB_TOKEN="your_token_here"
+# Set environment variables for the current session
+export LLM_BASE_URL="https://<your-resource-name>.services.ai.azure.com/openai/v1/"
+export LLM_API_KEY="your_api_key_here"
+export LLM_MODEL="gpt-5-mini"
 
-# Au ongeza kwenye .bashrc yako kwa kudumu
-echo 'export GITHUB_TOKEN="your_token_here"' >> ~/.bashrc
 ```
 
-**Usimamizi wa Bandari**:
-- Codespaces hutambua moja kwa moja wakati programu yako inaanza kusikiliza bandari
-- Unaweza kupeleka bandari nyingi kwa wakati mmoja (inayosaidia kama utaongeza hifadhidata baadaye)
-- Bandari zinabaki kupatikana mradi Codespace yako inaendelea
+**Udhibiti wa Lango**:
+- Codespaces hutambua kiotomatiki programu yako inapoanza kusikiliza kwenye lango
+- Unaweza kusambaza lango nyingi kwa wakati mmoja (ni muhimu ukiongeza hifadhidata baadaye)
+- Lango hubaki kufikika mradi Codespace yako inaendelea kufanya kazi
 
-**Mtiririko wa Kazi wa Maendeleo**:
+**Mtiririko wa Kazi ya Usanidi**:
 1. Fanya mabadiliko ya msimbo katika VS Code
-2. FastAPI ina auto-reload (shukrani kwa mode ya reload ya Uvicorn)
-3. Jaribu mabadiliko mara moja kupitia URL ya umma
-4. Fanya commit na push ukimaliza
+2. FastAPI hupakia upya kiotomatiki (shukrani kwa hali ya upakiaji upya ya Uvicorn)
+3. Jaribu mabadiliko kupitia lango la ndani la faragha
+4. Yakabidhi na uyasukume ukiwa tayari
 
-> 💡 **Ushauri Bora**: Weka alama URL ya backend ya Codespace wakati wa maendeleo. Kwa kuwa majina ya Codespace ni thabiti, URL haitabadilika mradi unatumia Codespace ile ile.
+Acha kusambaza kwa kubonyeza Ctrl+C kwenye kituo cha amri cha ndani ukimaliza.
 
-## Kuunda Uso wa Chat wa Frontend: Hapo Watu Wanakutana na AI
+## Kuunda Kiolesura cha Mazungumzo cha Frontend: Mahali Binadamu Hukutana na AI
 
-Sasa tutaweka muonekano wa mtumiaji – sehemu inayobainisha jinsi watu wanavyowasiliana na msaidizi wako wa AI. Kama muundo wa interface ya iPhone asili, tunalenga kufanya teknolojia tata ionekane rahisi na ya asili kutumia.
+Sasa tutaunda kiolesura cha mtumiaji – sehemu inayoamua jinsi watu wanavyoingiliana na msaidizi wako wa AI. Kama muundo wa kiolesura cha iPhone ya kwanza, tunalenga kufanya teknolojia changamano ihisi rahisi kueleweka na kutumika kwa kawaida.
 
-### Kuelewa Mhandisi wa Kisasa wa Frontend
+### Kuelewa Muundo wa Kisasa wa Frontend
 
-Uso wetu wa chat utakuwa kile tunachokiita "Programu ya Ukurasa Mmoja" au SPA. Badala ya mbinu ya zamani ambapo kila kubonyeza kunapakia ukurasa mpya, app yetu husasisha kwa simu na papo hapo:
+Kiolesura chetu cha mazungumzo kitakuwa kile tunachokiita "Programu ya Ukurasa Mmoja" au SPA. Badala ya mtindo wa zamani ambapo kila bofyo hupakia ukurasa mpya, programu yetu husasishwa kwa ulaini na papo hapo:
 
-**Tovuti za zamani**: Kama kusoma kitabu cha karatasi – unageuza kurasa mpya kabisa  
-**App yetu ya chat**: Kama kutumia simu yako – kila kitu kinatiririka na kusasishwa bila shida
+**Tovuti za zamani**: Kama kusoma kitabu halisi – unafungua kurasa mpya kabisa
+**Programu yetu ya mazungumzo**: Kama kutumia simu yako – kila kitu hutiririka na kusasishwa bila mshono
 
 ```mermaid
 graph TD
-    A[Mtu Mtumiaji Andika Ujumbe] --> B[JavaScript Inakamata Kuingiza]
-    B --> C[Thibitisha & Panga Data]
-    C --> D[Tuma kwa API ya Backend]
-    D --> E[Onyesha Hali ya Kupakia]
-    E --> F[Pokea Jibu la AI]
-    F --> G[Sabisha Kiolesura cha Mazungumzo]
-    G --> H[Tayari kwa Ujumbe Ufuo]
+    A[User Types Message] --> B[JavaScript Captures Input]
+    B --> C[Validate & Format Data]
+    C --> D[Send to Backend API]
+    D --> E[Display Loading State]
+    E --> F[Receive AI Response]
+    F --> G[Update Chat Interface]
+    G --> H[Ready for Next Message]
 ```
+
 ```mermaid
 classDiagram
     class ChatApp {
@@ -1321,45 +1281,46 @@ classDiagram
         +setLoading(isLoading)
     }
     
-    ChatApp --> DOM : inaendesha
-    ChatApp --> FastAPI : inatuma maombi
+    ChatApp --> DOM : manipulates
+    ChatApp --> FastAPI : sends requests
 ```
-### Nguzo Tatu za Maendeleo ya Frontend
 
-Kila programu ya frontend – kutoka tovuti rahisi hadi app ngumu kama Discord au Slack – imejengwa kwa teknolojia kuu tatu. Fikiri kama msingi wa kila unachoona na kuwasiliana nacho kwenye wavuti:
+### Nguzo Tatu za Uendelezaji wa Frontend
 
-**HTML (Muundo)**: Hii ni msingi wako  
-- Hutoa maelezo kuhusu vipengele vilivyopo (vitufe, maeneo ya maandishi, chombo)  
-- Hutoa maana kwa maudhui (hii ni kichwa, hii ni fomu, n.k.)  
-- Hutengeneza muundo wa msingi unaoendeshwa na kila kitu kingine
+Kila programu ya frontend – kuanzia tovuti rahisi hadi programu changamano kama Discord au Slack – hujengwa kwa kutumia teknolojia tatu kuu. Zifikirie kama msingi wa kila kitu unachokiona na kuingiliana nacho kwenye wavuti:
 
-**CSS (Uwasilishaji)**: Hii ni mbunifu wako wa ndani  
-- Inafanya kila kitu kuonekana nzuri (rangi, fonti, upangaji)  
-- Inasimamia ukubwa tofauti za skrini (simu vs laptop vs kibao)  
-- Hutoa michoro laini na mrejesho wa kuona
+**HTML (Muundo)**: Huu ndio msingi wako
+- Huamua vipengele vilivyopo (vitufe, sehemu za maandishi, kontena)
+- Hutoa maana kwa maudhui (hiki ni kichwa, hii ni fomu, n.k.)
+- Huunda muundo wa msingi ambao kila kitu kingine hujengwa juu yake
 
-**JavaScript (Tabia)**: Hii ni ubongo wako  
-- Inajibu kile watumiaji wanachofanya (kubofya, kuandika, kurusha chini)  
-- Inazungumza na backend yako na kusasisha ukurasa  
-- Inafanya kila kitu kuwa mwingiliano na nguvu
+**CSS (Uwasilishaji)**: Huyu ndiye mpambaji wako wa ndani
+- Hufanya kila kitu kionekane kizuri (rangi, fonti, mipangilio)
+- Hushughulikia ukubwa tofauti wa skrini (simu dhidi ya kompyuta mpakato dhidi ya kompyuta kibao)
+- Huunda uhuishaji laini na mrejesho wa kuona
 
-**Fikiri kama usanifu wa usanifu:**
-- **HTML**: Ramani ya muundo (kueleza nafasi na uhusiano)
-- **CSS**: Muundo wa urembo na mazingira (mwelekeo wa kuona na uzoefu wa mtumiaji)
-- **JavaScript**: Mifumo ya mitambo (utendaji na mwingiliano)
+**JavaScript (Tabia)**: Huu ndio ubongo wako
+- Huitikia vitendo vya watumiaji (mibofyo, kuandika, kusogeza)
+- Huwasiliana na backend yako na kusasisha ukurasa
+- Hufanya kila kitu kiwe shirikishi na chenye mabadiliko
 
-### Kwa Nini Usanifu wa JavaScript wa Kisasa Ni Muhimu
+**Ifikirie kama usanifu wa majengo:**
+- **HTML**: Ramani ya muundo (inayofafanua nafasi na uhusiano)
+- **CSS**: Muundo wa urembo na mazingira (mtindo wa kuona na uzoefu wa mtumiaji)
+- **JavaScript**: Mifumo ya kimakanika (utendaji na mwingiliano)
 
-App yetu ya chat itatumia mifumo ya kisasa ya JavaScript ambayo utaiona katika programu za kitaalamu. Kuelewa dhana hizi kutakusaidia unavyoendelea kama mendelezaji:
+### Kwa Nini Muundo wa Kisasa wa JavaScript Ni Muhimu
 
-**Usanifu wa Mifumo ya Darasa**: Tutapanga msimbo wetu kwa madarasa, ambayo ni kama kutengeneza ramani za vitu  
-**Async/Await**: Njia ya kisasa kushughulikia shughuli zinazochukua muda (kama miito ya API)  
-**Programu Iliyotegemea Matukio**: App yetu inajibu hatua za mtumiaji (kama kubofya, kubonyeza vidokezo) badala ya kuendesha kwa mizunguko  
-**Udhibiti wa DOM**: Kusasisha mabadiliko ya ukurasa wa wavuti kwa misukumo ya mtumiaji na majibu ya API
+Programu yetu ya mazungumzo itatumia mifumo ya kisasa ya JavaScript utakayoiona kwenye programu za kitaalamu. Kuelewa dhana hizi kutakusaidia unapokua kama msanidi programu:
 
-### Mpangilio wa Mradi
+**Muundo Unaotegemea Madarasa**: Tutapanga msimbo wetu katika madarasa, ambayo ni kama kuunda ramani za vitu
+**Async/Await**: Njia ya kisasa ya kushughulikia shughuli zinazochukua muda (kama maombi ya API)
+**Upangaji Unaotegemea Matukio**: Programu yetu huitikia vitendo vya mtumiaji (mibofyo, mibofyo ya vitufe) badala ya kufanya kazi katika mzunguko
+**Udhibiti wa DOM**: Kusasisha maudhui ya ukurasa wa wavuti kwa nguvu kulingana na mwingiliano wa mtumiaji na majibu ya API
 
-Unda saraka ya frontend na mpangilio huu uliopangwa:
+### Kuweka Muundo wa Mradi
+
+Unda saraka ya frontend yenye muundo huu uliopangwa:
 
 ```text
 frontend/
@@ -1369,17 +1330,17 @@ frontend/
 ```
 
 **Kuelewa usanifu:**
-- **Inatenga** masuala kati ya muundo (HTML), tabia (JavaScript), na uwasilishaji (CSS)  
-- **Inadumisha** muundo rahisi wa faili unaoweza kutembea na kuhariri kwa urahisi  
-- **Inafuata** mbinu bora za maendeleo ya wavuti kwa usimamizi na uendelevu
+- **Hutenganisha** masuala ya muundo (HTML), utendaji (JavaScript), na mwonekano (CSS)
+- **Hudumisha** muundo rahisi wa faili ambao ni rahisi kuvinjari na kurekebisha
+- **Hufuata** mbinu bora za uundaji wa wavuti kwa ajili ya mpangilio na udumishaji
 
-### Kujenga Msingi wa HTML: Muundo wa Semantic kwa Upatikanaji
+### Kujenga Msingi wa HTML: Muundo wa Kisemantiki kwa Ufikivu
 
-Tuanze na muundo wa HTML. Maendeleo ya wavuti ya kisasa yanasisitiza "HTML semantic" – kutumia vipengele vya HTML vinavyoelezea wazi kusudi lao, si tu muonekano. Hii hufanya programu yako ipatikane kwa wasomaji wa skrini, injini za utafutaji, na zana nyingine.
+Tuanze na muundo wa HTML. Uundaji wa kisasa wa wavuti unasisitiza "HTML ya kisemantiki" – kutumia vipengele vya HTML vinavyoeleza wazi kusudi lake, si mwonekano wake tu. Hii hufanya programu yako iweze kufikiwa na visomaji skrini, injini za utafutaji na zana nyingine.
 
-**Kwa nini HTML semantic ni muhimu**: Fikiria unamuambia mtu app yako ya chat kwa simu. Ungesema "kuna kichwa lenye kichwa na maelezo, eneo kuu ambapo mazungumzo yanaonekana, na fomu chini kwa kuandika ujumbe." HTML semantic hutumia vipengele vinavyolingana na maelezo haya ya asili.
+**Kwa nini HTML ya kisemantiki ni muhimu**: Fikiria ukimwelezea mtu programu yako ya mazungumzo kupitia simu. Ungesema "kuna kichwa chenye jina, eneo kuu ambamo mazungumzo huonekana, na fomu iliyo chini ya kuandika ujumbe." HTML ya kisemantiki hutumia vipengele vinavyolingana na maelezo haya ya kawaida.
 
-Tengeneza `index.html` na alama hii iliyoundwa kwa kufikiria:
+Unda `index.html` kwa kutumia alama hizi zilizopangwa kwa makini:
 
 ```html
 <!DOCTYPE html>
@@ -1424,73 +1385,74 @@ Tengeneza `index.html` na alama hii iliyoundwa kwa kufikiria:
 **Kuelewa kila kipengele cha HTML na kusudi lake:**
 
 #### Muundo wa Hati
-- **`<!DOCTYPE html>`**: Inamfahamisha kivinjari hii ni HTML5 ya kisasa  
-- **`<html lang="en">`**: Inaeleza lugha ya ukurasa kwa wasomaji wa skrini na zana za tafsiri  
-- **`<meta charset="UTF-8">`**: Inahakikisha usimbaji wa herufi uko sahihi kwa maandishi ya kimataifa  
-- **`<meta name="viewport"...>`**: Inafanya ukurasa uwe na muundo unaojibu simu kwa kudhibiti boriti na kiwango
+- **`<!DOCTYPE html>`**: Huiambia kivinjari kwamba hii ni HTML5 ya kisasa
+- **`<html lang="en">`**: Hubainisha lugha ya ukurasa kwa visomaji skrini na zana za tafsiri
+- **`<meta charset="UTF-8">`**: Huhakikisha usimbaji sahihi wa herufi kwa maandishi ya kimataifa
+- **`<meta name="viewport"...>`**: Hufanya ukurasa uendane na simu kwa kudhibiti ukuzaji na kipimo
 
-#### Vipengele vya Semantic
-- **`<header>`**: Hutoa sehemu ya juu wazi ya kichwa na maelezo  
-- **`<main>`**: Inaonyesha eneo kuu la maudhui (ambapo mazungumzo hufanyika)  
-- **`<form>`**: Ni sahihi kwa kisheria kwa ingizo la mtumiaji, hurahisisha kuvinjari kwa keyboard
+#### Vipengele vya Kisemantiki
+- **`<header>`**: Hutambulisha wazi sehemu ya juu yenye jina na maelezo
+- **`<main>`**: Hubainisha eneo kuu la maudhui (ambapo mazungumzo hufanyika)
+- **`<form>`**: Ni sahihi kisemantiki kwa ingizo la mtumiaji, na huwezesha urambazaji sahihi kwa kibodi
 
-#### Sifa za Upatikanaji
-- **`role="log"`**: Inaambia wasomaji wa skrini eneo hili lina daftari la muda wa maandishi  
-- **`aria-live="polite"`**: Inatangaza ujumbe mpya kwa wasomaji wa skrini bila kuvuruga  
-- **`aria-label`**: Hutoa maelezo ya vidhibiti vya fomu  
-- **`required`**: Kivinjari kinathibitisha mtumiaji anaingiza ujumbe kabla ya kutuma
+#### Vipengele vya Ufikivu
+- **`role="log"`**: Huiambia visomaji skrini kwamba eneo hili lina kumbukumbu ya ujumbe iliyopangwa kwa mpangilio wa wakati
+- **`aria-live="polite"`**: Hutangaza ujumbe mpya kwa visomaji skrini bila kukatiza
+- **`aria-label`**: Hutoa lebo zinazoeleza vidhibiti vya fomu
+- **`required`**: Kivinjari huthibitisha kwamba watumiaji wameingiza ujumbe kabla ya kutuma
 
-#### Mchanganyiko wa CSS na JavaScript
-- **`class` attributes**: Hutoa alama za mtindo kwa CSS (mfano, `chat-container`, `input-group`)  
-- **`id` attributes**: Huruhusu JavaScript kupata na kuhariri vipengele maalumu  
-- **Mahali pa script**: Faili la JavaScript linaletwa mwishoni ili HTML ipakie kwanza
+#### Muunganisho wa CSS na JavaScript
+- **Sifa za `class`**: Hutoa vishikizo vya mitindo kwa CSS (k.m., `chat-container`, `input-group`)
+- **Sifa za `id`**: Huruhusu JavaScript kupata na kuchezea vipengele maalum
+- **Mahali pa hati:** Faili ya JavaScript hupakiwa mwishoni ili HTML ipakie kwanza
 
-**Kwa nini muundo huu unaendana:**
-- **Mtiririko wa mantiki**: Kichwa → Maudhui kuu → Fomu la ingizo linaendana na mfululizo wa kusoma asilia  
-- **Upatikanaji wa keyboard**: Watumiaji wanaweza kutumia tab kupitia vipengele vyote vya kuingilia  
-- **Rafiki kwa wasomaji wa skrini**: Alama za wazi na maelezo kwa watumiaji wenye ulemavu wa kuona  
-- **Inayojibu simu**: Meta tag ya viewport inaruhusu muundo unaojibu  
-- **Uboreshaji Endelevu**: Hufanya kazi hata kama CSS au JavaScript itashindikana kupakia
+**Kwa nini muundo huu hufanya kazi:**
+- **Mtiririko wa kimantiki**: Kichwa → Maudhui kuu → Fomu ya ingizo hulingana na mpangilio wa kawaida wa usomaji
+- **Ufikivu wa kibodi**: Watumiaji wanaweza kutumia kitufe cha Tab kupitia vipengele vyote shirikishi
+- **Rafiki kwa visomaji skrini**: Alama za maeneo na maelezo yaliyo wazi kwa watumiaji wenye ulemavu wa kuona
+- **Huendana na simu**: Lebo ya meta ya viewport huwezesha muundo unaojirekebisha
+- **Uboreshaji endelevu**: Hufanya kazi hata kama CSS au JavaScript itashindwa kupakiwa
 
-### Kuongeza JavaScript ya Mwingiliano: Mantiki ya Programu ya Wavuti ya Kisasa
-Sasa tufanye JavaScript inayoleta kiolesura chetu cha mazungumzo kuwa hai. Tutatumia mitindo ya kisasa ya JavaScript ambayo utakutana nayo katika maendeleo ya wavuti ya kitaalamu, ikiwa ni pamoja na madarasa ya ES6, async/await, na programu zinazotegemea matukio.
+### Kuongeza JavaScript Shirikishi: Mantiki ya Kisasa ya Programu za Wavuti
 
-#### Kuelewa Mimariko ya Kisasa ya JavaScript
+Sasa tujenge JavaScript inayoifanya kiolesura chetu cha mazungumzo kiwe hai. Tutatumia mifumo ya kisasa ya JavaScript utakayokutana nayo katika uundaji wa kitaalamu wa wavuti, ikijumuisha madarasa ya ES6, async/await, na upangaji programu unaoendeshwa na matukio.
 
-Badala ya kuandika msururu wa vipengele (mfululizo wa kazi ambazo zinafanya kwa mpangilio), tutaunda **mimari inayotegemea madarasa**. Fikiria darasa kama ramani ya jinsi ya kutengeneza vitu – kama vile ramani za mbunifu jengo zinazoweza kutumika kujenga nyumba nyingi.
+#### Kuelewa Usanifu wa Kisasa wa JavaScript
 
-**Kwa nini kutumia madarasa kwa maombi ya wavuti?**
-- **Mpangilio**: Kazi zote zinazohusiana zimeunganishwa pamoja
-- **Tumia tena**: Unaweza kuunda matukio mengi ya mazungumzo kwenye ukurasa mmoja
-- **Matengenezo rahisi**: Rahisi kuchunguza hitilafu na kubadilisha vipengele maalum
-- **Kiwango cha kitaalamu**: Mtindo huu hutumika katika mifumo kama React, Vue, na Angular
+Badala ya kuandika msimbo wa kiutaratibu (msururu wa vitendaji vinavyoendeshwa kwa mpangilio), tutaunda **usanifu unaotegemea madarasa**. Fikiria darasa kama ramani ya kuunda vitu – kama vile ramani ya mbunifu inavyoweza kutumiwa kujenga nyumba nyingi.
 
-Unda `app.js` ukiwa na JavaScript hii ya kisasa, iliyopangwa vizuri:
+**Kwa nini utumie madarasa kwa programu za wavuti?**
+- **Mpangilio**: Utendaji wote unaohusiana huwekwa pamoja
+- **Utumiaji tena**: Unaweza kuunda vipengele vingi vya mazungumzo kwenye ukurasa mmoja
+- **Urahisi wa udumishaji**: Rahisi zaidi kutafuta hitilafu na kurekebisha vipengele maalum
+- **Kiwango cha kitaalamu**: Mfumo huu hutumika katika mifumo kama React, Vue, na Angular
+
+Unda `app.js` kwa kutumia JavaScript hii ya kisasa, iliyopangwa vizuri:
 
 ```javascript
-// app.js - Mmantikio wa programu ya mazungumzo ya kisasa
+// app.js - Modern chat application logic
 
 class ChatApp {
     constructor() {
-        // Pata marejeo kwa vipengele vya DOM tunavyohitaji kuvitawala
+        // Get references to DOM elements we'll need to manipulate
         this.messages = document.getElementById("messages");
         this.form = document.getElementById("chatForm");
         this.input = document.getElementById("messageInput");
         this.sendButton = document.getElementById("sendBtn");
         
-        // Sanidi URL ya seva yako hapa
-        this.BASE_URL = "http://localhost:5000"; // Sasisha hii kwa mazingira yako
+        // Configure your backend URL here
+        this.BASE_URL = "http://localhost:5000"; // Update this for your environment
         this.API_ENDPOINT = `${this.BASE_URL}/hello`;
         
-        // Weka wasikilizaji wa matukio unapounda programu ya mazungumzo
+        // Set up event listeners when the chat app is created
         this.initializeEventListeners();
     }
     
     initializeEventListeners() {
-        // Sikiliza kuwasilishwa kwa fomu (wakati mtumiaji anabonyeza Tuma au anabonyeza Enter)
+        // Listen for form submission (when user clicks Send or presses Enter)
         this.form.addEventListener("submit", (e) => this.handleSubmit(e));
         
-        // Pia sikiliza kitufe cha Enter kwenye sehemu ya ingizo (UX bora)
+        // Also listen for Enter key in the input field (better UX)
         this.input.addEventListener("keypress", (e) => {
             if (e.key === "Enter" && !e.shiftKey) {
                 e.preventDefault();
@@ -1500,31 +1462,31 @@ class ChatApp {
     }
     
     async handleSubmit(event) {
-        event.preventDefault(); // Zuia fomu isiboreshe ukurasa
+        event.preventDefault(); // Prevent form from refreshing the page
         
         const messageText = this.input.value.trim();
-        if (!messageText) return; // Usitume ujumbe tupu
+        if (!messageText) return; // Don't send empty messages
         
-        // Toa mrejesho kwa mtumiaji kwamba kuna jambo linaendelea
+        // Provide user feedback that something is happening
         this.setLoading(true);
         
-        // Ongeza ujumbe wa mtumiaji kwenye mazungumzo mara moja (UI ya matumaini)
+        // Add user message to chat immediately (optimistic UI)
         this.appendMessage(messageText, "user");
         
-        // Futa sehemu ya ingizo ili mtumiaji aweze kuandika ujumbe unaofuata
+        // Clear input field so user can type next message
         this.input.value = '';
         
         try {
-            // Piga API ya AI na subiri jibu
+            // Call the AI API and wait for response
             const reply = await this.callAPI(messageText);
             
-            // Ongeza jibu la AI kwenye mazungumzo
+            // Add AI response to chat
             this.appendMessage(reply, "assistant");
         } catch (error) {
             console.error('API Error:', error);
             this.appendMessage("Sorry, I'm having trouble connecting right now. Please try again.", "error");
         } finally {
-            // Rejesha kiolesura kwa kutumia mafanikio au kushindwa
+            // Re-enable the interface regardless of success or failure
             this.setLoading(false);
         }
     }
@@ -1577,7 +1539,7 @@ class ChatApp {
     }
 }
 
-// Anzisha programu ya mazungumzo wakati ukurasa unapopakia
+// Initialize the chat application when the page loads
 document.addEventListener("DOMContentLoaded", () => {
     new ChatApp();
 });
@@ -1589,26 +1551,26 @@ document.addEventListener("DOMContentLoaded", () => {
 ```javascript
 class ChatApp {
     constructor() {
-        // Hii inakwenda wakati unapotengeneza mfano mpya wa ChatApp
-        // Ni kama kazi ya "setup" kwa mazungumzo yako
+        // This runs when you create a new ChatApp instance
+        // It's like the "setup" function for your chat
     }
     
     methodName() {
-        // Mbinu ni kazi ambazo ni mali ya darasa
-        // Wanaweza kufikia mali za darasa kwa kutumia "this"
+        // Methods are functions that belong to the class
+        // They can access class properties using "this"
     }
 }
 ```
 
-**Mtindo wa Async/Await**:
+**Mfumo wa Async/Await**:
 ```javascript
-// Njia ya zamani (jeuri ya kurejea):
+// Old way (callback hell):
 fetch(url)
   .then(response => response.json())
   .then(data => console.log(data))
   .catch(error => console.error(error));
 
-// Njia ya kisasa (async/await):
+// Modern way (async/await):
 try {
     const response = await fetch(url);
     const data = await response.json();
@@ -1618,90 +1580,90 @@ try {
 }
 ```
 
-**Programu Inayotegemea Matukio**:
-Badala ya kuangalia kila wakati kama kitu kimefanyika, tunasikiliza matukio:
+**Upangaji Programu Unaotegemea Matukio**:
+Badala ya kuendelea kuangalia kama jambo fulani limetokea, "husikiliza" matukio:
 ```javascript
-// Wakati fomu inapotumwa, endesha handleSubmit
+// When form is submitted, run handleSubmit
 this.form.addEventListener("submit", (e) => this.handleSubmit(e));
 
-// Wakati kitufe cha Enter kinapobonyezwa, pia endesha handleSubmit
+// When Enter key is pressed, also run handleSubmit
 this.input.addEventListener("keypress", (e) => { /* ... */ });
 ```
 
-**Udhibiti wa DOM**:
+**Udanganyifu wa DOM**:
 ```javascript
-// Tengeneza vipengele vipya
+// Create new elements
 const messageElement = document.createElement("div");
 
-// Badilisha mali zao
+// Modify their properties
 messageElement.className = "message user";
 messageElement.innerHTML = "Hello world!";
 
-// Ongeza kwenye ukurasa
+// Add to the page
 this.messages.appendChild(messageElement);
 ```
 
-#### Usalama na Maarifa Bora
+#### Usalama na Mbinu Bora
 
 **Kuzuia XSS**:
 ```javascript
 escapeHtml(text) {
     const div = document.createElement('div');
-    div.textContent = text;  // Hii huhifadhi HTML kiotomatiki
+    div.textContent = text;  // This automatically escapes HTML
     return div.innerHTML;
 }
 ```
 
-**Kwa nini hili ni muhimu**: Ikiwa mtumiaji ataandika `<script>alert('hack')</script>`, kazi hii inahakikisha inaonyeshwa kama maandishi badala ya kutekelezwa kama msimbo.
+**Kwa nini hili ni muhimu**: Mtumiaji akiandika `<script>alert('hack')</script>`, kitendaji hiki huhakikisha yanaonyeshwa kama maandishi badala ya kutekelezwa kama msimbo.
 
-**Udhibiti wa Makosa**:
+**Kushughulikia Hitilafu**:
 ```javascript
 try {
     const reply = await this.callAPI(messageText);
     this.appendMessage(reply, "assistant");
 } catch (error) {
-    // Onyesha kosa rafiki kwa mtumiaji badala ya kuvunja programu
+    // Show user-friendly error instead of breaking the app
     this.appendMessage("Sorry, I'm having trouble...", "error");
 }
 ```
 
 **Mambo ya Kuzingatia Kuhusu Uzoefu wa Mtumiaji**:
-- **UI ya matumaini**: Ongeza ujumbe wa mtumiaji mara moja, usisubiri jibu la seva
-- **Hali ya kupakia**: Zima vifungo na onyesha "Inatumwa..." wakati wa kusubiri
-- **Kuzungusha kiotomatiki**: Weka ujumbe mpya uwe waonekana
-- **Uthibitisho wa ingizo**: Usitume ujumbe tupu
-- **Njia za ufunguo wa kibodi**: Kitufe cha Enter kinatuma ujumbe (kama programu halisi za mazungumzo)
+- **Kiolesura chenye matumaini**: Ongeza ujumbe wa mtumiaji mara moja, usisubiri jibu la seva
+- **Hali za upakiaji**: Zima vitufe na uonyeshe "Inatuma..." unaposubiri
+- **Kusogeza kiotomatiki**: Hakikisha ujumbe mpya zaidi unaonekana
+- **Uthibitishaji wa ingizo**: Usitume ujumbe usio na kitu
+- **Njia za mkato za kibodi**: Kitufe cha Enter hutuma ujumbe (kama programu halisi za mazungumzo)
 
 #### Kuelewa Mtiririko wa Programu
 
-1. **Ukifungua ukurasa** → tukio la `DOMContentLoaded` linaanzishwa → `new ChatApp()` inaumbwa
-2. **Kijenga kinaendesha** → hupata marejeleo ya vipengele vya DOM → huandaa wasikilizaji wa matukio
-3. **Mtumiaji anaandika ujumbe** → Bonyeza Enter au bonyeza Send → `handleSubmit` inaendesha
-4. **handleSubmit** → Inathibitisha ingizo → Inaonyesha hali ya kupakia → Inaita API
-5. **API inajibu** → Ongeza ujumbe wa AI kwenye mazungumzo → Rudisha hali ya kiolesura kuweza kutumika tena
+1. **Ukurasa hupakiwa** → tukio la `DOMContentLoaded` hutokea → `new ChatApp()` huundwa
+2. **Kijenzi huendeshwa** → Hupata marejeleo ya vipengele vya DOM → Huanzisha visikilizaji vya matukio
+3. **Mtumiaji huandika ujumbe** → Hubonyeza Enter au Send → `handleSubmit` huendeshwa
+4. **handleSubmit** → Huthibitisha ingizo → Huonyesha hali ya upakiaji → Huita API
+5. **API hujibu** → Huongeza ujumbe wa AI kwenye mazungumzo → Huwasha kiolesura tena
 6. **Tayari kwa ujumbe unaofuata** → Mtumiaji anaweza kuendelea kuzungumza
 
-Mimari hii inaweza kupanuliwa – unaweza kwa urahisi kuongeza vipengele kama kuhariri ujumbe, kupakia faili, au nyuzi nyingi za mazungumzo bila kuandika upya muundo mkuu.
+Usanifu huu unaweza kupanuliwa – unaweza kuongeza kwa urahisi vipengele kama kuhariri ujumbe, kupakia faili, au nyuzi nyingi za mazungumzo bila kuandika upya muundo msingi.
 
-### 🎯 Ukaguzi wa Kisia: Mimariko ya Kisasa ya Frontend
+### 🎯 Tathmini ya Kifundishaji: Usanifu wa Kisasa wa Frontend
 
-**Kuelewa Mimariko**: Umetekeleza programu kamili ya ukurasa mmoja kwa kutumia mitindo ya kisasa ya JavaScript. Hii inaonyesha maendeleo ya frontendi ya kiwango cha kitaalamu.
+**Uelewa wa Usanifu**: Umetekeleza programu kamili ya ukurasa mmoja ukitumia mifumo ya kisasa ya JavaScript. Hii inawakilisha uundaji wa frontend wa kiwango cha kitaalamu.
 
-**Dhana Muhimu Ulizozifahamu**:
-- **Mimari ya darasa la ES6**: Muundo wa msimbo uliopangwa na rahisi kutunza
-- **Mitindo ya Async/Await**: Programu ya kisasa isiyo sambaa
-- **Programu Inayotegemea Matukio**: Ubunifu unaojibu wa kiolesura cha mtumiaji
-- **Mbinu Bora za Usalama**: Kuzuia XSS na uthibitisho wa ingizo
+**Dhana Muhimu Ulizobobea**:
+- **Usanifu wa Darasa la ES6**: Muundo wa msimbo uliopangwa na rahisi kudumisha
+- **Mifumo ya Async/Await**: Upangaji programu wa kisasa usiolandanishwa
+- **Upangaji Programu Unaotegemea Matukio**: Muundo wa kiolesura cha mtumiaji kinachojibu
+- **Mbinu Bora za Usalama**: Kuzuia XSS na kuthibitisha ingizo
 
-**Muunganisho wa Sekta**: Mitindo uliyojifunza (mimari ya darasa, shughuli za async, udhibiti wa DOM) ni msingi wa mifumo ya kisasa kama React, Vue, na Angular. Unajenga kwa kufikiria kama inayotumika katika maombi ya uzalishaji.
+**Uhusiano na Sekta**: Mifumo uliyojifunza (usanifu unaotegemea madarasa, shughuli zisizolandanishwa, udanganyifu wa DOM) ndiyo msingi wa mifumo ya kisasa kama React, Vue, na Angular. Unajenga kwa kutumia fikra zilezile za usanifu zinazotumiwa katika programu za uzalishaji.
 
-**Swali la Tafakari**: Unaweza kutumiaje programu hii ya mazungumzo kushughulikia mazungumzo mengi au uthibitishaji wa mtumiaji? Fikiria mabadiliko ya mimari yanayohitajika na jinsi muundo wa darasa unavyobadilika.
+**Swali la Tafakari**: Unawezaje kupanua programu hii ya mazungumzo ili ishughulikie mazungumzo mengi au uthibitishaji wa watumiaji? Fikiria mabadiliko ya usanifu yanayohitajika na jinsi muundo wa darasa unavyoweza kubadilika.
 
-### Kubuni Kiolesura Chako cha Mazungumzo
+### Kuweka Mitindo kwenye Kiolesura Chako cha Mazungumzo
 
-Sasa tujenge kiolesura cha mazungumzo cha kisasa, chenye mvuto wa kuona kwa kutumia CSS. Urembo mzuri hufanya programu yako ionekane ya kitaalamu na kuboresha uzoefu wa mtumiaji kwa ujumla. Tutatumia sifa za kisasa za CSS kama Flexbox, CSS Grid, na mali za desturi kwa muundo unaojibu na unaopatikana kwa ajili ya wote.
+Sasa tuunde kiolesura cha kisasa na cha kuvutia cha mazungumzo kwa kutumia CSS. Mitindo mizuri hufanya programu yako ionekane ya kitaalamu na kuboresha uzoefu wa jumla wa mtumiaji. Tutatumia vipengele vya kisasa vya CSS kama Flexbox, CSS Grid, na sifa maalum kwa muundo unaojirekebisha na unaofikika.
 
-Unda `styles.css` ukiwa na mitindo hii kamili:
+Unda `styles.css` kwa kutumia mitindo hii ya kina:
 
 ```css
 /* styles.css - Modern chat interface styling */
@@ -1960,166 +1922,164 @@ body {
 }
 ```
 
-**Kuelewa mimariko ya CSS:**
-- **Inatumia** mali za desturi za CSS (mabadiliko ya thamani) kwa muundo thabiti na urahisi wa matengenezo
-- **Inatekeleza** mpangilio wa Flexbox kwa muundo unaojibu na upangaji sahihi
-- **Inajumuisha** mienendo laini ya ujumbe bila kusumbua
-- **Inatoa** tofauti za kuona kati ya ujumbe wa mtumiaji, majibu ya AI, na hali za makosa
-- **Inaunga mkono** muundo unaofaa kwa vifaa vya desktop na simu za mkononi
-- **Inazingatia** upatikanaji kwa upendeleo wa kupunguza mienendo na uwiano mzuri wa rangi
-- **Inatoa** msaada wa hali ya giza kulingana na upendeleo wa mfumo wa mtumiaji
+**Kuelewa usanifu wa CSS:**
+- **Hutumia** sifa maalum za CSS (vigezo) kwa mandhari thabiti na udumishaji rahisi
+- **Hutekeleza** mpangilio wa Flexbox kwa muundo unaojirekebisha na upangaji sahihi
+- **Hujumuisha** uhuishaji laini wa mwonekano wa ujumbe bila kuvuruga
+- **Hutoa** tofauti ya mwonekano kati ya ujumbe wa mtumiaji, majibu ya AI, na hali za hitilafu
+- **Hufanya kazi na** muundo unaojirekebisha kwenye vifaa vya mezani na simu
+- **Huzingatia** ufikivu kupitia mapendeleo ya kupunguza mwendo na uwiano sahihi wa utofautishaji
+- **Hutoa** usaidizi wa hali nyeusi kulingana na mapendeleo ya mfumo wa mtumiaji
 
-### Kusanidi URL ya Seva Yako ya Backend
+### Kusanidi URL ya Backend Yako
 
-Hatua ya mwisho ni kusasisha `BASE_URL` katika JavaScript yako ili ifuate seva yako ya backend:
+Ikiwa unafuata mwongozo unaotegemea madarasa, weka anwani ya backend katika kijenzi:
 
 ```javascript
-// Kwa maendeleo ya ndani
 this.BASE_URL = "http://localhost:5000";
-
-// Kwa GitHub Codespaces (badilisha na URL yako halisi)
-this.BASE_URL = "https://your-codespace-name-5000.app.github.dev";
 ```
 
-**Kujua URL ya backend yako:**
-- **Maendeleo ya eneo la karibu**: Tumia `http://localhost:5000` ikiwa unafanya kazi mbili, frontend na backend, eneo hilo moja
-- **Codespaces**: Tafuta URL ya backend kwenye kichupo cha Ports baada ya kufungua mlangoni 5000 kwa umma
-- **Uzalishaji**: Badilisha na kikoa chako halisi unapopeleka huduma kwenye mtoa huduma
+**Kubainisha URL ya backend yako:**
+- **Uundaji wa ndani**: Tumia `http://localhost:5000` ikiwa unaendesha frontend na backend zote ndani ya kifaa chako
+- **Codespaces**: Usambazaji wa faragha wa port hapo juu hutumia anwani ileile. [Frontend iliyotolewa](../../../9-chat-project/solution/frontend/app.js) hutumia `const BASE_URL` badala ya sifa ya darasa; thamani yake chaguomsingi tayari inalingana.
+- **Uzalishaji**: Badilisha na kikoa chako halisi unapoweka kwenye huduma ya kupangisha
 
-> 💡 **Kidokezo cha Mtihani**: Unaweza kujaribu backend yako moja kwa moja kwa kutembelea URL ya mzizi katika kivinjari chako. Unapaswa kuona ujumbe wa karibu kutoka kwa seva yako ya FastAPI.
+> 💡 **Kidokezo cha Kujaribu**: Unaweza kujaribu backend yako moja kwa moja kwa kutembelea URL ya msingi kwenye kivinjari chako. Unapaswa kuona ujumbe wa makaribisho kutoka kwa seva yako ya FastAPI.
 
 
 
-## Upimaji na Uwekaji Mtandaoni
+## Kujaribu na Kuweka Mtandaoni
 
-Sasa baada ya kuwa na vipengele vya frontendi na backend vimejengwa, tukajaribu kama yote yanafanya kazi pamoja na kuchunguza chaguzi za kuweka mtandaoni ili kushiriki msaidizi wako wa mazungumzo na wengine.
+Kwa kuwa sasa umejenga vipengele vya frontend na backend, tujaribu kama vyote vinafanya kazi pamoja na kuchunguza chaguo za kuviweka mtandaoni ili kushiriki msaidizi wako wa mazungumzo na wengine.
 
-### Mtiririko wa Kujaribu Kwenye Eneo la Mitaa
+### Mchakato wa Kujaribu Ndani ya Kifaa
 
-Fuatilia hatua hizi kujaribu programu yako kamili:
+Fuata hatua hizi kujaribu programu yako kamili:
 
 ```mermaid
 graph TD
-    A[Anzisha Mtoaji wa Backend] --> B[Rekebisha Vigezo vya Mazingira]
-    B --> C[Jaribu Vipindi vya API]
-    C --> D[Fungua Frontend kwenye Kivinjari]
-    D --> E[Jaribu Uwezo wa Mazungumzo]
-    E --> F[Rekebisha Tatizo Lolote]
+    A[Start Backend Server] --> B[Configure Environment Variables]
+    B --> C[Test API Endpoints]
+    C --> D[Open Frontend in Browser]
+    D --> E[Test Chat Functionality]
+    E --> F[Debug Any Issues]
 ```
-**Mchakato wa hatua kwa hatua wa majaribio:**
+
+**Mchakato wa kujaribu hatua kwa hatua:**
 
 1. **Anzisha seva yako ya backend**:
    ```bash
-   cd backend
-   source venv/bin/activate  # au venv\Scripts\activate kwenye Windows
+   cd 9-chat-project/solution/backend/python
+   source venv/bin/activate  # or venv\Scripts\activate on Windows
    python api.py
    ```
 
-2. **Thibitisha API ina kazi**:
-   - Fungua `http://localhost:5000` katika kivinjari chako
-   - Unapaswa kuona ujumbe wa karibu kutoka kwa seva yako ya FastAPI
+2. **Thibitisha kwamba API inafanya kazi**:
+   - Fungua `http://localhost:5000` kwenye kivinjari chako
+   - Unapaswa kuona ujumbe wa makaribisho kutoka kwa seva yako ya FastAPI
 
 3. **Fungua frontend yako**:
-   - Nenda kwenye saraka ya frontend
-   - Fungua `index.html` katika kivinjari chako
-   - Au tumia ugani wa Live Server wa VS Code kwa uzoefu bora wa maendeleo
+   - Nenda kwenye saraka yako ya frontend
+   - Fungua `index.html` kwenye kivinjari chako
+   - Au tumia kiendelezi cha Live Server cha VS Code kwa uzoefu bora wa uundaji
 
-4. **Jaribu kazi ya mazungumzo**:
-   - Andika ujumbe katika sehemu ya ingizo
-   - Bonyeza "Send" au bonyeza Enter
-   - Thibitisha AI inajibu ipasavyo
-   - Angalia console ya kivinjari kwa makosa ya JavaScript
+4. **Jaribu utendaji wa mazungumzo**:
+   - Andika ujumbe kwenye sehemu ya ingizo
+   - Bofya "Send" au bonyeza Enter
+   - Thibitisha kwamba AI inajibu ipasavyo
+   - Angalia koni ya kivinjari ili kuona kama kuna hitilafu zozote za JavaScript
 
-### Kutatua Masuala ya Kawaida
+### Kutatua Matatizo ya Kawaida
 
 | Tatizo | Dalili | Suluhisho |
 |---------|----------|----------|
-| **Hitilafu ya CORS** | Frontend haiwezi kufikia backend | Hakikisha FastAPI CORSMiddleware imeandaliwa vizuri |
-| **Hitilafu ya API Key** | Misingi ya 401 Unauthorized | Angalia toleo lako la mazingira `GITHUB_TOKEN` |
-| **Muunganisho Umezuiwa** | Makosa ya mtandao frontend | Hakikisha URL ya backend ni sahihi na seva ya Flask inaendesha |
-| **Hakuna Jibu la AI** | Majibu tupu au ya makosa | Angalia kumbukumbu za backend kwa makosa ya API au hitilafu za uthibitisho |
+| **Hitilafu ya CORS** | Frontend haiwezi kufikia backend | Hakikisha FastAPI CORSMiddleware imesanidiwa ipasavyo |
+| **Hitilafu ya API Key** | Majibu ya 401 Unauthorized | Angalia kigezo chako cha mazingira cha `LLM_API_KEY` |
+| **Muunganisho Umekataliwa** | Hitilafu za mtandao kwenye frontend | Thibitisha URL ya backend na kwamba seva ya FastAPI inaendeshwa |
+| **Hakuna Jibu la AI** | Majibu matupu au yenye hitilafu | Angalia kumbukumbu za backend ili kuona matatizo ya kiwango cha matumizi ya API au uthibitishaji |
 
-**Hatua za kawaida za uchunguzi wa hitilafu:**
-- **Angalia** Console ya Zana za Developer wa kivinjari kwa makosa ya JavaScript
-- **Thibitisha** kichupo cha Mtandao kinaonyesha maombi na majibu ya API kwa mafanikio
-- **Kagua** matokeo ya kiolesura cha backend kwa makosa ya Python au matatizo ya API
-- **Hakiki** mipangilio ya mazingira imeload kwa usahihi na inapatikana
+**Hatua za kawaida za utatuzi:**
+- **Angalia** koni ya Zana za Wasanidi Programu ya kivinjari ili kuona hitilafu za JavaScript
+- **Thibitisha** kwamba kichupo cha Network kinaonyesha maombi na majibu ya API yaliyofaulu
+- **Kagua** matokeo ya terminal ya backend ili kuona hitilafu za Python au matatizo ya API
+- **Thibitisha** kwamba vigezo vya mazingira vimepakiwa na vinaweza kufikiwa ipasavyo
 
-## 📈 Muda wako wa Mwalimu wa Mageuzi wa AI
+## 📈 Ratiba ya Ubobezi Wako katika Uundaji wa Programu za AI
 
 ```mermaid
 timeline
-    title Safari Kamili ya Maendeleo ya Programu ya AI
+    title Complete AI Application Development Journey
     
-    section Misingi ya AI
-        Kuelewa AI Inayotengeneza
-            : Fahamu dhana za utambuzi wa mifumo
-            : Shuhudia udhibiti wa vigezo vya AI
-            : Jifunze mbinu za uhandisi wa maelekezo
+    section AI Foundations
+        Understanding Generative AI
+            : Grasp pattern recognition concepts
+            : Master AI parameter control
+            : Learn prompt engineering techniques
         
-        Muunganisho wa Modeli za GitHub
-            : Naviga majukwaa ya huduma za AI
-            : Shimika usalama wa uthibitishaji
-            : Boreshaji vigezo vya modeli
+        AI Provider Integration
+            : Navigate AI service platforms
+            : Handle authentication securely
+            : Optimize model parameters
     
-    section Maendeleo ya Backend
-        Miundo ya API ya Python
-            : Tengeneza programu za FastAPI
-            : Tekeleza kazi zisizo za kawaida (async)
-            : Unda njia salama za kuingia
+    section Backend Development
+        Python API Architecture
+            : Build FastAPI applications
+            : Implement async operations
+            : Create secure endpoints
         
-        Muunganisho wa Huduma za AI
-            : Unganishaji na API za AI kutoka nje
-            : Shimika ukomo wa kiasi cha maombi
-            : Tekeleza mipaka ya makosa
+        AI Service Integration
+            : Connect to external AI APIs
+            : Handle rate limiting
+            : Implement error boundaries
     
-    section Utaalamu wa Frontend
-        Mifumo ya Kisasa ya JavaScript
-            : Shuhudia usanifu wa darasa la ES6
-            : Tekeleza mtiririko wa async/await
-            : Tengeneza interfaces zinazojibadilisha
+    section Frontend Mastery
+        Modern JavaScript Patterns
+            : Master ES6 class architecture
+            : Implement async/await flows
+            : Build responsive interfaces
         
-        Uzoefu wa Mtumiaji wa Wakati Halisi
-            : Tengeneza interfaces za mazungumzo zilizo hai
-            : Shimika hali za upakiaji
-            : Boreshaji mwingiliano wa mtumiaji
+        Real-time User Experience
+            : Create dynamic chat interfaces
+            : Handle loading states
+            : Optimize user interactions
     
-    section Utayari wa Uzalishaji
-        Usalama & Utendaji
-            : Tekeleza usimamizi salama wa vibali
-            : Zuia udhaifu wa XSS
-            : Boreshaji utendaji wa API
+    section Production Readiness
+        Security & Performance
+            : Implement secure token management
+            : Prevent XSS vulnerabilities
+            : Optimize API performance
         
-        Utekelezaji wa Kitaalamu
-            : Tengeneza usanifu unaoweza kupanuka
-            : Unda msimbo unaotunzwa kwa urahisi
-            : Andika mchakato wa maendeleo
+        Professional Deployment
+            : Build scalable architectures
+            : Create maintainable code
+            : Document development processes
 ```
-**🎓 Hatua ya Kuisha Masomo**: Umefanikiwa kujenga programu kamili yenye nguvu za AI ukitumia teknolojia na mitindo ya mibuni inayotumia programu za msaidizi wa AI wa kisasa. Ujuzi huu unaonyesha mseto wa maendeleo ya wavuti wa jadi na ushirikiano wa AI wa kisasa.
 
-**🔄 Uwezo wa Kiwango Kifuatacho**:
-- Tayari kuchunguza mifumo ya AI yenye maendeleo (LangChain, LangGraph)
-- Imekomeshwa kujenga programu za AI zenye aina nyingi (maandishi, picha, sauti)
-- Imetayarishwa kutekeleza hifadhidata za vekta na mifumo ya upokezaji
-- Msingi umewekwa kwa kujifunza mashine na marekebisho ya mfano wa AI
+**🎓 Hatua ya Kuhitimu**: Umefanikiwa kujenga programu kamili inayoendeshwa na AI ukitumia teknolojia na mifumo ileile ya usanifu inayowezesha wasaidizi wa kisasa wa AI. Ujuzi huu unawakilisha muunganiko wa uundaji wa kawaida wa wavuti na ujumuishaji wa kisasa wa AI.
 
-## Changamoto ya Wakalimu wa GitHub Copilot 🚀
+**🔄 Uwezo wa Kiwango Kinachofuata**:
+- Uko tayari kuchunguza mifumo ya hali ya juu ya AI (LangChain, LangGraph)
+- Umejiandaa kujenga programu za AI zinazotumia aina nyingi za data (maandishi, picha, sauti)
+- Una uwezo wa kutekeleza hifadhidata za vekta na mifumo ya urejeshaji
+- Una msingi wa kujifunza kwa mashine na urekebishaji mahususi wa modeli za AI
 
-Tumia hali ya Wakili kumaliza changamoto ifuatayo:
+## Changamoto ya Wakala wa GitHub Copilot 🚀
 
-**Maelezo:** Boresha msaidizi wa mazungumzo kwa kuongeza historia ya mazungumzo na uhifadhi wa ujumbe. Changamoto hii itakusaidia kuelewa jinsi ya kusimamia hali katika programu za mazungumzo na kutekeleza uhifadhi wa data kwa uzoefu bora wa mtumiaji.
+Tumia hali ya Agent kukamilisha changamoto ifuatayo:
 
-**Mhimili:** Badilisha programu ya mazungumzo ili kujumuisha historia ya mazungumzo inayodumu kati ya vikao. Ongeza kazi ya kuhifadhi ujumbe wa mazungumzo kwenye hifadhi ya ndani, onesha historia ya mazungumzo wakati ukurasa unapopakia, na jumuisha kitufe cha "Futa Historia". Pia tekeleza viashiria vya uandikaji na nyakati za ujumbe kufanya uzoefu wa mazungumzo kuwa halisi zaidi.
+**Maelezo:** Boresha msaidizi wa mazungumzo kwa kuongeza historia ya mazungumzo na uhifadhi wa ujumbe. Changamoto hii itakusaidia kuelewa jinsi ya kudhibiti hali katika programu za mazungumzo na kutekeleza uhifadhi wa data kwa ajili ya kuboresha uzoefu wa mtumiaji.
 
-Jifunze zaidi kuhusu [hali ya wakili](https://code.visualstudio.com/blogs/2025/02/24/introducing-copilot-agent-mode) hapa.
+**Maelekezo:** Rekebisha programu ya mazungumzo ili ijumuisha historia ya mazungumzo inayohifadhiwa kati ya vipindi. Ongeza utendaji wa kuhifadhi ujumbe wa mazungumzo kwenye hifadhi ya ndani, kuonyesha historia ya mazungumzo ukurasa unapopakiwa, na kujumuisha kitufe cha "Futa Historia". Pia tekeleza viashirio vya kuandika na mihuri ya muda ya ujumbe ili kufanya uzoefu wa mazungumzo uonekane wa uhalisia zaidi.
 
-## Kazi: Tengeneza Msaidizi Wako wa AI Binafsi
+Pata maelezo zaidi kuhusu [hali ya wakala](https://code.visualstudio.com/blogs/2025/02/24/introducing-copilot-agent-mode) hapa.
 
-Sasa utaunda utekelezaji wako wa msaidizi wa AI binafsi. Badala ya kunakili msimbo wa mafunzo tu, hii ni fursa ya kutumia dhana huku unajenga kitu kinachokamilisha maslahi na matumizi yako binafsi.
+## Kazi: Jenga Msaidizi Wako Binafsi wa AI
 
-### Sharti za Mradi
+Sasa utaunda utekelezaji wako mwenyewe wa msaidizi wa AI. Badala ya kunakili tu msimbo wa mafunzo, hii ni fursa ya kutumia dhana ulizojifunza huku ukijenga kitu kinachoakisi mambo yanayokuvutia na matumizi yako.
 
-Tuweke mradi wako ukiwa na muundo safi, uliopangwa:
+### Mahitaji ya Mradi
+
+Tuanze kwa kusanidi mradi wako kwa muundo safi na uliopangwa:
 
 ```text
 my-ai-assistant/
@@ -2135,69 +2095,69 @@ my-ai-assistant/
 └── README.md           # Tell the world about your creation
 ```
 
-### Kazi Muhimu za Utekelezaji
+### Kazi Kuu za Utekelezaji
 
-**Maendeleo ya Backend:**
-- **Chukua** msimbo wetu wa FastAPI na uufanye wake
-- **Tengeneza** tabia ya kipekee ya AI – labda msaidizi wa upishi, mshirika wa uandishi wa ubunifu, au rafiki wa kusomea?
-- **Ongeza** udhibiti madhubuti wa makosa ili programu yako isivunjike wakati mambo yanaposhindikana
-- **Andika** nyaraka wazi kwa yeyote anayetaka kuelewa jinsi API yako inavyofanya kazi
+**Uundaji wa Backend:**
+- **Chukua** msimbo wetu wa FastAPI na uufanye uwe wako
+- **Unda** haiba ya kipekee ya AI – labda msaidizi wa kupika mwenye msaada, mshirika wa ubunifu wa uandishi, au rafiki wa kusoma?
+- **Ongeza** ushughulikiaji thabiti wa hitilafu ili programu yako isiharibike mambo yanapokwenda vibaya
+- **Andika** nyaraka zilizo wazi kwa yeyote anayetaka kuelewa jinsi API yako inavyofanya kazi
 
-**Maendeleo ya Frontend:**
-- **Jenga** kiolesura cha mazungumzo kinachoonekana kuwa rahisi na kinachokaribisha
-- **Andika** JavaScript safi, ya kisasa ambayo utajivunia kuonyesha kwa watengenezaji wengine
-- **Buni** mitindo ya desturi inayowakilisha tabia ya AI yako – mchangamfu na yenye rangi? Safi na ya chini kabisa? Yako kabisa!
+**Uundaji wa Frontend:**
+- **Jenga** kiolesura cha mazungumzo kinachoeleweka na kumkaribisha mtumiaji
+- **Andika** JavaScript safi na ya kisasa ambayo ungejivunia kuwaonyesha wasanidi programu wengine
+- **Buni** mitindo maalum inayoakisi haiba ya AI yako – ya kufurahisha na yenye rangi? Safi na rahisi? Uamuzi ni wako kabisa!
 - **Hakikisha** inafanya kazi vizuri kwenye simu na kompyuta
 
-**Sharti za Uboreshaji Binafsi:**
-- **Chagua** jina na tabia ya kipekee kwa msaidizi wako wa AI – labda kitu kinachowakilisha maslahi yako au matatizo unayotaka kutatua
-- **Boresha** muundo wa kuona ili uendane na hali ya msaidizi wako
-- **Andika** ujumbe wa ukaribisho mzuri unaowafanya watu watake kuanza kuzungumza
-- **Jaribu** msaidizi wako na aina mbalimbali za maswali kuona jinsi anavyojibu
+**Mahitaji ya Kubinafsisha:**
+- **Chagua** jina na haiba ya kipekee kwa msaidizi wako wa AI – labda kitu kinachoakisi mambo yanayokuvutia au matatizo unayotaka kutatua
+- **Geuza kukufaa** muundo wa mwonekano ili ulingane na mtindo wa msaidizi wako
+- **Andika** ujumbe wa makaribisho unaovutia unaowafanya watu watake kuanza kuzungumza
+- **Jaribu** msaidizi wako kwa aina mbalimbali za maswali ili kuona jinsi anavyojibu
 
-### Mapendekezo ya Uboreshaji (Hiari)
+### Mawazo ya Maboresho (Si Lazima)
 
-Unataka kupeleka mradi wako hatua inayofuata? Hapa kuna mawazo ya kufurahia:
+Unataka kuupeleka mradi wako kwenye kiwango kinachofuata? Haya hapa mawazo ya kufurahisha ya kuchunguza:
 
-| Kipengele | Maelezo | Ujuzi Utayafanyia Mazoezi |
+| Kipengele | Maelezo | Ujuzi Utakaoufanyia Mazoezi |
 |---------|-------------|------------------------|
-| **Historia ya Ujumbe** | Kukumbuka mazungumzo hata baada ya ukurasa kusasishwa | Kufanya kazi na localStorage, kushughulikia JSON |
-| **Viashiria vya Kuandika** | Onyesha "AI anaandika..." wakati wa kusubiri majibu | Mienendo ya CSS, programu asynchronous |
-| **Nyakati za Ujumbe** | Onyesha lini kila ujumbe umetumwa | Muundo wa tarehe/nyakati, ubunifu wa uzoefu wa mtumiaji |
-| **Kukabidhi Mazungumzo** | Ruhusu watumiaji kupakua mazungumzo yao | Udhibiti faili, usafirishaji wa data |
-| **Kubadilisha Mandhari** | Badilisha kati ya hali nyepesi/giza | Mali za CSS, mapendeleo ya mtumiaji |
-| **Ingizo la Sauti** | Ongeza utendakazi wa hotuba hadi maandishi | API za wavuti, upatikanaji |
+| **Historia ya Ujumbe** | Kumbuka mazungumzo hata baada ya ukurasa kuonyeshwa upya | Kufanya kazi na localStorage, kushughulikia JSON |
+| **Viashirio vya Kuandika** | Onyesha "AI inaandika..." unaposubiri majibu | Uhuishaji wa CSS, upangaji programu usiolandanishwa |
+| **Mihuri ya Muda ya Ujumbe** | Onyesha wakati kila ujumbe ulipotumwa | Uumbizaji wa tarehe na saa, muundo wa UX |
+| **Hamisha Mazungumzo** | Waruhusu watumiaji wapakue mazungumzo yao | Ushughulikiaji wa faili, uhamishaji wa data |
+| **Kubadilisha Mandhari** | Kubadilisha kati ya hali nyeupe na nyeusi | Vigezo vya CSS, mapendeleo ya mtumiaji |
+| **Ingizo la Sauti** | Ongeza utendaji wa kubadilisha matamshi kuwa maandishi | API za Wavuti, ufikivu |
 
 ### Upimaji na Nyaraka
 
-**Uhakiki wa Ubora:**
-- **Jaribu** programu yako kwa aina tofauti za ingizo na hali maalum
-- **Thibitisha** muundo unaojibu unafanya kazi kwenye saizi mbalimbali za skrini
-- **Angalia** upatikanaji kwa urambazaji wa kibodi na wasomaji wa skrini
-- **Thibitisha** HTML na CSS kwa kufuata viwango
+**Uhakikisho wa Ubora:**
+- **Pima** programu yako kwa aina mbalimbali za ingizo na hali za kipekee
+- **Thibitisha** kuwa muundo unaobadilika unafanya kazi kwenye ukubwa tofauti wa skrini
+- **Kagua** ufikivu kwa kutumia uelekezaji wa kibodi na visoma skrini
+- **Thibitisha** kuwa HTML na CSS zinatii viwango
 
-**Sharti za Nyaraka:**
-- **Andika** README.md inayoelezea mradi wako na jinsi ya kuutumia
-- **Jumuisha** picha za skrini za kiolesura chako cha mazungumzo kinavyofanya kazi
-- **Andika** vipengele vyovyote maalum au ubinafsishaji ulioufanya
-- **Toa** maelezo wazi ya usanidi kwa watengenezaji wengine
+**Mahitaji ya Nyaraka:**
+- **Andika** README.md inayoeleza mradi wako na jinsi ya kuuendesha
+- **Jumuisha** picha za skrini za kiolesura chako cha mazungumzo kikiwa kinatumika
+- **Andika** nyaraka kuhusu vipengele vyovyote vya kipekee au marekebisho uliyoongeza
+- **Toa** maagizo wazi ya usanidi kwa watengenezaji wengine
 
 ### Miongozo ya Kuwasilisha
 
-**Vifurushi vya Mradi:**
-1. Folda kamili ya mradi yenye msimbo wote chanzo
-2. README.md yenye maelezo ya mradi na maelekezo ya usanidi
-3. Picha za skrini zinaonyesha msaidizi wako wa mazungumzo akifanya kazi
-4. Tafakari fupi juu ya kile ulichojifunza na changamoto ulizokutana nazo
+**Vitu vya Kuwasilisha vya Mradi:**
+1. Folda kamili ya mradi yenye msimbo wote wa chanzo
+2. README.md yenye maelezo ya mradi na maagizo ya usanidi
+3. Picha za skrini zinazoonyesha msaidizi wako wa mazungumzo akifanya kazi
+4. Tafakari fupi kuhusu ulichojifunza na changamoto ulizokumbana nazo
 
 **Vigezo vya Tathmini:**
-- **Ufanisi**: Je, msaidizi wa mazungumzo anafanya kazi kama inavyotarajiwa?
-- **Ubora wa Msimbo**: Je, msimbo umepangwa vizuri, umeandikwa maelezo, na unaendeshwa kwa urahisi?
-- **Muundo**: Je, kiolesura kina mvuto wa kuona na kinavutia mtumiaji?
-- **Ubunifu**: Utekelezaji wako ni wa kipekee kiasi gani na umebinafsishwa vipi?
-- **Nyaraka**: Je, maagizo ya usanidi ni wazi na kamili?
+- **Utendaji**: Je, msaidizi wa mazungumzo hufanya kazi inavyotarajiwa?
+- **Ubora wa Msimbo**: Je, msimbo umepangwa vizuri, una maelezo na ni rahisi kuudumisha?
+- **Muundo**: Je, kiolesura kinavutia kwa mwonekano na ni rahisi kutumia?
+- **Ubunifu**: Utekelezaji wako ni wa kipekee na umebinafsishwa kwa kiwango gani?
+- **Nyaraka**: Je, maagizo ya usanidi yako wazi na kamili?
 
-> 💡 **Kidokezo cha Mafanikio**: Anza na mahitaji ya msingi kwanza, kisha ongeza uboreshaji baada ya kila kitu kuwa kinavyofanya kazi. Lenga kuunda uzoefu mzuri kabla ya kuongeza vipengele vya hali ya juu.
+> 💡 **Kidokezo cha Mafanikio**: Anza na mahitaji ya msingi kwanza, kisha ongeza maboresho baada ya kila kitu kufanya kazi. Lenga kuunda matumizi bora ya msingi kabla ya kuongeza vipengele vya kina.
 
 ## Suluhisho
 
@@ -2205,11 +2165,11 @@ Unataka kupeleka mradi wako hatua inayofuata? Hapa kuna mawazo ya kufurahia:
 
 ## Changamoto za Ziada
 
-Tayari kuchukua msaidizi wako wa AI hatua inayofuata? Jaribu changamoto hizi za hali ya juu zitakazoroga uelewa wako wa ushirikiano wa AI na maendeleo ya wavuti.
+Uko tayari kupeleka msaidizi wako wa AI katika kiwango kingine? Jaribu changamoto hizi za kina zitakazokuza uelewa wako wa ujumuishaji wa AI na ukuzaji wa wavuti.
 
-### Uboreshaji wa Tabia
+### Kubinafsisha Haiba
 
-Uchawi halisi hutokea unapoleta tabia ya kipekee kwa msaidizi wako wa AI. Jaribu maagizo tofauti ya mfumo kuunda wasaidizi maalum:
+Uchawi wa kweli hutokea unapompa msaidizi wako wa AI haiba ya kipekee. Jaribu maagizo tofauti ya mfumo ili kuunda wasaidizi maalum:
 
 **Mfano wa Msaidizi wa Kitaalamu:**
 ```python
@@ -2226,67 +2186,67 @@ call_llm(message, "You are an enthusiastic creative writing coach. Help users de
 call_llm(message, "You are a patient senior developer who explains complex programming concepts using simple analogies and practical examples.")
 ```
 
-### Uboreshaji wa Frontend
+### Maboresho ya Sehemu ya Mbele
 
-Badilisha kiolesura chako cha mazungumzo kwa maboresho haya ya kuona na utendaji:
+Badilisha kiolesura chako cha mazungumzo kwa maboresho haya ya mwonekano na utendaji:
 
-**Sifa za CSS za Juu:**
-- **Tekeleza** mienendo laini na mabadiliko ya ujumbe
-- **Ongeza** muundo wa bubbule maalum za mazungumzo kwa kutumia umbo la CSS na miale ya rangi
-- **Tengeneza** mienendo ya kiashiria cha kuandika wakati AI anafanya "kufikiria"
-- **Buni** hisia za emoji au mfumo wa tathmini ya ujumbe
+**Vipengele vya Juu vya CSS:**
+- **Tekeleza** uhuishaji na mabadiliko laini ya ujumbe
+- **Ongeza** miundo maalum ya viputo vya mazungumzo kwa maumbo na mabadiliko ya rangi ya CSS
+- **Unda** uhuishaji wa kiashiria cha kuandika unaoonekana AI inapokuwa "inafikiria"
+- **Buni** miitikio ya emoji au mfumo wa kukadiria ujumbe
 
-**Uboreshaji wa JavaScript:**
-- **Ongeza** njia za mkato wa kibodi (Ctrl+Enter kutuma, Escape kufuta ingizo)
-- **Tekeleza** utambuzi na uchujaji wa ujumbe
-- **Tengeneza** kipengele cha kusafirisha mazungumzo (kupakua kama maandishi au JSON)
-- **Ongeza** uhifadhi kiotomatiki kwenye localStorage kuepuka kupoteza ujumbe
+**Maboresho ya JavaScript:**
+- **Ongeza** mikato ya kibodi (Ctrl+Enter kutuma, Escape kufuta ingizo)
+- **Tekeleza** kipengele cha kutafuta na kuchuja ujumbe
+- **Unda** kipengele cha kuhamisha mazungumzo (pakua kama maandishi au JSON)
+- **Ongeza** uhifadhi wa kiotomatiki kwenye localStorage ili kuzuia upotevu wa ujumbe
 
-### Ushirikiano wa AI wa Juu
+### Ujumuishaji wa Kina wa AI
 
-**Tabia Nyingi za AI:**
-- **Tengeneza** menyu ya kunyang’anywa kuchagua kati ya tabia tofauti za AI
-- **Hifadhi** tabia inayopendelewa ya mtumiaji katika localStorage
-- **Tekeleza** kubadilisha muktadha unaoendeleza mtiririko wa mazungumzo
+**Haiba Nyingi za AI:**
+- **Unda** menyu kunjuzi ya kubadilisha kati ya haiba tofauti za AI
+- **Hifadhi** haiba anayopendelea mtumiaji kwenye localStorage
+- **Tekeleza** ubadilishaji wa muktadha unaodumisha mwendelezo wa mazungumzo
 
-**Vipengele Mahiri vya Jibu:**
-- **Ongeza** ufahamu wa muktadha wa mazungumzo (AI anakumbuka ujumbe uliopita)
-- **Tekeleza** mapendekezo mahiri kulingana na mada ya mazungumzo  
-- **Unda** vitufe vya majibu ya haraka kwa maswali ya kawaida  
+**Vipengele vya Majibu Mahiri:**
+- **Ongeza** utambuzi wa muktadha wa mazungumzo (AI hukumbuka ujumbe uliotangulia)
+- **Tekeleza** mapendekezo mahiri kulingana na mada ya mazungumzo
+- **Unda** vitufe vya majibu ya haraka kwa maswali ya kawaida
 
-> 🎯 **Lengo la Kujifunza**: Changamoto hizi za ziada zinakusaidia kuelewa mifumo ya maendeleo ya wavuti yenye maendeleo ya hali ya juu na mbinu za uunganishaji wa AI zinazotumiwa katika programu za uzalishaji.  
+> 🎯 **Lengo la Kujifunza**: Changamoto hizi za ziada zinakusaidia kuelewa mifumo ya kina ya ukuzaji wa wavuti na mbinu za ujumuishaji wa AI zinazotumika katika programu za uzalishaji.
 
-## Muhtasari na Hatua Zitakazofuata  
+## Muhtasari na Hatua Zinazofuata
 
-Hongera! Umefanikiwa kujenga msaidizi wa mazungumzo unaotumia AI kutoka mwanzo. Mradi huu umekupa uzoefu wa vitendo na teknolojia za kisasa za maendeleo ya wavuti na uunganishaji wa AI – ujuzi unaozidi kuwa muhimu katika mazingira ya teknolojia ya sasa.  
+Hongera! Umefanikiwa kujenga msaidizi kamili wa mazungumzo unaotumia AI kuanzia mwanzo. Mradi huu umekupa uzoefu wa vitendo wa kutumia teknolojia za kisasa za ukuzaji wa wavuti na ujumuishaji wa AI – ujuzi unaozidi kuwa na thamani katika ulimwengu wa teknolojia wa leo.
 
-### Uliyofanikiwa Kutanua  
+### Uliyofanikiwa Kutimiza
 
-Katika somo hili, umejifunza teknolojia na dhana kuu kadhaa:  
+Katika somo hili, umejifunza teknolojia na dhana kadhaa muhimu:
 
-**Maendeleo ya Backend:**  
-- **Umeunganishwa** na GitHub Models API kwa ajili ya utendaji wa AI  
-- **Umejenga** API ya RESTful kwa kutumia Flask na usimamizi sahihi wa makosa  
-- **Umetekeleza** uthibitishaji salama kwa kutumia mabadiliko ya mazingira  
-- **Umeweka** CORS kwa maombi ya kuvuka-meneo kati ya frontend na backend  
+**Utengenezaji wa Sehemu ya Nyuma:**
+- **Uliunganisha** na mtoa huduma wa modeli ya AI (Microsoft Foundry au Ollama) kwa ajili ya utendaji wa AI
+- **Ulijenga** API ya RESTful kwa kutumia FastAPI yenye ushughulikiaji sahihi wa makosa
+- **Utekeleze** uthibitishaji salama kwa kutumia vigezo vya mazingira
+- **Ulisanidi** CORS kwa maombi ya asili mbalimbali kati ya sehemu ya mbele na sehemu ya nyuma
 
-**Maendeleo ya Frontend:**  
-- **Umeunda** kiolesura cha mazungumzo kinachobadili ukubwa kwa kutumia HTML semantiki  
-- **Umetumia** JavaScript za kisasa na async/await pamoja na usanifu wa darasa  
-- **Umetengeneza** kiolesura cha kuvutia kwa kutumia CSS Grid, Flexbox, na michoro ya michoro  
-- **Umeongeza** vipengele vya upatikanaji na kanuni za muundo unaobadilika saizi  
+**Utengenezaji wa Sehemu ya Mbele:**
+- **Uliunda** kiolesura cha mazungumzo kinachobadilika kwa kutumia HTML ya kisemantiki
+- **Utekeleze** JavaScript ya kisasa yenye async/await na usanifu unaotegemea madarasa
+- **Ulibuni** kiolesura cha mtumiaji kinachovutia kwa kutumia CSS Grid, Flexbox na uhuishaji
+- **Uliongeza** vipengele vya ufikivu na kanuni za muundo unaobadilika
 
-**Uunganishaji wa Full-Stack:**  
-- **Umeunganisha** frontend na backend kupitia simu za API za HTTP  
-- **Umesimamia** mwingiliano wa wakati halisi wa mtumiaji na mtiririko wa data usio na usawa  
-- **Umetekeleza** usimamizi wa makosa na mrejesho kwa mtumiaji katika programu nzima  
-- **Umejaribu** mtiririko kamili wa programu kutoka kwa ingizo la mtumiaji hadi jibu la AI  
+**Ujumuishaji wa Mfumo Kamili:**
+- **Uliunganisha** sehemu ya mbele na sehemu ya nyuma kupitia miito ya HTTP API
+- **Ulishughulikia** mwingiliano wa watumiaji wa wakati halisi na mtiririko wa data usio sawia
+- **Utekeleze** ushughulikiaji wa makosa na mrejesho kwa mtumiaji katika programu nzima
+- **Ulijaribu** mtiririko kamili wa kazi wa programu, kuanzia ingizo la mtumiaji hadi jibu la AI
 
-### Matokeo Muhimu ya Kujifunza  
+### Matokeo Muhimu ya Kujifunza
 
 ```mermaid
 mindmap
-  root((Ujuzi wa AI Chat App))
+  root((AI Chat App Skills))
     API Integration
       Authentication
       Error Handling
@@ -2303,72 +2263,76 @@ mindmap
       Prompt Engineering
       Model Parameters
       Conversation Flow
-```  
-Mradi huu umekujulisha misingi ya kujenga programu zinazoendeshwa na AI, ambayo ni mustakabali wa maendeleo ya wavuti. Sasa unaelewa jinsi ya kuingiza uwezo wa AI katika programu za wavuti za jadi, kuunda uzoefu wa mtumiaji unaovutia unaoonekana kuwa mwenye akili na wa haraka.  
+```
 
-### Matumizi ya Kitaalamu  
+Mradi huu umekutambulisha kwa misingi ya kujenga programu zinazotumia AI, ambazo zinawakilisha mustakabali wa ukuzaji wa wavuti. Sasa unaelewa jinsi ya kuunganisha uwezo wa AI kwenye programu za kawaida za wavuti, na kuunda matumizi ya kuvutia kwa watumiaji yanayohisi kuwa na akili na yanayojibu kwa haraka.
 
-Ujuzi ulioupata katika somo hili unatumika moja kwa moja katika taaluma za kisasa za maendeleo ya programu:  
+### Matumizi ya Kitaalamu
 
-- **Maendeleo ya wavuti ya full-stack** kwa kutumia mifumo na API za kisasa  
-- **Uunganishaji wa AI** katika programu za wavuti na programu za simu  
-- **Ubunifu na maendeleo ya API** kwa usanifu wa microservices  
-- **Maendeleo ya kiolesura cha mtumiaji** kwa kuzingatia upatikanaji na muundo unaobadilika ukubwa  
-- **Mazoezi ya DevOps** ikijumuisha usanidi wa mazingira na utoaji   
+Ujuzi uliokuza katika somo hili unatumika moja kwa moja katika taaluma za kisasa za utengenezaji programu:
 
-### Kuendeleza Safari Yako ya Maendeleo ya AI  
+- **Utengenezaji wa wavuti wa mfumo kamili** kwa kutumia mifumo na API za kisasa
+- **Ujumuishaji wa AI** katika programu za wavuti na programu za simu
+- **Ubunifu na utengenezaji wa API** kwa usanifu wa huduma ndogo
+- **Utengenezaji wa kiolesura cha mtumiaji** unaolenga ufikivu na muundo unaobadilika
+- **Mbinu za DevOps** zinazojumuisha usanidi wa mazingira na upelekaji
 
-**Hatua Zinazo Fuata za Kujifunza:**  
-- **Chunguza** mifano na API za AI za hali ya juu zaidi (GPT-4, Claude, Gemini)  
-- **Jifunze** mbinu za uhandisi wa prompt kwa majibu bora ya AI  
-- **Soma** kuhusu ubunifu wa mazungumzo na kanuni za uzoefu wa mtumiaji wa chatbot  
-- **Chunguza** usalama wa AI, maadili, na mbinu za maendeleo ya AI kwa uwajibikaji  
-- **Jenga** programu tata zaidi zenye kumbukumbu za mazungumzo na ufahamu wa muktadha  
+### Kuendeleza Safari Yako ya Utengenezaji wa AI
 
-**Mawazo ya Miradi ya Juu:**  
-- Vyumba vya mazungumzo vya watumiaji wengi na udhibiti wa AI  
-- Chatbots za huduma kwa wateja zinazotumia AI  
-- Msaada wa kufundisha wa kielimu wenye mafunzo binafsi  
-- Washirika wa uandishi wa ubunifu wenye tabia mbalimbali za AI  
-- Msaidizi wa nyaraka za kiufundi kwa watengenezaji  
+**Hatua Zinazofuata za Kujifunza:**
+- **Chunguza** modeli na API za AI za kina zaidi (GPT-4, Claude, Gemini)
+- **Jifunze** mbinu za uhandisi wa vidokezo ili kupata majibu bora ya AI
+- **Jifunze** kanuni za usanifu wa mazungumzo na uzoefu wa mtumiaji wa roboti za mazungumzo
+- **Chunguza** usalama wa AI, maadili na mbinu za ukuzaji wa AI unaowajibika
+- **Jenga** programu changamano zaidi zenye kumbukumbu ya mazungumzo na utambuzi wa muktadha
 
-## Kuanzisha na GitHub Codespaces  
+**Mawazo ya Miradi ya Kina:**
+- Vyumba vya mazungumzo vya watumiaji wengi vyenye usimamizi wa AI
+- Roboti za mazungumzo za huduma kwa wateja zinazotumia AI
+- Wasaidizi wa kufundisha wenye mafunzo yaliyobinafsishwa
+- Washiriki wa uandishi wa ubunifu wenye haiba tofauti za AI
+- Wasaidizi wa nyaraka za kiufundi kwa watengenezaji
 
-Unataka kujaribu mradi huu katika mazingira ya maendeleo ya wingu? GitHub Codespaces inatoa usanidi kamili wa maendeleo katika kivinjari chako, bora kwa kujaribu programu za AI bila haja ya usanidi wa eneo lako la mashine.  
+## Kuanza na GitHub Codespaces
 
-### Kuweka Mazingira Yako ya Maendeleo  
+Ungependa kujaribu mradi huu katika mazingira ya ukuzaji wa wingu? GitHub Codespaces hutoa usanidi kamili wa ukuzaji ndani ya kivinjari chako, unaofaa kabisa kwa kujaribu programu za AI bila kuhitaji usanidi wa ndani.
 
-**Hatua 1: Unda Kutoka Kwenye Kiolezo**  
-- **Tembelea** hazina ya [Web Dev For Beginners repository](https://github.com/microsoft/Web-Dev-For-Beginners)  
-- **Bonyeza** "Use this template" juu kulia (hakikisha umeingia kwenye GitHub)  
+### Kusanidi Mazingira Yako ya Ukuzaji
 
-![Create from template interface showing the green "Use this template" button](../../../translated_images/sw/template.67ad477109d29a2b.webp)  
+**Hatua ya 1: Unda kutoka kwa Kiolezo**
+- **Nenda** kwenye [hazina ya Web Dev For Beginners](https://github.com/microsoft/Web-Dev-For-Beginners)
+- **Bofya** "Tumia kiolezo hiki" kwenye kona ya juu kulia (hakikisha umeingia kwenye GitHub)
 
-**Hatua 2: Anzisha Codespaces**  
-- **Fungua** hazina uliyounda hivi karibuni  
-- **Bonyeza** kitufe cha kijani "Code" na chagua "Codespaces"  
-- **Chagua** "Create codespace on main" kuanzisha mazingira yako ya maendeleo  
+![Kiolesura cha kuunda kutoka kwa kiolezo kinachoonyesha kitufe cha kijani cha "Tumia kiolezo hiki"](../../../translated_images/sw/template.67ad477109d29a2b.webp)
 
-![Create codespace interface with options for launching cloud development environment](../../../translated_images/sw/codespace.bcecbdf5d2747d3d.webp)  
+**Hatua ya 2: Anzisha Codespaces**
+- **Fungua** hazina uliyounda hivi karibuni
+- **Bofya** kitufe cha kijani cha "Msimbo" na uchague "Codespaces"
+- **Chagua** "Unda codespace kwenye main" ili kuanzisha mazingira yako ya ukuzaji
 
-**Hatua 3: Usanidi wa Mazingira**  
-Mara wakati Codespace yako ianzishwa, utakuwa na:  
-- **Zana zilizo wekwa tayari** Python, Node.js, na zana zote zinazohitajika za maendeleo  
-- **Kiolesura cha VS Code** na viendelezi vya maendeleo ya wavuti  
-- **Ufikiaji wa terminal** kwa kuendesha seva za backend na frontend  
-- **Kuweka mbele bandari** kwa ajili ya kujaribu programu zako  
+![Kiolesura cha kuunda codespace chenye chaguo za kuanzisha mazingira ya ukuzaji wa wingu](../../../translated_images/sw/codespace.bcecbdf5d2747d3d.webp)
 
-**Nini Codespaces hutolewa:**  
-- **Hutoa kuondoa matatizo ya usanidi wa mazingira ya eneo lako**  
-- **Hutoa mazingira thabiti ya maendeleo kwa vifaa mbalimbali**  
-- **Inajumuisha zana na viendelezi vilivyosanidiwa kwa maendeleo ya wavuti**  
-- **Inatoa uunganisho mzuri na GitHub kwa usimamizi wa matoleo na ushirikiano**  
+**Hatua ya 3: Usanidi wa Mazingira**
+Baada ya Codespace yako kupakia, utaweza kufikia:
+- **Python, Node.js na zana zote muhimu za ukuzaji** zikiwa zimesakinishwa mapema
+- **Kiolesura cha VS Code** chenye viendelezi vya ukuzaji wa wavuti
+- **Ufikiaji wa kituo cha amri** kwa kuendesha seva za sehemu ya nyuma na sehemu ya mbele
+- **Uelekezaji wa milango** kwa ajili ya kujaribu programu zako
 
-> 🚀 **Kipendekezo cha Mtaalamu**: Codespaces ni bora kwa kujifunza na kutunga mfano wa programu za AI kwa kuwa hutatua kabisa matatizo ya usanidi wa mazingira, ikikuruhusu kuzingatia kujenga na kujifunza badala ya kutatua changamoto za usanidi.
+**Hatua ya 4: Ongeza mipangilio ya mtoa huduma wako wa AI**
+Codespaces haikupi ufunguo wa AI. Ongeza `LLM_BASE_URL`, `LLM_API_KEY` na `LLM_MODEL` kama [siri za Codespaces](https://docs.github.com/en/codespaces/managing-your-codespaces/managing-secrets-for-your-codespaces) au uziweke kwenye faili ya `.env` ya sehemu ya nyuma. Ukitumia Ollama, lazima iendeshwe mahali pamoja na sehemu yako ya nyuma, kwa hivyo Microsoft Foundry kwa kawaida ni rahisi zaidi katika Codespace.
+
+**Codespaces hutoa:**
+- **Huondoa** matatizo ya usanidi na mipangilio ya mazingira ya ndani
+- **Hutoa** mazingira thabiti ya ukuzaji kwenye vifaa mbalimbali
+- **Hujumuisha** zana na viendelezi vilivyosaniwa awali kwa ajili ya ukuzaji wa wavuti
+- **Hutoa** muunganisho usio na mshono na GitHub kwa udhibiti wa matoleo na ushirikiano
+
+> 🚀 **Kidokezo cha Kitaalamu**: Codespaces inafaa kabisa kwa kujifunza na kutengeneza mifano ya programu za AI, kwa kuwa hushughulikia kiotomatiki usanidi changamano wa mazingira na kukuwezesha kuzingatia kujenga na kujifunza badala ya kutatua matatizo ya usanidi.
 
 ---
 
 <!-- CO-OP TRANSLATOR DISCLAIMER START -->
-**Kiasi cha Masuala**:  
-Nyaraka hii imetafsiriwa kwa kutumia huduma ya tafsiri ya AI [Co-op Translator](https://github.com/Azure/co-op-translator). Wakati tunajitahidi kwa usahihi, tafadhali fahamu kwamba tafsiri za moja kwa moja zinaweza kuwa na makosa au kutokukamilika. Nyaraka ya asili katika lugha yake ya asili inapaswa kuchukuliwa kama chanzo halali. Kwa taarifa muhimu, tafsiri ya kitaalamu ya binadamu inashauriwa. Hatutawajibika kwa mkanganyiko wowote au tafsiri potofu zitokanazo na matumizi ya tafsiri hii.
+**Kionyozo**:
+Hati hii imetafsiriwa kwa kutumia huduma ya tafsiri ya AI [Co-op Translator](https://github.com/Azure/co-op-translator). Ingawa tunajitahidi kupata usahihi, tafadhali fahamu kwamba tafsiri za kiotomatiki zinaweza kuwa na makosa au upungufu wa usahihi. Hati ya asili katika lugha yake halisi inapaswa kuchukuliwa kama chanzo cha mamlaka. Kwa taarifa muhimu, tafsiri ya kitaalamu inayofanywa na binadamu inapendekezwa. Hatutojibu kwa kuelewa vibaya au tafsiri potofu zinazotokea kutokana na matumizi ya tafsiri hii.
 <!-- CO-OP TRANSLATOR DISCLAIMER END -->

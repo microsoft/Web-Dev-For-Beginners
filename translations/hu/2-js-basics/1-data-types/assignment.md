@@ -1,38 +1,38 @@
 # Adattípusok gyakorlása: E-kereskedelmi bevásárlókosár
 
-## Utasítások
+## Útmutató
 
-Képzeld el, hogy egy modern e-kereskedelmi bevásárlókosár rendszert építesz. Ez a feladat segít megérteni, hogyan működnek együtt a különböző JavaScript adattípusok valódi alkalmazások létrehozásához.
+Képzeld el, hogy egy modern e-kereskedelmi bevásárlókosár-rendszert építesz. Ez a feladat segít megérteni, hogyan működnek együtt a különböző JavaScript-adattípusok valós alkalmazások létrehozásakor.
 
-### Feladatod
+### A feladatod
 
-Készíts egy átfogó elemzést arról, hogyan használnád a JavaScript adattípusokat egy bevásárlókosár alkalmazásban. Mind a hét primitív adattípus és az objektumok esetében:
+Készíts átfogó elemzést arról, hogyan használnád a JavaScript-adattípusokat egy bevásárlókosár-alkalmazásban. A hét primitív adattípus mindegyikéhez és az objektumokhoz:
 
 1. **Azonosítsd** az adattípust és annak célját
-2. **Magyarázd el**, miért ez az adattípus a legjobb választás bizonyos bevásárlókosár funkciókhoz
-3. **Adj** valósághű kódpéldákat, amelyek bemutatják az adattípus használatát
-4. **Írd le**, hogyan működik ez az adattípus a bevásárlókosár más részeivel
+2. **Magyarázd el**, miért ez az adattípus a legjobb választás a bevásárlókosár bizonyos funkcióihoz
+3. **Adj** valósághű kódpéldákat, amelyek bemutatják az adattípus működését
+4. **Írd le**, hogyan lép kapcsolatba ez az adattípus a bevásárlókosár más részeivel
 
-### Kötelezően tárgyalandó adattípusok
+### A bemutatandó adattípusok
 
 **Primitív adattípusok:**
-- **String**: Terméknevek, leírások, felhasználói információk
-- **Number**: Ár, mennyiség, adószámítások
-- **Boolean**: Termék elérhetőség, felhasználói preferenciák, kosár állapota
+- **String**: Terméknevek, leírások, felhasználói adatok
+- **Number**: Árak, mennyiségek, adószámítások
+- **Boolean**: Termékek elérhetősége, felhasználói beállítások, kosár állapota
 - **Null**: Szándékosan üres értékek (például hiányzó kedvezménykódok)
 - **Undefined**: Inicializálatlan értékek vagy hiányzó adatok
 - **Symbol**: Egyedi azonosítók (haladó használat)
 - **BigInt**: Nagy pénzügyi számítások (haladó használat)
 
 **Referenciatípusok:**
-- **Object**: Termék részletek, felhasználói profilok, kosár tartalma
-- **Array**: Termékek listája, rendelési előzmények, kategóriák
+- **Object**: Termékadatok, felhasználói profilok, a kosár tartalma
+- **Array**: Terméklista, rendelési előzmények, kategóriák
 
-### Példa formátum minden adattípushoz
+### Példaformátum az egyes adattípusokhoz
 
-Minden adattípus esetében az alábbi struktúrát használd:
+Minden adattípus esetében így építsd fel a válaszodat:
 
-```markdown
+````markdown
 ## [Data Type Name]
 
 **Purpose in Shopping Cart:** [Explain what this data type does]
@@ -44,49 +44,51 @@ Minden adattípus esetében az alábbi struktúrát használd:
 // Your realistic code example here
 ```
 
-**Valós használat:** [Írd le, hogyan működne ez a gyakorlatban]
+**Real-world Usage:** [Describe how this would work in practice]
 
-**Interakciók:** [Magyarázd el, hogyan működik ez az adattípus másokkal]
-```
+**Interactions:** [Explain how this data type works with others]
+````
 
-### Bonus Challenges
+### Bónuszfeladatok
 
-1. **Type Coercion**: Show an example where JavaScript automatically converts between data types in your shopping cart (e.g., string "5" + number 10)
+1. **Típuskonverzió**: Mutass be egy példát arra, amikor a JavaScript automatikusan átalakítja az adattípusokat a bevásárlókosárban (pl. string "5" + number 10)
 
-2. **Data Validation**: Demonstrate how you would check if user input is the correct data type before processing
+2. **Adatellenőrzés**: Mutasd be, hogyan ellenőriznéd feldolgozás előtt, hogy a felhasználói bevitel a megfelelő adattípusú-e
 
-3. **Performance Considerations**: Explain when you might choose one data type over another for performance reasons
+3. **Teljesítménnyel kapcsolatos szempontok**: Magyarázd el, mikor választanál teljesítménybeli okokból egyik adattípust a másik helyett
 
-### Submission Guidelines
+### Beadási útmutató
 
-- Create a markdown document with clear headings for each data type
-- Include working JavaScript code examples
-- Use realistic e-commerce scenarios in your examples
-- Explain your reasoning clearly for beginners to understand
-- Test your code examples to ensure they work correctly
+- Készíts egy markdown-dokumentumot, amelyben minden adattípushoz egyértelmű címsor tartozik
+- Mellékelj működő JavaScript-kódpéldákat
+- Használj valósághű e-kereskedelmi helyzeteket a példáidban
+- Világosan magyarázd el az érvelésedet, hogy a kezdők is megértsék
+- Teszteld a kódpéldáidat, hogy megbizonyosodj a helyes működésükről
 
-## Rubric
+## Értékelési szempontok
 
-| Criteria | Exemplary (90-100%) | Proficient (80-89%) | Developing (70-79%) | Needs Improvement (Below 70%) |
+| Szempont | Kiváló (90-100%) | Jártas (80-89%) | Fejlődő (70-79%) | Fejlesztendő (70% alatt) |
 |----------|---------------------|---------------------|---------------------|------------------------------|
-| **Data Type Coverage** | All 7 primitive types and objects/arrays covered with detailed explanations | 6-7 data types covered with good explanations | 4-5 data types covered with basic explanations | Fewer than 4 data types or minimal explanations |
-| **Code Examples** | All examples are realistic, working, and well-commented | Most examples work and are relevant to e-commerce | Some examples work but may be generic | Code examples are incomplete or non-functional |
-| **Real-world Application** | Clearly connects each data type to practical shopping cart features | Good connection to e-commerce scenarios | Some connection to shopping cart context | Limited real-world application demonstrated |
-| **Technical Accuracy** | All technical information is correct and demonstrates deep understanding | Most technical information is accurate | Generally accurate with minor errors | Contains significant technical errors |
-| **Communication** | Explanations are clear, beginner-friendly, and well-organized | Good explanations that are mostly clear | Explanations are understandable but may lack clarity | Explanations are unclear or poorly organized |
-| **Bonus Elements** | Includes multiple bonus challenges with excellent execution | Includes one or more bonus challenges well done | Attempts bonus challenges with mixed success | No bonus challenges attempted |
+| **Adattípusok lefedettsége** | Mind a 7 primitív típus, valamint az objektumok/tömbök részletes magyarázattal szerepelnek | 6-7 adattípus szerepel jó magyarázattal | 4-5 adattípus szerepel alapvető magyarázattal | Kevesebb mint 4 adattípus szerepel, vagy a magyarázatok minimálisak |
+| **Kódpéldák** | Minden példa valósághű, működőképes és jól kommentált | A legtöbb példa működik és kapcsolódik az e-kereskedelemhez | Néhány példa működik, de általános jellegű lehet | A kódpéldák hiányosak vagy nem működnek |
+| **Valós alkalmazás** | Minden adattípus egyértelműen kapcsolódik a bevásárlókosár gyakorlati funkcióihoz | Jó kapcsolat az e-kereskedelmi helyzetekkel | Valamennyire kapcsolódik a bevásárlókosár kontextusához | Korlátozottan mutat be valós alkalmazást |
+| **Technikai pontosság** | Minden technikai információ helyes, és mély megértést bizonyít | A technikai információk többsége pontos | Általánosságban pontos, kisebb hibákkal | Jelentős technikai hibákat tartalmaz |
+| **Kommunikáció** | A magyarázatok világosak, kezdőbarátok és jól rendszerezettek | Jó, többnyire világos magyarázatok | A magyarázatok érthetők, de nem mindig világosak | A magyarázatok nem egyértelműek vagy rosszul rendszerezettek |
+| **Bónuszelemek** | Több bónuszfeladatot is kiválóan old meg | Egy vagy több bónuszfeladatot jól old meg | Megpróbálkozik bónuszfeladatokkal, vegyes eredménnyel | Nem próbálkozik bónuszfeladatokkal |
 
-### Learning Objectives
+### Tanulási célok
 
-By completing this assignment, you will:
-- ✅ **Understand** the seven JavaScript primitive data types and their uses
-- ✅ **Apply** data types to real-world programming scenarios
-- ✅ **Analyze** when to choose specific data types for different purposes
-- ✅ **Create** working code examples that demonstrate data type usage
-- ✅ **Explain** technical concepts in beginner-friendly language
-- ✅ **Connect** fundamental programming concepts to practical applications
+A feladat elvégzésével:
+- ✅ **Megérted** a hét JavaScript-primitív adattípust és azok felhasználását
+- ✅ **Alkalmazod** az adattípusokat valós programozási helyzetekben
+- ✅ **Elemzed**, hogy mikor érdemes különböző célokra meghatározott adattípusokat választani
+- ✅ **Létrehozol** működő kódpéldákat, amelyek bemutatják az adattípusok használatát
+- ✅ **Elmagyarázol** technikai fogalmakat kezdőbarát nyelven
+- ✅ **Összekapcsolod** az alapvető programozási fogalmakat a gyakorlati alkalmazásokkal
 
 ---
 
-**Felelősség kizárása**:  
-Ez a dokumentum az AI fordítási szolgáltatás [Co-op Translator](https://github.com/Azure/co-op-translator) segítségével lett lefordítva. Bár törekszünk a pontosságra, kérjük, vegye figyelembe, hogy az automatikus fordítások hibákat vagy pontatlanságokat tartalmazhatnak. Az eredeti dokumentum az eredeti nyelvén tekintendő hiteles forrásnak. Fontos információk esetén javasolt professzionális emberi fordítást igénybe venni. Nem vállalunk felelősséget semmilyen félreértésért vagy téves értelmezésért, amely a fordítás használatából eredhet.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Jogi nyilatkozat**:
+Ez a dokumentum az AI fordítási szolgáltatás, a [Co-op Translator](https://github.com/Azure/co-op-translator) segítségével készült. Bár az pontosságra törekszünk, kérjük, vegye figyelembe, hogy az automatikus fordítások hibákat vagy pontatlanságokat tartalmazhatnak. Az eredeti dokumentum az anyanyelvén tekintendő hiteles forrásnak. Fontos információk esetén professzionális emberi fordítást javasolunk. Nem vállalunk felelősséget semmilyen félreértésért vagy téves értelmezésért, amely ebből a fordításból ered.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

@@ -1,34 +1,35 @@
-# Mradi wa Kiongezi cha Kivinjari Sehemu ya 2: Piga Simu API, tumia Hifadhi ya Ndani
+# Mradi wa Kiendelezi cha Kivinjari Sehemu ya 2: Ita API, tumia Hifadhi ya Ndani
 
 ```mermaid
 journey
-    title Safari Yako ya Muunganisho wa API & Uhifadhi
-    section Msingi
-      Weka marejeo ya DOM: 3: Student
-      Ongeza wasikilizaji wa matukio: 4: Student
-      Shughulikia uwasilishaji wa fomu: 4: Student
-    section Usimamizi wa Data
-      Tekeleza uhifadhi wa ndani: 4: Student
-      Jenga miito ya API: 5: Student
-      Shughulikia shughuli zisizo za kawaida: 5: Student
-    section Uzoefu wa Mtumiaji
-      Ongeza usimamizi wa makosa: 5: Student
-      Tengeneza hali za upakiaji: 4: Student
-      Safisha mwingiliano: 5: Student
+    title Your API Integration & Storage Journey
+    section Foundation
+      Setup DOM references: 3: Student
+      Add event listeners: 4: Student
+      Handle form submission: 4: Student
+    section Data Management
+      Implement local storage: 4: Student
+      Build API calls: 5: Student
+      Handle async operations: 5: Student
+    section User Experience
+      Add error handling: 5: Student
+      Create loading states: 4: Student
+      Polish interactions: 5: Student
 ```
-## Mtihani wa Kabla ya Maktaba
 
-[Mtihani wa kabla ya maktaba](https://ff-quizzes.netlify.app/web/quiz/25)
+## Jaribio la Kabla ya Somo
+
+[Jaribio la kabla ya somo](https://ff-quizzes.netlify.app/web/quiz/25)
 
 ## Utangulizi
 
-Kumbuka ule kiongezi cha kivinjari ulichianza kujenga? Hivi sasa una fomu nzuri inayovutia, lakini ni ya kawaida tu. Leo tutajifanya iishi kwa kuunganisha na data halisi na kuipatia kumbukumbu.
+Unakumbuka kile kiendelezi cha kivinjari ulichoanza kutengeneza? Kwa sasa una fomu nzuri inayoonekana, lakini kimsingi haibadiliki. Leo tutakihuisha kwa kukiunganisha na data halisi na kukipa kumbukumbu.
 
-Fikiria kuhusu kompyuta za udhibiti wa misheni za Apollo - hazikuonyesha tu taarifa zilizo thibitishwa. Walikuwa wakizungumza kila mara na anga za nafasi, wakiandaa data za telemetri, na kukumbuka vigezo muhimu vya misheni. Hilo ndilo tabia ya mabadiliko tunayojenga leo. Kiongezi chako kitaenda mtandaoni, kuchukua data halisi za mazingira, na kukumbuka mipangilio yako kwa mara inayofuata.
+Fikiria kompyuta za udhibiti wa misheni ya Apollo - hazikuonyesha tu taarifa zisizobadilika. Ziliwasiliana kila mara na vyombo vya angani, zikisasishwa kwa data za vipimo na kukumbuka vigezo muhimu vya misheni. Huo ndio aina ya tabia inayobadilika tunayojenga leo. Kiendelezi chako kitaunganishwa na intaneti, kupata data halisi za mazingira na kukumbuka mipangilio yako kwa wakati mwingine.
 
-Uunganishaji wa API unaweza kuonekana kuwa ngumu, lakini kwa kweli ni kufundisha msimbo wako jinsi ya kuwasiliana na huduma nyingine. Iwe unachukua data ya hali ya hewa, vyombo vya habari vya kijamii, au taarifa za athari za kaboni kama tutakavyofanya leo, yote ni juu ya kuanzisha uhusiano huu wa kidijitali. Pia tutajifunza jinsi vivinjari vinaweza kuhifadhi taarifa - kama vile maktaba zinavyotumia kadi za kumbukumbu kuhifadhi vitabu.
+Uunganishaji wa API unaweza kusikika kuwa mgumu, lakini kwa kweli ni kufundisha tu msimbo wako jinsi ya kuwasiliana na huduma nyingine. Iwe unapata data za hali ya hewa, mipasho ya mitandao ya kijamii au taarifa za alama ya kaboni kama tutakavyofanya leo, yote yanahusu kuanzisha miunganisho hii ya kidijitali. Pia tutachunguza jinsi vivinjari vinavyoweza kuhifadhi taarifa - sawa na jinsi maktaba zimetumia katalogi za kadi kukumbuka vitabu vilipo.
 
-Mwisho wa somo hili, utakuwa na kiongezi cha kivinjari kinachochukua data halisi, kuhifadhi mapendeleo ya mtumiaji, na kutoa uzoefu mzuri. Hebu tuanze!
+Mwishoni mwa somo hili, utakuwa na kiendelezi cha kivinjari kinachopata data halisi, kuhifadhi mapendeleo ya mtumiaji na kutoa utumiaji rahisi. Tuanze!
 
 ```mermaid
 mindmap
@@ -45,7 +46,7 @@ mindmap
       User Preferences
     API Integration
       HTTP Requests
-      Authentication
+      URL Building
       Data Parsing
       Error Handling
     Async Programming
@@ -59,47 +60,45 @@ mindmap
       Smooth Transitions
       Data Validation
 ```
-✅ Fuata sehemu zilizo na nambari katika faili husika ili kujua wapi uweke msimbo wako
 
-## Tengeneza vipengele vya kudhibiti katika kiongezi
+✅ Fuata sehemu zilizo na nambari katika faili husika ili kujua mahali pa kuweka msimbo wako
 
-Kabla JavaScript yako inaweza kudhibiti interface, inahitaji marejeleo ya vipengele maalum vya HTML. Fikiria kama teleskofu inavyohitaji kuangazia nyota fulani - kabla Galileo hajasoma mwezi wa Jupiter, alilazimika kupata na kuangalia Jupiter yenyewe.
+## Sanidi vipengele vya kudhibiti katika kiendelezi
 
-Katika faili yako `index.js`, tutaunda mabadiliko ya `const` yanayoshikilia marejeleo ya kila kipengele muhimu cha fomu. Hii ni kama vile wanasayansi wanavyochapa vifaa vyao - badala ya kutafuta kila sehemu ya maabara kila wakati, wanaweza kufikia moja kwa moja wanachohitaji.
+Kabla JavaScript yako haijaweza kudhibiti kiolesura, inahitaji marejeleo ya vipengele maalum vya HTML. Fikiria kama darubini inayohitaji kuelekezwa kwenye nyota mahususi - kabla Galileo hajaweza kuchunguza miezi ya Jupita, alilazimika kuipata na kuielekeza kwenye Jupita yenyewe.
+
+Katika faili lako la `index.js`, tutaunda vigeu vya `const` vinavyohifadhi marejeleo ya kila kipengele muhimu cha fomu. Hii ni sawa na jinsi wanasayansi wanavyoweka lebo kwenye vifaa vyao - badala ya kutafuta katika maabara nzima kila mara, wanaweza kufikia moja kwa moja wanachohitaji.
 
 ```mermaid
 flowchart LR
-    A[Kanuni ya JavaScript] --> B[document.querySelector]
-    B --> C[Vichujio vya CSS]
-    C --> D[Vipengele vya HTML]
+    A[JavaScript Code] --> B[document.querySelector]
+    B --> C[CSS Selectors]
+    C --> D[HTML Elements]
     
     D --> E[".form-data"]
     D --> F[".region-name"]
-    D --> G[".api-key"]
     D --> H[".loading"]
     D --> I[".errors"]
     D --> J[".result-container"]
     
-    E --> K[Kipengele cha Fomu]
-    F --> L[Sehemu ya Ingizo]
-    G --> M[Sehemu ya Ingizo]
-    H --> N[Kipengele cha UI]
-    I --> O[Kipengele cha UI]
-    J --> P[Kipengele cha UI]
+    E --> K[Form Element]
+    F --> L[Input Field]
+    H --> N[UI Element]
+    I --> O[UI Element]
+    J --> P[UI Element]
     
     style A fill:#e1f5fe
     style D fill:#e8f5e8
     style K fill:#fff3e0
     style L fill:#fff3e0
-    style M fill:#fff3e0
 ```
+
 ```javascript
-// maeneo ya fomu
+// form fields
 const form = document.querySelector('.form-data');
 const region = document.querySelector('.region-name');
-const apiKey = document.querySelector('.api-key');
 
-// matokeo
+// results
 const errors = document.querySelector('.errors');
 const loading = document.querySelector('.loading');
 const results = document.querySelector('.result-container');
@@ -110,15 +109,15 @@ const clearBtn = document.querySelector('.clear-btn');
 ```
 
 **Hivi ndivyo msimbo huu unavyofanya:**
-- **Kushika** vipengele vya fomu kwa kutumia `document.querySelector()` na wachambuzi wa darasa za CSS
-- **Kuunda** marejeleo kwa sehemu za kuingiza taarifa kwa jina la eneo na kitufe cha API
-- **Kuanzisha** muunganisho kwenye vipengele vya kuonyesha matokeo ya matumizi ya kaboni
-- **Kuweka** ufikiaji kwenye vipengele vya UI kama viashirio vya upakiaji na ujumbe wa makosa
-- **Kuhifadhi** kila marejeleo ya kipengele katika mabadiliko ya `const` kwa matumizi rahisi katika msimbo wako mzima
+- **Hurejelea** vipengele vya fomu kwa kutumia `document.querySelector()` pamoja na viteuzi vya darasa la CSS
+- **Huunda** rejeleo la sehemu ya ingizo la eneo la msimbo wa posta
+- **Huanzisha** miunganisho na vipengele vya kuonyesha matokeo ya data ya matumizi ya kaboni
+- **Huweka** ufikiaji wa vipengele vya kiolesura cha mtumiaji kama viashiria vya upakiaji na ujumbe wa hitilafu
+- **Huhifadhi** rejeleo la kila kipengele katika kigeu cha `const` kwa matumizi rahisi tena katika msimbo wako wote
 
 ## Ongeza wasikilizaji wa matukio
 
-Sasa tutajifanya kiongezi chako kichukue hatua za mtumiaji. Wasikilizaji wa matukio ni njia yako ya msimbo kufuatilia mwingiliano wa mtumiaji. Fikiria kama watoa huduma wa simu za zamani waliokuwa wakisikia simu zinazoingia na kuunganisha mizunguko inayofaa mtu anapotaka kuanzisha mawasiliano.
+Sasa tutafanya kiendelezi chako kijibu vitendo vya mtumiaji. Wasikilizaji wa matukio ni njia ya msimbo wako kufuatilia mwingiliano wa mtumiaji. Wafikirie kama waendeshaji wa mitambo ya zamani ya simu - walisikiliza simu zinazoingia na kuunganisha nyaya sahihi mtu alipotaka kupiga simu.
 
 ```mermaid
 sequenceDiagram
@@ -128,20 +127,21 @@ sequenceDiagram
     participant API
     participant Storage
     
-    User->>Form: Jaza eneo/ufunguo wa API
-    User->>Form: Bonyeza tuma
-    Form->>JavaScript: Ianzishe tukio la tuma
+    User->>Form: Fills out postcode area
+    User->>Form: Clicks submit
+    Form->>JavaScript: Triggers submit event
     JavaScript->>JavaScript: handleSubmit(e)
-    JavaScript->>Storage: Hifadhi mapendeleo ya mtumiaji
-    JavaScript->>API: Pata data ya kaboni
-    API->>JavaScript: Rudisha data
-    JavaScript->>Form: Sasisha UI na matokeo
+    JavaScript->>Storage: Save user preferences
+    JavaScript->>API: Fetch carbon data
+    API->>JavaScript: Returns data
+    JavaScript->>Form: Update UI with results
     
-    User->>Form: Bonyeza kitufe cha futa
-    Form->>JavaScript: Ianzishe tukio la bonyeza
-    JavaScript->>Storage: Futa data iliyohifadhiwa
-    JavaScript->>Form: Rejesha hali ya awali
+    User->>Form: Clicks clear button
+    Form->>JavaScript: Triggers click event
+    JavaScript->>Storage: Clear saved data
+    JavaScript->>Form: Reset to initial state
 ```
+
 ```javascript
 form.addEventListener('submit', (e) => handleSubmit(e));
 clearBtn.addEventListener('click', (e) => reset(e));
@@ -149,48 +149,47 @@ init();
 ```
 
 **Kuelewa dhana hizi:**
-- **Kuambatanisha** msikilizaji wa jibu fomu unaochochewa wakati watumiaji wanabonyeza Enter au kitufe cha kuwasilisha
-- **Kuunganisha** msikilizaji wa bonyeza kwenye kitufe cha kufuta kwa ajili ya kuweka upya fomu
-- **Kupitisha** kitu cha tukio `(e)` kwa kazi za kushughulikia matukio kwa udhibiti zaidi
-- **Kupiga** kazi ya `init()` mara moja kuweka hali ya awali ya kiongezi chako
+- **Huunganisha** kisikilizaji cha uwasilishaji kwenye fomu kinachowashwa watumiaji wanapobonyeza Enter au kubofya kitufe cha kuwasilisha
+- **Huunganisha** kisikilizaji cha kubofya kwenye kitufe cha kufuta ili kuweka upya fomu
+- **Hupitisha** kitu cha tukio `(e)` kwa vitendaji vya kushughulikia ili kutoa udhibiti zaidi
+- **Huita** kitendaji cha `init()` mara moja ili kusanidi hali ya awali ya kiendelezi chako
 
-✅ Angalia matumizi ya syntax ya kazi fupi yenye mshale iliyotumika hapa. Njia hii ya kisasa ya JavaScript ni safi zaidi kuliko kazi za kawaida, lakini zote zinafanya kazi sawa!
+✅ Angalia sintaksia fupi ya kitendaji cha mshale iliyotumika hapa. Mbinu hii ya kisasa ya JavaScript ni safi zaidi kuliko vielezi vya kitendaji vya kawaida, lakini zote hufanya kazi vizuri vilevile!
 
-### 🔄 **Kipimo cha Mafunzo**
-**Kuelewa Kushughulikia Matukio**: Kabla ya kuanza upya, hakikisha unaweza:
-- ✅ Eleza jinsi `addEventListener` inavyounganisha hatua za mtumiaji na kazi za JavaScript
-- ✅ Elewa kwanini tunapitisha kitu cha tukio `(e)` kwa kazi za kushughulikia matukio
-- ✅ Tofautisha kati ya matukio ya `submit` na `click`
-- ✅ Eleza lini kazi ya `init()` huanzishwa na kwa nini
+### 🔄 **Ukaguzi wa Kifundishaji**
+**Uelewa wa Ushughulikiaji wa Matukio**: Kabla ya kuendelea na uanzishaji, hakikisha unaweza:
+- ✅ Kueleza jinsi `addEventListener` inavyounganisha vitendo vya mtumiaji na vitendaji vya JavaScript
+- ✅ Kuelewa kwa nini tunapitisha kitu cha tukio `(e)` kwa vitendaji vya kushughulikia
+- ✅ Kutambua tofauti kati ya matukio ya `submit` na `click`
+- ✅ Kueleza kitendaji cha `init()` kinapoendeshwa na kwa nini
 
-**Jaribio la Haraka:** Nini kingetokea ukisahau `e.preventDefault()` katika kutuma fomu?
-*Jibu: Ukurasa ungepakiwa upya, ukipoteza hali zote za JavaScript na kuingilia uzoefu wa mtumiaji*
+**Jaribio la Haraka la Kujipima**: Nini kingetokea kama ungesahau `e.preventDefault()` wakati wa kuwasilisha fomu?
+*Jibu: Ukurasa ungepakia upya, na kupoteza hali yote ya JavaScript na kukatiza utumiaji wa mtumiaji*
 
-## Jenga kazi za kuanzisha na kusafisha
+## Tengeneza vitendaji vya uanzishaji na kuweka upya
 
-Hebu tujenge mantiki ya kuanzisha kwa kiongezi chako. Kazi ya `init()` ni kama mfumo wa urambazaji wa meli ukikagua vipimo vyake - huamua hali ya sasa na kurekebisha interface ipasavyo. Inahakikisha kama mtu amewahi kutumia kiongezi chako kabla na inapakia mipangilio yao ya awali.
+Hebu tutengeneze mantiki ya uanzishaji wa kiendelezi chako. Kitendaji cha `init()` ni kama mfumo wa urambazaji wa meli unaokagua vifaa vyake - huamua hali ya sasa na kurekebisha kiolesura ipasavyo. Hukagua kama mtu amewahi kutumia kiendelezi chako na kupakia mipangilio yake ya awali.
 
-Kazi ya `reset()` inawapa watumiaji mwanzo safi - kama wanasayansi wanavyoweka upya vifaa vyao kati ya majaribio ili kuhakikisha data safi.
+Kitendaji cha `reset()` huwapa watumiaji mwanzo mpya - sawa na jinsi wanasayansi wanavyoweka upya vifaa vyao kati ya majaribio ili kuhakikisha data ni safi.
 
 ```javascript
 function init() {
-	// Angalia ikiwa mtumiaji amehifadhi taarifa za API hapo awali
-	const storedApiKey = localStorage.getItem('apiKey');
+	// Check if the user has already saved a postcode area
 	const storedRegion = localStorage.getItem('regionName');
 
-	// Weka ikoni ya ugani kuwa kijani jumla (mahali pa kuweka kwa somo lijalo)
-	// TODO: Tekeleza sasisho la ikoni katika somo lijalo
+	// Set extension icon to generic green (placeholder for future lesson)
+	// TODO: Implement icon update in next lesson
 
-	if (storedApiKey === null || storedRegion === null) {
-		// Mtumiaji wa mara ya kwanza: onyesha fomu ya usanidi
+	if (storedRegion === null) {
+		// First-time user: show the setup form
 		form.style.display = 'block';
 		results.style.display = 'none';
 		loading.style.display = 'none';
 		clearBtn.style.display = 'none';
 		errors.textContent = '';
 	} else {
-		// Mtumiaji anayerejea: pasha data yao iliyohifadhiwa moja kwa moja
-		displayCarbonUsage(storedApiKey, storedRegion);
+		// Returning user: load their saved data automatically
+		displayCarbonUsage(storedRegion);
 		results.style.display = 'none';
 		form.style.display = 'none';
 		clearBtn.style.display = 'block';
@@ -199,287 +198,329 @@ function init() {
 
 function reset(e) {
 	e.preventDefault();
-	// Futa eneo lililohifadhiwa ili kumruhusu mtumiaji kuchagua eneo jipya
+	// Clear stored region to allow user to choose a new location
 	localStorage.removeItem('regionName');
-	// Anzisha upya mchakato wa kuanzisha
+	// Restart the initialization process
 	init();
 }
 ```
 
-**Kuvunja kile kinachotokea hapa:**
-- **Inachukua** funguo za API na sehemu ya eneo zilizohifadhiwa katika hifadhi ya ndani ya kivinjari
-- **Inakagua** kama huyu ni mtumiaji wa mara ya kwanza (hakuna taarifa zilizohifadhiwa) au mtumiaji anayerudi
-- **Inaonyesha** fomu ya usanidi kwa watumiaji wapya na kuficha vipengele vingine vya kiolesura
-- **Inapakia** data iliyohifadhiwa kiotomatiki kwa watumiaji wanaorudi na kuonyesha chaguo la kusafisha
-- **Inasimamia** hali ya interface ya mtumiaji kulingana na data inayopatikana
+**Haya ndiyo yanayotokea hapa, hatua kwa hatua:**
+- **Hupata** eneo la msimbo wa posta lililohifadhiwa katika hifadhi ya ndani ya kivinjari
+- **Hukagua** kama huyu ni mtumiaji wa mara ya kwanza (bado hakuna kilichohifadhiwa) au mtumiaji anayerudi
+- **Huonyesha** fomu ya usanidi kwa watumiaji wapya na kuficha vipengele vingine vya kiolesura
+- **Hupakia** data iliyohifadhiwa kiotomatiki kwa watumiaji wanaorudi na kuonyesha chaguo la kuweka upya
+- **Hudhibiti** hali ya kiolesura cha mtumiaji kulingana na data inayopatikana
 
 **Dhana muhimu kuhusu Hifadhi ya Ndani:**
-- **Inadumu** data kati ya vikao vya kivinjari (tofauti na hifadhi ya kikao)
-- **Huhifadhi** data kama jozi za funguo na thamani kwa kutumia `getItem()` na `setItem()`
-- **Rudisha** `null` wakati hakuna data kwa funguo fulani
-- **Inatoa** njia rahisi ya kukumbuka mapendeleo na mipangilio ya mtumiaji
+- **Huhifadhi** data kati ya vipindi vya kivinjari (tofauti na hifadhi ya kipindi)
+- **Huhifadhi** data kama jozi za ufunguo-thamani kwa kutumia `getItem()` na `setItem()`
+- **Hurejesha** `null` wakati hakuna data ya ufunguo fulani
+- **Hutoa** njia rahisi ya kukumbuka mapendeleo na mipangilio ya mtumiaji
 
-> 💡 **Kuelewa Hifadhi ya Kivinjari**: [LocalStorage](https://developer.mozilla.org/docs/Web/API/Window/localStorage) ni kama kumpa kiongezi chako kumbukumbu endelevu. Fikiria jinsi Maktaba ya Alexandria ilivyokuwa ikihifadhi mikanda - taarifa zilikuwa zikipatikana hata wanasayansi walipotoka na kurudi.
+> 💡 **Kuelewa Hifadhi ya Kivinjari**: [Hifadhi ya Ndani](https://developer.mozilla.org/docs/Web/API/Window/localStorage) ni kama kuipa kiendelezi chako kumbukumbu ya kudumu. Fikiria jinsi Maktaba ya kale ya Alexandria ilivyohifadhi hati-kunjo - taarifa ziliendelea kupatikana hata baada ya wasomi kuondoka na kurudi.
 >
-> **Sifa Muhimu:**
-> - **Inadumu** data hata baada ya kufunga kivinjari
-> - **Inadumu** kwa kuwasha upya kompyuta na kushindwa kwa kivinjari
-> - **Inatoa** nafasi kubwa ya kuhifadhi mapendeleo ya mtumiaji
-> - **Inatoa** upatikanaji wa papo hapo bila ucheleweshaji wa mtandao
+> **Sifa muhimu:**
+> - **Huhifadhi** data hata baada ya kufunga kivinjari chako
+> - **Hubaki** hata baada ya kuwasha upya kompyuta na hitilafu za kivinjari
+> - **Hutoa** nafasi kubwa ya kuhifadhi mapendeleo ya mtumiaji
+> - **Huwezesha** ufikiaji wa papo hapo bila ucheleweshaji wa mtandao
 
-> **Kumbuka Muhimu:** Kiongezi chako cha kivinjari kina hifadhi yake ya ndani iliyotengwa ambayo ni tofauti na kurasa za mtandao wa kawaida. Hii hutoa usalama na kuzuia migongano na tovuti nyingine.
+> **Dokezo Muhimu**: Kiendelezi chako cha kivinjari kina hifadhi yake ya ndani iliyotengwa, tofauti na ile ya kurasa za kawaida za wavuti. Hii huimarisha usalama na kuzuia migongano na tovuti nyingine.
 
-Unaweza kuangalia data yako iliyohifadhiwa kwa kufungua Vifaa vya Mtengenezaji (F12), kwenda sehemu ya **Application**, na kupanua sehemu ya **Local Storage**.
+Unaweza kuona data uliyohifadhi kwa kufungua Zana za Wasanidi Programu za kivinjari (F12), kwenda kwenye kichupo cha **Programu**, na kupanua sehemu ya **Hifadhi ya Ndani**.
 
 ```mermaid
 stateDiagram-v2
-    [*] --> CheckStorage: Utendaji huanza
-    CheckStorage --> FirstTime: Hakuna data iliyohifadhiwa
-    CheckStorage --> Returning: Data imetambulika
+    [*] --> CheckStorage: Extension starts
+    CheckStorage --> FirstTime: No stored data
+    CheckStorage --> Returning: Data found
     
-    FirstTime --> ShowForm: Onyesha fomu ya usanidi
-    ShowForm --> UserInput: Mtumiaji anaingiza data
-    UserInput --> SaveData: Hifadhi katika localStorage
-    SaveData --> FetchAPI: Pata data ya kaboni
+    FirstTime --> ShowForm: Display setup form
+    ShowForm --> UserInput: User enters data
+    UserInput --> SaveData: Store in localStorage
+    SaveData --> FetchAPI: Get carbon data
     
-    Returning --> LoadData: Soma kutoka localStorage
-    LoadData --> FetchAPI: Pata data ya kaboni
+    Returning --> LoadData: Read from localStorage
+    LoadData --> FetchAPI: Get carbon data
     
-    FetchAPI --> ShowResults: Onyesha data
-    ShowResults --> UserAction: Mtumiaji anashirikiana
+    FetchAPI --> ShowResults: Display data
+    ShowResults --> UserAction: User interacts
     
-    UserAction --> Reset: Kitufe cha wazi kimebonyezwa
-    UserAction --> ShowResults: Tazama data
+    UserAction --> Reset: Clear button clicked
+    UserAction --> ShowResults: View data
     
-    Reset --> ClearStorage: Ondoa data iliyohifadhiwa
-    ClearStorage --> FirstTime: Rudi kwenye usanidi
+    Reset --> ClearStorage: Remove saved data
+    ClearStorage --> FirstTime: Back to setup
 ```
-![Dirisha la hifadhi ya ndani](../../../../translated_images/sw/localstorage.472f8147b6a3f8d1.webp)
 
-> ⚠️ **Tafakari za Usalama:** Katika programu za uzalishaji, kuhifadhi funguo za API ndani ya LocalStorage kuna hatari za usalama kwa sababu JavaScript inaweza kufikia data hii. Kwa madhumuni ya kujifunza, njia hii inafanya kazi vizuri, lakini programu halisi zinapaswa kutumia hifadhi salama upande wa seva kwa nyaraka nyeti.
+Baada ya kuwasilisha `SW1A`, sehemu ya **Hifadhi ya Ndani** huonyesha ingizo moja la kiendelezi chako:
+
+| Ufunguo | Thamani |
+|---|---|
+| `regionName` | `SW1A` |
+
+> ⚠️ **Jambo la Kuzingatia Kuhusu Usalama**: Eneo la msimbo wa posta si siri, kwa hivyo Hifadhi ya Ndani ni mahali panapofaa kuliweka. Hata hivyo, API nyingi zinahitaji ufunguo wa API, na JavaScript yoyote inayoendeshwa kwenye ukurasa inaweza kusoma Hifadhi ya Ndani. Programu halisi huhifadhi funguo na vitambulisho vingine katika hifadhi salama ya upande wa seva badala yake.
 
 ## Shughulikia uwasilishaji wa fomu
 
-Sasa tutashughulikia kinachotokea mtu anapowasilisha fomu yako. Kawaida, vivinjari hupakia upya ukurasa wakati fomu zinatumiwa, lakini tutazuia tabia hii kuleta uzoefu laini.
+Sasa tutashughulikia kinachotokea mtu anapowasilisha fomu yako. Kwa chaguomsingi, vivinjari hupakia upya ukurasa fomu zinapowasilishwa, lakini tutazuia tabia hii ili kufanya utumiaji uwe rahisi zaidi.
 
-Njia hii ni kama jinsi udhibiti wa misheni unavyoshughulikia mawasiliano ya anga za nafasi - badala ya kuweka upya mfumo mzima kwa kila mawasiliano, wanaendelea kufanya kazi kwa uendelevu huku wakichakata taarifa za mpya.
+Mbinu hii inafanana na jinsi udhibiti wa misheni unavyoshughulikia mawasiliano ya vyombo vya angani - badala ya kuweka upya mfumo mzima kwa kila utumaji, hudumisha utendaji mfululizo huku ikichakata taarifa mpya.
 
-Tengeneza kazi inayokamata tukio la kuwasilisha fomu na kutoa data ya mtumiaji:
+Unda kitendaji kinachonasa tukio la uwasilishaji wa fomu na kutoa ingizo la mtumiaji:
 
 ```javascript
 function handleSubmit(e) {
 	e.preventDefault();
-	setUpUser(apiKey.value, region.value);
+	// Tidy the input: " sw1a " becomes "SW1A"
+	const postcodeArea = region.value.trim().toUpperCase();
+	setUpUser(postcodeArea);
 }
 ```
 
-**Hapa juu, tumefanya:**
-- **Kuzuia** tabia ya kawaida ya uwasilishaji wa fomu ambayo ingepakia upya ukurasa
-- **Kutoa** thamani za mtumiaji kutoka sehemu za funguo za API na eneo
-- **Kupitisha** data ya fomu kwa kazi ya `setUpUser()` kwa usindikaji
-- **Kudumisha** tabia ya programu ya ukurasa mmoja kwa kuepuka kufunga ukurasa
+**Katika yaliyo hapo juu, tumefanya yafuatayo:**
+- **Huzuia** tabia ya kawaida ya uwasilishaji wa fomu ambayo ingeonyesha upya ukurasa
+- **Husafisha** thamani kutoka kwenye sehemu ya eneo la msimbo wa posta: `trim()` huondoa nafasi za ziada na `toUpperCase()` hubadilisha herufi kuwa kubwa
+- **Hupitisha** data ya fomu kwenye kitendaji cha `setUpUser()` ili ichakatwe
+- **Hudumisha** tabia ya programu ya ukurasa mmoja kwa kuepuka kupakia upya ukurasa
 
-✅ Kumbuka kuwa sehemu za fomu za HTML zina `required` ambayo kivinjari hutathmini kiotomatiki kama watumiaji wamejaza funguo zote za API na eneo kabla ya kazi hii kuendeshwa.
+✅ Kumbuka kwamba sehemu za fomu yako ya HTML zina sifa ya `required`, kwa hivyo kivinjari hukagua kiotomatiki kwamba watumiaji wameingiza eneo la msimbo wa posta kabla kitendaji hiki hakijaendeshwa.
 
-## Weka mapendeleo ya mtumiaji
+## Sanidi mapendeleo ya mtumiaji
 
-Kazi ya `setUpUser` inawajibika kwa kuhifadhi nyaraka za mtumiaji na kuanzisha simu ya kwanza kwa API. Hii inaunda mabadiliko laini kutoka usanidi hadi kuonyesha matokeo.
+Kitendaji cha `setUpUser` kina jukumu la kuhifadhi eneo la msimbo wa posta la mtumiaji na kuanzisha ombi la kwanza la API. Hii huunda mpito rahisi kutoka usanidi hadi kuonyesha matokeo.
 
 ```javascript
-function setUpUser(apiKey, regionName) {
-	// Hifadhi taarifa za mtumiaji kwa ajili ya vikao vijavyo
-	localStorage.setItem('apiKey', apiKey);
+function setUpUser(regionName) {
+	// Save the postcode area for future sessions
 	localStorage.setItem('regionName', regionName);
 	
-	// Sasisha UI kuonyesha hali ya mzigo
+	// Update UI to show loading state
 	loading.style.display = 'block';
 	errors.textContent = '';
 	clearBtn.style.display = 'block';
 	
-	// Pata data ya matumizi ya kaboni kwa kutumia taarifa za mtumiaji
-	displayCarbonUsage(apiKey, regionName);
+	// Fetch carbon usage data for that area
+	displayCarbonUsage(regionName);
 }
 ```
 
-**Hatua kwa hatua, hapa kinachotokea ni:**
-- **Hifadhi** funguo za API na jina la eneo katika hifadhi ya ndani kwa matumizi ya baadaye
-- **Onyesha** kiashirio cha upakiaji kuwajulisha watumiaji data inaendeshwa
-- **Futa** ujumbe wowote wa kosa uliopo kwenye maonyesho
-- **Fichua** kitufe cha kufuta kwa watumiaji kusafisha mipangilio yao baadaye
-- **Anzisha** simu ya API kuchukua data halisi ya matumizi ya kaboni
+**Hivi ndivyo kinavyotokea, hatua kwa hatua:**
+- **Huhifadhi** eneo la msimbo wa posta kwenye hifadhi ya ndani kwa matumizi ya baadaye
+- **Huonyesha** kiashiria cha upakiaji kuwajulisha watumiaji kwamba data inapatikana
+- **Hufuta** ujumbe wowote wa awali wa hitilafu kwenye onyesho
+- **Huonyesha** kitufe cha kufuta ili watumiaji waweze kuweka upya mipangilio yao baadaye
+- **Huanzisha** ombi la API ili kupata data halisi za matumizi ya kaboni
 
-Kazi hii huunda uzoefu wa mtumiaji usio na mshono kwa kusimamia kuhifadhi data na masasisho ya interface kwa vitendo vinavyoratibiwa.
+Kitendaji hiki huunda utumiaji rahisi kwa kudhibiti uhifadhi wa data na masasisho ya kiolesura cha mtumiaji kwa pamoja katika kitendo kimoja kilichoratibiwa.
 
-## Onyesha data ya matumizi ya kaboni
+## Onyesha data za matumizi ya kaboni
 
-Sasa tutaunganisha kiongezi chako na vyanzo vya data za nje kupitia API. Hii hubadilisha kiongezi chako kuwa zana inayoweza kupata taarifa za wakati halisi kutoka mtandao mzima.
+Sasa tutaunganisha kiendelezi chako na vyanzo vya data vya nje kupitia API. Hii hukibadilisha kiendelezi chako kutoka zana inayojitegemea kuwa kitu kinachoweza kufikia taarifa za wakati halisi kutoka kote kwenye intaneti.
 
 **Kuelewa API**
 
-[API](https://www.webopedia.com/TERM/A/API.html) ni jinsi programu tofauti zinavyowasiliana. Fikiria kama mfumo wa telegrafu uliounganisha miji ya mbali karne ya 19 - waendeshaji walituma maombi kwa vituo vya mbali na kupokea majibu yenye taarifa waliyoomba. Kila mara unapotazama mitandao ya kijamii, kuuliza msaidizi wa sauti swali, au kutumia app ya usafirishaji, API ndizo zinazoratibu kubadilishana data hizi.
+[API](https://developer.mozilla.org/en-US/docs/Glossary/API) ndizo njia ambazo programu tofauti huwasiliana. Zifikirie kama mfumo wa telegrafu uliounganisha miji ya mbali katika karne ya 19 - waendeshaji walituma maombi kwa vituo vya mbali na kupokea majibu yenye taarifa zilizoombwa. Kila unapoangalia mitandao ya kijamii, kuuliza swali msaidizi wa sauti au kutumia programu ya usafirishaji, API zinawezesha ubadilishanaji huu wa data.
 
 ```mermaid
 flowchart TD
-    A[Nyongeza Yako] --> B[Mwisho wa HTTP]
-    B --> C[API ya Ishara ya CO2]
-    C --> D{Ombi Halali?}
-    D -->|Ndiyo| E[Chambua Hifadhidata]
-    D -->|Hapana| F[Rejea Hitilafu]
-    E --> G[Taarifa za Kaboni]
-    G --> H[Majibu ya JSON]
-    H --> I[Nyongeza Yako]
+    A[Your Extension] --> B[HTTP Request]
+    B --> C[Carbon Intensity API]
+    C --> D{Valid Request?}
+    D -->|Yes| E[Query Database]
+    D -->|No| F[Return Error]
+    E --> G[Carbon Data]
+    G --> H[JSON Response]
+    H --> I[Your Extension]
     F --> I
-    I --> J[Sabisha UI]
+    I --> J[Update UI]
     
-    subgraph "Ombi la API"
-        K[Vichwa: auth-token]
-        L[Vipengele: nambariNchi]
-        M[Njia: PATA]
+    subgraph "API Request"
+        K["Path: /regional/postcode/SW1A"]
+        L["Header: Accept: application/json"]
+        M[Method: GET]
     end
     
-    subgraph "Jibu la API"
-        N[Mkazo wa Kaboni]
-        O[% Mafuta ya Fosili]
-        P[Muda wa Kurekodi]
+    subgraph "API Response"
+        N[Carbon Intensity]
+        O[Generation Mix]
+        P[Time Period]
     end
     
     style C fill:#e8f5e8
     style G fill:#fff3e0
     style I fill:#e1f5fe
 ```
-**Dhana muhimu kuhusu REST APIs:**
-- **REST** inasimama kwa 'Representational State Transfer'
-- **Inatumia** mbinu za kawaida za HTTP (GET, POST, PUT, DELETE) kuwasiliana na data
-- **Inarudisha** data kwa muundo unaotabirika, kawaida JSON
-- **Inatoa** viunganishi vinavyotegemewa vinavyotegemea URL kwa aina tofauti za maombi
 
-✅ [CO2 Signal API](https://www.co2signal.com/) tutakayotumia inatoa data za wakati halisi za uzito wa kaboni kutoka kwa gridi za umeme duniani kote. Hii inawasaidia watumiaji kuelewa athari za kimazingira za matumizi yao ya umeme!
+**Dhana muhimu kuhusu API za REST:**
+- **REST** ni kifupi cha 'Representational State Transfer'
+- **Hutumia** mbinu za kawaida za HTTP (GET, POST, PUT, DELETE) kuingiliana na data
+- **Hurejesha** data katika miundo inayotabirika, kwa kawaida JSON
+- **Hutoa** miisho thabiti inayotumia URL kwa aina tofauti za maombi
 
-> 💡 **Kuelewa JavaScript Asynchronous**: Neno la [`async`](https://developer.mozilla.org/docs/Web/JavaScript/Reference/Statements/async_function) linaruhusu msimbo wako kushughulikia shughuli nyingi kwa wakati mmoja. Unapochukua data kutoka kwa seva, hutaki kiongezi chako kizime - ingekuwa kama udhibiti wa usafiri wa anga kusimamisha shughuli zote kusubiri ndege moja ijibu.
+✅ [API ya Kiwango cha Kaboni](https://carbon-intensity.github.io/api-definitions/) tutakayotumia inaendeshwa na Mwendeshaji wa Mfumo wa Kitaifa wa Nishati wa Uingereza (NESO). Ni ya bure, haihitaji ufunguo wa API, na hutoa kiwango cha kaboni pamoja na mchanganyiko wa nishati zinazotumika kuzalisha umeme katika kila eneo la Uingereza, ikisasishwa kila nusu saa. Hii huwasaidia watumiaji kuelewa athari za kimazingira za matumizi yao ya umeme!
+
+> 💡 **Kuelewa JavaScript Isiyosawazisha**: [Neno kuu la `async`](https://developer.mozilla.org/docs/Web/JavaScript/Reference/Statements/async_function) huwezesha msimbo wako kushughulikia shughuli nyingi kwa wakati mmoja. Unapoomba data kutoka kwa seva, hutaki kiendelezi chako kizima kigande - hilo lingekuwa sawa na udhibiti wa trafiki ya angani kusimamisha shughuli zote huku ukisubiri ndege moja ijibu.
 >
-> **Manufaa Muhimu:**
-> - **Hudumisha** unyumbufu wa kiongezi wakati data inapakia
-> - **Inaruhusu** msimbo mwingine kuendelea wakati maombi ya mtandao yanaendeshwa
-> - **Inaboresha** usomeka wa msimbo ikilinganishwa na mbinu za kawaida za callback
-> - **Inaruhusu** kushughulikia makosa kwa njia nzuri wakati wa matatizo ya mtandao
+> **Faida muhimu:**
+> - **Hudumisha** mwitikio wa kiendelezi data inapopakiwa
+> - **Hurusu** msimbo mwingine kuendelea kutekelezwa wakati wa maombi ya mtandao
+> - **Huboresha** usomaji wa msimbo ikilinganishwa na mbinu za kawaida za callback
+> - **Huwezesha** ushughulikiaji mzuri wa hitilafu za mtandao
 
-Hapa kuna video fupi kuhusu `async`:
+Hii hapa video fupi kuhusu `async`:
 
-[![Async and Await kwa kusimamia ahadi](https://img.youtube.com/vi/YwmlRkrxvkk/0.jpg)](https://youtube.com/watch?v=YwmlRkrxvkk "Async and Await kwa kusimamia ahadi")
+[![Async na Await kwa ajili ya kudhibiti promises](https://img.youtube.com/vi/YwmlRkrxvkk/0.jpg)](https://youtube.com/watch?v=YwmlRkrxvkk "Async na Await kwa ajili ya kudhibiti promises")
 
-> 🎥 Bonyeza picha hapo juu kwa video kuhusu async/await.
+> 🎥 Bofya picha iliyo hapo juu kutazama video kuhusu async/await.
 
-### 🔄 **Kipimo cha Mafunzo**
-**Kuelewa Programu isiyopitisha wakati moja**: Kabla ya kuingia katika kazi ya API, hakikisha unaelewa:
-- ✅ Kwa nini tunatumia `async/await` badala ya kuziba kiongezi chote
-- ✅ Jinsi vipengele vya `try/catch` vinavyoshughulikia makosa ya mtandao kwa upole
-- ✅ Tofauti kati ya operesheni zenye mpangilio na zisizokuwa na mpangilio
-- ✅ Kwa nini simu za API zinaweza kushindwa na jinsi ya kushughulikia makosa hayo
+### 🔄 **Ukaguzi wa Kifundishaji**
+**Uelewa wa Upangaji Programu Usiosawazisha**: Kabla ya kuanza na kitendaji cha API, hakikisha unaelewa:
+- ✅ Kwa nini tunatumia `async/await` badala ya kukizuia kiendelezi kizima
+- ✅ Jinsi bloku za `try/catch` zinavyoshughulikia hitilafu za mtandao kwa ufanisi
+- ✅ Tofauti kati ya shughuli sawazishi na zisizosawazisha
+- ✅ Kwa nini maombi ya API yanaweza kushindwa na jinsi ya kushughulikia hitilafu hizo
 
-**Muunganisho wa Kila Siku:** Fikiria mifano hii ya kila siku ya async:
-- **Kuagiza chakula**: Hutaki kusubiri jikoni - unapata risiti na kuendelea na mambo mengine
-- **Kutuma barua pepe**: App yako haizime wakati wa kutuma - unaweza kuandika barua pepe zaidi
-- **Kupakia kurasa za wavuti**: Picha zinapakia polepole huku unaendelea kusoma maandishi
+**Uhusiano na Maisha Halisi**: Fikiria mifano hii ya kila siku ya shughuli zisizosawazisha:
+- **Kuagiza chakula**: Husubiri karibu na jiko - unapokea risiti na kuendelea na shughuli nyingine
+- **Kutuma barua pepe**: Programu yako ya barua pepe haigandi unapotuma - unaweza kuandika barua pepe nyingine
+- **Kupakia kurasa za wavuti**: Picha hupakiwa hatua kwa hatua huku ukiweza tayari kusoma maandishi
 
-**Mtiririko wa Uthibitishaji wa API**:
+**Mtiririko wa Ombi la API**:
 ```mermaid
 sequenceDiagram
     participant Ext as Extension
-    participant API as CO2 Signal API
+    participant API as Carbon Intensity API
     participant DB as Database
     
-    Ext->>API: Ombi lenye token ya uthibitisho
-    API->>API: Thibitisha token
-    API->>DB: Uliza data ya kaboni
-    DB->>API: Rudisha data
-    API->>Ext: Jibu la JSON
-    Ext->>Ext: Sasisha UI
+    Ext->>API: GET /regional/postcode/SW1A
+    API->>API: Look up the region for SW1A
+    API->>DB: Query carbon data
+    DB->>API: Return data
+    API->>Ext: JSON response
+    Ext->>Ext: Update UI
 ```
-Tengeneza kazi ya kuchukua na kuonyesha data ya matumizi ya kaboni:
+
+Unda kitendaji cha kupata na kuonyesha data za matumizi ya kaboni:
 
 ```javascript
-// Mbinu ya kisasa ya fetch API (haitaji utegemezi wa nje)
-async function displayCarbonUsage(apiKey, region) {
+// Modern fetch API approach (no external dependencies needed)
+async function displayCarbonUsage(regionName) {
 	try {
-		// Pata data ya ukali wa kaboni kutoka API ya CO2 Signal
-		const response = await fetch('https://api.co2signal.com/v1/latest', {
-			method: 'GET',
-			headers: {
-				'auth-token': apiKey,
-				'Content-Type': 'application/json'
-			},
-			// Ongeza vigezo vya uchunguzi kwa mkoa maalum
-			...new URLSearchParams({ countryCode: region }) && {
-				url: `https://api.co2signal.com/v1/latest?countryCode=${region}`
-			}
-		});
+		// Fetch carbon intensity data for the postcode area (no API key needed)
+		const response = await fetch(
+			`https://api.carbonintensity.org.uk/regional/postcode/${encodeURIComponent(regionName)}`,
+			{ headers: { Accept: 'application/json' } }
+		);
 
-		// Angalia kama ombi la API liligonga
+		// Check if the API request was successful
 		if (!response.ok) {
 			throw new Error(`API request failed: ${response.status}`);
 		}
 
 		const data = await response.json();
-		const carbonData = data.data;
+		// The region and its latest reading are the first items in two arrays
+		const regionData = data.data[0];
+		const reading = regionData.data[0];
 
-		// Hesabu thamani ya ukali wa kaboni iliyozungushwa
-		const carbonIntensity = Math.round(carbonData.carbonIntensity);
+		const carbonIntensity = reading.intensity.forecast;
+		// Add up the share of electricity made from gas and coal
+		const fossilFuelPercentage = reading.generationmix
+			.filter((source) => source.fuel === 'gas' || source.fuel === 'coal')
+			.reduce((total, source) => total + source.perc, 0);
 
-		// Sasaidishaji kiolesura cha mtumiaji na data iliyopatikana
+		// Update the user interface with fetched data
 		loading.style.display = 'none';
 		form.style.display = 'none';
-		myregion.textContent = region.toUpperCase();
+		myregion.textContent = `${regionData.shortname} (${regionName})`;
 		usage.textContent = `${carbonIntensity} grams (grams CO₂ emitted per kilowatt hour)`;
-		fossilfuel.textContent = `${carbonData.fossilFuelPercentage.toFixed(2)}% (percentage of fossil fuels used to generate electricity)`;
+		fossilfuel.textContent = `${fossilFuelPercentage.toFixed(2)}% (percentage of electricity made from gas and coal)`;
 		results.style.display = 'block';
 
-		// TODO: calculateColor(carbonIntensity) - tekeleza katika somo lijalo
+		// TODO: calculateColor(carbonIntensity) - implement in next lesson
 
 	} catch (error) {
 		console.error('Error fetching carbon data:', error);
 		
-		// Onyesha ujumbe wa kosa unaokubalika kwa mtumiaji
+		// Show user-friendly error message
 		loading.style.display = 'none';
 		results.style.display = 'none';
-		errors.textContent = 'Sorry, we couldn\'t fetch data for that region. Please check your API key and region code.';
+		errors.textContent = 'Sorry, we couldn\'t fetch data for that area. Please check the postcode area, for example SW1A.';
 	}
 }
 ```
 
-**Vunja kile kinachotokea hapa:**
-- **Inatumia** API ya kisasa ya `fetch()` badala ya maktaba za nje kama Axios kwa msimbo safi, usio na utegemezi
-- **Imetekeleza** ukaguzi sahihi wa makosa kwa kutumia `response.ok` ili kugundua makosa ya API mapema
-- **Inashughulikia** operesheni asynchronous kwa kutumia `async/await` kwa mtiririko wa msimbo unaosomeka zaidi
-- **Inathibitisha** kwa kutumia kichwa cha habari `auth-token` cha CO2 Signal API
-- **Inachambua** data ya majibu ya JSON na kutoa taarifa za uzito wa kaboni
-- **Inasasisha** vipengele vingi vya UI kwa data ya mazingira iliyopangwa
-- **Inatoa** ujumbe wa makosa rafiki kwa mtumiaji mwanzoni makosa ya API
+Huu hapa mfano wa JSON ambayo API ilirudisha kwa `SW1A` tarehe 9 Desemba 2026. Nambari hubadilika kila nusu saa:
 
-**Dhana muhimu za JavaScript za kisasa zilizoonyeshwa:**
-- **Mitiso ya templeti** kwa syntax ya `${}` kwa uandikishaji safi wa string
-- **Kushughulikia makosa** kwa vipengele vya try/catch kwa programu imara
-- **Muundo wa async/await** kwa kushughulikia maombi ya mtandao kwa upole
-- **Uvunjaji wa vitu** kuchukua data maalum kutoka majibu ya API
-- **Minyororo ya mbinu** kwa michakato mingi ya DOM
+```json
+{
+  "data": [
+    {
+      "regionid": 13,
+      "dnoregion": "UKPN London",
+      "shortname": "London",
+      "postcode": "SW1A",
+      "data": [
+        {
+          "from": "2026-12-09T13:00Z",
+          "to": "2026-12-09T13:30Z",
+          "intensity": { "forecast": 224, "index": "high" },
+          "generationmix": [
+            { "fuel": "biomass", "perc": 4.4 },
+            { "fuel": "coal", "perc": 0 },
+            { "fuel": "imports", "perc": 6.2 },
+            { "fuel": "gas", "perc": 48.1 },
+            { "fuel": "nuclear", "perc": 8.7 },
+            { "fuel": "other", "perc": 0 },
+            { "fuel": "hydro", "perc": 0.1 },
+            { "fuel": "solar", "perc": 4.3 },
+            { "fuel": "wind", "perc": 28.2 }
+          ]
+        }
+      ]
+    }
+  ]
+}
+```
 
-✅ Kazi hii inaonyesha dhana muhimu za ukuzaji wavuti - kuwasiliana na seva za nje, kusimamia uthibitishaji, kuchakata data, kusasisha interface, na kushughulikia makosa kwa ustadi. Hizi ni ujuzi wa msingi ambao watengenezaji wa kitaalamu hutumia mara kwa mara.
+Gesi na makaa ya mawe kwa pamoja ni 48.1%, kwa hivyo kiendelezi huonyesha 48.10% ya nishati ya kisukuku kwa London. `index` ni ukadiriaji wa API yenyewe, kuanzia "chini sana" hadi "juu sana".
+
+**Haya ndiyo yanayotokea hapa, hatua kwa hatua:**
+- **Hutumia** API ya kisasa ya `fetch()` badala ya maktaba za nje kama Axios ili kupata msimbo safi usiotegemea vitegemezi
+- **Hutekeleza** ukaguzi sahihi wa hitilafu kwa kutumia `response.ok` ili kutambua hitilafu za API mapema
+- **Hushughulikia** shughuli zisizosawazisha kwa kutumia `async/await` ili kufanya mtiririko wa msimbo usomeke zaidi
+- **Hujenga** URL ya ombi kutoka eneo la msimbo wa posta kwa kutumia kiolezo cha maandishi na `encodeURIComponent()` ili kuhakikisha thamani ni salama kuwekwa kwenye URL
+- **Huchanganua** data ya majibu ya JSON na kutoa taarifa za kiwango cha kaboni
+- **Hujumlisha** sehemu za gesi na makaa ya mawe katika mchanganyiko wa uzalishaji kwa kutumia `filter()` na `reduce()`
+- **Husasisha** vipengele vingi vya kiolesura cha mtumiaji kwa data za mazingira zilizopangiliwa
+- **Hutoa** ujumbe wa hitilafu unaoeleweka kwa mtumiaji maombi ya API yanaposhindwa
+
+**Dhana muhimu za kisasa za JavaScript zinazoonyeshwa:**
+- **Kiolezo cha maandishi** kwa sintaksia ya `${}` ili kupanga maandishi kwa urahisi
+- **Ushughulikiaji wa hitilafu** kwa kutumia bloku za try/catch ili kuunda programu thabiti
+- **Mbinu ya Async/await** ya kushughulikia maombi ya mtandao kwa ufanisi
+- **Mbinu za safu** kama `filter()` na `reduce()` za kufanya kazi na orodha za data
+- **Kuunganisha mbinu** kwa ajili ya udhibiti mwingi wa DOM
+
+✅ Kitendaji hiki kinaonyesha dhana kadhaa muhimu za uundaji wa wavuti - kuwasiliana na seva za nje, kuchakata data, kusasisha violesura na kushughulikia hitilafu kwa ufanisi. Hizi ni stadi za msingi ambazo wasanidi programu wataalamu hutumia mara kwa mara.
 
 ```mermaid
 flowchart TD
-    A[Anza Wito la API] --> B[Pata Ombi]
-    B --> C{Mtandao Umefanikiwa?}
-    C -->|Hapana| D[Kosa la Mtandao]
-    C -->|Ndiyo| E{Majibu Sawa?}
-    E -->|Hapana| F[Kosa la API]
-    E -->|Ndiyo| G[Tafsiri JSON]
-    G --> H{Data Sahihi?}
-    H -->|Hapana| I[Kosa la Data]
-    H -->|Ndiyo| J[Sasisha UI]
+    A[Start API Call] --> B[Fetch Request]
+    B --> C{Network Success?}
+    C -->|No| D[Network Error]
+    C -->|Yes| E{Response OK?}
+    E -->|No| F[API Error]
+    E -->|Yes| G[Parse JSON]
+    G --> H{Valid Data?}
+    H -->|No| I[Data Error]
+    H -->|Yes| J[Update UI]
     
-    D --> K[Onyesha Ujumbe wa Kosa]
+    D --> K[Show Error Message]
     F --> K
     I --> K
-    J --> L[Ficha Kupakia]
+    J --> L[Hide Loading]
     K --> L
     
     style A fill:#e1f5fe
@@ -487,168 +528,171 @@ flowchart TD
     style K fill:#ffebee
     style L fill:#f3e5f5
 ```
-### 🔄 **Kipimo cha Mafunzo**
-**Kuelewa Mfumo Kamili**: Thibitisha utaalamu wako wa mtiririko mzima:
-- ✅ Jinsi marejeleo ya DOM yanavyomruhusu JavaScript kudhibiti interface
-- ✅ Kwa nini hifadhi ya ndani huunda kuishi kati ya vikao vya kivinjari
-- ✅ Jinsi async/await inavyofanya simu za API bila kuzima kiongezi
-- ✅ Nini hutokea wakati simu za API zinashindwa na jinsi makosa yanavyoshughulikiwa
-- ✅ Kwa nini uzoefu wa mtumiaji unajumuisha hali za upakiaji na ujumbe wa makosa
 
-🎉 **Umefanikisha:** Umeunda kiongezi cha kivinjari kinachofanya:
-- **Kuunganisha** na mtandao na kuchukua data halisi ya mazingira
-- **Kuhifadhi** mipangilio ya mtumiaji kati ya vikao
-- **Kushughulikia** makosa kwa ustadi badala ya kuvunjika
-- **Kutoa** uzoefu laini, wa kitaalamu kwa mtumiaji
+### 🔄 **Tathmini ya Kialimu**
+**Uelewa Kamili wa Mfumo**: Thibitisha umahiri wako wa mtiririko mzima:
+- ✅ Jinsi marejeleo ya DOM yanavyowezesha JavaScript kudhibiti kiolesura
+- ✅ Kwa nini hifadhi ya ndani huhifadhi data kati ya vipindi vya kivinjari
+- ✅ Jinsi async/await inavyowezesha kupiga simu za API bila kufungia kiendelezi
+- ✅ Kinachotokea simu za API zinaposhindwa na jinsi makosa yanavyoshughulikiwa
+- ✅ Kwa nini uzoefu wa mtumiaji hujumuisha hali za upakiaji na ujumbe wa makosa
 
-Jaribu kazi yako kwa kuendesha `npm run build` na kusasisha kiongezi chako katika kivinjari. Sasa una kifuatilia kina cha athari za kaboni kinachofanya kazi. Somo lijalo litaongeza utendakazi wa ikoni ya mabadiliko kumalizia kiongezi.
+🎉 **Ulichokamilisha:** Umeunda kiendelezi cha kivinjari ambacho:
+- **Huunganishwa** kwenye intaneti na kupata data halisi ya mazingira
+- **Huhifadhi** mipangilio ya mtumiaji kati ya vipindi
+- **Hushughulikia** makosa kwa ustadi badala ya kuacha kufanya kazi
+- **Hutoa** uzoefu mzuri na wa kitaalamu kwa mtumiaji
+
+Jaribu kazi yako kwa kuendesha `npm run build` na kuonyesha upya kiendelezi chako kwenye kivinjari. Sasa una kifuatiliaji cha kiwango cha kaboni kinachofanya kazi. Somo linalofuata litaongeza utendaji unaobadilika wa ikoni ili kukamilisha kiendelezi.
 
 ---
 
-## Changamoto ya GitHub Copilot Agent 🚀
+## Changamoto ya Wakala wa GitHub Copilot 🚀
 
 Tumia hali ya Agent kukamilisha changamoto ifuatayo:
-**Description:** Boreshsha upanuzi wa kivinjari kwa kuongeza maboresho ya kushughulikia makosa na vipengele vya uzoefu wa mtumiaji. Changamoto hii itakusaidia kufanya mazoezi ya kufanya kazi na APIs, hifadhi ya ndani, na uendeshaji wa DOM kwa kutumia mifumo ya kisasa ya JavaScript.
 
-**Prompt:** Tengeneza toleo lililoboreshwa la kazi displayCarbonUsage ambalo linajumuisha: 1) Mbinu ya kujaribu tena kwa miito ya API iliyoshindwa kwa matumizi ya ondoa hujuma wa kufanya marudio, 2) Uhakiki wa pembejeo wa msimbo wa kanda kabla ya kufanya mwito wa API, 3) Uhuishaji wa upakiaji na viashiria vya maendeleo, 4) Kuhifadhi majibu ya API katika localStorage kwa nyakati za kumalizika (hifadhi kwa dakika 30), na 5) Kipengele cha kuonyesha data za kihistoria kutoka kwa miito ya awali ya API. Pia ongeza maelezo sahihi ya aina za TypeScript-style JSDoc kuelezea vigezo vyote vya kazi na aina za marejeo.
+**Maelezo:** Boresha kiendelezi cha kivinjari kwa kuongeza maboresho ya kushughulikia makosa na vipengele vya uzoefu wa mtumiaji. Changamoto hii itakusaidia kujizoeza kufanya kazi na API, hifadhi ya ndani, na udhibiti wa DOM kwa kutumia mifumo ya kisasa ya JavaScript.
 
-Jifunze zaidi kuhusu [agent mode](https://code.visualstudio.com/blogs/2025/02/24/introducing-copilot-agent-mode) hapa.
+**Maelekezo:** Unda toleo lililoboreshwa la kitendakazi cha displayCarbonUsage linalojumuisha: 1) Utaratibu wa kujaribu tena simu za API zilizoshindwa kwa kutumia muda wa kusubiri unaoongezeka kwa kasi, 2) Uthibitishaji wa ingizo la msimbo wa eneo kabla ya kupiga simu ya API, 3) Uhuishaji wa upakiaji wenye viashiria vya maendeleo, 4) Kuhifadhi majibu ya API kwenye localStorage pamoja na mihuri ya muda wa kuisha (yahifadhi kwa dakika 30), na 5) Kipengele cha kuonyesha data ya kihistoria kutoka kwa simu za awali za API. Pia ongeza maoni sahihi ya JSDoc ya mtindo wa TypeScript ili kueleza vigezo vyote vya kitendakazi na aina za thamani zinazorejeshwa.
+
+Jifunze zaidi kuhusu [hali ya agent](https://code.visualstudio.com/blogs/2025/02/24/introducing-copilot-agent-mode) hapa.
 
 ## 🚀 Changamoto
 
-Panua uelewa wako wa APIs kwa kuchunguza wingi wa APIs zinazopatikana kwenye kivinjari kwa maendeleo ya wavuti. Chagua moja ya APIs hizi za kivinjari na tengeneza onyesho dogo:
+Panua uelewa wako wa API kwa kuchunguza API nyingi za kivinjari zinazopatikana kwa ajili ya uundaji wa wavuti. Chagua moja ya API hizi za kivinjari na utengeneze onyesho dogo:
 
-- [Geolocation API](https://developer.mozilla.org/docs/Web/API/Geolocation_API) - Pata eneo la mtumiaji kwa sasa
-- [Notification API](https://developer.mozilla.org/docs/Web/API/Notifications_API) - Tuma arifa za desktop
-- [HTML Drag and Drop API](https://developer.mozilla.org/docs/Web/API/HTML_Drag_and_Drop_API) - Tengeneza interfaces za kuvuta na kuachia zinazoingiliana
-- [Web Storage API](https://developer.mozilla.org/docs/Web/API/Web_Storage_API) - Mbinu za hifadhi ya ndani za hali ya juu
-- [Fetch API](https://developer.mozilla.org/docs/Web/API/Fetch_API) - Mbadala wa kisasa kwa XMLHttpRequest
+- [Geolocation API](https://developer.mozilla.org/docs/Web/API/Geolocation_API) - Pata eneo la sasa la mtumiaji
+- [Notification API](https://developer.mozilla.org/docs/Web/API/Notifications_API) - Tuma arifa za kompyuta
+- [HTML Drag and Drop API](https://developer.mozilla.org/docs/Web/API/HTML_Drag_and_Drop_API) - Unda violesura shirikishi vya kuburuta vitu
+- [Web Storage API](https://developer.mozilla.org/docs/Web/API/Web_Storage_API) - Mbinu za hali ya juu za hifadhi ya ndani
+- [Fetch API](https://developer.mozilla.org/docs/Web/API/Fetch_API) - Mbadala wa kisasa wa XMLHttpRequest
 
 **Maswali ya utafiti ya kuzingatia:**
-- Ni matatizo gani ya dunia halisi API hii huyakidhi?
-- API inashughulikia vipi makosa na visa vya pembezoni?
-- Kuna masuala gani ya usalama yanayojitokeza wakati wa kutumia API hii?
-- API hii inaungwa mkono kwa upana gani katika vivinjari tofauti?
+- API hii hutatua matatizo gani ya ulimwengu halisi?
+- API hii hushughulikiaje makosa na hali zisizo za kawaida?
+- Ni mambo gani ya usalama yanayopaswa kuzingatiwa unapotumia API hii?
+- API hii inatumika kwa kiwango gani katika vivinjari mbalimbali?
 
-Baada ya utafiti wako, tambua sifa gani hufanya API iwe rafiki kwa waendelezaji na yenye kutegemeka.
+Baada ya utafiti wako, bainisha sifa zinazofanya API iwe rahisi kwa wasanidi programu na ya kuaminika.
 
-## Jaribio Baada ya Somo
+## Jaribio la Baada ya Somo
 
-[Jaribio baada ya somo](https://ff-quizzes.netlify.app/web/quiz/26)
+[Jaribio la baada ya somo](https://ff-quizzes.netlify.app/web/quiz/26)
 
-## Mapitio & Kujifunza Binafsi
+## Mapitio na Kujisomea
 
-Umejifunza kuhusu LocalStorage na APIs katika somo hili, zote zikiwa zenye manufaa sana kwa mtaalamu wa wavuti. Je, unaweza kufikiria jinsi vitu hivi viwili vinavyofanya kazi pamoja? Fikiria jinsi ungevutia usanifu wa tovuti itakayohifadhi vitu vinavyotumika na API.
+Katika somo hili ulijifunza kuhusu LocalStorage na API, ambazo zote zina manufaa makubwa kwa wasanidi wavuti wa kitaalamu. Je, unaweza kufikiria jinsi vitu hivi viwili vinavyofanya kazi pamoja? Fikiria jinsi ungeunda usanifu wa tovuti inayohifadhi vitu vitakavyotumiwa na API.
 
 ### ⚡ **Unachoweza Kufanya Katika Dakika 5 Zijazo**
-- [ ] Fungua tabo la DevTools Application na chunguza localStorage kwenye tovuti yoyote
-- [ ] Tengeneza fomu rahisi ya HTML na jaribu uthibitishaji wa fomu kwenye kivinjari
-- [ ] Jaribu kuhifadhi na kupata data kwa kutumia localStorage kwenye console ya kivinjari
-- [ ] Chunguza data ya fomu inayotumwa kwa kutumia tabo la Mtandao (Network)
+- [ ] Fungua kichupo cha Application kwenye DevTools na uchunguze localStorage kwenye tovuti yoyote
+- [ ] Unda fomu rahisi ya HTML na ujaribu uthibitishaji wa fomu kwenye kivinjari
+- [ ] Jaribu kuhifadhi na kupata data ukitumia localStorage kwenye dashibodi ya kivinjari
+- [ ] Kagua data ya fomu inayowasilishwa ukitumia kichupo cha Network
 
-### 🎯 **Unachoweza Kufanikisha Saa Hii**
-- [ ] Kamilisha jaribio baada ya somo na kuelewa dhana za kushughulikia fomu
-- [ ] Tengeneza fomu ya upanuzi wa kivinjari inayohifadhi mapendeleo ya mtumiaji
-- [ ] Tekeleza uthibitishaji wa fomu upande wa mteja na ujumbe wa makosa wenye msaada
-- [ ] Fanya mazoezi ya kutumia chrome.storage API kwa ajili ya kuhifadhi data za upanuzi
-- [ ] Tengeneza interface ya mtumiaji inayojibu mipangilio iliyohifadhiwa ya mtumiaji
+### 🎯 **Unachoweza Kukamilisha Katika Saa Hii**
+- [ ] Kamilisha jaribio la baada ya somo na uelewe dhana za kushughulikia fomu
+- [ ] Unda fomu ya kiendelezi cha kivinjari inayohifadhi mapendeleo ya mtumiaji
+- [ ] Tekeleza uthibitishaji wa fomu upande wa mteja wenye ujumbe wa makosa unaosaidia
+- [ ] Jizoeze kutumia chrome.storage API kuhifadhi data ya kiendelezi
+- [ ] Unda kiolesura cha mtumiaji kinachoitikia mipangilio iliyohifadhiwa ya mtumiaji
 
-### 📅 **Ujenzi wa Upanuzi Wako kwa Wiki Moja**
-- [ ] Kamilisha upanuzi wa kivinjari wenye kazi kamili za fomu
-- [ ] Zaidi ujuzi wa aina mbalimbali za hifadhi: za ndani (local), za usawazishaji (sync), na za kikao (session)
-- [ ] Tekeleza vipengele vya juu vya fomu kama kujaza moja kwa moja na uthibitishaji
-- [ ] Ongeza kazi za kuingiza/kuondoa data za mtumiaji
-- [ ] Jaribu upanuzi wako kwa kina katika vivinjari tofauti
-- [ ] Fanyia maboresho uzoefu wa mtumiaji na kushughulikia makosa kwenye upanuzi wako
+### 📅 **Ujenzi wa Kiendelezi Wako wa Wiki Nzima**
+- [ ] Kamilisha kiendelezi kamili cha kivinjari chenye utendaji wa fomu
+- [ ] Fahamu vyema chaguo mbalimbali za hifadhi: local, sync, na session storage
+- [ ] Tekeleza vipengele vya hali ya juu vya fomu kama vile ukamilishaji otomatiki na uthibitishaji
+- [ ] Ongeza utendaji wa kuagiza/kusafirisha data ya mtumiaji
+- [ ] Jaribu kiendelezi chako kwa kina kwenye vivinjari mbalimbali
+- [ ] Boresha uzoefu wa mtumiaji na ushughulikiaji wa makosa wa kiendelezi chako
 
-### 🌟 **Utaalam Wako wa API za Wavuti kwa Mwezi Mmoja**
-- [ ] Tengeneza programu ngumu kwa kutumia APIs za hifadhi za kivinjari mbalimbali
-- [ ] Jifunze mifumo ya maendeleo inayotegemea offline kwanza
-- [ ] Changia katika miradi ya chanzo wazi inayohusiana na uhifadhi wa data
-- [ ] Kuwa mtaalamu katika maendeleo yanayozingatia faragha na uzingativu wa GDPR
-- [ ] Tengeneza maktaba zinazoweza kutumika tena za kushughulikia fomu na usimamizi wa data
-- [ ] Sambaza maarifa kuhusu APIs za wavuti na maendeleo ya upanuzi
+### 🌟 **Umahiri Wako wa API za Wavuti wa Mwezi Mzima**
+- [ ] Unda programu changamano kwa kutumia API mbalimbali za hifadhi za kivinjari
+- [ ] Jifunze kuhusu mifumo ya uundaji inayotanguliza utendaji bila mtandao
+- [ ] Changia katika miradi huria inayohusisha uhifadhi wa data
+- [ ] Fahamu vyema uundaji unaolenga kulinda faragha na uzingatiaji wa GDPR
+- [ ] Unda maktaba zinazoweza kutumika tena za kushughulikia fomu na kudhibiti data
+- [ ] Shiriki maarifa kuhusu API za wavuti na uundaji wa viendelezi
 
-## 🎯 Ratiba Yako ya Utaalam wa Maendeleo ya Upanuzi
+## 🎯 Ratiba Yako ya Kufikia Umahiri wa Uundaji wa Viendelezi
 
 ```mermaid
 timeline
-    title Maendeleo ya Kujifunza Muunganisho wa API & Uhifadhi
+    title API Integration & Storage Learning Progression
     
-    section Misingi ya DOM (dakika 15)
-        Marejeleo ya Vipengele: ujuzi wa querySelector
-                               : Usanidi wa msikilizaji wa matukio
-                               : Misingi ya usimamizi wa hali
+    section DOM Fundamentals (15 minutes)
+        Element References: querySelector mastery
+                          : Event listener setup
+                          : State management basics
         
-    section Uhifadhi wa Ndani (dakika 20)
-        Uhifadhi wa Data: Uhifadhi wa funguo-thamani
-                       : Usimamizi wa kikao
-                       : Usimamizi wa mapendeleo ya mtumiaji
-                       : Zana za ukaguzi wa uhifadhi
+    section Local Storage (20 minutes)
+        Data Persistence: Key-value storage
+                        : Session management
+                        : User preference handling
+                        : Storage inspection tools
         
-    section Kushughulikia Fomu (dakika 25)
-        Ingizo la Mtumiaji: Uthibitishaji wa fomu
-                          : Kuzuia matukio
-                          : Utoaji data
-                          : Mabadiliko ya hali ya UI
+    section Form Handling (25 minutes)
+        User Input: Form validation
+                  : Event prevention
+                  : Data extraction
+                  : UI state transitions
         
-    section Muunganisho wa API (dakika 35)
-        Mawasiliano ya Nje: Maombi ya HTTP
-                           : Mifumo ya uthibitishaji
-                           : Uchambuzi wa data ya JSON
-                           : Ushughulikiaji wa majibu
+    section API Integration (35 minutes)
+        External Communication: HTTP requests
+                              : Building request URLs
+                              : JSON data parsing
+                              : Response handling
         
-    section Ufanyaji wa Async (dakika 40)
-        JavaScript ya Kisasa: Ushughulikiaji wa ahadi
-                            : Mifumo ya async/await
-                            : Usimamizi wa makosa
-                            : Operesheni zisizozuia
+    section Async Programming (40 minutes)
+        Modern JavaScript: Promise handling
+                         : Async/await patterns
+                         : Error management
+                         : Non-blocking operations
         
-    section Ushughulikiaji wa Makosa (dakika 30)
-        Maombi Imara: Mipangilio ya jaribu/kamata
-                      : Ujumbe rafiki kwa mtumiaji
-                      : Upunguzaji wa hofu polepole
-                      : Mbinu za kutatua kasoro
+    section Error Handling (30 minutes)
+        Robust Applications: Try/catch blocks
+                           : User-friendly messages
+                           : Graceful degradation
+                           : Debugging techniques
         
-    section Mifumo ya Juu (wiki 1)
-        Maendeleo ya Kitaalamu: Mikakati ya kuhifadhi cache
-                               : Kuzuia viwango vya maombi
-                               : Mifumo ya kujaribu tena
-                               : Uboreshaji wa utendaji
+    section Advanced Patterns (1 week)
+        Professional Development: Caching strategies
+                                : Rate limiting
+                                : Retry mechanisms
+                                : Performance optimization
         
-    section Ujuzi wa Uzalishaji (mwezi 1)
-        Vipengele vya Kampuni: Mbinu bora za usalama
-                             : Toleo la API
-                             : Ufuatiliaji & uandikaji
-                             : Miundo changamano inayoweza kupanuka
+    section Production Skills (1 month)
+        Enterprise Features: Security best practices
+                           : API versioning
+                           : Monitoring & logging
+                           : Scalable architecture
 ```
-### 🛠️ Muhtasari wa Zana Zako za Maendeleo ya Full-Stack
 
-Baada ya kumaliza somo hili, sasa una:
-- **Utaalam wa DOM**: Kulenga na uendeshaji wa vipengele kwa usahihi
-- **Ujuzi wa Hifadhi**: Usimamizi wa data endelevu kwa localStorage
-- **Uunganishaji wa API**: Kupata data kwa wakati halisi na uthibitishaji
-- **Programu Asynchronous**: Operesheni zisizozuia kwa JavaScript ya kisasa
-- **Kushughulikia Makosa**: Programu thabiti zinazoshughulikia makosa kwa uangalifu
-- **Uzoefu wa Mtumiaji**: Hali za upakiaji, uthibitisho, na mwingiliano laini
+### 🛠️ Muhtasari wa Zana Zako za Uundaji wa Mifumo Kamili
+
+Baada ya kukamilisha somo hili, sasa una:
+- **Umahiri wa DOM**: Kulenga na kudhibiti vipengele kwa usahihi
+- **Utaalamu wa Hifadhi**: Usimamizi wa data endelevu kwa kutumia localStorage
+- **Uunganishaji wa API**: Upataji wa data wa wakati halisi na uchanganuzi wa JSON
+- **Upangaji Programu Asinkroni**: Operesheni zisizozuia utendaji kwa kutumia JavaScript ya kisasa
+- **Ushughulikiaji wa Makosa**: Programu imara zinazoshughulikia hitilafu kwa ustadi
+- **Uzoefu wa Mtumiaji**: Hali za upakiaji, uthibitishaji, na mwingiliano laini
 - **Mifumo ya Kisasa**: fetch API, async/await, na vipengele vya ES6+
 
 **Ujuzi wa Kitaalamu Uliopata**: Umetekeleza mifumo inayotumika katika:
 - **Programu za Wavuti**: Programu za ukurasa mmoja zenye vyanzo vya data vya nje
-- **Maendeleo ya Simu**: Programu zinazoendeshwa na API zenye uwezo wa kutumika offline
-- **Programu za Desktop**: Programu za Electron zenye hifadhi endelevu
-- **Mifumo ya Kiasasi**: Uthibitishaji, kuhifadhi kwa cache, na kushughulikia makosa
-- **Mifumo ya Kisasa**: Mifumo ya usimamizi wa data ya React/Vue/Angular
+- **Uundaji wa Programu za Simu**: Programu zinazoendeshwa na API zenye uwezo wa kufanya kazi bila mtandao
+- **Programu za Kompyuta**: Programu za Electron zenye hifadhi endelevu
+- **Mifumo ya Biashara**: Uthibitishaji, uwekaji akiba, na ushughulikiaji wa makosa
+- **Mifumo ya Kisasa ya Uundaji**: Mifumo ya usimamizi wa data ya React/Vue/Angular
 
-**Kiwango Kifuatayo**: Uko tayari kuchunguza mada za hali ya juu kama mikakati ya caching, muunganisho wa wakati halisi wa WebSocket, au usimamizi tata wa hali!
+**Hatua Inayofuata**: Uko tayari kuchunguza mada za hali ya juu kama vile mikakati ya uwekaji akiba, miunganisho ya WebSocket ya wakati halisi, au usimamizi changamano wa hali!
 
-## Kazi ya Nyumbani
+## Kazi
 
-[Kubali API](assignment.md)
+[Tumia API](assignment.md)
 
 ---
 
 <!-- CO-OP TRANSLATOR DISCLAIMER START -->
-**Tangazo la Kutojihusisha**:
-Nyaraka hii imefasiriwa kwa kutumia huduma ya tafsiri ya AI [Co-op Translator](https://github.com/Azure/co-op-translator). Ingawa tunajitahidi kwa usahihi, tafadhali fahamu kuwa tafsiri za kiotomatiki zinaweza kuwa na makosa au vipungufu. Nakala ya asili katika lugha yake ya asili inapaswa kuchukuliwa kama chanzo cha mamlaka. Kwa taarifa muhimu, tafsiri ya mtaalamu wa kibinadamu inashauriwa. Hatujawajibika kwa kutoelewana au tafsiri potofu zinazotokana na matumizi ya tafsiri hii.
+**Kionyozo**:
+Hati hii imetafsiriwa kwa kutumia huduma ya tafsiri ya AI [Co-op Translator](https://github.com/Azure/co-op-translator). Ingawa tunajitahidi kupata usahihi, tafadhali fahamu kwamba tafsiri za kiotomatiki zinaweza kuwa na makosa au upungufu wa usahihi. Hati ya asili katika lugha yake halisi inapaswa kuchukuliwa kama chanzo cha mamlaka. Kwa taarifa muhimu, tafsiri ya kitaalamu inayofanywa na binadamu inapendekezwa. Hatutojibu kwa kuelewa vibaya au tafsiri potofu zinazotokea kutokana na matumizi ya tafsiri hii.
 <!-- CO-OP TRANSLATOR DISCLAIMER END -->

@@ -27,8 +27,9 @@ journey
       Pull Requests: 5: You
       Open Source: 5: You
 ```
+
 ## Pre-Lecture Quiz
-[Pre-lecture quiz](https://ff-quizzes.netlify.app)
+[Pre-lecture quiz](https://ff-quizzes.netlify.app/web/quiz/3)
 
 ## Introduction
 
@@ -141,6 +142,7 @@ flowchart TD
     style H fill:#c8e6c9
     style N fill:#ff4081,color:#fff
 ```
+
 ### Task: Create Your First Repository!
 
 > 🎯 **Your Mission (and I'm so excited for you!)**: We're going to create your very first GitHub repository together! By the time we're done here, you'll have your own little corner of the internet where your code lives, and you'll have made your first "commit" (that's developer speak for saving your work in a really smart way). 
@@ -342,6 +344,7 @@ stateDiagram-v2
         Snapshot created
     end note
 ```
+
 > **Remember**: Even experienced developers sometimes forget the exact commands. Having this workflow become muscle memory takes practice - you're doing great!
 
 #### Modern Git workflows
@@ -397,6 +400,7 @@ flowchart LR
     style J fill:#e8f5e8
     style L fill:#fff3e0
 ```
+
 In your repository, navigate to `Insights > Community` to see how your project compares to recommended community standards.
 
 Want to make your repository look professional and welcoming? Head over to your repository and click on `Insights > Community`. This cool feature shows you how your project compares to what the GitHub community considers "good repository practices."
@@ -529,6 +533,7 @@ mindmap
       Small focused changes
       Good documentation
 ```
+
 > **Confidence booster**: Every single developer you admire was once nervous about their first pull request. The GitHub community is incredibly welcoming to newcomers!
 
 1. **Open a PR**. Next, you want to open up a PR. You do that by navigating to the forked repo on GitHub. You will see an indication on GitHub where it asks whether you want to create a new PR, you click that and you are taken to an interface where you can change commit message title, give it a more suitable description. Now the maintainer of the repo you forked will see this PR and _fingers crossed_ they will appreciate and _merge_ your PR. You are now a contributor, yay :)
@@ -592,6 +597,7 @@ flowchart TD
     style L fill:#c8e6c9
     style M fill:#fff59d
 ```
+
 You're not just learning to code here – you're preparing to join a global family of builders who wake up every day thinking "How can we make the digital world a little bit better?" Welcome to the club! 🌟
 
 First, let's find a repository (or **repo**) on GitHub of interest to you and to which you'd like to contribute a change. You will want to copy its contents to your machine.
@@ -656,7 +662,7 @@ I'm not gonna lie – you'll probably laugh at some point (especially when you b
 Don't have a coding buddy yet? No worries at all! The GitHub community is packed with incredibly welcoming people who remember what it was like to be new. Look for repositories with "good first issue" labels – they're basically saying "Hey beginners, come learn with us!" How awesome is that?
 
 ## Post-Lecture Quiz
-[Post-lecture quiz](https://ff-quizzes.netlify.app/web/en/)
+[Post-lecture quiz](https://ff-quizzes.netlify.app/web/quiz/4)
 
 ## Review & Keep Learning
 
@@ -757,6 +763,7 @@ journey
       Leading: 5: You
       Inspiring Others: 5: You
 ```
+
 > 🌍 **Welcome to the global developer community!** You now have the tools to collaborate with millions of developers worldwide. Your first contribution might seem small, but remember - every major open source project started with someone making their very first commit. The question isn't if you'll make an impact, but what amazing project will benefit from your unique perspective first! 🚀
 
 Remember: every expert was once a beginner. You've got this! 💪
@@ -765,5 +772,5 @@ Remember: every expert was once a beginner. You've got this! 💪
 
 <!-- CO-OP TRANSLATOR DISCLAIMER START -->
 **Disclaimer**:
-This document has been translated using the AI translation service [Co-op Translator](https://github.com/Azure/co-op-translator). While we strive for accuracy, please be aware that automated translations may contain errors or inaccuracies. The original document in its native language should be considered the authoritative source. For critical information, professional human translation is recommended. We are not liable for any misunderstandings or misinterpretations arising from the use of this translation.
+This document has been translated using AI translation service [Co-op Translator](https://github.com/Azure/co-op-translator). While we strive for accuracy, please be aware that automated translations may contain errors or inaccuracies. The original document in its native language should be considered the authoritative source. For critical information, professional human translation is recommended. We are not liable for any misunderstandings or misinterpretations arising from the use of this translation.
 <!-- CO-OP TRANSLATOR DISCLAIMER END -->

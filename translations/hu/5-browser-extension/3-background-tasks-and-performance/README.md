@@ -1,161 +1,164 @@
-# Böngészőbővítmény projekt 3. rész: Ismerkedés a háttérfeladatokkal és a teljesítménnyel
+# Böngészőbővítmény-projekt, 3. rész: Ismerkedés a háttérfeladatokkal és a teljesítménnyel
 
 ```mermaid
 journey
-    title A Teljesítmény Optimalizálásod Útja
-    section Alapok
-      Tanulj böngésző eszközökről: 3: Student
-      Értsd meg a profilozást: 4: Student
-      Azonosítsd a szűk keresztmetszeteket: 4: Student
-    section Bővítési Funkciók
-      Építs színrendszert: 4: Student
-      Készíts háttérfeladatokat: 5: Student
-      Frissíts ikonokat dinamikusan: 5: Student
-    section Optimalizálás
-      Figyeld a teljesítményt: 5: Student
-      Hibakeresés: 4: Student
-      Csiszold a élményt: 5: Student
+    title Your Performance Optimization Journey
+    section Foundation
+      Learn browser tools: 3: Student
+      Understand profiling: 4: Student
+      Identify bottlenecks: 4: Student
+    section Extension Features
+      Build color system: 4: Student
+      Create background tasks: 5: Student
+      Update icons dynamically: 5: Student
+    section Optimization
+      Monitor performance: 5: Student
+      Debug issues: 4: Student
+      Polish experience: 5: Student
 ```
-Gondolkodtál már valaha azon, hogy mi teszi egyes böngészőbővítményeket gyorsnak és reszponzívnak, míg mások lassúnak tűnnek? A titok abban rejlik, hogy mi történik a színfalak mögött. Míg a felhasználók kattintgatnak a bővítményed felületén, egy egész háttérfolyamatok világa csendben kezeli az adatlekéréseket, az ikonfrissítéseket és a rendszererőforrásokat.
 
-Ez a böngészőbővítmény sorozatunk utolsó leckéje, és most simán működőképesre hozzuk a szénlábnyom-követődet. Dinamikus ikonfrissítéseket fogsz hozzáadni, és megtanulod, hogyan észleld időben a teljesítményproblémákat. Olyan ez, mint egy versenyautó beállítása – egy kis optimalizáció is hatalmas különbséget tesz abban, hogy minden hogyan fut.
+Gondolkodtál már azon, mitől érződnek egyes böngészőbővítmények gyorsnak és reszponzívnak, míg mások lomhának? A titok a háttérben zajló folyamatokban rejlik. Miközben a felhasználók a bővítmény felületén kattintgatnak, a háttérben folyamatok kezelik az adatok lekérését, az ikonok frissítését és a rendszererőforrásokat.
 
-Amikor végeztünk, egy kifinomult bővítményed lesz, és érted majd azokat a teljesítményelveket, amelyek megkülönböztetik a jó webalkalmazásokat a kiválóaktól. Merüljünk el a böngészőoptimalizálás világában.
+Ez a böngészőbővítményekről szóló sorozatunk utolsó leckéje, amelyben gördülékenyen működő szénlábnyom-követőt készítünk. Dinamikus ikonfrissítéseket adsz hozzá, és megtanulod felismerni a teljesítményproblémákat, mielőtt gondot okoznának. Olyan ez, mint egy versenyautó finomhangolása: apró optimalizálások is óriási különbséget jelenthetnek a működésben.
 
-## Bevezető kvíz
+A lecke végére egy kifinomult bővítményed lesz, és megérted azokat a teljesítményelveket, amelyek megkülönböztetik a jó webalkalmazásokat a kiválóaktól. Merüljünk el a böngészők optimalizálásának világában!
 
-[Bevezető kvíz](https://ff-quizzes.netlify.app/web/quiz/27)
+## Óra előtti kvíz
+
+[Óra előtti kvíz](https://ff-quizzes.netlify.app/web/quiz/27)
 
 ### Bevezetés
 
-Az előző leckék során építettél egy űrlapot, csatlakoztattad egy API-hoz, és foglalkoztál aszinkron adatlekéréssel. A bővítményed szépen formálódik.
+Az előző leckékben űrlapot készítettél, API-hoz csatlakoztattad, és foglalkoztál az aszinkron adatlekéréssel. A bővítményed szépen kezd formát ölteni.
 
-Most hozzá kell adnunk az utolsó simításokat – például hogy az a bővítményikon színt váltson a szénadatok alapján. Ez nekem mindig a NASA Apollo űrhajóján alkalmazott optimalizáció jut eszembe, ahol mindent optimalizálniuk kellett. Nem engedhették meg maguknak az elvesztegetett ciklusokat vagy memóriát, mert az életek függtek a teljesítménytől. Bár a mi böngészőbővítményünk nem ennyire kritikus, ugyanazok az elvek érvényesek – a hatékony kód jobb felhasználói élményt teremt.
+Most jöhetnek az utolsó simítások – például az, hogy a bővítmény ikonja a szén-dioxid-adatok alapján változtassa a színét. Ez arra emlékeztet, ahogyan a NASA-nak minden rendszert optimalizálnia kellett az Apollo űrhajón. Nem engedhették meg maguknak az elvesztegetett ciklusokat vagy memóriát, hiszen életek múlottak a teljesítményen. A böngészőbővítményünk nem ennyire kritikus, de ugyanazok az elvek érvényesek: a hatékony kód jobb felhasználói élményt teremt.
 
 ```mermaid
 mindmap
-  root((Teljesítmény és Háttérfeladatok))
+  root((Performance & Background Tasks))
     Browser Performance
       Rendering Pipeline
-      Eszközoptimalizálás
-      DOM Manipuláció
-      JavaScript Végrehajtás
+      Asset Optimization
+      DOM Manipulation
+      JavaScript Execution
     Profiling Tools
-      Fejlesztői Eszközök
-      Teljesítmény Fül
-      Idővonal Elemzés
-      Szűk keresztmetszet észlelés
+      Developer Tools
+      Performance Tab
+      Timeline Analysis
+      Bottleneck Detection
     Extension Architecture
-      Háttér szkriptek
-      Tartalom szkriptek
-      Üzenetküldés
-      Ikon Kezelés
+      Background Scripts
+      Content Scripts
+      Message Passing
+      Icon Management
     Optimization Strategies
-      Kód Feldarabolás
-      Lusta Betöltés
-      Gyorsítótárazás
-      Erőforrás Tömörítés
+      Code Splitting
+      Lazy Loading
+      Caching
+      Resource Compression
     Visual Feedback
-      Dinamikus Ikonok
-      Színkódolás
-      Valós idejű Frissítések
-      Felhasználói Élmény
+      Dynamic Icons
+      Color Coding
+      Real-time Updates
+      User Experience
 ```
+
 ## A webes teljesítmény alapjai
 
-Ha a kódod hatékonyan fut, az emberek tényleg *érzik* a különbséget. Ismered azt a pillanatot, amikor egy oldal azonnal betöltődik, vagy egy animáció simán fut? Ez a jó teljesítmény működés közben.
+Ha a kódod hatékonyan fut, az emberek ténylegesen *érzik* a különbséget. Ismerős az az érzés, amikor egy oldal azonnal betöltődik, vagy egy animáció gördülékenyen fut? Ez a jó teljesítmény hatása.
 
-A teljesítmény nemcsak a sebességről szól – arról is, hogy olyan webes élményeket hozz létre, amelyek természetesek, nem pedig esetlenek és frusztrálóak. A számítástechnika korai napjaiban Grace Hopper híresen tartott az asztalán egy nanomásodpercet (egy lábnyi huzalt), hogy megmutassa, milyen messzire utazik a fény egy milliárdod másodperc alatt. Ez volt az ő módja annak, hogy megmagyarázza, miért számít minden mikroperc a számítástechnikában. Nézzük meg azokat a detektív eszközöket, amelyek segítenek kideríteni, mi lassít le valamit.
+A teljesítmény nem csak a sebességről szól – hanem arról is, hogy a webes élmények természetesnek hassanak, ne nehézkesnek és frusztrálónak. A számítástechnika korai időszakában Grace Hopper híresen egy nanomásodpercet jelképező tárgyat tartott az asztalán: (egy nagyjából egy láb hosszú drótdarabot) hogy megmutassa, mekkora utat tesz meg a fény a másodperc egy milliárdod része alatt. Ezzel szemléltette, miért számít a számítástechnikában minden mikroszekundum. Ismerkedjünk meg azokkal a nyomozóeszközökkel, amelyek segítenek kideríteni, mi lassítja a dolgokat.
 
-> "A weboldal teljesítmény két dologról szól: milyen gyorsan töltődik be az oldal, és milyen gyorsan fut rajta a kód." -- [Zack Grossbart](https://www.smashingmagazine.com/2012/06/javascript-profiling-chrome-developer-tools/)
+> „A webhely teljesítményének két összetevője van: milyen gyorsan töltődik be az oldal, és milyen gyorsan fut rajta a kód.” — [Zack Grossbart](https://www.smashingmagazine.com/2012/06/javascript-profiling-chrome-developer-tools/)
 
-Az a téma, hogyan lehet az oldalakat villámgyorssá tenni mindenféle eszközön, mindenféle felhasználó számára, mindenféle helyzetben, nem meglepő módon óriási. Íme néhány pont, amit szem előtt kell tartani, akár egy standard webprojektet, akár böngészőbővítményt építesz.
+Nem meglepő, hogy hatalmas téma, miként tehetjük villámgyorssá a webhelyeinket mindenféle eszközön, mindenféle felhasználó számára, mindenféle helyzetben. Íme néhány szempont, amelyet érdemes észben tartanod, akár hagyományos webes projektet, akár böngészőbővítményt készítesz.
 
-A weboldalad optimalizálásának első lépése annak megértése, mi történik valójában a háttérben. Szerencsére a böngésződhez erős detektív eszközök járnak alapból.
+A webhely optimalizálásának első lépése, hogy megértsd, mi történik valójában a háttérben. Szerencsére a böngésződben hatékony nyomozóeszközök vannak beépítve.
 
 ```mermaid
 flowchart LR
-    A[HTML] --> B[Elemzés]
-    B --> C[DOM Fa]
-    D[CSS] --> E[Elemzés]
+    A[HTML] --> B[Parse]
+    B --> C[DOM Tree]
+    D[CSS] --> E[Parse]
     E --> F[CSSOM]
-    G[JavaScript] --> H[Végrehajtás]
+    G[JavaScript] --> H[Execute]
     
-    C --> I[Render Fa]
+    C --> I[Render Tree]
     F --> I
     H --> I
     
-    I --> J[Elrendezés]
-    J --> K[Festés]
-    K --> L[Összeállítás]
-    L --> M[Kijelző]
+    I --> J[Layout]
+    J --> K[Paint]
+    K --> L[Composite]
+    L --> M[Display]
     
-    subgraph "Kritikus megjelenítési útvonal"
-        N["1. HTML elemzése"]
-        O["2. CSS elemzése"]
-        P["3. JS végrehajtása"]
-        Q["4. Render fa felépítése"]
-        R["5. Elemek elrendezése"]
-        S["6. Pixelek festése"]
-        T["7. Rétegek összeállítása"]
+    subgraph "Critical Rendering Path"
+        N["1. Parse HTML"]
+        O["2. Parse CSS"]
+        P["3. Execute JS"]
+        Q["4. Build Render Tree"]
+        R["5. Layout Elements"]
+        S["6. Paint Pixels"]
+        T["7. Composite Layers"]
     end
     
     style M fill:#e8f5e8
     style I fill:#fff3e0
     style H fill:#ffebee
 ```
-Az Edge fejlesztői eszközeinek megnyitásához kattints a jobb felső sarokban található három pöttyre, majd válaszd a Több eszköz > Fejlesztői eszközök menüpontot. Vagy használd a billentyűkombinációt: Windowson `Ctrl` + `Shift` + `I`, Macen `Option` + `Command` + `I`. Amikor megnyílt, kattints a Teljesítmény fülre – itt fogod végezni a vizsgálatot.
 
-**Íme a teljesítmény detektív eszköztárad:**
-- **Nyisd meg** a Fejlesztői eszközöket (fejlesztőként folyamatosan használnod kell majd!)
-- **Navigálj** a Teljesítmény fülre – gondolj rá úgy, mint a webapp kondíciómérőjére
-- **Nyomd meg** a Felvétel gombot, és figyeld az oldal működését
-- **Tanulmányozd** az eredményeket, hogy felfedezd, mi lassít le
+Az Edge fejlesztői eszközeinek megnyitásához kattints a jobb felső sarokban lévő három pontra, majd válaszd a További eszközök lehetőséget > Fejlesztői eszközök. Használhatod a billentyűparancsot is: `Ctrl` + `Shift` + `I` Windows rendszeren, vagy `Option` + `Command` + `I` Macen. Ha megnyitottad, kattints a Teljesítmény lapra – itt végezheted a vizsgálatot.
 
-Próbáljuk ki! Nyiss meg egy weboldalt (a Microsoft.com jól működik ehhez), és kattints a 'Felvétel' gombra. Most frissítsd az oldalt, és figyeld, ahogy a profiler felveszi, mi történik. Amikor leállítod a felvételt, részletes bontást látsz arról, hogyan 'szkriptel', 'renderel' és 'fest' a böngésző. Ez olyan, mint amikor a küldetésirányítás minden rendszert figyel egy űrrakéta indításakor – valós idejű adatokat kapsz arról, mi történik és mikor.
+**Íme a teljesítménynyomozó eszköztárad:**
+- **Nyisd meg** a Fejlesztői eszközöket (fejlesztőként folyamatosan használni fogod őket!)
+- **Lépj** a Teljesítmény lapra – gondolj rá úgy, mint a webalkalmazásod fitneszkövetőjére
+- **Kattints** a Felvétel gombra, és figyeld meg az oldal működését
+- **Tanulmányozd** az eredményeket, hogy észrevedd, mi lassítja a dolgokat
 
-![Edge profiler](../../../../translated_images/hu/profiler.5a4a62479c5df01c.webp)
+Próbáljuk ki. Nyiss meg egy webhelyet (a Microsoft.com megfelelő erre) majd kattints a „Felvétel” gombra. Ezután frissítsd az oldalt, és figyeld meg, ahogy a profilozó rögzíti a történteket. A felvétel leállításakor részletes bontást látsz arról, hogyan „futtat parancsfájlokat”, „jelenít meg” és „rajzol ki” tartalmat a böngésző. Ez arra emlékeztet, ahogyan az irányítóközpont egy rakétaindítás során minden rendszert figyel: valós idejű adatokat kapsz arról, pontosan mi és mikor történik.
 
-✅ A [Microsoft dokumentáció](https://docs.microsoft.com/microsoft-edge/devtools-guide/performance/?WT.mc_id=academic-77807-sagibbon) rengeteg további részletet tartalmaz, ha mélyebben bele akarsz nézni
+![Edge-profilozó](../../../../translated_images/hu/profiler.5a4a62479c5df01c.webp)
 
-> Profi tipp: Mielőtt tesztelnéd, töröld a böngésződ gyorsítótárát, hogy lásd, hogyan teljesít az oldal az első látogatóknak – általában nagyon különbözik az ismétlődő látogatásoktól!
+✅ A [Microsoft dokumentációjában](https://learn.microsoft.com/microsoft-edge/devtools-guide-chromium/performance/?WT.mc_id=academic-77807-sagibbon) rengeteg további részletet találsz, ha mélyebben is elmerülnél a témában
 
-Jelölj ki a profil idővonalából eseményeket, hogy közelről lásd a betöltődés közbeni történéseket.
+> Profi tipp: Tesztelés előtt ürítsd ki a böngésző gyorsítótárát, hogy lásd, hogyan teljesít a webhelyed az első látogatók számára – ez általában egészen más, mint az ismételt látogatások esetében!
 
-Készíts pillanatképet az oldal teljesítményéről az idővonal egy részének kijelölésével, és nézd meg az összefoglaló panelt:
+Jelöld ki a profil idővonalának elemeit, hogy ráközelíts az oldal betöltése közben történő eseményekre.
 
-![Edge profiler snapshot](../../../../translated_images/hu/snapshot.97750180ebcad737.webp)
+Készíts pillanatképet az oldalad teljesítményéről a profil idővonalának egy részét kijelölve, majd nézd meg az összefoglaló panelt:
 
-Nézd meg az Eseménynapló panelt, hogy történt-e 15 ms-nál hosszabb esemény:
+![Az Edge-profilozó pillanatképe](../../../../translated_images/hu/snapshot.97750180ebcad737.webp)
 
-![Edge event log](../../../../translated_images/hu/log.804026979f3707e0.webp)
+Az Eseménynapló panelen ellenőrizd, hogy valamelyik esemény 15 ms-nál tovább tartott-e:
 
-✅ Ismerkedj meg a profilerrel! Nyisd meg a fejlesztői eszközöket ezen az oldalon, és nézd meg, van-e valahol szűk keresztmetszet. Melyik a leglassabban betöltődő erőforrás? A leggyorsabb?
+![Edge-eseménynapló](../../../../translated_images/hu/log.804026979f3707e0.webp)
+
+✅ Ismerkedj meg a profilozóval! Nyisd meg ezen a webhelyen a fejlesztői eszközöket, és nézd meg, vannak-e szűk keresztmetszetek. Melyik erőforrás töltődik be a leglassabban? És a leggyorsabban?
 
 ```mermaid
 flowchart TD
-    A[Fejlesztői Eszközök Megnyitása] --> B[Navigálás a Teljesítmény Fülre]
-    B --> C[Felvétel Gomb Megnyomása]
-    C --> D[Műveletek Végrehajtása]
-    D --> E[Felvétel Leállítása]
-    E --> F{Eredmények Elemzése}
+    A[Open DevTools] --> B[Navigate to Performance Tab]
+    B --> C[Click Record Button]
+    C --> D[Perform Actions]
+    D --> E[Stop Recording]
+    E --> F{Analyze Results}
     
-    F --> G[Idővonal Ellenőrzése]
-    F --> H[Hálózat Átvizsgálása]
-    F --> I[Scriptek Átnézése]
-    F --> J[Feszegető Események Azonosítása]
+    F --> G[Check Timeline]
+    F --> H[Review Network]
+    F --> I[Examine Scripts]
+    F --> J[Identify Paint Events]
     
-    G --> K{Hosszú Feladatok?}
-    H --> L{Nagy Méretű Erőforrások?}
-    I --> M{Megakadályozó Renderelés?}
-    J --> N{Drága Festések?}
+    G --> K{Long Tasks?}
+    H --> L{Large Assets?}
+    I --> M{Render Blocking?}
+    J --> N{Expensive Paints?}
     
-    K -->|Igen| O[JavaScript Optimalizálása]
-    L -->|Igen| P[Erőforrások Tömörítése]
-    M -->|Igen| Q[Async/Defer Hozzáadása]
-    N -->|Igen| R[Stílusok Egyszerűsítése]
+    K -->|Yes| O[Optimize JavaScript]
+    L -->|Yes| P[Compress Assets]
+    M -->|Yes| Q[Add Async/Defer]
+    N -->|Yes| R[Simplify Styles]
     
-    O --> S[Újra Tesztelés]
+    O --> S[Test Again]
     P --> S
     Q --> S
     R --> S
@@ -164,143 +167,145 @@ flowchart TD
     style F fill:#fff3e0
     style S fill:#e8f5e8
 ```
-## Mire figyelj profilozáskor
 
-A profiler futtatása csak az első lépés – a valódi tudás az, hogy mit mondanak valójában azok a színes diagramok. Ne aggódj, megtanulod majd olvasni őket. A tapasztalt fejlesztők már észreveszik a figyelmeztető jeleket, mielőtt azok teljes problémává válnának.
+## Mire figyelj a profilozás során
 
-Beszéljünk a szokásos gyanúsítottakról – a teljesítményproblémákról, amelyek könnyen becsempésződnek webprojektekbe. Ahogy Marie Curie-nak is szigorúan ellenőriznie kellett a sugárzás szintjét a laborjában, nekünk is figyelni kell bizonyos mintázatokra, amelyek bajt jeleznek. Ezek korai felismerése sok bosszúságtól kímél meg téged (és a felhasználóidat).
+A profilozó futtatása csak a kezdet – az igazi tudás annak felismerése, hogy mit jelentenek valójában a színes diagramok. Ne aggódj, bele fogsz jönni az értelmezésükbe. A tapasztalt fejlesztők megtanulják felismerni a figyelmeztető jeleket, mielőtt komoly problémává válnának.
 
-**Erőforrásméretek**: Az évek során a weboldalak "nehézkesebbé" váltak, és ennek nagy része a képeknek köszönhető. Olyan, mintha egyre több és több dolgot pakolnánk be a digitális bőröndünkbe.
+Nézzük meg a gyakori gyanúsítottakat – azokat a teljesítményproblémákat, amelyek hajlamosak észrevétlenül bekerülni a webes projektekbe. Ahogy Marie Curie-nek is gondosan figyelnie kellett a laboratóriumában a sugárzás szintjét, nekünk is érdemes ügyelnünk bizonyos, közelgő gondokra utaló mintákra. Ha időben észrevesszük őket, sok (neked és a felhasználóidnak) bosszúságot megspórolhatunk.
 
-✅ Nézd meg az [Internet Archive](https://httparchive.org/reports/page-weight) oldalát, hogy hogyan nőttek az oldalméretek időben – elég tanulságos.
+**Erőforrások mérete**: A webhelyek az évek során egyre „nehezebbé” váltak, és a többletterhelés jelentős részét a képek okozzák. Olyan, mintha egyre többet pakolnánk a digitális bőröndjeinkbe.
 
-**Íme néhány tipp az erőforrások optimalizálásához:**
-- **Tömörítsd** a képeket! A modern formátumok, mint a WebP, drasztikusan csökkenthetik a fájlméretet
-- **Szolgáltasd** a megfelelő képméretet eszközönként – nincs szükség hatalmas asztali képekre telefonokon
-- **Minimalizáld** a CSS és JavaScript fájlokat – minden bájt számít
-- **Használj** lusta betöltést, hogy a képek csak akkor töltődjenek be, amikor a felhasználó ténylegesen görget hozzájuk
+✅ Nézd meg az [Internet Archive-ot](https://httparchive.org/reports/page-weight) és figyeld meg, hogyan nőttek az oldalak méretei az idők során – tanulságos látvány.
 
-**DOM bejárások**: A böngészőnek építenie kell a Dokumentum Objektum Modellt a kódod alapján, ezért a jó oldalteljesítmény érdekében tarts minimálisra a HTML tageket, csak a szükséges elemeket használd és formázd azokat. E tekintetben optimalizálható egy oldal fölösleges CSS-e is; például az olyan stílusokat, amelyeket csak egy oldalon kell használnod, nem kell a fő stíluslapba tenni.
+**Így tarthatod optimalizált állapotban az erőforrásaidat:**
+- **Tömörítsd** a képeket! Az olyan modern formátumok, mint a WebP, jelentősen csökkenthetik a fájlméretet
+- **Kiszolgáláskor használj** minden eszközhöz megfelelő képméretet – ne küldj hatalmas, asztali gépre szánt képeket a telefonokra
+- **Tömörítsd** a CSS- és JavaScript-fájlokat – minden bájt számít
+- **Használj** lusta betöltést, hogy a képek csak akkor töltődjenek le, amikor a felhasználók ténylegesen odagörgetnek hozzájuk
 
-**Fő stratégiák a DOM optimalizálására:**
-- **Minimalizálja** a HTML elemek és beágyazási szintek számát
-- **Eltávolítja** a nem használt CSS szabályokat és hatékonyan konszolidálja a stíluslapokat
-- **Szervezi** a CSS-t úgy, hogy csak az adott oldalhoz szükséges töltődjön be
-- **Szerkezetbe állítja** a HTML-t szemantikusan a jobb böngészői elemzés érdekében
+**DOM-bejárások**: A böngészőnek az általad írt kód alapján kell felépítenie a Document Object Modelt, ezért a jó oldalteljesítmény érdekében érdemes minimálisra csökkenteni a tagek számát, és csak azt használni, illetve stílusozni, amire az oldalnak szüksége van. Ennek megfelelően optimalizálható az oldalhoz tartozó felesleges CSS is; például azokat a stílusokat, amelyek csak egyetlen oldalon szükségesek, nem kell beletenni a fő stíluslapba.
 
-**JavaScript**: Minden JavaScript fejlesztőnek figyelnie kell a "renderelést blokkoló" szkriptekre, amelyeket le kell tölteni, és végre kell hajtani, mielőtt a DOM bejárható és megjeleníthető. Érdemes használni a `defer` attribútumot a beágyazott szkriptekhez (ahogy a Terrárium modulban is tettük).
+**A DOM optimalizálásának főbb stratégiái:**
+- **Csökkentsd** a HTML-elemek és a beágyazási szintek számát
+- **Távolítsd el** a nem használt CSS-szabályokat, és vond össze hatékonyan a stíluslapokat
+- **Rendezd úgy** a CSS-t, hogy minden oldal csak a szükséges stílusokat töltse be
+- **Strukturáld** szemantikusan a HTML-t, hogy a böngésző könnyebben feldolgozhassa
 
-**Modern JavaScript optimalizációs technikák:**
-- **Használja** a `defer` attribútumot, hogy a szkriptek a DOM bejárás után töltődjenek be
-- **Alkalmaz** kódmegosztást, hogy csak a szükséges JavaScript töltődjön be
-- **Alkalmaz** lusta betöltést nem kritikus funkcióknál
-- **Minimalizálja** a nagy könyvtárak és keretrendszerek használatát, amikor csak lehet
+**JavaScript**: Minden JavaScript-fejlesztőnek ügyelnie kell a „megjelenítést blokkoló” parancsfájlokra, amelyeket még a DOM bejárása és kirajzolása előtt be kell tölteni. Fontold meg a `defer` használatát a beágyazott parancsfájlokkal (ahogyan a Terrarium modulban is történik).
 
-✅ Próbálj ki néhány oldalt a [Site Speed Test webhelyen](https://www.webpagetest.org/), hogy megtanuld, mik a gyakori ellenőrzések a weboldalak teljesítményének megállapításához.
+**Modern JavaScript-optimalizálási technikák:**
+- **Használd** a `defer` attribútumot, hogy a parancsfájlok a DOM feldolgozása után töltődjenek be
+- **Alkalmazz** kódfelosztást, hogy csak a szükséges JavaScript töltődjön be
+- **Használj** lusta betöltést a nem kritikus funkciókhoz
+- **Csökkentsd** a nehéz könyvtárak és keretrendszerek használatát, amikor csak lehet
+
+✅ Próbálj ki néhány webhelyet egy [webhelysebesség-tesztelő oldalon](https://www.webpagetest.org/) hogy többet tudj meg azokról az általános ellenőrzésekről, amelyekkel a webhelyek teljesítményét mérik.
 
 ### 🔄 **Pedagógiai ellenőrzőpont**
-**Teljesítményértés**: Mielőtt bővítményfunkciókat építesz, biztos hogy tudod:
-- ✅ Elmagyarázni a kritikus renderelési utat HTML-től pixelig
-- ✅ Azonosítani a gyakori teljesítményproblémákat webalkalmazásokban
-- ✅ Használni a böngésző fejlesztői eszközeit az oldalprofilozáshoz
-- ✅ Érteni, hogyan befolyásolja az erőforrásméret és DOM összetettség a sebességet
+**A teljesítmény megértése**: A bővítmény funkcióinak elkészítése előtt győződj meg róla, hogy képes vagy:
+- ✅ Elmagyarázni a HTML-től a képpontokig tartó kritikus megjelenítési útvonalat
+- ✅ Felismerni a webalkalmazások gyakori teljesítménybeli szűk keresztmetszeteit
+- ✅ Böngészőfejlesztői eszközökkel profilozni az oldalak teljesítményét
+- ✅ Megérteni, hogyan befolyásolja a sebességet az erőforrások mérete és a DOM összetettsége
 
-**Gyors önellenőrzés**: Mi történik, ha renderelést blokkoló JavaScript van?
-*Válasz: A böngészőnek le kell töltenie és végre kell hajtania a szkriptet, mielőtt folytathatja a HTML elemzését és az oldal megjelenítését*
+**Gyors önellenőrzés**: Mi történik, ha megjelenítést blokkoló JavaScriptet használsz?
+*Válasz: A böngészőnek le kell töltenie és végre kell hajtania a parancsfájlt, mielőtt folytathatná a HTML feldolgozását és az oldal megjelenítését*
 
-**Valós teljesítményhatás**:
-- **100 ms késés**: A felhasználók érzékelik a lassulást
-- **1 másodperces késés**: A felhasználók kezdenek elveszíteni fókuszt
+**A teljesítmény valós hatása**:
+- **100 ms késés**: A felhasználók észreveszik a lassulást
+- **1 másodperces késés**: A felhasználók kezdenek elkalandozni
 - **3+ másodperc**: A felhasználók 40%-a elhagyja az oldalt
-- **Mobil hálózatokon**: A teljesítmény még fontosabb
+- **Mobilhálózatokon**: még fontosabb a teljesítmény
 
-Most, hogy van fogalmad arról, hogyan rendereli a böngésző a neked küldött erőforrásokat, nézzük meg az utolsó néhány dolgot, amit meg kell tenned a bővítményed befejezéséhez:
+Most, hogy már tudod, hogyan jeleníti meg a böngésző az elküldött erőforrásokat, nézzük meg, mi az a néhány utolsó teendő, amellyel befejezheted a bővítményt:
 
-### Hozz létre egy függvényt a szín kiszámításához
+### Függvény létrehozása a szín kiszámításához
 
-Most készítünk egy olyan függvényt, amely számszerű adatokat alakít át értelmes színekké. Gondolj rá úgy, mint egy közlekedési lámpára – zöld a tiszta energia, piros a magas szénintenzitás.
+Most létrehozunk egy függvényt, amely a numerikus adatokat jelentéssel bíró színekké alakítja. Gondolj rá úgy, mint egy közlekedési lámpára: zöld a tiszta energiához, piros a nagy szén-dioxid-intenzitáshoz.
 
-Ez a függvény az API-tól kapott CO2 adatokat veszi, és meghatározza, melyik szín mutatja legjobban a környezeti hatást. Hasonlóan ahhoz, ahogy a tudósok színkódokat használnak hőtérképeken összetett adatminták megjelenítésére – például óceáni hőmérséklet vagy csillagképződés. Add hozzá ezt a `/src/index.js`-hez, közvetlenül a korábban beállított `const` változók után:
+Ez a függvény lekéri az API-ból a CO2-adatokat, és meghatározza, melyik szín képviseli legjobban a környezeti hatást. Hasonlóan ahhoz, ahogyan a tudósok színkódokat használnak a hőtérképeken összetett adatok mintázatainak – például az óceánok hőmérsékletének vagy a csillagok kialakulásának – ábrázolására. Adjuk hozzá ezt a `/src/index.js`fájlhoz, közvetlenül azután a `const` változók után, amelyeket korábban hoztunk létre:
 
 ```mermaid
 flowchart LR
-    A[CO2 Érték] --> B[Legközelebbi Skálapont Megkeresése]
-    B --> C[Skála Index Lekérése]
-    C --> D[Szín Hozzárendelése]
-    D --> E[Háttérnek Küldés]
+    A[CO2 Value] --> B[Find Closest Scale Point]
+    B --> C[Get Scale Index]
+    C --> D[Map to Color]
+    D --> E[Send to Background]
     
-    subgraph "Színskála"
-        F["0-150: Zöld (Tiszta)"]
-        G["150-600: Sárga (Mérsékelt)"]
-        H["600-750: Narancs (Magas)"]
-        I["750+: Barna (Nagyon Magas)"]
+    subgraph "Color Scale"
+        F["0-150: Green (Clean)"]
+        G["150-600: Yellow (Moderate)"]
+        H["600-750: Orange (High)"]
+        I["750+: Brown (Very High)"]
     end
     
-    subgraph "Üzenetküldés"
-        J[Tartalom Szkript]
+    subgraph "Message Passing"
+        J[Content Script]
         K[chrome.runtime.sendMessage]
-        L[Háttér Szkript]
-        M[Ikon Frissítés]
+        L[Background Script]
+        M[Icon Update]
     end
     
     style A fill:#e1f5fe
     style D fill:#e8f5e8
     style E fill:#fff3e0
 ```
+
 ```javascript
 function calculateColor(value) {
-	// Definiáld a CO2 intenzitás skálát (gramm per kWh)
+	// Define CO2 intensity scale (grams per kWh)
 	const co2Scale = [0, 150, 600, 750, 800];
-	// A megfelelő színek a zöldtől (tisztán) a sötét barnáig (magas szén-dioxid)
+	// Corresponding colors from green (clean) to dark brown (high carbon)
 	const colors = ['#2AA364', '#F5EB4D', '#9E4229', '#381D02', '#381D02'];
 
-	// Keresd meg a legközelebbi skálaértéket a bemenetünkhöz
+	// Find the closest scale value to our input
 	const closestNum = co2Scale.sort((a, b) => {
 		return Math.abs(a - value) - Math.abs(b - value);
 	})[0];
 	
 	console.log(`${value} is closest to ${closestNum}`);
 	
-	// Keresd meg az indexet a színtérképhez
+	// Find the index for color mapping
 	const num = (element) => element > closestNum;
 	const scaleIndex = co2Scale.findIndex(num);
 
 	const closestColor = colors[scaleIndex];
 	console.log(scaleIndex, closestColor);
 
-	// Küldj színfrissítési üzenetet a háttér szkriptnek
+	// Send color update message to background script
 	chrome.runtime.sendMessage({ action: 'updateIcon', value: { color: closestColor } });
 }
 ```
 
-**Nézzük meg ezt az okos kis függvényt:**
-- **Beállít** két tömböt – egyet a CO2 szinteknek, egyet a színeknek (zöld = tiszta, barna = szennyezett!)
-- **Megtalál** a tényleges CO2 értékhez legközelebb eső elemet egy menő tömbrendezéssel
-- **Megfogja** a megfelelő színt a findIndex() metódussal
-- **Üzenetet küld** a Chrome háttérszkriptjének a választott színnel
-- **Template literálokat használ** (azokat a backtickeket) a tisztább sztringformázáshoz
-- **Mindent rendezetten tart** const deklarációkkal
+**Nézzük meg részletesebben ezt az ügyes kis függvényt:**
+- **Létrehoz** két tömböt – az egyiket a CO2-szintekhez, a másikat a színekhez (a zöld tisztát, a barna szennyezőt jelent!)
+- **Megkeresi** a tényleges CO2-értékünkhöz legközelebb eső értéket egy ügyes tömbrendezési módszerrel
+- **Lekéri** a hozzá tartozó színt a findIndex() metódussal
+- **Üzenetet küld** a Chrome háttérparancsfájljának a kiválasztott színnel
+- **Sablonliterálokat** használ (ezeket a fordított ékezeteket) a karakterláncok tisztább formázásához
+- **A kódot** const deklarációkkal tartja rendezetten
 
-A `chrome.runtime` [API](https://developer.chrome.com/extensions/runtime) olyan, mint a bővítményed idegrendszere – kezeli a háttérben zajló kommunikációt és feladatokat:
+Az `chrome.runtime` [API](https://developer.chrome.com/extensions/runtime) olyan, mint a bővítményed idegrendszere: minden háttérben zajló kommunikációt és feladatot kezel:
 
-> "Használd a chrome.runtime API-t a háttéroldal lekérésére, a manifest részleteinek visszaadására, valamint az eseményekre való figyelésre és reagálásra az app vagy bővítmény életciklusa alatt. Ezzel az API-val a relatív URL-útvonalakat teljes körű URL-ekké alakíthatod."
+> „A chrome.runtime API-val lekérheted a háttéroldalt, visszaadhatod a manifest adatait, valamint figyelheted az alkalmazás vagy a bővítmény életciklusa során felmerülő eseményeket, és válaszolhatsz rájuk. Ezzel az API-val az URL-ek relatív útvonalait teljes URL-ekké is alakíthatod.”
 
-**Miért olyan hasznos a Chrome Runtime API:**
-- **Lehetővé teszi**, hogy a bővítmény különböző részei kommunikáljanak egymással
-- **Kezeli** a háttérmunkákat anélkül, hogy lefagyna a felhasználói felület
-- **Kezeli** a bővítmény életciklus eseményeit
-- **Egyszerűvé teszi** az üzenetküldést a szkriptek között
+**Miért olyan hasznos a Chrome Runtime API?:**
+- **Lehetővé teszi** hogy a bővítmény különböző részei kommunikáljanak egymással
+- **Kezeli** a háttérben végzett munkát anélkül, hogy lefagyasztaná a felhasználói felületet
+- **Kezeli** a bővítmény életciklus-eseményeit
+- **Lehetővé teszi** a szkriptek közötti üzenetküldést, méghozzá rendkívül egyszerűen
 
-✅ Ha Edge böngészőhöz fejleszted ezt a bővítményt, meglepődhetsz, hogy egy chrome API-t használsz. A legújabb Edge verziók Chromium motoron futnak, így ezeket az eszközöket ki tudod használni.
+✅ Ha ezt a böngészőbővítményt Edge-re fejleszted, meglephet, hogy Chrome API-t használsz. Az Edge böngésző újabb verziói a Chromium böngészőmotoron futnak, így te is kihasználhatod ezeket az eszközöket.
 
 ```mermaid
 architecture-beta
-    group browser(logos:chrome)[Böngésző]
+    group browser(logos:chrome)[Browser]
     
-    service popup(logos:html5)[Felugró UI] in browser
-    service content(logos:javascript)[Tartalom szkript] in browser
-    service background(database)[Háttér szkript] in browser
-    service api(logos:api)[Külső API] in browser
+    service popup(logos:html5)[Popup UI] in browser
+    service content(logos:javascript)[Content Script] in browser
+    service background(database)[Background Script] in browser
+    service api(logos:api)[External API] in browser
     
     popup:R -- L:content
     content:R -- L:background
@@ -311,13 +316,14 @@ architecture-beta
     popup:R -- L:junctionCenter
     junctionCenter:R -- L:background
 ```
-> **Profi tipp**: Ha böngészőbővítményt szeretnél profilozni, indítsd el a fejlesztői eszközöket magából a bővítményből, mert az egy külön böngészőpéldány. Ez hozzáférést ad a bővítmény-specifikus teljesítménymutatókhoz.
 
-### Állítsd be az alapértelmezett ikon színt
+> **Profi tipp**: Ha egy böngészőbővítményt szeretnél profilozni, a fejlesztői eszközöket magából a bővítményből indítsd el, mivel az különálló böngészőpéldányként működik. Így hozzáférhetsz a bővítményspecifikus teljesítménymutatókhoz.
 
-Mielőtt valódi adatokat kérnénk le, adjunk egy kiindulópontot a bővítményednek. Senki sem szeret egy üres vagy tönkrement ikont bámulni. Zöld színnel kezdjük, hogy a felhasználók már azonnal lássák, hogy a bővítmény működik, amint telepítik.
+### Alapértelmezett ikonszín beállítása
 
-Az `init()` függvényedben állítsd be az alap zöld ikont:
+Mielőtt valódi adatokat kezdenénk lekérni, adjunk a bővítménynek egy kiindulási állapotot. Senki sem szeret üresnek vagy hibásnak látszó ikont nézegetni. Kezdjük zöld színnel, így a felhasználók már a telepítéstől kezdve látják, hogy a bővítmény működik.
+
+A `init()` függvényben állítsuk be az alapértelmezett zöld ikont:
 
 ```javascript
 chrome.runtime.sendMessage({
@@ -328,261 +334,261 @@ chrome.runtime.sendMessage({
 });
 ```
 
-**Mit ér ez a inicializáció:**
+**Mit ér el ez az inicializálás?:**
 - **Beállít** egy semleges zöld színt alapértelmezett állapotként
-- **Azonnali vizuális visszajelzést ad** bővítmény betöltődésekor
-- **Létrehozza** a kommunikációs mintát a háttérszkripttel
-- **Biztosítja**, hogy a felhasználók funkcionális bővítményt lássanak az adatok betöltődése előtt
+- **Azonnali vizuális visszajelzést ad** a bővítmény betöltésekor
+- **Kialakítja** a háttérparancsfájllal való kommunikáció módját
+- **Biztosítja** hogy a felhasználók működő bővítményt lássanak az adatok betöltése előtt
+### A függvény meghívása és a hívás végrehajtása
 
-### Hívd meg a függvényt, hajtsd végre a hívást
+Most kössünk össze mindent, hogy az új CO2-adatok megérkezésekor az ikon automatikusan a megfelelő színre váltson. Olyan ez, mint egy elektronikus eszköz utolsó áramkörének bekötése: hirtelen minden alkatrész egyetlen rendszerként működik.
 
-Most kösd össze az egészet, hogy amikor érkezik az új CO2 adat, a te ikonod automatikusan frissüljön a megfelelő színnel. Olyan, mint az utolsó áramkör bekötése egy elektronikus eszközben – hirtelen minden komponens egy rendszert alkot.
-
-Add ezt a sort közvetlenül azután, hogy megkapod az API-tól a CO2 adatot:
+A `displayCarbonUsage()`fájlban cseréld le a `// TODO: calculateColor(carbonIntensity)` megjegyzést erre a sorra, közvetlenül az API-ból származó CO2-adatok beolvasása után:
 
 ```javascript
-// Miután lekértük a CO2 adatokat az API-ból
-// hagyjuk, hogy a CO2 érték legyen a data.data[0].intensity.actual;
-calculateColor(CO2);
+// carbonIntensity comes from reading.intensity.forecast
+calculateColor(carbonIntensity);
 ```
 
-**Ez az integráció megvalósítja, hogy:**
-- **Összekapcsolja** az API adatfolyamát a vizuális jelző rendszerrel
-- **Automatikusan indítja** az ikon frissítését, amint új adat érkezik
-- **Valós idejű vizuális visszajelzést biztosít** a jelenlegi szénintenzitás alapján
-- **Fenntartja** az adatlekérés és megjelenítés logikai elkülönítését
+**Ezzel az integrációval:**
+- **Összekapcsolod** az API adatfolyamát a vizuális jelzőrendszerrel
+- **Elindítod** az ikon automatikus frissítését, amikor új adat érkezik
+- **Biztosítod** az aktuális szén-dioxid-intenzitáson alapuló, valós idejű vizuális visszajelzést
+- **Fenntartod** az adatlekérés és a megjelenítési logika elkülönítését
 
-És végül, a `/dist/background.js` fájlban add hozzá a figyelőt ezekhez a háttérben történő műveletekhez:
+Végül a `/dist/background.js`fájlban add hozzá a háttérműveletek hívásainak figyelőjét:
 
 ```javascript
-// Hallgass az üzenetekre a tartalmi szkriptből
+// Listen for messages from the content script
 chrome.runtime.onMessage.addListener(function (msg, sender, sendResponse) {
 	if (msg.action === 'updateIcon') {
 		chrome.action.setIcon({ imageData: drawIcon(msg.value) });
 	}
 });
 
-// Dinamikus ikon rajzolása a Canvas API használatával
-// Az energy lollipop kiterjesztésből kölcsönözve - remek funkció!
+// Draw dynamic icon using Canvas API
+// Borrowed from energy lollipop extension - nice feature!
 function drawIcon(value) {
-	// Hozz létre egy háttér vásznat a jobb teljesítmény érdekében
+	// Create an offscreen canvas for better performance
 	const canvas = new OffscreenCanvas(200, 200);
 	const context = canvas.getContext('2d');
 
-	// Rajzolj egy színes kört, amely a szén-dioxid intenzitást jelzi
+	// Draw a colored circle representing carbon intensity
 	context.beginPath();
 	context.fillStyle = value.color;
 	context.arc(100, 100, 50, 0, 2 * Math.PI);
 	context.fill();
 
-	// Add vissza a böngésző ikon képadatait
+	// Return the image data for the browser icon
 	return context.getImageData(50, 50, 100, 100);
 }
 ```
 
-**Ezt teszi a háttérszkript:**
-- **Figyel** az üzenetekre a főszkriptből (mint egy recepciós, aki hívásokat fogad)
-- **Feldolgozza** az 'updateIcon' kérelmeket, hogy megváltoztassa az eszköztár ikont
-- **Új ikonokat hoz létre** dinamikusan a Canvas API-val
-- **Egyszerű színes kört rajzol**, amely a jelenlegi szénintenzitást mutatja
+**Ezt végzi a háttérparancsfájl:**
+- **Figyeli** a fő parancsfájlból érkező üzeneteket (akárcsak egy telefonhívásokat fogadó recepciós)
+- **Feldolgozza** az „updateIcon” kéréseket, amelyek megváltoztatják az eszköztár ikonját
+- **Új ikonokat hoz létre** menet közben, a Canvas API használatával
+- **Kirajzol** egy egyszerű, színes kört, amely az aktuális szén-dioxid-intenzitást mutatja
 - **Frissíti** a böngésző eszköztárát az új ikonnal
-- **Az OffscreenCanvas-t használja** a zavartalan teljesítményhez (nem blokkolja a UI-t)
+- **Az** OffscreenCanvas használatával sima működést biztosít (a felhasználói felület blokkolása nélkül)
 
-✅ A [Space Game leckékben](../../6-space-game/2-drawing-to-canvas/README.md) még többet megtanulsz majd a Canvas API-ról.
+✅ A Canvas API-ról többet tanulhatsz a [Űrjáték leckékben](../../6-space-game/2-drawing-to-canvas/README.md).
 
 ```mermaid
 sequenceDiagram
-    participant CS as Tartalmi Szkript
-    participant BG as Háttér Szkript
+    participant CS as Content Script
+    participant BG as Background Script
     participant Canvas as OffscreenCanvas
-    participant Browser as Böngésző Ikon
+    participant Browser as Browser Icon
     
     CS->>BG: sendMessage({action: 'updateIcon', color})
     BG->>Canvas: new OffscreenCanvas(200, 200)
     Canvas->>Canvas: getContext('2d')
     Canvas->>Canvas: beginPath() + fillStyle + arc()
     Canvas->>Canvas: fill() + getImageData()
-    Canvas->>BG: Kép adat visszaadása
+    Canvas->>BG: Return image data
     BG->>Browser: chrome.action.setIcon(imageData)
-    Browser->>Browser: Eszköztár ikon frissítése
+    Browser->>Browser: Update toolbar icon
 ```
+
 ### 🔄 **Pedagógiai ellenőrzőpont**
-**A bővítmény teljes megértése**: Ellenőrizd a rendszer teljes körű ismeretét:
-- ✅ Hogyan működik az üzenetküldés a különböző bővítményi szkriptek között?
-- ✅ Miért használjuk az OffscreenCanvas-t a sima teljesítmény érdekében a sima Canvas helyett?
-- ✅ Milyen szerepet játszik a Chrome Runtime API a kiterjesztés architektúrájában?
-- ✅ Hogyan térképezi fel az adatokat a színkalkulációs algoritmus a vizuális visszacsatolás szempontjából?
+**A bővítmény teljes körű megértése**: Ellenőrizd, hogy elsajátítottad-e a teljes rendszert:
+- ✅ Hogyan működik az üzenetküldés a bővítmény különböző parancsfájljai között?
+- ✅ Miért használunk teljesítménybeli okokból OffscreenCanvas-t a hagyományos Canvas helyett?
+- ✅ Milyen szerepet tölt be a Chrome Runtime API a bővítmények architektúrájában?
+- ✅ Hogyan alakítja át az adatok vizuális visszajelzéssé a színszámítási algoritmus?
 
-**Teljesítmény szempontok**: A kiterjesztésed most már bemutatja:
-- **Hatékony üzenetküldés**: Tiszta kommunikáció a szkript-környezetek között
+**Teljesítménnyel kapcsolatos megfontolások**: A bővítményed most a következőket mutatja be:
+- **Hatékony üzenetküldés**: Tiszta kommunikáció a szkriptek kontextusai között
 - **Optimalizált megjelenítés**: Az OffscreenCanvas megakadályozza a felhasználói felület blokkolását
-- **Valós idejű frissítések**: Dinamikus ikonváltozások élő adatok alapján
-- **Memóriakezelés**: Megfelelő takarítás és erőforrás-gazdálkodás
+- **Valós idejű frissítések**: Dinamikus ikonváltozások az élő adatok alapján
+- **Memóriakezelés**: Megfelelő tisztítás és erőforrás-kezelés
 
-**Ideje letesztelni a kiterjesztést:**
-- **Fordítsd le** mindent az `npm run build` parancssal
-- **Töltsd újra** a kiterjesztést a böngészőben (ne felejtsd el ezt a lépést)
-- **Nyisd meg** a kiterjesztést, és figyeld meg, ahogy az ikon színei változnak
-- **Ellenőrizd**, hogyan reagál a valódi szén-dioxid adatokat feldolgozva világszerte
+**Ideje tesztelni a bővítményedet:**
+- **Készítsd el** mindent a következővel: `npm run build`
+- **Töltsd újra** a bővítményedet a böngészőben (ne feledkezz meg erről a lépésről)
+- **Nyisd meg** a bővítményedet, és figyeld, ahogy megváltozik az ikon színe
+- **Ellenőrizd,** hogyan reagál a valós szén-dioxid-adatokra: módosítsd a régiót más irányítószám-területekre, például `RG41` vagy `TF8`
 
-Most egy pillantás alatt megtudod, hogy jó idő-e arra a mosásra, vagy várnod kell a tisztább energia érkezésére. Épp most építettél valami igazán hasznosat, miközben a böngésző teljesítményéről is tanultál.
+Mostantól egy pillantással meg tudod állapítani, hogy jó alkalom-e egy adag ruha kimosására, vagy érdemesebb megvárni, amíg tisztább energiából származik az áram. Most készítettél valami igazán hasznosat, és közben a böngészők teljesítményéről is tanultál.
 
 ## GitHub Copilot Agent kihívás 🚀
 
-Használd az Agent módot a következő kihívás teljesítéséhez:
+Az Agent mód segítségével teljesítsd a következő kihívást:
 
-**Leírás**: Fejleszd a böngészőkiterjesztés teljesítményfigyelő képességeit azzal, hogy hozzáadsz egy funkciót, amely követi és megjeleníti a kiterjesztés különböző komponenseinek betöltési idejét.
+**Leírás:** Bővítsd a böngészőbővítmény teljesítményfigyelési képességeit egy olyan funkció hozzáadásával, amely nyomon követi és megjeleníti a bővítmény különböző összetevőinek betöltési idejét.
 
-**Feladat**: Hozz létre egy teljesítményfigyelő rendszert a böngészőkiterjesztéshez, amely méri és naplózza az API-ból történő CO2-adat lekérésének, a színek kiszámításának és az ikon frissítésének idejét. Adj hozzá egy `performanceTracker` nevű függvényt, amely a Performance API-t használja ezen műveletek mérésére, majd az eredményeket időbélyeggel és időtartam-mutatókkal jeleníti meg a böngésző konzoljában.
+**Utasítás:** Hozz létre egy teljesítményfigyelő rendszert a böngészőbővítményhez, amely méri és naplózza, mennyi időbe telik a CO2-adatok API-ból való lekérése, a színek kiszámítása és az ikon frissítése. Adj hozzá egy `performanceTracker` nevű függvényt, amely a Performance API segítségével méri ezeket a műveleteket, majd időbélyegekkel és időtartam-adatokkal jeleníti meg az eredményeket a böngésző konzoljában.
 
-Tudj meg többet az [agent módról](https://code.visualstudio.com/blogs/2025/02/24/introducing-copilot-agent-mode) itt.
+Tudj meg többet az [Agent módról](https://code.visualstudio.com/blogs/2025/02/24/introducing-copilot-agent-mode) itt.
 
 ## 🚀 Kihívás
 
-Itt egy érdekes nyomozói feladat: válassz néhány nyílt forráskódú weboldalt, amelyek évek óta működnek (gondolj a Wikipedia-ra, GitHub-ra vagy a Stack Overflow-ra), és merülj el a commit történelemben. Meg tudod találni, hol javítottak teljesítményt? Milyen problémák szoktak ismétlődni?
+Íme egy érdekes nyomozói küldetés: válassz ki néhány, évek óta működő nyílt forráskódú webhelyet (gondolj például a Wikipédiára, a GitHubra vagy a Stack Overflow-ra) és nézd át a commitelőzményeiket. Meg tudod találni, hol javítottak a teljesítményen? Milyen problémák tértek vissza újra és újra?
 
-**Nyomozási módszered:**
-- **Keresd** a commit üzenetekben az olyan szavakat, mint az „optimalizálás”, „teljesítmény” vagy „gyorsabb”
-- **Figyeld meg** a mintákat - ugyanazon típusú problémákat javítják újra és újra?
-- **Azonosítsd** a weboldalakat lassító gyakori okokat
-- **Oszd meg**, amit felfedeztél - a többi fejlesztő valós példákból tanul
+**A nyomozás menete:**
+- **Keress** a commitüzenetekben olyan szavakra, mint az „optimalizálás”, a „teljesítmény” vagy a „gyorsabb”
+- **Figyeld** a mintázatokat – újra és újra ugyanazokat a problématípusokat javítják?
+- **Azonosítsd** azokat a gyakori tényezőket, amelyek lelassítják a webhelyeket
+- **Oszd meg** a felfedezéseidet – más fejlesztők is tanulhatnak a valós példákból
 
-## Előadás utáni kvíz
+## Lecke utáni kvíz
 
-[Előadás utáni kvíz](https://ff-quizzes.netlify.app/web/quiz/28)
+[Lecke utáni kvíz](https://ff-quizzes.netlify.app/web/quiz/28)
 
-## Áttekintés & Önálló tanulás
+## Ismétlés és önálló tanulás
 
-Fontold meg, hogy feliratkozol egy [teljesítmény hírlevélre](https://perf.email/)
+Fontold meg, hogy feliratkozol egy [teljesítményről szóló hírlevélre](https://perf.email/)
 
-Vizsgáld meg, hogyan mérik a böngészők a webes teljesítményt, böngészd át a teljesítményfüleket a fejlesztői eszközökben. Találsz nagyobb különbségeket?
+Vizsgáld meg, hogyan mérik a böngészők a webes teljesítményt: nézd át a fejlesztői eszközök teljesítményfüleit. Találsz jelentős különbségeket?
 
-### ⚡ **Mit csinálhatsz az elkövetkező 5 percben**
-- [ ] Nyisd meg a böngésző Feladatkezelőjét (Shift+Esc Chrome-ban), hogy lásd a kiterjesztések erőforrás-használatát
-- [ ] Használd a DevTools Teljesítmény fület, hogy rögzítsd és elemezd a weboldal teljesítményét
-- [ ] Ellenőrizd a böngésző Kiterjesztések oldalát, hogy mely kiterjesztések befolyásolják az indítási időt
-- [ ] Próbáld ki ideiglenesen kikapcsolni a kiterjesztéseket a teljesítmény-különbségek megfigyeléséhez
+### ⚡ **Amit a következő 5 percben megtehetsz**
+- [ ] Nyisd meg a böngésző Feladatkezelőjét (Chrome-ban Shift+Esc) a bővítmények erőforrás-használatának megtekintéséhez
+- [ ] A DevTools Performance lapján rögzítsd és elemezd a weboldal teljesítményét
+- [ ] Nézd meg a böngésző Bővítmények oldalán, mely bővítmények befolyásolják az indítási időt
+- [ ] Próbáld meg ideiglenesen letiltani a bővítményeket, hogy lásd, hogyan változik a teljesítmény
 
-### 🎯 **Mit érhetsz el ebben az órában**
-- [ ] Teljesítsd az előadás utáni kvízt, és értsd meg a teljesítmény fogalmait
-- [ ] Valósíts meg egy háttérszkriptet a böngészőkiterjesztésedhez
-- [ ] Tanulj meg használni a browser.alarms-t hatékony háttérfeladatokhoz
-- [ ] Gyakorold az üzenetküldést a tartalmi és háttérszkriptek között
-- [ ] Mérd és optimalizáld a kiterjesztésed erőforrás-használatát
+### 🎯 **Amit egy óra alatt elérhetsz**
+- [ ] Töltsd ki a lecke utáni kvízt, és értsd meg a teljesítmény fogalmait
+- [ ] Készíts háttérszkriptet a böngészőbővítményedhez
+- [ ] Tanuld meg a browser.alarms használatát a hatékony háttérfeladatokhoz
+- [ ] Gyakorold az üzenetküldést a tartalomszkriptek és a háttérszkriptek között
+- [ ] Mérd és optimalizáld a bővítményed erőforrás-használatát
 
-### 📅 **Hétközbeni teljesítmény-utazásod**
-- [ ] Fejlessz egy nagy teljesítményű böngészőkiterjesztést háttérfunkcióval
-- [ ] Sajátítsd el a service workerek és a modern kiterjesztés-architektúra használatát
-- [ ] Valósíts meg hatékony adat-szinkronizálást és cache-elési stratégiákat
-- [ ] Tanulj haladó hibakeresési technikákat a kiterjesztés teljesítményéhez
-- [ ] Optimalizáld a kiterjesztésed mind funkcionálisan, mind erőforrás-hatékonyságban
-- [ ] Készíts átfogó teszteket a kiterjesztés teljesítményeseteiről
+### 📅 **Egyhetes teljesítményfejlesztési utad**
+- [ ] Készíts nagy teljesítményű, háttérfunkciókkal rendelkező böngészőbővítményt
+- [ ] Sajátítsd el a service workereket és a modern bővítmény-architektúrát
+- [ ] Valósíts meg hatékony adatszinkronizálási és gyorsítótárazási stratégiákat
+- [ ] Tanulj haladó hibakeresési technikákat a bővítmények teljesítményének vizsgálatához
+- [ ] Optimalizáld a bővítményedet a funkcionalitás és az erőforrás-hatékonyság szempontjából egyaránt
+- [ ] Készíts átfogó teszteket a bővítmény teljesítményével kapcsolatos esetekre
 
-### 🌟 **Havi optimalizálási mesterképzésed**
-- [ ] Építs vállalati szintű böngészőkiterjesztéseket optimális teljesítménnyel
-- [ ] Ismerkedj meg a Web Worker-ekkel, Service Worker-ekkel és a modern webes teljesítménnyel
-- [ ] Vegyél részt nyílt forráskódú projektekben, amelyek teljesítményoptimalizálással foglalkoznak
-- [ ] Sajátítsd el a böngésző belső működését és haladó hibakeresési technikákat
-- [ ] Hozz létre teljesítményfigyelő eszközöket és legjobb gyakorlatokról szóló útmutatókat
-- [ ] Válj teljesítményszakértővé, aki segít webalkalmazások optimalizálásában
+### 🌟 **Egy hónapos út az optimalizálás mesterfokú elsajátításához**
+- [ ] Készíts vállalati szintű, optimális teljesítményű böngészőbővítményeket
+- [ ] Ismerd meg a Web Workereket, a Service Workereket és a modern webes teljesítményt
+- [ ] Járulj hozzá a teljesítményoptimalizálásra összpontosító nyílt forráskódú projektekhez
+- [ ] Sajátítsd el a böngészők belső működését és a haladó hibakeresési technikákat
+- [ ] Készíts teljesítményfigyelő eszközöket és bevált gyakorlatokat bemutató útmutatókat
+- [ ] Válj a webalkalmazások optimalizálását segítő teljesítményszakértővé
 
-## 🎯 Böngészőkiterjesztés mesterkurzus idővonala
+## 🎯 A böngészőbővítmények mesterszintű fejlesztéséhez vezető utad
 
 ```mermaid
 timeline
-    title A bővítményfejlesztés teljes folyamatának előrehaladása
+    title Complete Extension Development Progression
     
-    section Teljesítmény alapjai (20 perc)
-        Böngésző profilozás: DevTools mesterfogások
-                         : Idővonal elemzés
-                         : Szűk keresztmetszetek azonosítása
-                         : Kritikus megjelenítési útvonal
+    section Performance Fundamentals (20 minutes)
+        Browser Profiling: DevTools mastery
+                         : Timeline analysis
+                         : Bottleneck identification
+                         : Critical rendering path
         
-    section Háttérfeladatok (25 perc)
-        Bővítmény architektúra: Üzenetküldés
-                              : Háttér szkriptek
-                              : Futási API használat
-                              : Kontextusok közötti kommunikáció
+    section Background Tasks (25 minutes)
+        Extension Architecture: Message passing
+                              : Background scripts
+                              : Runtime API usage
+                              : Cross-context communication
         
-    section Vizuális visszacsatolás (30 perc)
-        Dinamikus UI: Színkalkulációs algoritmusok
-                  : Canvas API integráció
-                  : Ikongenerálás
-                  : Valós idejű frissítések
+    section Visual Feedback (30 minutes)
+        Dynamic UI: Color calculation algorithms
+                  : Canvas API integration
+                  : Icon generation
+                  : Real-time updates
         
-    section Teljesítményoptimalizálás (35 perc)
-        Hatékony kód: Aszinkron műveletek
-                      : Memóriakezelés
-                      : Erőforrások tisztítása
-                      : Teljesítményfigyelés
+    section Performance Optimization (35 minutes)
+        Efficient Code: Async operations
+                      : Memory management
+                      : Resource cleanup
+                      : Performance monitoring
         
-    section Gyártásra készen (45 perc)
-        Tökéletesítés & Tesztelés: Böngészők közötti kompatibilitás
-                        : Hibakezelés
-                        : Felhasználói élmény
-                        : Teljesítmény validálás
+    section Production Ready (45 minutes)
+        Polish & Testing: Cross-browser compatibility
+                        : Error handling
+                        : User experience
+                        : Performance validation
         
-    section Haladó funkciók (1 hét)
-        Bővítmény ökoszisztéma: Chrome Web Store
-                           : Felhasználói visszajelzések
-                           : Elemzések integrációja
-                           : Frissítéskezelés
+    section Advanced Features (1 week)
+        Extension Ecosystem: Chrome Web Store
+                           : User feedback
+                           : Analytics integration
+                           : Update management
         
-    section Szakmai fejlődés (2 hét)
-        Vállalati bővítmények: Csapatmunka
-                             : Kódáttekintések
-                             : CI/CD folyamatok
-                             : Biztonsági auditok
+    section Professional Development (2 weeks)
+        Enterprise Extensions: Team collaboration
+                             : Code reviews
+                             : CI/CD pipelines
+                             : Security audits
         
-    section Szakértői mesteri szint (1 hónap)
-        Platform szakértelem: Haladó Chrome API-k
-                          : Teljesítmény optimalizálás
-                          : Architektúra minták
-                          : Nyílt forráskódú hozzájárulás
+    section Expert Mastery (1 month)
+        Platform Expertise: Advanced Chrome APIs
+                          : Performance optimization
+                          : Architecture patterns
+                          : Open source contribution
 ```
-### 🛠️ Teljes kiterjesztésfejlesztési eszköztárad
 
-A trilógia elvégzése után most már mester szinten érted:
-- **Böngésző architektúráját**: Mély betekintés a kiterjesztések böngészőrendszerbe való integrációjába
-- **Teljesítményprofilozást**: Tudod, hogyan azonosítsd és orvosold a szűk keresztmetszeteket fejlesztői eszközökkel
-- **Aszinkron programozást**: Modern JavaScript minták responzív, nem blokkoló műveletekhez
-- **API integrációt**: Külső adatok lekérését hitelesítéssel és hibakezeléssel
-- **Vizuális tervezést**: Dinamikus UI-frissítések és Canvas-alapú grafikus generálás
-- **Üzenetküldést**: Szkriptek közti kommunikációt kiterjesztés architektúrában
-- **Felhasználói élményt**: Betöltési állapotok, hibakezelés és intuitív interakciók
-- **Éles környezetbeli képességeket**: Tesztelés, hibakeresés és optimalizálás valós alkalmazáshoz
+### 🛠️ A bővítményfejlesztés teljes eszköztára
 
-**Valós alkalmazások**: Kiterjesztésfejlesztői tudásod közvetlenül alkalmazható:
+A trilógia elvégzésével mostanra elsajátítottad a következőket:
+- **Böngésző-architektúra**: Alaposan érted, hogyan illeszkednek a bővítmények a böngészőrendszerekbe
+- **Teljesítményprofilozás**: Képes vagy fejlesztői eszközökkel azonosítani és kijavítani a szűk keresztmetszeteket
+- **Aszinkron programozás**: Modern JavaScript-minták a reszponzív, blokkolásmentes műveletekhez
+- **API-integráció**: Külső adatok lekérése és hibakezelés
+- **Vizuális tervezés**: Dinamikus felhasználói felületfrissítések és Canvas-alapú grafika létrehozása
+- **Üzenetküldés**: Szkriptek közötti kommunikáció a bővítmények architektúrájában
+- **Felhasználói élmény**: Betöltési állapotok, hibakezelés és intuitív interakciók
+- **Éles környezetben használható készségek**: Tesztelés, hibakeresés és optimalizálás éles környezetben való használatra
+
+**Valós alkalmazási területek**: A bővítményfejlesztési készségeidet közvetlenül ezeken a területeken hasznosíthatod:
 - **Progresszív webalkalmazások**: Hasonló architektúra és teljesítményminták
-- **Electron asztali alkalmazások**: Keresztplatformos alkalmazások webes technológiákkal
-- **Mobil hibrid appok**: Cordova/PhoneGap fejlesztés webes API-kkal
-- **Vállalati webalkalmazások**: Összetett dashboardok és termelékenységi eszközök
-- **Chrome DevTools kiterjesztések**: Fejlett fejlesztői eszközök és hibakeresés
-- **Web API integráció**: Olyan alkalmazások, amelyek külső szolgáltatásokkal kommunikálnak
+- **Electron-alapú asztali alkalmazások**: Webes technológiákat használó, platformfüggetlen alkalmazások
+- **Mobil, hibrid alkalmazások**: Cordova- és/PhoneGap-fejlesztés webes API-k használatával
+- **Vállalati webalkalmazások**: Összetett irányítópultok és produktivitási eszközök
+- **Chrome DevTools-bővítmények**: Haladó fejlesztői eszközök és hibakeresés
+- **Webes API-integráció**: Bármely alkalmazás, amely külső szolgáltatásokkal kommunikál
 
-**Szakmai hatás**: Most már képes vagy:
-- **Éles, használatra kész kiterjesztést építeni az ötlettől a bevezetésig**
-- **Optimalizálni a webalkalmazás teljesítményét ipari szintű profilozó eszközökkel**
-- **Skálázható rendszereket tervezni megfelelő felelősségszétválasztással**
-- **Hibakeresni összetett aszinkron műveleteket és kontextusok közti kommunikációt**
-- **Hozzájárulni nyílt forráskódú kiterjesztés projektekhez és böngésző standardokhoz**
+**Szakmai lehetőségek**: Most már képes vagy:
+- **Készíteni** éles használatra kész böngészőbővítményeket az ötlettől a telepítésig
+- **Optimalizálni** a webalkalmazások teljesítményét iparági szabványoknak megfelelő profilozó eszközökkel
+- **Megtervezni** skálázható rendszereket, megfelelő felelősségi körökre bontással
+- **Hibakeresést végezni** összetett aszinkron műveletekben és a kontextusok közötti kommunikációban
+- **Hozzájárulni** nyílt forráskódú bővítményprojektekhez és böngészőszabványokhoz
 
-**További lehetőségek:**
-- **Chrome Web Store fejlesztő**: Több millió felhasználónak szánt kiterjesztések publikálása
-- **Webes teljesítmény mérnök**: Optimalizációra és felhasználói élményre szakosodás
-- **Böngésző platform fejlesztő**: Böngésző motor fejlesztésben való részvétel
-- **Kiterjesztés keretrendszer alkotó**: Eszközök építése más fejlesztőknek
-- **Fejlesztői kapcsolatok**: Tudásmegosztás oktatás és tartalomkészítés révén
+**Következő szintű lehetőségek**:
+- **Chrome Web Store-fejlesztő**: Tegyél közzé bővítményeket felhasználók milliói számára
+- **Webes teljesítménymérnök**: Szakosodj az optimalizálásra és a felhasználói élményre
+- **Böngészőplatform-fejlesztő**: Járulj hozzá a böngészőmotorok fejlesztéséhez
+- **Bővítménykeretrendszer készítője**: Készíts más fejlesztőket segítő eszközöket
+- **Fejlesztői kapcsolatok**: Oszd meg a tudásodat oktatással és tartalomkészítéssel
 
-🌟 **Teljesítmény feloldva**: Teljes, működő böngészőkiterjesztést építettél, amely profi fejlesztési gyakorlatokat és modern webes szabványokat demonstrál!
+🌟 **Eredmény feloldva**: Elkészítettél egy teljes, működőképes böngészőbővítményt, amely professzionális fejlesztési gyakorlatokat és modern webes szabványokat mutat be!
 
-## Házi feladat
+## Feladat
 
-[Teljesítmény elemzése egy oldalon](assignment.md)
+[Elemezz egy webhelyet a teljesítménye szempontjából](assignment.md)
 
 ---
 
 <!-- CO-OP TRANSLATOR DISCLAIMER START -->
-**Jogi nyilatkozat**:  
-Ezt a dokumentumot az AI fordító szolgáltatás, a [Co-op Translator](https://github.com/Azure/co-op-translator) használatával fordítottuk le. Bár az pontosságra törekszünk, kérjük, vegye figyelembe, hogy az automatikus fordítások hibákat vagy pontatlanságokat tartalmazhatnak. Az eredeti dokumentum anyanyelvű változata tekintendő hivatalos forrásnak. Kritikus információk esetén szakmai, emberi fordítást javaslunk. Nem vállalunk felelősséget az ebből a fordításból eredő félreértésekért vagy téves értelmezésekért.
+**Jogi nyilatkozat**:
+Ez a dokumentum az AI fordítási szolgáltatás, a [Co-op Translator](https://github.com/Azure/co-op-translator) segítségével készült. Bár az pontosságra törekszünk, kérjük, vegye figyelembe, hogy az automatikus fordítások hibákat vagy pontatlanságokat tartalmazhatnak. Az eredeti dokumentum az anyanyelvén tekintendő hiteles forrásnak. Fontos információk esetén professzionális emberi fordítást javasolunk. Nem vállalunk felelősséget semmilyen félreértésért vagy téves értelmezésért, amely ebből a fordításból ered.
 <!-- CO-OP TRANSLATOR DISCLAIMER END -->

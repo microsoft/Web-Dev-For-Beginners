@@ -1,14 +1,14 @@
-# Programu ya Maswali ya Quiz
+# Programu ya Maswali
 
-Maswali haya ni ya kabla na baada ya mihadhara katika mtaala wa sayansi ya data kwenye https://aka.ms/webdev-beginners
+Maswali haya ni maswali ya kabla na baada ya mihadhara kwa mtaala wa ukuzaji wa wavuti katika https://aka.ms/webdev-beginners
 
-## Kuongeza seti ya maswali yaliyotafsiriwa
+## Kuongeza seti ya maswali iliyotafsiriwa
 
-Ongeza tafsiri ya maswali kwa kuunda miundo inayolingana ya maswali katika folda za `assets/translations`. Maswali ya msingi yapo kwenye `assets/translations/en`. Maswali yamegawanywa katika makundi kadhaa. Hakikisha unalinganisha namba na sehemu sahihi ya maswali. Kuna jumla ya maswali 40 katika mtaala huu, na hesabu inaanza kutoka 0.
+Ongeza tafsiri ya maswali kwa kuunda miundo ya maswali inayolingana katika folda ya `src/assets/locales`. Maswali ya msingi yako katika `src/assets/locales/en.json`. Maswali yamegawanywa katika vikundi kadhaa. Hakikisha nambari zinaendana na sehemu sahihi ya maswali. Kuna maswali 48 kwa jumla katika mtaala huu, yakiwa na nambari kuanzia 1, na kila swali lina maswali madogo 3 haswa, kila moja likiwa na jibu moja sahihi.
 
   
 <details>
-<summary>Hivi ndivyo faili ya tafsiri inavyopaswa kuwa:</summary>
+<summary>Huu hapa muundo wa faili ya tafsiri:</summary>
 
 ```
 [
@@ -26,11 +26,11 @@ Ongeza tafsiri ya maswali kwa kuunda miundo inayolingana ya maswali katika folda
                         "answerOptions": [
                             {
                                 "answerText": "Option 1 title",
-                                "isCorrect": true
+                                "isCorrect": "true"
                             },
                             {
                                 "answerText": "Option 2 title",
-                                "isCorrect": false
+                                "isCorrect": "false"
                             }
                         ]
                     }
@@ -42,54 +42,31 @@ Ongeza tafsiri ya maswali kwa kuunda miundo inayolingana ya maswali katika folda
 ```
 </details>
 
-Baada ya kuhariri tafsiri, hariri faili ya index.js katika folda ya tafsiri ili kuingiza faili zote kufuatia kanuni za `en`.
+> Andika `isCorrect` kama mfuatano `"true"` au `"false"`, kama ilivyo katika `en.json`. Programu huulinganisha na mfuatano `"true"`.
 
-Hariri faili ya `index.js` katika `assets/translations` ili kuingiza faili mpya zilizotafsiriwa. 
+Taja faili kwa lugha ya kivinjari (kwa mfano `fr.json` au `pt-BR.json`). [Kipakiaji cha lugha na eneo](../../../quiz-app/src/assets/locales/index.js) hutambua faili za JSON wakati wa ujenzi. Hupakua faili inayolingana pekee, ikitafuta kwanza lebo kamili ya lugha, kisha lugha, na hatimaye kutumia Kiingereza kama mbadala. Maandishi ya maswali ya Kiajemi husomwa kutoka kulia kwenda kushoto; menyu ya Kiingereza hubakiza mwelekeo wake.
 
-Kwa mfano, ikiwa tafsiri yako ya JSON ipo kwenye `ex.json`, tumia 'ex' kama ufunguo wa utafsiri, kisha ingiza kama inavyoonyeshwa hapa chini:
+## Kuendesha Programu ya Maswali kwenye kompyuta yako
 
-<details>
-<summary>index.js</summary>
+### Mahitaji ya awali
 
-```
-import ex from "./ex.json";
+- [Node.js](https://nodejs.org/) 26 (toleo la sasa la Active LTS) au la baadaye, na [Git](https://git-scm.com/)
 
-// if 'ex' is localization key then enter it like so in `messages` to expose it 
+### Usakinishaji na usanidi
 
-const messages = {
-  ex: ex[0],
-};
-
-export default messages;
-```
-
-</details>
-
-## Endesha Programu ya Maswali ya Quiz kwa Lokal
-
-### Mahitaji ya Awali
-
-- Akaunti ya GitHub
-- [Node.js na Git](https://nodejs.org/)
-
-### Kusakinisha na Kuweka
-
-1. Unda hazina kutoka kwa [template](https://github.com/new?template_name=Web-Dev-For-Beginners&template_owner=microsoft) 
-
-1. Kloni hazina yako mpya, na nenda kwenye programu ya quiz-app
+1. Kutoka kwenye mzizi wa nakala ya hazina ya kozi yako, nenda kwenye programu ya maswali:
 
    ```bash
-   git clone https://github.com/your-github-organization/repo-name
-   cd repo-name/quiz-app
+   cd quiz-app
    ```
 
-1. Sakinisha vifurushi vya npm na utegemezi
+1. Sakinisha vifurushi na vitegemezi vya npm
 
    ```bash
-   npm install
+   npm ci
    ```
 
-### Jenga Programu
+### Jenga programu
 
 1. Ili kujenga suluhisho, endesha:
 
@@ -97,7 +74,7 @@ export default messages;
    npm run build
    ```
 
-### Anzisha Programu
+### Anzisha programu
 
 1. Ili kuendesha suluhisho, endesha:
 
@@ -105,78 +82,82 @@ export default messages;
     npm run dev
     ```
 
-### [Hiari] Kukagua Kanuni
+### [Hiari] Ukaguzi wa msimbo
 
-1. Ili kuhakikisha kanuni imekaguliwa, endesha:
+1. Ili kuhakikisha msimbo umekaguliwa, endesha:
 
     ```bash
     npm run lint
     ```
 
-## Tuma Programu ya Maswali ya Quiz kwenye Azure 
+## Sambaza Programu ya Maswali kwenye Azure 
 
-### Mahitaji ya Awali
-- Usajili wa Azure. Jisajili bure [hapa](https://aka.ms/azure-free).
+### Mahitaji ya awali
+- Usajili wa Azure. Jisajili bila malipo [hapa](https://aka.ms/azure-free).
 
-    _Makadirio ya Gharama ya kutuma programu hii ya quiz: BURE_
+    _Makadirio ya gharama ya kusambaza programu hii ya maswali: BILA MALIPO_
 
-[![Deploy to Azure](https://aka.ms/deploytoazurebutton)](https://portal.azure.com/#create/Microsoft.StaticApp)
+[![Sambaza kwenye Azure](https://aka.ms/deploytoazurebutton)](https://portal.azure.com/#create/Microsoft.StaticApp)
 
-Baada ya kuingia kwenye Azure kupitia kiungo hapo juu, chagua usajili na kikundi cha rasilimali kisha:
+Baada ya kuingia kwenye Azure kupitia kiungo kilicho hapo juu, chagua usajili na kikundi cha rasilimali kisha:
 
-- Maelezo ya Programu ya Wavuti ya Static: Toa jina na uchague mpango wa upangishaji
-- Kuingia kwa GitHub: Weka chanzo cha utumaji kama GitHub kisha ingia na ujaze sehemu zinazohitajika kwenye fomu:
+- Maelezo ya Static Web App: Toa jina na uchague mpango wa upangishaji
+- Kuingia kwa GitHub: Weka chanzo chako cha usambazaji kuwa GitHub, kisha ingia na ujaze sehemu zinazohitajika kwenye fomu:
     - *Shirika* – Chagua shirika lako.
     - *Hazina* – Chagua hazina ya mtaala wa Web Dev for Beginners. 
     - *Tawi* - Chagua tawi (main) 
-- Mapendeleo ya Ujenzi: Azure Static Web Apps hutumia algorithimu ya kugundua mfumo uliotumika katika programu yako. 
-    - *Mahali pa Programu* - ./quiz-app
+- Mipangilio ya awali ya ujenzi: Azure Static Web Apps hutumia algoriti ya utambuzi ili kutambua mfumo uliotumika katika programu yako. 
+    - *Mahali pa programu* - ./quiz-app
     - *Mahali pa Api* -
-    - *Mahali pa Matokeo* - dist
-- Utumaji: Bonyeza 'Review + Create', kisha 'Create'
+    - *Mahali pa matokeo* - dist
+- Usambazaji: Bofya 'Kagua + Unda', kisha 'Unda'
 
-    Baada ya kutumwa, faili ya mtiririko wa kazi (workflow) itaundwa kwenye saraka ya *.github* ya hazina yako. Faili hii ya mtiririko wa kazi ina maagizo ya matukio ambayo yataanzisha utumaji upya wa programu kwenye Azure, kwa mfano, _**push** kwenye tawi **main**_ n.k.
+    Baada ya kusambazwa, faili ya mtiririko wa kazi itaundwa katika saraka ya *.github* ya hazina yako. Faili hii ya mtiririko wa kazi ina maagizo kuhusu matukio yatakayosababisha usambazaji upya wa programu kwenye Azure, kwa mfano, _**kusukuma** kwenye tawi la **main**_ n.k.
 
     <details>
-    <summary>Faili ya Mfano ya Mtiririko wa Kazi</summary>
-    Hapa kuna mfano wa jinsi faili ya mtiririko wa kazi wa GitHub Actions inaweza kuonekana:
+    <summary>Mfano wa faili ya mtiririko wa kazi</summary>
+
+    Huu hapa mfano wa jinsi faili ya mtiririko wa kazi ya GitHub Actions inavyoweza kuonekana. Azure hutengeneza faili halisi, kwa hivyo majina na matoleo yanaweza kutofautiana.
+
+    ```yaml
     name: Azure Static Web Apps CI/CD
 
-    ```
     on:
-    push:
+      push:
         branches:
-        - main
-    pull_request:
+          - main
+      pull_request:
         types: [opened, synchronize, reopened, closed]
         branches:
-        - main
+          - main
 
     jobs:
-    build_and_deploy_job:
+      build_and_deploy_job:
         runs-on: ubuntu-latest
         name: Build and Deploy Job
         steps:
-        - uses: actions/checkout@v2
-        - name: Build And Deploy
+          - uses: actions/checkout@v7
+          - name: Build And Deploy
             id: builddeploy
             uses: Azure/static-web-apps-deploy@v1
             with:
-            azure_static_web_apps_api_token: ${{ secrets.AZURE_STATIC_WEB_APPS_API_TOKEN }}
-            repo_token: ${{ secrets.GITHUB_TOKEN }}
-            action: "upload"
-            app_location: "quiz-app" # App source code path
-            api_location: ""API source code path optional
-            output_location: "dist" #Built app content directory - optional
+              azure_static_web_apps_api_token: ${{ secrets.AZURE_STATIC_WEB_APPS_API_TOKEN }}
+              repo_token: ${{ secrets.GITHUB_TOKEN }}
+              action: "upload"
+              app_location: "quiz-app" # App source code path
+              api_location: "" # API source code path - optional
+              output_location: "dist" # Built app content directory - optional
     ```
 
     </details>
 
-- Baada ya Utumaji: Baada ya utumaji kukamilika, bonyeza 'Go to Deployment' kisha 'View app in browser'.
+- Baada ya usambazaji: Usambazaji ukikamilika, bofya 'Nenda kwenye Usambazaji' kisha 'Tazama programu kwenye kivinjari'.
 
-Baada ya Hatua ya GitHub Action (mtiririko wa kazi) kutekelezwa kwa mafanikio, fresha ukurasa wa moja kwa moja ili kuona programu yako.
+Mara tu GitHub Action (mtiririko wa kazi) yako itakapotekelezwa kwa mafanikio, onyesha upya ukurasa wa moja kwa moja ili kutazama programu yako.
 
 ---
 
-**Kanusho**:  
-Hati hii imetafsiriwa kwa kutumia huduma ya kutafsiri ya AI [Co-op Translator](https://github.com/Azure/co-op-translator). Ingawa tunajitahidi kuhakikisha usahihi, tafadhali fahamu kuwa tafsiri za kiotomatiki zinaweza kuwa na makosa au kutokuwa sahihi. Hati ya asili katika lugha yake ya awali inapaswa kuzingatiwa kama chanzo cha mamlaka. Kwa taarifa muhimu, tafsiri ya kitaalamu ya binadamu inapendekezwa. Hatutawajibika kwa kutoelewana au tafsiri zisizo sahihi zinazotokana na matumizi ya tafsiri hii.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Kionyozo**:
+Hati hii imetafsiriwa kwa kutumia huduma ya tafsiri ya AI [Co-op Translator](https://github.com/Azure/co-op-translator). Ingawa tunajitahidi kupata usahihi, tafadhali fahamu kwamba tafsiri za kiotomatiki zinaweza kuwa na makosa au upungufu wa usahihi. Hati ya asili katika lugha yake halisi inapaswa kuchukuliwa kama chanzo cha mamlaka. Kwa taarifa muhimu, tafsiri ya kitaalamu inayofanywa na binadamu inapendekezwa. Hatutojibu kwa kuelewa vibaya au tafsiri potofu zinazotokea kutokana na matumizi ya tafsiri hii.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

@@ -1,140 +1,142 @@
-# Conceptos Básicos de JavaScript: Arrays y Bucles
+# Fundamentos de JavaScript: arreglos y bucles
 
-![Conceptos Básicos de JavaScript - Arrays](../../../../translated_images/es/webdev101-js-arrays.439d7528b8a29455.webp)
-> Sketchnote por [Tomomi Imura](https://twitter.com/girlie_mac)
+![Fundamentos de JavaScript - Arreglos](../../../../translated_images/es/webdev101-js-arrays.439d7528b8a29455.webp)
+> Apunte visual de [Tomomi Imura](https://twitter.com/girlie_mac)
 
 ```mermaid
 journey
-    title Tu Aventura con Arrays y Bucles
-    section Fundamentos de Arrays
-      Creación de Arrays: 5: You
-      Acceso a Elementos: 4: You
-      Métodos de Arrays: 5: You
-    section Dominio de Bucles
-      Bucles For: 4: You
-      Bucles While: 5: You
-      Sintaxis Moderna: 4: You
-    section Procesamiento de Datos
-      Array + Bucles: 5: You
-      Aplicaciones en el Mundo Real: 4: You
-      Optimización de Rendimiento: 5: You
+    title Your Arrays & Loops Adventure
+    section Array Fundamentals
+      Creating Arrays: 5: You
+      Accessing Elements: 4: You
+      Array Methods: 5: You
+    section Loop Mastery
+      For Loops: 4: You
+      While Loops: 5: You
+      Modern Syntax: 4: You
+    section Data Processing
+      Array + Loops: 5: You
+      Real-world Applications: 4: You
+      Performance Optimization: 5: You
 ```
-## Cuestionario Preclase
-[Cuestionario preclase](https://ff-quizzes.netlify.app/web/quiz/13)
 
-¿Alguna vez te has preguntado cómo las páginas web llevan la cuenta de los artículos en un carrito de compras o muestran tu lista de amigos? Ahí es donde entran en juego los arrays y los bucles. Los arrays son como contenedores digitales que almacenan múltiples piezas de información, mientras que los bucles te permiten trabajar con todos esos datos de manera eficiente sin tener que escribir código repetitivo.
+## Cuestionario previo a la lección
+[Cuestionario previo a la lección](https://ff-quizzes.netlify.app/web/quiz/13)
 
-Juntos, estos dos conceptos forman la base para manejar información en tus programas. Aprenderás a pasar de escribir manualmente cada paso a crear código inteligente y eficiente que pueda procesar cientos o incluso miles de elementos rápidamente.
+¿Alguna vez te has preguntado cómo los sitios web llevan la cuenta de los artículos del carrito de compras o muestran la lista de amigos? Ahí es donde entran en juego los arreglos y los bucles. Los arreglos son como contenedores digitales que guardan varios datos, mientras que los bucles te permiten trabajar con todos esos datos de forma eficiente, sin código repetitivo.
 
-Al final de esta lección, entenderás cómo realizar tareas complejas con datos usando sólo unas pocas líneas de código. Exploremos estos conceptos esenciales de programación.
+Juntos, estos dos conceptos forman los cimientos para gestionar información en tus programas. Aprenderás a pasar de escribir manualmente cada paso a crear código inteligente y eficiente que puede procesar cientos o incluso miles de elementos rápidamente.
 
-[![Arrays](https://img.youtube.com/vi/1U4qTyq02Xw/0.jpg)](https://youtube.com/watch?v=1U4qTyq02Xw "Arrays")
+Al final de esta lección, comprenderás cómo realizar tareas complejas con datos usando solo unas pocas líneas de código. Exploremos estos conceptos esenciales de programación.
+
+[![Arreglos](https://img.youtube.com/vi/1U4qTyq02Xw/0.jpg)](https://youtube.com/watch?v=1U4qTyq02Xw "Arreglos")
 
 [![Bucles](https://img.youtube.com/vi/Eeh7pxtTZ3k/0.jpg)](https://www.youtube.com/watch?v=Eeh7pxtTZ3k "Bucles")
 
-> 🎥 Haz clic en las imágenes arriba para ver videos sobre arrays y bucles.
+> 🎥 Haz clic en las imágenes de arriba para ver videos sobre arreglos y bucles.
 
-> Puedes tomar esta lección en [Microsoft Learn](https://docs.microsoft.com/learn/modules/web-development-101-arrays/?WT.mc_id=academic-77807-sagibbon)!
+> ¡Puedes tomar esta lección en [Microsoft Learn](https://learn.microsoft.com/training/modules/web-development-101-arrays/?WT.mc_id=academic-77807-sagibbon)!
 
 ```mermaid
 mindmap
-  root((Procesamiento de Datos))
+  root((Data Processing))
     Arrays
       Structure
-        Sintaxis de corchetes cuadrados
-        Indexación basada en cero
-        Tamaño dinámico
+        Square brackets syntax
+        Zero-based indexing
+        Dynamic sizing
       Operations
         push/pop
         shift/unshift
         indexOf/includes
       Types
-        Arreglo de números
-        Arreglo de cadenas
-        Tipos mixtos
+        Numbers array
+        Strings array
+        Mixed types
     Loops
       For Loops
-        Conteo de iteraciones
-        Procesamiento de arreglos
-        Flujo predecible
+        Counting iterations
+        Array processing
+        Predictable flow
       While Loops
-        Basado en condiciones
-        Iteraciones desconocidas
-        Entrada del usuario
+        Condition-based
+        Unknown iterations
+        User input
       Modern Syntax
         for...of
         forEach
-        Métodos funcionales
+        Functional methods
     Applications
       Data Analysis
-        Estadísticas
-        Filtrado
-        Transformaciones
+        Statistics
+        Filtering
+        Transformations
       User Interfaces
-        Listas
-        Menús
-        Galerías
+        Lists
+        Menus
+        Galleries
 ```
-## Arrays
 
-Piensa en los arrays como un archivador digital: en lugar de almacenar un documento por cajón, puedes organizar múltiples elementos relacionados en un solo contenedor estructurado. En términos de programación, los arrays te permiten guardar múltiples piezas de información en un paquete organizado.
+## Arreglos
 
-Ya sea que estés construyendo una galería de fotos, gestionando una lista de tareas o llevando la cuenta de puntajes altos en un juego, los arrays proporcionan la base para la organización de datos. Veamos cómo funcionan.
+Piensa en los arreglos como un archivador digital: en lugar de guardar un documento en cada cajón, puedes organizar varios elementos relacionados en un único contenedor estructurado. En términos de programación, los arreglos te permiten guardar varios datos en un paquete organizado.
 
-✅ ¡Los arrays están por todas partes! ¿Puedes pensar en un ejemplo real de un array, como una matriz de paneles solares?
+Tanto si estás creando una galería de fotos, gestionando una lista de tareas o llevando la cuenta de los puntajes más altos de un juego, los arreglos sientan las bases para organizar datos. Veamos cómo funcionan.
 
-### Creando Arrays
+✅ ¡Los arreglos están por todas partes! ¿Se te ocurre un ejemplo de arreglo de la vida real, como un conjunto de paneles solares?
 
-Crear un array es súper sencillo: ¡solo usa corchetes!
+### Crear arreglos
+
+¡Crear un arreglo es muy sencillo: solo usa corchetes!
 
 ```javascript
-// Arreglo vacío - como un carrito de compras vacío esperando artículos
+// Empty array - like an empty shopping cart waiting for items
 const myArray = [];
 ```
 
 **¿Qué está pasando aquí?**
-Acabas de crear un contenedor vacío usando esos corchetes `[]`. Piensa que es como una estantería vacía en una biblioteca: está lista para contener los libros que quieras organizar allí.
+Acabas de crear un contenedor vacío usando esos corchetes `[]`. Piensa en él como un estante vacío de una biblioteca: está listo para guardar los libros que quieras organizar ahí.
 
-También puedes llenar tu array con valores iniciales desde el principio:
+También puedes llenar el arreglo con valores iniciales desde el principio:
 
 ```javascript
-// El menú de sabores de tu heladería
+// Your ice cream shop's flavor menu
 const iceCreamFlavors = ["Chocolate", "Strawberry", "Vanilla", "Pistachio", "Rocky Road"];
 
-// Información del perfil de un usuario (mezclando diferentes tipos de datos)
+// A user's profile info (mixing different types of data)
 const userData = ["John", 25, true, "developer"];
 
-// Puntuaciones de las pruebas para tu clase favorita
+// Test scores for your favorite class
 const scores = [95, 87, 92, 78, 85];
 ```
 
-**Cosas interesantes a notar:**
-- Puedes almacenar texto, números o incluso valores verdadero/falso en un mismo array
-- Solo separa cada ítem con una coma, ¡fácil!
-- Los arrays son perfectos para mantener información relacionada junta
+**Detalles interesantes:**
+- Puedes guardar texto, números o incluso valores verdadero/falso en el mismo arreglo
+- Solo separa cada elemento con una coma: ¡así de fácil!
+- Los arreglos son perfectos para mantener junta la información relacionada
 
 ```mermaid
 flowchart LR
-    A["📦 Arreglos"] --> B["Crear [ ]"]
-    A --> C["Almacenar Múltiples Elementos"]
-    A --> D["Acceder por Índice"]
+    A["📦 Arrays"] --> B["Create [ ]"]
+    A --> C["Store Multiple Items"]
+    A --> D["Access by Index"]
     
     B --> B1["const arr = []"]
     B --> B2["const arr = [1,2,3]"]
     
-    C --> C1["Números"]
-    C --> C2["Cadenas de texto"]
-    C --> C3["Booleanos"]
-    C --> C4["Tipos Mixtos"]
+    C --> C1["Numbers"]
+    C --> C2["Strings"]
+    C --> C3["Booleans"]
+    C --> C4["Mixed Types"]
     
-    D --> D1["arr[0] = primero"]
-    D --> D2["arr[1] = segundo"]
-    D --> D3["arr[2] = tercero"]
+    D --> D1["arr[0] = first"]
+    D --> D2["arr[1] = second"]
+    D --> D3["arr[2] = third"]
     
-    E["📊 Índice del Arreglo"] --> E1["Índice 0: Primero"]
-    E --> E2["Índice 1: Segundo"]
-    E --> E3["Índice 2: Tercero"]
-    E --> E4["Índice n-1: Último"]
+    E["📊 Array Index"] --> E1["Index 0: First"]
+    E --> E2["Index 1: Second"]
+    E --> E3["Index 2: Third"]
+    E --> E4["Index n-1: Last"]
     
     style A fill:#e3f2fd
     style B fill:#e8f5e8
@@ -142,164 +144,166 @@ flowchart LR
     style D fill:#f3e5f5
     style E fill:#e0f2f1
 ```
-### Indexación de Arrays
 
-Aquí hay algo que puede parecer inusual al principio: los arrays numeran sus elementos empezando desde 0, no desde 1. Esta indexación basada en cero tiene su raíz en cómo funciona la memoria de la computadora, y ha sido una convención en la programación desde los primeros días de lenguajes como C. Cada posición en el array recibe su propio número de dirección llamado **índice**.
+### Índices de los arreglos
+
+Esto podría parecer inusual al principio: los arreglos numeran sus elementos empezando desde 0, no desde 1. Esta indexación basada en cero tiene sus raíces en el funcionamiento de la memoria de las computadoras; ha sido una convención de programación desde los primeros días de lenguajes como C. Cada posición del arreglo tiene su propio número de dirección, llamado **índice**.
 
 | Índice | Valor | Descripción |
-|--------|-------|-------------|
-| 0      | "Chocolate" | Primer elemento |
-| 1      | "Fresa" | Segundo elemento |
-| 2      | "Vainilla" | Tercer elemento |
-| 3      | "Pistacho" | Cuarto elemento |
-| 4      | "Rocky Road" | Quinto elemento |
+|-------|-------|-------------|
+| 0 | "Chocolate" | Primer elemento |
+| 1 | "Fresa" | Segundo elemento |
+| 2 | "Vainilla" | Tercer elemento |
+| 3 | "Pistacho" | Cuarto elemento |
+| 4 | "Rocky Road" | Quinto elemento |
 
-✅ ¿Te sorprende que los arrays comiencen en el índice cero? En algunos lenguajes de programación, los índices empiezan en 1. Hay una historia interesante sobre esto, que puedes [leer en Wikipedia](https://en.wikipedia.org/wiki/Zero-based_numbering).
+✅ ¿Te sorprende que los arreglos empiecen en el índice cero? En algunos lenguajes de programación, los índices empiezan en 1. Hay una historia interesante detrás de esto, que puedes [leer en Wikipedia](https://en.wikipedia.org/wiki/Zero-based_numbering).
 
-**Accediendo a Elementos del Array:**
+**Acceder a los elementos de un arreglo:**
 
 ```javascript
 const iceCreamFlavors = ["Chocolate", "Strawberry", "Vanilla", "Pistachio", "Rocky Road"];
 
-// Acceder a elementos individuales usando la notación de corchetes
-console.log(iceCreamFlavors[0]); // "Chocolate" - primer elemento
-console.log(iceCreamFlavors[2]); // "Vainilla" - tercer elemento
-console.log(iceCreamFlavors[4]); // "Rocky Road" - último elemento
+// Access individual elements using bracket notation
+console.log(iceCreamFlavors[0]); // "Chocolate" - first element
+console.log(iceCreamFlavors[2]); // "Vanilla" - third element
+console.log(iceCreamFlavors[4]); // "Rocky Road" - last element
 ```
 
-**Desglosando lo que sucede aquí:**
-- **Utiliza** la notación de corchetes con el número de índice para acceder a elementos
-- **Devuelve** el valor almacenado en esa posición específica del array
-- **Cuenta** comenzando desde 0, haciendo que el primer elemento sea el índice 0
+**Desglosemos lo que ocurre aquí:**
+- **Usa** la notación de corchetes con el número de índice para acceder a los elementos
+- **Devuelve** el valor guardado en esa posición específica del arreglo
+- **Empieza** a contar desde 0, por lo que el índice del primer elemento es 0
 
-**Modificando Elementos del Array:**
+**Modificar elementos de un arreglo:**
 
 ```javascript
-// Cambiar un valor existente
+// Change an existing value
 iceCreamFlavors[4] = "Butter Pecan";
-console.log(iceCreamFlavors[4]); // "Pacana con mantequilla"
+console.log(iceCreamFlavors[4]); // "Butter Pecan"
 
-// Agregar un nuevo elemento al final
+// Add a new element at the end
 iceCreamFlavors[5] = "Cookie Dough";
-console.log(iceCreamFlavors[5]); // "Masa de galleta"
+console.log(iceCreamFlavors[5]); // "Cookie Dough"
 ```
 
-**En lo anterior hemos:**
-- **Modificado** el elemento en el índice 4 de "Rocky Road" a "Butter Pecan"
-- **Añadido** un nuevo elemento "Cookie Dough" en el índice 5
-- **Expandido** la longitud del array automáticamente al añadir elementos fuera de los límites actuales
+**En el ejemplo anterior, hemos:**
+- **Modificado** el elemento en el índice 4 de "Rocky Road" a "Mantequilla y nuez pecana"
+- **Añadido** un nuevo elemento, "Masa de galleta", en el índice 5
+- **Ampliado** automáticamente la longitud del arreglo al añadir un elemento más allá de los límites actuales
 
-### Longitud del Array y Métodos Comunes
+### Longitud de los arreglos y métodos comunes
 
-Los arrays vienen con propiedades y métodos incorporados que facilitan mucho el trabajo con datos.
+Los arreglos incluyen propiedades y métodos integrados que facilitan mucho el trabajo con datos.
 
-**Encontrar la Longitud del Array:**
+**Encontrar la longitud de un arreglo:**
 
 ```javascript
 const iceCreamFlavors = ["Chocolate", "Strawberry", "Vanilla", "Pistachio", "Rocky Road"];
 console.log(iceCreamFlavors.length); // 5
 
-// La longitud se actualiza automáticamente a medida que cambia el arreglo
+// Length updates automatically as array changes
 iceCreamFlavors.push("Mint Chip");
 console.log(iceCreamFlavors.length); // 6
 ```
 
 **Puntos clave para recordar:**
-- **Devuelve** el número total de elementos en el array
+- **Devuelve** el número total de elementos del arreglo
 - **Se actualiza** automáticamente cuando se añaden o eliminan elementos
-- **Proporciona** un conteo dinámico útil para bucles y validación
+- **Proporciona** un recuento dinámico útil para los bucles y la validación
 
-**Métodos Esenciales de Array:**
+**Métodos esenciales de los arreglos:**
 
 ```javascript
 const fruits = ["apple", "banana", "orange"];
 
-// Agregar elementos
-fruits.push("grape");           // Añade al final: ["manzana", "banana", "naranja", "uva"]
-fruits.unshift("strawberry");   // Añade al principio: ["fresa", "manzana", "banana", "naranja", "uva"]
+// Add elements
+fruits.push("grape");           // Adds to end: ["apple", "banana", "orange", "grape"]
+fruits.unshift("strawberry");   // Adds to beginning: ["strawberry", "apple", "banana", "orange", "grape"]
 
-// Eliminar elementos
-const lastFruit = fruits.pop();        // Elimina y devuelve "uva"
-const firstFruit = fruits.shift();     // Elimina y devuelve "fresa"
+// Remove elements
+const lastFruit = fruits.pop();        // Removes and returns "grape"
+const firstFruit = fruits.shift();     // Removes and returns "strawberry"
 
-// Encontrar elementos
-const index = fruits.indexOf("banana"); // Devuelve 1 (posición de "banana")
-const hasApple = fruits.includes("apple"); // Devuelve verdadero
+// Find elements
+const index = fruits.indexOf("banana"); // Returns 1 (position of "banana")
+const hasApple = fruits.includes("apple"); // Returns true
 ```
 
-**Comprendiendo estos métodos:**
+**Cómo funcionan estos métodos:**
 - **Añade** elementos con `push()` (al final) y `unshift()` (al principio)
 - **Elimina** elementos con `pop()` (al final) y `shift()` (al principio)
-- **Ubica** elementos con `indexOf()` y verifica existencia con `includes()`
-- **Devuelve** valores útiles como elementos removidos o índices de posición
+- **Ubica** elementos con `indexOf()` y comprueba si existen con `includes()`
+- **Devuelve** valores útiles, como los elementos eliminados o los índices de posición
 
-✅ ¡Pruébalo tú mismo! Usa la consola de tu navegador para crear y manipular un array de creación propia.
+✅ ¡Pruébalo tú mismo! Usa la consola de tu navegador para crear y manipular un arreglo propio.
 
-### 🧠 **Chequeo de Fundamentos de Array: Organizando tus Datos**
+### 🧠 **Comprobación de los fundamentos de los arreglos: organiza tus datos**
 
-**Pon a prueba tu comprensión de arrays:**
-- ¿Por qué crees que los arrays comienzan a contar desde 0 en lugar de 1?
-- ¿Qué sucede si intentas acceder a un índice que no existe (como `arr[100]` en un array de 5 elementos)?
-- ¿Puedes pensar en tres escenarios del mundo real donde los arrays serían útiles?
+**Pon a prueba lo que sabes sobre los arreglos:**
+- ¿Por qué crees que los arreglos empiezan a contar desde 0 en lugar de 1?
+- ¿Qué ocurre si intentas acceder a un índice que no existe (como `arr[100]` en un arreglo de 5 elementos)?
+- ¿Se te ocurren tres situaciones de la vida real en las que los arreglos serían útiles?
 
 ```mermaid
 stateDiagram-v2
     [*] --> EmptyArray: const arr = []
-    EmptyArray --> WithItems: Agregar elementos
-    WithItems --> Accessing: Usar índices
-    Accessing --> Modifying: Cambiar valores
-    Modifying --> Processing: Usar métodos
+    EmptyArray --> WithItems: Add elements
+    WithItems --> Accessing: Use indexes
+    Accessing --> Modifying: Change values
+    Modifying --> Processing: Use methods
     
     WithItems --> WithItems: push(), unshift()
     Processing --> Processing: pop(), shift()
     
     note right of Accessing
-        Indexación basada en cero
-        arr[0] = primer elemento
+        Zero-based indexing
+        arr[0] = first element
     end note
     
     note right of Processing
-        Métodos incorporados
-        Operaciones dinámicas
+        Built-in methods
+        Dynamic operations
     end note
 ```
-> **Insight del mundo real**: ¡Los arrays están en todas partes en la programación! Feeds de redes sociales, carritos de compras, galerías de fotos, canciones en listas de reproducción: ¡todos son arrays detrás de escena!
+
+> **Perspectiva del mundo real**: ¡Los arreglos están por todas partes en la programación! Las noticias de redes sociales, los carritos de compras, las galerías de fotos y las canciones de las listas de reproducción: ¡todos son arreglos tras bambalinas!
 
 ## Bucles
 
-Piensa en el famoso castigo de las novelas de Charles Dickens donde los estudiantes tenían que escribir líneas repetidamente en una pizarra. Imagina si pudieras simplemente decirle a alguien "escribe esta frase 100 veces" y que se hiciera automáticamente. Eso es exactamente lo que hacen los bucles para tu código.
+Piensa en el famoso castigo de las novelas de Charles Dickens, en el que los estudiantes tenían que escribir repetidamente frases en una pizarra. Imagina que pudieras simplemente decirle a alguien «escribe esta oración 100 veces» y que lo hiciera automáticamente. Eso es exactamente lo que hacen los bucles con tu código.
 
-Los bucles son como tener un asistente incansable que puede repetir tareas sin error. Ya sea que necesites revisar cada artículo en un carrito de compras o mostrar todas las fotos de un álbum, los bucles manejan la repetición de manera eficiente.
+Los bucles son como tener un asistente incansable que puede repetir tareas sin equivocarse. Tanto si necesitas revisar cada elemento de un carrito de compras como mostrar todas las fotos de un álbum, los bucles gestionan las repeticiones de forma eficiente.
 
-JavaScript ofrece varios tipos de bucles para elegir. Analicemos cada uno y entendamos cuándo usarlos.
+JavaScript ofrece varios tipos de bucles entre los que puedes elegir. Veamos cada uno y entendamos cuándo usarlos.
 
 ```mermaid
 flowchart TD
-    A["🔄 Tipos de bucles"] --> B["Bucle For"]
-    A --> C["Bucle While"]
-    A --> D["Bucle For...of"]
-    A --> E["Método forEach"]
+    A["🔄 Loop Types"] --> B["For Loop"]
+    A --> C["While Loop"]
+    A --> D["For...of Loop"]
+    A --> E["forEach Method"]
     
-    B --> B1["Iteraciones conocidas"]
-    B --> B2["Basado en contador"]
-    B --> B3["for(init; condición; incremento)"]
+    B --> B1["Known iterations"]
+    B --> B2["Counter-based"]
+    B --> B3["for(init; condition; increment)"]
     
-    C --> C1["Iteraciones desconocidas"]
-    C --> C2["Basado en condición"]
-    C --> C3["while(condición)"]
+    C --> C1["Unknown iterations"]
+    C --> C2["Condition-based"]
+    C --> C3["while(condition)"]
     
-    D --> D1["Moderno ES6+"]
-    D --> D2["Iteración de arrays"]
-    D --> D3["for(elemento de array)"]
+    D --> D1["Modern ES6+"]
+    D --> D2["Array iteration"]
+    D --> D3["for(item of array)"]
     
-    E --> E1["Estilo funcional"]
-    E --> E2["Método de array"]
+    E --> E1["Functional style"]
+    E --> E2["Array method"]
     E --> E3["array.forEach(callback)"]
     
-    F["⏰ Cuándo usar"] --> F1["For: Conteo, índices"]
-    F --> F2["While: Entrada usuario, búsqueda"]
-    F --> F3["For...of: Iteración simple"]
-    F --> F4["forEach: Programación funcional"]
+    F["⏰ When to Use"] --> F1["For: Counting, indexes"]
+    F --> F2["While: User input, searching"]
+    F --> F3["For...of: Simple iteration"]
+    F --> F4["forEach: Functional programming"]
     
     style A fill:#e3f2fd
     style B fill:#e8f5e8
@@ -308,57 +312,58 @@ flowchart TD
     style E fill:#e0f2f1
     style F fill:#fce4ec
 ```
-### Bucle For
 
-El bucle `for` es como poner un temporizador: sabes exactamente cuántas veces quieres que algo suceda. Es súper organizado y predecible, lo que lo hace perfecto cuando trabajas con arrays o necesitas contar cosas.
+### Bucle for
 
-**Estructura del bucle For:**
+El bucle `for` es como programar un temporizador: sabes exactamente cuántas veces quieres que ocurra algo. Está muy organizado y es predecible, por lo que es perfecto cuando trabajas con arreglos o necesitas contar elementos.
 
-| Componente       | Propósito          | Ejemplo          |
-|------------------|--------------------|------------------|
-| **Inicialización** | Define el punto de inicio | `let i = 0`      |
-| **Condición**     | Cuándo continuar   | `i < 10`         |
-| **Incremento**    | Cómo actualizar   | `i++`            |
+**Estructura del bucle for:**
+
+| Componente | Propósito | Ejemplo |
+|-----------|---------|----------|
+| **Inicialización** | Establece el punto de inicio | `let i = 0` |
+| **Condición** | Indica cuándo continuar | `i < 10` |
+| **Incremento** | Indica cómo actualizar | `i++` |
 
 ```javascript
-// Contando del 0 al 9
+// Counting from 0 to 9
 for (let i = 0; i < 10; i++) {
   console.log(`Count: ${i}`);
 }
 
-// Ejemplo más práctico: procesando puntuaciones
+// More practical example: processing scores
 const testScores = [85, 92, 78, 96, 88];
 for (let i = 0; i < testScores.length; i++) {
   console.log(`Student ${i + 1}: ${testScores[i]}%`);
 }
 ```
 
-**Paso a paso, esto es lo que sucede:**
-- **Inicializa** la variable contador `i` en 0 al inicio
-- **Verifica** la condición `i < 10` antes de cada iteración
+**Esto es lo que ocurre, paso a paso:**
+- **Inicializa** la variable de contador `i` en 0 al comienzo
+- **Comprueba** la condición `i < 10` antes de cada iteración
 - **Ejecuta** el bloque de código cuando la condición es verdadera
 - **Incrementa** `i` en 1 después de cada iteración con `i++`
-- **Se detiene** cuando la condición se vuelve falsa (cuando `i` alcanza 10)
+- **Se detiene** cuando la condición se vuelve falsa (cuando `i` llega a 10)
 
-✅ Ejecuta este código en la consola de un navegador. ¿Qué sucede cuando haces pequeños cambios al contador, la condición o la expresión de iteración? ¿Puedes hacer que funcione hacia atrás, creando una cuenta regresiva?
+✅ Ejecuta este código en la consola del navegador. ¿Qué ocurre cuando haces pequeños cambios en el contador, la condición o la expresión de iteración? ¿Puedes hacer que se ejecute hacia atrás y cree una cuenta regresiva?
 
-### 🗓️ **Chequeo de Maestría en For: Repetición Controlada**
+### 🗓️ **Comprobación del dominio del bucle for: repetición controlada**
 
-**Evalúa tu comprensión del bucle for:**
-- ¿Cuáles son las tres partes de un bucle for, y qué hace cada una?
-- ¿Cómo recorrerías un array de atrás hacia adelante?
-- ¿Qué pasa si olvidas la parte de incremento (`i++`)?
+**Evalúa lo que sabes sobre el bucle for:**
+- ¿Cuáles son las tres partes de un bucle for y qué hace cada una?
+- ¿Cómo recorrerías un arreglo hacia atrás?
+- ¿Qué ocurre si olvidas la parte del incremento (`i++`)?
 
 ```mermaid
 flowchart TD
-    A["🚀 Iniciar Bucle For"] --> B["Inicializar: let i = 0"]
-    B --> C{"Condición: i < array.length?"}
-    C -->|true| D["Ejecutar bloque de código"]
-    D --> E["Incrementar: i++"]
+    A["🚀 Start For Loop"] --> B["Initialize: let i = 0"]
+    B --> C{"Condition: i < array.length?"}
+    C -->|true| D["Execute code block"]
+    D --> E["Increment: i++"]
     E --> C
-    C -->|false| F["✅ Salir del bucle"]
+    C -->|false| F["✅ Exit loop"]
     
-    G["📋 Patrones Comunes"] --> G1["for(let i=0; i<n; i++)"]
+    G["📋 Common Patterns"] --> G1["for(let i=0; i<n; i++)"]
     G --> G2["for(let i=n-1; i>=0; i--)"]
     G --> G3["for(let i=0; i<arr.length; i+=2)"]
     
@@ -366,27 +371,28 @@ flowchart TD
     style F fill:#e8f5e8
     style G fill:#fff3e0
 ```
-> **Sabiduría sobre bucles**: ¡Los bucles for son perfectos cuando sabes exactamente cuántas veces necesitas repetir algo! Son la opción más común para procesar arrays.
 
-### Bucle While
+> **Sabiduría sobre los bucles**: Los bucles for son perfectos cuando sabes exactamente cuántas veces necesitas repetir algo. ¡Son la opción más habitual para procesar arreglos!
 
-El bucle `while` es como decir "sigue haciendo esto hasta que..." - puede que no sepas exactamente cuántas veces se ejecutará, pero sabes cuándo detenerlo. Es perfecto para cosas como pedir entrada al usuario hasta que proporcione lo necesario, o buscar datos hasta encontrar lo que buscas.
+### Bucle while
 
-**Características del bucle While:**
-- **Continúa** ejecutando mientras la condición sea verdadera
-- **Requiere** manejar manualmente las variables contador
-- **Verifica** la condición antes de cada iteración
-- **Riesgo** de bucles infinitos si la condición nunca se vuelve falsa
+El bucle `while` es como decir «sigue haciendo esto hasta que...»: quizá no sepas exactamente cuántas veces se ejecutará, pero sabes cuándo detenerte. Es perfecto para cosas como pedirle información a un usuario hasta que te dé lo que necesitas o buscar en datos hasta encontrar lo que buscas.
+
+**Características del bucle while:**
+- **Sigue** ejecutándose mientras la condición sea verdadera
+- **Requiere** gestionar manualmente las variables de contador
+- **Comprueba** la condición antes de cada iteración
+- **Corre el riesgo** de crear bucles infinitos si la condición nunca se vuelve falsa
 
 ```javascript
-// Ejemplo básico de conteo
+// Basic counting example
 let i = 0;
 while (i < 10) {
   console.log(`While count: ${i}`);
-  i++; // ¡No olvides incrementar!
+  i++; // Don't forget to increment!
 }
 
-// Ejemplo más práctico: procesar la entrada del usuario
+// More practical example: processing user input
 let userInput = "";
 let attempts = 0;
 const maxAttempts = 3;
@@ -401,144 +407,146 @@ if (attempts >= maxAttempts) {
 }
 ```
 
-**Comprendiendo estos ejemplos:**
-- **Gestiona** la variable contador `i` manualmente dentro del cuerpo del bucle
+**Cómo funcionan estos ejemplos:**
+- **Gestiona** manualmente la variable de contador `i` dentro del cuerpo del bucle
 - **Incrementa** el contador para evitar bucles infinitos
-- **Demuestra** un caso práctico con entrada del usuario y límite de intentos
-- **Incluye** mecanismos de seguridad para prevenir ejecuciones interminables
+- **Demuestra** un caso de uso práctico con la entrada del usuario y un límite de intentos
+- **Incluye** mecanismos de seguridad para evitar una ejecución interminable
 
-### ♾️ **Chequeo de Sabiduría en While: Repetición Basada en Condición**
+### ♾️ **Comprobación de la sabiduría sobre el bucle while: repetición basada en condiciones**
 
-**Pon a prueba tu comprensión del bucle while:**
-- ¿Cuál es el principal peligro al usar bucles while?
-- ¿Cuándo elegirías un bucle while en lugar de un for?
-- ¿Cómo puedes prevenir bucles infinitos?
+**Pon a prueba lo que sabes sobre el bucle while:**
+- ¿Cuál es el principal peligro de usar bucles while?
+- ¿Cuándo elegirías un bucle while en lugar de un bucle for?
+- ¿Cómo puedes evitar los bucles infinitos?
 
 ```mermaid
 flowchart LR
-    A["🔄 While vs For"] --> B["Bucle While"]
-    A --> C["Bucle For"]
+    A["🔄 While vs For"] --> B["While Loop"]
+    A --> C["For Loop"]
     
-    B --> B1["Iteraciones desconocidas"]
-    B --> B2["Condición controlada"]
-    B --> B3["Entrada del usuario, búsqueda"]
-    B --> B4["⚠️ Riesgo: bucles infinitos"]
+    B --> B1["Unknown iterations"]
+    B --> B2["Condition-driven"]
+    B --> B3["User input, searching"]
+    B --> B4["⚠️ Risk: infinite loops"]
     
-    C --> C1["Iteraciones conocidas"]
-    C --> C2["Controlado por contador"]
-    C --> C3["Procesamiento de arreglos"]
-    C --> C4["✅ Seguro: fin predecible"]
+    C --> C1["Known iterations"]
+    C --> C2["Counter-driven"]
+    C --> C3["Array processing"]
+    C --> C4["✅ Safe: predictable end"]
     
-    D["🛡️ Consejos de seguridad"] --> D1["Modificar siempre la variable de condición"]
-    D --> D2["Incluir condiciones de escape"]
-    D --> D3["Establecer límites máximos de iteración"]
+    D["🛡️ Safety Tips"] --> D1["Always modify condition variable"]
+    D --> D2["Include escape conditions"]
+    D --> D3["Set maximum iteration limits"]
     
     style A fill:#e3f2fd
     style B fill:#fff3e0
     style C fill:#e8f5e8
     style D fill:#ffebee
 ```
-> **Seguridad primero**: Los bucles while son poderosos pero requieren un manejo cuidadoso de la condición. ¡Siempre asegúrate de que la condición de tu bucle eventualmente se vuelva falsa!
 
-### Alternativas Modernas de Bucles
+> **La seguridad es lo primero**: Los bucles while son potentes, pero requieren una gestión cuidadosa de las condiciones. ¡Asegúrate siempre de que la condición de tu bucle acabe siendo falsa!
 
-JavaScript ofrece sintaxis moderna de bucles que puede hacer tu código más legible y menos propenso a errores.
+### Alternativas modernas para los bucles
 
-**Bucle For...of (ES6+):**
+JavaScript ofrece una sintaxis moderna para los bucles que puede hacer que tu código sea más legible y menos propenso a errores.
+
+**Bucle for...of (ES6+):**
 
 ```javascript
 const colors = ["red", "green", "blue", "yellow"];
 
-// Enfoque moderno - más limpio y seguro
+// Modern approach - cleaner and safer
 for (const color of colors) {
   console.log(`Color: ${color}`);
 }
 
-// Comparar con bucle for tradicional
+// Compare with traditional for loop
 for (let i = 0; i < colors.length; i++) {
   console.log(`Color: ${colors[i]}`);
 }
 ```
 
 **Ventajas clave de for...of:**
-- **Elimina** la gestión de índices y posibles errores de off-by-one
-- **Proporciona** acceso directo a los elementos del array
-- **Mejora** la legibilidad del código y reduce la complejidad sintáctica
+- **Elimina** la gestión de índices y los posibles errores de desfase
+- **Proporciona** acceso directo a los elementos del arreglo
+- **Mejora** la legibilidad del código y reduce la complejidad de la sintaxis
 
 **Método forEach:**
 
 ```javascript
 const prices = [9.99, 15.50, 22.75, 8.25];
 
-// Usando forEach para un estilo de programación funcional
+// Using forEach for functional programming style
 prices.forEach((price, index) => {
   console.log(`Item ${index + 1}: $${price.toFixed(2)}`);
 });
 
-// forEach con funciones flecha para operaciones simples
+// forEach with arrow functions for simple operations
 prices.forEach(price => console.log(`Price: $${price}`));
 ```
 
-**Lo que necesitas saber sobre forEach:**
-- **Ejecuta** una función para cada elemento del array
-- **Proporciona** tanto el valor del elemento como el índice como parámetros
-- **No puede** ser detenido anticipadamente (a diferencia de bucles tradicionales)
-- **Devuelve** undefined (no crea un nuevo array)
+**Lo que debes saber sobre forEach:**
+- **Ejecuta** una función para cada elemento del arreglo
+- **Proporciona** tanto el valor del elemento como el índice entre los parámetros
+- **No se puede** detener antes de tiempo (a diferencia de los bucles tradicionales)
+- **Devuelve** undefined (no crea un arreglo nuevo)
 
-✅ ¿Por qué elegirías un bucle for en lugar de un bucle while? 17 mil espectadores tuvieron la misma pregunta en StackOverflow, y algunas de las opiniones [podrían interesarte](https://stackoverflow.com/questions/39969145/while-loops-vs-for-loops-in-javascript).
+✅ ¿Cuándo elegirías un bucle `for` en lugar de un bucle `while`? Compara los dos ejemplos de [la guía de MDN sobre bucles e iteración](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Loops_and_iteration). ¿Cuál elegirías para recorrer todos los elementos de un arreglo?
 
-### 🎨 **Chequeo de Sintaxis Moderna: Adoptando ES6+**
+### 🎨 **Comprobación de la sintaxis moderna de bucles: adopta ES6+**
 
-**Evalúa tu comprensión del JavaScript moderno:**
-- ¿Cuáles son las ventajas de `for...of` sobre los bucles for tradicionales?
-- ¿Cuándo podrías preferir bucles for tradicionales?
+**Evalúa lo que sabes de JavaScript moderno:**
+- ¿Qué ventajas tiene `for...of` sobre los bucles for tradicionales?
+- ¿En qué casos podrías seguir prefiriendo los bucles for tradicionales?
 - ¿Cuál es la diferencia entre `forEach` y `map`?
 
 ```mermaid
 quadrantChart
-    title Guía de Selección de Bucles
-    x-axis Tradicional --> Moderno
-    y-axis Simple --> Complejo
+    title Loop Selection Guide
+    x-axis Traditional --> Modern
+    y-axis Simple --> Complex
     quadrant-1 Modern Complex
     quadrant-2 Traditional Complex
     quadrant-3 Traditional Simple
     quadrant-4 Modern Simple
     
-    Tradicional For: [0.2, 0.7]
-    Bucle While: [0.3, 0.6]
+    Traditional For: [0.2, 0.7]
+    While Loop: [0.3, 0.6]
     For...of: [0.8, 0.3]
     forEach: [0.9, 0.4]
-    Métodos de Array: [0.8, 0.8]
+    Array Methods: [0.8, 0.8]
 ```
-> **Tendencia moderna**: La sintaxis ES6+ como `for...of` y `forEach` se está convirtiendo en el enfoque preferido para iterar arrays porque es más limpia y menos propensa a errores.
 
-## Bucles y Arrays
+> **Tendencia moderna**: La sintaxis de ES6+, como `for...of` y `forEach`, se está convirtiendo en el método preferido para iterar sobre arreglos porque es más clara y menos propensa a errores.
 
-Combinar arrays con bucles crea potentes capacidades para procesar datos. Esta combinación es fundamental para muchas tareas de programación, desde mostrar listas hasta calcular estadísticas.
+## Bucles y arreglos
 
-**Procesamiento Tradicional de Arrays:**
+Combinar arreglos con bucles ofrece potentes capacidades para procesar datos. Esta combinación es fundamental en muchas tareas de programación, desde mostrar listas hasta calcular estadísticas.
+
+**Procesamiento tradicional de arreglos:**
 
 ```javascript
 const iceCreamFlavors = ["Chocolate", "Strawberry", "Vanilla", "Pistachio", "Rocky Road"];
 
-// Enfoque clásico con bucle for
+// Classic for loop approach
 for (let i = 0; i < iceCreamFlavors.length; i++) {
   console.log(`Flavor ${i + 1}: ${iceCreamFlavors[i]}`);
 }
 
-// Enfoque moderno con for...of
+// Modern for...of approach
 for (const flavor of iceCreamFlavors) {
   console.log(`Available flavor: ${flavor}`);
 }
 ```
 
 **Entendamos cada enfoque:**
-- **Utiliza** la propiedad de longitud del array para determinar el límite del bucle
-- **Accede** a elementos por índice en bucles for tradicionales
-- **Proporciona** acceso directo a elementos en bucles for...of
-- **Procesa** cada elemento del array exactamente una vez
+- **Usa** la propiedad de longitud del arreglo para determinar el límite del bucle
+- **Accede** a los elementos por índice en los bucles for tradicionales
+- **Proporciona** acceso directo a los elementos en los bucles for...of
+- **Procesa** cada elemento del arreglo exactamente una vez
 
-**Ejemplo Práctico de Procesamiento de Datos:**
+**Ejemplo práctico de procesamiento de datos:**
 
 ```javascript
 const studentGrades = [85, 92, 78, 96, 88, 73, 89];
@@ -546,7 +554,7 @@ let total = 0;
 let highestGrade = studentGrades[0];
 let lowestGrade = studentGrades[0];
 
-// Procesar todas las calificaciones con un solo bucle
+// Process all grades with a single loop
 for (let i = 0; i < studentGrades.length; i++) {
   const grade = studentGrades[i];
   total += grade;
@@ -567,105 +575,107 @@ console.log(`Lowest: ${lowestGrade}`);
 ```
 
 **Así funciona este código:**
-- **Inicializa** variables para el seguimiento de suma y extremos
-- **Procesa** cada nota con un único bucle eficiente
+- **Inicializa** variables para llevar la cuenta de la suma y los valores extremos
+- **Procesa** cada calificación con un único bucle eficiente
 - **Acumula** el total para calcular el promedio
-- **Sigue** el valor más alto y más bajo durante la iteración
-- **Calcula** estadísticas finales después de completar el bucle
+- **Registra** los valores más altos y más bajos durante la iteración
+- **Calcula** las estadísticas finales al terminar el bucle
 
-✅ Experimenta haciendo un bucle sobre un array de tu propia creación en la consola de tu navegador.
+✅ Experimenta con un bucle sobre un arreglo creado por ti en la consola de tu navegador.
 
 ```mermaid
 flowchart TD
-    A["📦 Datos del Array"] --> B["🔄 Procesamiento en Bucle"]
-    B --> C["📈 Resultados"]
+    A["📦 Array Data"] --> B["🔄 Loop Processing"]
+    B --> C["📈 Results"]
     
     A1["[85, 92, 78, 96, 88]"] --> A
     
-    B --> B1["Calcular total"]
-    B --> B2["Encontrar min/máx"]
-    B --> B3["Contar condiciones"]
-    B --> B4["Transformar datos"]
+    B --> B1["Calculate total"]
+    B --> B2["Find min/max"]
+    B --> B3["Count conditions"]
+    B --> B4["Transform data"]
     
-    C --> C1["Promedio: 87.8"]
-    C --> C2["Máximo: 96"]
-    C --> C3["Aprobados: 5/5"]
-    C --> C4["Calificaciones"]
+    C --> C1["Average: 87.8"]
+    C --> C2["Highest: 96"]
+    C --> C3["Passing: 5/5"]
+    C --> C4["Letter grades"]
     
-    D["⚡ Patrones de Procesamiento"] --> D1["Acumulación (suma)"]
-    D --> D2["Comparación (min/máx)"]
-    D --> D3["Filtrado (condiciones)"]
-    D --> D4["Mapeo (transformación)"]
+    D["⚡ Processing Patterns"] --> D1["Accumulation (sum)"]
+    D --> D2["Comparison (min/max)"]
+    D --> D3["Filtering (conditions)"]
+    D --> D4["Mapping (transformation)"]
     
     style A fill:#e3f2fd
     style B fill:#fff3e0
     style C fill:#e8f5e8
     style D fill:#f3e5f5
 ```
+
 ---
 
-## Desafío del Agente GitHub Copilot 🚀
+## Desafío del agente de GitHub Copilot 🚀
 
-Usa el modo Agente para completar el siguiente desafío:
+Usa el modo Agent para completar el siguiente desafío:
 
-**Descripción:** Construye una función integral de procesamiento de datos que combine arrays y bucles para analizar un conjunto de datos y generar conclusiones significativas.
+**Descripción:** Crea una función completa de procesamiento de datos que combine arreglos y bucles para analizar un conjunto de datos y generar información útil.
 
-**Prompt:** Crea una función llamada `analyzeGrades` que reciba un array de objetos de notas de estudiantes (cada uno con propiedades nombre y puntuación) y devuelva un objeto con estadísticas incluyendo la puntuación más alta, la más baja, el promedio, el conteo de estudiantes aprobados (puntuación >= 70) y un array con los nombres de los estudiantes que obtuvieron una puntuación superior al promedio. Usa al menos dos tipos diferentes de bucles en tu solución.
+**Instrucción:** Crea una función llamada `analyzeGrades` que reciba un arreglo de objetos con las calificaciones de estudiantes (cada uno con propiedades de nombre y puntaje) y devuelva un objeto con estadísticas que incluyan el puntaje más alto, el puntaje más bajo, el puntaje promedio, la cantidad de estudiantes que aprobaron (puntaje >= 70) y un arreglo con los nombres de los estudiantes cuyo puntaje fue superior al promedio. Usa al menos dos tipos diferentes de bucles en tu solución.
 
-Aprende más sobre [modo agente](https://code.visualstudio.com/blogs/2025/02/24/introducing-copilot-agent-mode) aquí.
+Obtén más información sobre el [modo Agent](https://code.visualstudio.com/blogs/2025/02/24/introducing-copilot-agent-mode) aquí.
 
 ## 🚀 Desafío
-JavaScript ofrece varios métodos modernos de arrays que pueden reemplazar los bucles tradicionales para tareas específicas. Explora [forEach](https://developer.mozilla.org/docs/Web/JavaScript/Reference/Global_Objects/Array/forEach), [for-of](https://developer.mozilla.org/docs/Web/JavaScript/Reference/Statements/for...of), [map](https://developer.mozilla.org/docs/Web/JavaScript/Reference/Global_Objects/Array/map), [filter](https://developer.mozilla.org/docs/Web/JavaScript/Reference/Global_Objects/Array/filter) y [reduce](https://developer.mozilla.org/docs/Web/JavaScript/Reference/Global_Objects/Array/reduce).
 
-**Tu desafío:** Refactoriza el ejemplo de calificaciones de estudiantes usando al menos tres métodos diferentes de arrays. Observa lo mucho más limpio y legible que se vuelve el código con la sintaxis moderna de JavaScript.
+JavaScript ofrece varios métodos modernos para arreglos que pueden reemplazar los bucles tradicionales en tareas específicas. Explora [forEach](https://developer.mozilla.org/docs/Web/JavaScript/Reference/Global_Objects/Array/forEach), [for-of](https://developer.mozilla.org/docs/Web/JavaScript/Reference/Statements/for...of), [map](https://developer.mozilla.org/docs/Web/JavaScript/Reference/Global_Objects/Array/map), [filter](https://developer.mozilla.org/docs/Web/JavaScript/Reference/Global_Objects/Array/filter) y [reduce](https://developer.mozilla.org/docs/Web/JavaScript/Reference/Global_Objects/Array/reduce). 
 
-## Examen posterior a la clase
-[Examen posterior a la clase](https://ff-quizzes.netlify.app/web/quiz/14)
+**Tu reto:** Refactoriza el ejemplo de calificaciones de estudiantes usando al menos tres métodos diferentes de arreglos. Observa cuánto más limpio y legible queda el código con la sintaxis moderna de JavaScript.
+
+## Cuestionario posterior a la lección
+[Cuestionario posterior a la lección](https://ff-quizzes.netlify.app/web/quiz/14)
 
 
-## Revisión y autoestudio
+## Repaso y estudio independiente
 
-Los arrays en JavaScript tienen muchos métodos asociados que son extremadamente útiles para la manipulación de datos. [Lee sobre estos métodos](https://developer.mozilla.org/docs/Web/JavaScript/Reference/Global_Objects/Array) y prueba algunos de ellos (como push, pop, slice y splice) en un array de tu creación.
+Los arreglos en JavaScript tienen muchos métodos asociados, que son extremadamente útiles para manipular datos. [Lee sobre estos métodos](https://developer.mozilla.org/docs/Web/JavaScript/Reference/Global_Objects/Array) y prueba algunos (como push, pop, slice y splice) con un arreglo que hayas creado.
 
 ## Tarea
 
-[Loop an Array](assignment.md)
+[Recorrer un arreglo](assignment.md)
 
 ---
 
-## 📊 **Resumen de tu Kit de Herramientas de Arrays y Bucles**
+## 📊 **Resumen de tus herramientas para arreglos y bucles**
 
 ```mermaid
 graph TD
-    A["🎯 Dominio de Arrays y Bucles"] --> B["📦 Fundamentos de Arrays"]
-    A --> C["🔄 Tipos de Bucles"]
-    A --> D["🔗 Procesamiento de Datos"]
-    A --> E["🎨 Técnicas Modernas"]
+    A["🎯 Arrays & Loops Mastery"] --> B["📦 Array Fundamentals"]
+    A --> C["🔄 Loop Types"]
+    A --> D["🔗 Data Processing"]
+    A --> E["🎨 Modern Techniques"]
     
-    B --> B1["Creación: [ ]"]
-    B --> B2["Indexación: arr[0]"]
-    B --> B3["Métodos: push, pop"]
-    B --> B4["Propiedades: length"]
+    B --> B1["Creation: [ ]"]
+    B --> B2["Indexing: arr[0]"]
+    B --> B3["Methods: push, pop"]
+    B --> B4["Properties: length"]
     
-    C --> C1["For: Iteraciones conocidas"]
-    C --> C2["While: Basado en condición"]
-    C --> C3["For...of: Acceso directo"]
-    C --> C4["forEach: Funcional"]
+    C --> C1["For: Known iterations"]
+    C --> C2["While: Condition-based"]
+    C --> C3["For...of: Direct access"]
+    C --> C4["forEach: Functional"]
     
-    D --> D1["Cálculo de estadísticas"]
-    D --> D2["Transformación de datos"]
-    D --> D3["Filtrado y búsqueda"]
-    D --> D4["Procesamiento en tiempo real"]
+    D --> D1["Statistics calculation"]
+    D --> D2["Data transformation"]
+    D --> D3["Filtering & searching"]
+    D --> D4["Real-time processing"]
     
-    E --> E1["Funciones flecha"]
-    E --> E2["Encadenamiento de métodos"]
-    E --> E3["Desestructuración"]
-    E --> E4["Literales de plantilla"]
+    E --> E1["Arrow functions"]
+    E --> E2["Method chaining"]
+    E --> E3["Destructuring"]
+    E --> E4["Template literals"]
     
-    F["💡 Beneficios Clave"] --> F1["Manejo eficiente de datos"]
-    F --> F2["Reducción de repetición de código"]
-    F --> F3["Soluciones escalables"]
-    F --> F4["Sintaxis más limpia"]
+    F["💡 Key Benefits"] --> F1["Efficient data handling"]
+    F --> F2["Reduced code repetition"]
+    F --> F3["Scalable solutions"]
+    F --> F4["Cleaner syntax"]
     
     style A fill:#e3f2fd
     style B fill:#e8f5e8
@@ -674,68 +684,70 @@ graph TD
     style E fill:#e0f2f1
     style F fill:#fce4ec
 ```
+
 ---
 
-## 🚀 Línea de tiempo de tu dominio de Arrays y Bucles
+## 🚀 Tu cronograma de dominio de arreglos y bucles
 
 ### ⚡ **Lo que puedes hacer en los próximos 5 minutos**
-- [ ] Crea un array de tus películas favoritas y accede a elementos específicos
+- [ ] Crea un arreglo con tus películas favoritas y accede a elementos específicos
 - [ ] Escribe un bucle for que cuente del 1 al 10
-- [ ] Intenta el desafío de métodos modernos de arrays de la lección
-- [ ] Practica el indexado de arrays en la consola de tu navegador
+- [ ] Prueba el reto de métodos modernos de arreglos de la lección
+- [ ] Practica la indexación de arreglos en la consola de tu navegador
 
 ### 🎯 **Lo que puedes lograr en esta hora**
-- [ ] Completa el examen posterior a la lección y repasa los conceptos difíciles
-- [ ] Construye el analizador completo de calificaciones del desafío GitHub Copilot
-- [ ] Crea un carrito de compras simple que añada y elimine artículos
-- [ ] Practica la conversión entre diferentes tipos de bucles
-- [ ] Experimenta con métodos de arrays como `push`, `pop`, `slice` y `splice`
+- [ ] Completa el cuestionario posterior a la lección y repasa cualquier concepto que te haya resultado difícil
+- [ ] Crea el analizador integral de calificaciones del reto de GitHub Copilot
+- [ ] Crea un carrito de compras sencillo que permita agregar y quitar artículos
+- [ ] Practica cómo convertir entre distintos tipos de bucles
+- [ ] Experimenta con métodos de arreglos como `push`, `pop`, `slice` y `splice`
 
-### 📅 **Tu recorrido de procesamiento de datos durante la semana**
-- [ ] Completa la tarea "Loop an Array" con mejoras creativas
-- [ ] Construye una aplicación de lista de tareas usando arrays y bucles
-- [ ] Crea una calculadora simple de estadísticas para datos numéricos
-- [ ] Practica con [métodos de arrays MDN](https://developer.mozilla.org/docs/Web/JavaScript/Reference/Global_Objects/Array)
-- [ ] Construye una galería de fotos o interfaz de lista de reproducción musical
+### 📅 **Tu recorrido de procesamiento de datos de una semana**
+- [ ] Completa la tarea «Recorrer un arreglo» con mejoras creativas
+- [ ] Crea una aplicación de lista de tareas pendientes usando arreglos y bucles
+- [ ] Crea una calculadora sencilla de estadísticas para datos numéricos
+- [ ] Practica con [los métodos de arreglos de MDN](https://developer.mozilla.org/docs/Web/JavaScript/Reference/Global_Objects/Array)
+- [ ] Crea una galería de fotos o una interfaz de lista de reproducción de música
 - [ ] Explora la programación funcional con `map`, `filter` y `reduce`
 
-### 🌟 **Tu transformación durante el mes**
-- [ ] Domina operaciones avanzadas de arrays y optimización de rendimiento
+### 🌟 **Tu transformación de un mes**
+- [ ] Domina las operaciones avanzadas con arreglos y la optimización del rendimiento
 - [ ] Crea un panel completo de visualización de datos
-- [ ] Contribuye a proyectos de código abierto relacionados con procesamiento de datos
-- [ ] Enseña a alguien más sobre arrays y bucles con ejemplos prácticos
-- [ ] Crea una biblioteca personal de funciones reutilizables para procesamiento de datos
-- [ ] Explora algoritmos y estructuras de datos basadas en arrays
+- [ ] Contribuye a proyectos de código abierto relacionados con el procesamiento de datos
+- [ ] Enseña a otra persona sobre arreglos y bucles con ejemplos prácticos
+- [ ] Crea una biblioteca personal de funciones reutilizables para procesar datos
+- [ ] Explora algoritmos y estructuras de datos basados en arreglos
 
-### 🏆 **Chequeo final del campeón en procesamiento de datos**
+### 🏆 **Registro final de campeón del procesamiento de datos**
 
-**Celebra tu dominio de arrays y bucles:**
-- ¿Cuál es la operación con arrays más útil que has aprendido para aplicaciones del mundo real?
+**Celebra tu dominio de los arreglos y los bucles:**
+- ¿Cuál es la operación con arreglos más útil que has aprendido para aplicaciones del mundo real?
 - ¿Qué tipo de bucle te resulta más natural y por qué?
-- ¿Cómo ha cambiado tu enfoque para organizar datos al entender arrays y bucles?
+- ¿Cómo ha cambiado tu forma de organizar datos al comprender los arreglos y los bucles?
 - ¿Qué tarea compleja de procesamiento de datos te gustaría abordar a continuación?
 
 ```mermaid
 journey
-    title La Evolución de Tu Procesamiento de Datos
-    section Hoy
-      Confusión con Arrays: 3: You
-      Fundamentos de Bucles: 4: You
-      Comprensión de Índices: 5: You
-    section Esta Semana
-      Dominio de Métodos: 4: You
-      Procesamiento Eficiente: 5: You
-      Sintaxis Moderna: 5: You
-    section Próximo Mes
-      Algoritmos Complejos: 5: You
-      Optimización de Rendimiento: 5: You
-      Enseñando a Otros: 5: You
+    title Your Data Processing Evolution
+    section Today
+      Array Confusion: 3: You
+      Loop Basics: 4: You
+      Index Understanding: 5: You
+    section This Week
+      Method Mastery: 4: You
+      Efficient Processing: 5: You
+      Modern Syntax: 5: You
+    section Next Month
+      Complex Algorithms: 5: You
+      Performance Optimization: 5: You
+      Teaching Others: 5: You
 ```
-> 📦 **¡Has desbloqueado el poder de la organización y procesamiento de datos!** Los arrays y bucles son la base de casi todas las aplicaciones que construirás alguna vez. Desde listas simples hasta análisis de datos complejos, ahora tienes las herramientas para manejar la información de manera eficiente y elegante. Cada sitio web dinámico, aplicación móvil y aplicación basada en datos depende de estos conceptos fundamentales. ¡Bienvenido al mundo del procesamiento de datos escalable! 🎉
+
+> 📦 **¡Has desbloqueado el poder de organizar y procesar datos!** Los arreglos y los bucles son la base de casi todas las aplicaciones que crearás. Desde listas sencillas hasta análisis de datos complejos, ahora tienes las herramientas para manejar la información de forma eficiente y elegante. Todos los sitios web dinámicos, las aplicaciones móviles y las aplicaciones basadas en datos dependen de estos conceptos fundamentales. ¡Te damos la bienvenida al mundo del procesamiento de datos escalable! 🎉
 
 ---
 
 <!-- CO-OP TRANSLATOR DISCLAIMER START -->
-**Aviso Legal**:  
-Este documento ha sido traducido utilizando el servicio de traducción automática [Co-op Translator](https://github.com/Azure/co-op-translator). Aunque nos esforzamos por la precisión, tenga en cuenta que las traducciones automáticas pueden contener errores o inexactitudes. El documento original en su idioma nativo debe considerarse la fuente autorizada. Para información crítica, se recomienda la traducción profesional realizada por humanos. No nos hacemos responsables de ningún malentendido o interpretación errónea que surja del uso de esta traducción.
+**Descargo de responsabilidad**:
+Este documento ha sido traducido utilizando el servicio de traducción automática [Co-op Translator](https://github.com/Azure/co-op-translator). Aunque nos esforzamos por la precisión, tenga en cuenta que las traducciones automatizadas pueden contener errores o inexactitudes. El documento original en su idioma nativo debe considerarse la fuente autorizada. Para información crítica, se recomienda una traducción profesional humana. No somos responsables de cualquier malentendido o interpretación errónea que surja del uso de esta traducción.
 <!-- CO-OP TRANSLATOR DISCLAIMER END -->

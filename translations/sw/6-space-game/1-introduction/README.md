@@ -1,103 +1,105 @@
-# Jenga Mchezo wa Anga Sehemu ya 1: Utangulizi
+# Jenga Mchezo wa Angani Sehemu ya 1: Utangulizi
 
 ```mermaid
 journey
-    title Safari Yako ya Maendeleo ya Michezo
-    section Msingi
-      Jifunze usanifu wa mchezo: 3: Student
-      Elewa urithi: 4: Student
-      Chunguza muundo: 4: Student
-    section Mawasiliano
-      Jenga mfumo wa pub/sub: 4: Student
-      Tengeneza mtiririko wa matukio: 5: Student
-      Unganisha vipengele: 5: Student
-    section Maombi
-      Unda vitu vya mchezo: 5: Student
-      Tekeleza mifano: 5: Student
-      Panga muundo wa mchezo: 5: Student
+    title Your Game Development Journey
+    section Foundation
+      Learn game architecture: 3: Student
+      Understand inheritance: 4: Student
+      Explore composition: 4: Student
+    section Communication
+      Build pub/sub system: 4: Student
+      Design event flow: 5: Student
+      Connect components: 5: Student
+    section Application
+      Create game objects: 5: Student
+      Implement patterns: 5: Student
+      Plan game structure: 5: Student
 ```
-![Uhuishaji wa mchezo wa anga unaoonyesha mchezo](../../../../6-space-game/images/pewpew.gif)
 
-Kama vile kituo cha udhibiti cha NASA kinavyoratibu mifumo mingi wakati wa uzinduzi wa anga, tutajenga mchezo wa anga unaoonyesha jinsi sehemu tofauti za programu zinaweza kushirikiana bila mshono. Wakati wa kuunda kitu ambacho unaweza kucheza kweli, utajifunza dhana muhimu za programu zinazotumika kwa mradi wowote wa programu.
+![Uhuishaji wa mchezo wa angani unaoonyesha uchezaji](../../../../6-space-game/images/pewpew.gif)
 
-Tutachunguza mbinu mbili za msingi za kupanga msimbo: urithi na muundo. Hizi si dhana za kitaaluma tu – ni mifumo ile ile inayotumiwa kuendesha kila kitu kuanzia michezo ya video hadi mifumo ya benki. Pia tutaweka mfumo wa mawasiliano uitwao pub/sub unaofanya kazi kama mitandao ya mawasiliano inayotumiwa katika meli za anga, na kuruhusu sehemu tofauti kushiriki taarifa bila kuunda utegemezi.
+Kama vile udhibiti wa misheni wa NASA unavyoratibu mifumo mingi wakati wa kurusha chombo angani, tutajenga mchezo wa angani unaoonyesha jinsi sehemu mbalimbali za programu zinavyoweza kufanya kazi pamoja bila usumbufu. Unapounda kitu unachoweza kucheza, utajifunza dhana muhimu za upangaji programu zinazotumika katika mradi wowote wa programu.
 
-Mwisho wa mfululizo huu, utaelewa jinsi ya kujenga programu zinazoweza kupanuka na kuendelea kubadilika – iwe unatengeneza michezo, programu za wavuti, au mfumo mwingine wowote wa programu.
+Tutachunguza mbinu mbili za msingi za kupanga msimbo: urithi na utungaji. Hizi si dhana za kitaaluma tu – ni mifumo ileile inayowezesha kila kitu kuanzia michezo ya video hadi mifumo ya benki. Pia tutatekeleza mfumo wa mawasiliano unaoitwa pub/sub unaofanya kazi kama mitandao ya mawasiliano inayotumika kwenye vyombo vya angani, ukiruhusu vipengele mbalimbali kushiriki taarifa bila kuunda vitegemezi.
+
+Kufikia mwisho wa mfululizo huu, utaelewa jinsi ya kujenga programu zinazoweza kupanuka na kubadilika – iwe unatengeneza michezo, programu za wavuti, au mfumo mwingine wowote wa programu.
 
 ```mermaid
 mindmap
-  root((Mimarisho ya Mchezo))
+  root((Game Architecture))
     Object Organization
-      Urithi
-      Muundo
-      Miti ya Madarasa
-      Mchanganyiko wa Tabia
+      Inheritance
+      Composition
+      Class Hierarchies
+      Behavior Mixing
     Communication Patterns
-      Mfumo wa Pub/Sub
-      Watumiaji wa Tukio
-      Kupitisha Ujumbe
-      Kuunganishwa kwa Wazi
+      Pub/Sub System
+      Event Emitters
+      Message Passing
+      Loose Coupling
     Game Objects
-      Mali (x, y)
-      Tabia (kusogea, kugongana)
-      Usimamizi wa Mzunguko wa Maisha
-      Usimamizi wa Hali
+      Properties (x, y)
+      Behaviors (move, collide)
+      Lifecycle Management
+      State Management
     Design Patterns
-      Kazi za Kiwanda
-      Mfano wa Mchunguzi
-      Mfumo wa Vipengele
-      Mimarisho Iliyosababishwa na Tukio
+      Factory Functions
+      Observer Pattern
+      Component System
+      Event-Driven Architecture
     Scalability
-      Muundo wa Moduli
-      Msimbo Unaoweza Kudumishwa
-      Mikakati ya Upimaji
-      Uboreshaji wa Utendaji
+      Modular Design
+      Maintainable Code
+      Testing Strategies
+      Performance Optimization
 ```
-## Mtihani wa Kabla ya Nasisho
 
-[Mtihani kabla ya nasisho](https://ff-quizzes.netlify.app/web/quiz/29)
+## Jaribio la Kabla ya Somo
 
-## Urithi na Muundo katika Maendeleo ya Mchezo
+[Jaribio la kabla ya somo](https://ff-quizzes.netlify.app/web/quiz/29)
 
-Maziwa ya miradi yanapoongezeka, upangaji wa msimbo unakuwa muhimu. Kile kinachoanza kama script rahisi kinaweza kuwa kigumu kudumisha bila muundo mzuri – kama vile misheni za Apollo zilivyo hitaji uratibu makini kati ya maelfu ya vipengele.
+## Urithi na Utungaji katika Uendelezaji wa Michezo
 
-Tutachunguza mbinu mbili za msingi za kupanga msimbo: urithi na muundo. Kila moja ina faida zake, na kuelewa zote kunakusaidia kuchagua njia sahihi kwa hali tofauti. Tutathibitisha dhana hizi kupitia mchezo wetu wa anga, ambapo mashujaa, adui, vitu vya nguvu, na vitu vingine lazima vishirikiane kwa ufanisi.
+Miradi inavyozidi kuwa changamano, upangaji wa msimbo huwa muhimu sana. Kinachoanza kama hati rahisi kinaweza kuwa vigumu kudumisha bila muundo unaofaa – sawa na jinsi misheni za Apollo zilivyohitaji uratibu makini kati ya maelfu ya vipengele.
 
-✅ Moja ya vitabu maarufu zaidi vya programu vilivyoandikwa ni kuhusu [mifumo ya kubuni](https://en.wikipedia.org/wiki/Design_Patterns).
+Tutachunguza mbinu mbili za msingi za kupanga msimbo: urithi na utungaji. Kila moja ina faida zake mahususi, na kuzielewa zote mbili hukusaidia kuchagua mbinu inayofaa kwa hali tofauti. Tutaonyesha dhana hizi kupitia mchezo wetu wa angani, ambamo mashujaa, maadui, nyongeza za nguvu na vitu vingine lazima viingiliane kwa ufanisi.
 
-Katika mchezo wowote, una `vitu vya mchezo` – vipengele vinavyoshirikiana vinavyokaa katika dunia ya mchezo wako. Mashujaa, adui, vitu vya nguvu, na athari za kuona vyote ni vitu vya mchezo. Kila kipo katika kuratibu maalum za skrini kwa kutumia thamani za `x` na `y`, kama vile kuonyesha pointi kwenye mhimili wa kuratibu.
+✅ Mojawapo ya vitabu maarufu zaidi vya upangaji programu kuwahi kuandikwa kinahusu [miundo ya usanifu](https://en.wikipedia.org/wiki/Design_Patterns).
 
-Licha ya tofauti zao za kuona, vitu hivi mara nyingi hushiriki tabia kuu:
+Katika mchezo wowote, una `game objects` – vipengele shirikishi vinavyojaza ulimwengu wa mchezo wako. Mashujaa, maadui, nyongeza za nguvu na madoido ya kuona vyote ni vitu vya mchezo. Kila kimoja kipo kwenye viwianishi maalum vya skrini kwa kutumia thamani za `x` na `y`, sawa na kuchora nukta kwenye bapa la viwianishi.
 
-- **Vipo mahali fulani** – Kila kitu kina kuratibu x na y ili mchezo ujue pa kuchora
-- **Nyingi zinaweza kusogea** – Mashujaa hukimbia, adui hufuata, risasi huruka juu ya skrini
-- **Zina maisha** – Baadhi hudumu daima, wengine (kama milipuko) huonekana kwa muda mfupi na kuondoka
-- **Hureagiza kwa vitu** – Wakati vitu vinapogongana, vitu vya nguvu huchukuliwa, ajili za afya hubadilika
+Licha ya tofauti zao za mwonekano, vitu hivi mara nyingi hushiriki tabia za msingi:
 
-✅ Fikiria mchezo kama Pac-Man. Je, unaweza kutambua aina nne za vitu zilizotajwa hapo juu katika mchezo huu?
+- **Vipo mahali fulani** – Kila kitu kina viwianishi vya x na y ili mchezo ujue mahali pa kukichora
+- **Vingi vinaweza kutembea** – Mashujaa hukimbia, maadui hufuatilia, risasi huruka kwenye skrini
+- **Vina muda wa kuwepo** – Baadhi hubaki milele, vingine (kama milipuko) huonekana kwa muda mfupi na kutoweka
+- **Huitikia mambo** – Vitu vinapogongana, nyongeza za nguvu hukusanywa, vipimo vya afya husasishwa
+
+✅ Fikiria mchezo kama Pac-Man. Je, unaweza kutambua aina nne za vitu zilizoorodheshwa hapo juu katika mchezo huu?
 
 ```mermaid
 classDiagram
     class GameObject {
-        +x: nambari
-        +y: nambari
-        +aina: kamba
-        +ipo_kwa_maeneo()
+        +x: number
+        +y: number
+        +type: string
+        +exists_somewhere()
     }
     
     class MovableObject {
-        +hamiaKwa(x, y)
-        +inaweza_kusogea()
+        +moveTo(x, y)
+        +can_move_around()
     }
     
     class TemporaryObject {
-        +muda_wa_maisha: nambari
-        +ina_muda_wa_maisha()
+        +lifespan: number
+        +has_lifespan()
     }
     
     class InteractiveObject {
-        +wakatiWaMgongano()
-        +hurekebishwa_kwa_mambo()
+        +onCollision()
+        +reacts_to_stuff()
     }
     
     GameObject <|-- MovableObject
@@ -114,20 +116,21 @@ classDiagram
     InteractiveObject <|-- Collectible
     InteractiveObject <|-- Obstacle
 ```
-### Kuonyesha Tabia Kupitia Msimbo
 
-Sasa unapoelewa tabia za kawaida za vitu vya mchezo, hebu tuchunguze jinsi ya kutekeleza tabia hizi kwa JavaScript. Unaweza kuonyesha tabia za kitu kupitia mbinu zilizoambatanishwa na darasa au vitu binafsi, na kuna mbinu kadhaa za kuchagua.
+### Kueleza Tabia Kupitia Msimbo
 
-**Mbinu ya Kutegemea Madarasa**
+Sasa kwa kuwa unaelewa tabia zinazofanana kati ya vitu vya mchezo, tuchunguze jinsi ya kutekeleza tabia hizi katika JavaScript. Unaweza kueleza tabia ya kitu kupitia mbinu zilizounganishwa na madarasa au vitu mahususi, na kuna mbinu kadhaa unazoweza kuchagua.
 
-Madarasa na urithi hutoa njia iliyopangwa za kupanga vitu vya mchezo. Kama mfumo wa upangaji wa k分类 uliozinduliwa na Carl Linnaeus, unaanza na darasa la msingi lenye sifa za pamoja, kisha huunda madarasa maalum yanayorithi msingi huu huku yakiongeza uwezo maalum.
+**Mbinu ya Kutumia Madarasa**
 
-✅ Urithi ni dhana muhimu kuelewa. Jifunze zaidi kwenye [makala ya MDN kuhusu urithi](https://developer.mozilla.org/docs/Web/JavaScript/Inheritance_and_the_prototype_chain).
+Madarasa na urithi hutoa mbinu yenye muundo wa kupanga vitu vya mchezo. Kama mfumo wa uainishaji wa kitaksonomia uliobuniwa na Carl Linnaeus, unaanza na darasa la msingi lililo na sifa za pamoja, kisha unaunda madarasa maalum yanayorithi misingi hii huku yakiongeza uwezo mahususi.
 
-Hivi ndivyo unavyoweza kutekeleza vitu vya mchezo ukitumia madarasa na urithi:
+✅ Urithi ni dhana muhimu kuelewa. Pata maelezo zaidi katika [makala ya MDN kuhusu urithi](https://developer.mozilla.org/docs/Web/JavaScript/Inheritance_and_the_prototype_chain).
+
+Hivi ndivyo unavyoweza kutekeleza vitu vya mchezo kwa kutumia madarasa na urithi:
 
 ```javascript
-// Hatua 1: Unda darasa la msingi la GameObject
+// Step 1: Create the base GameObject class
 class GameObject {
   constructor(x, y, type) {
     this.x = x;
@@ -137,19 +140,19 @@ class GameObject {
 }
 ```
 
-**Tuchambue hatua kwa hatua:**
+**Hebu tuchambue hili hatua kwa hatua:**
 - Tunaunda kiolezo cha msingi ambacho kila kitu cha mchezo kinaweza kutumia
-- Kijengo huhifadhi mahali kitu kiko (`x`, `y`) na ni aina gani ya kitu
-- Hii inakuwa msingi ambao vitu vyote vya mchezo vitajenga juu yake
+- Kijenzi huhifadhi mahali kitu kilipo (`x`, `y`) na aina ya kitu kilivyo
+- Huu unakuwa msingi ambao vitu vyako vyote vya mchezo vitajengwa juu yake
 
 ```javascript
-// Hatua ya 2: Ongeza uwezo wa kuhamahama kupitia urithi
+// Step 2: Add movement capability through inheritance
 class Movable extends GameObject {
   constructor(x, y, type) {
-    super(x, y, type); // Piga simu kwa konstrukta wa mzazi
+    super(x, y, type); // Call parent constructor
   }
 
-  // Ongeza uwezo wa kuhamia kwenye nafasi mpya
+  // Add the ability to move to a new position
   moveTo(x, y) {
     this.x = x;
     this.y = y;
@@ -157,47 +160,47 @@ class Movable extends GameObject {
 }
 ```
 
-**Juu tume:**
-- **Kupanua** darasa la GameObject ili kuongeza uwezo wa kusogea
-- **Kupiga simu** kwa kijengo cha mzazi kwa kutumia `super()` kuanzisha sifa zilizorithiwa
-- **Kuongeza** njia `moveTo()` inayobadilisha nafasi ya kitu
+**Katika yaliyo hapo juu, tumefanya yafuatayo:**
+- **Tumepanua** darasa la GameObject ili kuongeza utendaji wa mwendo
+- **Tumeita** kijenzi cha darasa kuu kwa kutumia `super()` ili kuanzisha sifa zilizorithiwa
+- **Tumeongeza** mbinu ya `moveTo()` inayosasisha nafasi ya kitu
 
 ```javascript
-// Hatua ya 3: Unda aina maalum za vitu vya mchezo
+// Step 3: Create specific game object types
 class Hero extends Movable {
   constructor(x, y) {
-    super(x, y, 'Hero'); // Weka aina moja kwa moja
+    super(x, y, 'Hero'); // Set type automatically
   }
 }
 
 class Tree extends GameObject {
   constructor(x, y) {
-    super(x, y, 'Tree'); // Miti haihitaji kusogea
+    super(x, y, 'Tree'); // Trees don't need movement
   }
 }
 
-// Hatua ya 4: Tumia vitu vya mchezo wako
+// Step 4: Use your game objects
 const hero = new Hero(0, 0);
-hero.moveTo(5, 5); // Shujaa anaweza kusogea!
+hero.moveTo(5, 5); // Hero can move!
 
 const tree = new Tree(10, 15);
-// tree.moveTo() itasababisha kosa - miti haiwezi kusogea
+// tree.moveTo() would cause an error - trees can't move
 ```
 
 **Kuelewa dhana hizi:**
-- **Hutengeneza** aina maalum za vitu vinavyorithi tabia zinazofaa
-- **Inaonyesha** jinsi urithi unavyoruhusu kuchagua sifa maalum
-- **Inaonyesha** kuwa mashujaa wanaweza kusogea wakati miti iko pasipo kusogea
-- **Inaonyesha** jinsi mwelekeo wa madarasa unavyozuia vitendo visivyosahaulika
+- **Huunda** aina maalum za vitu zinazorithi tabia zinazofaa
+- **Huonyesha** jinsi urithi unavyoruhusu kujumuisha vipengele maalum tu
+- **Huonyesha** kwamba mashujaa wanaweza kusonga huku miti ikibaki imetulia
+- **Hufafanua** jinsi daraja la madarasa linavyozuia vitendo visivyofaa
 
-✅ Chukua dakika chache kufikiria tena mashujaa wa Pac-Man (kama Inky, Pinky au Blinky) na jinsi wangekuwa wanaandikwa kwa JavaScript.
+✅ Tumia dakika chache kuwazia upya shujaa wa Pac-Man (kwa mfano, Inky, Pinky au Blinky) na jinsi angeandikwa katika JavaScript. 
 
-**Mbinu ya Muundo**
+**Mbinu ya Utungaji**
 
-Muundo unafuata falsafa ya muundo wa moduli, sawa na jinsi wahandisi wanavyobuni meli za anga zikiwa na vipengele vinavyoweza kubadilishwa. Badala ya kurithi kutoka kwa darasa mzazi, unaunganisha tabia maalum kuunda vitu vyenye kazi kamili wanazohitaji. Mbinu hii hutoa ufanisi bila mipaka kali ya mwelekeo wa madarasa.
+Utungaji hufuata falsafa ya usanifu wa moduli, sawa na jinsi wahandisi wanavyosanifu vyombo vya angani vyenye vipengele vinavyoweza kubadilishana. Badala ya kurithi kutoka kwa darasa kuu, unachanganya tabia mahususi ili kuunda vitu vyenye utendaji halisi vinavyohitaji. Mbinu hii hutoa unyumbufu bila vikwazo vya madaraja yasiyobadilika.
 
 ```javascript
-// Hatua 1: Tengeneza vitu vya tabia msingi
+// Step 1: Create base behavior objects
 const gameObject = {
   x: 0,
   y: 0,
@@ -212,16 +215,16 @@ const movable = {
 };
 ```
 
-**Msimbo huu unafanya yafuatayo:**
-- **Unafafanua** `gameObject` ya msingi yenye sifa za nafasi na aina
-- **Unaunda** kitu tofauti cha tabia cha `movable` chenye uwezo wa kusogea
-- **Unatenganisha** masuala kwa kuweka data ya nafasi na kanuni za harakati huru
+**Hivi ndivyo msimbo huu unavyofanya:**
+- **Hufafanua** `gameObject` ya msingi yenye sifa za nafasi na aina
+- **Huunda** kitu tofauti cha tabia ya `movable` chenye utendaji wa mwendo
+- **Hutenganisha** majukumu kwa kuweka data ya nafasi na mantiki ya mwendo bila kutegemeana
 
 ```javascript
-// Hatua ya 2: Tengeneza vitu kwa kuunganisha tabia
+// Step 2: Compose objects by combining behaviors
 const movableObject = { ...gameObject, ...movable };
 
-// Hatua ya 3: Unda kazi za kiwanda kwa aina tofauti za vitu
+// Step 3: Create factory functions for different object types
 function createHero(x, y) {
   return {
     ...movableObject,
@@ -241,31 +244,28 @@ function createStatic(x, y, type) {
 }
 ```
 
-**Juu tume:**
-- **Kuja na** sifa za kitu cha msingi pamoja na tabia ya kusogea kwa kutumia spread syntax
-- **Kuumba** kazi za kiwanda zinazorejesha vitu zilizobinafsishwa
-- **Kuwezesha** uundaji wa vitu ulio huru bila mwelekeo wa madarasa mbinu kali
-- **Kuruhusu** vitu kuwa na tabia ambazo vinahitaji tu
+**Katika yaliyo hapo juu, tumefanya yafuatayo:**
+- **Tumeunganisha** sifa za kitu cha msingi na tabia ya mwendo kwa kutumia sintaksia ya spread
+- **Tumeunda** vitendaji vya kiwanda vinavyorejesha vitu vilivyobinafsishwa
+- **Tumewezesha** uundaji wa vitu unaonyumbulika bila madaraja yasiyobadilika
+- **Tumeruhusu** vitu kuwa na tabia hasa wanazohitaji
 
 ```javascript
-// Hatua ya 4: Unda na tumia vitu vyako vilivyoundwa
+// Step 4: Create and use your composed objects
 const hero = createHero(10, 10);
-hero.moveTo(5, 5); // Inaendana kikamilifu!
+hero.moveTo(5, 5); // Works perfectly!
 
 const tree = createStatic(0, 0, 'Tree');
-// tree.moveTo() haijafafanuliwa - hakuna mwenendo uliounganishwa
+// tree.moveTo() is undefined - no movement behavior was composed
 ```
 
 **Mambo muhimu ya kukumbuka:**
-- **Inaunda** vitu kwa kuchanganya tabia badala ya kuzirithi
-- **Hutoa** ufanisi zaidi kuliko mwelekeo mgumu wa urithi
-- **Inaruhusu** vitu kuwa na sifa haswa wanazohitaji
-- **Inatumia** spread syntax ya JavaScript ya kisasa kwa mchanganyiko safi wa vitu
-```
+- **Hutunga** vitu kwa kuchanganya tabia badala ya kuzirithi
+- **Hutoa** unyumbufu zaidi kuliko madaraja yasiyobadilika ya urithi
+- **Hurusu** vitu kuwa na vipengele hasa vinavyohitaji
+- **Hutumia** sintaksia ya kisasa ya JavaScript ya spread kwa mchanganyiko safi wa vitu
 
-**Which Pattern Should You Choose?**
-
-**Which Pattern Should You Choose?**
+**Unapaswa Kuchagua Muundo Gani?**
 
 ```mermaid
 quadrantChart
@@ -285,52 +285,52 @@ quadrantChart
     Prototype Chain: [0.4, 0.3]
 ```
 
-> 💡 **Ushauri wa Mtaalamu**: Mifumo yote miwili ina nafasi yake katika maendeleo ya kisasa ya JavaScript. Madarasa yanafaa kwa mwelekeo uliotangazwa wazi, wakati muundo huangaza zaidi unapotakiwa ufanisi wa hali ya juu.
+> 💡 **Dokezo la Kitaalamu**: Miundo yote miwili ina nafasi yake katika uendelezaji wa kisasa wa JavaScript. Madarasa hufanya kazi vizuri kwa madaraja yaliyofafanuliwa wazi, huku utungaji ukifaa zaidi unapohitaji unyumbufu wa hali ya juu.
 > 
-**Hivi ndivyo unavyotumia mbinu hizi:**
-- **Chagua** urithi unapokuwa na uhusiano wa "ni" wazi (Shujaa *ni* kitu cha Kusogea)
-- **Chagua** muundo unapohitaji uhusiano wa "ana" (Shujaa *ana* uwezo wa kusogea)
-- **Fikiria** mapendeleo ya timu yako na mahitaji ya mradi
-- **Kumbuka** unaweza kuchanganya mbinu zote mbili katika programu moja
+**Hivi ndivyo unavyoweza kutumia kila mbinu:**
+- **Chagua** urithi unapokuwa na mahusiano yaliyo wazi ya "ni-a" (Hero *ni* kitu cha Movable)
+- **Chagua** utungaji unapohitaji mahusiano ya "ina-a" (Hero *ina* uwezo wa kusonga)
+- **Zingatia** mapendeleo ya timu yako na mahitaji ya mradi
+- **Kumbuka** kwamba unaweza kuchanganya mbinu zote mbili katika programu moja
 
-### 🔄 **Kagua Elimu**
-**Ufahamu wa Upangaji wa Vitu**: Kabla ya kuingia kwenye mifumo ya mawasiliano, hakikisha unaweza:
-- ✅ Eleza tofauti kati ya urithi na muundo
-- ✅ Tambua wakati wa kutumia madarasa dhidi ya kazi za kiwanda
-- ✅ Elewa jinsi neno kuu `super()` linavyofanya kazi katika urithi
-- ✅ Tambua faida za kila mbinu kwa maendeleo ya mchezo
+### 🔄 **Ukaguzi wa Uelewa**
+**Uelewa wa Upangaji wa Vitu**: Kabla ya kuendelea na miundo ya mawasiliano, hakikisha unaweza:
+- ✅ Kueleza tofauti kati ya urithi na utungaji
+- ✅ Kutambua wakati wa kutumia madarasa dhidi ya vitendaji vya kiwanda
+- ✅ Kuelewa jinsi neno kuu la `super()` linavyofanya kazi katika urithi
+- ✅ Kutambua faida za kila mbinu katika uendelezaji wa michezo
 
-**Jaribio la Haraka:** Je, ungeundaje Adui Anayeruka anayeweza kusogea na kuruka?
+**Jaribio la Haraka la Kujipima**: Ungeundaje Adui Anayeruka ambaye anaweza kusonga na kuruka?
 - **Mbinu ya urithi**: `class FlyingEnemy extends Movable`
-- **Mbinu ya muundo**: `{ ...movable, ...flyable, ...gameObject }`
+- **Mbinu ya utungaji**: `{ ...movable, ...flyable, ...gameObject }`
 
-**Mfungamano wa Dunia Halisi:** Mifumo hii inaonekana kila mahali:
-- **Vitu vya React**: Props (muundo) dhidi ya urithi wa darasa
-- **Injini za Mchezo**: Mfumo wa vipengele-anavyo-husiana hutumia muundo
-- **Programu za Simu**: Mifumo ya UI mara nyingi hutumia mwelekeo wa urithi
+**Uhusiano na Maisha Halisi**: Miundo hii hupatikana kila mahali:
+- **Vipengele vya React**: Props (utungaji) dhidi ya urithi wa madarasa
+- **Injini za Michezo**: Mifumo ya entity-component hutumia utungaji
+- **Programu za Simu**: Miundo ya UI mara nyingi hutumia madaraja ya urithi
 
-## Mifumo ya Mawasiliano: Mfumo wa Pub/Sub
+## Miundo ya Mawasiliano: Mfumo wa Pub/Sub
 
-Programu zinapozidi kuwa ngumu, kusimamia mawasiliano kati ya vipengele kunakuwa changamoto. Mfumo wa kuchapisha-kujisajili (pub/sub) unatatua tatizo hili kwa kutumia kanuni zinazofanana na za matangazo ya redio – mtangazaji mmoja anaweza kufikia wapokeaji wengi bila kujua ni nani wasikilizaji.
+Programu zinapozidi kuwa changamano, kusimamia mawasiliano kati ya vipengele huwa changamoto. Muundo wa uchapishaji-usajili (pub/sub) hutatua tatizo hili kwa kutumia kanuni zinazofanana na utangazaji wa redio – kisambaza-sauti kimoja kinaweza kufikia vipokezi vingi bila kujua anayesikiliza.
 
-Fikiria kinachotokea shujaa anapopata jeraha: njia ya afya hubadilika, sauti huchezwa, mrejesho wa kuona unaonekana. Badala ya kuunganisha kitu cha shujaa moja kwa moja na mifumo hii, pub/sub huruhusu shujaa kutangaza ujumbe wa "jeraha limetokea." Mfumo wowote unaohitaji kujibu unaweza kujisajili kwa aina hii ya ujumbe na ku-react ipasavyo.
+Fikiria kinachotokea shujaa anapopata madhara: kipimo cha afya husasishwa, madoido ya sauti husikika, na mrejesho wa kuona huonekana. Badala ya kuunganisha kitu cha shujaa moja kwa moja na mifumo hii, pub/sub humruhusu shujaa kutangaza ujumbe wa "amepata madhara". Mfumo wowote unaohitaji kuitikia unaweza kujisajili kupokea aina hii ya ujumbe na kuitikia ipasavyo.
 
-✅ **Pub/Sub** inasimama kwa 'chapisha-jisajili'
+✅ **Pub/Sub** ni kifupi cha 'uchapishaji-usajili'
 
 ```mermaid
 flowchart TD
-    A[Shujaa Apata Madhara] --> B[Chapisha: HERO_DAMAGED]
-    B --> C[Mfumo wa Matukio]
+    A[Hero Takes Damage] --> B[Publish: HERO_DAMAGED]
+    B --> C[Event System]
     
-    C --> D[Mshiriki wa Kipindi cha Afya]
-    C --> E[Mshiriki wa Mfumo wa Sauti]
-    C --> F[Mshiriki wa Athari za Kuonyesha]
-    C --> G[Mshiriki wa Mfumo wa Mafanikio]
+    C --> D[Health Bar Subscriber]
+    C --> E[Sound System Subscriber]
+    C --> F[Visual Effects Subscriber]
+    C --> G[Achievement System Subscriber]
     
-    D --> H[Sasisha Onyesho la Afya]
-    E --> I[Piga Sauti ya Madhara]
-    F --> J[Onyesha Mwangaza Mwekundu]
-    G --> K[Kagua Mafanikio ya Kuishi]
+    D --> H[Update Health Display]
+    E --> I[Play Damage Sound]
+    F --> J[Show Red Flash]
+    G --> K[Check Survival Achievements]
     
     style A fill:#ffebee
     style B fill:#e1f5fe
@@ -340,28 +340,29 @@ flowchart TD
     style J fill:#fff3e0
     style K fill:#fff3e0
 ```
-### Kuelewa Miundo ya Pub/Sub
 
-Mfumo wa pub/sub huhifadhi sehemu tofauti za programu yako zikiwa huru kabisa, maana zinaweza kushirikiana bila kuwa na utegemezi mzito. Kutenganisha huku kunafanya msimbo wako kuwa rahisi kudumisha, kupima, na kubadilika.
+### Kuelewa Muundo wa Pub/Sub
 
-**Wachezaji muhimu katika pub/sub:**
-- **Ujumbe** – Lebo rahisi za maandishi kama `'PLAYER_SCORED'` zinazoelezea kilichotokea (pamoja na taarifa za ziada)
-- **Wachapishaji** – Vitu vinavyotoa "Kitu kitatokea!" kwa yeyote anayesikiliza
-- **Wajiandikishaji** – Vitu vinavyosema "Ninajali tukio hilo" na kufanya kazi linapotokea
-- **Mfumo wa Tukio** – Mlezi anaye hakikisha ujumbe unafika kwa wasikilizaji sahihi
+Muundo wa pub/sub huweka sehemu mbalimbali za programu yako zikiwa zimeunganishwa kwa ulegevu, yaani zinaweza kufanya kazi pamoja bila kutegemeana moja kwa moja. Utengano huu hurahisisha kudumisha na kupima msimbo wako, na kuufanya uwe rahisi kubadilika.
 
-### Kujenga Mfumo wa Tukio
+**Wahusika wakuu katika pub/sub:**
+- **Ujumbe** – Lebo fupi za maandishi kama `'PLAYER_SCORED'` zinazoeleza kilichotokea (pamoja na taarifa zozote za ziada)
+- **Wachapishaji** – Vitu vinavyotangaza "Kuna jambo limetokea!" kwa yeyote anayesikiliza
+- **Wasajili** – Vitu vinavyosema "Ninajali tukio hilo" na kuitikia linapotokea
+- **Mfumo wa Matukio** – Mpatanishi anayehakikisha ujumbe unawafikia wasikilizaji wanaofaa
 
-Tujenge mfumo rahisi lakini wenye nguvu wa tukio unaoonyesha dhana hizi:
+### Kujenga Mfumo wa Matukio
+
+Hebu tuunde mfumo rahisi lakini wenye nguvu wa matukio unaoonyesha dhana hizi:
 
 ```javascript
-// Hatua 1: Unda darasa la EventEmitter
+// Step 1: Create the EventEmitter class
 class EventEmitter {
   constructor() {
-    this.listeners = {}; // Hifadhi wasikilizaji wote wa matukio
+    this.listeners = {}; // Store all event listeners
   }
   
-  // Sajili msikilizaji kwa aina maalum ya ujumbe
+  // Register a listener for a specific message type
   on(message, listener) {
     if (!this.listeners[message]) {
       this.listeners[message] = [];
@@ -369,7 +370,7 @@ class EventEmitter {
     this.listeners[message].push(listener);
   }
   
-  // Tuma ujumbe kwa wasikilizaji wote waliojisajili
+  // Send a message to all registered listeners
   emit(message, payload = null) {
     if (this.listeners[message]) {
       this.listeners[message].forEach(listener => {
@@ -380,37 +381,37 @@ class EventEmitter {
 }
 ```
 
-**Kuangalia kinachotokea hapa:**
-- **Huunda** mfumo wa utawala wa tukio wa katikati kwa kutumia darasa rahisi
-- **Huhifadhi** wasikilizaji katika kitu kilicho pangwa kwa aina ya ujumbe
-- **Huandika** wasikilizaji wapya kwa kutumia njia `on()`
-- **Hutangaza** ujumbe kwa wasikilizaji wote wenye nia kwa kutumia `emit()`
-- **Husaidia** mzigo wa data usio lazima kwa kupitisha taarifa muhimu
+**Kufafanua kinachotokea hapa:**
+- **Huunda** mfumo mkuu wa usimamizi wa matukio kwa kutumia darasa rahisi
+- **Huhifadhi** wasikilizaji katika kitu kilichopangwa kulingana na aina ya ujumbe
+- **Husajili** wasikilizaji wapya kwa kutumia mbinu ya `on()`
+- **Hutangaza** ujumbe kwa wasikilizaji wote wanaoujali kwa kutumia `emit()`
+- **Huruhusu** data ya hiari kutumwa ili kupitisha taarifa husika
 
-### Kuunganisha: Mfano Halisi
+### Kuviunganisha Vyote: Mfano wa Vitendo
 
-Sawa, tuchunguze hii katika vitendo! Tutengeneza mfumo rahisi wa harakati unaoonyesha jinsi pub/sub ni safi na rahisi:
+Sawa, hebu tuone hili likifanya kazi! Tutaunda mfumo rahisi wa mwendo unaoonyesha jinsi pub/sub inavyoweza kuwa safi na nyumbufu:
 
 ```javascript
-// Hatua ya 1: Eleza aina za ujumbe wako
+// Step 1: Define your message types
 const Messages = {
   HERO_MOVE_LEFT: 'HERO_MOVE_LEFT',
   HERO_MOVE_RIGHT: 'HERO_MOVE_RIGHT',
   ENEMY_SPOTTED: 'ENEMY_SPOTTED'
 };
 
-// Hatua ya 2: Unda mfumo wako wa matukio na vitu vya mchezo
+// Step 2: Create your event system and game objects
 const eventEmitter = new EventEmitter();
 const hero = createHero(0, 0);
 ```
 
-**Msimbo huu unafanya yafuatayo:**
-- **Umefafanua** kitu cha constants kuzuia makosa ya tahajia katika majina ya ujumbe
-- **Umeunda** mfano wa mtangazaji wa tukio kushughulikia mawasiliano yote
-- **Umeanzisha** kitu cha shujaa katika nafasi ya mwanzo
+**Hivi ndivyo msimbo huu unavyofanya:**
+- **Hufafanua** kitu cha thamani zisizobadilika ili kuzuia makosa ya tahajia katika majina ya ujumbe
+- **Huunda** mfano wa event emitter ili kushughulikia mawasiliano yote
+- **Huanzisha** kitu cha shujaa katika nafasi ya kuanzia
 
 ```javascript
-// Hatua ya 3: Weka wasikilizaji wa matukio (wanajisajili)
+// Step 3: Set up event listeners (subscribers)
 eventEmitter.on(Messages.HERO_MOVE_LEFT, () => {
   hero.moveTo(hero.x - 5, hero.y);
   console.log(`Hero moved to position: ${hero.x}, ${hero.y}`);
@@ -422,14 +423,14 @@ eventEmitter.on(Messages.HERO_MOVE_RIGHT, () => {
 });
 ```
 
-**Juu tume:**
-- **Kusajili** wasikilizaji wa tukio wanaojibu ujumbe wa harakati
-- **Kusasisha** nafasi ya shujaa kulingana na mwelekeo wa harakati
-- **Kuongeza** uandishi wa kumbukumbu wa hali ya shujaa
-- **Kutenganisha** mantiki ya harakati na usimamizi wa pembejeo
+**Katika yaliyo hapo juu, tumefanya yafuatayo:**
+- **Tumesajili** visikilizaji vya matukio vinavyoitikia ujumbe wa mwendo
+- **Tumesasisha** nafasi ya shujaa kulingana na mwelekeo wa mwendo
+- **Tumeongeza** uwekaji wa kumbukumbu kwenye dashibodi ili kufuatilia mabadiliko ya nafasi ya shujaa
+- **Tumetenganisha** mantiki ya mwendo na ushughulikiaji wa ingizo
 
 ```javascript
-// Hatua ya 4: Unganisha ingizo la kibodi na matukio (wachapishaji)
+// Step 4: Connect keyboard input to events (publishers)
 window.addEventListener('keydown', (event) => {
   switch(event.key) {
     case 'ArrowLeft':
@@ -443,10 +444,10 @@ window.addEventListener('keydown', (event) => {
 ```
 
 **Kuelewa dhana hizi:**
-- **Kuunganisha** pembejeo ya kibodi na matukio ya mchezo bila utegemezi mkali
-- **Kuwezesha** mfumo wa pembejeo kuwasiliana na vitu vya mchezo kwa njia zisizo za moja kwa moja
-- **Kuruhusu** mifumo mingi kujibu matukio yale yale ya kibodi
-- **Kufanya** rahisi kubadilisha vifungo au kuongeza njia mpya za pembejeo
+- **Huunganisha** ingizo la kibodi na matukio ya mchezo bila kuviunganisha kwa karibu
+- **Huwezesha** mfumo wa ingizo kuwasiliana na vitu vya mchezo kwa njia isiyo ya moja kwa moja
+- **Huruhusu** mifumo mingi kuitikia matukio yale yale ya kibodi
+- **Hurahisisha** kubadilisha vitufe vilivyowekwa au kuongeza mbinu mpya za ingizo
 
 ```mermaid
 sequenceDiagram
@@ -457,197 +458,200 @@ sequenceDiagram
     participant SoundSystem
     participant Camera
     
-    User->>Keyboard: Bonyeza MshaleKushoto
+    User->>Keyboard: Presses ArrowLeft
     Keyboard->>EventEmitter: emit('HERO_MOVE_LEFT')
-    EventEmitter->>Hero: Hamisha kushoto pixel 5
-    EventEmitter->>SoundSystem: Cheza sauti ya hatua
-    EventEmitter->>Camera: Fuata shujaa
+    EventEmitter->>Hero: Move left 5 pixels
+    EventEmitter->>SoundSystem: Play footstep sound
+    EventEmitter->>Camera: Follow hero
     
-    Hero->>Hero: Sasisha nafasi
-    SoundSystem->>SoundSystem: Cheza sauti
-    Camera->>Camera: Rekebisha eneo la kuona
+    Hero->>Hero: Update position
+    SoundSystem->>SoundSystem: Play audio
+    Camera->>Camera: Adjust viewport
 ```
-> 💡 **Ushauri wa Mtaalamu**: Uzuri wa mfumo huu ni kubadilika! Unaweza kuongeza sauti, kutikisa skrini, au athari za chembe kwa tu kuongeza wasikilizaji zaidi wa tukio – hauitaji kubadilisha msimbo uliopo wa kibodi au harakati.
+
+> 💡 **Dokezo la Kitaalamu**: Uzuri wa muundo huu ni unyumbufu wake! Unaweza kuongeza kwa urahisi madoido ya sauti, mtikisiko wa skrini au madoido ya chembechembe kwa kuongeza tu visikilizaji zaidi vya matukio – hakuna haja ya kurekebisha msimbo uliopo wa kibodi au mwendo.
 > 
-**Hii ndiyo sababu utapenda mbinu hii:**
-- Kuongeza sifa mpya ni rahisi sana – sikiliza tu matukio unayojali
-- Mambo mengi yanaweza kuyatendea tukio moja bila kughumuana
-- Kupima kunakuwa rahisi zaidi kwa sababu kila kipengele hufanya kazi pekee yake
-- Tukio lolote linapovunjika, unajua hasa pa kuangalia
+**Hizi ndizo sababu utakazopenda mbinu hii:**
+- Kuongeza vipengele vipya kunakuwa rahisi sana – sikiliza tu matukio unayojali
+- Mambo mengi yanaweza kuitikia tukio lilelile bila kuingiliana
+- Upimaji unakuwa rahisi zaidi kwa sababu kila sehemu hufanya kazi kivyake
+- Kitu kinapoharibika, unajua hasa pa kuangalia
 
-### Kwa Nini Pub/Sub Huongeza Ufanisi
+### Kwa Nini Pub/Sub Hupanuka Vizuri
 
-Mfumo wa pub/sub huendeleza ustahimilivu wakati programu zinapozidi kuwa ngumu. Iwe unaongoza adui mamia, masasisho ya UI ya kidigitali, au mifumo ya sauti, mfumo unakamilisha wingi bila mabadiliko ya usanifu. Sifa mpya zinaunganishwa kwenye mfumo wa tukio uliopo bila kuathiri utendaji uliowekwa.
+Muundo wa pub/sub hudumisha urahisi programu zinapozidi kuwa changamano. Iwe unasimamia maadui wengi, masasisho ya UI yanayobadilika au mifumo ya sauti, muundo huu hushughulikia ongezeko la ukubwa bila mabadiliko ya usanifu. Vipengele vipya huunganishwa kwenye mfumo wa matukio uliopo bila kuathiri utendaji ulioanzishwa.
 
-> ⚠️ **Kosa la Kawaida**: Usizalisha aina nyingi sana za ujumbe mapema mno. Anza na makundi makubwa kisha boresha kadri mahitaji ya mchezo yanavyoonekana.
+> ⚠️ **Kosa la Kawaida**: Usitengeneze aina nyingi mno za ujumbe mahususi mapema. Anza na makundi mapana na uyaboreshe kadiri mahitaji ya mchezo wako yanavyobainika zaidi.
 > 
-**Mazoezi bora ya kufuata:**
-- **Unganisha** ujumbe zinazohusiana katika makundi yenye mantiki
-- **Tumia** majina ya kueleweka yanayoelezea kilichotokea
-- **Hifadhi** mzigo wa ujumbe kuwa rahisi na makini
-- **Andika** aina za ujumbe kwa ajili ya ushirikiano wa timu
+**Mbinu bora za kufuata:**
+- **Hupanga** ujumbe unaohusiana katika makundi yenye mantiki
+- **Hutumia** majina ya ufafanuzi yanayoonyesha wazi kilichotokea
+- **Hudumisha** urahisi na ulengaji wa data inayotumwa kwenye ujumbe
+- **Huweka kumbukumbu** za aina za ujumbe wako kwa ajili ya ushirikiano wa timu
 
-### 🔄 **Kagua Elimu**
-**Ufahamu wa Miundo Inayotegemea Tukio**: Thibitisha ufahamu wako wa mfumo mzima:
-- ✅ Mfumo wa pub/sub unazuiaje utegemezi mkali kati ya vipengele?
-- ✅ Kwa nini ni rahisi kuongeza sifa mpya kwa miundo inayotegemea tukio?
-- ✅ Je, EventEmitter ina jukumu gani katika mchakato wa mawasiliano?
-- ✅ Vifaa vya ujumbe vinazuiaje makosa na kuboresha uthabiti?
+### 🔄 **Ukaguzi wa Uelewa**
+**Uelewa wa Usanifu Unaotegemea Matukio**: Hakikisha umeelewa mfumo mzima:
+- ✅ Muundo wa pub/sub huzuiaje vipengele kuunganishwa kwa karibu?
+- ✅ Kwa nini ni rahisi zaidi kuongeza vipengele vipya kwa usanifu unaotegemea matukio?
+- ✅ EventEmitter ina jukumu gani katika mtiririko wa mawasiliano?
+- ✅ Viambajengo vya ujumbe huzuiaje hitilafu na kuboresha urahisi wa kudumisha?
 
-**Changamoto ya Ubunifu**: Ungetatua vipi matukio haya ya mchezo kwa pub/sub?
-1. **Adui anapokufa**: Sasisha alama, cheza sauti, toa kitu cha nguvu, ifute kutoka skrini
-2. **Kiwilaya kumemalizika**: Ikome muziki, onyesha UI, hifadhi maendeleo, paku nyuma level ifuatayo
-3. **Vitu vya nguvu vilipokelewa**: Boreshwa uwezo, sasisha UI, cheza athari, anza kengele
+**Changamoto ya Usanifu**: Ungewezaje kushughulikia hali hizi za mchezo kwa kutumia pub/sub?
+1. **Adui anakufa**: Sasisha alama, cheza sauti, zalisha nyongeza ya nguvu, mtoe kwenye skrini
+2. **Kiwango kimekamilika**: Simamisha muziki, onyesha UI, hifadhi maendeleo, pakia kiwango kinachofuata
+3. **Nyongeza ya nguvu imekusanywa**: Boresha uwezo, sasisha UI, cheza madoido, anza kipima muda
 
-**Mfungamano wa Kitaalamu**: Mifumo hii inaonekana katika:
-- **Mifumo ya mbele**: Matukio ya React/Vue
-- **Huduma za nyuma**: Mawasiliano ya microservice
-- **Injini za mchezo**: Mfumo wa tukio wa Unity
-- **Maendeleo ya simu**: Mifumo ya notisi ya iOS/Android
+**Uhusiano na Kazi za Kitaalamu**: Muundo huu hupatikana katika:
+- **Miundo ya Mbele**: Mifumo ya matukio ya React/Vue
+- **Huduma za Nyuma**: Mawasiliano ya huduma ndogo ndogo
+- **Injini za Michezo**: Mfumo wa matukio wa Unity
+- **Uendelezaji wa Simu**: Mifumo ya arifa ya iOS/Android
 
 ---
 
-## Changamoto ya GitHub Copilot Agent 🚀
+## Changamoto ya Wakala wa GitHub Copilot 🚀
 
-Tumia mode ya Agent kukamilisha changamoto ifuatayo:
+Tumia hali ya Agent kukamilisha changamoto ifuatayo:
 
-**Maelezo:** Unda mfumo rahisi wa vitu vya mchezo ukitumia urithi na mfumo wa pub/sub. Utatekeleza mchezo wa msingi ambapo vitu tofauti vinaweza kuwasiliana kupitia matukio bila kufahamiana moja kwa moja.
+**Maelezo:** Unda mfumo rahisi wa vitu vya mchezo kwa kutumia urithi na muundo wa pub/sub. Utatekeleza mchezo wa msingi ambamo vitu mbalimbali vinaweza kuwasiliana kupitia matukio bila kufahamiana moja kwa moja.
 
-**Kauli:** Unda mfumo wa mchezo wa JavaScript wenye mahitaji yafuatayo: 1) Unda darasa la msingi GameObject lenye kuratibu x, y na sifa ya aina. 2) Unda darasa Hero linaloendeleza GameObject na linaweza kusogea. 3) Unda darasa Enemy linaloendeleza GameObject na linaweza kumfuata shujaa. 4) Tekeleza darasa la EventEmitter kwa mfumo wa pub/sub. 5) Weka wasikilizaji wa matukio ili shujaa anaposogea, adui wa karibu wapokee tukio la 'HERO_MOVED' na wasasisha nafasi zao kuelekea shujaa. Jumuisha taarifa za console.log kuonyesha mawasiliano kati ya vitu.
+**Kidokezo:** Unda mfumo wa mchezo wa JavaScript wenye mahitaji yafuatayo: 1) Unda darasa la msingi la GameObject lenye viwianishi vya x na y na sifa ya aina. 2) Unda darasa la Hero linalopanua GameObject na linaloweza kusonga. 3) Unda darasa la Enemy linalopanua GameObject na linaloweza kumfuatilia shujaa. 4) Tekeleza darasa la EventEmitter kwa muundo wa pub/sub. 5) Weka visikilizaji vya matukio ili shujaa anaposonga, maadui walio karibu wapokee tukio la 'HERO_MOVED' na wasasishe nafasi zao ili wasonge kuelekea kwa shujaa. Jumuisha kauli za console.log zinazoonyesha mawasiliano kati ya vitu.
 
-Jifunze zaidi kuhusu [agent mode](https://code.visualstudio.com/blogs/2025/02/24/introducing-copilot-agent-mode) hapa.
+Pata maelezo zaidi kuhusu [hali ya agent](https://code.visualstudio.com/blogs/2025/02/24/introducing-copilot-agent-mode) hapa.
 
 ## 🚀 Changamoto
-Fikiria jinsi muundo wa pub-sub unavyoweza kuboresha usanifu wa mchezo. Tambua vipengele vinavyopaswa kutoa matukio na jinsi mfumo unavyopaswa kujibu. Buni dhana ya mchezo na chorongea mifumo ya mawasiliano kati ya vipengele vyake.
 
-## Mtihani wa Baada ya Mhadhara
+Fikiria jinsi muundo wa pub-sub unavyoweza kuboresha usanifu wa mchezo. Tambua ni vipengele vipi vinavyopaswa kutoa matukio na jinsi mfumo unavyopaswa kujibu. Buni dhana ya mchezo na uchoroe ramani ya mifumo ya mawasiliano kati ya vipengele vyake.
 
-[Mtihani wa baada ya mhadhara](https://ff-quizzes.netlify.app/web/quiz/30)
+## Jaribio la Baada ya Somo
 
-## Mapitio & Kujisomea
+[Jaribio la baada ya somo](https://ff-quizzes.netlify.app/web/quiz/30)
 
-Jifunze zaidi kuhusu Pub/Sub kwa [kusoma kuhusu hilo](https://docs.microsoft.com/azure/architecture/patterns/publisher-subscriber/?WT.mc_id=academic-77807-sagibbon).
+## Mapitio na Kujisomea
 
-### ⚡ **Nini Unaweza Kufanya Katika Dakika 5 Zijazo**
-- [ ] Fungua mchezo wowote wa HTML5 mtandaoni na chunguza msimbo wake ukiwa na DevTools
-- [ ] Tengeneza kipengele rahisi cha HTML5 Canvas na chora umbo la msingi
-- [ ] Jaribu kutumia `setInterval` kuunda mzunguko rahisi wa uhuishaji
-- [ ] Chunguza nyaraka za Canvas API na jaribu mbinu ya kuchora
+Jifunze zaidi kuhusu Pub/Sub kwa [kusoma kuihusu](https://learn.microsoft.com/azure/architecture/patterns/publisher-subscriber/?WT.mc_id=academic-77807-sagibbon).
 
-### 🎯 **Nini Unaweza Kufanikisha Katika Saa Hii**
-- [ ] Kamili mtihani wa baada ya somo na kuelewa dhana za maendeleo ya michezo
-- [ ] Pangilia muundo wa mradi wa mchezo wako na faili za HTML, CSS, na JavaScript
-- [ ] Tengeneza mzunguko wa msingi wa mchezo unaosasisha na kuonyesha kwa kuendelea
-- [ ] Chora sprite zako za kwanza za mchezo kwenye canvas
-- [ ] Tekeleza upakiaji wa mali za msingi kwa picha na sauti
+### ⚡ **Unachoweza Kufanya Katika Dakika 5 Zijazo**
+- [ ] Fungua mchezo wowote wa HTML5 mtandaoni na ukague msimbo wake ukitumia DevTools
+- [ ] Unda kipengele rahisi cha HTML5 Canvas na uchore umbo la msingi
+- [ ] Jaribu kutumia `setInterval` ili kuunda mzunguko rahisi wa uhuishaji
+- [ ] Chunguza nyaraka za Canvas API na ujaribu mbinu ya kuchora
 
-### 📅 **Uundaji Wako wa Mchezo wa Wiki Nzima**
-- [ ] Kamili mchezo kamili wa anga na vipengele vyote vilivyopangwa
-- [ ] Ongeza michoro ya kupendeza, athari za sauti, na uhuishaji laini
-- [ ] Tekeleza hali za mchezo (skrini ya kuanza, mchezo, mchezo umekamilika)
-- [ ] Tengeneza mfumo wa alama na ufuatiliaji wa maendeleo ya mchezaji
-- [ ] Fanya mchezo wako uwe mzuri na wa kufikika kwa vifaa mbalimbali
-- [ ] Shiriki mchezo wako mtandaoni na ukusanye maoni kutoka kwa wachezaji
+### 🎯 **Unachoweza Kukamilisha Katika Saa Hii**
+- [ ] Kamilisha jaribio la baada ya somo na uelewe dhana za ukuzaji wa michezo
+- [ ] Sanidi muundo wa mradi wako wa mchezo kwa kutumia faili za HTML, CSS na JavaScript
+- [ ] Unda mzunguko wa msingi wa mchezo unaosasisha na kuonyesha mabadiliko mfululizo
+- [ ] Chora sprite zako za kwanza za mchezo kwenye turubai
+- [ ] Tekeleza upakiaji wa msingi wa rasilimali za picha na sauti
 
-### 🌟 **Maendeleo Yako ya Mchezo wa Mwezi**
-- [ ] Tengeneza michezo mingi ikichunguza aina na mbinu mbalimbali
-- [ ] Jifunze mfumo wa maendeleo ya mchezo kama Phaser au Three.js
-- [ ] Changia katika miradi ya maendeleo michezo ya chanzo wazi
-- [ ] Tambua mifumo ya hali ya juu ya programu za mchezo na uboreshaji
-- [ ] Tengeneza jalada linaloonyesha ujuzi wako wa maendeleo ya mchezo
-- [ ] Fundisha wengine wanaopenda maendeleo ya michezo na vyombo vya mwingiliano
+### 📅 **Uundaji wa Mchezo Wako Katika Wiki Moja**
+- [ ] Kamilisha mchezo mzima wa anga za juu ukiwa na vipengele vyote vilivyopangwa
+- [ ] Ongeza michoro iliyoboreshwa, madoido ya sauti na uhuishaji laini
+- [ ] Tekeleza hali za mchezo (skrini ya mwanzo, uchezaji, mchezo umekwisha)
+- [ ] Unda mfumo wa alama na ufuatiliaji wa maendeleo ya mchezaji
+- [ ] Fanya mchezo wako ubadilike kulingana na ukubwa wa skrini na ufikike kwenye vifaa mbalimbali
+- [ ] Shiriki mchezo wako mtandaoni na kukusanya maoni kutoka kwa wachezaji
 
-## 🎯 Ratiba Yako ya Utaalamu wa Maendeleo ya Mchezo
+### 🌟 **Ukuzaji wa Mchezo Wako Katika Mwezi Mmoja**
+- [ ] Unda michezo mingi inayochunguza aina na mbinu tofauti
+- [ ] Jifunze mfumo wa ukuzaji wa michezo kama Phaser au Three.js
+- [ ] Changia katika miradi ya ukuzaji wa michezo ya chanzo huria
+- [ ] Bobea katika miundo ya hali ya juu ya upangaji programu za michezo na uboreshaji
+- [ ] Unda jalada linaloonyesha ujuzi wako wa ukuzaji wa michezo
+- [ ] Wasaidie wengine wanaopenda ukuzaji wa michezo na midia shirikishi
+
+## 🎯 Ratiba Yako ya Kufikia Ubobezi wa Ukuzaji wa Michezo
 
 ```mermaid
 timeline
-    title Muendelezo wa Kujifunza Miundo ya Mchezo
+    title Game Architecture Learning Progression
     
-    section Mifumo ya Vitu (dakika 20)
-        Mpangilio wa Msimbo: Urithi wa darasa
-                         : Mifumo ya muundo
-                         : Kazi za kiwanda
-                         : Mchanganyiko wa tabia
+    section Object Patterns (20 minutes)
+        Code Organization: Class inheritance
+                         : Composition patterns
+                         : Factory functions
+                         : Behavior mixing
         
-    section Mifumo ya Mawasiliano (dakika 25)
-        Muundo wa Tukio: Utekelezaji wa Pub/Sub
-                          : Ubunifu wa ujumbe
-                          : Watoa matukio
-                          : Uunganishaji mwepesi
+    section Communication Systems (25 minutes)
+        Event Architecture: Pub/Sub implementation
+                          : Message design
+                          : Event emitters
+                          : Loose coupling
         
-    section Ubunifu wa Vitu vya Mchezo (dakika 30)
-        Mifumo ya Kitu: Usimamizi wa mali
-                      : Muundo wa tabia
-                      : Usimamizi wa hali
-                      : Usimamizi wa mzunguko wa maisha
+    section Game Object Design (30 minutes)
+        Entity Systems: Property management
+                      : Behavior composition
+                      : State handling
+                      : Lifecycle management
         
-    section Mifumo ya Miundo (dakika 35)
-        Ubunifu wa Mfumo: Mifumo ya vipengele
-                     : Mfano wa mtazamaji
-                     : Mfano wa amri
-                     : Mashine za hali
+    section Architecture Patterns (35 minutes)
+        System Design: Component systems
+                     : Observer pattern
+                     : Command pattern
+                     : State machines
         
-    section Dhana Zinazoendelea (dakika 45)
-        Muundo Unaoweza Kupanuka: Uboreshaji wa utendaji
-                             : Usimamizi wa kumbukumbu
-                             : Ubunifu wa moduli
-                             : Mikakati ya upimaji
+    section Advanced Concepts (45 minutes)
+        Scalable Architecture: Performance optimization
+                             : Memory management
+                             : Modular design
+                             : Testing strategies
         
-    section Dhana za Injini ya Mchezo (wiki 1)
-        Maendeleo ya Kitaalamu: Grafu za mandhari
-                                 : Usimamizi wa mali
-                                 : Mipangilio ya uchoraji
-                                 : Muungano wa fizikia
+    section Game Engine Concepts (1 week)
+        Professional Development: Scene graphs
+                                 : Asset management
+                                 : Rendering pipelines
+                                 : Physics integration
         
-    section Ustadi wa Mfumo wa Kazi (wiki 2)
-        Maendeleo ya Moderni ya Mchezo: Mifumo ya mchezo ya React
-                               : Uboreshaji wa Canvas
-                               : Misingi ya WebGL
-                               : Michezo ya PWA
+    section Framework Mastery (2 weeks)
+        Modern Game Development: React game patterns
+                               : Canvas optimization
+                               : WebGL basics
+                               : PWA games
         
-    section Mbinu za Viwanda (mwezi 1)
-        Ujuzi wa Kitaalamu: Ushirikiano wa timu
-                           : Mapitio ya msimbo
-                           : Mifumo ya muundo wa mchezo
-                           : Uchanganuzi wa utendaji
+    section Industry Practices (1 month)
+        Professional Skills: Team collaboration
+                           : Code reviews
+                           : Game design patterns
+                           : Performance profiling
 ```
-### 🛠️ Muhtasari wa Kifaa Chako cha Usanifu wa Mchezo
 
-Baada ya kumaliza somo hili, sasa una:
-- **Utaalamu wa Mtindo wa Ubunifu**: Uelewa wa faida na hasara za urithi dhidi ya muundo
-- **Usanifu Unaotegemea Matukio**: Utekelezaji wa pub/sub kwa mawasiliano yanayoweza kupanuka
-- **Ubunifu Unaotegemea Vitu**: Mitishamba ya madaraja na mchanganyiko wa tabia
-- **JavaScript ya Kisasa**: Kifaa cha kiwanda, sintaksia ya spread, na mifumo ya ES6+
-- **Usanifu Unaoweza Kupanuka**: Ufungamano mpanao na kanuni za muundo wa moduli
-- **Msingi wa Maendeleo ya Mchezo**: Mfumo wa vitu na mifumo ya vipengele
-- **Mifumo ya Kitaalamu**: Mbinu za viwango vya tasnia za kupanga msimbo
+### 🛠️ Muhtasari wa Vifaa Vyako vya Usanifu wa Mchezo
 
-**Matumizi Halisi**: Mifumo hii hutumika moja kwa moja kwa:
-- **Mifumo ya Mbele**: Usanifu wa vipengele vya React/Vue na usimamizi wa hali
-- **Huduma Za Nyuma**: Mawasiliano ya microservice na mifumo inayoendeshwa na matukio
-- **Maendeleo ya Simu**: Usanifu wa app za iOS/Android na mifumo ya arifa
-- **Mifumo ya Mchezo**: Unity, Unreal, na maendeleo ya michezo ya mtandao
-- **Programu za Biashara**: Chanzo cha tukio na usanifu wa mifumo iliyoenea
-- **Ubunifu wa API**: Huduma za RESTful na mawasiliano ya wakati halisi
+Baada ya kukamilisha somo hili, sasa una:
+- **Ubobezi wa Miundo ya Usanifu**: Uelewa wa tofauti za manufaa na hasara kati ya urithi na utungaji
+- **Usanifu Unaotegemea Matukio**: Utekelezaji wa pub/sub kwa mawasiliano yanayoweza kukua
+- **Usanifu Unaolenga Vitu**: Madaraja ya urithi na utungaji wa tabia
+- **JavaScript ya Kisasa**: Vitendaji vya kiwanda, sintaksia ya spread na miundo ya ES6+
+- **Usanifu Unaoweza Kukua**: Muunganiko hafifu na kanuni za usanifu wa moduli
+- **Misingi ya Ukuzaji wa Michezo**: Mifumo ya viumbe na miundo ya vipengele
+- **Miundo ya Kitaalamu**: Mbinu za kiwango cha sekta za kupanga msimbo
 
-**Ujuzi wa Kitaalamu Uliopatikana**: Sasa unaweza:
-- **Kubuni** usanifu wa programu unaoweza kupanuka kwa kutumia mifumo iliyothibitishwa
-- **Tekeleza** mifumo inayotegemea matukio inayoshughulikia mwingiliano tata
-- **Chagua** mikakati inayofaa ya kupanga msimbo kwa hali tofauti
-- **Rekebisha** na kudumisha mifumo isiyofungwa kwa ufanisi
-- **Wasiliana** maamuzi ya kiufundi kwa kutumia istilahi za viwango vya tasnia
+**Matumizi Halisi**: Miundo hii inatumika moja kwa moja katika:
+- **Mifumo ya Mbele ya Programu**: Usanifu wa vipengele na usimamizi wa hali katika React/Vue
+- **Huduma za Seva**: Mawasiliano ya huduma ndogo na mifumo inayotegemea matukio
+- **Ukuzaji wa Programu za Simu**: Usanifu wa programu za iOS/Android na mifumo ya arifa
+- **Injini za Michezo**: Unity, Unreal na ukuzaji wa michezo ya wavuti
+- **Programu za Biashara**: Uwekaji wa matukio kama chanzo na usanifu wa mifumo iliyosambazwa
+- **Usanifu wa API**: Huduma za RESTful na mawasiliano ya wakati halisi
 
-**Kiwango Kijacho**: Uko tayari kutekeleza mifumo hii katika mchezo halisi, kuchunguza mada za maendeleo ya mchezo yaliyo wazi, au kutumia dhana hizi za usanifu kwenye programu za wavuti!
+**Ujuzi wa Kitaalamu Uliopata**: Sasa unaweza:
+- **Kubuni** usanifu wa programu zinazoweza kukua kwa kutumia miundo iliyothibitishwa
+- **Tekeleza** mifumo inayotegemea matukio inayoshughulikia mwingiliano changamano
+- **Kuchagua** mikakati inayofaa ya kupanga msimbo kwa hali tofauti
+- **Kutatua hitilafu** na kudumisha mifumo yenye muunganiko hafifu kwa ufanisi
+- **Kuwasilisha** maamuzi ya kiufundi kwa kutumia istilahi za kiwango cha sekta
 
-🌟 **Mafanikio Yapotekwa**: Umejifunza mifumo ya msingi ya usanifu wa programu inayoiwezesha kutoka michezo rahisi hadi mifumo tata ya biashara!
+**Hatua Inayofuata**: Uko tayari kutekeleza miundo hii katika mchezo halisi, kuchunguza mada za hali ya juu za ukuzaji wa michezo, au kutumia dhana hizi za usanifu katika programu za wavuti!
 
-## Kazi ya Nyumba
+🌟 **Mafanikio Yamefunguliwa**: Umebobea katika miundo ya msingi ya usanifu wa programu inayowezesha kila kitu, kuanzia michezo rahisi hadi mifumo changamano ya biashara!
+
+## Kazi
 
 [Tengeneza mfano wa mchezo](assignment.md)
 
 ---
 
 <!-- CO-OP TRANSLATOR DISCLAIMER START -->
-**Kiarifu cha Msamaha**:
-Hati hii imetafsiriwa kwa kutumia huduma ya tafsiri ya AI [Co-op Translator](https://github.com/Azure/co-op-translator). Ingawa tunajitahidi kupata usahihi, tafadhali fahamu kwamba tafsiri za moja kwa moja zinaweza kuwa na makosa au kushindwa kutoa maana kamili. Hati asili kwa lugha yake ya mama inapaswa kuzingatiwa kama chanzo cha mamlaka. Kwa taarifa muhimu, tafsiri ya kitaalamu inayofanywa na binadamu inapendekezwa. Hatuwezi kuwajibika kwa kutoelewana au tafsiri mbaya zitokanazo na matumizi ya tafsiri hii.
+**Kionyozo**:
+Hati hii imetafsiriwa kwa kutumia huduma ya tafsiri ya AI [Co-op Translator](https://github.com/Azure/co-op-translator). Ingawa tunajitahidi kupata usahihi, tafadhali fahamu kwamba tafsiri za kiotomatiki zinaweza kuwa na makosa au upungufu wa usahihi. Hati ya asili katika lugha yake halisi inapaswa kuchukuliwa kama chanzo cha mamlaka. Kwa taarifa muhimu, tafsiri ya kitaalamu inayofanywa na binadamu inapendekezwa. Hatutojibu kwa kuelewa vibaya au tafsiri potofu zinazotokea kutokana na matumizi ya tafsiri hii.
 <!-- CO-OP TRANSLATOR DISCLAIMER END -->

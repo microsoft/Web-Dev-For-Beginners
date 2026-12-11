@@ -16,6 +16,7 @@ journey
       Implement patterns: 5: Student
       Plan game structure: 5: Student
 ```
+
 ![Space game animation showing gameplay](../../../../6-space-game/images/pewpew.gif)
 
 Just like NASA's mission control coordinates multiple systems during a space launch, we're going to build a space game that demonstrates how different parts of a program can work together seamlessly. While creating something you can actually play, you'll learn essential programming concepts that apply to any software project.
@@ -53,6 +54,7 @@ mindmap
       Testing Strategies
       Performance Optimization
 ```
+
 ## Pre-Lecture Quiz
 
 [Pre-lecture quiz](https://ff-quizzes.netlify.app/web/quiz/29)
@@ -114,6 +116,7 @@ classDiagram
     InteractiveObject <|-- Collectible
     InteractiveObject <|-- Obstacle
 ```
+
 ### Expressing Behavior Through Code
 
 Now that you understand the common behaviors game objects share, let's explore how to implement these behaviors in JavaScript. You can express object behavior through methods attached to either classes or individual objects, and there are several approaches to choose from.
@@ -260,10 +263,7 @@ const tree = createStatic(0, 0, 'Tree');
 - **Composes** objects by mixing behaviors rather than inheriting them
 - **Provides** more flexibility than rigid inheritance hierarchies
 - **Allows** objects to have exactly the features they need
-- **Uses** modern JavaScript spread syntax for clean object combination 
-```
-
-**Which Pattern Should You Choose?**
+- **Uses** modern JavaScript spread syntax for clean object combination
 
 **Which Pattern Should You Choose?**
 
@@ -340,6 +340,7 @@ flowchart TD
     style J fill:#fff3e0
     style K fill:#fff3e0
 ```
+
 ### Understanding the Pub/Sub Architecture
 
 The pub/sub pattern keeps different parts of your application loosely coupled, meaning they can work together without being directly dependent on each other. This separation makes your code more maintainable, testable, and flexible to changes.
@@ -467,6 +468,7 @@ sequenceDiagram
     SoundSystem->>SoundSystem: Play audio
     Camera->>Camera: Adjust viewport
 ```
+
 > 💡 **Pro Tip**: The beauty of this pattern is flexibility! You can easily add sound effects, screen shake, or particle effects by simply adding more event listeners – no need to modify the existing keyboard or movement code.
 > 
 **Here's why you'll love this approach:**
@@ -518,6 +520,7 @@ Use the Agent mode to complete the following challenge:
 Learn more about [agent mode](https://code.visualstudio.com/blogs/2025/02/24/introducing-copilot-agent-mode) here.
 
 ## 🚀 Challenge
+
 Consider how the pub-sub pattern can enhance game architecture. Identify which components should emit events and how the system should respond. Design a game concept and map out the communication patterns between its components.
 
 ## Post-Lecture Quiz
@@ -526,7 +529,7 @@ Consider how the pub-sub pattern can enhance game architecture. Identify which c
 
 ## Review & Self Study
 
-Learn more about Pub/Sub by [reading about it](https://docs.microsoft.com/azure/architecture/patterns/publisher-subscriber/?WT.mc_id=academic-77807-sagibbon).
+Learn more about Pub/Sub by [reading about it](https://learn.microsoft.com/azure/architecture/patterns/publisher-subscriber/?WT.mc_id=academic-77807-sagibbon).
 
 ### ⚡ **What You Can Do in the Next 5 Minutes**
 - [ ] Open any HTML5 game online and inspect its code using DevTools
@@ -611,6 +614,7 @@ timeline
                            : Game design patterns
                            : Performance profiling
 ```
+
 ### 🛠️ Your Game Architecture Toolkit Summary
 
 After completing this lesson, you now have:
@@ -649,5 +653,5 @@ After completing this lesson, you now have:
 
 <!-- CO-OP TRANSLATOR DISCLAIMER START -->
 **Disclaimer**:
-This document has been translated using the AI translation service [Co-op Translator](https://github.com/Azure/co-op-translator). While we strive for accuracy, please be aware that automated translations may contain errors or inaccuracies. The original document in its native language should be considered the authoritative source. For critical information, professional human translation is recommended. We are not liable for any misunderstandings or misinterpretations arising from the use of this translation.
+This document has been translated using AI translation service [Co-op Translator](https://github.com/Azure/co-op-translator). While we strive for accuracy, please be aware that automated translations may contain errors or inaccuracies. The original document in its native language should be considered the authoritative source. For critical information, professional human translation is recommended. We are not liable for any misunderstandings or misinterpretations arising from the use of this translation.
 <!-- CO-OP TRANSLATOR DISCLAIMER END -->

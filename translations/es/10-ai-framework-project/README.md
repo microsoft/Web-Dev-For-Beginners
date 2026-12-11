@@ -1,37 +1,39 @@
 # Marco de IA
 
-¿Alguna vez te has sentido abrumado intentando construir aplicaciones de IA desde cero? ¡No estás solo! Los marcos de IA son como tener una navaja suiza para el desarrollo de IA: son herramientas poderosas que pueden ahorrarte tiempo y dolores de cabeza al crear aplicaciones inteligentes. Piensa en un marco de IA como una biblioteca bien organizada: proporciona componentes preconstruidos, API estandarizadas y abstracciones inteligentes para que puedas concentrarte en resolver problemas en lugar de lidiar con detalles de implementación.
+¿Alguna vez te has sentido abrumado al intentar crear aplicaciones de IA desde cero? ¡No eres el único! Los marcos de IA son como tener una navaja suiza para el desarrollo de IA: son herramientas potentes que pueden ahorrarte tiempo y dolores de cabeza al crear aplicaciones inteligentes. Piensa en un marco de IA como en una biblioteca bien organizada: proporciona componentes prediseñados, API estandarizadas y abstracciones inteligentes para que puedas centrarte en resolver problemas en lugar de lidiar con los detalles de implementación.
 
-En esta lección, exploraremos cómo marcos como LangChain pueden convertir lo que antes eran tareas complejas de integración de IA en código limpio y legible. Descubrirás cómo abordar desafíos del mundo real como llevar el registro de conversaciones, implementar llamadas a herramientas y manejar diferentes modelos de IA a través de una interfaz unificada.
+En esta lección, exploraremos cómo marcos como LangChain pueden convertir tareas de integración de IA que antes eran complejas en código limpio y legible. Descubrirás cómo abordar retos del mundo real, como llevar un seguimiento de las conversaciones, implementar llamadas a herramientas y alternar entre distintos modelos de IA mediante una interfaz unificada.
 
-Para cuando terminemos, sabrás cuándo recurrir a marcos en lugar de llamadas directas a API, cómo usar sus abstracciones eficazmente y cómo construir aplicaciones de IA listas para uso real. Vamos a explorar lo que los marcos de IA pueden hacer por tus proyectos.
+Al terminar, sabrás cuándo recurrir a los marcos en lugar de hacer llamadas directas a la API, cómo usar sus abstracciones de manera eficaz y cómo crear aplicaciones de IA listas para usarse en el mundo real. Exploremos lo que los marcos de IA pueden hacer por tus proyectos.
 
 ## ⚡ Lo que puedes hacer en los próximos 5 minutos
 
-**Camino de Inicio Rápido para Desarrolladores Ocupados**
+**Guía de inicio rápido para desarrolladores ocupados**
 
 ```mermaid
 flowchart LR
-    A[⚡ 5 minutos] --> B[Instalar LangChain]
-    B --> C[Crear cliente ChatOpenAI]
-    C --> D[Enviar primer mensaje]
-    D --> E[Ver el poder del framework]
+    A[⚡ 5 minutes] --> B[Install LangChain]
+    B --> C[Create ChatOpenAI client]
+    C --> D[Send first prompt]
+    D --> E[See framework power]
 ```
-- **Minuto 1**: Instala LangChain: `pip install langchain langchain-openai`
-- **Minuto 2**: Configura tu token de GitHub e importa el cliente ChatOpenAI
-- **Minuto 3**: Crea una conversación sencilla con mensajes del sistema y del humano
-- **Minuto 4**: Añade una herramienta básica (como una función de suma) y observa la llamada a herramientas IA
-- **Minuto 5**: Experimenta la diferencia entre llamadas directas a API y abstracción del marco
 
-**Código de prueba rápido**:
+- **Minuto 1**: Instala LangChain: `pip install langchain langchain-openai`
+- **Minuto 2**: Configura `LLM_BASE_URL`, `LLM_API_KEY` y `LLM_MODEL` para tu proveedor de modelos (consulta [Conectarse a un modelo de IA](#connecting-to-an-ai-model)) e importa el cliente ChatOpenAI
+- **Minuto 3**: Crea una conversación sencilla con mensajes del sistema y del usuario
+- **Minuto 4**: Añade una herramienta básica (como una función de suma) y observa cómo la IA llama a herramientas
+- **Minuto 5**: Experimenta la diferencia entre las llamadas directas a la API y la abstracción del marco
+
+**Código de prueba rápida**:
 ```python
+import os
 from langchain_openai import ChatOpenAI
 from langchain_core.messages import SystemMessage, HumanMessage
 
 llm = ChatOpenAI(
-    api_key=os.environ["GITHUB_TOKEN"],
-    base_url="https://models.github.ai/inference",
-    model="openai/gpt-4o-mini"
+    api_key=os.environ["LLM_API_KEY"],
+    base_url=os.environ["LLM_BASE_URL"],
+    model=os.environ["LLM_MODEL"]
 )
 
 response = llm.invoke([
@@ -41,201 +43,244 @@ response = llm.invoke([
 print(response.content)
 ```
 
-**Por qué esto importa**: En 5 minutos, experimentarás cómo los marcos de IA transforman integraciones complejas en llamadas simples a métodos. Esta es la base que impulsa aplicaciones de IA en producción.
+**Por qué es importante**: En 5 minutos, experimentarás cómo los marcos de IA transforman integraciones complejas de IA en simples llamadas a métodos. Esta es la base que impulsa las aplicaciones de IA de producción.
 
 ## ¿Por qué elegir un marco?
 
-Entonces, estás listo para construir una app de IA, ¡genial! Pero aquí está el asunto: tienes varias rutas que puedes tomar, y cada una tiene sus pros y sus contras. Es como elegir entre caminar, andar en bici o conducir para llegar a un lugar: todos te llevarán, pero la experiencia (y el esfuerzo) será totalmente diferente.
+Así que estás listo para crear una aplicación de IA. ¡Genial! Pero aquí está el detalle: tienes varias opciones, cada una con sus ventajas y desventajas. Es como elegir entre ir a pie, en bicicleta o en coche para llegar a algún sitio: todas te llevan, pero la experiencia (y el esfuerzo) serán totalmente diferentes.
 
-Desglosamos las tres principales formas de integrar IA en tus proyectos:
+Veamos las tres formas principales de integrar la IA en tus proyectos:
 
 | Enfoque | Ventajas | Ideal para | Consideraciones |
 |----------|------------|----------|--------------|
-| **Peticiones HTTP directas** | Control total, sin dependencias | Consultas simples, aprender fundamentos | Código más verboso, manejo manual de errores |
-| **Integración con SDK** | Menos código repetitivo, optimización específica por modelo | Aplicaciones con un solo modelo | Limitado a proveedores específicos |
-| **Marcos de IA** | API unificada, abstracciones incorporadas | Aplicaciones multi-modelo, flujos de trabajo complejos | Curva de aprendizaje, posible sobreabstracción |
+| **Solicitudes HTTP directas** | Control total, sin dependencias | Consultas sencillas, aprender los fundamentos | Código más verboso, gestión manual de errores |
+| **Integración con SDK** | Menos código repetitivo, optimización específica para cada modelo | Aplicaciones con un solo modelo | Limitada a proveedores específicos |
+| **Marcos de IA** | API unificada, abstracciones integradas | Aplicaciones con varios modelos, flujos de trabajo complejos | Curva de aprendizaje, posible exceso de abstracción |
 
-### Beneficios de los marcos en la práctica
+### Ventajas prácticas de los marcos
 
 ```mermaid
 graph TD
-    A[Su Aplicación] --> B[Marco de IA]
+    A[Your Application] --> B[AI Framework]
     B --> C[OpenAI GPT]
     B --> D[Anthropic Claude]
-    B --> E[Modelos de GitHub]
-    B --> F[Modelos Locales]
+    B --> E[Microsoft Foundry]
+    B --> F[Local Models]
     
-    B --> G[Herramientas Integradas]
-    G --> H[Gestión de Memoria]
-    G --> I[Historial de Conversación]
-    G --> J[Llamado de Funciones]
-    G --> K[Manejo de Errores]
+    B --> G[Built-in Tools]
+    G --> H[Memory Management]
+    G --> I[Conversation History]
+    G --> J[Function Calling]
+    G --> K[Error Handling]
 ```
+
 **Por qué importan los marcos:**
-- **Unifica** múltiples proveedores de IA bajo una sola interfaz
-- **Maneja** automáticamente la memoria de las conversaciones
-- **Proporciona** herramientas listas para tareas comunes como embeddings y llamadas a funciones
-- **Gestiona** el manejo de errores y lógica de reintentos
-- **Convierte** flujos de trabajo complejos en llamadas a métodos legibles
+- **Unifican** varios proveedores de IA bajo una sola interfaz
+- **Gestionan** automáticamente la memoria de las conversaciones
+- **Proporcionan** herramientas listas para tareas comunes, como las incrustaciones y las llamadas a funciones
+- **Administran** la gestión de errores y la lógica de reintentos
+- **Convierten** flujos de trabajo complejos en llamadas a métodos legibles
 
-> 💡 **Consejo profesional**: Usa marcos al cambiar entre diferentes modelos de IA o construyendo características complejas como agentes, memoria o llamadas a herramientas. Usa APIs directas cuando aprendas lo básico o construyas aplicaciones simples y focalizadas.
+> 💡 **Consejo profesional**: Usa marcos cuando alternes entre distintos modelos de IA o crees funciones complejas, como agentes, memoria o llamadas a herramientas. Usa API directas cuando estés aprendiendo los fundamentos o creando aplicaciones sencillas y específicas.
 
-**En resumen**: como elegir entre herramientas especializadas de un artesano y un taller completo, se trata de adaptar la herramienta a la tarea. Los marcos destacan en aplicaciones complejas y ricas en funciones, mientras que las APIs directas funcionan bien para casos simples.
+**En resumen**: Como al elegir entre las herramientas especializadas de un artesano y un taller completo, se trata de adaptar la herramienta a la tarea. Los marcos son excelentes para aplicaciones complejas y con muchas funciones, mientras que las API directas funcionan bien para casos de uso sencillos.
 
-## 🗺️ Tu viaje de aprendizaje hacia el dominio de marcos de IA
+## 🗺️ Tu recorrido de aprendizaje para dominar los marcos de IA
 
 ```mermaid
 journey
-    title De APIs en crudo a aplicaciones de IA en producción
-    section Fundamentos del marco
-      Comprender beneficios de la abstracción: 4: You
-      Dominar los conceptos básicos de LangChain: 6: You
-      Comparar enfoques: 7: You
-    section Sistemas de conversación
-      Construir interfaces de chat: 5: You
-      Implementar patrones de memoria: 7: You
-      Manejar respuestas en streaming: 8: You
-    section Funciones avanzadas
-      Crear herramientas personalizadas: 6: You
-      Dominar salida estructurada: 8: You
-      Construir sistemas de documentos: 8: You
-    section Aplicaciones de producción
-      Combinar todas las funciones: 7: You
-      Manejar escenarios de error: 8: You
-      Desplegar sistemas completos: 9: You
+    title From Raw APIs to Production AI Applications
+    section Framework Foundations
+      Understand abstraction benefits: 4: You
+      Master LangChain basics: 6: You
+      Compare approaches: 7: You
+    section Conversation Systems
+      Build chat interfaces: 5: You
+      Implement memory patterns: 7: You
+      Handle streaming responses: 8: You
+    section Advanced Features
+      Create custom tools: 6: You
+      Master structured output: 8: You
+      Build document systems: 8: You
+    section Production Applications
+      Combine all features: 7: You
+      Handle error scenarios: 8: You
+      Deploy complete systems: 9: You
 ```
-**Destino de tu viaje**: Al final de esta lección, habrás dominado el desarrollo con marcos de IA y podrás construir aplicaciones sofisticadas y listas para producción que compiten con asistentes comerciales de IA.
+
+**Tu destino**: Al terminar esta lección, habrás dominado el desarrollo con marcos de IA y podrás crear aplicaciones de IA sofisticadas y listas para producción que rivalizan con los asistentes de IA comerciales.
 
 ## Introducción
 
-En esta lección aprenderemos a:
+En esta lección, aprenderemos a:
 
-- Usar un marco común de IA.
-- Abordar problemas comunes como conversaciones de chat, uso de herramientas, memoria y contexto.
-- Aprovechar esto para construir aplicaciones de IA.
+- Usar un marco de IA común.
+- Resolver problemas comunes como las conversaciones de chat, el uso de herramientas, la memoria y el contexto.
+- Aprovechar esto para crear aplicaciones de IA.
 
 ## 🧠 Ecosistema de desarrollo de marcos de IA
 
 ```mermaid
 mindmap
   root((AI Frameworks))
-    Beneficios de la Abstracción
-      Simplificación del Código
-        APIs Unificadas
-        Manejo de Errores Integrado
-        Patrones Consistentes
-        Reducción de Código Repetitivo
-      Soporte Multi-Modelo
-        Independiente del Proveedor
-        Cambio Fácil
-        Opciones de Respaldo
-        Optimización de Costos
-    Componentes Principales
-      Gestión de Conversaciones
-        Tipos de Mensajes
-        Sistemas de Memoria
-        Seguimiento de Contexto
-        Persistencia de Historial
-      Integración de Herramientas
-        Llamadas a Funciones
-        Conexiones API
-        Herramientas Personalizadas
-        Automatización de Flujos de Trabajo
-    Funciones Avanzadas
-      Salida Estructurada
-        Modelos Pydantic
-        Esquemas JSON
-        Seguridad de Tipos
-        Reglas de Validación
-      Procesamiento de Documentos
+    Abstraction Benefits
+      Code Simplification
+        Unified APIs
+        Built-in Error Handling
+        Consistent Patterns
+        Reduced Boilerplate
+      Multi-Model Support
+        Provider Agnostic
+        Easy Switching
+        Fallback Options
+        Cost Optimization
+    Core Components
+      Conversation Management
+        Message Types
+        Memory Systems
+        Context Tracking
+        History Persistence
+      Tool Integration
+        Function Calling
+        API Connections
+        Custom Tools
+        Workflow Automation
+    Advanced Features
+      Structured Output
+        Pydantic Models
+        JSON Schemas
+        Type Safety
+        Validation Rules
+      Document Processing
         Embeddings
-        Almacenes Vectoriales
-        Búsqueda por Similitud
-        Sistemas RAG
-    Patrones de Producción
-      Arquitectura de Aplicaciones
-        Diseño Modular
-        Límites de Error
-        Operaciones Asíncronas
-        Gestión de Estado
-      Estrategias de Despliegue
-        Escalabilidad
-        Monitoreo
-        Rendimiento
-        Seguridad
+        Vector Stores
+        Similarity Search
+        RAG Systems
+    Production Patterns
+      Application Architecture
+        Modular Design
+        Error Boundaries
+        Async Operations
+        State Management
+      Deployment Strategies
+        Scalability
+        Monitoring
+        Performance
+        Security
 ```
-**Principio central**: Los marcos de IA abstraen la complejidad mientras proveen potentes abstracciones para gestión de conversaciones, integración de herramientas y procesamiento de documentos, permitiendo a los desarrolladores construir aplicaciones sofisticadas de IA con código limpio y mantenible.
+
+**Principio fundamental**: Los marcos de IA abstraen la complejidad y proporcionan abstracciones potentes para gestionar conversaciones, integrar herramientas y procesar documentos, lo que permite a los desarrolladores crear aplicaciones de IA sofisticadas con código limpio y fácil de mantener.
 
 ## Tu primer prompt de IA
 
-Comencemos con los fundamentos creando tu primera aplicación de IA que envía una pregunta y recibe una respuesta. Como Arquímedes descubriendo el principio de desplazamiento en su baño, a veces las observaciones más simples conducen a las ideas más poderosas, y los marcos hacen que estas ideas sean accesibles.
+Empecemos por lo fundamental y creemos tu primera aplicación de IA, que envía una pregunta y recibe una respuesta. Como Arquímedes, que descubrió el principio del desplazamiento mientras se bañaba, a veces las observaciones más sencillas conducen a las ideas más poderosas, y los marcos hacen que estas ideas sean accesibles.
 
-### Configurando LangChain con GitHub Models
+### Conectarse a un modelo de IA
 
-Vamos a usar LangChain para conectarnos a GitHub Models, lo cual es genial porque te da acceso gratuito a varios modelos de IA. ¿Lo mejor? Solo necesitas unos pocos parámetros de configuración para comenzar:
+La clase `ChatOpenAI` de LangChain funciona con cualquier servicio compatible con la API de OpenAI, así que tú eliges dónde se ejecuta tu modelo y se lo indicas al código con tres variables de entorno:
+
+| Variable | Qué contiene |
+|----------|---------------|
+| `LLM_BASE_URL` | La dirección del servicio del modelo |
+| `LLM_API_KEY` | La clave que demuestra que tienes permiso para usarlo |
+| `LLM_MODEL` | Con qué modelo comunicarse |
+
+Usa Python 3.12 o una versión posterior. Si no tienes una suscripción o suficiente espacio en disco para un modelo de Ollama, empieza con el [ejercicio de eco local](./solution/README.md#practice-without-a-model). Puedes probar las solicitudes y el historial de conversaciones sin una GPU ni una clave de API. Para generar respuestas nuevas o permitir que un modelo elija una herramienta, usa uno de los proveedores siguientes.
+
+> ℹ️ Esta lección usaba antes GitHub Models. [GitHub retiró GitHub Models el 30 de julio de 2026](https://blog.github.com/changelog/2026-07-01-github-models-is-being-fully-retired-on-july-30-2026/) y recomienda Microsoft Foundry en su lugar.
+
+**Opción 1: Microsoft Foundry (en la nube).** Necesitas una suscripción de Azure, y el uso de modelos puede tener un costo, así que consulta los precios y las cuotas del modelo que implementes.
+
+1. Ve a [Microsoft Foundry](https://ai.azure.com/) y crea (o abre) un proyecto.
+2. Abre el [catálogo de modelos](https://ai.azure.com/catalog/models) e implementa un modelo de chat, por ejemplo `gpt-5-mini`.
+3. En la página **Información general** del proyecto, copia el **punto de conexión** y la **clave de API**.
+4. Configura las variables. Usa el nombre de tu recurso en la URL y el nombre de tu implementación como modelo:
+
+   ```bash
+   export LLM_BASE_URL="https://<your-resource-name>.services.ai.azure.com/openai/v1/"
+   export LLM_API_KEY="<your-foundry-api-key>"
+   export LLM_MODEL="gpt-5-mini"
+   ```
+
+**Opción 2: Ollama (gratis, se ejecuta en tu computadora).** No se necesita una cuenta ni una clave, pero tu computadora hace el trabajo, así que las respuestas serán más lentas en máquinas sin una GPU potente.
+
+1. Instala [Ollama](https://ollama.com/).
+2. Descarga un modelo compatible con las llamadas a herramientas: `ollama pull gemma4:e4b`
+3. Configura las variables. Ollama ignora la clave, pero el cliente sigue necesitando una:
+
+   ```bash
+   export LLM_BASE_URL="http://localhost:11434/v1/"
+   export LLM_API_KEY="ollama"
+   export LLM_MODEL="gemma4:e4b"
+   ```
+
+En Windows PowerShell, usa `$env:LLM_MODEL="gemma4:e4b"` (y así sucesivamente) en lugar de `export`. En GitHub Codespaces, puedes guardarlas como [secretos de Codespaces](https://docs.github.com/en/codespaces/managing-your-codespaces/managing-secrets-for-your-codespaces) para que se configuren cada vez.
+
+Ahora que las variables están configuradas, solo necesitas unas pocas líneas para empezar a chatear:
 
 ```python
 from langchain_openai import ChatOpenAI
 import os
 
 llm = ChatOpenAI(
-    api_key=os.environ["GITHUB_TOKEN"],
-    base_url="https://models.github.ai/inference",
-    model="openai/gpt-4o-mini",
+    api_key=os.environ["LLM_API_KEY"],
+    base_url=os.environ["LLM_BASE_URL"],
+    model=os.environ["LLM_MODEL"],
 )
 
-# Enviar un mensaje simple
+# Send a simple prompt
 response = llm.invoke("What's the capital of France?")
 print(response.content)
 ```
 
-**Analicemos lo que sucede aquí:**
-- **Crea** un cliente LangChain usando la clase `ChatOpenAI`: ¡es tu puerta de entrada a la IA!
-- **Configura** la conexión a GitHub Models con tu token de autenticación
-- **Especifica** qué modelo de IA usar (`gpt-4o-mini`) — piensa en esto como elegir tu asistente de IA
-- **Envía** tu pregunta mediante el método `invoke()` — aquí ocurre la magia
-- **Extrae** y muestra la respuesta — ¡y voilà, estás chateando con IA!
+**Veamos qué está pasando:**
+- **Crea** un cliente de LangChain usando la clase `ChatOpenAI`: ¡esta es tu puerta de entrada a la IA!
+- **Configura** la conexión con tu proveedor de modelos mediante tu clave de API, que se lee desde una variable de entorno para que nunca aparezca en tu código
+- **Especifica** qué modelo de IA usar (`LLM_MODEL`, como `gpt-5-mini`): piensa en esto como elegir a tu asistente de IA
+- **Envía** tu pregunta usando el método `invoke()`: aquí es donde ocurre la magia
+- **Extrae** y muestra la respuesta: ¡y listo, ya estás chateando con una IA!
 
-> 🔧 **Nota de configuración**: Si usas GitHub Codespaces, tienes suerte: ¡el `GITHUB_TOKEN` ya está configurado para ti! ¿Trabajando localmente? No te preocupes, solo necesitas crear un token de acceso personal con los permisos adecuados.
+> 🔧 **Nota de configuración**: Si ves `KeyError: 'LLM_API_KEY'` (u otro nombre `LLM_`), esa variable no está configurada en el terminal que estás usando. Vuelve a configurarla como se muestra en [Conectarse a un modelo de IA](#connecting-to-an-ai-model).
 
-**Salida esperada:**
+**Resultado esperado:**
 ```text
 The capital of France is Paris.
 ```
 
 ```mermaid
 sequenceDiagram
-    participant App as Tu App de Python
+    participant App as Your Python App
     participant LC as LangChain
-    participant GM as GitHub Models
-    participant AI as GPT-4o-mini
+    participant MP as Model provider
+    participant AI as AI model
     
-    App->>LC: llm.invoke("¿Cuál es la capital de Francia?")
-    LC->>GM: solicitud HTTP con prompt
-    GM->>AI: Procesar prompt
-    AI->>GM: Respuesta generada
-    GM->>LC: Devolver respuesta
+    App->>LC: llm.invoke("What's the capital of France?")
+    LC->>MP: HTTP request with prompt
+    MP->>AI: Process prompt
+    AI->>MP: Generated response
+    MP->>LC: Return response
     LC->>App: response.content
 ```
-## Construyendo IA conversacional
 
-Ese primer ejemplo muestra lo básico, pero es solo un intercambio: haces una pregunta, recibes una respuesta y eso es todo. En aplicaciones reales, quieres que tu IA recuerde lo que han estado discutiendo, como Watson y Holmes construían sus conversaciones investigativas a lo largo del tiempo.
+## Cómo crear IA conversacional
 
-Aquí es donde LangChain se vuelve especialmente útil. Proporciona diferentes tipos de mensajes que ayudan a estructurar las conversaciones y permiten darle a tu IA una personalidad. Construirás experiencias de chat que mantienen contexto y carácter.
+Ese primer ejemplo demuestra los fundamentos, pero es solo un intercambio: haces una pregunta, recibes una respuesta y eso es todo. En las aplicaciones reales, quieres que la IA recuerde de qué han estado hablando, como Watson y Holmes, que fueron construyendo sus conversaciones de investigación con el tiempo.
 
-### Comprendiendo los tipos de mensajes
+Aquí es donde LangChain resulta particularmente útil. Proporciona distintos tipos de mensajes que ayudan a estructurar las conversaciones y te permiten darle personalidad a tu IA. Crearás experiencias de chat que mantienen el contexto y el carácter.
 
-Piensa en estos tipos de mensajes como diferentes "sombreros" que usan los participantes en una conversación. LangChain usa distintas clases de mensajes para registrar quién dice qué:
+### Comprender los tipos de mensajes
 
-| Tipo de mensaje | Propósito | Caso de uso |
+Piensa en estos tipos de mensajes como distintos «sombreros» que los participantes se ponen en una conversación. LangChain usa distintas clases de mensajes para llevar un seguimiento de quién dice qué:
+
+| Tipo de mensaje | Propósito | Ejemplo de uso |
 |--------------|---------|------------------|
-| `SystemMessage` | Define la personalidad y comportamiento de la IA | "Eres un asistente de codificación útil" |
-| `HumanMessage` | Representa la entrada del usuario | "Explica cómo funcionan las funciones" |
-| `AIMessage` | Guarda las respuestas de la IA | Respuestas previas de IA en la conversación |
+| `SystemMessage` | Define la personalidad y el comportamiento de la IA | «Eres un asistente de programación servicial» |
+| `HumanMessage` | Representa la entrada del usuario | «Explica cómo funcionan las funciones» |
+| `AIMessage` | Guarda las respuestas de la IA | Respuestas anteriores de la IA en la conversación |
 
-### Creando tu primera conversación
+### Crear tu primera conversación
 
-Creamos una conversación donde nuestra IA asume un rol específico. Le haremos encarnar al Capitán Picard, personaje conocido por su sabiduría diplomática y liderazgo:
+Creemos una conversación en la que nuestra IA asuma un papel específico. Haremos que encarne al capitán Picard, un personaje conocido por su sabiduría diplomática y su liderazgo:
 
 ```python
 messages = [
@@ -244,12 +289,12 @@ messages = [
 ]
 ```
 
-**Desglosando esta configuración de conversación:**
-- **Establece** el rol y la personalidad de la IA mediante `SystemMessage`
-- **Proporciona** la consulta inicial del usuario vía `HumanMessage`
-- **Crea** una base para una conversación de múltiples turnos
+**Desglose de esta configuración de conversación:**
+- **Establece** el papel y la personalidad de la IA mediante `SystemMessage`
+- **Proporciona** la consulta inicial del usuario mediante `HumanMessage`
+- **Crea** una base para una conversación de varios turnos
 
-El código completo de este ejemplo es así:
+El código completo de este ejemplo se ve así:
 
 ```python
 from langchain_core.messages import HumanMessage, SystemMessage
@@ -257,9 +302,9 @@ from langchain_openai import ChatOpenAI
 import os
 
 llm = ChatOpenAI(
-    api_key=os.environ["GITHUB_TOKEN"],
-    base_url="https://models.github.ai/inference",
-    model="openai/gpt-4o-mini",
+    api_key=os.environ["LLM_API_KEY"],
+    base_url=os.environ["LLM_BASE_URL"],
+    model=os.environ["LLM_MODEL"],
 )
 
 messages = [
@@ -268,12 +313,12 @@ messages = [
 ]
 
 
-# funciona
+# works
 response  = llm.invoke(messages)
 print(response.content)
 ```
 
-Deberías ver un resultado similar a:
+Deberías ver un resultado similar a este:
 
 ```text
 I am Captain Jean-Luc Picard, the commanding officer of the USS Enterprise (NCC-1701-D), a starship in the United Federation of Planets. My primary mission is to explore new worlds, seek out new life and new civilizations, and boldly go where no one has gone before. 
@@ -283,7 +328,7 @@ I believe in the importance of diplomacy, reason, and the pursuit of knowledge. 
 I hold the ideals of the Federation close to my heart, believing in the importance of cooperation, understanding, and respect for all sentient beings. My experiences have shaped my leadership style, and I strive to be a thoughtful and just captain. How may I assist you further?
 ```
 
-Para mantener la continuidad de la conversación (en lugar de reiniciar el contexto cada vez), necesitas seguir agregando respuestas a tu lista de mensajes. Como las tradiciones orales que preservaron historias a través de generaciones, este enfoque construye una memoria duradera:
+Para mantener la continuidad de la conversación (en lugar de restablecer el contexto cada vez), debes seguir añadiendo respuestas a tu lista de mensajes. Como las tradiciones orales que preservaron relatos a lo largo de generaciones, este enfoque crea una memoria duradera:
 
 ```python
 from langchain_core.messages import HumanMessage, SystemMessage
@@ -291,9 +336,9 @@ from langchain_openai import ChatOpenAI
 import os
 
 llm = ChatOpenAI(
-    api_key=os.environ["GITHUB_TOKEN"],
-    base_url="https://models.github.ai/inference",
-    model="openai/gpt-4o-mini",
+    api_key=os.environ["LLM_API_KEY"],
+    base_url=os.environ["LLM_BASE_URL"],
+    model=os.environ["LLM_MODEL"],
 )
 
 messages = [
@@ -302,7 +347,7 @@ messages = [
 ]
 
 
-# funciona
+# works
 response  = llm.invoke(messages)
 
 print(response.content)
@@ -318,9 +363,9 @@ print(response.content)
 
 ```
 
-Bastante genial, ¿verdad? Lo que sucede aquí es que llamamos al LLM dos veces: primero solo con nuestros dos mensajes iniciales, pero luego de nuevo con el historial completo de la conversación. ¡Es como si la IA realmente estuviera siguiendo nuestro chat!
+Bastante ingenioso, ¿verdad? Lo que ocurre es que llamamos al LLM dos veces: primero solo con nuestros dos mensajes iniciales y luego otra vez con todo el historial de la conversación. ¡Es como si la IA realmente siguiera el hilo de nuestro chat!
 
-Al ejecutar este código obtendrás una segunda respuesta que suena algo así:
+Al ejecutar este código, obtendrás una segunda respuesta parecida a esta:
 
 ```text
 Welcome aboard, Chris! It's always a pleasure to meet those who share a passion for exploration and discovery. While I cannot formally offer you a position on the Enterprise right now, I encourage you to pursue your aspirations. We are always in need of talented individuals with diverse skills and backgrounds. 
@@ -335,83 +380,84 @@ sequenceDiagram
     participant LangChain
     participant AI
     
-    User->>App: "Cuéntame sobre ti"
+    User->>App: "Tell me about you"
     App->>LangChain: [SystemMessage, HumanMessage]
-    LangChain->>AI: Conversación formateada
-    AI->>LangChain: Respuesta del Capitán Picard
-    LangChain->>App: Objeto AIMessage
-    App->>User: Mostrar respuesta
+    LangChain->>AI: Formatted conversation
+    AI->>LangChain: Captain Picard response
+    LangChain->>App: AIMessage object
+    App->>User: Display response
     
-    Note over App: Añadir AIMessage a la conversación
+    Note over App: Add AIMessage to conversation
     
-    User->>App: "¿Puedo unirme a tu tripulación?"
+    User->>App: "Can I join your crew?"
     App->>LangChain: [SystemMessage, HumanMessage, AIMessage, HumanMessage]
-    LangChain->>AI: Contexto completo de la conversación
-    AI->>LangChain: Respuesta contextual
-    LangChain->>App: Nuevo AIMessage
-    App->>User: Mostrar respuesta contextual
+    LangChain->>AI: Full conversation context
+    AI->>LangChain: Contextual response
+    LangChain->>App: New AIMessage
+    App->>User: Display contextual response
 ```
-Tomaré eso como un tal vez ;)
+
+Supongo que lo tomaré como un quizá ;)
 
 ## Respuestas en streaming
 
-¿Has notado que ChatGPT parece "escribir" sus respuestas en tiempo real? Eso es streaming en acción. Como ver a un calígrafo experimentado trabajar —viendo los caracteres aparecer trazo a trazo en vez de materializarse instantáneamente— el streaming hace que la interacción se sienta más natural y ofrece retroalimentación inmediata.
+¿Te has fijado en que ChatGPT parece «escribir» sus respuestas en tiempo real? Eso es el streaming en acción. Como ver trabajar a un calígrafo experto: los caracteres aparecen trazo a trazo en lugar de materializarse al instante. El streaming hace que la interacción parezca más natural y ofrece comentarios inmediatos.
 
-### Implementando streaming con LangChain
+### Implementar streaming con LangChain
 
 ```python
 from langchain_openai import ChatOpenAI
 import os
 
 llm = ChatOpenAI(
-    api_key=os.environ["GITHUB_TOKEN"],
-    base_url="https://models.github.ai/inference",
-    model="openai/gpt-4o-mini",
+    api_key=os.environ["LLM_API_KEY"],
+    base_url=os.environ["LLM_BASE_URL"],
+    model=os.environ["LLM_MODEL"],
     streaming=True
 )
 
-# Transmitir la respuesta
+# Stream the response
 for chunk in llm.stream("Write a short story about a robot learning to code"):
     print(chunk.content, end="", flush=True)
 ```
 
 **Por qué el streaming es genial:**
-- **Muestra** el contenido mientras se crea —¡nada de esperas incómodas!
-- **Hace** que los usuarios sientan que algo está ocurriendo realmente
-- **Da** la sensación de mayor velocidad, aunque técnicamente no lo sea
-- **Permite** que los usuarios empiecen a leer mientras la IA aún está "pensando"
+- **Muestra** el contenido mientras se crea: ¡se acabaron las esperas incómodas!
+- **Hace** que los usuarios sientan que realmente está pasando algo
+- **Parece** más rápido, aunque técnicamente no lo sea
+- **Permite** que los usuarios empiecen a leer mientras la IA todavía está «pensando»
 
-> 💡 **Consejo de experiencia de usuario**: El streaming brilla especialmente con respuestas largas como explicaciones de código, escritura creativa o tutoriales detallados. ¡Tus usuarios amarán ver el progreso en lugar de mirar una pantalla en blanco!
+> 💡 **Consejo sobre la experiencia de usuario**: El streaming destaca cuando trabajas con respuestas más largas, como explicaciones de código, escritura creativa o tutoriales detallados. ¡A tus usuarios les encantará ver el progreso en lugar de quedarse mirando una pantalla en blanco!
 
-### 🎯 Reflexión pedagógica: Beneficios de la abstracción del marco
+### 🎯 Pausa pedagógica: ventajas de la abstracción de marcos
 
-**Pausa y reflexiona**: Acabas de experimentar el poder de las abstracciones en marcos de IA. Compara lo aprendido con las llamadas directas a APIs de lecciones previas.
+**Detente y reflexiona**: Acabas de experimentar el poder de las abstracciones de los marcos de IA. Compara lo que has aprendido con las llamadas directas a la API de lecciones anteriores.
 
-**Autodiagnóstico rápido**:
+**Autoevaluación rápida**:
 - ¿Puedes explicar cómo LangChain simplifica la gestión de conversaciones en comparación con el seguimiento manual de mensajes?
 - ¿Cuál es la diferencia entre los métodos `invoke()` y `stream()`, y cuándo usarías cada uno?
-- ¿Cómo mejora el sistema de tipos de mensajes del marco la organización del código?
+- ¿Cómo mejora la organización del código el sistema de tipos de mensajes del marco?
 
-**Conexión con el mundo real**: Los patrones de abstracción que aprendiste (tipos de mensajes, interfaces de streaming, memoria de conversaciones) se usan en todas las grandes aplicaciones de IA, desde la interfaz de ChatGPT hasta la asistencia de código de GitHub Copilot. Estás dominando los mismos patrones arquitectónicos que usan los equipos profesionales de desarrollo de IA.
+**Conexión con el mundo real**: Los patrones de abstracción que has aprendido (tipos de mensajes, interfaces de streaming y memoria de conversaciones) se usan en todas las aplicaciones importantes de IA, desde la interfaz de ChatGPT hasta la asistencia de programación de GitHub Copilot. Estás dominando los mismos patrones arquitectónicos que usan los equipos profesionales de desarrollo de IA.
 
-**Pregunta de desafío**: ¿Cómo diseñarías una abstracción de marco para manejar distintos proveedores de modelos IA (OpenAI, Anthropic, Google) con una sola interfaz? Considera beneficios y compensaciones.
+**Pregunta desafío**: ¿Cómo diseñarías una abstracción de marco para gestionar distintos proveedores de modelos de IA (OpenAI, Anthropic, Google) con una sola interfaz? Considera las ventajas y desventajas.
 
-## Plantillas de prompt
+## Plantillas de prompts
 
-Las plantillas de prompt funcionan como las estructuras retóricas usadas en la oratoria clásica —piensa en cómo Cicerón adaptaba sus patrones de discurso para distintas audiencias manteniendo el mismo marco persuasivo. Te permiten crear prompts reutilizables donde puedes cambiar piezas de información sin reescribir todo desde cero. Una vez configurada la plantilla, solo llenas las variables con los valores que necesites.
+Las plantillas de prompts funcionan como las estructuras retóricas que se usaban en la oratoria clásica: piensa en cómo Cicerón adaptaría sus discursos a distintos públicos y mantendría el mismo esquema persuasivo. Te permiten crear prompts reutilizables en los que puedes intercambiar distintas piezas de información sin reescribirlo todo desde cero. Una vez que configuras la plantilla, solo tienes que rellenar las variables con los valores que necesites.
 
-### Creando prompts reutilizables
+### Crear prompts reutilizables
 
 ```python
 from langchain_core.prompts import ChatPromptTemplate
 
-# Define una plantilla para explicaciones de código
+# Define a template for code explanations
 template = ChatPromptTemplate.from_messages([
     ("system", "You are an expert programming instructor. Explain concepts clearly with examples."),
     ("human", "Explain {concept} in {language} with a practical example for {skill_level} developers")
 ])
 
-# Usa la plantilla con diferentes valores
+# Use the template with different values
 questions = [
     {"concept": "functions", "language": "JavaScript", "skill_level": "beginner"},
     {"concept": "classes", "language": "Python", "skill_level": "intermediate"},
@@ -424,17 +470,17 @@ for question in questions:
     print(f"Topic: {question['concept']}\n{response.content}\n---\n")
 ```
 
-**Por qué te encantarán las plantillas:**
-- **Mantienen** tu prompt consistente en toda tu app
-- **Nada más** de concatenaciones complicadas — solo variables limpias y simples
-- **Tu IA** se comporta de manera predecible porque la estructura se mantiene igual
-- **Actualizar** es muy fácil — cambias la plantilla una vez y queda fija en todos lados
+**Por qué te encantará usar plantillas:**
+- **Mantienen** la coherencia de tus prompts en toda la aplicación
+- **Se acabó** concatenar cadenas de forma desordenada: solo variables limpias y sencillas
+- **Tu IA** se comporta de forma predecible porque la estructura no cambia
+- **Las actualizaciones** son muy sencillas: cambia la plantilla una vez y se actualizará en todas partes
 
 ## Salida estructurada
 
-¿Alguna vez te frustraste intentando parsear respuestas de IA que vienen como texto sin estructura? La salida estructurada es como enseñar a tu IA a seguir el enfoque sistemático que Linneo usó para la clasificación biológica —organizado, predecible y fácil de manejar. Puedes pedir JSON, estructuras de datos específicas o cualquier formato que necesites.
+¿Alguna vez te has frustrado al intentar analizar respuestas de IA que llegan como texto sin estructura? El formato estructurado es como enseñar a tu IA a seguir el enfoque sistemático que usó Linneo para la clasificación biológica: organizado, predecible y fácil de manejar. Puedes solicitar JSON, estructuras de datos específicas o cualquier formato que necesites.
 
-### Definiendo esquemas de salida
+### Definición de esquemas de salida
 
 ```python
 from langchain_core.prompts import ChatPromptTemplate
@@ -447,19 +493,19 @@ class CodeReview(BaseModel):
     improvements: list[str] = Field(description="List of suggested improvements")
     overall_feedback: str = Field(description="Summary feedback")
 
-# Configurar el analizador
+# Set up the parser
 parser = JsonOutputParser(pydantic_object=CodeReview)
 
-# Crear indicación con instrucciones de formato
+# Create prompt with format instructions
 prompt = ChatPromptTemplate.from_messages([
     ("system", "You are a code reviewer. {format_instructions}"),
     ("human", "Review this code: {code}")
 ])
 
-# Formatear la indicación con instrucciones
+# Format the prompt with instructions
 chain = prompt | llm | parser
 
-# Obtener respuesta estructurada
+# Get structured response
 code_sample = """
 def calculate_average(numbers):
     return sum(numbers) / len(numbers)
@@ -474,19 +520,19 @@ print(f"Score: {result['score']}")
 print(f"Strengths: {', '.join(result['strengths'])}")
 ```
 
-**Por qué la salida estructurada es revolucionaria:**
-- **Nunca más** adivinarás el formato que recibirás — es consistente siempre
-- **Se conecta** directamente a tus bases de datos y APIs sin trabajo adicional
-- **Detecta** respuestas extrañas antes de que rompan tu app
-- **Limpia** tu código porque sabes exactamente con qué estás trabajando
+**Por qué el formato estructurado cambia las reglas del juego:**
+- **Se acabó** adivinar qué formato obtendrás: siempre es coherente
+- **Se conecta** directamente con tus bases de datos y API sin trabajo adicional
+- **Detecta** respuestas extrañas de la IA antes de que interrumpan tu aplicación
+- **Hace** que tu código sea más limpio porque sabes exactamente con qué estás trabajando
 
-## Llamadas a herramientas
+## Uso de herramientas
 
-Ahora llegamos a una de las características más poderosas: las herramientas. Así le das a tu IA capacidades prácticas más allá de la conversación. Como los gremios medievales desarrollaban herramientas especializadas para oficios específicos, puedes equipar a tu IA con instrumentos enfocados. Describes qué herramientas están disponibles y cuando alguien solicita algo que coincide, tu IA puede actuar.
+Ahora llegamos a una de las funciones más potentes: las herramientas. Así es como le das a tu IA capacidades prácticas que van más allá de la conversación. Al igual que los gremios medievales desarrollaron herramientas especializadas para oficios específicos, puedes equipar a tu IA con instrumentos enfocados. Describes qué herramientas están disponibles y, cuando alguien solicita algo que coincide con ellas, tu IA puede actuar.
 
-### Usando Python
+### Uso de Python
 
-Vamos a añadir algunas herramientas así:
+Añadamos algunas herramientas de esta manera:
 
 ```python
 from typing_extensions import Annotated, TypedDict
@@ -494,7 +540,7 @@ from typing_extensions import Annotated, TypedDict
 class add(TypedDict):
     """Add two integers."""
 
-    # Las anotaciones deben tener el tipo y pueden incluir opcionalmente un valor predeterminado y una descripción (en ese orden).
+    # Annotations must have the type and can optionally include a default value and description (in that order).
     a: Annotated[int, ..., "First integer"]
     b: Annotated[int, ..., "Second integer"]
 
@@ -505,21 +551,21 @@ functions = {
 }
 ```
 
-¿Qué está pasando aquí? Estamos creando un plano para una herramienta llamada `add`. Al heredar de `TypedDict` y usar esos tipos `Annotated` para `a` y `b`, le damos al LLM una idea clara de lo que hace esta herramienta y qué necesita. El diccionario `functions` es como nuestra caja de herramientas: le dice a nuestro código exactamente qué hacer cuando la IA decide usar una herramienta específica.
+¿Qué está pasando aquí? Estamos creando un plano para una herramienta llamada `add`. Al heredar de `TypedDict` y usar esos elegantes tipos `Annotated` para `a` y `b`, le damos al LLM una idea clara de lo que hace esta herramienta y lo que necesita. El diccionario `functions` es como nuestra caja de herramientas: le indica exactamente a nuestro código qué hacer cuando la IA decide usar una herramienta específica.
 
-Veamos cómo llamamos al LLM con esta herramienta a continuación:
+Veamos ahora cómo llamamos al LLM con esta herramienta:
 
 ```python
 llm = ChatOpenAI(
-    api_key=os.environ["GITHUB_TOKEN"],
-    base_url="https://models.github.ai/inference",
-    model="openai/gpt-4o-mini",
+    api_key=os.environ["LLM_API_KEY"],
+    base_url=os.environ["LLM_BASE_URL"],
+    model=os.environ["LLM_MODEL"],
 )
 
 llm_with_tools = llm.bind_tools(tools)
 ```
 
-Aquí llamamos a `bind_tools` con nuestro arreglo `tools` y así el LLM `llm_with_tools` ahora tiene conocimiento de esta herramienta.
+Aquí llamamos a `bind_tools` con nuestro arreglo `tools` y, de este modo, el LLM `llm_with_tools` ahora tiene conocimiento de esta herramienta.
 
 Para usar este nuevo LLM, podemos escribir el siguiente código:
 
@@ -533,7 +579,7 @@ if(res.tool_calls):
 print("CONTENT: ",res.content)
 ```
 
-Ahora que llamamos a `invoke` en este nuevo llm, que tiene herramientas, quizá la propiedad `tool_calls` esté poblada. Si es así, cualquier herramienta identificada tiene una propiedad `name` y `args` que indica qué herramienta se debe llamar y con qué argumentos. El código completo es así:
+Ahora que llamamos a `invoke` en este nuevo LLM, que tiene herramientas, quizá tengamos la propiedad `tool_calls` rellenada. Si es así, cualquier herramienta identificada tiene las propiedades `name` y `args`, que identifican qué herramienta debe llamarse y con qué argumentos. El código completo es el siguiente:
 
 ```python
 from langchain_core.messages import HumanMessage, SystemMessage
@@ -544,7 +590,7 @@ from typing_extensions import Annotated, TypedDict
 class add(TypedDict):
     """Add two integers."""
 
-    # Las anotaciones deben tener el tipo y opcionalmente pueden incluir un valor predeterminado y una descripción (en ese orden).
+    # Annotations must have the type and can optionally include a default value and description (in that order).
     a: Annotated[int, ..., "First integer"]
     b: Annotated[int, ..., "Second integer"]
 
@@ -555,9 +601,9 @@ functions = {
 }
 
 llm = ChatOpenAI(
-    api_key=os.environ["GITHUB_TOKEN"],
-    base_url="https://models.github.ai/inference",
-    model="openai/gpt-4o-mini",
+    api_key=os.environ["LLM_API_KEY"],
+    base_url=os.environ["LLM_BASE_URL"],
+    model=os.environ["LLM_MODEL"],
 )
 
 llm_with_tools = llm.bind_tools(tools)
@@ -571,27 +617,28 @@ if(res.tool_calls):
 print("CONTENT: ",res.content)
 ```
 
-Al ejecutar este código, deberías ver una salida similar a:
+Al ejecutar este código, deberías ver un resultado similar a:
 
 ```text
 TOOL CALL:  15
 CONTENT: 
 ```
 
-La IA examinó "¿Qué es 3 + 12?" y reconoció esta tarea para la herramienta `add`. Como un bibliotecario experto que sabe qué referencia consultar según el tipo de pregunta, hizo esta determinación a partir del nombre, descripción y especificaciones de campo de la herramienta. El resultado de 15 proviene de nuestro diccionario `functions` ejecutando la herramienta:
+La IA examinó «What is 3 + 12» y reconoció que era una tarea para la herramienta `add`. Del mismo modo que un bibliotecario experto sabe qué obra de consulta utilizar según el tipo de pregunta, determinó esto a partir del nombre, la descripción y las especificaciones de los campos de la herramienta. El resultado, 15, proviene de la ejecución de la herramienta mediante nuestro diccionario `functions`:
 
 ```python
 print("TOOL CALL: ", functions[tool["name"]](../../../10-ai-framework-project/**tool["args"]))
 ```
 
 ### Una herramienta más interesante que llama a una API web
-Agregar números demuestra el concepto, pero las herramientas reales típicamente realizan operaciones más complejas, como llamar a APIs web. Ampliemos nuestro ejemplo para que la IA obtenga contenido de internet, similar a cómo los operadores de telégrafo conectaban ubicaciones distantes:
+
+Sumar números demuestra el concepto, pero las herramientas reales suelen realizar operaciones más complejas, como llamar a API web. Ampliemos nuestro ejemplo para que la IA obtenga contenido de Internet, de manera similar a como los operadores de telégrafo conectaban lugares distantes:
 
 ```python
 class joke(TypedDict):
     """Tell a joke."""
 
-    # Las anotaciones deben tener el tipo y opcionalmente pueden incluir un valor predeterminado y una descripción (en ese orden).
+    # Annotations must have the type and can optionally include a default value and description (in that order).
     category: Annotated[str, ..., "The joke category"]
 
 def get_joke(category: str) -> str:
@@ -607,10 +654,10 @@ functions = {
 
 query = "Tell me a joke about animals"
 
-# el resto del código es el mismo
+# the rest of the code is the same
 ```
 
-Ahora, si ejecutas este código, obtendrás una respuesta que dice algo como:
+Ahora, si ejecutas este código, obtendrás una respuesta parecida a:
 
 ```text
 TOOL CALL:  Chuck Norris once rode a nine foot grizzly bear through an automatic car wash, instead of taking a shower.
@@ -619,31 +666,32 @@ CONTENT:
 
 ```mermaid
 flowchart TD
-    A[Consulta del Usuario: "Cuéntame un chiste sobre animales"] --> B[Análisis LangChain]
-    B --> C{¿Herramienta disponible?}
-    C -->|Sí| D[Seleccionar herramienta de chistes]
-    C -->|No| E[Generar respuesta directa]
+    A[User Query: "Tell me a joke about animals"] --> B[LangChain Analysis]
+    B --> C{Tool Available?}
+    C -->|Yes| D[Select joke tool]
+    C -->|No| E[Generate direct response]
     
-    D --> F[Extraer Parámetros]
-    F --> G[Llamar a chiste(categoría="animales")]
-    G --> H[Solicitud API a chucknorris.io]
-    H --> I[Devolver contenido del chiste]
-    I --> J[Mostrar al usuario]
+    D --> F[Extract Parameters]
+    F --> G[Call joke(category="animals")]
+    G --> H[API Request to chucknorris.io]
+    H --> I[Return joke content]
+    I --> J[Display to user]
     
-    E --> K[Respuesta generada por IA]
+    E --> K[AI-generated response]
     K --> J
     
-    subgraph "Capa de Definición de Herramienta"
-        L[Esquema TypedDict]
-        M[Implementación de Función]
-        N[Validación de Parámetros]
+    subgraph "Tool Definition Layer"
+        L[TypedDict Schema]
+        M[Function Implementation]
+        N[Parameter Validation]
     end
     
     D --> L
     F --> N
     G --> M
 ```
-Aquí está el código en su totalidad:
+
+Este es el código completo:
 
 ```python
 from langchain_openai import ChatOpenAI
@@ -654,14 +702,14 @@ from typing_extensions import Annotated, TypedDict
 class add(TypedDict):
     """Add two integers."""
 
-    # Las anotaciones deben tener el tipo y opcionalmente pueden incluir un valor predeterminado y una descripción (en ese orden).
+    # Annotations must have the type and can optionally include a default value and description (in that order).
     a: Annotated[int, ..., "First integer"]
     b: Annotated[int, ..., "Second integer"]
 
 class joke(TypedDict):
     """Tell a joke."""
 
-    # Las anotaciones deben tener el tipo y opcionalmente pueden incluir un valor predeterminado y una descripción (en ese orden).
+    # Annotations must have the type and can optionally include a default value and description (in that order).
     category: Annotated[str, ..., "The joke category"]
 
 tools = [add, joke]
@@ -678,9 +726,9 @@ functions = {
 }
 
 llm = ChatOpenAI(
-    api_key=os.environ["GITHUB_TOKEN"],
-    base_url="https://models.github.ai/inference",
-    model="openai/gpt-4o-mini",
+    api_key=os.environ["LLM_API_KEY"],
+    base_url=os.environ["LLM_BASE_URL"],
+    model=os.environ["LLM_MODEL"],
 )
 
 llm_with_tools = llm.bind_tools(tools)
@@ -690,16 +738,16 @@ query = "Tell me a joke about animals"
 res = llm_with_tools.invoke(query)
 if(res.tool_calls):
     for tool in res.tool_calls:
-        # print("LLAMADA A HERRAMIENTA: ", tool)
+        # print("TOOL CALL: ", tool)
         print("TOOL CALL: ", functions[tool["name"]](../../../10-ai-framework-project/**tool["args"]))
 print("CONTENT: ",res.content)
 ```
 
-## Embeddings y procesamiento de documentos
+## Incorporaciones vectoriales y procesamiento de documentos
 
-Los embeddings representan una de las soluciones más elegantes en la IA moderna. Imagina si pudieras tomar cualquier fragmento de texto y convertirlo en coordenadas numéricas que capturen su significado. Eso es exactamente lo que hacen los embeddings: transforman texto en puntos en un espacio multidimensional donde los conceptos similares se agrupan. Es como tener un sistema de coordenadas para ideas, recordando cómo Mendeléyev organizó la tabla periódica según propiedades atómicas.
+Las incorporaciones vectoriales representan una de las soluciones más elegantes de la IA moderna. Imagina que pudieras tomar cualquier fragmento de texto y convertirlo en coordenadas numéricas que capturen su significado. Eso es exactamente lo que hacen las incorporaciones vectoriales: transforman el texto en puntos de un espacio multidimensional donde los conceptos similares se agrupan. Es como tener un sistema de coordenadas para las ideas, que recuerda a cómo Mendeleev organizó la tabla periódica según las propiedades atómicas.
 
-### Creación y uso de embeddings
+### Creación y uso de incorporaciones vectoriales
 
 ```python
 from langchain_openai import OpenAIEmbeddings
@@ -707,24 +755,24 @@ from langchain_community.vectorstores import FAISS
 from langchain_community.document_loaders import TextLoader
 from langchain.text_splitter import CharacterTextSplitter
 
-# Inicializar incrustaciones
+# Initialize embeddings
 embeddings = OpenAIEmbeddings(
-    api_key=os.environ["GITHUB_TOKEN"],
-    base_url="https://models.github.ai/inference",
-    model="text-embedding-3-small"
+    api_key=os.environ["LLM_API_KEY"],
+    base_url=os.environ["LLM_BASE_URL"],
+    model="text-embedding-3-small"  # the name of an embedding model your provider serves
 )
 
-# Cargar y dividir documentos
+# Load and split documents
 loader = TextLoader("documentation.txt")
 documents = loader.load()
 
 text_splitter = CharacterTextSplitter(chunk_size=1000, chunk_overlap=0)
 texts = text_splitter.split_documents(documents)
 
-# Crear almacén vectorial
+# Create vector store
 vectorstore = FAISS.from_documents(texts, embeddings)
 
-# Realizar búsqueda de similitud
+# Perform similarity search
 query = "How do I handle user authentication?"
 similar_docs = vectorstore.similarity_search(query, k=3)
 
@@ -742,41 +790,41 @@ from langchain_community.document_loaders import (
     WebBaseLoader
 )
 
-# Cargar diferentes tipos de documentos
+# Load different document types
 pdf_loader = PyPDFLoader("manual.pdf")
 csv_loader = CSVLoader("data.csv")
 json_loader = JSONLoader("config.json")
 web_loader = WebBaseLoader("https://example.com/docs")
 
-# Procesar todos los documentos
+# Process all documents
 all_documents = []
 for loader in [pdf_loader, csv_loader, json_loader, web_loader]:
     docs = loader.load()
     all_documents.extend(docs)
 ```
 
-**Lo que puedes hacer con los embeddings:**
-- **Construir** búsquedas que realmente entiendan lo que quieres decir, no solo coincidan por palabras clave
-- **Crear** IA que pueda responder preguntas sobre tus documentos
-- **Hacer** sistemas de recomendación que sugieran contenido verdaderamente relevante
-- **Organizar y categorizar** automáticamente tu contenido
+**Lo que puedes hacer con las incorporaciones vectoriales:**
+- **Crear** búsquedas que realmente entiendan lo que quieres decir, en lugar de limitarse a comparar palabras clave
+- **Crear** una IA que pueda responder preguntas sobre tus documentos
+- **Crear** sistemas de recomendación que sugieran contenido realmente relevante
+- **Organizar** y categorizar tu contenido automáticamente
 
 ```mermaid
 flowchart LR
-    A[Documentos] --> B[Divisor de Texto]
-    B --> C[Crear Embeddings]
-    C --> D[Almacén Vectorial]
+    A[Documents] --> B[Text Splitter]
+    B --> C[Create Embeddings]
+    C --> D[Vector Store]
     
-    E[Consulta del Usuario] --> F[Embedding de Consulta]
-    F --> G[Búsqueda por Similitud]
+    E[User Query] --> F[Query Embedding]
+    F --> G[Similarity Search]
     G --> D
-    D --> H[Documentos Relevantes]
-    H --> I[Respuesta de IA]
+    D --> H[Relevant Documents]
+    H --> I[AI Response]
     
-    subgraph "Espacio Vectorial"
-        J[Documento A: [0.1, 0.8, 0.3...]]
-        K[Documento B: [0.2, 0.7, 0.4...]]
-        L[Consulta: [0.15, 0.75, 0.35...]]
+    subgraph "Vector Space"
+        J[Document A: [0.1, 0.8, 0.3...]]
+        K[Document B: [0.2, 0.7, 0.4...]]
+        L[Query: [0.15, 0.75, 0.35...]]
     end
     
     C --> J
@@ -785,9 +833,10 @@ flowchart LR
     G --> J
     G --> K
 ```
-## Construyendo una aplicación de IA completa
 
-Ahora integraremos todo lo que has aprendido en una aplicación integral: un asistente de codificación que puede responder preguntas, usar herramientas y mantener la memoria de la conversación. Así como la imprenta combinó tecnologías existentes (tipografía móvil, tinta, papel y presión) en algo transformador, combinaremos nuestros componentes de IA en algo práctico y útil.
+## Creación de una aplicación de IA completa
+
+Ahora integraremos todo lo que has aprendido en una aplicación integral: un asistente de programación que puede responder preguntas, usar herramientas y mantener la memoria de la conversación. Al igual que la imprenta combinó tecnologías existentes (tipos móviles, tinta, papel y presión) en algo transformador, combinaremos nuestros componentes de IA para crear algo práctico y útil.
 
 ### Ejemplo de aplicación completa
 
@@ -803,9 +852,9 @@ import requests
 class CodingAssistant:
     def __init__(self):
         self.llm = ChatOpenAI(
-            api_key=os.environ["GITHUB_TOKEN"],
-            base_url="https://models.github.ai/inference",
-            model="openai/gpt-4o-mini"
+            api_key=os.environ["LLM_API_KEY"],
+            base_url=os.environ["LLM_BASE_URL"],
+            model=os.environ["LLM_MODEL"]
         )
         
         self.conversation_history = [
@@ -814,7 +863,7 @@ class CodingAssistant:
             Use tools when needed and maintain a helpful, encouraging tone.""")
         ]
         
-        # Definir herramientas
+        # Define tools
         self.setup_tools()
     
     def setup_tools(self):
@@ -831,20 +880,20 @@ class CodingAssistant:
         self.llm_with_tools = self.llm.bind_tools(self.tools)
     
     def chat(self, user_input: str):
-        # Agregar mensaje del usuario a la conversación
+        # Add user message to conversation
         self.conversation_history.append(HumanMessage(content=user_input))
         
-        # Obtener respuesta de la IA
+        # Get AI response
         response = self.llm_with_tools.invoke(self.conversation_history)
         
-        # Manejar llamadas a herramientas si las hay
+        # Handle tool calls if any
         if response.tool_calls:
             for tool_call in response.tool_calls:
                 tool_result = self.execute_tool(tool_call)
                 print(f"🔧 Tool used: {tool_call['name']}")
                 print(f"📊 Result: {tool_result}")
         
-        # Agregar respuesta de la IA a la conversación
+        # Add AI response to conversation
         self.conversation_history.append(response)
         
         return response.content
@@ -860,7 +909,7 @@ class CodingAssistant:
         
         return "Tool execution completed"
 
-# Ejemplo de uso
+# Usage example
 assistant = CodingAssistant()
 
 print("🤖 Coding Assistant Ready! Type 'quit' to exit.\n")
@@ -878,260 +927,265 @@ while True:
 
 ```mermaid
 graph TD
-    A[Entrada del usuario] --> B[Asistente de codificación]
-    B --> C[Memoria de conversación]
-    B --> D[Detección de herramientas]
-    B --> E[Procesamiento LLM]
+    A[User Input] --> B[Coding Assistant]
+    B --> C[Conversation Memory]
+    B --> D[Tool Detection]
+    B --> E[LLM Processing]
     
-    D --> F[Herramienta de búsqueda web]
-    D --> G[Herramienta de formateador de código]
+    D --> F[Web Search Tool]
+    D --> G[Code Formatter Tool]
     
-    E --> H[Generación de respuesta]
+    E --> H[Response Generation]
     F --> H
     G --> H
     
-    H --> I[Interfaz de usuario]
+    H --> I[User Interface]
     H --> C
 ```
-**Características clave que hemos implementado:**
-- **Recuerda** toda tu conversación para continuidad de contexto
-- **Realiza acciones** mediante llamadas a herramientas, no solo conversación
+
+**Funciones clave que hemos implementado:**
+- **Recuerda** toda tu conversación para mantener la continuidad del contexto
+- **Realiza acciones** mediante el uso de herramientas, no solo conversa
 - **Sigue** patrones de interacción predecibles
-- **Gestiona** el manejo de errores y flujos de trabajo complejos automáticamente
+- **Gestiona** automáticamente el manejo de errores y los flujos de trabajo complejos
 
-### 🎯 Revisión pedagógica: Arquitectura de IA para producción
+### 🎯 Revisión pedagógica: arquitectura de IA para producción
 
-**Comprensión de la arquitectura**: Has construido una aplicación de IA completa que combina gestión de la conversación, llamadas a herramientas y flujos de trabajo estructurados. Esto representa un desarrollo de aplicaciones de IA a nivel de producción.
+**Comprensión de la arquitectura**: Has creado una aplicación de IA completa que combina la gestión de conversaciones, el uso de herramientas y los flujos de trabajo estructurados. Esto representa un desarrollo de aplicaciones de IA de nivel de producción.
 
 **Conceptos clave dominados**:
-- **Arquitectura basada en clases**: estructura organizativa y mantenible para aplicaciones de IA
-- **Integración de herramientas**: funcionalidad personalizada más allá de la conversación
-- **Gestión de memoria**: contexto persistente de la conversación
-- **Manejo de errores**: comportamiento robusto de la aplicación
+- **Arquitectura basada en clases**: Estructura de aplicaciones de IA organizada y fácil de mantener
+- **Integración de herramientas**: Funcionalidad personalizada que va más allá de la conversación
+- **Gestión de memoria**: Contexto persistente de la conversación
+- **Manejo de errores**: Comportamiento robusto de la aplicación
 
-**Conexión con la industria**: Los patrones arquitectónicos que has implementado (clases de conversación, sistemas de herramientas, gestión de memoria) son los mismos patrones usados en aplicaciones empresariales de IA como el asistente de IA de Slack, GitHub Copilot y Microsoft Copilot. Estás construyendo con un pensamiento arquitectónico de nivel profesional.
+**Conexión con la industria**: Los patrones de arquitectura que has implementado (clases de conversación, sistemas de herramientas y gestión de memoria) son los mismos que se usan en aplicaciones de IA empresariales como el asistente de IA de Slack, GitHub Copilot y Microsoft Copilot. Estás desarrollando con un enfoque arquitectónico de nivel profesional.
 
-**Pregunta de reflexión**: ¿Cómo extenderías esta aplicación para manejar múltiples usuarios, almacenamiento persistente o integración con bases de datos externas? Considera desafíos de escalabilidad y gestión de estado.
+**Pregunta de reflexión**: ¿Cómo ampliarías esta aplicación para gestionar varios usuarios, almacenamiento persistente o integración con bases de datos externas? Ten en cuenta los desafíos de escalabilidad y gestión del estado.
 
-## Tarea: Construye tu propio asistente de estudio potenciado por IA
+## Tarea: crea tu propio asistente de estudio con IA
 
-**Objetivo**: Crear una aplicación de IA que ayude a estudiantes a aprender conceptos de programación proporcionando explicaciones, ejemplos de código y cuestionarios interactivos.
+**Objetivo**: Crea una aplicación de IA que ayude a los estudiantes a aprender conceptos de programación mediante explicaciones, ejemplos de código y cuestionarios interactivos.
 
 ### Requisitos
 
-**Características principales (Obligatorias):**
-1. **Interfaz conversacional**: Implementar un sistema de chat que mantenga el contexto a través de múltiples preguntas
-2. **Herramientas educativas**: Crear al menos dos herramientas que ayuden con el aprendizaje:
-   - Herramienta de explicación de código
-   - Generador de cuestionarios de conceptos
-3. **Aprendizaje personalizado**: Usar mensajes del sistema para adaptar respuestas a diferentes niveles de habilidad
-4. **Formato de respuesta**: Implementar salida estructurada para preguntas de cuestionarios
+**Funciones principales (obligatorias):**
+1. **Interfaz conversacional**: Implementa un sistema de chat que mantenga el contexto entre varias preguntas
+2. **Herramientas educativas**: Crea al menos dos herramientas que ayuden a aprender:
+   - Herramienta para explicar código
+   - Generador de cuestionarios sobre conceptos
+3. **Aprendizaje personalizado**: Usa mensajes del sistema para adaptar las respuestas a distintos niveles de habilidad
+4. **Formato de las respuestas**: Implementa una salida estructurada para las preguntas del cuestionario
 
-### Pasos para la implementación
+### Pasos de implementación
 
 **Paso 1: Configura tu entorno**
 ```bash
 pip install langchain langchain-openai
 ```
 
-**Paso 2: Funcionalidad básica de chat**
-- Crear una clase `StudyAssistant`
-- Implementar memoria de conversación
-- Añadir configuración de personalidad para soporte educativo
+Luego configura `LLM_BASE_URL`, `LLM_API_KEY` y `LLM_MODEL` tal como se describe en [Conexión a un modelo de IA](#connecting-to-an-ai-model).
 
-**Paso 3: Añadir herramientas educativas**
-- **Explicador de código**: Desglosa código en partes comprensibles
+**Paso 2: Funcionalidad básica del chat**
+- Crea una clase `StudyAssistant`
+- Implementa la memoria de conversación
+- Añade una configuración de personalidad para ofrecer apoyo educativo
+
+**Paso 3: Añade herramientas educativas**
+- **Explicador de código**: Desglosa el código en partes comprensibles
 - **Generador de cuestionarios**: Crea preguntas sobre conceptos de programación
-- **Rastreador de progreso**: Lleva control de los temas cubiertos
+- **Seguimiento del progreso**: Lleva un registro de los temas cubiertos
 
-**Paso 4: Características mejoradas (Opcional)**
-- Implementar respuestas en streaming para mejor experiencia de usuario
-- Añadir carga de documentos para incorporar materiales del curso
-- Crear embeddings para recuperación de contenido basada en similitud
+**Paso 4: Funciones mejoradas (opcionales)**
+- Implementa respuestas en streaming para mejorar la experiencia del usuario
+- Añade la carga de documentos para incorporar materiales del curso
+- Crea incorporaciones vectoriales para recuperar contenido según la similitud
 
 ### Criterios de evaluación
 
-| Característica | Excelente (4) | Bueno (3) | Satisfactorio (2) | Necesita Mejorar (1) |
-|----------------|---------------|-----------|-------------------|----------------------|
-| **Flujo de conversación** | Respuestas naturales y conscientes del contexto | Buena retención de contexto | Conversación básica | Sin memoria entre intercambios |
-| **Integración de herramientas** | Varias herramientas útiles funcionando sin problemas | 2+ herramientas implementadas correctamente | 1-2 herramientas básicas | Herramientas no funcionales |
-| **Calidad del código** | Código limpio, bien documentado, manejo de errores | Buena estructura, algo de documentación | Funcionalidad básica | Mala estructura, sin manejo de errores |
-| **Valor educativo** | Realmente útil para el aprendizaje, adaptativo | Buen soporte para aprendizaje | Explicaciones básicas | Beneficio educativo limitado |
+| Función | Excelente (4) | Bueno (3) | Satisfactorio (2) | Necesita mejorar (1) |
+|---------|---------------|----------|------------------|----------------|
+| **Flujo de conversación** | Respuestas naturales y sensibles al contexto | Buena retención del contexto | Conversación básica | Sin memoria entre intercambios |
+| **Integración de herramientas** | Varias herramientas útiles que funcionan a la perfección | 2 o más herramientas implementadas correctamente | 1 o 2 herramientas básicas | Las herramientas no funcionan |
+| **Calidad del código** | Limpio, bien documentado y con manejo de errores | Buena estructura y algo de documentación | La funcionalidad básica funciona | Estructura deficiente, sin manejo de errores |
+| **Valor educativo** | Realmente útil para aprender y adaptable | Buen apoyo al aprendizaje | Explicaciones básicas | Beneficio educativo limitado |
 
 ### Estructura de código de ejemplo
 
 ```python
 class StudyAssistant:
     def __init__(self, skill_level="beginner"):
-        # Inicializar LLM, herramientas y memoria de conversación
+        # Initialize LLM, tools, and conversation memory
         pass
     
     def explain_code(self, code, language):
-        # Herramienta: Explicar cómo funciona el código
+        # Tool: Explain how code works
         pass
     
     def generate_quiz(self, topic, difficulty):
-        # Herramienta: Crear preguntas de práctica
+        # Tool: Create practice questions
         pass
     
     def chat(self, user_input):
-        # Interfaz principal de conversación
+        # Main conversation interface
         pass
 
-# Ejemplo de uso
+# Example usage
 assistant = StudyAssistant(skill_level="intermediate")
 response = assistant.chat("Explain how Python functions work")
 ```
 
 **Desafíos adicionales:**
-- Añadir capacidades de entrada/salida de voz
-- Implementar una interfaz web usando Streamlit o Flask
-- Crear una base de conocimiento a partir de materiales del curso usando embeddings
-- Añadir seguimiento de progreso y caminos de aprendizaje personalizados
+- Añade capacidades de entrada y salida de voz
+- Implementa una interfaz web con Streamlit o Flask
+- Crea una base de conocimientos a partir de los materiales del curso usando incorporaciones vectoriales
+- Añade seguimiento del progreso y rutas de aprendizaje personalizadas
 
-## 📈 Tu línea de tiempo para el dominio del desarrollo de frameworks de IA
+## 📈 Cronología de tu dominio del desarrollo de frameworks de IA
 
 ```mermaid
 timeline
-    title Viaje de Desarrollo del Marco de IA de Producción
+    title Production AI Framework Development Journey
     
-    section Fundamentos del Marco
-        Comprensión de Abstracciones
-            : Decisiones entre marco maestro vs API
-            : Aprender conceptos clave de LangChain
-            : Implementar sistemas de tipos de mensajes
+    section Framework Foundations
+        Understanding Abstractions
+            : Master framework vs API decisions
+            : Learn LangChain core concepts
+            : Implement message type systems
         
-        Integración Básica
-            : Conectar con proveedores de IA
-            : Manejar la autenticación
-            : Gestionar la configuración
+        Basic Integration
+            : Connect to AI providers
+            : Handle authentication
+            : Manage configuration
     
-    section Sistemas de Conversación
-        Gestión de Memoria
-            : Construir historial de conversación
-            : Implementar seguimiento del contexto
-            : Manejar la persistencia de sesión
+    section Conversation Systems
+        Memory Management
+            : Build conversation history
+            : Implement context tracking
+            : Handle session persistence
         
-        Interacciones Avanzadas
-            : Dominar respuestas en streaming
-            : Crear plantillas de indicaciones
-            : Implementar salida estructurada
+        Advanced Interactions
+            : Master streaming responses
+            : Create prompt templates
+            : Implement structured output
     
-    section Integración de Herramientas
-        Desarrollo de Herramientas Personalizadas
-            : Diseñar esquemas de herramientas
-            : Implementar llamadas a funciones
-            : Manejar APIs externas
+    section Tool Integration
+        Custom Tool Development
+            : Design tool schemas
+            : Implement function calling
+            : Handle external APIs
         
-        Automatización de Flujo de Trabajo
-            : Encadenar múltiples herramientas
-            : Crear árboles de decisión
-            : Construir comportamientos de agentes
+        Workflow Automation
+            : Chain multiple tools
+            : Create decision trees
+            : Build agent behaviors
     
-    section Aplicaciones en Producción
-        Arquitectura Completa del Sistema
-            : Combinar todas las características del marco
-            : Implementar límites de errores
-            : Crear código mantenible
+    section Production Applications
+        Complete System Architecture
+            : Combine all framework features
+            : Implement error boundaries
+            : Create maintainable code
         
-        Preparación Empresarial
-            : Manejar preocupaciones de escalabilidad
-            : Implementar monitoreo
-            : Construir estrategias de despliegue
+        Enterprise Readiness
+            : Handle scalability concerns
+            : Implement monitoring
+            : Build deployment strategies
 ```
-**🎓 Hito de graduación**: Has dominado el desarrollo de frameworks de IA usando las mismas herramientas y patrones que impulsan las aplicaciones modernas de IA. Estas habilidades representan lo más avanzado en desarrollo de aplicaciones de IA y te preparan para construir sistemas inteligentes empresariales de grado profesional.
 
-**🔄 Capacidades del siguiente nivel**:
-- Listo para explorar arquitecturas avanzadas de IA (agentes, sistemas multiagente)
-- Preparado para construir sistemas RAG con bases de datos vectoriales
-- Equipado para crear aplicaciones de IA multimodales
-- Fundación sólida para escalar y optimizar aplicaciones de IA
+**🎓 Hito de graduación**: Has dominado con éxito el desarrollo de frameworks de IA utilizando las mismas herramientas y patrones que impulsan las aplicaciones de IA modernas. Estas habilidades representan la vanguardia del desarrollo de aplicaciones de IA y te preparan para crear sistemas inteligentes de nivel empresarial.
+
+**🔄 Capacidades de siguiente nivel**:
+- Estás preparado para explorar arquitecturas avanzadas de IA (agentes y sistemas multiagente)
+- Estás preparado para crear sistemas RAG con bases de datos vectoriales
+- Tienes las herramientas para crear aplicaciones de IA multimodales
+- Cuentas con los fundamentos para escalar y optimizar aplicaciones de IA
 
 ## Resumen
 
-🎉 Ahora has dominado los fundamentos del desarrollo de frameworks de IA y aprendido cómo construir aplicaciones sofisticadas usando LangChain. Como completar un aprendizaje integral, has adquirido un conjunto sustancial de habilidades. Repasemos lo que has logrado.
+🎉 Ya dominas los fundamentos del desarrollo de frameworks de IA y has aprendido a crear aplicaciones de IA sofisticadas con LangChain. Como al completar un aprendizaje integral, has adquirido un conjunto considerable de habilidades. Repasemos lo que has logrado.
 
 ### Lo que has aprendido
 
-**Conceptos centrales del framework:**
-- **Beneficios del framework**: Entender cuándo elegir frameworks en lugar de llamadas directas a APIs
-- **Fundamentos de LangChain**: Configuración y conexión con modelos de IA
-- **Tipos de mensajes**: Uso de `SystemMessage`, `HumanMessage` y `AIMessage` para conversaciones estructuradas
+**Conceptos fundamentales de los frameworks:**
+- **Ventajas de los frameworks**: Comprender cuándo elegir frameworks en lugar de llamadas directas a la API
+- **Conceptos básicos de LangChain**: Configurar las conexiones con modelos de IA
+- **Tipos de mensajes**: Usar `SystemMessage`, `HumanMessage` y `AIMessage` para mantener conversaciones estructuradas
 
 **Funciones avanzadas:**
-- **Llamada a herramientas**: Creación e integración de herramientas personalizadas para capacidades ampliadas de IA
-- **Memoria de conversación**: Mantener contexto a través de múltiples turnos de conversación
-- **Respuestas en streaming**: Implementar entrega de respuestas en tiempo real
-- **Plantillas de prompts**: Construcción de prompts reutilizables y dinámicos
-- **Salida estructurada**: Garantizar respuestas de IA consistentes y parseables
-- **Embeddings**: Crear capacidades de búsqueda semántica y procesamiento de documentos
+- **Uso de herramientas**: Crear e integrar herramientas personalizadas para ampliar las capacidades de la IA
+- **Memoria de conversación**: Mantener el contexto durante varios turnos de conversación
+- **Respuestas en streaming**: Implementar la entrega de respuestas en tiempo real
+- **Plantillas de prompts**: Crear prompts reutilizables y dinámicos
+- **Salida estructurada**: Garantizar respuestas de IA coherentes y analizables
+- **Incorporaciones vectoriales**: Crear capacidades de búsqueda semántica y procesamiento de documentos
 
 **Aplicaciones prácticas:**
-- **Construcción de aplicaciones completas**: Combinar múltiples características en aplicaciones listas para producción
-- **Manejo de errores**: Implementar gestión robusta de errores y validación
-- **Integración de herramientas**: Crear herramientas personalizadas que amplían las capacidades de la IA
+- **Creación de aplicaciones completas**: Combinar varias funciones en aplicaciones listas para producción
+- **Manejo de errores**: Implementar una gestión y validación de errores robustas
+- **Integración de herramientas**: Crear herramientas personalizadas que amplíen las capacidades de la IA
 
-### Puntos clave
+### Conclusiones clave
 
-> 🎯 **Recuerda**: Frameworks de IA como LangChain son básicamente tus mejores amigos que ocultan la complejidad y ofrecen muchas funcionalidades. Son perfectos cuando necesitas memoria de conversación, llamadas a herramientas o trabajar con múltiples modelos de IA sin perder la cordura.
+> 🎯 **Recuerda**: Los frameworks de IA como LangChain son, básicamente, tus mejores aliados, repletos de funciones y capaces de ocultar la complejidad. Son perfectos cuando necesitas memoria de conversación, uso de herramientas o trabajar con varios modelos de IA sin perder la cordura.
 
-**Marco de decisión para la integración de IA:**
+**Marco de decisión para integrar IA:**
 
 ```mermaid
 flowchart TD
-    A[Necesidad de integración de IA] --> B{¿Consulta única simple?}
-    B -->|Sí| C[Llamadas API directas]
-    B -->|No| D{¿Necesita memoria de conversación?}
-    D -->|No| E[Integración SDK]
-    D -->|Sí| F{¿Necesita herramientas o funciones complejas?}
-    F -->|No| G[Framework con configuración básica]
-    F -->|Sí| H[Implementación completa del framework]
+    A[AI Integration Need] --> B{Simple single query?}
+    B -->|Yes| C[Direct API calls]
+    B -->|No| D{Need conversation memory?}
+    D -->|No| E[SDK Integration]
+    D -->|Yes| F{Need tools or complex features?}
+    F -->|No| G[Framework with basic setup]
+    F -->|Yes| H[Full framework implementation]
     
-    C --> I[Solicitudes HTTP, dependencias mínimas]
-    E --> J[SDK del proveedor, específico del modelo]
-    G --> K[Chat básico de LangChain]
-    H --> L[LangChain con herramientas, memoria, agentes]
+    C --> I[HTTP requests, minimal dependencies]
+    E --> J[Provider SDK, model-specific]
+    G --> K[LangChain basic chat]
+    H --> L[LangChain with tools, memory, agents]
 ```
-### ¿A dónde vas desde aquí?
 
-**Comienza a construir ahora mismo:**
-- Toma estos conceptos y crea algo que TE emocione
-- Experimenta con diferentes modelos de IA a través de LangChain, es como tener un parque de juegos de modelos de IA
-- Crea herramientas que resuelvan problemas reales que enfrentes en tu trabajo o proyectos
+### ¿Qué puedes hacer ahora?
+
+**Empieza a crear ahora mismo:**
+- ¡Toma estos conceptos y crea algo que te entusiasme!
+- Prueba distintos modelos de IA con LangChain: es como tener un parque de juegos lleno de modelos de IA
+- Crea herramientas que resuelvan problemas reales que encuentres en tu trabajo o tus proyectos
 
 **¿Listo para el siguiente nivel?**
-- **Agentes de IA**: Construye sistemas de IA que puedan planificar y ejecutar tareas complejas por sí mismos
-- **RAG (Generación aumentada por recuperación)**: Combina IA con tus propias bases de conocimiento para aplicaciones superpotentes
-- **IA multimodal**: Trabaja con texto, imágenes y audio juntos; ¡las posibilidades son infinitas!
-- **Despliegue en producción**: Aprende a escalar tus aplicaciones de IA y monitorearlas en el mundo real
+- **Agentes de IA**: Crea sistemas de IA que puedan planificar y ejecutar tareas complejas por su cuenta
+- **RAG (generación aumentada por recuperación)**: Combina la IA con tus propias bases de conocimientos para crear aplicaciones superpotentes
+- **IA multimodal**: Trabaja con texto, imágenes y audio en conjunto: ¡las posibilidades son infinitas!
+- **Implementación en producción**: Aprende a escalar tus aplicaciones de IA y supervisarlas en el mundo real
 
 **Únete a la comunidad:**
-- La comunidad de LangChain es fantástica para mantenerte actualizado y aprender buenas prácticas
-- GitHub Models te da acceso a capacidades de IA de vanguardia, perfecto para experimentar
-- Sigue practicando con diferentes casos de uso; cada proyecto te enseñará algo nuevo
+- La comunidad de LangChain es fantástica para mantenerte al día y aprender las mejores prácticas
+- El catálogo de modelos de Microsoft Foundry te da acceso a modelos de IA de vanguardia, y Ollama te permite experimentar localmente gratis
+- Sigue practicando con distintos casos de uso: cada proyecto te enseñará algo nuevo
 
-Ahora tienes el conocimiento para construir aplicaciones inteligentes y conversacionales que pueden ayudar a las personas a resolver problemas reales. Como los artesanos del Renacimiento que combinaron visión artística con habilidad técnica, ahora puedes fusionar capacidades de IA con aplicación práctica. La pregunta es: ¿qué crearás tú? 🚀
+Ahora tienes los conocimientos necesarios para crear aplicaciones inteligentes y conversacionales que ayuden a las personas a resolver problemas reales. Al igual que los artesanos del Renacimiento, que combinaron visión artística con habilidad técnica, ahora puedes fusionar las capacidades de la IA con aplicaciones prácticas. La pregunta es: ¿qué crearás? 🚀
 
-## Desafío GitHub Copilot Agent 🚀
+## Desafío de GitHub Copilot Agent 🚀
 
-Usa el modo Agente para completar el siguiente desafío:
+Usa el modo Agent para completar el siguiente desafío:
 
-**Descripción:** Construye un asistente avanzado de revisión de código potenciado por IA que combine múltiples características de LangChain, incluyendo llamada a herramientas, salida estructurada y memoria de conversación para proporcionar retroalimentación completa sobre envíos de código.
+**Descripción:** Crea un asistente avanzado de revisión de código con IA que combine varias funciones de LangChain, como el uso de herramientas, la salida estructurada y la memoria de conversación, para ofrecer comentarios exhaustivos sobre el código enviado.
 
 **Prompt:** Crea una clase CodeReviewAssistant que implemente:
 1. Una herramienta para analizar la complejidad del código y sugerir mejoras
-2. Una herramienta para verificar el código según mejores prácticas
-3. Salida estructurada usando modelos Pydantic para formato consistente de revisión
-4. Memoria de conversación para rastrear sesiones de revisión
-5. Una interfaz principal de chat que pueda manejar envíos de código y proporcionar retroalimentación detallada y accionable
+2. Una herramienta para comprobar que el código cumpla las mejores prácticas
+3. Salida estructurada mediante modelos Pydantic para mantener un formato de revisión coherente
+4. Memoria de conversación para hacer seguimiento de las sesiones de revisión
+5. Una interfaz de chat principal que pueda gestionar envíos de código y proporcionar comentarios detallados y prácticos
 
-El asistente debe poder revisar código en múltiples lenguajes de programación, mantener contexto a través de múltiples envíos de código en una sesión, y proporcionar tanto puntuaciones resumen como sugerencias detalladas de mejora.
+El asistente debería poder revisar código en varios lenguajes de programación, mantener el contexto entre varios envíos de código durante una sesión y proporcionar tanto puntuaciones de resumen como sugerencias detalladas de mejora.
 
-Aprende más sobre [modo agente](https://code.visualstudio.com/blogs/2025/02/24/introducing-copilot-agent-mode) aquí.
+Obtén más información sobre el [modo Agent](https://code.visualstudio.com/blogs/2025/02/24/introducing-copilot-agent-mode) aquí.
 
 ---
 
 <!-- CO-OP TRANSLATOR DISCLAIMER START -->
 **Descargo de responsabilidad**:
-Este documento ha sido traducido utilizando el servicio de traducción automática [Co-op Translator](https://github.com/Azure/co-op-translator). Aunque nos esforzamos por la precisión, tenga en cuenta que las traducciones automáticas pueden contener errores o imprecisiones. El documento original en su idioma nativo debe considerarse la fuente autorizada. Para información crítica, se recomienda una traducción profesional realizada por humanos. No nos hacemos responsables de ningún malentendido o interpretación errónea que surja del uso de esta traducción.
+Este documento ha sido traducido utilizando el servicio de traducción automática [Co-op Translator](https://github.com/Azure/co-op-translator). Aunque nos esforzamos por la precisión, tenga en cuenta que las traducciones automatizadas pueden contener errores o inexactitudes. El documento original en su idioma nativo debe considerarse la fuente autorizada. Para información crítica, se recomienda una traducción profesional humana. No somos responsables de cualquier malentendido o interpretación errónea que surja del uso de esta traducción.
 <!-- CO-OP TRANSLATOR DISCLAIMER END -->

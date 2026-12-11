@@ -1,113 +1,115 @@
-# Akadálymentes weboldalak készítése
+# Akadálymentes weboldalak létrehozása
 
-![Mindent az akadálymentességről](../../../../translated_images/hu/webdev101-a11y.8ef3025c858d897a.webp)
-> Sketchnote [Tomomi Imura](https://twitter.com/girlie_mac) műve
+![Minden az akadálymentességről](../../../../translated_images/hu/webdev101-a11y.8ef3025c858d897a.webp)
+> Sketchnote: [Tomomi Imura](https://twitter.com/girlie_mac)
 
 ```mermaid
 journey
-    title Az akadálymentesség tanulási kalandja
-    section Alapok
-      Felhasználók megértése: 5: You
-      Tesztelő eszközök: 4: You
-      POUR elvek: 5: You
-    section Képességek fejlesztése
-      Szemantikus HTML: 4: You
-      Vizuális tervezés: 5: You
-      ARIA technikák: 4: You
-    section Gyakorlás mesterfokon
-      Billentyűzetes navigáció: 5: You
-      Űrlap akadálymentessége: 4: You
-      Valós tesztelés: 5: You
+    title Your Accessibility Learning Adventure
+    section Foundation
+      Understanding Users: 5: You
+      Testing Tools: 4: You
+      POUR Principles: 5: You
+    section Build Skills
+      Semantic HTML: 4: You
+      Visual Design: 5: You
+      ARIA Techniques: 4: You
+    section Master Practice
+      Keyboard Navigation: 5: You
+      Form Accessibility: 4: You
+      Real-world Testing: 5: You
 ```
+
 ## Előadás előtti kvíz
-[Előadás előtti kvíz](https://ff-quizzes.netlify.app/web/)
+[Előadás előtti kvíz](https://ff-quizzes.netlify.app/web/quiz/5)
 
-> A web ereje az egyetemességében rejlik. Az, hogy mindenki hozzáférhessen, függetlenül a fogyatékosságtól, alapvető szempont.
+> A web ereje az egyetemességében rejlik. Az, hogy mindenki hozzáférhet, fogyatékosságától függetlenül, alapvető szempont.
 >
-> \- Sir Timothy Berners-Lee, a W3C igazgatója és a Világháló feltalálója
+> \- Sir Timothy Berners-Lee, a W3C igazgatója és a World Wide Web feltalálója
 
-Íme valami, ami meglephet: amikor akadálymentes weboldalakat készítesz, nem csak a fogyatékossággal élőknek segítesz — valójában jobbá teszed a webet mindenki számára!
+Íme valami, ami talán meglep: amikor akadálymentes weboldalakat készítesz, nemcsak a fogyatékossággal élőknek segítesz – valójában mindenki számára jobbá teszed a webet!
 
-Észrevetted már azokat a járdaszegély-lejtőket az utcák sarkainál? Eredetileg kerekesszékesek számára tervezték, de ma már babakocsisoknak, kéziszerszámokkal dolgozó futároknak, gurulós poggyásszal utazóknak és kerékpárosoknak is segítenek. Pont így működik az akadálymentes webdesign is — azok a megoldások, amelyek egy csoportnak segítenek, gyakran végül mindenki számára hasznosak lesznek. Elég menő, igaz?
+Észrevetted már a járdaszegélyek lesüllyesztett részeit az utcasarkokon? Eredetileg kerekesszékesek számára tervezték őket, de ma már a babakocsival közlekedőknek, a kézikocsit használó futároknak, a gurulós bőrönddel utazóknak és a kerékpárosoknak is segítenek. Pontosan így működik az akadálymentes webdizájn – az egyik csoportot segítő megoldások gyakran végül mindenkinek hasznára válnak. Klassz, ugye?
 
-Ebben az órában megvizsgáljuk, hogyan készíthetünk olyan weboldalakat, amelyek valóban mindenki számára működnek, bármilyen böngészési módot alkalmazzanak is. Felfedezheted a webes szabványokba beépített gyakorlati technikákat, kipróbálhatsz tesztelő eszközöket, és meglátod, miként teszi az akadálymentesség a weboldalaidat minden felhasználó számára használhatóbbá.
+Ebben a leckében azt vizsgáljuk meg, hogyan készíthetsz olyan weboldalakat, amelyek valóban mindenki számára használhatók, függetlenül attól, hogyan böngészik a webet. Megismerhetsz olyan gyakorlati technikákat, amelyeket már beépítettek a webes szabványokba, kipróbálhatsz tesztelőeszközöket, és megtudhatod, hogyan teszik az akadálymentes megoldások használhatóbbá az oldalaidat mindenki számára.
 
-Az óra végére magabiztos leszel abban, hogy az akadálymentességet természetes részeként kezeld a fejlesztési munkafolyamataidnak. Készen állsz felfedezni, hogyan nyithatják meg az átgondolt tervezési döntések a webet milliárdok számára? Vágjunk bele!
+A lecke végére magabiztosan építed majd be természetes módon az akadálymentességet a fejlesztési munkafolyamatodba. Készen állsz felfedezni, hogyan nyithatják meg az átgondolt tervezési döntések a webet több milliárd felhasználó előtt? Vágjunk bele!
 
 ```mermaid
 mindmap
-  root((Web akadálymentesítés))
+  root((Web Accessibility))
     Users
-      Képernyőolvasók
-      Billentyűzetes navigáció
-      Hangvezérlés
-      Nagyítás
+      Screen readers
+      Keyboard navigation
+      Voice control
+      Magnification
     Technologies
-      HTML szemantika
-      ARIA attribútumok
-      CSS fókusz jelzők
-      Billentyűzet események
+      HTML semantics
+      ARIA attributes
+      CSS focus indicators
+      Keyboard events
     Benefits
-      Szélesebb közönség
-      Jobb SEO
-      Jogi megfelelés
-      Univerzális tervezés
+      Wider audience
+      Better SEO
+      Legal compliance
+      Universal design
     Testing
-      Automatikus eszközök
-      Manuális tesztelés
-      Felhasználói visszajelzés
-      Valós segédeszközök
+      Automated tools
+      Manual testing
+      User feedback
+      Real assistive tech
 ```
-> Ezt az órát elvégezheted a [Microsoft Learn](https://docs.microsoft.com/learn/modules/web-development-101/accessibility/?WT.mc_id=academic-77807-sagibbon) oldalán is!
 
-## Az asszisztív technológiák megértése
+> Ezt a leckét a [Microsoft Learn](https://learn.microsoft.com/training/modules/web-development-101/accessibility/?WT.mc_id=academic-77807-sagibbon) oldalán is elvégezheted!
 
-Mielőtt kódolásba kezdenénk, szánjunk egy percet arra, hogy megértsük, hogyan tapasztalják meg a webet különböző képességű emberek. Ez nem csak elmélet — ezeknek a valós navigációs mintáknak az ismerete sokkal jobb fejlesztővé tesz!
+## A kisegítő technológiák megértése
 
-Az asszisztív technológiák igazán lenyűgöző eszközök, amelyek segítenek a fogyatékossággal élőknek úgy használni a weboldalakat, ami talán meglepő lehet. Amint megérted ezek működését, az akadálymentes webes élmények készítése jóval intuitívabbá válik. Olyan, mintha más szemén keresztül látnád a kódodat.
+Mielőtt belevágnánk a kódolásba, szánjunk egy kis időt arra, hogy megértsük, hogyan használják valójában a webet a különböző képességű emberek. Ez nem csupán elmélet – ezeknek a valós navigációs módoknak a megértése sokkal jobb fejlesztővé tesz!
+
+A kisegítő technológiák nagyszerű eszközök, amelyek segítenek a fogyatékossággal élőknek olyan módokon használni a weboldalakat, amelyek talán meglepnek. Ha megérted, hogyan működnek ezek a technológiák, az akadálymentes webes élmények létrehozása sokkal magától értetődőbbé válik. Olyan ez, mintha megtanulnád más szemével látni a kódodat.
 
 ### Képernyőolvasók
 
-A [képernyőolvasók](https://en.wikipedia.org/wiki/Screen_reader) elég kifinomult technológiák, melyek a digitális szöveget beszéddé vagy braille kimenetté alakítják. Habár elsősorban látássérültek használják őket, nagyon hasznosak a tanulási nehézségekkel, például diszlexiával küzdő felhasználók számára is.
+A [képernyőolvasók](https://en.wikipedia.org/wiki/Screen_reader) kifinomult technológiák, amelyek a digitális szöveget beszéddé vagy Braille-kimenetté alakítják. Elsősorban látássérült emberek használják őket, de a tanulási nehézségekkel, például diszlexiával élőknek is rendkívül hasznosak.
 
-Szeretem úgy elképzelni a képernyőolvasót, mint egy nagyon okos mesélőt, aki neked felolvassa a könyvet. Logikus sorrendben olvassa fel a tartalmat, bejelenti az interaktív elemeket, például „gomb” vagy „hivatkozás”, és lehetővé teszi a gyors billentyűparancsokat, hogy az oldalon könnyen mozogj. De az a lényeg, hogy a képernyőolvasók csak akkor tudják varázslatukat tenni, ha megfelelő szerkezetet és értelmes tartalmat építünk a weboldalakba. Itt jössz te képbe fejlesztőként!
+Szeretek úgy gondolni a képernyőolvasóra, mint egy igazán okos mesélőre, aki felolvas neked egy könyvet. Logikus sorrendben hangosan felolvassa a tartalmat, bemondja az interaktív elemeket, például a „gomb” vagy „hivatkozás” szót, és billentyűparancsokat kínál az oldalon való ugráláshoz. De itt a lényeg – a képernyőolvasók csak akkor tudják kifejteni a varázsukat, ha megfelelő szerkezettel és értelmes tartalommal készítjük el a weboldalakat. Fejlesztőként itt jössz te a képbe!
 
 **Népszerű képernyőolvasók különböző platformokon:**
-- **Windows**: [NVDA](https://www.nvaccess.org/about-nvda/) (ingyenes és legnépszerűbb), [JAWS](https://webaim.org/articles/jaws/), [Narrator](https://support.microsoft.com/windows/complete-guide-to-narrator-e4397a0d-ef4f-b386-d8ae-c172f109bdb1/?WT.mc_id=academic-77807-sagibbon) (beépített)
-- **macOS/iOS**: [VoiceOver](https://support.apple.com/guide/voiceover/welcome/10) (beépített és nagyon hatékony)
+- **Windows**: [NVDA](https://www.nvaccess.org/about-nvda/) (ingyenes és a legnépszerűbb), [JAWS](https://webaim.org/articles/jaws/), [Narrator](https://support.microsoft.com/en-us/accessibility/windows/narrator/complete-guide-to-narrator) (beépített)
+- **macOS/iOS**: [VoiceOver](https://support.apple.com/guide/voiceover/welcome/10) (beépített és nagyon sokoldalú)
 - **Android**: [TalkBack](https://support.google.com/accessibility/android/answer/6283677) (beépített)
 - **Linux**: [Orca](https://wiki.gnome.org/Projects/Orca) (ingyenes és nyílt forráskódú)
 
-**Hogyan navigálnak a képernyőolvasók webtartalmakon:**
+**Hogyan navigálnak a képernyőolvasók a webes tartalmakban:**
 
-A képernyőolvasók többféle navigációs módszert kínálnak, amelyek hatékony böngészést tesznek lehetővé a tapasztalt felhasználóknak:
-- **Sorrendi olvasás**: A tartalmat fentről lefelé olvassa, mint egy könyvet
-- **Jelölőpontok közötti navigáció**: Ugrás az oldal különböző részei (fejléc, navigáció, fő tartalom, lábléc) között
-- **Címsorok közötti navigáció**: Címsorok közti ugrás a lap szerkezetének megértéséhez
-- **Hivatkozások listája**: Az összes hivatkozás felsorolása gyors hozzáféréshez
-- **Űrlap vezérlőelemei**: Közvetlen navigáció a bevitel mezők és gombok között
+A képernyőolvasók többféle navigációs módot kínálnak, amelyek hatékonyabbá teszik a böngészést a tapasztalt felhasználók számára:
+- **Folyamatos felolvasás**: Felülről lefelé olvassa a tartalmat, mintha egy könyvet követne
+- **Navigáció tájékozódási pontok között**: Ugrás az oldal részei között (fejléc, navigáció, fő tartalom, lábléc)
+- **Navigáció címsorok között**: Ugrás a címsorok között az oldal szerkezetének megértéséhez
+- **Hivatkozáslisták**: Az összes hivatkozás listájának létrehozása a gyors eléréshez
+- **Űrlapvezérlők**: Közvetlen navigáció a beviteli mezők és gombok között
 
-> 💡 **Valami, ami megfogott**: A képernyőolvasó felhasználók 68%-a elsősorban a címsorok segítségével navigál ([WebAIM felmérés](https://webaim.org/projects/screenreadersurvey9/#finding)). Ez azt jelenti, hogy a címsorszerkezet olyan, mint egy térkép a felhasználóknak — ha jól készíted el, szó szerint segítesz nekik gyorsabban eligazodni a tartalomban!
+> 💡 **Íme valami, ami igazán meglepett**: a képernyőolvasót használók 68%-a elsősorban a címsorok között navigál ([WebAIM-felmérés](https://webaim.org/projects/screenreadersurvey9/#finding)). Ez azt jelenti, hogy a címsorok szerkezete olyan, mint egy útiterv a felhasználók számára – ha jól alakítod ki, szó szerint segítesz az embereknek gyorsabban eligazodni a tartalmadban!
 
 ### A tesztelési munkafolyamat kialakítása
 
-Van egy jó hírem — a hatékony akadálymentességi tesztelés nem kell, hogy túlterhelő legyen! Érdemes ötvözni az automatikus eszközöket (amelyek remekül fogják az egyértelmű hibákat) és a kézi tesztelést is. Íme egy rendszerezett módszer, amivel a legtöbb problémát tudod felfedezni anélkül, hogy az egész napodat felemésztené:
+Íme a jó hír: a hatékony akadálymentességi tesztelésnek nem kell megterhelőnek lennie! Érdemes kombinálni az automatizált eszközöket (remekül kiszűrik a nyilvánvaló problémákat) némi gyakorlati teszteléssel. Íme egy módszeres megközelítés, amellyel tapasztalataim szerint a legtöbb probléma felderíthető anélkül, hogy az egész napod rámenne:
 
-**Alapvető kézi tesztelési munkafolyamat:**
+**Alapvető manuális tesztelési munkafolyamat:**
 
 ```mermaid
 flowchart TD
-    A[🚀 Tesztelés indítása] --> B{⌨️ Billentyűzet navigáció}
-    B --> C[Mozgás a tab billentyűvel az összes interaktív elemen]
-    C --> D{🎧 Képernyőolvasó tesztelés}
-    D --> E[Teszt NVDA/VoiceOver-rel]
-    E --> F{🔍 Nagyítás tesztelése}
-    F --> G[Nagyítás 200%-ra és funkciók tesztelése]
-    G --> H{🎨 Szín/kontraszt ellenőrzése}
-    H --> I[Minden szöveg kontrasztaránya ellenőrizve]
-    I --> J{👁️ Fókusz kezelése}
-    J --> K[Fókuszindikátorok láthatóságának biztosítása]
-    K --> L[✅ Tesztelés befejezve]
+    A[🚀 Start Testing] --> B{⌨️ Keyboard Navigation}
+    B --> C[Tab through all interactive elements]
+    C --> D{🎧 Screen Reader Testing}
+    D --> E[Test with NVDA/VoiceOver]
+    E --> F{🔍 Zoom Testing}
+    F --> G[Zoom to 200% and test functionality]
+    G --> H{🎨 Color/Contrast Check}
+    H --> I[Verify all text meets contrast ratios]
+    I --> J{👁️ Focus Management}
+    J --> K[Ensure focus indicators are visible]
+    K --> L[✅ Testing Complete]
     
     style A fill:#e3f2fd
     style L fill:#e8f5e8
@@ -117,173 +119,176 @@ flowchart TD
     style H fill:#fce4ec
     style J fill:#e8eaf6
 ```
-**Lépésenkénti tesztlista:**
-1. **Billentyűzetes navigáció**: Csak Tab, Shift+Tab, Enter, Space és nyíl billentyűk használata
-2. **Képernyőolvasó tesztelés**: Kapcsold be az NVDA, VoiceOver vagy Narrator programot és navigálj csukott szemmel
-3. **Nagyítás tesztelés**: Teszteld 200%-os és 400%-os nagyítási szinteken
-4. **Színkontraszt ellenőrzés**: Vizsgáld meg az összes szöveget és felületet
-5. **Fókuszjelző tesztelés**: Győződj meg arról, hogy az összes interaktív elem jól látható fókuszállapottal rendelkezik
 
-✅ **Kezdj Lighthouse-szal**: Nyisd meg a böngésződ fejlesztői eszközeit, futtass egy Lighthouse akadálymentességi auditot, majd használd az eredményeket a kézi tesztelési fókuszterületek meghatározásához.
+**Lépésről lépésre követhető tesztelési ellenőrzőlista:**
+1. **Billentyűzetes navigáció**: Csak a Tab, Shift+Tab, Enter, Space és nyílbillentyűket használd
+2. **Képernyőolvasó tesztelése**: Kapcsold be az NVDA, VoiceOver vagy Narrator programot, és csukott szemmel navigálj
+3. **Nagyítás tesztelése**: Teszteld 200%-os és 400%-os nagyítási szinten
+4. **Színkontraszt ellenőrzése**: Ellenőrizd az összes szöveget és felhasználói felületi elemet
+5. **Fókuszjelzők tesztelése**: Győződj meg róla, hogy minden interaktív elemnek látható fókuszállapota van
 
-### Nagyító és nagyítási eszközök
+✅ **Kezdd a Lighthouse-szal**: Nyisd meg a böngésződ fejlesztői eszközeit, futtass egy Lighthouse akadálymentességi auditot, majd az eredmények alapján határozd meg, mire összpontosíts a manuális tesztelés során.
 
-Ismered azt, amikor a telefonodon csippentve nagyítasz, mert a szöveg túl kicsi, vagy hunyorogsz a laptopod képernyője felé erős napsütésben? Sok felhasználó minden nap nagyító eszközökre támaszkodik, hogy olvashatóvá tegye a tartalmat. Ez magában foglalja az aliglátó embereket, az időseket és bárkit, aki valaha próbált egy weboldalt kültéren olvasni.
+### Nagyítási és képernyőnagyító eszközök
 
-A modern nagyítási technológiák már túlmutatnak azon, hogy egyszerűen nagyobbá teszik a dolgokat. Megérteni, hogyan működnek ezek az eszközök, segít olyan reszponzív dizájnokat létrehozni, amelyek bármilyen nagyítás mellett is funkcionálisak és vonzóak maradnak.
+Tudod, amikor néha két ujjal nagyítasz a telefonodon, mert túl kicsi a szöveg, vagy hunyorogsz a laptopod képernyőjére az erős napsütésben? Sok felhasználó minden egyes nap nagyítóeszközökre támaszkodik, hogy olvashatóvá tegye a tartalmat. Közéjük tartoznak a gyengénlátók, az idősebb felnőttek és mindazok, akik próbáltak már a szabadban weboldalt olvasni.
 
-**Modern böngészői nagyítási képességek:**
-- **Oldal nagyítása**: Az összes tartalmat arányosan méretezi (szöveg, képek, elrendezés) – ez a preferált módszer
-- **Csak szöveg nagyítása**: A betűméret növelése az eredeti elrendezés megtartásával
-- **Csippentő nagyítás**: Mobil gesztus a ideiglenes nagyításhoz
-- **Böngésző támogatás**: Minden modern böngésző támogatja az akár 500%-os nagyítást anélkül, hogy megtörné a funkcionalitást
+A modern nagyítási technológiák már nem csupán a dolgok felnagyítására szolgálnak. Ha megérted, hogyan működnek ezek az eszközök, olyan reszponzív dizájnokat készíthetsz, amelyek bármilyen nagyítási szinten működőképesek és tetszetősek maradnak.
 
-**Speciális nagyító szoftverek:**
-- **Windows**: [Nagyító](https://support.microsoft.com/windows/use-magnifier-to-make-things-on-the-screen-easier-to-see-414948ba-8b1c-d3bd-8615-0e5e32204198) (beépített), [ZoomText](https://www.freedomscientific.com/training/zoomtext/getting-started/)
-- **macOS/iOS**: [Nagyító](https://www.apple.com/accessibility/mac/vision/) (beépített, fejlett funkciókkal)
+**A modern böngészők nagyítási lehetőségei:**
+- **Oldalnagyítás**: Arányosan méretezi az összes tartalmat (szöveg, képek, elrendezés) – ez az előnyben részesített módszer
+- **Csak a szöveg nagyítása**: Növeli a betűméretet az eredeti elrendezés megőrzése mellett
+- **Nagyítás két ujjal**: Mobilos gesztus az ideiglenes nagyításhoz
+- **Böngészőtámogatás**: Minden modern böngésző támogatja akár az 500%-os nagyítást is a működés megzavarása nélkül
 
-> ⚠️ **Tervezési megfontolás**: A WCAG előírja, hogy a tartalom működőképes maradjon 200%-os nagyítás mellett. Ezen a szinten a vízszintes görgetés minimális legyen, és az összes interaktív elem legyen hozzáférhető.
+**Speciális képernyőnagyító szoftverek:**
+- **Windows**: [Magnifier](https://support.microsoft.com/windows/use-magnifier-to-make-things-on-the-screen-easier-to-see-414948ba-8b1c-d3bd-8615-0e5e32204198) (beépített), [ZoomText](https://www.freedomscientific.com/training/zoomtext/getting-started/)
+- **macOS/iOS**: [Zoom](https://www.apple.com/accessibility/mac/vision/) (beépített, speciális funkciókkal)
 
-✅ **Teszteld a reszponzív dizájnodat**: Nagyítsd a böngésződ 200%-ra és 400%-ra. Az elrendezés szépen alkalmazkodik? Minden funkció elérhető még túlzott görgetés nélkül?
+> ⚠️ **Tervezési szempont**: A WCAG előírja, hogy a tartalom 200%-os nagyítás esetén is működőképes maradjon. Ezen a szinten a vízszintes görgetésnek minimálisnak kell lennie, és minden interaktív elemnek hozzáférhetőnek kell maradnia.
 
-## Modern akadálymentességi tesztelő eszközök
+✅ **Teszteld a reszponzív dizájnodat**: Nagyítsd a böngészőt 200%-ra és 400%-ra. Rugalmasan alkalmazkodik az elrendezésed? Továbbra is elérhető minden funkció túlzott görgetés nélkül?
 
-Most, hogy érted, hogyan navigálnak az emberek a weben asszisztív technológiákkal, nézzük meg a segítségül szolgáló eszközöket az akadálymentes weboldalak építésére és tesztelésére.
+## Modern akadálymentességi tesztelőeszközök
 
-Gondolj úgy erre, hogy az automatikus eszközök jól fogják az egyértelmű hibákat (például hiányzó alt szöveg), míg a kézi tesztelés segít megbizonyosodni arról, hogy az oldal használata a való életben is kényelmes. Együtt magabiztosabbá tesznek abban, hogy a weboldalaid mindenki számára működnek.
+Most, hogy megértetted, hogyan navigálnak az emberek a weben a kisegítő technológiák segítségével, ismerjük meg azokat az eszközöket, amelyek segítenek akadálymentes weboldalakat készíteni és tesztelni.
 
-### Színkontraszt tesztelés
+Gondolj erre így: az automatizált eszközök remekül kiszűrik a nyilvánvaló problémákat (például a hiányzó alternatív szöveget), a gyakorlati tesztelés pedig segít meggyőződni arról, hogy az oldalad a való életben is kellemesen használható. Együtt biztosítják azt a magabiztosságot, hogy az oldalaid mindenki számára működnek.
 
-Van egy jó hír: a színkontraszt az egyik leggyakoribb akadálymentességi probléma, de egyben az egyik legegyszerűbb is javítani. A jó kontraszt mindenkinek előnyös — a látássérültektől a strandon olvasgató telefonhasználókig.
+### Színkontraszt tesztelése
 
-**WCAG kontrasztkövetelmények:**
+Íme a jó hír: a színkontraszt az egyik leggyakoribb akadálymentességi probléma, ugyanakkor az egyik legkönnyebben javítható is. A megfelelő kontraszt mindenkinek előnyös – a látássérültektől kezdve azokig, akik a strandon próbálnak olvasni a telefonjukon.
 
-| Szöveg típusa | WCAG AA (Minimum) | WCAG AAA (Fokozott) |
-|--------------|-------------------|---------------------|
-| **Normál szöveg** (18pt alatt) | 4.5:1 kontrasztarány | 7:1 kontrasztarány |
-| **Nagy szöveg** (18pt+ vagy 14pt+ félkövér) | 3:1 kontrasztarány | 4.5:1 kontrasztarány |
-| **Felületi elemek** (gombok, űrlapszegélyek) | 3:1 kontrasztarány | 3:1 kontrasztarány |
+**A WCAG kontrasztra vonatkozó követelményei:**
 
-**Alapvető tesztelő eszközök:**
-- [Colour Contrast Analyser](https://www.tpgi.com/color-contrast-checker/) – Asztali alkalmazás színválasztóval
-- [WebAIM Contrast Checker](https://webaim.org/resources/contrastchecker/) – Webes, azonnali visszajelzéssel
-- [Stark](https://www.getstark.co/) – Tervező eszköz plugin Figma, Sketch, Adobe XD-hez
-- [Accessible Colors](https://accessible-colors.com/) – Akadálymentes színpaletták keresése
+| Szövegtípus | WCAG AA (minimum) | WCAG AAA (fokozott) |
+|-----------|-------------------|---------------------|
+| **Normál szöveg** (18 pt alatt) | 4.5:1 kontrasztarány | 7:1 kontrasztarány |
+| **Nagy méretű szöveg** (18 pt vagy nagyobb, illetve 14 pt vagy nagyobb félkövér) | 3:1 kontrasztarány | 4.5:1 kontrasztarány |
+| **Felhasználói felületi elemek** (gombok, űrlapkeretek) | 3:1 kontrasztarány | 3:1 kontrasztarány |
 
-✅ **Készíts jobb színpalettákat**: Kezdd a márkád színeivel, és használd a kontraszt ellenőrzőket akadálymentes variációk létrehozásához. Dokumentáld őket mint a dizájn rendszered akadálymentes színjegyeit.
+**Alapvető tesztelőeszközök:**
+- [Colour Contrast Analyser](https://www.tpgi.com/color-contrast-checker/) - Asztali alkalmazás színválasztóval
+- [WebAIM Contrast Checker](https://webaim.org/resources/contrastchecker/) - Webes eszköz azonnali visszajelzéssel
+- [Stark](https://www.getstark.co/) - Tervezőeszköz-bővítmény Figma, Sketch és Adobe XD programokhoz
+- [Accessible Colors](https://accessible-colors.com/) - Akadálymentes színpaletták keresése
 
-### Átfogó akadálymentességi auditálás
+✅ **Készíts jobb színpalettákat**: Indulj ki a márkaszíneidből, és kontrasztellenőrzőkkel hozz létre akadálymentes változatokat. Dokumentáld ezeket a tervezési rendszered akadálymentes színváltozóiként.
 
-A leghatékonyabb akadálymentességi tesztelés több megközelítés kombinációja. Egyetlen eszköz sem talál meg mindent, ezért egy tesztelési rutin összeállítása különböző módszerekkel biztosítja a teljes körű lefedettséget.
+### Átfogó akadálymentességi audit
 
-**Böngészőben elérhető tesztelés (beépítve a fejlesztői eszközökbe):**
-- **Chrome/Edge**: Lighthouse akadálymentességi audit + Accessibility panel
-- **Firefox**: Accessibility Inspector részletes fa nézettel
-- **Safari**: Audit fül a Web Inspectorban VoiceOver szimulációval
+A leghatékonyabb akadálymentességi tesztelés több megközelítést ötvöz. Egyetlen eszköz sem képes mindent kiszűrni, ezért a különböző módszereket ötvöző tesztelési rutin alapos lefedettséget biztosít.
 
-**Professzionális tesztelő kiegészítők:**
-- [axe DevTools](https://www.deque.com/axe/devtools/) – Iparági szabványú automatikus tesztelés
-- [WAVE](https://wave.webaim.org/extension/) – Vizuális visszajelzés hibák kiemelésével
-- [Accessibility Insights](https://accessibilityinsights.io/) – Microsoft komplex tesztelő eszközei
+**Böngészőalapú tesztelés (beépítve a fejlesztői eszközökbe):**
+- **Chrome/Edge**: Lighthouse akadálymentességi audit + akadálymentességi panel
+- **Firefox**: Akadálymentességi vizsgáló részletes fastruktúra-nézettel
+- **Safari**: Auditlap a Web Inspectorban VoiceOver-szimulációval
 
-**Parancssori és CI/CD integráció:**
-- [axe-core](https://github.com/dequelabs/axe-core) – JavaScript könyvtár automatizált teszteléshez
-- [Pa11y](https://pa11y.org/) – Parancssori akadálymentességi tesztelő eszköz
-- [Lighthouse CI](https://github.com/GoogleChrome/lighthouse-ci) – Automatikus akadálymentességi pontozás
+**Professzionális tesztelőbővítmények:**
+- [axe DevTools](https://www.deque.com/axe/devtools/) - Iparági szabványnak számító automatizált tesztelés
+- [WAVE](https://wave.webaim.org/extension/) - Vizuális visszajelzés a hibák kiemelésével
+- [Accessibility Insights](https://accessibilityinsights.io/) - A Microsoft átfogó tesztelőkészlete
 
-> 🎯 **Tesztelési cél**: Tűzd ki, hogy a Lighthouse akadálymentességi pontszámod elérje a 95+ értéket. Ne feledd, az automatikus eszközök csak a hibák 30-40%-át találják meg – a kézi tesztelés továbbra is elengedhetetlen!
+**Parancssori és CI/CD-integráció:**
+- [axe-core](https://github.com/dequelabs/axe-core) - JavaScript-könyvtár automatizált teszteléshez
+- [Pa11y](https://pa11y.org/) - Parancssori akadálymentességi tesztelőeszköz
+- [Lighthouse CI](https://github.com/GoogleChrome/lighthouse-ci) - Automatizált akadálymentességi pontozás
 
-### 🧠 **Tesztelési készségek ellenőrzése: készen állsz, hogy hibákat találj?**
+> 🎯 **Tesztelési cél**: Tűzd ki célul a legalább 95-ös Lighthouse akadálymentességi pontszámot. Ne feledd, az automatizált eszközök az akadálymentességi problémáknak csak körülbelül 30–40%-át derítik fel – a manuális tesztelés továbbra is elengedhetetlen!
 
-**Nézzük, hogyan érzed magad az akadálymentességi tesztelés kapcsán:**
-- Melyik tesztelési módszer tűnik számodra a legmegközelíthetőbbnek most?
-- El tudod képzelni, hogy egy teljes napot csak billentyűzettel navigálsz?
-- Mi az az egy akadálymentességi akadály, amivel személyesen találkoztál már online?
+### 🧠 **Tesztelési készségek felmérése: Készen állsz a problémák felderítésére?**
+
+**Nézzük meg, hogyan érzed magad az akadálymentességi teszteléssel kapcsolatban:**
+- Melyik tesztelési módszer tűnik most a legkönnyebben megközelíthetőnek számodra?
+- El tudod képzelni, hogy egy teljes napig csak billentyűzettel navigálj?
+- Milyen akadálymentességi korláttal találkoztál már személyesen az interneten?
 
 ```mermaid
-pie title "Különböző Módszerekkel Felismert Hozzáférhetőségi Problémák"
-    "Automatizált Eszközök" : 35
-    "Kézi Tesztelés" : 40
-    "Felhasználói Visszajelzés" : 25
+pie title "Accessibility Issues Caught by Different Methods"
+    "Automated Tools" : 35
+    "Manual Testing" : 40
+    "User Feedback" : 25
 ```
-> **Magabiztosság növelő**: A profi akadálymentességi tesztelők pontosan ezt a módszerkombinációt használják. Te is az iparági szabványokat tanulod!
 
-## Az akadálymentesség alapjainak megteremtése
+> **Bátorításképpen**: A professzionális akadálymentességi tesztelők pontosan ezt a módszerkombinációt használják. Az iparágban bevett gyakorlatokat tanulod!
 
-Az akadálymentesség sikerének kulcsa, hogy már az alapoktól építsd be a fejlesztésbe. Tudom, hogy kísértő, hogy úgy gondold: „majd később hozzáadom az akadálymentességet”, de ez olyan, mintha egy lépcsős házhoz utólag próbálnál rámpát építeni. Lehetséges? Igen. Könnyű? Nem igazán.
+## Akadálymentesség kialakítása az alapoktól
 
-Gondolj az akadálymentességre úgy, mint egy ház tervezésére — sokkal egyszerűbb már az eredeti építészeti tervbe beépíteni a kerekesszékes hozzáférhetőséget, mint utólag hozzáigazítani mindent.
+Az akadálymentesség sikerének kulcsa, hogy már az első naptól kezdve az alapok közé építsd. Tudom, csábító azt gondolni, hogy „majd később hozzáadom az akadálymentességet”, de ez olyan, mintha utólag próbálnál rámpát építeni egy már elkészült házhoz. Lehetséges? Igen. Egyszerű? Nem igazán.
 
-### A POUR elvei: Az akadálymentességed alapja
+Gondolj az akadálymentességre úgy, mint egy ház megtervezésére – sokkal egyszerűbb már az eredeti építészeti tervekben gondoskodni a kerekesszékesek hozzáféréséről, mint később mindent átalakítani.
 
-A Webes Tartalom Akadálymentességi Irányelvek (WCAG) négy alapvető elven alapulnak, amelyek POUR-t alkotnak. Ne aggódj — ezek nem rideg elméleti fogalmak! Valójában nagyon gyakorlati útmutatók a mindenki számára használható tartalom készítéséhez.
+### A POUR-alapelvek: az akadálymentesség alapjai
 
-Amint rászoksz a POUR szemléletre, az akadálymentességi döntéshozatal jóval intuitívabbá válik. Olyan, mintha egy mentális ellenőrző listád lenne, amely vezeti a tervezési választásaidat. Nézzük meg:
+A Web Content Accessibility Guidelines (WCAG) négy alapelvre épül, amelyeket a POUR betűszó foglal össze. Ne aggódj – ezek nem száraz, tudományos fogalmak! Valójában gyakorlati irányelvek ahhoz, hogy mindenki számára működő tartalmakat készíts.
+
+Ha elsajátítod a POUR-alapelveket, sokkal magától értetődőbbé válik az akadálymentességgel kapcsolatos döntések meghozatala. Olyan ez, mintha lenne egy mentális ellenőrzőlistád, amely irányt mutat a tervezési döntéseidben. Nézzük részletesebben:
 
 ```mermaid
 flowchart LR
-    A[🔍 ÉRTHETŐ<br/>Érzékelhetik-e a felhasználók?] --> B[🎮 MŰKÖDHETŐ<br/>Használhatják-e a felhasználók?]
-    B --> C[📖 ÉRTHETŐ<br/>Megértik-e a felhasználók?]
-    C --> D[💪 ROBUSZTUS<br/>Működik-e mindenhol?]
+    A[🔍 PERCEIVABLE<br/>Can users sense it?] --> B[🎮 OPERABLE<br/>Can users use it?]
+    B --> C[📖 UNDERSTANDABLE<br/>Can users get it?]
+    C --> D[💪 ROBUST<br/>Does it work everywhere?]
     
-    A1[Alternatív szöveg<br/>Feliratok<br/>Kontraszt] --> A
-    B1[Billentyűzet hozzáférés<br/>Nincs roham<br/>Időkorlátok] --> B
-    C1[Világos nyelvezet<br/>Előre látható<br/>Hibajavítás] --> C
-    D1[Érvényes kód<br/>Kompatibilis<br/>Jövőbiztos] --> D
+    A1[Alt text<br/>Captions<br/>Contrast] --> A
+    B1[Keyboard access<br/>No seizures<br/>Time limits] --> B
+    C1[Clear language<br/>Predictable<br/>Error help] --> C
+    D1[Valid code<br/>Compatible<br/>Future-proof] --> D
     
     style A fill:#e1f5fe
     style B fill:#e8f5e8
     style C fill:#fff3e0
     style D fill:#f3e5f5
 ```
-**🔍 Érzékelhető**: Az információnak oly módon kell megjelenni, hogy a felhasználók az elérhető érzékszerveiken keresztül érzékelhessék azt
 
-- Szöveges alternatívákat biztosítani nem szöveges tartalmakhoz (képek, videók, hangok)
-- Biztosítani kell a megfelelő színkontrasztot minden szöveg és felület esetén
-- Feliratok és leiratok biztosítása multimédiás tartalmakhoz
-- Olyan tartalmat tervezni, amely 200%-os nagyítás esetén is működik
-- Több érzékszervi jellemző használata (nem csak a szín) az információ közvetítéséhez
+**🔍 Észlelhetőség**: Az információt olyan módon kell megjeleníteni, hogy a felhasználók az általuk használható érzékszerveikkel észlelhessék
 
-**🎮 Használható**: Az összes felületi elemet működtetni kell az elérhető bevitel módokon keresztül
+- Biztosíts szöveges alternatívát a nem szöveges tartalmakhoz (képekhez, videókhoz, hanganyagokhoz)
+- Biztosíts megfelelő színkontrasztot minden szöveghez és felhasználói felületi elemhez
+- Kínálj feliratokat és átiratokat a multimédiás tartalmakhoz
+- Úgy tervezd meg a tartalmat, hogy 200%-os nagyítás esetén is működőképes maradjon
+- Többféle érzékszervi jellemzőt használj az információ közvetítésére (ne csak a színt)
 
-- Minden funkció elérhető legyen billentyűzetről történő navigációval
-- Biztosítani kell a felhasználóknak elegendő időt az olvasásra és az interakcióra
-- Elkerülni az olyan tartalmat, ami görcsöt vagy vestibuláris zavarokat okozhat
-- Segíteni a hatékony navigációt világos szerkezettel és jelölőpontokkal
-- Biztosítani, hogy az interaktív elemek célterülete megfelelő méretű legyen (minimum 44px)
+**🎮 Működtethetőség**: A felület minden elemének működtethetőnek kell lennie az elérhető beviteli módokkal
 
-**📖 Érthető**: Az információnak és a kezelőfelületnek egyértelműnek és könnyen érthetőnek kell lennie
+- Tedd elérhetővé az összes funkciót billentyűzetes navigációval
+- Biztosíts elegendő időt a felhasználóknak a tartalom elolvasására és használatára
+- Kerüld az olyan tartalmat, amely epilepsziás rohamokat vagy vesztibuláris zavarokat okozhat
+- Segítsd a hatékony navigációt egyértelmű szerkezettel és tájékozódási pontokkal
+- Gondoskodj az interaktív elemek megfelelő célméretéről (legalább 44 px)
 
-- Egyértelmű, egyszerű nyelvhasználat a célközönség számára megfelelően
-- Biztosítani, hogy a tartalom kiszámíthatóan, következetesen jelenjen meg és működjön
-- Világos utasításokat és hibajelzéseket adni a felhasználói bevitelhez
-- Segíteni a felhasználókat a hibák megértésében és javításában űrlapoknál
-- Logikus olvasási sorrend és információs hierarchia alkalmazása
+**📖 Érthetőség**: Az információnak és a felhasználói felület működésének világosnak és érthetőnek kell lennie
 
-**💪 Robusztus**: A tartalomnak megbízhatóan működnie kell különböző technológiák és asszisztív eszközök esetén
+- Használj a célközönség számára megfelelő, világos és egyszerű nyelvezetet
+- Gondoskodj róla, hogy a tartalom kiszámítható és következetes módon jelenjen meg és működjön
+- Adj világos útmutatást és hibaüzeneteket a felhasználói bevitelhez
+- Segítsd a felhasználókat az űrlapokon elkövetett hibák megértésében és javításában
+- Rendezd a tartalmat logikus olvasási sorrendbe és információs hierarchiába
+
+**💪 Robusztusság**: A tartalomnak megbízhatóan kell működnie a különféle technológiákkal és kisegítő eszközökkel
 
 - **Használj érvényes, szemantikus HTML-t alapként**
-- **Biztosíts kompatibilitást a jelenlegi és jövőbeli asszisztív technológiákkal**
-- **Kövess webes szabványokat és legjobb gyakorlatokat a jelölés készítésekor**
-- **Teszteld különböző böngészőkben, eszközökön és segédeszközökkel**
-- **Strukturáld úgy a tartalmat, hogy az fokozatosan degradálódjon, ha az fejlett funkciók nem támogatottak**
+- **Biztosíts kompatibilitást a jelenlegi és jövőbeli kisegítő technológiákkal**
+- **Kövesd a webes szabványokat és a jelölés bevált gyakorlatait**
+- **Teszteld különböző böngészőkben, eszközökön és kisegítő technológiákkal**
+- **Úgy strukturáld a tartalmat, hogy fejlett funkciók támogatásának hiányában is megfelelően működjön**
 
-### 🎯 **POUR elvek ellenőrzése: Megjegyzés**
+### 🎯 **A POUR-alapelvek ellenőrzése: rögzítsük a tanultakat**
 
-**Gyors reflektálás az alapokra:**
-- Tudsz mondani olyan weboldal jellemzőt, ami egyik POUR elvet sem tart be?
-- Melyik elv tűnik számodra legtermészetesebbnek fejlesztőként?
-- Hogyan javíthatják ezek az elvek a tervezést mindenki számára, nem csak a fogyatékkal élőknek?
+**Rövid gondolatébresztő az alapelvekről:**
+- Eszedbe jut olyan weboldalfunkció, amely mindegyik POUR-alapelvnek nem felel meg?
+- Fejlesztőként melyik alapelv tűnik számodra a legtermészetesebbnek?
+- Hogyan javíthatnák ezek az alapelvek a dizájnt mindenki, nem csak a fogyatékossággal élők számára?
 
 ```mermaid
 quadrantChart
-    title POUR elvek hatásmátrixa
-    x-axis Alacsony erőfeszítés --> Magas erőfeszítés
-    y-axis Alacsony hatás --> Magas hatás
-    quadrant-1 Gyors sikerek
-    quadrant-2 Nagy projektek
-    quadrant-3 Későbbre tervezve
-    quadrant-4 Stratégiai fókusz
+    title POUR Principles Impact Matrix
+    x-axis Low Effort --> High Effort
+    y-axis Low Impact --> High Impact
+    quadrant-1 Quick Wins
+    quadrant-2 Major Projects
+    quadrant-3 Consider Later
+    quadrant-4 Strategic Focus
     
     Alt Text: [0.2, 0.9]
     Color Contrast: [0.3, 0.8]
@@ -292,26 +297,27 @@ quadrantChart
     ARIA Complex: [0.8, 0.7]
     Screen Reader Testing: [0.7, 0.6]
 ```
-> **Emlékezz**: Kezdj magas hatású, alacsony erőfeszítésű javításokkal. A szemantikus HTML és az alt szöveg adja a legnagyobb akadálymentesítési előnyt a legkisebb erőfeszítéssel!
 
-## Akadálymentes vizuális tervezés létrehozása
+> **Ne feledd**: Kezdd a nagy hatású, kevés erőfeszítést igénylő fejlesztésekkel. A szemantikus HTML és az alternatív szöveg biztosítja a legnagyobb akadálymentességi javulást a legkisebb ráfordítással!
 
-A jó vizuális tervezés és az akadálymentesség kéz a kézben jár. Ha akadálymentességet szem előtt tartva tervezel, gyakran fedezel fel tisztább, elegánsabb megoldásokat, amelyek minden felhasználónak előnyösek.
+## Akadálymentes vizuális dizájn létrehozása
 
-Vizsgáljuk meg, hogyan készíthetünk vizuálisan vonzó terveket, amelyek mindenki számára működnek, függetlenül attól, milyen látási képességekkel rendelkeznek vagy milyen körülmények között nézik a tartalmadat.
+A jó vizuális tervezés és az akadálymentesség kéz a kézben járnak. Ha az akadálymentességet szem előtt tartva tervezel, gyakran kiderül, hogy ezek a megkötések letisztultabb, elegánsabb megoldásokhoz vezetnek, amelyek minden felhasználó számára előnyösek.
+
+Nézzük meg, hogyan készíthetünk vizuálisan vonzó, mindenki számára használható terveket, tekintet nélkül a felhasználók látási képességeire vagy arra, hogy milyen körülmények között tekintik meg a tartalmaidat.
 
 ### Szín- és vizuális akadálymentességi stratégiák
 
-A szín erős kommunikációs eszköz, de soha ne legyen az egyetlen módja a fontos információ átadásának. A színek túlmutató tervezés erősebb, befogadóbb élményeket hoz létre, amelyek több helyzetben működnek.
+A szín hatékony kommunikációs eszköz, de soha nem lehet az egyetlen módja annak, ahogyan fontos információkat közölsz. Ha nem csak a színekre támaszkodva tervezel, robusztusabb, befogadóbb élményeket hozhatsz létre, amelyek több helyzetben is jól működnek.
 
-**Tervezés a színlátás különbségekhez:**
+**Tervezés a színlátás különbségeire tekintettel:**
 
-Körülbelül a férfiak 8%-ának és a nők 0,5%-ának van valamilyen színlátási különbsége (gyakran "színvakságnak" nevezik). A leggyakoribb típusok:
-- **Deuteranopia**: Piros és zöld nehéz megkülönböztetése
-- **Protanopia**: A piros halványabbnak tűnik
-- **Tritanopia**: Kék és sárga felismerési nehézség (ritka)
+A férfiak körülbelül 8%-a és a nők 0,5%-a rendelkezik valamilyen színlátási eltéréssel (ezt gyakran „színvakságnak” nevezik). A leggyakoribb típusok:
+- **Deuteranópia**: Nehézséget okoz a piros és a zöld megkülönböztetése
+- **Protanópia**: A piros halványabbnak tűnik
+- **Tritanópia**: Nehézséget okoz a kék és a sárga megkülönböztetése (ritka)
 
-**Befogadó színstratégiák:**
+**Befogadó színhasználati stratégiák:**
 
 ```css
 /* ❌ Bad: Using only color to indicate status */
@@ -338,19 +344,19 @@ Körülbelül a férfiak 8%-ának és a nők 0,5%-ának van valamilyen színlát
 }
 ```
 
-**Alapvető kontraszt követelményeken túl:**
-- Teszteld a színválasztásaidat színvakság szimulátorokkal
-- Használj mintákat, textúrákat vagy formákat a szín mellett
-- Biztosítsd, hogy az interaktív állapotok színtől függetlenül is megkülönböztethetőek legyenek
-- Vedd figyelembe, hogyan néz ki a design magas kontraszt üzemmódban
+**Az alapvető kontrasztkövetelményeken túl:**
+- Teszteld a színválasztásaidat színvakságot szimuláló eszközökkel
+- A színkódolás mellett használj mintákat, textúrákat vagy alakzatokat
+- Gondoskodj róla, hogy az interaktív állapotok színek nélkül is megkülönböztethetők legyenek
+- Vedd figyelembe, hogyan néz ki a terved nagy kontrasztú módban
 
-✅ **Teszteld a szín akadálymentességet**: Használj eszközöket, mint a [Coblis](https://www.color-blindness.com/coblis-color-blindness-simulator/), hogy lásd, hogyan jelenik meg az oldalad különböző színlátású felhasználóknak.
+✅ **Teszteld a színhasználat akadálymentességét**: Használj olyan eszközöket, mint a [Coblis](https://www.color-blindness.com/coblis-color-blindness-simulator/), hogy lásd, hogyan jelenik meg az oldalad a különböző színlátási típusú felhasználók számára.
 
 ### Fókuszjelzők és interakciótervezés
 
-A fókuszjelzők a digitális kurzor megfelelői — megmutatják a billentyűzetet használóknak, hogy hol vannak az oldalon. A jól megtervezett fókuszjelzők mindenki élményét javítják azzal, hogy egyértelművé és kiszámíthatóvá teszik az interakciókat.
+A fókuszjelzők a kurzor digitális megfelelői — megmutatják a billentyűzetet használóknak, hogy hol járnak az oldalon. A jól megtervezett fókuszjelzők az interakciókat egyértelművé és kiszámíthatóvá téve mindenki számára javítják a felhasználói élményt.
 
-**Modern fókuszjelző legjobb gyakorlatok:**
+**A modern fókuszjelzők bevált gyakorlatai:**
 
 ```css
 /* Enhanced focus styles that work across browsers */
@@ -379,36 +385,36 @@ button:focus:not(:focus-visible) {
 }
 ```
 
-**Fókuszjelző követelmények:**
-- **Láthatóság**: Legalább 3:1 kontrasztarány a környező elemekhez képest
-- **Szélesség**: Minimum 2 px vastag a teljes elem körül
-- **Tartósság**: Látható marad, amíg a fókusz el nem mozdul máshova
-- **Megkülönböztetés**: Vizualisan különböznie kell más UI állapotoktól
+**A fókuszjelzőkre vonatkozó követelmények:**
+- **Láthatóság**: A környező elemekkel legalább 3:1 kontrasztarányúnak kell lennie
+- **Szélesség**: Az elem teljes kerületén legalább 2 px vastag legyen
+- **Folyamatos láthatóság**: Maradjon látható, amíg a fókusz máshová nem kerül
+- **Megkülönböztethetőség**: Vizuálisan különbözzön a felhasználói felület többi állapotától
 
-> 💡 **Tervezési tipp**: A nagyszerű fókuszjelzők gyakran kombinálják a körvonalat, dobozárnyékot és színváltoztatást, hogy minden háttéren és kontextusban látható legyen.
+> 💡 **Tervezési tipp**: A nagyszerű fókuszjelzők gyakran körvonal, box-shadow és színváltozások kombinációjával biztosítják a láthatóságot különböző háttereken és környezetekben.
 
-✅ **Ellenőrizd a fókuszjelzőket**: Navigálj a weboldaladon Tab billentyűvel és jegyezd fel, mely elemeknek van egyértelmű fókuszjelzőjük. Vannak-e nehezen látható vagy teljesen hiányzó fókuszjelzők?
+✅ **Ellenőrizd a fókuszjelzőket**: Haladj végig a webhelyeden a Tab billentyűvel, és jegyezd fel, mely elemeken van egyértelmű fókuszjelző. Van olyan, amelyik nehezen látható, vagy teljesen hiányzik?
 
-### Szemantikus HTML: az akadálymentesség alapja
+### Szemantikus HTML: Az akadálymentesség alapja
 
-A szemantikus HTML olyan, mint egy GPS rendszer a segítő technológiák számára a weboldaladon. Ha a megfelelő HTML elemeket használod a rendeltetésüknek megfelelően, akkor tulajdonképpen részletes térképet adsz a képernyőolvasóknak, billentyűzeteknek és más eszközöknek, hogy hatékonyan navigáljanak.
+A szemantikus HTML olyan, mintha GPS-t adnál a webhelyedhez a kisegítő technológiák számára. Ha a HTML-elemeket a rendeltetésüknek megfelelően használod, lényegében részletes útmutatót adsz a képernyőolvasóknak, billentyűzeteknek és más eszközöknek, hogy hatékonyan segíthessék a felhasználókat a navigálásban.
 
-Íme egy analógia, ami nekem nagyon megfogta: a szemantikus HTML olyan, mintha egy jól szervezett könyvtárad lenne világos kategóriákkal és segítő táblákkal szemben egy raktárral, ahol a könyvek össze vannak dobálva. Mindkettőben megvannak ugyanazok a könyvek, de melyikben keresnél szívesebben valamit? Pontosan!
+Íme egy hasonlat, ami nekem sokat segített: a szemantikus HTML olyan, mint a különálló kategóriákkal és hasznos jelzésekkel ellátott, jól rendezett könyvtár a véletlenszerűen szétszórt könyvekkel teli raktárral szemben. Mindkét helyen ugyanazok a könyvek vannak, de melyikben keresnél szívesebben valamit? Pontosan!
 
 ```mermaid
 flowchart TD
-    A[🏠 HTML dokumentum] --> B[📰 fejléc]
-    A --> C[🧭 navigáció]
-    A --> D[📄 fő]
-    A --> E[📋 lábléc]
+    A[🏠 HTML Document] --> B[📰 header]
+    A --> C[🧭 nav]
+    A --> D[📄 main]
+    A --> E[📋 footer]
     
-    B --> B1[h1: Webhely neve<br/>Logó & arculat]
-    C --> C1[ul: Navigáció<br/>Elsődleges linkek]
-    D --> D1[cikk: Tartalom<br/>szakasz: Alkérdések]
-    D --> D2[melléklet: Oldalsáv<br/>Kapcsolódó tartalom]
-    E --> E1[navigáció: Lábléclinkek<br/>Szerzői jogi információ]
+    B --> B1[h1: Site Name<br/>Logo & branding]
+    C --> C1[ul: Navigation<br/>Primary links]
+    D --> D1[article: Content<br/>section: Subsections]
+    D --> D2[aside: Sidebar<br/>Related content]
+    E --> E1[nav: Footer links<br/>Copyright info]
     
-    D1 --> D1a[h1: Oldalcím<br/>h2: Fő szakaszok<br/>h3: Alkérdések]
+    D1 --> D1a[h1: Page title<br/>h2: Major sections<br/>h3: Subsections]
     
     style A fill:#e3f2fd
     style B fill:#e8f5e8
@@ -416,7 +422,8 @@ flowchart TD
     style D fill:#f3e5f5
     style E fill:#e0f2f1
 ```
-**Az akadálymentes oldalstruktúra építőkövei:**
+
+**Az akadálymentes oldalszerkezet építőelemei:**
 
 ```html
 <!-- Landmark elements provide page navigation structure -->
@@ -473,60 +480,61 @@ flowchart TD
 
 **Miért alakítja át a szemantikus HTML az akadálymentességet:**
 
-| Szemantikus Elem | Cél | Képernyőolvasó előny |
-|------------------|-----|-----------------------|
-| `<header>` | Oldal vagy szekció fejléc | "Banner látnivaló" - gyors navigáció a tetejére |
-| `<nav>` | Navigációs linkek | "Navigációs látnivaló" - navigációs szekciók listája |
-| `<main>` | Elsődleges oldal tartalom | "Fő látnivaló" - közvetlen ugrás a tartalomra |
-| `<article>` | Önálló tartalom | Kijelöli a cikk határait |
-| `<section>` | Témakörök tartalom | Tartalmi struktúrát biztosít |
-| `<aside>` | Kapcsolódó oldalsáv tartalom | "Kiegészítő látnivaló" |
-| `<footer>` | Oldal vagy szekció lábléc | "Tartalmi információ látnivaló" |
+| Szemantikus elem | Rendeltetés | Előny a képernyőolvasók számára |
+|------------------|---------|----------------------|
+| `<header>` | Oldal- vagy szakaszfejléc | „Banner” tájékozódási pont – gyors navigáció az oldal tetejére |
+| `<nav>` | Navigációs hivatkozások | „Navigation” tájékozódási pont – a navigációs szakaszok listája |
+| `<main>` | Az oldal elsődleges tartalma | „Main” tájékozódási pont – közvetlen ugrás a tartalomhoz |
+| `<article>` | Önálló tartalom | Jelzi a cikk határait |
+| `<section>` | Tematikus tartalomcsoportok | Strukturálja a tartalmat |
+| `<aside>` | Kapcsolódó oldalsávos tartalom | „Complementary” tájékozódási pont |
+| `<footer>` | Az oldal vagy a szakasz lábléce | „Contentinfo” tájékozódási pont |
 
-**Képernyőolvasó szuperképességek szemantikus HTML-lel:**
-- **Látnivaló alapú navigáció**: Azonnal ugrás a főbb oldalrészek között
-- **Címsorok vázlata**: Tartalomjegyzék generálása a címsorstruktúrából
-- **Elem listák**: Minden link, gomb vagy űrlap vezérlő listája készítése
-- **Kontekstus tudatosság**: Értelmezi a tartalmi szekciók közötti kapcsolatokat
+**A képernyőolvasók szuperképességei szemantikus HTML-lel:**
+- **Navigálás a tájékozódási pontok között**: Azonnali ugrás az oldal főbb szakaszai között
+- **Címsorvázlat**: Tartalomjegyzék készítése a címsorok szerkezetéből
+- **Elemek listázása**: Az összes hivatkozás, gomb vagy űrlapvezérlő listázása
+- **Környezetérzékelés**: A tartalmi szakaszok közötti kapcsolatok megértése
 
-> 🎯 **Gyors teszt**: Próbáld meg navigálni az oldalad képernyőolvasóval látnivaló gyorsbillentyűkkel (D látnivaló, H címsor, K link NVDA/JAWS alatt). Értelmes a navigáció?
+> 🎯 **Gyors teszt**: Próbálj meg képernyőolvasóval navigálni a webhelyeden a tájékozódásipont-parancsikonok használatával (D a tájékozódási ponthoz, H a címsorhoz, K a hivatkozáshoz NVDA/JAWS esetén). Érthető a navigáció?
 
-### 🏗️ **Szemantikus HTML mesterellenőrzés: Erős alapok építése**
+### 🏗️ **Szemantikus HTML-ismeretek ellenőrzése: erős alapok építése**
 
-**Értékeljük a szemantikus tudásodat:**
-- Fel tudod ismerni a látnivalókat egy oldalon csak az HTML alapján?
-- Hogyan magyaráznád el egy barátnak a `<section>` és a `<div>` közötti különbséget?
-- Mi az első dolog, amit megnéznél, ha egy képernyőolvasó felhasználó navigációs problémát jelentene?
+**Mérjük fel a szemantikus HTML-lel kapcsolatos tudásodat:**
+- Fel tudod ismerni egy weboldal tájékozódási pontjait pusztán a HTML megtekintésével?
+- Hogyan magyaráznád el egy barátodnak a `<section>` és a `<div>` közötti különbséget?
+- Mi az első dolog, amit ellenőriznél, ha egy képernyőolvasót használó személy navigációs problémát jelezne?
 
 ```mermaid
 stateDiagram-v2
-    [*] --> UnsementicHTML: div leves
-    UnsementicHTML --> SemanticHTML: Jelölőhelyek hozzáadása
-    SemanticHTML --> AccessibleHTML: Tesztelés AT-vel
-    AccessibleHTML --> [*]: Felhasználó siker!
+    [*] --> UnsementicHTML: div soup
+    UnsementicHTML --> SemanticHTML: Add landmarks
+    SemanticHTML --> AccessibleHTML: Test with AT
+    AccessibleHTML --> [*]: User success!
     
     note right of UnsementicHTML
-        Képernyőolvasók elvesznek
-        Billentyűzetes navigáció hibás
+        Screen readers lost
+        Keyboard nav broken
     end note
     
     note right of AccessibleHTML
-        Tiszta navigáció
-        Hatékony böngészés
+        Clear navigation
+        Efficient browsing
     end note
 ```
-> **Professzionális tipp**: A jó szemantikus HTML automatikusan megoldja az akadálymentességi problémák kb. 70%-át. Ezt az alapot sajátítsd el jól, és jó úton vagy!
 
-✅ **Ellenőrizd a szemantikus struktúrát**: Használd a böngésződ Fejlesztői eszközeiben az Akadálymentességi panelt az akadálymentességi fa megtekintéséhez, és győződj meg róla, hogy a markup logikus szerkezetet eredményez.
+> **Profi meglátás**: A jó szemantikus HTML automatikusan megoldja az akadálymentességi problémák körülbelül 70%-át. Sajátítsd el ezt az alapot, és máris jó úton haladsz!
 
-### Címsor hierarchia: Logikus tartalomvázlat készítése
+✅ **Ellenőrizd a szemantikus szerkezetet**: A böngésződ fejlesztői eszközeinek akadálymentességi paneljén tekintsd meg az akadálymentességi fát, és ellenőrizd, hogy a jelölésed logikus szerkezetet hoz-e létre.
 
-A címsorok rendkívül fontosak az akadálymentes tartalomhoz — olyanok, mint a gerinc, ami mindent összetart. A képernyőolvasó felhasználók nagyban támaszkodnak a címsorokra a tartalom megértéséhez és navigálásához. Olyan, mintha tartalomjegyzéket adnál az oldaladhoz.
+### Címsorhierarchia: A tartalom logikus vázlatának kialakítása
 
-**Íme a fő szabály a címsorokhoz:**
-Soha ne ugorj át szinteket. Mindig haladj logikusan `<h1>`-től `<h2>`-ig, majd `<h3>`-ig, és így tovább. Emlékszel amikor iskolában vázlatokat készítettél? Pont ugyanez az elv: nem ugrándoznál "I. Fő pont"-ról közvetlenül "C. Alpont-al-alponton"-ra "A. Alponton" nélkül, ugye?
+A címsorok alapvetően fontosak az akadálymentes tartalomban — olyanok, mint a gerinc, amely mindent összetart. A képernyőolvasót használók nagymértékben támaszkodnak a címsorokra a tartalom megértéséhez és az abban való navigáláshoz. Gondolj rájuk úgy, mint az oldalad tartalomjegyzékére.
 
-**Tökéletes címsor struktúra példa:**
+**Íme a címsorok aranyszabálya:**
+Soha ne hagyj ki szinteket. Mindig logikusan haladj a `<h1>` szinttől a `<h2>` szinten át a `<h3>` szintig, és így tovább. Emlékszel, amikor az iskolában vázlatokat készítettél? Pontosan ugyanez az elv — nem ugranál az „I. Fő gondolat”-ról egyenesen a „C. Al-alpont”-ra anélkül, hogy közben szerepelne az „A. Alpont”, ugye?
+
+**Példa tökéletes címsorszerkezetre:**
 
 ```html
 <!-- ✅ Excellent: Logical, hierarchical progression -->
@@ -565,34 +573,34 @@ Soha ne ugorj át szinteket. Mindig haladj logikusan `<h1>`-től `<h2>`-ig, majd
 <h1>Another main heading?</h1> <!-- Multiple h1s -->
 ```
 
-**Címsor legjobb gyakorlatok:**
-- **Egy `<h1>` oldalanként**: Általában az oldal fő címe vagy elsődleges tartalmi címsora
-- **Logikus előrehaladás**: Soha ne hagyj ki szinteket (h1 → h2 → h3, ne h1 → h3)
-- **Értelmes tartalom**: A címsorok értelmesek legyenek, ha kontextus nélkül olvassák őket
-- **Vizuális stílus CSS-sel**: Megjelenéshez CSS-t használj, a HTML szintjeit a szerkezethez
+**A címsorok bevált gyakorlatai:**
+- **Oldalanként egy `<h1>`**: Általában az oldal főcíme vagy a fő tartalmi címsor
+- **Logikus sorrend**: Soha ne hagyj ki szinteket (h1 → h2 → h3, ne h1 → h3)
+- **Leíró tartalom**: Legyenek a címsorok akkor is érthetők, ha a szövegkörnyezetükből kiragadva olvassák őket
+- **Vizuális stílus CSS-sel**: A megjelenéshez használj CSS-t, a szerkezethez pedig HTML-szinteket
 
-**Képernyőolvasó navigációs statisztikák:**
-- A képernyőolvasó felhasználók 68%-a címsorok alapján navigál ([WebAIM felmérés](https://webaim.org/projects/screenreadersurvey9/#finding))
-- A felhasználók logikus címsorvázlatot várnak el
-- A címsorok adják az oldal szerkezetének leggyorsabb megértési módját
+**Statisztikák a képernyőolvasós navigációról:**
+- A képernyőolvasót használók 68%-a címsorok alapján navigál ([WebAIM-felmérés](https://webaim.org/projects/screenreadersurvey9/#finding))
+- A felhasználók logikus címsorvázlatra számítanak
+- A címsorok segítségével lehet a leggyorsabban megérteni az oldal szerkezetét
 
-> 💡 **Professzionális tipp**: Használj böngésző kiegészítőket, például a "HeadingsMap"-et, hogy vizualizáld a címsor struktúrádat. Olyannak kell lennie, mint egy jól szervezett tartalomjegyzék.
+> 💡 **Profi tipp**: Használj olyan böngészőbővítményeket, mint a „HeadingsMap”, hogy megjelenítsd a címsorszerkezetet. Olyannak kell lennie, mint egy jól rendezett tartalomjegyzéknek.
 
-✅ **Teszteld a címsor struktúrát**: Használj képernyőolvasó címsor navigációt (H billentyű NVDA-ben), hogy gyorsan ugorj a címsorok között. A haladás logikusan meséli el a tartalom történetét?
+✅ **Teszteld a címsorszerkezetet**: A címsornavigációval (NVDA-ban a H billentyűvel) ugorj végig a címsorokon. Logikusan meséli el a sorrend a tartalom történetét?
 
-### Fejlett vizuális akadálymentességi technikák
+### Haladó vizuális akadálymentességi technikák
 
-A kontraszt és a szín alapjain túl vannak kifinomult technikák, amelyek valóban befogadó vizuális élményt hoznak létre. Ezek a módszerek biztosítják, hogy a tartalmad különböző megtekintési körülmények között és segédeszközökkel is működjön.
+A kontraszttal és a színekkel kapcsolatos alapokon túl léteznek kifinomult technikák, amelyekkel valóban befogadó vizuális élményeket hozhatsz létre. Ezekkel a módszerekkel biztosíthatod, hogy a tartalom különböző megtekintési körülmények és kisegítő technológiák mellett is megfelelően működjön.
 
-**Fontos vizuális kommunikációs stratégiák:**
+**Alapvető vizuális kommunikációs stratégiák:**
 
-- **Több módusú visszajelzés**: Kombináld a vizuális, szöveges és néha hang alapú jeleket
-- **Fokozatos felfedés**: Tálald az információt könnyen emészthető darabokban
-- **Konzisztens interakciós minták**: Használj ismerős UI konvenciókat
-- **Reszponzív tipográfia**: Méretezd a szöveget eszközöktől függően
-- **Betöltési és hibastátuszok**: Nyújts egyértelmű visszajelzést minden felhasználói művelethez
+- **Többféle visszajelzés**: Vizuális, szöveges és esetenként hangjelzések kombinálása
+- **Fokozatos információmegjelenítés**: Az információk könnyen befogadható részekben való bemutatása
+- **Következetes interakciós minták**: Ismerős felhasználói felületi konvenciók használata
+- **Rugalmas tipográfia**: A szöveg megfelelő méretezése a különböző eszközökön
+- **Betöltési és hibaállapotok**: Egyértelmű visszajelzés biztosítása minden felhasználói művelethez
 
-**CSS segédeszközök az akadálymentességhez:**
+**CSS-segédeszközök a fokozott akadálymentességért:**
 
 ```css
 /* Screen reader only text - visually hidden but accessible */
@@ -648,43 +656,43 @@ A kontraszt és a szín alapjain túl vannak kifinomult technikák, amelyek val�
 }
 ```
 
-> 🎯 **Akadálymentességi minta**: A "skip link" kulcsfontosságú a billentyűzetet használó felhasználók számára. Ennek kell lennie az oldal első fókuszálható elemének, és közvetlenül a fő tartalomra kell ugrania.
+> 🎯 **Akadálymentességi minta**: Az „ugrási hivatkozás” elengedhetetlen a billentyűzetet használók számára. Az oldal első fókuszálható elemének kell lennie, és közvetlenül a fő tartalmi területre kell ugrania.
 
-✅ **Valósítsd meg a ugró navigációt**: Adj hozzá skip linkeket az oldalakhoz és teszteld őket a Tab megnyomásával az oldal betöltésekor. Meg kell jelenniük és lehetővé kell tenniük a fő tartalomra ugrást.
+✅ **Valósítsd meg a kihagyó navigációt**: Adj ugrási hivatkozásokat az oldalaidhoz, majd teszteld őket úgy, hogy az oldal betöltése után azonnal megnyomod a Tab billentyűt. Meg kell jelenniük, és lehetővé kell tenniük a fő tartalomra ugrást.
 
-## Értelmes link szöveg készítése
+## Értelmes hivatkozásszövegek készítése
 
-A linkek gyakorlatilag az internet autópályái, de a rosszul megírt link szöveg olyan, mintha olyan útjelző táblák lennének, amik csak annyit mondanak: "Hely", ahelyett hogy "Chicago belváros" lenne. Nem túl hasznos, igaz?
+A hivatkozások lényegében az internet autópályái, de a rosszul megírt hivatkozásszöveg olyan, mintha az útjelző táblákon a „Hely” felirat állna a „Chicago belvárosa” helyett. Nem túl hasznos, igaz?
 
-Valami, ami nagyon meglepett, amikor először tanultam: a képernyőolvasók ki tudják szedni az oldal összes linkjét és egy nagy listaként megmutatni. Képzeld el, ha valaki átadna neked egy címtárat az oldalad összes linkjével. Mindegyik értelmes lenne önmagában? Ez az a teszt, amin a link szövegnek át kell mennie!
+Amikor először hallottam róla, teljesen ledöbbentett: a képernyőolvasók ki tudják gyűjteni az oldal összes hivatkozását, és egyetlen nagy listában jelenítik meg őket. Képzeld el, hogy valaki átadja neked az oldaladon szereplő összes hivatkozás jegyzékét. Mindegyik érthető lenne önmagában? Ezt kell kiállnia a hivatkozásszövegednek!
 
-### Link navigációs minták megértése
+### A hivatkozásokkal való navigáció mintáinak megértése
 
-A képernyőolvasók erőteljes link navigációs funkciókat kínálnak, amelyek jó link szövegre épülnek:
+A képernyőolvasók hatékony navigációs funkciókat kínálnak a hivatkozásokhoz, amelyek a jól megírt hivatkozásszövegekre támaszkodnak:
 
-**Link navigációs módok:**
-- **Sorrendi olvasás**: A linkeket kontextusba helyezve olvassák, mint a tartalom részeit
-- **Link lista generálás**: Az oldal összes linkjének kompakt kereshető listája
-- **Gyors navigáció**: Ugrás linkek között billentyűparancsokkal (K NVDA-ben)
-- **Keresés**: Konkrét linkek megtalálása részleges szöveg beírásával
+**Navigációs módszerek hivatkozásokhoz:**
+- **Folyamatos felolvasás**: A hivatkozások a szövegkörnyezetükben, a tartalom folyásának részeként hangzanak el
+- **Hivatkozáslista létrehozása**: Az oldal összes hivatkozása egy kereshető jegyzékbe kerül
+- **Gyors navigáció**: Ugrás a hivatkozások között billentyűparancsokkal (NVDA-ban a K billentyűvel)
+- **Keresési funkció**: Részleges szöveg beírásával kereshetsz konkrét hivatkozásokat
 
-**Miért számít a kontextus:**
-Amikor képernyőolvasó felhasználók link listát generálnak, ilyesmit látnak:
-- "Jelentés letöltése"
-- "További információ"
-- "Kattints ide"
-- "Adatvédelmi szabályzat"
-- "Kattints ide"
+**Miért fontos a szövegkörnyezet:**
+Amikor a képernyőolvasót használók létrehoznak egy hivatkozáslistát, ilyesmit látnak:
+- „Jelentés letöltése”
+- „További információ”
+- „Kattintson ide”
+- „Adatvédelmi szabályzat”
+- „Kattintson ide”
 
-Csak két link ad hasznos információt kontextus nélkül!
+E hivatkozások közül csak kettő nyújt hasznos információt a szövegkörnyezetéből kiragadva!
 
-> 📊 **Felhasználói hatás**: A képernyőolvasó felhasználók link listákat átnézve próbálják gyorsan érteni az oldal tartalmát. Az általános link szöveg miatt vissza kell menniük minden link kontextusához, ami jelentősen lassítja a böngészést.
+> 📊 **Felhasználói hatás**: A képernyőolvasót használók a hivatkozáslistákat böngészve gyorsan szeretnék megérteni az oldal tartalmát. Az általános hivatkozásszövegek miatt vissza kell térniük az egyes hivatkozások szövegkörnyezetéhez, ami jelentősen lelassítja a böngészést.
 
-### Elkerülendő gyakori link szöveg hibák
+### Gyakori hivatkozásszöveg-hibák, amelyeket érdemes elkerülni
 
-Az, hogy mit ne csináljunk, segít felismerni és javítani az akadálymentességi problémákat a már meglévő tartalomban.
+Ha megérted, mi nem működik, könnyebben felismerheted és kijavíthatod a meglévő tartalmak akadálymentességi problémáit.
 
-**❌ Általános link szöveg, ami nem ad kontextust:**
+**❌ Kontextust nem adó, általános hivatkozásszövegek:**
 
 ```html
 <!-- Meaningless when read from a link list -->
@@ -710,17 +718,17 @@ Az, hogy mit ne csináljunk, segít felismerni és javítani az akadálymentess�
 <a href="/contact">Go</a> | <a href="/about">See</a> | <a href="/help">View</a>
 ```
 
-**Miért buknak el ezek a minták:**
-- **"Kattints ide"** nem mond semmit a célról
-- **"Olvass tovább"** többször ismételve zavaró
-- **Nyers URL-ek** nehezen érthetőek és kiejthetőek képernyőolvasóval
-- **Egyetlen szavak**, mint a "Menj" vagy "Nézd" leírás nélküli kontextus nélkül
+**Miért nem működnek ezek a megoldások:**
+- A **„Kattintson ide”** nem árulja el a felhasználóknak, hová vezet a hivatkozás
+- A többször ismétlődő **„További információ”** zavart okoz
+- A **nyers URL-eket** a képernyőolvasóknak nehéz érthetően felolvasniuk
+- Az olyan **egyszavas szövegekből**, mint az „Ugrás” vagy a „Megnézés”, hiányzik a leíró szövegkörnyezet
 
-### Kiváló link szöveg írása
+### Kiváló hivatkozásszövegek írása
 
-A leíró link szöveg mindenkinek előnyös — látó felhasználó gyorsan átfuthatja a linkeket, képernyőolvasó felhasználó azonnal megérti a célt.
+A leíró hivatkozásszövegek mindenkinek hasznosak — a látó felhasználók gyorsan át tudják futni a hivatkozásokat, a képernyőolvasót használók pedig azonnal megértik, hová vezetnek.
 
-**✅ Tiszta, leíró link szöveg példák:**
+**✅ Példák egyértelmű, leíró hivatkozásszövegekre:**
 
 ```html
 <!-- Descriptive text that explains the destination -->
@@ -747,18 +755,18 @@ A leíró link szöveg mindenkinek előnyös — látó felhasználó gyorsan á
 <a href="/help">Get help with your account</a>
 ```
 
-**Link szöveg legjobb gyakorlatok:**
-- **Légy specifikus**: "A negyedéves pénzügyi jelentés letöltése" vs. "Letöltés"
-- **Tüntesd fel a fájl típusát és méretét**: "(PDF, 1,2MB)" letölthető fájloknál
-- **Jelöld, ha a link külső ablakban nyílik meg**: "(új ablakban nyílik)" ahol szükséges
-- **Használj aktív nyelvezetet**: "Lépj kapcsolatba velünk" vs. "Kapcsolat oldal"
-- **Tartsd tömören**: Törekedj 2-8 szó között, ha lehetséges
+**A hivatkozásszövegek bevált gyakorlatai:**
+- **Légy konkrét**: „Töltsd le a negyedéves pénzügyi jelentést” a „Letöltés” helyett
+- **Add meg a fájl típusát és méretét**: Letölthető fájloknál „(PDF, 1,2 MB)”
+- **Jelezd, ha a hivatkozás külső oldalra vezet**: Szükség esetén „(új ablakban nyílik meg)”
+- **Használj cselekvést kifejező nyelvezetet**: „Vedd fel velünk a kapcsolatot” a „Kapcsolat” helyett
+- **Fogalmazz tömören**: Ha lehet, törekedj 2–8 szóra
 
-### Fejlett link akadálymentességi minták
+### Haladó akadálymentességi minták hivatkozásokhoz
 
-Néha a vizuális tervezési korlátok vagy technikai követelmények speciális megoldásokat igényelnek. Íme kifinomult technikák tipikus kihívásokra:
+Néha a vizuális tervezés korlátai vagy a műszaki követelmények speciális megoldásokat igényelnek. Íme néhány kifinomult technika a gyakori, nehéz esetekhez:
 
-**ARIA használata a kontextus erősítésére:**
+**ARIA használata a szövegkörnyezet bővítésére:**
 
 ```html
 <!-- When button text must be short but needs more context -->
@@ -778,7 +786,7 @@ Néha a vizuális tervezési korlátok vagy technikai követelmények speciális
 <p id="sustainability-summary">Detailed breakdown of our 2024 environmental goals and achievements</p>
 ```
 
-**Fájltípus és külső cél jelölése:**
+**Fájltípusok és külső célok jelzése:**
 
 ```html
 <!-- Method 1: Include information in visible link text -->
@@ -827,49 +835,50 @@ Néha a vizuális tervezési korlátok vagy technikai követelmények speciális
 }
 ```
 
-> ⚠️ **Fontos**: Ha `target="_blank"`-et használsz, mindig tájékoztasd a felhasználókat, hogy a link új ablakban vagy fülön nyílik meg. A váratlan navigációváltozás zavaró lehet.
+> ⚠️ **Fontos**: A `target="_blank"` használatakor mindig tájékoztasd a felhasználókat arról, hogy a hivatkozás új ablakban vagy lapon nyílik meg. A váratlan navigációs változások zavaróak lehetnek.
 
-✅ **Teszteld a link kontextust**: Használd a böngésződ fejlesztői eszközeit, hogy készíts listát az oldal összes linkjéről. Érted az egyes linkek célját kontextus nélkül is?
+✅ **Teszteld a hivatkozások szövegkörnyezetét**: A böngésződ fejlesztői eszközeivel készíts listát az oldaladon található összes hivatkozásról. Meg tudod érteni mindegyik célját a környező szövegkörnyezet nélkül?
 
-## ARIA: HTML akadálymentesség felpörgetése
+## ARIA: A HTML akadálymentességének turbózása
 
-[Accessible Rich Internet Applications (ARIA)](https://developer.mozilla.org/docs/Web/Accessibility/ARIA) olyan, mint egy univerzális fordító a komplex webalkalmazásaid és a segítő technológiák között. Amikor a HTML önmagában nem képes kifejezni mindent, amit az interaktív komponenseid csinálnak, az ARIA lép be, hogy kitöltse ezeket a réseket.
+Az [Accessible Rich Internet Applications (ARIA)](https://developer.mozilla.org/docs/Web/Accessibility/ARIA) olyan, mint egy univerzális tolmács az összetett webalkalmazások és a kisegítő technológiák között. Ha a HTML önmagában nem képes kifejezni mindazt, amit az interaktív összetevőid tesznek, az ARIA segít kitölteni ezeket a hiányosságokat.
 
-Szeretem az ARIA-t úgy elképzelni, mint hasznos megjegyzéseket a HTML-edhez — olyasmi, mint a színpadi utasítások egy színdarabban, amik segítik a színészeket a szerepük és kapcsolataik megértésében.
+Én úgy gondolok az ARIA-ra, mintha hasznos megjegyzéseket fűzne a HTML-hez — olyanokat, mint egy színdarab forgatókönyvének színpadi utasításai, amelyek segítenek a színészeknek megérteni a szerepüket és a kapcsolataikat.
 
-**A legfontosabb szabály az ARIA kapcsán**: Mindig először használj szemantikus HTML-t, majd adj hozzá ARIA-t a javításhoz. Gondolj az ARIA-ra fűszerként, nem főételként. Javítania kell és kiegészítenie a HTML szerkezetet, soha nem helyettesítenie. Az alapot először jól csináld meg!
+**Íme az ARIA legfontosabb szabálya**: Mindig először szemantikus HTML-t használj, majd ARIA-val egészítsd ki. Gondolj az ARIA-ra fűszerként, ne főfogásként. Tisztáznia és javítania kell a HTML szerkezetét, nem pedig helyettesítenie azt. Először teremtsd meg a megfelelő alapokat!
 
-### Stratégiai ARIA alkalmazás
+### Az ARIA stratégiai alkalmazása
 
-Az ARIA hatékony, de a hatalom felelősséggel jár. Hibás ARIA rosszabbá teheti az akadálymentességet, mint ha nem lenne ARIA. Íme, mikor és hogyan használd hatékonyan:
+Az ARIA hatékony eszköz, de a nagy erő nagy felelősséggel jár. A helytelen ARIA-használat még az ARIA teljes hiányánál is ronthatja az akadálymentességet. Íme, mikor és hogyan érdemes hatékonyan használni:
 
-**✅ Használd az ARIA-t, amikor:**
-- Egyedi interaktív vezérlőket készítesz (akkordions, fülek, karusszelek)
-- Dinamikus tartalmat építesz, amely oldalfrissítés nélkül változik
-- További kontextust adsz bonyolult UI kapcsolatokhoz
-- Betöltési állapotokat vagy élő tartalom frissítéseket jelezel
-- Alkalmazásszerű felületeket építesz egyedi vezérlőkkel
+**✅ Használj ARIA-t, ha:**
+- Egyéni interaktív vezérlőket hozol létre (lenyíló panelek, lapfülek, körhinták)
+- Olyan dinamikus tartalmat készítesz, amely az oldal újratöltése nélkül változik
+- További kontextust adsz meg összetett felhasználói felületi kapcsolatokhoz
+- Betöltési állapotokat vagy élő tartalomfrissítéseket jelzel
+- Egyéni vezérlőket használó, alkalmazásszerű felületeket hozol létre
 
-**❌ Kerüld az ARIA használatát, amikor:**
-- A szabványos HTML elemek már megadják a szükséges szemantikát
-- Nem vagy biztos a helyes implementációban
-- Az információt megismétli, amit a szemantikus HTML már tartalmaz
-- Nem tesztelted valódi segítő technológiával
+**❌ Kerüld az ARIA használatát, ha:**
+- A szabványos HTML-elemek már biztosítják a szükséges szemantikát
+- Nem vagy biztos abban, hogyan kell helyesen használni
+- Olyan információt ismétel, amelyet a szemantikus HTML már megad
+- Még nem tesztelted valódi kisegítő technológiával
 
-> 🎯 **ARIA aranyszabály**: "Ne változtass szemantikán, hacsak nem muszáj, mindig biztosíts billentyűzetes hozzáférhetőséget, és tesztelj valós segédeszközzel."
+> 🎯 **Az ARIA aranyszabálya**: „Ne változtass a szemantikán, hacsak nem feltétlenül szükséges, mindig gondoskodj a billentyűzetes akadálymentességről, és tesztelj valódi kisegítő technológiával.”
+
 **Az ARIA öt kategóriája:**
 
 1. **Szerepek**: Mi ez az elem? (`button`, `tab`, `dialog`)
-2. **Tulajdonságok**: Mik a jellemzői? (`aria-required`, `aria-haspopup`)
+2. **Tulajdonságok**: Milyen jellemzői vannak? (`aria-required`, `aria-haspopup`)
 3. **Állapotok**: Mi az aktuális állapota? (`aria-expanded`, `aria-checked`)
-4. **Térképek**: Hol helyezkedik el az oldal szerkezetében? (`banner`, `navigation`, `main`)
+4. **Tájékozódási pontok**: Hol helyezkedik el az oldal szerkezetében? (`banner`, `navigation`, `main`)
 5. **Élő régiók**: Hogyan kell bejelenteni a változásokat? (`aria-live`, `aria-atomic`)
 
-### Alapvető ARIA minták modern webalkalmazásokhoz
+### Alapvető ARIA-minták modern webalkalmazásokhoz
 
-Ezek a minták megoldják az interaktív webalkalmazások leggyakoribb akadálymentesítési kihívásait:
+Ezek a minták az interaktív webalkalmazások leggyakoribb akadálymentességi kihívásaira kínálnak megoldást:
 
-**Elemerk elnevezése és leírása:**
+**Elemek elnevezése és leírása:**
 
 ```html
 <!-- aria-label: Provides accessible name when visible text isn't sufficient -->
@@ -915,7 +924,7 @@ Ezek a minták megoldják az interaktív webalkalmazások leggyakoribb akadálym
 </div>
 ```
 
-**Interaktív widget példa (accordion):**
+**Interaktív widgetpélda (harmonika):**
 
 ```html
 <div class="accordion">
@@ -937,39 +946,39 @@ Ezek a minták megoldják az interaktív webalkalmazások leggyakoribb akadálym
 ```
 
 ```javascript
-// JavaScript az akordeon állapotának kezelésére
+// JavaScript to manage accordion state
 function toggleAccordion(trigger) {
   const panel = document.getElementById(trigger.getAttribute('aria-controls'));
   const isExpanded = trigger.getAttribute('aria-expanded') === 'true';
   
-  // Állapotok váltása
+  // Toggle states
   trigger.setAttribute('aria-expanded', !isExpanded);
   panel.hidden = isExpanded;
   
-  // Változás bejelentése képernyőolvasóknak
+  // Announce change to screen readers
   const status = document.getElementById('status-updates');
   status.textContent = isExpanded ? 'Section collapsed' : 'Section expanded';
 }
 ```
 
-### ARIA megvalósítás legjobb gyakorlatai
+### Az ARIA megvalósításának bevált gyakorlatai
 
-Az ARIA hatékony, de gondos megvalósítást igényel. Ezek a irányelvek segítenek biztosítani, hogy az ARIA inkább javítsa, semmint akadályozza az akadálymentességet:
+Az ARIA hatékony eszköz, de körültekintően kell megvalósítani. Az alábbi irányelvek betartásával az ARIA javítja, nem pedig rontja az akadálymentességet:
 
 **🛡️ Alapelvek:**
 
 ```mermaid
 flowchart TD
-    A[🚀 Indulás szemantikus HTML-lel] --> B{Biztosítja az HTML a szükséges szemantikát?}
-    B -->|Igen| C[✅ Csak HTML használata]
-    B -->|Nem| D[Fontolóra venni az ARIA kiegészítést]
-    D --> E{Elérhető egyszerűbb eszközökkel?}
-    E -->|Igen| F[🔄 Egyszerűsítsd a megközelítést]
-    E -->|Nem| G[📝 Gondosan valósítsd meg az ARIA-t]
-    G --> H[🧪 Teszteld valódi AT-vel]
-    H --> I{Várakozások szerint működik?}
-    I -->|Nem| J[🔧 Hibakeresés és javítás]
-    I -->|Igen| K[✅ Siker!]
+    A[🚀 Start with semantic HTML] --> B{Does HTML provide needed semantics?}
+    B -->|Yes| C[✅ Use HTML only]
+    B -->|No| D[Consider ARIA enhancement]
+    D --> E{Can you achieve it with simpler means?}
+    E -->|Yes| F[🔄 Simplify approach]
+    E -->|No| G[📝 Implement ARIA carefully]
+    G --> H[🧪 Test with real AT]
+    H --> I{Works as expected?}
+    I -->|No| J[🔧 Debug and fix]
+    I -->|Yes| K[✅ Success!]
     J --> H
     F --> C
     
@@ -979,96 +988,99 @@ flowchart TD
     style G fill:#fff3e0
     style H fill:#f3e5f5
 ```
-1. **Elsődlegesen szemantikus HTML**: Mindig részesítsd előnyben a `<button>` elemet a `<div role="button">` helyett
-2. **Ne törj meg szemantikát**: Soha ne írj felül meglévő HTML jelentést (kerüld a `<h1 role="button">` használatát)
-3. **Tartsd meg a billentyűzetes elérhetőséget**: Minden interaktív ARIA elemnek teljesen billentyűzetesen elérhetőnek kell lennie
-4. **Tesztelj valós felhasználókkal**: Az ARIA támogatása jelentősen eltér a segédeszközök között
-5. **Kezdj egyszerűen**: A bonyolult ARIA megvalósítások nagyobb valószínűséggel hibásak
+
+1. **Először a szemantikus HTML-t használd**: Mindig részesítsd előnyben ezt: `<button>` ezzel szemben: `<div role="button">`
+2. **Ne ronts a szemantikán**: Soha ne írd felül a HTML meglévő jelentését (kerüld ezt: `<h1 role="button">`)
+3. **Biztosítsd a billentyűzetes hozzáférhetőséget**: Minden interaktív ARIA-elemnek teljes mértékben használhatónak kell lennie billentyűzettel
+4. **Tesztelj valódi felhasználókkal**: Az ARIA támogatása jelentősen eltér a kisegítő technológiák között
+5. **Kezdd egyszerűen**: Az összetett ARIA-megvalósításokban nagyobb valószínűséggel fordulnak elő hibák
 
 **🔍 Tesztelési munkafolyamat:**
 
 ```mermaid
 graph TD
-    A[ARIA kód írása] --> B[HTML érvényesítése]
-    B --> C[Csak billentyűzettel tesztelés]
-    C --> D[Képernyőolvasóval tesztelés]
-    D --> E[Böngészők közötti tesztelés]
-    E --> F{Talált problémák?}
-    F -->|Igen| G[Javítás és újratesztelés]
-    F -->|Nem| H[Megvalósítás befejezve]
+    A[Write ARIA code] --> B[Validate HTML]
+    B --> C[Test with keyboard only]
+    C --> D[Test with screen reader]
+    D --> E[Test across browsers]
+    E --> F{Issues found?}
+    F -->|Yes| G[Fix and re-test]
+    F -->|No| H[Implementation complete]
     G --> B
 ```
-**🚫 Gyakori ARIA hibák, amelyeket el kell kerülni:**
 
-- **Ellenmondó információk**: Ne legyen ellentmondás a HTML szemantikával
-- **Túlzott címkézés**: Túl sok ARIA információ eláraszthatja a felhasználókat
-- **Statikus ARIA**: Ne feledd frissíteni az ARIA állapotokat, amikor a tartalom változik
-- **Nem tesztelt megvalósítások**: Elméletben működő ARIA, amely a gyakorlatban hibás
-- **Hiányzó billentyűzet támogatás**: ARIA szerepek billentyűzetes interakció nélkül
+**🚫 Gyakori ARIA-hibák, amelyeket érdemes elkerülni:**
 
-> 💡 **Tesztelési források**: Használj olyan eszközöket, mint az [accessibility-checker](https://www.npmjs.com/package/accessibility-checker) az automatikus ARIA érvényesítéshez, de mindig tesztelj valós képernyőolvasókkal a teljes élményért.
+- **Ellentmondó információk**: Ne mondj ellent a HTML szemantikájának
+- **Túl sok címke**: A túl sok ARIA-információ túlterheli a felhasználókat
+- **Statikus ARIA**: Ne felejtsd el frissíteni az ARIA-állapotokat a tartalom változásakor
+- **Nem tesztelt megvalósítások**: Az ARIA elméletben működik, de a gyakorlatban nem
+- **Hiányzó billentyűzettámogatás**: ARIA-szerepkörök a hozzájuk tartozó billentyűzetes műveletek nélkül
 
-### 🎭 **ARIA Készségek Ellenőrzése: Készen állsz a bonyolult interakciókra?**
+> 💡 **Tesztelési források**: Használj olyan eszközöket, mint az IBM [akadálymentesség-ellenőrzője](https://github.com/IBMa/equal-access) az ARIA automatikus ellenőrzéséhez, de a teljes élmény felméréséhez mindig tesztelj valódi képernyőolvasókkal is.
 
-**Mérd fel ARIA magabiztosságodat:**
-- Mikor választanád az ARIA-t a szemantikus HTML helyett? (Tip: szinte soha!)
-- Meg tudod magyarázni, miért rosszabb általában a `<div role="button">`, mint a `<button>`?
-- Mi a legfontosabb dolog, amit az ARIA tesztelésről meg kell jegyezni?
+### 🎭 **ARIA-képességfelmérő: készen állsz az összetett interakciókra??**
+
+**Mérd fel, mennyire magabiztosan használod az ARIA-t:**
+- Mikor választanád az ARIA-t a szemantikus HTML helyett? (Tipp: szinte soha!)
+- Meg tudod magyarázni, miért `<div role="button">` általában rosszabb, mint a `<button>`?
+- Mi a legfontosabb, amit az ARIA teszteléséről észben kell tartani?
 
 ```mermaid
-pie title "Gyakori ARIA Használati Minták"
-    "Címkék és Leírások" : 40
-    "Élő Területek" : 25
-    "Widget Állapotok" : 20
-    "Összetett Vezérlők" : 15
+pie title "Common ARIA Usage Patterns"
+    "Labels & Descriptions" : 40
+    "Live Regions" : 25
+    "Widget States" : 20
+    "Complex Controls" : 15
 ```
-> **Kulcsfontosságú meglátás**: Az ARIA használatának többsége címkézésre és elemek leírására szolgál. A bonyolult widget minták sokkal ritkábbak, mint gondolnád!
 
-✅ **Tanulj szakértőktől**: Tanulmányozd az [ARIA Authoring Practices Guide](https://w3c.github.io/aria-practices/) oldalát a kipróbált minták és bonyolult interaktív widgetek megvalósításaiért.
+> **A legfontosabb tanulság**: Az ARIA-t leggyakrabban elemek címkézésére és leírására használjuk. Az összetett widgetminták sokkal ritkábbak, mint gondolnád!
 
-## Képek és média akadálymentesítése
+✅ **Tanulj a szakértőktől**: Tanulmányozd az [ARIA-szerzői gyakorlatok útmutatóját](https://w3c.github.io/aria-practices/) az összetett interaktív widgetek kipróbált mintáiért és megvalósításaiért.
 
-A vizuális és hang alapú tartalmak a modern webélmények alapvető részei, de akadályokat jelenthetnek, ha nem gondosan valósítják meg őket. A cél, hogy a média információi és érzelmi hatása minden felhasználóhoz eljusson. Ha egyszer ráérzel, az második természeteddé válik.
+## Képek és média akadálymentessé tétele
 
-Különböző típusú média különböző akadálymentesítési megközelítést igényel. Olyan, mint a főzés — egy törékeny halat nem úgy kezelsz, mint egy szaftos steaket. Ezeknek a különbségeknek a megértése segít megtalálni a megfelelő megoldást minden helyzetre.
+A vizuális és hangalapú tartalmak a modern webes élmények alapvető részei, de ha nem körültekintően valósítjuk meg őket, akadályokat gördíthetnek a felhasználók elé. A cél az, hogy a médiád információtartalma és érzelmi hatása minden felhasználóhoz eljusson. Ha egyszer belejössz, természetessé válik.
 
-### Stratégiai kép akadálymentesítés
+A különböző médiatípusok eltérő akadálymentesítési megközelítést igényelnek. Olyan ez, mint a főzés: egy finom halat nem ugyanúgy készítesz el, mint egy kiadós steaket. Ha megérted ezeket a különbségeket, minden helyzethez a megfelelő megoldást választhatod.
 
-Az oldalodon található minden képnek célja van. E cél megértése segít jobb helyettesítő szöveget írni, és inkluzívabb élményeket létrehozni.
+### A képek akadálymentesítése tudatosan
 
-**A négy kép típus és azok alt szöveg stratégiái:**
+A webhelyeden minden képnek van valamilyen célja. Ha megérted ezt a célt, jobb helyettesítő szöveget írhatsz, és befogadóbb élményt teremthetsz.
 
-**Tájékoztató képek** - fontos információt közvetítenek:
+**A képek négy típusa és a hozzájuk tartozó helyettesítőszöveg-stratégiák:**
+
+**Tájékoztató képek** – fontos információt közvetítenek:
 ```html
-<img src="../../../../translated_images/hu/chart.31c7eb0eb5c4450d.png" alt="Sales increased 25% from Q1 to Q2 2024">
+<img src="chart.png" alt="Sales increased 25% from Q1 to Q2 2024">
 ```
 
-**Dekoratív képek** - kizárólag vizuálisak, információértékkel nem bírnak:
+**Dekoratív képek** – kizárólag vizuális szerepük van, információt nem hordoznak:
 ```html
-<img src="../../../../translated_images/hu/decorative-border.b2f3c4d6634fb79d.png" alt="" role="presentation">
+<img src="decorative-border.png" alt="" role="presentation">
 ```
 
-**Funkcionális képek** - gombként vagy vezérlőként szolgálnak:
+**Funkcionális képek** – gombként vagy vezérlőelemként működnek:
 ```html
 <button>
   <img src="search-icon.svg" alt="Search">
 </button>
 ```
 
-**Összetett képek** - diagramok, grafikonok, infografikák:
+**Összetett képek** – diagramok, ábrák, infografikák:
 ```html
-<img src="../../../../translated_images/hu/complex-chart.c831f461a363b446.png" alt="Quarterly sales data" aria-describedby="chart-description">
+<img src="complex-chart.png" alt="Quarterly sales data" aria-describedby="chart-description">
 <div id="chart-description">
   <p>Detailed description: Sales data shows a steady increase across all quarters...</p>
 </div>
 ```
 
-### Videó és hang akadálymentessége
+### Videók és hanganyagok akadálymentessége
 
-**Videó követelmények:**
-- **Feliratok**: A beszéd és hanghatások szöveges változata
-- **Hangos leírások**: Vizualitás narrációja vak felhasználók számára
-- **Átiratok**: Teljes szöveges változat az audio és vizuális tartalomról
+**Videókövetelmények:**
+- **Feliratok**: A beszéd és a hangeffektusok szöveges változata
+- **Hangzó képleírások**: A vizuális elemek narrációja vak felhasználók számára
+- **Átiratok**: Az összes hang- és vizuális tartalom teljes szöveges változata
 
 ```html
 <video controls>
@@ -1078,11 +1090,11 @@ Az oldalodon található minden képnek célja van. E cél megértése segít jo
 </video>
 ```
 
-**Hang követelmények:**
-- **Átiratok**: Minden beszéd szöveges változata
-- **Vizuális jelzések**: Csak hang esetén biztosíts vizuális jeleket
+**Hanganyagokra vonatkozó követelmények:**
+- **Átiratok**: Az összes elhangzó tartalom szöveges változata
+- **Vizuális jelzések**: Csak hangot tartalmazó tartalom esetén biztosíts vizuális jelzéseket
 
-### Modern kép technikák
+### Modern képhasználati technikák
 
 **CSS használata dekoratív képekhez:**
 ```css
@@ -1092,32 +1104,32 @@ Az oldalodon található minden képnek célja van. E cél megértése segít jo
 }
 ```
 
-**Reszponzív képek akadálymentességgel:**
+**Reszponzív képek akadálymentesítése:**
 ```html
 <picture>
   <source media="(min-width: 800px)" srcset="large-chart.png">
   <source media="(min-width: 400px)" srcset="medium-chart.png">
-  <img src="../../../../translated_images/hu/small-chart.c50c7b1bbcce43d8.png" alt="Website traffic increased 40% after accessibility improvements">
+  <img src="small-chart.png" alt="Website traffic increased 40% after accessibility improvements">
 </picture>
 ```
 
-✅ **Teszteld a képek akadálymentességét**: Használj képernyőolvasót, és böngéssz egy képekkel teleoldalt. Megkapsz elég információt a tartalom megértéséhez?
+✅ **Teszteld a képek akadálymentességét**: Képernyőolvasóval navigálj egy képeket tartalmazó oldalon. Elég információt kapsz a tartalom megértéséhez?
 
-## Billentyűzetes navigáció és fókusz kezelés
+## Billentyűzetes navigáció és fókuszkezelés
 
-Sok felhasználó kizárólag billentyűzettel navigál az interneten. Ide tartoznak a mozgáskorlátozottak, a hatékony felhasználók, akiknek gyorsabb a billentyűzet az egérnél, és mindenki, akinek az egere nem működik. Fontos, hogy az oldalad jól működjön billentyűzetes bevitel esetén, hiszen ez gyakran hatékonyabbá is teszi az oldalt mindenki számára.
+Sok felhasználó kizárólag billentyűzettel navigál az interneten. Ide tartoznak a mozgáskorlátozottak, azok a gyakorlott felhasználók, akik az egeresnél gyorsabbnak találják a billentyűzetet, és mindazok, akiknek elromlott az egere. Alapvető fontosságú, és gyakran mindenki számára hatékonyabbá teszi a webhelyet, ha az jól használható billentyűzettel.
 
 ```mermaid
 flowchart LR
-    A[⌨️ Billentyűzetes navigáció] --> B[Tab sorrend]
-    A --> C[Fókusz indikátorok]
-    A --> D[Ugró linkek]
-    A --> E[Billentyűparancsok]
+    A[⌨️ Keyboard Navigation] --> B[Tab Order]
+    A --> C[Focus Indicators]
+    A --> D[Skip Links]
+    A --> E[Keyboard Shortcuts]
     
-    B --> B1[Logikus sorrend<br/>Minden interaktív elem<br/>Nincsenek tab csapdák]
-    C --> C1[Látható keretek<br/>Magas kontraszt<br/>Tiszta határok]
-    D --> D1[Ugrás a fő részre<br/>Ugrás a navigációra<br/>Ismétlődők átugrása]
-    E --> E1[Esc a bezáráshoz<br/>Enter az aktiváláshoz<br/>Nyilak csoportokban]
+    B --> B1[Logical sequence<br/>All interactive elements<br/>No tab traps]
+    C --> C1[Visible outlines<br/>High contrast<br/>Clear boundaries]
+    D --> D1[Skip to main<br/>Skip to nav<br/>Bypass repetitive]
+    E --> E1[Escape to close<br/>Enter to activate<br/>Arrows in groups]
     
     style A fill:#e3f2fd
     style B fill:#e8f5e8
@@ -1125,19 +1137,20 @@ flowchart LR
     style D fill:#f3e5f5
     style E fill:#e0f2f1
 ```
-### Alapvető billentyűzet navigációs minták
 
-**Szokásos billentyűzet interakciók:**
-- **Tab**: Fókusz előre mozgatása az interaktív elemek között
-- **Shift + Tab**: Fókusz hátrafelé mozgása
-- **Enter**: Gombok és linkek aktiválása
-- **Space**: Gombok aktiválása, jelölőnégyzetek be- és kikapcsolása
-- **Nyilak**: Komponenscsoportokon belüli navigáció (rádiógombok, menük)
-- **Escape**: Modalok, legördülő menük bezárása, műveletek megszakítása
+### Alapvető billentyűzetes navigációs minták
 
-### Fókuszkezelés legjobb gyakorlatai
+**Szokásos billentyűzetes műveletek:**
+- **Tab**: A fókusz továbbvitele az interaktív elemeken
+- **Shift + Tab**: A fókusz visszafelé mozgatása
+- **Enter**: Gombok és hivatkozások aktiválása
+- **Szóköz**: Gombok aktiválása, jelölőnégyzetek bejelölése
+- **Nyílbillentyűk**: Navigálás a komponenscsoportokon belül (választógombok, menük)
+- **Escape**: Modális ablakok és legördülő menük bezárása, műveletek megszakítása
 
-**Látható fókusz indikátorok:**
+### Bevált fókuszkezelési gyakorlatok
+
+**Jól látható fókuszjelzők:**
 ```css
 /* Ensure focus is always visible */
 button:focus-visible {
@@ -1151,7 +1164,7 @@ button:focus-visible {
 }
 ```
 
-**Ugró linkek a gyors navigációhoz:**
+**Ugróhivatkozások a hatékony navigációért:**
 ```html
 <a href="#main-content" class="skip-link">Skip to main content</a>
 <a href="#navigation" class="skip-link">Skip to navigation</a>
@@ -1164,7 +1177,7 @@ button:focus-visible {
 </main>
 ```
 
-**Megfelelő tab sorrend:**
+**Megfelelő tabulátorsorrend:**
 ```html
 <!-- Use semantic HTML for natural tab order -->
 <form>
@@ -1178,12 +1191,12 @@ button:focus-visible {
 </form>
 ```
 
-### Fókusz csapda modaloknál
+### A fókusz modális ablakon belül tartása
 
-Modal dialógusok megnyitásakor a fókuszt a modalon belül kell rögzíteni:
+Modális párbeszédablak megnyitásakor a fókuszt az ablakon belül kell tartani:
 
 ```javascript
-// Modern fókusz csapda megvalósítás
+// Modern focus trap implementation
 function trapFocus(element) {
   const focusableElements = element.querySelectorAll(
     'button, [href], input, select, textarea, [tabindex]:not([tabindex="-1"])'
@@ -1208,20 +1221,20 @@ function trapFocus(element) {
     }
   });
   
-  // Az első elem fókuszálása, amikor a modális megnyílik
+  // Focus first element when modal opens
   firstElement.focus();
 }
 ```
 
-✅ **Teszteld a billentyűzetes navigációt**: Próbálj meg kizárólag a Tab billentyűvel navigálni az oldaladon. Eléred az összes interaktív elemet? Logikus a fókusz sorrend? Egyértelműek a fókusz indikátorok?
+✅ **Teszteld a billentyűzetes navigációt**: Próbálj meg kizárólag a Tab billentyűvel navigálni a webhelyeden. Elérsz minden interaktív elemet? Logikus a fókusz sorrendje? Jól láthatók a fókuszjelzők?
 
-## Űrlap akadálymentessége
+## Űrlapok akadálymentessége
 
-Az űrlapok kritikusak a felhasználói interakciókhoz, különös figyelmet igényelnek az akadálymentesség szempontjából.
+Az űrlapok kulcsfontosságúak a felhasználói interakcióhoz, ezért különös figyelmet kell fordítani az akadálymentességükre.
 
-### Címkék és űrlapvezérlők kapcsolata
+### A címkék és az űrlapvezérlők összekapcsolása
 
-**Minden űrlapmezőnek kell címke:**
+**Minden űrlapvezérlőhöz címke szükséges:**
 ```html
 <!-- Explicit labeling (preferred) -->
 <label for="username">Username:</label>
@@ -1237,7 +1250,7 @@ Az űrlapok kritikusak a felhasználói interakciókhoz, különös figyelmet ig
 <input type="search" aria-label="Search products" placeholder="Search...">
 ```
 
-### Hibakezelés és érvényesítés
+### Hibakezelés és ellenőrzés
 
 **Akadálymentes hibaüzenetek:**
 ```html
@@ -1250,15 +1263,15 @@ Az űrlapok kritikusak a felhasználói interakciókhoz, különös figyelmet ig
 </div>
 ```
 
-**Űrlap érvényesítés legjobb gyakorlatai:**
-- Használd az `aria-invalid`-et érvénytelen mezők jelzésére
-- Adj világos, specifikus hibaüzeneteket
-- Használj `role="alert"`-et fontos hiba bejelentésekhez
-- Mutasd meg a hibákat azonnal és az űrlap beküldésekor is
+**Bevált gyakorlatok az űrlapok ellenőrzéséhez:**
+- Használd ezt: `aria-invalid` az érvénytelen mezők jelzésére
+- Adj világos, konkrét hibaüzeneteket
+- Használd ezt: `role="alert"` fontos hibaüzenetek bejelentésére
+- Jelezd a hibákat azonnal és az űrlap beküldésekor is
 
 ### Mezőcsoportok és csoportosítás
 
-**Csoportosítsd a kapcsolódó űrlapmezőket:**
+**Csoportosítsd az összetartozó űrlapvezérlőket:**
 ```html
 <fieldset>
   <legend>Shipping Address</legend>
@@ -1279,73 +1292,73 @@ Az űrlapok kritikusak a felhasználói interakciókhoz, különös figyelmet ig
 </fieldset>
 ```
 
-## Az akadálymentességi utad legfontosabb tanulságai
+## Az akadálymentesség felé vezető utad: legfontosabb tanulságok
 
-Gratulálunk! Most szerezted meg az alapvető tudást igazán inkluzív webélmények létrehozásához. Ez igazán izgalmas dolog! A web akadálymentesség nem pusztán megfelelőség ellenőrzése – arról szól, hogy felismerjük, milyen sokféleképpen lépnek kapcsolatba az emberek a digitális tartalommal, és ennek a fantasztikus összetettségnek megfelelően tervezünk.
+Gratulálunk! Most sajátítottad el az alapokat ahhoz, hogy valóban befogadó webes élményeket hozz létre. Ez igazán izgalmas! A webes akadálymentesség nem csupán a megfelelőségi követelmények kipipálásáról szól, hanem arról is, hogy felismerjük, milyen sokféleképpen használják az emberek a digitális tartalmakat, és megtervezzük ezt a lenyűgöző sokszínűséget.
 
-Most már egy növekvő fejlesztői közösség tagja vagy, amely megérti, hogy a nagyszerű tervezés mindenkinek működik. Üdv a klubban!
+Most már te is tagja vagy annak az egyre növekvő fejlesztői közösségnek, amely tudja, hogy a nagyszerű dizájn mindenki számára működik. Üdv a klubban!
 
-**🎯 Az akadálymentességi eszköztárad mostantól tartalmazza:**
+**🎯 Az akadálymentességi eszköztárad most már a következőket tartalmazza::**
 
 | Alapelv | Megvalósítás | Hatás |
 |----------------|----------------|---------|
-| **Szemantikus HTML alap** | Megfelelő HTML elemek használata a rendeltetésüknek megfelelően | A képernyőolvasók hatékonyan navigálnak, a billentyűzet pedig automatikusan működik |
-| **Inkluzív vizuális dizájn** | Kellő kontraszt, értelmes színhasználat, látható fókusz jelölők | Világos mindenki számára bármilyen fényviszony mellett |
-| **Leíró tartalom** | Értelmes link szövegek, alt szövegek, címsorok | A felhasználók értik a tartalmat vizuális kontextus nélkül is |
-| **Billentyűzetes elérhetőség** | Tab sorrend, billentyűparancsok, fókuszkezelés | Mozgáskorlátozottak és haladó felhasználók hatékonysága |
-| **ARIA kibővítés** | Stratégiai használat szemantikai hiányosságok kitöltésére | Bonyolult alkalmazások működése segédeszközökkel |
-| **Átfogó tesztelés** | Automatikus eszközök + manuális ellenőrzés + valós felhasználói tesztelés | Hibák kiszűrése még mielőtt a felhasználókhoz jutnának |
+| **A szemantikus HTML alapjai** | Használd a megfelelő HTML-elemeket a rendeltetésük szerint | A képernyőolvasók hatékonyan navigálnak, a billentyűzet pedig automatikusan működik |
+| **Befogadó vizuális dizájn** | Megfelelő kontraszt, tudatos színhasználat, jól látható fókuszjelzők | Bármilyen fényviszonyok között mindenki számára jól látható |
+| **Leíró tartalom** | Beszédes hivatkozásszövegek, helyettesítő szövegek és címsorok | A felhasználók vizuális kontextus nélkül is megértik a tartalmat |
+| **Billentyűzetes akadálymentesség** | Tabulátorsorrend, billentyűparancsok, fókuszkezelés | Mozgáskorlátozottak hozzáférése és a gyakorlott felhasználók hatékonysága |
+| **Az ARIA kiegészítő szerepe** | Tudatos használata a szemantikai hiányosságok pótlására | Az összetett alkalmazások együttműködnek a kisegítő technológiákkal |
+| **Átfogó tesztelés** | Automatizált eszközök + kézi ellenőrzés + valódi felhasználói tesztelés | A problémák észlelése, mielőtt hatással lennének a felhasználókra |
 
 **🚀 Következő lépések:**
 
 1. **Építsd be az akadálymentességet a munkafolyamatodba**: Tedd a tesztelést a fejlesztési folyamat természetes részévé
-2. **Tanulj valós felhasználóktól**: Kérj visszajelzést segédeszközöket használóktól
-3. **Maradj naprakész**: Az akadálymentességi technikák fejlődnek az új technológiákkal és szabványokkal
-4. **Légy az inklúzió támogatója**: Oszd meg tudásod, és tedd az akadálymentességet csapatod prioritásává
+2. **Tanulj valódi felhasználóktól**: Kérj visszajelzést a kisegítő technológiákat használó emberektől
+3. **Kövesd az újdonságokat**: Az akadálymentesítési technikák az új technológiákkal és szabványokkal együtt fejlődnek
+4. **Állj ki a befogadásért**: Oszd meg a tudásodat, és tedd csapatod számára prioritássá az akadálymentességet
 
-> 💡 **Ne feledd**: Az akadálymentességi korlátok gyakran innovatív, elegáns megoldásokhoz vezetnek, amelyek mindenki számára előnyösek. A rámpák, feliratok és hangvezérlés mind eredetileg akadálymentesítő funkcióként kezdődtek, majd általános fejlesztéssé váltak.
+> 💡 **Ne feledd**: Az akadálymentességi megkötések gyakran innovatív, elegáns megoldásokhoz vezetnek, amelyek mindenkinek előnyösek. A járdaszegélyek rámpái, a feliratok és a hangvezérlés is akadálymentesítési megoldásként indult, majd általánosan elterjedt fejlesztéssé vált.
 
-**Az üzleti megfontolás kristálytiszta**: Az akadálymentes weboldalak több felhasználót érnek el, jobban rangsorolnak a keresőkben, alacsonyabb karbantartási költséggel járnak és elkerülik a jogi kockázatokat. De őszintén? Az igazán mély ok, ami miatt fontos az akadálymentesség, az a web legjobb értékeinek megtestesítése — nyitottság, befogadás és az az elképzelés, hogy mindenkinek egyenlő hozzáférése van az információkhoz.
+**Az üzleti érv teljesen egyértelmű**: Az akadálymentes webhelyek több felhasználót érnek el, jobb helyezést kapnak a keresőkben, kevesebbe kerül a karbantartásuk, és elkerülhetők velük a jogi kockázatok. De őszintén szólva az akadálymentesség valódi jelentősége ennél sokkal mélyebben rejlik. Az akadálymentes webhelyek a web legjobb értékeit testesítik meg: a nyitottságot, a befogadást és azt az elvet, hogy mindenki egyenlő hozzáférést érdemel az információkhoz.
 
-Most felvérteztél a jövő inkluzív webének építéséhez. Minden akadálymentes oldallal, amit létrehozol, barátságosabbá teszed az internetet mindenki számára. Ez igazán nagyszerű dolog, ha belegondolsz!
+Most már készen állsz arra, hogy a jövő befogadó webjét építsd. Minden akadálymentes webhely, amelyet létrehozol, barátságosabb hellyé teszi az internetet mindenki számára. Ha belegondolsz, ez igazán nagyszerű!
 
 ## További források
 
-Folytasd akadálymentességi tanulmányaidat ezekkel az alapvető forrásokkal:
+Folytasd az akadálymentességgel kapcsolatos tanulást ezekkel az alapvető forrásokkal:
 
 **📚 Hivatalos szabványok és irányelvek:**
-- [WCAG 2.1 Irányelvek](https://www.w3.org/WAI/WCAG21/quickref/) - A hivatalos akadálymentességi szabvány gyors áttekintéssel
-- [ARIA Authoring Practices Guide](https://w3c.github.io/aria-practices/) - Átfogó minták interaktív widgetekhez
-- [WebAIM Irányelvek](https://webaim.org/) - Gyakorlati, kezdőknek szóló akadálymentességi útmutatás
+- [WCAG 2.1 irányelvek](https://www.w3.org/WAI/WCAG21/quickref/) – A hivatalos akadálymentességi szabvány, gyors áttekintővel
+- [ARIA-szerzői gyakorlatok útmutatója](https://w3c.github.io/aria-practices/) – Átfogó minták interaktív widgetekhez
+- [WebAIM irányelvek](https://webaim.org/) – Gyakorlatias, kezdőbarát útmutató az akadálymentességhez
 
 **🛠️ Eszközök és tesztelési források:**
-- [axe DevTools](https://www.deque.com/axe/devtools/) - Iparági szabvány akadálymentességi teszteléshez
-- [A11y Project Ellenőrzőlista](https://www.a11yproject.com/checklist/) - Lépésről lépésre akadálymentességi ellenőrzés
-- [Accessibility Insights](https://accessibilityinsights.io/) - A Microsoft átfogó tesztelő eszköze
-- [Color Oracle](https://colororacle.org/) - Színvak szimulátor dizájn teszteléshez
+- [axe DevTools](https://www.deque.com/axe/devtools/) – Iparági szabvány az akadálymentesség teszteléséhez
+- [A11y Project ellenőrzőlista](https://www.a11yproject.com/checklist/) – Lépésenkénti akadálymentességi ellenőrzés
+- [Accessibility Insights](https://accessibilityinsights.io/) – A Microsoft átfogó tesztcsomagja
+- [Color Oracle](https://colororacle.org/) – Színvakságszimulátor dizájnok teszteléséhez
 
 **🎓 Tanulás és közösség:**
-- [WebAIM Képernyőolvasó Felmérés](https://webaim.org/projects/screenreadersurvey9/) - Valós felhasználói preferenciák és viselkedés
-- [Inclusive Components](https://inclusive-components.design/) - Modern akadálymentes komponensminták
-- [A11y Coffee](https://a11y.coffee/) - Gyors akadálymentességi tippek és meglátások
-- [Web Accessibility Initiative (WAI)](https://www.w3.org/WAI/) - A W3C átfogó akadálymentességi erőforrásai
+- [WebAIM-képernyőolvasó-felmérés](https://webaim.org/projects/screenreadersurvey9/) – Valódi felhasználók preferenciái és szokásai
+- [Befogadó komponensek](https://inclusive-components.design/) – Modern, akadálymentes komponensminták
+- [A11y Coffee](https://a11y.coffee/) – Rövid tippek és hasznos tudnivalók az akadálymentességről
+- [Webes Akadálymentességi Kezdeményezés (WAI)](https://www.w3.org/WAI/) – A W3C átfogó akadálymentességi forrásai
 
 **🎥 Gyakorlati tanulás:**
-- [Accessibility Developer Guide](https://www.accessibility-developer-guide.com/) - Gyakorlati megvalósítási útmutató
-- [Deque University](https://dequeuniversity.com/) - Professzionális akadálymentességi képzések
+- [Akadálymentességi fejlesztői útmutató](https://www.accessibility-developer-guide.com/) – Gyakorlati útmutatás a megvalósításhoz
+- [Deque University](https://dequeuniversity.com/) – Professzionális akadálymentességi képzések
 
-## GitHub Copilot Agent Kihívás 🚀
+## GitHub Copilot Agent-kihívás 🚀
 
-Használd az Agent módot a következő kihívás elvégzéséhez:
+Használd az Agent módot a következő kihívás teljesítéséhez:
 
-**Leírás:** Készíts egy akadálymentes modális dialógus komponenst, amely bemutatja a megfelelő fókuszkezelést, ARIA attribútumokat és billentyűzetes navigációs mintákat.
+**Leírás:** Készíts egy akadálymentes modális párbeszédablak-komponenst, amely bemutatja a megfelelő fókuszkezelést, az ARIA-attribútumokat és a billentyűzetes navigációs mintákat.
 
-**Prompt:** Építs egy teljes modális dialógus komponenst HTML, CSS és JavaScript használatával, amely tartalmazza: megfelelő fókusz csapdázást, ESC billentyűvel való bezárást, kívülre kattintásra való bezárást, képernyőolvasók számára ARIA attribútumokat és látható fókusz indikátorokat. A modal tartalmazzon egy űrlapot a megfelelő címkékkel és hibakezeléssel. Gondoskodj róla, hogy a komponens megfeleljen a WCAG 2.1 AA szabványoknak.
+**Utasítás:** Készíts teljes modális párbeszédablak-komponenst HTML-lel, CSS-sel és JavaScripttel. Tartalmazzon megfelelő fókuszcsapdát, az ESC billentyűre záródjon be, kattintással a hátterére is bezárható legyen, tartalmazzon képernyőolvasókhoz szükséges ARIA-attribútumokat és jól látható fókuszjelzőket. A modális ablakban legyen űrlap megfelelő címkékkel és hibakezeléssel. Gondoskodj róla, hogy a komponens megfeleljen a WCAG 2.1 AA szabványnak.
 
 
 ## 🚀 Kihívás
 
-Vedd ezt a HTML-t, és írd át a lehető legakadálymentesebbre a tanult stratégiák alapján.
+Írd át ezt a HTML-t úgy, hogy a lehető legakadálymentesebb legyen, az általad tanult stratégiák alapján.
 
 ```html
 <!DOCTYPE html>
@@ -1403,90 +1416,91 @@ Vedd ezt a HTML-t, és írd át a lehető legakadálymentesebbre a tanult strat�
 </html>
 ```
 
-**Főbb javítások:**
-- Megfelelő szemantikus HTML struktúra hozzáadva
-- Címsor hierarchia javítva (egyetlen h1, logikus előrehaladás)
-- Értelmes link szöveg beillesztése "kattints ide" helyett
-- Megfelelő ARIA címkék hozzáadása a navigációhoz
-- lang attribútum és megfelelő meta tagek hozzáadása
+**A legfontosabb fejlesztések:**
+- Megfelelő szemantikus HTML-struktúra hozzáadása
+- A címsor-hierarchia javítása (egyetlen h1, logikus sorrend)
+- Beszédes hivatkozásszöveg hozzáadása a „kattints ide” helyett
+- Megfelelő ARIA-címkék hozzáadása a navigációhoz
+- A lang attribútum és a megfelelő meta címkék hozzáadása
 - Interaktív elemekhez button elem használata
-- Látható lábléc tartalom megfelelő térképekkel strukturálva
+- Lábléc tartalmának tagolása megfelelő tájékozódási pontokkal
 
-## Előadás utáni kvíz
-[Előadás utáni kvíz](https://ff-quizzes.netlify.app/web/en/)
+## Lecke utáni kvíz
+[Lecke utáni kvíz](https://ff-quizzes.netlify.app/web/quiz/6)
 
 ## Áttekintés és önálló tanulás
 
-Sok kormányzat törvényekkel rendelkezik az akadálymentességi követelményekről. Ismerd meg az otthoni országod akadálymentességi törvényeit. Mi van lefedve és mi nincs? Egy példa erre [ez a kormányzati weboldal](https://accessibility.blog.gov.uk/).
+Sok országban törvények írják elő az akadálymentességi követelményeket. Nézz utána a saját országod akadálymentességi törvényeinek. Mire terjednek ki, és mire nem? Például ez a [kormányzati webhely](https://accessibility.blog.gov.uk/).
 
-## Házi feladat
+## Feladat
+ 
+[Elemezz egy nem akadálymentes webhelyet](assignment.md)
 
-[Elemezz egy nem akadálymentes weboldalt](assignment.md)
-
-Köszönet: [Turtle Ipsum](https://github.com/Instrument/semantic-html-sample) től Instrument
+Készítette: [Turtle Ipsum](https://github.com/Instrument/semantic-html-sample) az Instrumenttől
 
 ---
 
-## 🚀 Az akadálymentesség mesterfokú idővonala
+## 🚀 Az akadálymentesség mesteri szintű elsajátításának ütemterve
 
-### ⚡ **Mit tudsz megtenni a következő 5 percben?**
-- [ ] Telepítsd az axe DevTools bővítményt a böngésződbe
-- [ ] Fuss egy Lighthouse akadálymentességi auditot a kedvenc weboldaladon
-- [ ] Próbálj meg bármelyik weboldalon kizárólag a Tab billentyűt használva navigálni
-- [ ] Teszteld a böngésződ beépített képernyőolvasóját (Narrator/VoiceOver)
+### ⚡ **Amit a következő 5 percben megtehetsz**
+- [ ] Telepítsd az axe DevTools böngészőbővítményt
+- [ ] Futtass Lighthouse akadálymentességi auditot a kedvenc webhelyeden
+- [ ] Próbálj meg kizárólag a Tab billentyűvel navigálni bármelyik webhelyen
+- [ ] Próbáld ki a böngésződ beépített képernyőolvasóját (Narrátor/VoiceOver)
 
-### 🎯 **Mit érhetsz el ezen az órán?**
-- [ ] Töltsd ki az utólagos kvízt és gondolkodj el az akadálymentességi tanulságokon
-- [ ] Gyakorold 10 különböző kép megfelelő alt szövegének írását
-- [ ] Auditáld egy weboldal címsorszerkezetét a HeadingsMap bővítménnyel
-- [ ] Javítsd ki az akadálymentességi hibákat, amelyeket a kihívás HTML-jében találsz
-- [ ] Teszteld a színkontrasztot a jelenlegi projekteden a WebAIM eszközével
+### 🎯 **Amit egy óra alatt elvégezhetsz**
+- [ ] Töltsd ki a lecke utáni kvízt, és gondold át az akadálymentességgel kapcsolatos tanulságokat
+- [ ] Gyakorold a beszédes helyettesítő szövegek írását 10 különböző képhez
+- [ ] Ellenőrizd egy webhely címsorstruktúráját a HeadingsMap bővítménnyel
+- [ ] Javítsd ki a kihívás HTML-kódjában talált akadálymentességi problémákat
+- [ ] Ellenőrizd az aktuális projekted színkontrasztját a WebAIM eszközével
 
-### 📅 **Heti akadálymentességi feladataid**
-- [ ] Fejezd be a feladatot, amely egy nem akadálymentes weboldal elemzése
-- [ ] Állítsd be a fejlesztőkörnyezeted akadálymentességi tesztelő eszközökkel
+### 📅 **Egyhetes utad az akadálymentesség felé**
+- [ ] Végezd el a nem akadálymentes webhely elemzéséről szóló feladatot
+- [ ] Állítsd be a fejlesztői környezetedet akadálymentességi tesztelőeszközökkel
 - [ ] Gyakorold a billentyűzetes navigációt 5 különböző, összetett webhelyen
-- [ ] Építs egy egyszerű űrlapot megfelelő címkékkel, hibakezeléssel és ARIA-val
-- [ ] Csatlakozz egy akadálymentesítési közösséghez (A11y Slack, WebAIM fórum)
-- [ ] Figyelj meg valós fogyatékkal élő felhasználókat, ahogy weboldalakat navigálnak (a YouTube-on nagyszerű példák vannak)
+- [ ] Készíts egy egyszerű űrlapot megfelelő címkékkel, hibakezeléssel és ARIA-val
+- [ ] Csatlakozz egy akadálymentességi közösséghez (A11y Slack, WebAIM-fórum)
+- [ ] Nézd meg, hogyan navigálnak fogyatékossággal élő valódi felhasználók a webhelyeken (A YouTube-on remek példákat találsz)
 
-### 🌟 **Az egyhónapos átalakulásod**
-- [ ] Integráld az akadálymentesítési tesztelést a fejlesztési munkafolyamatodba
-- [ ] Adj hozzájárulást egy nyílt forráskódú projekthez akadálymentesítési hibák javításával
-- [ ] Végezz használhatósági tesztelést valakivel, aki segédeszközt használ
-- [ ] Építs akadálymentes komponenskönyvtárat a csapatod számára
-- [ ] Lépj fel az akadálymentesítésért a munkahelyeden vagy a közösségedben
-- [ ] Mentorálj valakit, aki most ismerkedik az akadálymentesítési koncepciókkal
+### 🌟 **Egy hónap alatt elérhető változás**
+- [ ] Építsd be az akadálymentességi tesztelést a fejlesztési munkafolyamatodba
+- [ ] Javíts akadálymentességi problémákat egy nyílt forráskódú projektben
+- [ ] Végezz használhatósági tesztelést olyan személlyel, aki kisegítő technológiát használ
+- [ ] Készíts akadálymentes komponenskönyvtárat a csapatodnak
+- [ ] Állj ki az akadálymentesség mellett a munkahelyeden vagy a közösségedben
+- [ ] Mentorálj valakit, aki most ismerkedik az akadálymentesség fogalmaival
 
-### 🏆 **Végső akadálymentesítési bajnok ellenőrzés**
+### 🏆 **Záró akadálymentességi bajnoki értékelés**
 
-**Ünnepeld meg az akadálymentesítési utadat:**
-- Mi volt a legmeglepőbb dolog, amit megtanultál arról, hogyan használják az emberek a webet?
-- Melyik akadálymentesítési elv rezonál leginkább a fejlesztési stílusoddal?
-- Hogyan változtatta meg az akadálymentesítés megismerése a tervezéshez való hozzáállásodat?
-- Mi az első akadálymentesítési fejlesztés, amit egy valódi projekten szeretnél megvalósítani?
+**Ünnepeld meg az akadálymentesség terén megtett utadat:**
+- Mi volt a legmeglepőbb dolog, amit arról tanultál, hogyan használják az emberek a webet?
+- Melyik akadálymentességi alapelv áll legközelebb a fejlesztői szemléletedhez?
+- Hogyan változtatta meg a tervezésről alkotott szemléletedet az akadálymentességről való tanulás?
+- Mi az első akadálymentességi fejlesztés, amelyet egy valódi projekten szeretnél megvalósítani?
 
 ```mermaid
 journey
-    title Az Ön akadálymentességi magabiztosságának fejlődése
-    section Ma
-      Túlhajszolt: 3: You
-      Kíváncsi: 4: You
-      Motivált: 5: You
-    section Ezen a héten
-      Gyakorlás: 4: You
-      Tesztelés: 5: You
-      Megértés: 5: You
-    section Következő hónap
-      Érvelés: 5: You
-      Vezetés: 5: You
-      Alapértelmezett befogadás: 5: You
+    title Your Accessibility Confidence Evolution
+    section Today
+      Overwhelmed: 3: You
+      Curious: 4: You
+      Motivated: 5: You
+    section This Week
+      Practicing: 4: You
+      Testing: 5: You
+      Understanding: 5: You
+    section Next Month
+      Advocating: 5: You
+      Leading: 5: You
+      Inclusive by Default: 5: You
 ```
-> 🌍 **Most már akadálymentesítési bajnok vagy!** Érted, hogy a remek webes élmények mindenki számára működnek, függetlenül attól, hogyan férnek hozzá a webhez. Minden akadálymentes funkció, amit építesz, befogadóbbá teszi az internetet. A webnek olyan fejlesztőkre van szüksége, mint te, akik az akadálymentesítést nem megszorításként, hanem lehetőségként látják arra, hogy jobb élményeket teremtsenek minden felhasználó számára. Üdv a mozgalomban! 🎉
+
+> 🌍 **Mostantól az akadálymentesség bajnoka vagy!** Megértetted, hogy a nagyszerű webes élmények mindenki számára működnek, függetlenül attól, hogyan férnek hozzá a webhez. Minden akadálymentes funkció, amelyet elkészítesz, befogadóbbá teszi az internetet. A webnek olyan fejlesztőkre van szüksége, mint te, akik az akadálymentességre nem korlátozásként, hanem lehetőségként tekintenek, hogy minden felhasználó számára jobb élményeket teremtsenek. Üdv a mozgalomban! 🎉
 
 ---
 
 <!-- CO-OP TRANSLATOR DISCLAIMER START -->
-**Felmentés**:
-Ezt a dokumentumot az [Co-op Translator](https://github.com/Azure/co-op-translator) mesterséges intelligencia fordító szolgáltatással fordítottuk. Bár törekszünk a pontosságra, kérjük, vegye figyelembe, hogy az automatikus fordítások hibákat vagy pontatlanságokat tartalmazhatnak. Az eredeti dokumentum anyanyelvén tekintendő hiteles forrásnak. Fontos információk esetén profi emberi fordítást javaslunk. Nem vállalunk felelősséget a fordítás használatából eredő félreértésekért vagy téves értelmezésekért.
+**Jogi nyilatkozat**:
+Ez a dokumentum az AI fordítási szolgáltatás, a [Co-op Translator](https://github.com/Azure/co-op-translator) segítségével készült. Bár az pontosságra törekszünk, kérjük, vegye figyelembe, hogy az automatikus fordítások hibákat vagy pontatlanságokat tartalmazhatnak. Az eredeti dokumentum az anyanyelvén tekintendő hiteles forrásnak. Fontos információk esetén professzionális emberi fordítást javasolunk. Nem vállalunk felelősséget semmilyen félreértésért vagy téves értelmezésért, amely ebből a fordításból ered.
 <!-- CO-OP TRANSLATOR DISCLAIMER END -->

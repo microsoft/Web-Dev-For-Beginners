@@ -1,260 +1,263 @@
-# JavaScript alapok: Adattípusok
+# JavaScript-alapok: adattípusok
 
-![JavaScript alapok - Adattípusok](../../../../translated_images/hu/webdev101-js-datatypes.4cc470179730702c.webp)
+![JavaScript-alapok – adattípusok](../../../../translated_images/hu/webdev101-js-datatypes.4cc470179730702c.webp)
 > Sketchnote készítette: [Tomomi Imura](https://twitter.com/girlie_mac)
 
 ```mermaid
 journey
-    title A JavaScript adattípusok kalandja
-    section Alapok
-      Változók és konstansok: 5: You
-      Deklaráció szintaxisa: 4: You
-      Értékadás fogalmak: 5: You
-    section Alaptípusok
-      Számok és matematika: 4: You
-      Szövegek és karakterláncok: 5: You
-      Logikai értékek és logika: 4: You
-    section Tudás alkalmazása
-      Típuskonverzió: 4: You
-      Valós példák: 5: You
-      Legjobb gyakorlatok: 5: You
+    title Your JavaScript Data Types Adventure
+    section Foundation
+      Variables & Constants: 5: You
+      Declaration Syntax: 4: You
+      Assignment Concepts: 5: You
+    section Core Types
+      Numbers & Math: 4: You
+      Strings & Text: 5: You
+      Booleans & Logic: 4: You
+    section Apply Knowledge
+      Type Conversion: 4: You
+      Real-world Examples: 5: You
+      Best Practices: 5: You
 ```
-Az adattípusok a JavaScript egyik alapvető fogalma, amivel minden általad írt programban találkozol. Gondolj az adattípusokra úgy, mint az alexandriai ősi könyvtárosok által használt iratrendszerre – külön helyük volt a költészetről, matematikáról és történelmi feljegyzésekről szóló tekercseknek. A JavaScript hasonló módon rendezi az információkat, külön kategóriákba sorolva az adat különböző fajtáit.
 
-Ebben az órában megismerkedünk a JavaScript működéséhez szükséges alapvető adattípusokkal. Megtanulod, hogyan kezeld a számokat, a szöveget, az igaz/hamis értékeket, és megérted, miért fontos a helyes típus kiválasztása a programjaidhoz. Ezek a fogalmak elsőre elvontnak tűnhetnek, de gyakorlással másodlagos természetté válnak.
+Az adattípusok a JavaScript alapvető fogalmai közé tartoznak, és minden programban találkozni fogsz velük. Gondolj rájuk úgy, mint az ókori alexandriai könyvtárosok által használt rendszerezési módszerre: a verset, matematikát és történelmi feljegyzéseket tartalmazó tekercseknek külön helyük volt. A JavaScript hasonlóan rendezi az információkat: különböző kategóriákat használ az eltérő típusú adatokhoz.
 
-Az adattípusok megértése sokkal átláthatóbbá teszi a JavaScript többi részét. Ahogy az építészeknek is ismerniük kell az építőanyagokat, mielőtt katedrálist emelnek, ezek az alapok támogatják az összes későbbi munkádat.
+Ebben a leckében megismerkedünk a JavaScript működését lehetővé tevő alapvető adattípusokkal. Megtanulod kezelni a számokat, a szöveget, az igaz/és hamis értékeket, valamint azt is, miért nélkülözhetetlen a megfelelő típus kiválasztása a programjaidhoz. Ezek a fogalmak elsőre elvontnak tűnhetnek, de gyakorlással természetessé válnak.
 
-## Előadás előtti kvíz
-[Előadás előtti kvíz](https://ff-quizzes.netlify.app/web/)
+Az adattípusok megértése sokkal világosabbá teszi a JavaScript többi részét is. Ahogy az építészeknek is ismerniük kell a különféle építőanyagokat, mielőtt katedrálist emelnek, ezek az alapok is mindannak a támaszául szolgálnak, amit a jövőben létrehozol.
 
-Ez az óra a JavaScript alapjait fedi le, amely a weben az interaktivitást biztosítja.
+## Előzetes kvíz
+[Előzetes kvíz](https://ff-quizzes.netlify.app/web/quiz/7)
 
-> Ezt az órát elvégezheted a [Microsoft Learn](https://docs.microsoft.com/learn/modules/web-development-101-variables/?WT.mc_id=academic-77807-sagibbon) oldalon is!
+Ez a lecke a JavaScript alapjait mutatja be. Ez az a nyelv, amely interaktivitást biztosít a weben.
 
-[![Változók](https://img.youtube.com/vi/JNIXfGiDWM8/0.jpg)](https://youtube.com/watch?v=JNIXfGiDWM8 "Változók JavaScriptben")
+> Ezt a leckét a következő oldalon is elvégezheted: [Microsoft Learn](https://learn.microsoft.com/training/modules/web-development-101-variables/?WT.mc_id=academic-77807-sagibbon)!
 
-[![Adattípusok JavaScriptben](https://img.youtube.com/vi/AWfA95eLdq8/0.jpg)](https://youtube.com/watch?v=AWfA95eLdq8 "Adattípusok JavaScriptben")
+[![Változók](https://img.youtube.com/vi/JNIXfGiDWM8/0.jpg)](https://youtube.com/watch?v=JNIXfGiDWM8 "Variables in JavaScript")
 
-> 🎥 Kattints a fenti képekre a változók és adattípusok videóiért
+[![Adattípusok a JavaScriptben](https://img.youtube.com/vi/AWfA95eLdq8/0.jpg)](https://youtube.com/watch?v=AWfA95eLdq8 "Data Types in JavaScript")
+
+> 🎥 Kattints a fenti képekre a változókról és az adattípusokról szóló videókért
 
 Kezdjük a változókkal és az őket kitöltő adattípusokkal!
 
 ```mermaid
 mindmap
-  root((JavaScript Adatok))
-    Változók
+  root((JavaScript Data))
+    Variables
       let myVar
       const PI = 3.14
-      var régiStílus
-    Primitív Típusok
-      szám
+      var oldStyle
+    Primitive Types
+      number
         42
         3.14
         -5
       string
-        "Helló"
-        'Világ'
-        `Sablon`
-      logikai
-        igaz
-        hamis
+        "Hello"
+        'World'
+        `Template`
+      boolean
+        true
+        false
       undefined
       null
-    Műveletek
-      Aritmetika
+    Operations
+      Arithmetic
         + - * / %
-      String Metódusok
-        összefűzés
-        sablon literálok
-      Típuskonverzió
+      String Methods
+        concatenation
+        template literals
+      Type Conversion
         implicit
         explicit
 ```
+
 ## Változók
 
-A változók a programozás alapvető építőelemei. Mint a középkori alkimisták által használt felcímkézett üvegek, amelyekben különféle anyagokat tároltak, a változók lehetővé teszik az információ tárolását, és egy leíró nevet adnak neki, hogy később hivatkozhass rá. Szeretnéd megjegyezni valakinek az életkorát? Tárold egy `age` nevű változóban. Követnéd egy felhasználó nevét? Tartsd egy `userName` nevű változóban.
+A változók a programozás alapvető építőkövei. Hasonlóan azokhoz a címkézett üvegekhez, amelyekben a középkori alkimisták különféle anyagokat tároltak, a változók lehetővé teszik az információk tárolását és egy leíró név hozzárendelését, hogy később hivatkozhass rájuk. Emlékezned kell valakinek a korára? Tárold egy így nevezett változóban: `age`. Szeretnéd nyomon követni egy felhasználó nevét? Tárold egy így nevezett változóban: `userName`.
 
-A modern változólétrehozási megközelítésre koncentrálunk JavaScriptben. Az itt tanult technikák a nyelv évek során lezajlott fejlődésének és a programozói közösség jó gyakorlataiban fejlesztett módszereknek az eredményei.
+A változók létrehozásának modern módszerére összpontosítunk. Az itt megismert technikák a nyelv évek során bekövetkezett fejlődését és a programozói közösség által kialakított bevált gyakorlatokat tükrözik.
 
-Változó létrehozásának és **deklarálásának** szintaxisa a következő **[kulcsszó] [név]**. Két részből áll:
+Egy változó létrehozásának és **deklarálásának** szintaxisa a következő: **[keyword] [name]**. Két részből áll:
 
-- **Kulcsszó.** Használd a `let`-et változókhoz, amelyek értéke változhat, vagy a `const`-ot olyan értékekhez, amik állandóak.
-- **A változó neve**, egy általad választott leíró név.
+- **Kulcsszó**. Használd `let` a változtatható értékű változókhoz, vagy `const` a változatlan értékekhez.
+- **A változó neve**, ez egy általad választott, leíró név.
 
-✅ A `let` kulcsszót az ES6 vezette be, és lehetővé teszi a változó számára az úgynevezett _blokkszintű hatókört_. Ajánlott `let`-et vagy `const`-ot használni a régebbi `var` helyett. A blokkszintű hatóköröket a későbbi részekben részletesebben tárgyaljuk.
+✅ A kulcsszó `let` az ES6-ban jelent meg, és úgynevezett _blokkhatókört_. Érdemes a `let` vagy a `const` kulcsszót használni a régebbi `var` kulcsszó helyett. A későbbi részekben részletesebben foglalkozunk a blokkhatókörökkel.
 
-### Feladat – változókkal való munka
+### Feladat – munka a változókkal
 
-1. **Deklarálj egy változót!** Kezdjük az első változónk létrehozásával:
+1. **Változó deklarálása**. Kezdjük az első változónk létrehozásával:
 
     ```javascript
     let myVariable;
     ```
 
-   **Ez mit eredményez:**
-   - Ez megmondja a JavaScriptnek, hogy hozzon létre egy `myVariable` nevű tárolóhelyet
-   - A JavaScript lefoglal helyet a memóriában ehhez a változóhoz
-   - A változó jelenleg nincs értéke (undefined)
+   **Mit csinál ez?:**
+   - Ez arra utasítja a JavaScriptet, hogy hozzon létre egy tárolóhelyet ezzel a névvel: `myVariable`
+   - A JavaScript memóriaterületet foglal le ennek a változónak
+   - A változónak jelenleg nincs értéke (undefined)
 
-2. **Adj neki értéket!** Most töltsük fel valamilyen értékkel a változót:
+2. **Adj neki értéket**. Most tegyünk valamit a változónkba:
 
     ```javascript
     myVariable = 123;
     ```
 
-   **Az értékadás működése:**
-   - Az `=` operátor értéket rendel a változóhoz, jelen esetben 123-at
-   - A változó most már az adott értéket tartalmazza, nem undefined
-   - A `myVariable` segítségével a kódodban hivatkozhatsz erre az értékre
+   **Hogyan működik az értékadás?:**
+   - A `=` operátor a 123 értéket rendeli a változónkhoz
+   - A változó most ezt az értéket tartalmazza az undefined helyett
+   - Erre az értékre a kódodban bárhol hivatkozhatsz a következő használatával: `myVariable`
 
-   > Megjegyzés: az `=` használata ebben az órában egy "értékadó operátort" jelent, amelyet érték hozzárendelésére használunk. Nem egyenlőséget jelöl.
+   > Megjegyzés: a `=` használata ebben a leckében azt jelenti, hogy „értékadó operátort” használunk egy változó értékének beállítására. Nem egyenlőséget jelöl.
 
-3. **Csináld okosan!** Valójában egyesítsük ezt a két lépést:
+3. **Csináld okosabban**. Tulajdonképpen vonjuk össze ezt a két lépést:
 
     ```javascript
     let myVariable = 123;
     ```
 
-    **Ez a megközelítés hatékonyabb:**
-    - Egyszerre deklarálod a változót és rendelsz hozzá értéket
-    - Ez a fejlesztők által használt szokásos gyakorlat
-    - Csökkenti a kód hosszát, miközben megőrzi az átláthatóságot
+    **Ez a módszer hatékonyabb:**
+    - Egy utasításban deklarálod a változót, és értéket rendelsz hozzá
+    - Ez a fejlesztők körében bevett gyakorlat
+    - Az egyértelműség megőrzése mellett rövidebbé teszi a kódot
 
-4. **Gondolj újra!** Mi van, ha más számot szeretnénk tárolni?
+4. **Gondold meg magad**. Mi van akkor, ha egy másik számot szeretnénk tárolni?
 
    ```javascript
    myVariable = 321;
    ```
 
    **Az újraértékadás megértése:**
-   - A változó most 321-et tartalmaz az eredeti 123 helyett
-   - Az előző érték felülíródik – a változók egyszerre csak egy értéket tárolnak
-   - Ez a változtathatóság a `let`-tel deklarált változók kulcsjellemzője
+   - A változó most 123 helyett 321-et tartalmaz
+   - A korábbi értéket felváltja az új – a változók egyszerre csak egy értéket tárolnak
+   - Ez a módosíthatóság a következővel deklarált változók alapvető jellemzője: `let`
 
-   ✅ Próbáld ki! Böngésződben írhatsz közvetlenül JavaScriptet. Nyisd meg a böngésző eszközfejlesztőit, a konzolban találsz promptot; írd be: `let myVariable = 123`, nyomj entert, majd írd be: `myVariable`. Mi történik? Figyelem, ezekről a fogalmakról többet tanulsz a következő leckékben.
+   ✅ Próbáld ki! JavaScriptet közvetlenül a böngésződben is írhatsz. Nyiss meg egy böngészőablakot, és navigálj a fejlesztői eszközökhöz. A konzolban találsz egy parancssort; írd be ezt: `let myVariable = 123`, nyomd meg az Entert, majd írd be ezt: `myVariable`. Mi történik? A következő leckékben többet is megtudhatsz ezekről a fogalmakról.
 
-### 🧠 **Változók jártassági ellenőrzése**
+### 🧠 **Változók mesterfokon: ismerkedés a változókkal**
 
-**Lássuk, hogy állsz a változókkal:**
-- Tudod magyarázni a különbséget a deklarálás és az értékadás között?
-- Mi történik, ha használni próbálsz egy változót, mielőtt deklarálnád?
-- Mikor választanád a `let`-et a `const` helyett egy változóhoz?
+**Nézzük meg, mennyire érzed magad magabiztosnak a változók témájában!:**
+- El tudod magyarázni a változó deklarálása és az értékadás közötti különbséget?
+- Mi történik, ha a deklarálás előtt próbálsz használni egy változót?
+- Mikor választanád a `let` helyett a `const` kulcsszót egy változóhoz?
 
 ```mermaid
 stateDiagram-v2
     [*] --> Declared: let myVar
     Declared --> Assigned: myVar = 123
     Assigned --> Reassigned: myVar = 456
-    Assigned --> [*]: Változó készen!
-    Reassigned --> [*]: Frissített érték
+    Assigned --> [*]: Variable ready!
+    Reassigned --> [*]: Updated value
     
     note right of Declared
-        A változó létezik, de
-        nincs értéke (undefined)
+        Variable exists but
+        has no value (undefined)
     end note
     
     note right of Assigned
-        A változó tartalmazza
-        a 123 értéket
+        Variable contains
+        the value 123
     end note
 ```
-> **Gyors tipp**: Gondolj a változókra úgy, mint felcímkézett tárolódobozokra. Létrehozod a dobozt (`let`), teszel bele valamit (`=`), és később kicserélheted a tartalmát, ha szükséges!
+
+> **Gyors tipp**: Gondolj a változókra úgy, mint felcímkézett tárolódobozokra. Létrehozod a dobozt (`let`), beleteszel valamit (`=`), majd később szükség esetén kicserélheted a tartalmát!
 
 ## Konstansok
 
-Néha olyan információt kell tárolni, ami nem változhat a program futása alatt. Gondolj a konstansokra, mint az ókori Görögországban Eukleidész által megalkotott matematikai alapelvekre – egyszer bebizonyították és dokumentálták, azok későbbi hivatkozásig változatlanok maradtak.
+Néha olyan információt kell tárolnod, amelynek a program futása során soha nem szabad megváltoznia. Gondolj a konstansokra úgy, mint az ókori Görögországban Eukleidész által lefektetett matematikai alapelvekre: miután bizonyították és dokumentálták őket, minden későbbi hivatkozás számára változatlanok maradtak.
 
-A konstansok hasonlóan működnek, mint a változók, de egy fontos korlátozással: az értékük egyszer hozzárendelve, nem változtatható. Ez az állandóság megakadályozza a kritikus értékek véletlen módosítását a programodban.
+A konstansok a változókhoz hasonlóan működnek, de egy fontos megkötéssel: miután értéket rendeltél hozzájuk, az nem változtatható meg. Ez a változtathatatlanság segít megelőzni a programod kritikus értékeinek véletlen módosítását.
 
-A konstans deklarálás és inicializálás ugyanazokat az alapelveket követi, mint a változóké, azzal a különbséggel, hogy a `const` kulcsszót használjuk. A konstansokat általában nagybetűvel nevezzük el.
+A konstans deklarálása és inicializálása ugyanazokat az alapelveket követi, mint a változóké, a `const` kulcsszó kivételével. A konstansokat általában csupa nagybetűvel írjuk.
 
 ```javascript
 const MY_VARIABLE = 123;
 ```
 
-**Ez a kód mit csinál:**
-- **Létrehoz** egy `MY_VARIABLE` nevű konstansot, amely értéke 123
-- **Használ** nagybetűs konvenciót a konstansokhoz
-- **Megakadályoz** bármilyen későbbi változtatást az értéken
+**Ezt teszi a kód:**
+- **Létrehoz** egy nevű konstansot `MY_VARIABLE` 123 értékkel
+- **Nagybetűs** névadási konvenciót használ a konstansokhoz
+- **Megakadályoz** minden későbbi módosítást
 
 A konstansokra két fő szabály vonatkozik:
 
-- **Azonnal értéket kell adni nekik** – nem lehet üres konstans!
-- **Az érték soha nem változtatható meg** – ha megpróbálod, JavaScript hibát dob. Nézzük, mire gondolok:
+- **Azonnal értéket kell adnod nekik** – üres konstans nem megengedett!
+- **Az értéküket soha nem változtathatod meg** – a JavaScript hibát jelez, ha megpróbálod. Nézzük, mire gondolok:
 
-   **Egyszerű érték** – A következők NEM megengedettek:
+   **Egyszerű érték** – A következő NEM megengedett:
    
       ```javascript
       const PI = 3;
-      PI = 4; // nem megengedett
+      PI = 4; // not allowed
       ```
 
-   **Ezt jegyezd meg:**
-   - A konstans újraértékadási kísérlete hibát okoz
-   - Megvédi a fontos értékeket a véletlen változtatásoktól
-   - Garantálja, hogy az érték következetes marad a program során
+   **Amit érdemes megjegyezned:**
+   - **Megpróbálni** új értéket adni egy konstansnak hibát okoz
+   - **Védelmet nyújt** a fontos értékek véletlen módosítása ellen
+   - **Biztosítja** hogy az érték a program teljes futása során változatlan maradjon
  
-   **Objektum hivatkozás védett** – A következő NEM engedélyezett:
+   **Az objektumra mutató hivatkozás védett** – A következő NEM megengedett:
    
       ```javascript
       const obj = { a: 3 };
-      obj = { b: 5 } // nem megengedett
+      obj = { b: 5 } // not allowed
       ```
 
-   **Ezt jelenti:**
-   - Megakadályozza, hogy az egész objektumot egy újra cseréljük
-   - Védi az eredeti objektum hivatkozását
-   - Fenntartja az objektum identitását a memóriában
+   **Ezeknek a fogalmaknak a megértése:**
+   - **Megakadályozza** hogy az egész objektumot egy új objektumra cseréld
+   - **Védi** az eredeti objektumra mutató hivatkozást
+   - **Megőrzi** az objektum memóriabeli azonosságát
 
-    **Objektum érték nem védett** – A következő MEGENGEDHETŐ:
+    **Object value is not protected** - The following IS allowed:
     
       ```javascript
       const obj = { a: 3 };
-      obj.a = 5;  // engedélyezett
+      obj.a = 5;  // allowed
       ```
 
-      **Ez történik itt:**
-      - Módosítja az objektumon belüli tulajdonság értékét
-      - Megtartja az objektum azonos hivatkozását
-      - Mutatja, hogy az objektum tartalma változhat, miközben a hivatkozás állandó marad
+      **Breaking down what happens here:**
+      - **Modifies** the property value inside the object
+      - **Keeps** the same object reference
+      - **Demonstrates** that object contents can change while the reference stays constant
 
-   > Megjegyzés: a `const` azt jelenti, hogy a hivatkozás védett az újraértékadástól. Az érték nem _immobilis_, és változhat, különösen, ha összetett struktúráról, például objektumról van szó.
+   > Megjegyzés: a `const` azt jelenti, hogy a hivatkozás védett az újraértékadástól. Az érték azonban nem _változtathatatlan_ és megváltozhat, különösen akkor, ha összetett szerkezetről, például objektumról van szó.
 
 ## Adattípusok
 
-A JavaScript különböző kategóriákba sorolja az információt, amelyeket adattípusoknak hívunk. Ez a fogalom hasonló az ókori tudósok tudásrendszerezéséhez – Arisztotelész például különbséget tett az érvelés típusai között, felismerve, hogy a logikai elveket nem lehet egyformán alkalmazni költészetre, matematikára és természetfilozófiára.
+A JavaScript különböző, adattípusoknak nevezett kategóriákba rendezi az információkat. Ez a fogalom arra emlékeztet, ahogyan az ókori tudósok osztályozták a tudást: Arisztotelész különbséget tett az érvelés különböző típusai között, tudva, hogy a logikai alapelvek nem alkalmazhatók egyformán a költészetre, a matematikára és a természetfilozófiára.
 
-Az adattípusok azért fontosak, mert különböző műveletek különböző típusú információkkal működnek. Ahogy nem lehet számítást végezni egy ember nevével, vagy matematikai egyenletet ábécé sorrendbe rendezni, a JavaScript is igényli az adott műveletnek megfelelő adattípust. Ennek megértése hibák elkerülését segíti, és megbízhatóbbá teszi a kódodat.
+Az adattípusok azért fontosak, mert a különböző műveletek eltérő típusú információkkal működnek. Ahogy egy személy nevén nem végezhetsz számtani műveleteket, és egy matematikai egyenletet sem rendezhetsz ábécé szerint, a JavaScript is minden művelethez megfelelő adattípust igényel. Ennek megértése megelőzi a hibákat, és megbízhatóbbá teszi a kódodat.
 
-A változók sokféle értéket tárolhatnak, például számokat vagy szöveget. Ezeket az értékek különböző típusait hívjuk **adattípusnak**. Az adattípusok fontosak a szoftverfejlesztésben, mert segítik a fejlesztőt a kódírás és a program futásának módjának megválasztásában. Ezen felül egyes adattípusok különleges jellemzőket is hordozhatnak, amelyek segítségével egy érték további információira lehet következtetni vagy átalakítani azt.
+A változók sokféle értéket tárolhatnak, például számokat és szöveget. Ezeket a különböző értéktípusokat **adattípusnak**. Az adattípusok fontos szerepet játszanak a szoftverfejlesztésben, mert segítenek a fejlesztőknek eldönteni, hogyan írják meg a kódot, és hogyan működjön a szoftver. Emellett egyes adattípusok olyan egyedi tulajdonságokkal rendelkeznek, amelyek segítségével átalakíthatók vagy további információk nyerhetők ki belőlük.
 
-✅ Az adattípusokat JavaScript adatprimitíveknek is hívják, mert ezek a nyelv alacsony szintű adattípusai. Hét primitív adattípus van: string, number, bigint, boolean, undefined, null és symbol. Szánj egy percet arra, hogy elképzeld, mit jelenthet mindegyik. Mi az a `zebra`? És mi a `0`? Vagy a `true`?
+✅ Az adattípusokat JavaScript-primitíveknek is nevezik, mivel ezek a nyelv által biztosított legalacsonyabb szintű adattípusok. Hét primitív adattípus van: string, number, bigint, boolean, undefined, null és symbol. Szánj egy percet arra, hogy elképzeld, mit jelölhetnek ezek a primitívek. Mi az a `zebra`? És mi a helyzet a `0`? `true`?
 
 ### Számok
 
-A számok a legegyszerűbb adattípus a JavaScriptben. Legyen szó egész számról, mint a 42, tizedes tört értékről, mint a 3.14, vagy negatív számról, mint az -5, a JavaScript ezeket egységesen kezeli.
+A számok a legegyszerűbb adattípusok a JavaScriptben. Akár olyan egész számokkal dolgozol, mint a 42, olyan tizedes törtekkel, mint a 3.14, vagy negatív számokkal, például a -5-tel, a JavaScript egységesen kezeli őket.
 
-Emlékszel az előző változónkra? Amelyikbe 123-at tároltunk? Az valójában egy szám adattípus volt:
+Emlékszel a korábbi változónkra? Az eltárolt 123 valójában number adattípusú érték volt:
 
 ```javascript
 let myVariable = 123;
 ```
 
-**Fő jellemzők:**
-- A JavaScript automatikusan felismeri a numerikus értékeket
-- Matematikai műveleteket végezhetsz ezekkel a változókkal
-- Nem szükséges külön típusdeklaráció
+**Főbb jellemzők:**
+- A JavaScript automatikusan felismeri a számértékeket
+- Ezekkel a változókkal matematikai műveleteket végezhetsz
+- Nincs szükség kifejezett típusdeklarációra
 
-A változók bármilyen számot tárolhatnak, beleértve tizedeseket vagy negatív számokat is. A számok aritmetikai operátorokkal is használhatók, erről a [következő részben](../../../../2-js-basics/1-data-types) olvashatsz.
+A változók mindenféle számot tárolhatnak, köztük tizedes törteket és negatív számokat is. A számok az aritmetikai operátorokkal is használhatók, amelyekről a [következő részben](#arithmetic-operators).
 
 ```mermaid
 flowchart LR
-    A["🔢 Számok"] --> B["➕ Összeadás"]
-    A --> C["➖ Kivonás"]
-    A --> D["✖️ Szorzás"]
-    A --> E["➗ Osztás"]
-    A --> F["📊 Maradék %"]
+    A["🔢 Numbers"] --> B["➕ Addition"]
+    A --> C["➖ Subtraction"]
+    A --> D["✖️ Multiplication"]
+    A --> E["➗ Division"]
+    A --> F["📊 Remainder %"]
     
     B --> B1["1 + 2 = 3"]
     C --> C1["5 - 3 = 2"]
@@ -269,48 +272,50 @@ flowchart LR
     style E fill:#e0f2f1
     style F fill:#fce4ec
 ```
+
 ### Aritmetikai operátorok
 
-Az aritmetikai operátorok lehetővé teszik a matematikai számításokat JavaScriptben. Ezek az operátorok ugyanazokat az alapelveket követik, amelyeket a matematikusok évszázadokon át használtak – ugyanazok a jelek szerepeltek tudósok, például Al-Khwarizmi írásaiban, aki az algebrai jelölést fejlesztette ki.
+Az aritmetikai operátorokkal matematikai számításokat végezhetsz a JavaScriptben. Ezek az operátorok ugyanazokat az alapelveket követik, amelyeket a matematikusok évszázadok óta használnak – ugyanazok a jelek szerepeltek olyan tudósok munkáiban is, mint al-Khwarizmi, aki kidolgozta az algebrai jelölésrendszert.
 
-Az operátorok úgy működnek, ahogy a hagyományos matematikában elvárható: a plusz az összeadást, a mínusz a kivonást, és így tovább jelenti.
+Az operátorok a hagyományos matematikából megszokott módon működnek: az összeadás jele a plusz, a kivonásé a mínusz, és így tovább.
 
-Számos típusú operátor létezik aritmetikai funkciók elvégzéséhez, itt néhány közülük:
+Többféle operátor használható aritmetikai műveletek végrehajtására; ezek közül néhányat az alábbi táblázat sorol fel:
 
-| Szimbólum | Leírás                                                               | Példa                             |
-| --------- | ------------------------------------------------------------------- | -------------------------------- |
-| `+`       | **Összeadás**: két szám összegének kiszámítása                      | `1 + 2 //a várt válasz 3`        |
-| `-`       | **Kivonás**: két szám különbségének kiszámítása                     | `1 - 2 //a várt válasz -1`       |
-| `*`       | **Szorzás**: két szám szorzatának kiszámítása                       | `1 * 2 //a várt válasz 2`        |
-| `/`       | **Osztás**: két szám hányadosának kiszámítása                       | `1 / 2 //a várt válasz 0.5`      |
-| `%`       | **Maradékosztás**: két szám osztásának maradékának kiszámítása     | `1 % 2 //a várt válasz 1`        |
+| Jel | Leírás                                                              | Példa                          |
+| ------ | ------------------------------------------------------------------------ | -------------------------------- |
+| `+`    | **Összeadás**: Két szám összegét számítja ki                          | `1 + 2 //expected answer is 3`   |
+| `-`    | **Kivonás**: Két szám különbségét számítja ki                | `1 - 2 //expected answer is -1`  |
+| `*`    | **Szorzás**: Két szám szorzatát számítja ki                | `1 * 2 //expected answer is 2`   |
+| `/`    | **Osztás**: Két szám hányadosát számítja ki                     | `1 / 2 //expected answer is 0.5` |
+| `%`    | **Maradék**: Két szám osztásának maradékát számítja ki | `1 % 2 //expected answer is 1`   |
 
-✅ Próbáld ki! Végezhetsz aritmetikai műveletet az böngésző konzoljában. Meglepnek a kapott eredmények?
+✅ Próbáld ki! Próbálj ki egy aritmetikai műveletet a böngésződ konzoljában. Meglepnek az eredmények?
 
-### 🧮 **Matematikai tudás ellenőrzése: Biztos számítás**
+### 🧮 **Matematikai készségek felmérése: magabiztos számolás**
 
-**Teszteld az aritmetikai ismereteidet:**
-- Mi a különbség a `/` (osztás) és a `%` (maradékosztás) operátorok között?
-- Meg tudod jósolni, hogy mennyi a `10 % 3` eredménye? (Tipp: nem 3.33...)
-- Miért lehet hasznos a maradékosztás programozásban?
+**Tedd próbára az aritmetikai ismereteidet:**
+- Mi a különbség a `/` (osztás) és a `%` (maradékképzés)?
+- Meg tudod jósolni, hogy mennyivel egyenlő `10 % 3` ? (Tipp: nem 3,33...)
+- Mire lehet hasznos a maradékképző operátor a programozásban?
 
 ```mermaid
-pie title "JavaScript számok műveleteinek használata"
-    "Összeadás (+)" : 35
-    "Kivonás (-)" : 20
-    "Szorzás (*)" : 20
-    "Osztás (/)" : 15
-    "Maradék (%)" : 10
+pie title "JavaScript Number Operations Usage"
+    "Addition (+)" : 35
+    "Subtraction (-)" : 20
+    "Multiplication (*)" : 20
+    "Division (/)" : 15
+    "Remainder (%)" : 10
 ```
-> **Valós példa**: A maradékosztás (%) nagyon hasznos, ha meg akarod vizsgálni, hogy egy szám páros vagy páratlan, mintákat hozol létre, vagy tömbök között ciklikusan lépkedsz!
 
-### Szövegek (Strings)
+> **Gyakorlati tudnivaló**: A maradékképző operátor (%) nagyon hasznos annak ellenőrzésére, hogy egy szám páros-e/vagy páratlan, minták létrehozására, illetve tömbök elemein való körbeléptetésre!
 
-A JavaScriptben a szöveges adatokat stringek (karaktersorozatok) reprezentálják. A "string" kifejezés onnan ered, hogy olyan karaktereket jelöl, amelyeket egymás mögé fűznek, hasonlóan a középkori remeték által készített kéziratok betűinek összekapcsolásához, hogy szókat és mondatokat alkossanak.
+### Karakterláncok
 
-A stringek alapvetőek a webfejlesztésben. A weboldalon megjelenő minden szövegrészlet – felhasználónevek, gombfeliratok, hibaüzenetek, tartalom – stringként van kezelve. A stringek ismerete létfontosságú a funkcionális felhasználói felületek készítéséhez.
+A JavaScriptben a szöveges adatokat karakterláncok jelölik. A „string” kifejezés egymás után felfűzött karakterekre utal, hasonlóan ahhoz, ahogyan a középkori kolostorok írnokai betűket kapcsoltak össze, hogy szavakat és mondatokat alkossanak kézirataikban.
 
-A stringek olyan karakterek halmaza, amelyeket egyetlen vagy dupla idézőjel között helyezünk el.
+A karakterláncok alapvető fontosságúak a webfejlesztésben. A weboldalon megjelenő minden szöveg – felhasználónevek, gombfeliratok, hibaüzenetek, tartalmak – karakterlánc-adatként van kezelve. A karakterláncok megértése elengedhetetlen a működő felhasználói felületek létrehozásához.
+
+A karakterláncok egyes vagy kettős idézőjelek közé tett karakterekből állnak.
 
 ```javascript
 'This is a string'
@@ -318,30 +323,30 @@ A stringek olyan karakterek halmaza, amelyeket egyetlen vagy dupla idézőjel k�
 let myString = 'This is a string value stored in a variable';
 ```
 
-**Ezeket kell tudni:**
-- String definícióhoz használhatsz egyedi `'` vagy dupla `"` idézőjeleket
-- Szöveges adatokat tárol, amelyek tartalmazhatnak betűket, számokat és szimbólumokat
-- A string értékeket változókhoz rendelheted későbbi felhasználásra
-- Idézőjeleket kell használni, hogy megkülönböztesd a szöveget a változónévktől
+**Ezeknek a fogalmaknak a megértése:**
+- **Egyes** vagy `'` kettős idézőjeleket `"` használ a karakterláncok megadásához
+- **Szöveges** adatokat tárol, amelyek betűket, számokat és szimbólumokat is tartalmazhatnak
+- **Karakterlánc-értékeket** rendel változókhoz későbbi felhasználásra
+- **Idézőjeleket** igényel, hogy megkülönböztesse a szöveget a változónevektől
 
-Ne feledd, mindig idézőjeleket használj string írásakor, különben a JavaScript változónévként fogja értelmezni.
+Ne felejts el idézőjeleket használni a karakterláncok írásakor, különben a JavaScript változónévnek fogja tekinteni őket.
 
 ```mermaid
 flowchart TD
-    A["📝 Karakterláncok"] --> B["Egyszeres idézőjelek"]
-    A --> C["Kettős idézőjelek"]
-    A --> D["Sablon literálok"]
+    A["📝 Strings"] --> B["Single Quotes"]
+    A --> C["Double Quotes"]
+    A --> D["Template Literals"]
     
-    B --> B1["'Helló Világ'"]
-    C --> C1["\"Helló Világ\""]
-    D --> D1["`Helló \${name}`"]
+    B --> B1["'Hello World'"]
+    C --> C1["\"Hello World\""]
+    D --> D1["`Hello \${name}`"]
     
-    E["Karakterlánc műveletek"] --> F["Összefűzés"]
-    E --> G["Sablon beillesztés"]
-    E --> H["Hossz & Metódusok"]
+    E["String Operations"] --> F["Concatenation"]
+    E --> G["Template Insertion"]
+    E --> H["Length & Methods"]
     
-    F --> F1["'Helló' + ' ' + 'Világ'"]
-    G --> G1["`Helló \${firstName} \${lastName}`"]
+    F --> F1["'Hello' + ' ' + 'World'"]
+    G --> G1["`Hello \${firstName} \${lastName}`"]
     H --> H1["myString.length"]
     
     style A fill:#e3f2fd
@@ -349,56 +354,58 @@ flowchart TD
     style D fill:#e8f5e8
     style G fill:#e8f5e8
 ```
-### Stringek formázása
 
-A string manipuláció lehetővé teszi, hogy szöveg elemeket összefűzz, változókat illess be, és dinamikus tartalmat hozz létre, amely a program állapotának megfelelően változik. Ez a technika lehetővé teszi a szöveg programozott összeállítását.
+### Karakterláncok formázása
 
-Gyakran szükség van több string összefűzésére – ezt hívjuk konkatenációnak.
-A **két vagy több sztring összefűzéséhez**, vagy összekapcsolásához használjuk a `+` operátort.
+A karakterláncok módosításával szöveges elemeket kapcsolhatsz össze, változókat illeszthetsz be, és dinamikus, a program állapotára reagáló tartalmat hozhatsz létre. Ezzel a technikával programozott módon állíthatsz össze szöveget.
 
-```javascript
-let myString1 = "Hello";
-let myString2 = "World";
+Gyakran több karakterláncot kell összekapcsolnod – ezt a folyamatot konkatenációnak nevezzük.
 
-myString1 + myString2 + "!"; //HellóVilág!
-myString1 + " " + myString2 + "!"; //Helló Világ!
-myString1 + ", " + myString2 + "!"; //Helló, Világ!
-```
-
-**Lépésről lépésre, ez történik:**
-- **Összekapcsol** több sztringet a `+` operátor segítségével
-- **Összefűzi** a sztringeket közvetlenül szóközök nélkül az első példában
-- **Beszúr** szóközöket `" "` a sztringek közé az olvashatóság érdekében
-- **Beilleszt** írásjeleket, például vesszőket a megfelelő formázás érdekében
-
-✅ Miért igaz az, hogy JavaScriptben `1 + 1 = 2`, de `'1' + '1' = 11`? Gondolkodj el rajta. És mi a helyzet a `'1' + 1`-gyel?
-
-**Sablon literálok** egy másik módja a sztringek formázásának, amikor a idézőjelek helyett fordított idézőjelet (backtick) használunk. Bármi, ami nem sima szöveg, helyezkedjen el `${ }` helyettesítő jelölők között. Ez vonatkozik bármilyen változókra is, amelyek sztringek lehetnek.
+Két vagy több karakterlánc **összefűzéséhez** vagyis összekapcsolásához használd a `+` operátort.
 
 ```javascript
 let myString1 = "Hello";
 let myString2 = "World";
 
-`${myString1} ${myString2}!` //Helló Világ!
-`${myString1}, ${myString2}!` //Helló, Világ!
+myString1 + myString2 + "!"; //HelloWorld!
+myString1 + " " + myString2 + "!"; //Hello World!
+myString1 + ", " + myString2 + "!"; //Hello, World!
 ```
 
-**Értsük meg minden részletét:**
-- **Használja** a hátidézőjelet `` ` `` az egyszerű idézőjelek helyett sablon literálok létrehozásához
-- **Beágyazza** a változókat közvetlenül a `${}` helyettesítő jel segítségével
-- **Megőrzi** a szóközöket és formázást pontosan úgy, ahogy írva van
-- **Könnyebbé teszi** a változókat tartalmazó bonyolult sztringek létrehozását
+**Lépésről lépésre a következő történik:**
+- **Több karakterláncot** kapcsol össze a `+` operátor használatával
+- **Közvetlenül** kapcsolja össze a karakterláncokat, szóköz nélkül az első példában
+- **Szóközkaraktereket** ad hozzá `" "` a karakterláncok közé az olvashatóság érdekében
+- **Írásjeleket** illeszt be, például vesszőket, a megfelelő formázás érdekében
 
-Bármelyik módszerrel elérheted a kívánt formázást, de a sablon literálok tiszteletben tartják a szóközöket és a sortöréseket.
+✅ Miért működik a `1 + 1 = 2` a JavaScriptben, míg a `'1' + '1' = 11?` Gondold végig! És mi a helyzet a `'1' + 1`?
 
-✅ Mikor használnád szívesebben a sablon literált, mint az egyszerű sztringet?
+**Sablonliterálok** a karakterláncok formázásának egy másik módját jelentik: idézőjelek helyett a backtick karaktert használjuk. Minden olyan tartalmat, amely nem egyszerű szöveg, helyettesítők közé kell tenni `${ }`. Ez magában foglal minden karakterláncként használt változót is.
 
-### 🔤 **Sztring Mesterteszt: Szövegmanipulációs Biztonság**
+```javascript
+let myString1 = "Hello";
+let myString2 = "World";
 
-**Értékeld sztring ismereteidet:**
-- El tudod magyarázni, miért egyenlő `'1' + '1'` `'11'`-gyel ahelyett, hogy `2` lenne?
-- Melyik sztring metódust találod olvashatóbbnak: az összefűzést vagy a sablon literálokat?
-- Mi történik, ha elfelejted az idézőjeleket egy sztring körül?
+`${myString1} ${myString2}!` //Hello World!
+`${myString1}, ${myString2}!` //Hello, World!
+```
+
+**Nézzük meg az egyes részeket:**
+- **Backtick karaktereket** használ `` ` `` a hagyományos idézőjelek helyett sablonliterálok létrehozásához
+- **Beágyaz** változókat közvetlenül, a `${}` helyettesítő szintaxisával
+- **Pontosan megőrzi** a szóközöket és a formázást úgy, ahogyan megadtad
+- **Egy letisztultabb módot kínál** összetett, változókat tartalmazó karakterláncok létrehozására
+
+Mindkét módszerrel elérheted a kívánt formázást, de a sablonliterálok megőrzik a szóközöket és a sortöréseket.
+
+✅ Mikor használnál sablonliterált egyszerű karakterlánc helyett?
+
+### 🔤 **A karakterláncok mesteri kezelése – ellenőrizd a szövegmanipulációs készségeidet**
+
+**Mérd fel, mennyire értesz a karakterláncokhoz:**
+- El tudod magyarázni, miért `'1' + '1'` egyenlő `'11'` helyett `2`?
+- Melyik karakterlánc-módszert találod olvashatóbbnak: az összefűzést vagy a sablonliterálokat?
+- Mi történik, ha elfelejted az idézőjeleket a karakterlánc körül?
 
 ```mermaid
 stateDiagram-v2
@@ -412,49 +419,50 @@ stateDiagram-v2
     Template --> Result
     
     note right of Concatenated
-        Hagyományos módszer
-        Bőbeszédűbb
+        Traditional method
+        More verbose
     end note
     
     note right of Template
-        Modern ES6 szintaxis
-        Tisztább és átláthatóbb
+        Modern ES6 syntax
+        Cleaner & more readable
     end note
 ```
-> **Pro tipp**: A sablon literálokat általában bonyolultabb sztringépítéshez ajánlják, mert olvashatóbbak és szépen kezelik a többsoros sztringeket!
 
-### Booleánok
+> **Profi tipp**: Összetett karakterláncok létrehozásakor általában a sablonliterálokat részesítik előnyben, mert olvashatóbbak, és a többsoros karakterláncokat is szépen kezelik!
 
-A booleánok az adatok legegyszerűbb formáját képviselik: csak két értékük lehet – `true` vagy `false`. Ez a bináris logikai rendszer George Boole, egy 19. századi matematikus munkájára vezethető vissza, aki kidolgozta a Boole-algebrát.
+### Logikai értékek
 
-Egyszerűségük ellenére a booleán értékek alapvetőek a programlogikában. Lehetővé teszik a kód számára, hogy döntéseket hozzon feltételek alapján – például hogy egy felhasználó be van-e jelentkezve, megnyomták-e egy gombot, vagy teljesülnek-e bizonyos kritériumok.
+A logikai értékek az adatok legegyszerűbb formáját képviselik: mindössze két értéket vehetnek fel – `true` vagy `false`. Ez a bináris logikai rendszer George Boole munkásságáig nyúlik vissza; a 19. századi matematikus dolgozta ki a Boole-algebrát.
 
-A booleánok csak két értéket vehetnek fel: `true` vagy `false`. Segítségükkel eldönthető, hogy bizonyos kódsorok lefutnak-e, ha adott feltételek teljesülnek. Sok esetben az [operátorok](../../../../2-js-basics/1-data-types) segítenek beállítani egy booleán értékét, és gyakran figyelhetjük meg, hogy változók inicializálása vagy értékük frissítése operátorral történik.
+Egyszerűségük ellenére a logikai értékek elengedhetetlenek a programlogikához. Lehetővé teszik, hogy a kód feltételek alapján hozzon döntéseket – például arról, hogy egy felhasználó be van-e jelentkezve, rákattintottak-e egy gombra, vagy teljesülnek-e bizonyos feltételek.
+
+A logikai értékek csak kétféle értéket vehetnek fel: `true` vagy `false`. A logikai értékek segíthetnek eldönteni, hogy mely kódsorok fussanak le bizonyos feltételek teljesülésekor. Sok esetben a [operátorok](#arithmetic-operators) segítenek beállítani egy logikai értékét, és gyakran láthatsz vagy írhatsz olyan változókat, amelyeket egy operátorral inicializálnak vagy frissítenek.
 
 ```javascript
 let myTrueBool = true;
 let myFalseBool = false;
 ```
 
-**A fenti példában:**
-- **Létrehoztunk** egy változót, amely a `true` booleán értéket tárolja
-- **Bemutattuk**, hogyan tároljuk el a `false` booleán értéket
-- **Használtuk** a pontos `true` és `false` kulcsszavakat (idézőjelek nélkül)
-- **Felhasználtuk** ezeket a változókat feltételes utasításokban való alkalmazásra
+**A fentiekben:**
+- **Létrehoztunk** egy változót, amely a logikai értéket tárolja `true`
+- **Bemutattuk** a logikai érték tárolásának módját `false`
+- **Használtuk** a pontos kulcsszavakat `true` és `false` (nincs szükség idézőjelekre)
+- **Előkészítettük** ezeket a változókat a feltételes utasításokban való használatra
 
-✅ Egy változó „igazságosnak” tekinthető, ha az értéke a booleán `true`-nak felel meg. Érdekesség, hogy JavaScriptben [minden érték igazságos, hacsak nem hamisnak definiálják](https://developer.mozilla.org/docs/Glossary/Truthy).
+✅ Egy változó „truthy”-nak tekinthető, ha logikai értékként kiértékelve igaz `true`. Érdekesség, hogy JavaScriptben [minden érték truthy, kivéve, ha falsy értékként van meghatározva](https://developer.mozilla.org/docs/Glossary/Truthy).
 
 ```mermaid
 flowchart LR
-    A["🔘 Logikai értékek"] --> B["true"]
+    A["🔘 Boolean Values"] --> B["true"]
     A --> C["false"]
     
-    D["Igaznak tekintett értékek"] --> D1["'hello'"]
+    D["Truthy Values"] --> D1["'hello'"]
     D --> D2["42"]
     D --> D3["[]"]
     D --> D4["{}"]
     
-    E["Hamisnak tekintett értékek"] --> E1["false"]
+    E["Falsy Values"] --> E1["false"]
     E --> E2["0"]
     E --> E3["''"]
     E --> E4["null"]
@@ -466,49 +474,51 @@ flowchart LR
     style D fill:#e3f2fd
     style E fill:#fff3e0
 ```
-### 🎯 **Booleán logika teszt: Döntéshozatali képességek**
 
-**Teszteld booleán ismereteidet:**
-- Miért gondolod, hogy JavaScriptnek „igazságos” és „hamis” értékei is vannak az egyszerű `true` és `false` mellett?
-- Meg tudod tippelni, melyik az alábbiak közül hamis érték: `0`, `"0"`, `[]`, `"false"`?
-- Hogyan lehetnek a booleánok hasznosak a programfolyamat szabályozásában?
+### 🎯 **Logikai értékek ellenőrzése – döntéshozatali készségek**
+
+**Tedd próbára, mennyire érted a logikai értékeket:**
+- Szerinted miért vannak a JavaScriptben „truthy” és „falsy” értékek azon kívül, hogy `true` és `false`?
+- Meg tudod jósolni, hogy ezek közül melyik falsy: `0`, `"0"`, `[]`, `"false"`?
+- Hogyan segíthetnek a logikai értékek a program futásának vezérlésében?
 
 ```mermaid
-pie title "Gyakori logikai érték használati esetek"
-    "Feltételes logika" : 40
-    "Felhasználó állapota" : 25
-    "Funkciókapcsolók" : 20
-    "Érvényesítés" : 15
+pie title "Common Boolean Use Cases"
+    "Conditional Logic" : 40
+    "User State" : 25
+    "Feature Toggles" : 20
+    "Validation" : 15
 ```
-> **Emlékeztető**: JavaScriptben csak 6 érték hamis: `false`, `0`, `""`, `null`, `undefined` és `NaN`. Minden más igazságos!
+
+> **Ne feledd**: JavaScriptben mindössze 6 falsy érték van: `false`, `0`, `""`, `null`, `undefined`, és `NaN`. Minden más truthy!
 
 ---
 
-## 📊 **Az adatok típusainak összefoglalója**
+## 📊 **Az adattípus-eszköztárad összefoglalója**
 
 ```mermaid
 graph TD
-    A["🎯 JavaScript adattípusok"] --> B["📦 Változók"]
-    A --> C["🔢 Számok"]
-    A --> D["📝 Karakterláncok"]
-    A --> E["🔘 Logikai értékek"]
+    A["🎯 JavaScript Data Types"] --> B["📦 Variables"]
+    A --> C["🔢 Numbers"]
+    A --> D["📝 Strings"]
+    A --> E["🔘 Booleans"]
     
-    B --> B1["let változtatható"]
-    B --> B2["const változtathatatlan"]
+    B --> B1["let mutable"]
+    B --> B2["const immutable"]
     
     C --> C1["42, 3.14, -5"]
     C --> C2["+ - * / %"]
     
-    D --> D1["'idézőjelek' vagy \\\"idézőjelek\\\""]
-    D --> D2["`sablon literálok`"]
+    D --> D1["'quotes' or \\\"quotes\\\""]
+    D --> D2["`template literals`"]
     
-    E --> E1["true vagy false"]
-    E --> E2["igazságérték-szerű vs hamis érték"]
+    E --> E1["true or false"]
+    E --> E2["truthy vs falsy"]
     
-    F["⚡ Főbb fogalmak"] --> F1["A típus számít a műveleteknél"]
-    F --> F2["A JavaScript dinamikusan típusos"]
-    F --> F3["A változók típusa változhat"]
-    F --> F4["Az elnevezés kis- és nagybetűérzékeny"]
+    F["⚡ Key Concepts"] --> F1["Type matters for operations"]
+    F --> F2["JavaScript is dynamically typed"]
+    F --> F3["Variables can change types"]
+    F --> F4["Naming is case-sensitive"]
     
     style A fill:#e3f2fd
     style B fill:#e8f5e8
@@ -517,93 +527,95 @@ graph TD
     style E fill:#e0f2f1
     style F fill:#fce4ec
 ```
-## GitHub Copilot Ügynök kihívás 🚀
 
-Használd az Agent módot az alábbi kihívás teljesítéséhez:
+## GitHub Copilot Agent kihívás 🚀
 
-**Leírás:** Készíts egy személyes információkezelő alkalmazást, amely bemutatja a tanult JavaScript adattípusokat valós adatkezelési helyzetekben.
+Használd az Agent módot a következő kihívás teljesítéséhez:
 
-**Feladat:** Írj egy JavaScript programot, amely létrehoz egy felhasználói profil objektumot, amely tartalmazza: a személy nevét (string), életkorát (szám), tanulói státuszt (boolean), kedvenc színeit tömbként, és egy cím objektumot utcával, várossal és irányítószámmal. Tartalmazzon funkciókat a profil információk megjelenítésére és egyéni mezők frissítésére. Mutasd be a sztring összefűzést, sablon literálokat, aritmetikai műveleteket az életkorral, és booleán logikát a tanulói státusz kezeléséhez.
+**Leírás:** Hozz létre egy személyes információkezelőt, amely bemutatja az ebben a leckében megismert összes JavaScript-adattípust, miközben valós adatokkal kapcsolatos helyzeteket kezel.
 
-További információ az [agent módáról](https://code.visualstudio.com/blogs/2025/02/24/introducing-copilot-agent-mode).
+**Utasítás:** Készíts egy JavaScript-programot, amely létrehoz egy felhasználói profilobjektumot, benne egy személy nevével (karakterlánc), életkorával (szám), tanulói státuszával (logikai érték), kedvenc színeinek tömbjével, valamint egy címobjektummal, amelynek tulajdonságai az utca, a város és az irányítószám. Tartalmazzon függvényeket a profiladatok megjelenítésére és az egyes mezők frissítésére. Mutasd be a karakterláncok összefűzését, a sablonliterálokat, az életkorral végzett aritmetikai műveleteket, valamint a tanulói státuszhoz használt logikai műveleteket.
+
+Tudj meg többet az [Agent módról](https://code.visualstudio.com/blogs/2025/02/24/introducing-copilot-agent-mode) itt.
 
 ## 🚀 Kihívás
 
-A JavaScriptnek vannak olyan viselkedési sajátosságai, amelyek meglephetik a fejlesztőket. Itt egy klasszikus példa: próbáld ki a böngésződ konzoljában: `let age = 1; let Age = 2; age == Age` és figyeld meg az eredményt. Ez `false` értéket ad – meg tudod mondani, miért?
+A JavaScriptnek vannak olyan viselkedései, amelyek váratlanul érhetik a fejlesztőket. Íme egy klasszikus példa, amit érdemes megvizsgálni: próbáld beírni ezt a böngésződ konzoljába: `let age = 1; let Age = 2; age == Age` és figyeld meg az eredményt. Az eredmény `false` – ki tudod deríteni, miért?
 
-Ez csak egy a sok JavaScript viselkedési jellemző közül, amit érdemes megérteni. Ezek ismerete segít megbízhatóbb kód írásában és a hibák hatékonyabb felderítésében.
+Ez csak egy a sok JavaScript-viselkedés közül, amelyet érdemes megérteni. Ha ismered ezeket a sajátosságokat, megbízhatóbb kódot írhatsz, és hatékonyabban hibakereshetsz.
 
-## Előadás utáni kvíz
-[Előadás utáni kvíz](https://ff-quizzes.netlify.app)
+## Lecke utáni kvíz
+[Lecke utáni kvíz](https://ff-quizzes.netlify.app/web/quiz/8)
 
-## Áttekintés & Önálló tanulás
+## Ismétlés és önálló tanulás
 
-Nézd meg [ezt a JavaScript gyakorlatsort](https://css-tricks.com/snippets/javascript/) és próbálj ki egy feladatot. Mit tanultál?
+Nézd meg [ezt a JavaScript-gyakorlatokat tartalmazó listát](https://css-tricks.com/snippets/javascript/) és próbálj ki egyet. Mit tanultál?
 
 ## Feladat
 
-[Adattípusok gyakorlása](assignment.md)
+[Gyakorlat az adattípusokkal](assignment.md)
 
-## 🚀 JavaScript adattípus mesterkurzus idővonalad
+## 🚀 A JavaScript-adattípusok mesteri elsajátításának ütemterve
 
-### ⚡ **Mit tehetsz meg a következő 5 percben**
-- [ ] Nyisd meg a böngésző konzolt és hozz létre 3 változót különböző adattípusokkal
+### ⚡ **Mit érhetsz el a következő 5 percben?**
+- [ ] Nyisd meg a böngésződ konzolját, és hozz létre 3 változót különböző adattípusokkal
 - [ ] Próbáld ki a kihívást: `let age = 1; let Age = 2; age == Age` és derítsd ki, miért hamis az eredmény
-- [ ] Gyakorold sztring összefűzéssel a neved és kedvenc számod összekapcsolását
-- [ ] Teszteld, mi történik, ha számot adsz hozzá sztringhez
+- [ ] Gyakorold a karakterláncok összefűzését a neveddel és a kedvenc számoddal
+- [ ] Teszteld, mi történik, ha egy számot egy karakterlánchoz adsz
 
-### 🎯 **Mit érhetsz el ezen az órán**
-- [ ] Teljesítsd az előadás utáni kvízt és ismételd át az összetettebb témákat
-- [ ] Készíts egy mini kalkulátort, ami összead, kivon, szoroz és oszt két számot
-- [ ] Írj egy egyszerű névformázót sablon literálokkal
-- [ ] Fedezd fel a `==` és `===` összehasonlító operátorok közötti különbségeket
-- [ ] Gyakorold az adattípusok közötti konvertálást
+### 🎯 **Mit érhetsz el egy óra alatt?**
+- [ ] Töltsd ki a lecke utáni kvízt, és ismételd át a nehezen érthető fogalmakat
+- [ ] Készíts egy mini számológépet, amely két számot összead, kivon, összeszoroz és eloszt
+- [ ] Készíts egyszerű névformázót sablonliterálokkal
+- [ ] Vizsgáld meg a különbségeket a `==` és az `===` összehasonlító operátorok között
+- [ ] Gyakorold az átalakítást a különböző adattípusok között
 
-### 📅 **Heti alap JavaScript feladatok**
-- [ ] Készítsd el a feladatot magabiztosan és kreatívan
-- [ ] Hozz létre egy személyes profil objektumot az összes tanult adattípussal
-- [ ] Gyakorolj a [CSS-Tricks JavaScript feladatokkal](https://css-tricks.com/snippets/javascript/)
-- [ ] Készíts egy egyszerű űrlap ellenőrzőt booleán logikával
-- [ ] Kísérletezz tömb és objektum adattípusokkal (a következő leckék előzetese)
-- [ ] Csatlakozz egy JavaScript közösséghez és kérdezz az adattípusokról
+### 📅 **JavaScript-alapok egy hét alatt**
+- [ ] Teljesítsd a feladatot magabiztosan és kreatívan
+- [ ] Hozz létre személyes profilobjektumot az összes megtanult adattípus felhasználásával
+- [ ] Gyakorolj a [CSS-Tricks JavaScript-gyakorlataival](https://css-tricks.com/snippets/javascript/)
+- [ ] Készíts egyszerű űrlapellenőrzőt logikai műveletekkel
+- [ ] Kísérletezz a tömb- és objektum-adattípusokkal (betekintés a következő leckékbe)
+- [ ] Csatlakozz egy JavaScript-közösséghez, és tegyél fel kérdéseket az adattípusokról
 
-### 🌟 **Havi fejlődési terv**
-- [ ] Integráld az adattípus-ismereteket nagyobb programozási projektekbe
-- [ ] Értsd meg, mikor és miért érdemes az adott adattípust használni valós alkalmazásokban
+### 🌟 **Átalakulás egy hónap alatt**
+- [ ] Építsd be az adattípusokról szerzett tudásodat nagyobb programozási projektekbe
+- [ ] Értsd meg, mikor és miért érdemes az egyes adattípusokat használni a valódi alkalmazásokban
 - [ ] Segíts más kezdőknek megérteni a JavaScript alapjait
 - [ ] Készíts egy kis alkalmazást, amely különféle felhasználói adatokat kezel
-- [ ] Fedezd fel a fejlett adattípus fogalmakat, mint a típuskonverzió és a szigorú egyenlőség
-- [ ] Közreműködj nyílt forráskódú JavaScript projektek dokumentációjának fejlesztésében
+- [ ] Ismerkedj meg olyan haladó adattípus-fogalmakal, mint a típuskonverzió és a szigorú egyenlőség
+- [ ] Járulj hozzá nyílt forráskódú JavaScript-projektekhez a dokumentáció fejlesztésével
 
-### 🧠 **Záró adattípus mester teszt**
+### 🧠 **Végső ellenőrzés az adattípusok mesteri elsajátításáról**
 
-**Ünnepeld meg JavaScript alapjaidat:**
+**Ünnepeld meg, hogy leraktad a JavaScript alapjait:**
 - Melyik adattípus viselkedése lepett meg a legjobban?
-- Mennyire érzed magad kényelmesen, amikor változókat és konstansokat magyarázol egy barátnak?
-- Mi volt a legérdekesebb dolog, amit a JavaScript típus rendszeréről fedeztél fel?
-- Milyen valós alkalmazást tudsz elképzelni ezek alapján?
+- Mennyire érzed magad magabiztosnak abban, hogy elmagyarázd egy barátodnak a változók és az állandók közötti különbséget?
+- Mi volt a legérdekesebb dolog, amit a JavaScript típusrendszeréről felfedeztél?
+- Milyen valós alkalmazást tudnál elképzelni, amelyet ezekkel az alapokkal építenél?
 
 ```mermaid
 journey
-    title A JavaScript magabiztosságod útja
-    section Ma
-      Összezavarodott: 3: You
-      Kíváncsi: 4: You
-      Izgatott: 5: You
-    section Ezen a héten
-      Gyakorlás: 4: You
-      Megértés: 5: You
-      Építés: 5: You
-    section Következő hónap
-      Problémamegoldás: 5: You
-      Mások tanítása: 5: You
-      Valódi projektek: 5: You
+    title Your JavaScript Confidence Journey
+    section Today
+      Confused: 3: You
+      Curious: 4: You
+      Excited: 5: You
+    section This Week
+      Practicing: 4: You
+      Understanding: 5: You
+      Building: 5: You
+    section Next Month
+      Problem Solving: 5: You
+      Teaching Others: 5: You
+      Real Projects: 5: You
 ```
-> 💡 **Megépítetted az alapokat!** Az adattípusok megértése olyan, mint az ábécé megtanulása történetíráshoz. Minden JavaScript program, amit valaha írni fogsz, használni fogja ezeket az alapvető fogalmakat. Most már megvannak az eszközeid interaktív weboldalak, dinamikus alkalmazások létrehozásához és valós problémák kód általi megoldásához. Üdv a JavaScript csodálatos világában! 🎉
+
+> 💡 **Leraktad az alapokat!** Az adattípusok megértése olyan, mint megtanulni az ábécét, mielőtt történeteket írnánk. Minden JavaScript-program, amelyet valaha írsz, ezeket az alapvető fogalmakat fogja használni. Most már rendelkezel azokkal az építőelemekkel, amelyekkel interaktív webhelyeket és dinamikus alkalmazásokat hozhatsz létre, valamint valós problémákat oldhatsz meg kóddal. Üdvözlünk a JavaScript csodálatos világában!! 🎉
 
 ---
 
 <!-- CO-OP TRANSLATOR DISCLAIMER START -->
-**Jó tudni**:
-Ezt a dokumentumot az AI fordító szolgáltatás [Co-op Translator](https://github.com/Azure/co-op-translator) segítségével fordítottuk. Bár az pontosságra törekszünk, kérjük, vegye figyelembe, hogy az automatikus fordítások hibákat vagy pontatlanságokat tartalmazhatnak. Az eredeti dokumentum a saját nyelvén tekintendő hivatalos forrásnak. Kritikus információk esetén szakmai, emberi fordítást javaslunk. Nem vállalunk felelősséget az ebből eredő félreértésekért vagy félreértelmezésekért.
+**Jogi nyilatkozat**:
+Ez a dokumentum az AI fordítási szolgáltatás, a [Co-op Translator](https://github.com/Azure/co-op-translator) segítségével készült. Bár az pontosságra törekszünk, kérjük, vegye figyelembe, hogy az automatikus fordítások hibákat vagy pontatlanságokat tartalmazhatnak. Az eredeti dokumentum az anyanyelvén tekintendő hiteles forrásnak. Fontos információk esetén professzionális emberi fordítást javasolunk. Nem vállalunk felelősséget semmilyen félreértésért vagy téves értelmezésért, amely ebből a fordításból ered.
 <!-- CO-OP TRANSLATOR DISCLAIMER END -->

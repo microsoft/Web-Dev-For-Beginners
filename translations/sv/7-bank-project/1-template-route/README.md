@@ -1,87 +1,89 @@
-# Bygg en bankapp del 1: HTML-mallar och rutter i en webbapp
+# Bygg en bankapp, del 1: HTML-mallar och rutter i en webbapp
 
 ```mermaid
 journey
-    title Din utvecklingsresa för bankappen
-    section SPA-grunder
-      Förstå enkelsidiga appar: 3: Student
-      Lär dig mallkoncept: 4: Student
-      Bemästra DOM-manipulation: 4: Student
-    section Rutteringssystem
-      Implementera klient-sidrouting: 4: Student
-      Hantera webbläsarhistorik: 5: Student
-      Skapa navigationssystem: 5: Student
-    section Professionella mönster
-      Bygg modulär arkitektur: 5: Student
-      Tillämpa bästa praxis: 5: Student
-      Skapa användarupplevelser: 5: Student
+    title Your Banking App Development Journey
+    section SPA Fundamentals
+      Understand single-page apps: 3: Student
+      Learn template concepts: 4: Student
+      Master DOM manipulation: 4: Student
+    section Routing Systems
+      Implement client-side routing: 4: Student
+      Handle browser history: 5: Student
+      Create navigation systems: 5: Student
+    section Professional Patterns
+      Build modular architecture: 5: Student
+      Apply best practices: 5: Student
+      Create user experiences: 5: Student
 ```
-När Apollo 11:s styrdator navigerade till månen 1969, var den tvungen att växla mellan olika program utan att starta om hela systemet. Moderna webbapplikationer fungerar på liknande sätt – de ändrar vad du ser utan att ladda om allt från början. Detta skapar den smidiga, responsiva upplevelse som användare förväntar sig idag.
 
-Till skillnad från traditionella webbplatser som laddar om hela sidor för varje interaktion, uppdaterar moderna webbappar endast de delar som behöver ändras. Detta tillvägagångssätt, ungefär som hur kontrollrummet byter mellan olika vyer samtidigt som kontakten bibehålls, skapar den flytande upplevelse vi vant oss vid.
+När Apollo 11:s styrdator navigerade mot månen 1969 behövde den växla mellan olika program utan att starta om hela systemet. Moderna webbappar fungerar på liknande sätt – de ändrar det du ser utan att läsa in allt från början. Det ger den smidiga och responsiva upplevelse som användarna förväntar sig i dag.
 
-Här är vad som gör skillnaden så dramatisk:
+Till skillnad från traditionella webbplatser, som läser in hela sidor på nytt vid varje interaktion, uppdaterar moderna webbappar bara de delar som behöver ändras. Det här tillvägagångssättet, ungefär som när kontrollcentralen växlar mellan olika vyer samtidigt som kommunikationen upprätthålls, skapar den smidiga upplevelse vi har kommit att förvänta oss.
 
-| Traditionella flersidiga appar | Moderna enkelsidiga appar |
-|----------------------------|-------------------------|
-| **Navigering** | Hela sidan laddas om för varje skärm | Omedelbart innehållsbyte |
-| **Prestanda** | Långsammare på grund av fullständig HTML-nedladdning | Snabbare med partiella uppdateringar |
-| **Användarupplevelse** | Ryckiga sidövergångar | Smidiga, app-liknande övergångar |
-| **Dataspridning** | Svårt mellan sidor | Enkel hantering av tillstånd |
-| **Utveckling** | Flera HTML-filer att underhålla | En HTML med dynamiska mallar |
+Det här är vad som gör skillnaden så dramatisk:
+
+| Aspekt | Traditionella webbappar med flera sidor | Moderna ensidiga webbappar |
+|--------|----------------------------|-------------------------|
+| **Navigering** | Hela sidan läses in på nytt för varje vy | Innehållet växlas direkt |
+| **Prestanda** | Långsammare eftersom hela HTML-dokument hämtas | Snabbare med partiella uppdateringar |
+| **Användarupplevelse** | Störande sidblinkningar | Smidiga övergångar som i en app |
+| **Datadelning** | Svårt mellan sidor | Enkel tillståndshantering |
+| **Utveckling** | Flera HTML-filer att underhålla | En HTML-fil med dynamiska mallar |
 
 **Förstå utvecklingen:**
-- **Traditionella appar** kräver serverförfrågningar för varje navigeringshandling
-- **Moderna SPA:er** laddar en gång och uppdaterar innehåll dynamiskt med JavaScript
-- **Användarnas förväntningar** är idag för omedelbara, sömlösa interaktioner
-- **Prestandafördelar** inkluderar reducerad bandbredd och snabbare svarstider
+- **Traditionella appar** kräver serverförfrågningar vid varje navigeringsåtgärd
+- **Moderna SPA:er** läses in en gång och uppdaterar innehållet dynamiskt med JavaScript
+- **Användarnas förväntningar** favoriserar nu omedelbara, sömlösa interaktioner
+- **Prestandafördelar** omfattar minskad bandbreddsanvändning och snabbare svar
 
-I den här lektionen bygger vi en bankapp med flera skärmar som flyter ihop sömlöst. Precis som forskare använder modulära instrument som kan konfigureras om för olika experiment, använder vi HTML-mallar som återanvändbara komponenter som visas vid behov.
+I den här lektionen bygger vi en bankapp med flera vyer som växlar sömlöst mellan varandra. Precis som forskare använder modulära instrument som kan konfigureras om för olika experiment, använder vi HTML-mallar som återanvändbara komponenter som kan visas vid behov.
 
-Du kommer att arbeta med HTML-mallar (återanvändbara ritningar för olika skärmar), JavaScript-routing (systemet som växlar mellan skärmar) och webbläsarens history-API (som håller tillbaka-knappen fungerande som väntat). Dessa är samma grundläggande tekniker som används av ramverk som React, Vue och Angular.
+Du får arbeta med HTML-mallar (återanvändbara ritningar för olika vyer), JavaScript-routning (systemet som växlar mellan vyer)och webbläsarens historik-API (som ser till att bakåtknappen fungerar som förväntat). Det här är samma grundläggande tekniker som används av ramverk som React, Vue och Angular.
 
-I slutet kommer du att ha en fungerande bankapp som demonstrerar professionella principer för enkelsidiga applikationer.
+När du är klar har du en fungerande bankapp som demonstrerar professionella principer för ensidiga webbappar.
 
 ```mermaid
 mindmap
-  root((Single-Page Applikationer))
+  root((Single-Page Applications))
     Architecture
       Template System
       Client-side Routing
       State Management
       Event Handling
     Templates
-      Återanvändbara Komponenter
-      Dynamiskt Innehåll
-      DOM-Manipulation
-      Innehållsbyte
+      Reusable Components
+      Dynamic Content
+      DOM Manipulation
+      Content Switching
     Routing
-      URL-Hantering
-      Historia API
-      Navigationslogik
+      URL Management
+      History API
+      Navigation Logic
       Browser Integration
     User Experience
-      Snabb Navigation
-      Mjuka Övergångar
-      Konsekvent Tillstånd
-      Moderna Interaktioner
+      Fast Navigation
+      Smooth Transitions
+      Consistent State
+      Modern Interactions
     Performance
-      Minskade Serverförfrågningar
-      Snabbare Sidövergångar
-      Effektiv Resursanvändning
-      Bättre Responsivitet
+      Reduced Server Requests
+      Faster Page Transitions
+      Efficient Resource Usage
+      Better Responsiveness
 ```
-## För-foreläsningsquiz
 
-[För-foreläsningsquiz](https://ff-quizzes.netlify.app/web/quiz/41)
+## Förkunskapstest
 
-### Vad du behöver
+[Förkunskapstest](https://ff-quizzes.netlify.app/web/quiz/41)
 
-Vi kommer att behöva en lokal webbserver för att testa vår bankapp – oroa dig inte, det är lättare än det låter! Om du inte redan har en sådan installerad, installera bara [Node.js](https://nodejs.org) och kör `npx lite-server` från din projektmapp. Det här praktiska kommandot startar en lokal server och öppnar automatiskt din app i webbläsaren.
+### Det här behöver du
 
-### Förberedelse
+Vi behöver en lokal webbserver för att testa bankappen. Installera [Node.js](https://nodejs.org) och kör `npx http-server . -a localhost -p 3000 --proxy "http://localhost:3000?"` från mappen där din `index.html`finns. Öppna `http://localhost:3000` i webbläsaren. Proxyalternativet visar appen även om du uppdaterar en rutt, till exempel `/login`.
 
-På din dator skapar du en mapp som heter `bank` med en fil som heter `index.html` inuti. Vi börjar med den här HTML [boilerplate](https://en.wikipedia.org/wiki/Boilerplate_code):
+### Förberedelser
+
+Skapa en mapp med namnet `bank` på datorn och skapa en fil med namnet `index.html` i den. Vi utgår från den här HTML- [grundmallen](https://en.wikipedia.org/wiki/Boilerplate_code):
 
 ```html
 <!DOCTYPE html>
@@ -97,16 +99,16 @@ På din dator skapar du en mapp som heter `bank` med en fil som heter `index.htm
 </html>
 ```
 
-**Här är vad denna boilerplate ger:**
-- **Fastställer** HTML5-dokumentstruktur med korrekt DOCTYPE-deklaration
-- **Konfigurerar** teckenkodning som UTF-8 för internationellt textstöd
-- **Aktiverar** responsiv design med viewport-meta-taggen för mobilkompatibilitet
-- **Sätter** en beskrivande titel som visas i webbläsarfliken
-- **Skapar** en ren body-sektion där vi bygger vår applikation
+**Den här grundmallen innehåller följande:**
+- **Skapar** HTML5-dokumentets struktur med en korrekt DOCTYPE-deklaration
+- **Konfigurerar** teckenkodningen till UTF-8 för stöd för internationell text
+- **Möjliggör** responsiv design med viewport-metataggen för kompatibilitet med mobila enheter
+- **Anger** en beskrivande titel som visas på webbläsarfliken
+- **Skapar** en ren body-sektion där vi bygger vår app
 
-> 📁 **Förhandsvisning av projektstruktur**
+> 📁 **Förhandsvisning av projektstrukturen**
 > 
-> **I slutet av denna lektion kommer ditt projekt att innehålla:**
+> **När du är klar med den här lektionen kommer projektet att innehålla:**
 > ```
 > bank/
 > ├── index.html      <!-- Main HTML with templates -->
@@ -114,60 +116,61 @@ På din dator skapar du en mapp som heter `bank` med en fil som heter `index.htm
 > └── style.css       <!-- (Optional for future lessons) -->
 > ```
 > 
-> **Filansvar:**
+> **Filernas ansvarsområden:**
 > - **index.html**: Innehåller alla mallar och tillhandahåller appens struktur
-> - **app.js**: Hanterar routing, navigering och mallhantering
-> - **Mallar**: Definierar UI för inloggning, dashboard och andra skärmar
+> - **app.js**: Hanterar routning, navigering och mallhantering
+> - **Mallar**: Definierar gränssnittet för inloggning, översikt och andra vyer
 
 ---
 
 ## HTML-mallar
 
-Mallar löser en grundläggande utmaning inom webbutveckling. När Gutenberg uppfann boktryckarkonsten med rörliga typer på 1440-talet insåg han att istället för att snida ut hela sidor kunde han skapa återanvändbara bokstavsblock och arrangera dem vid behov. HTML-mallar fungerar på samma princip – istället för att skapa separata HTML-filer för varje skärm definierar man återanvändbara strukturer som kan visas vid behov.
+Mallar löser ett grundläggande problem inom webbutveckling. När Gutenberg uppfann tryck med lösa typer på 1440-talet insåg han att han kunde skapa återanvändbara typer och sätta ihop dem efter behov, i stället för att gravera hela sidor. HTML-mallar bygger på samma princip – i stället för att skapa separata HTML-filer för varje vy definierar du återanvändbara strukturer som kan visas när det behövs.
 
 ```mermaid
 flowchart TD
-    A["📋 Malldefinition"] --> B["💬 Gömda i DOM"]
-    B --> C["🔍 JavaScript Hittar Mall"]
-    C --> D["📋 Klona Mallinnehåll"]
-    D --> E["🔗 Fästa till Synlig DOM"]
-    E --> F["👁️ Användaren Ser Innehåll"]
+    A["📋 Template Definition"] --> B["💬 Hidden in DOM"]
+    B --> C["🔍 JavaScript Finds Template"]
+    C --> D["📋 Clone Template Content"]
+    D --> E["🔗 Attach to Visible DOM"]
+    E --> F["👁️ User Sees Content"]
     
-    G["Inloggningsmall"] --> A
-    H["Instrumentpanelsmall"] --> A
-    I["Framtida Mallar"] --> A
+    G["Login Template"] --> A
+    H["Dashboard Template"] --> A
+    I["Future Templates"] --> A
     
     style A fill:#e3f2fd
     style D fill:#e8f5e8
     style F fill:#fff3e0
     style B fill:#f3e5f5
 ```
-Tänk på mallar som ritningar för olika delar av din app. Precis som en arkitekt skapar en ritning och använder den flera gånger istället för att rita identiska rum om och om igen, skapar vi mallar en gång och instansierar dem när det behövs. Webbläsaren håller dessa mallar dolda tills JavaScript aktiverar dem.
 
-Om du vill skapa flera skärmar för en webbsida, skulle en lösning vara att skapa en HTML-fil för varje skärm du vill visa. Men denna lösning kommer med vissa nackdelar:
+Se mallar som ritningar för olika delar av appen. Precis som en arkitekt skapar en ritning och använder den flera gånger i stället för att rita upp identiska rum på nytt, skapar vi mallar en gång och instansierar dem vid behov. Webbläsaren håller mallarna dolda tills JavaScript aktiverar dem.
 
-- Du måste ladda om hela HTML när du växlar skärm, vilket kan vara långsamt.
-- Det är svårt att dela data mellan olika skärmar.
+Om du vill skapa flera vyer för en webbsida kan du skapa en HTML-fil för varje vy som du vill visa. Den här lösningen har dock några nackdelar:
 
-Ett annat tillvägagångssätt är att ha endast en HTML-fil och definiera flera [HTML-mallar](https://developer.mozilla.org/docs/Web/HTML/Element/template) med hjälp av `<template>`-elementet. En mall är en återanvändbar HTML-block som inte visas av webbläsaren, och måste instansieras vid körning med JavaScript.
+- Du måste läsa in hela HTML-dokumentet på nytt när du växlar mellan vyer, vilket kan gå långsamt.
+- Det är svårt att dela data mellan de olika vyerna.
 
-### Låt oss bygga det
+Ett annat alternativ är att bara ha en HTML-fil och definiera flera [HTML-mallar](https://developer.mozilla.org/docs/Web/HTML/Element/template) med hjälp av elementet `<template>` . En mall är ett återanvändbart HTML-block som inte visas av webbläsaren och som måste instansieras vid körning med JavaScript.
 
-Vi ska skapa en bankapp med två huvudsakliga skärmar: en inloggningssida och en dashboard. Först lägger vi till ett platshållarelement i vår HTML-body – det är här alla våra olika skärmar kommer att visas:
+### Nu bygger vi
+
+Vi ska skapa en bankapp med två huvudvyer: en inloggningssida och en översikt. Först lägger vi till ett platshållarelement i HTML-dokumentets body – det är här alla våra olika vyer kommer att visas:
 
 ```html
 <div id="app">Loading...</div>
 ```
 
-**Förstå denna platshållare:**
-- **Skapar** en container med ID "app" där alla skärmar kommer att visas
-- **Visar** ett laddningsmeddelande tills JavaScript initierar första skärmen
+**Förstå platshållaren:**
+- **Skapar** en behållare med ID:t ”app” där alla vyer visas
+- **Visar** ett laddningsmeddelande tills JavaScript initierar den första vyn
 - **Tillhandahåller** en enda monteringspunkt för vårt dynamiska innehåll
 - **Möjliggör** enkel åtkomst från JavaScript med `document.getElementById()`
 
-> 💡 **Proffstips**: Eftersom innehållet i detta element kommer att ersättas kan vi lägga in ett laddningsmeddelande eller indikator som visas medan appen laddas.
+> 💡 **Proffstips**: Eftersom innehållet i det här elementet kommer att ersättas kan vi lägga in ett laddningsmeddelande eller en indikator som visas medan appen laddas.
 
-Lägg sedan till nedan HTML-mallen för inloggningssidan. För tillfället lägger vi bara in en titel och en sektion innehållande en länk som vi ska använda för navigering.
+Nu lägger vi till HTML-mallen för inloggningssidan nedanför. Till att börja med lägger vi bara in en rubrik och ett avsnitt med en länk som vi använder för navigeringen.
 
 ```html
 <template id="login">
@@ -178,17 +181,17 @@ Lägg sedan till nedan HTML-mallen för inloggningssidan. För tillfället lägg
 </template>
 ```
 
-**Genomgång av denna inloggningsmall:**
-- **Definierar** en mall med unikt ID "login" för JavaScript-tillgång
+**Så här fungerar inloggningsmallen:**
+- **Definierar** en mall med den unika identifieraren ”login” som JavaScript kan använda
 - **Innehåller** en huvudrubrik som etablerar appens varumärke
-- **Har** ett semantiskt `<section>`-element för att gruppera relaterat innehåll
-- **Tillhandahåller** en navigeringslänk som leder användare till dashboarden
+- **Innehåller** ett semantiskt `<section>` element för att gruppera relaterat innehåll
+- **Tillhandahåller** en navigeringslänk som leder användarna till översikten
 
-Sedan lägger vi till en annan HTML-mall för dashboard-sidan. Denna sida kommer att innehålla olika sektioner:
+Sedan lägger vi till en HTML-mall för översiktssidan. Den här sidan innehåller olika avsnitt:
 
-- En header med titel och en länk för utloggning
-- Det nuvarande bankkontots saldo
-- En lista över transaktioner, visade i en tabell
+- En sidhuvudsektion med en titel och en utloggningslänk
+- Bankkontots aktuella saldo
+- En lista över transaktioner som visas i en tabell
 
 ```html
 <template id="dashboard">
@@ -215,88 +218,89 @@ Sedan lägger vi till en annan HTML-mall för dashboard-sidan. Denna sida kommer
 </template>
 ```
 
-**Låt oss förstå varje del av denna dashboard:**
-- **Strukturerar** sidan med ett semantiskt `<header>`-element som innehåller navigation
-- **Visar** appens titel konsekvent över skärmar för varumärkesprofil
+**Nu går vi igenom varje del av översikten:**
+- **Strukturerar** sidan med ett semantiskt `<header>` element som innehåller navigering
+- **Visar** apptiteln konsekvent på alla vyer för att stärka varumärket
 - **Tillhandahåller** en utloggningslänk som leder tillbaka till inloggningssidan
-- **Visar** nuvarande kontosaldo i en dedikerad sektion
-- **Organiserar** transaktionsdata med en korrekt strukturerad HTML-tabell
-- **Definierar** tabellhuvuden för Datum, Objekt och Belopp
-- **Lämnar** tabellkroppen tom för dynamisk innehållsinjektion senare
+- **Visar** det aktuella kontosaldot i ett särskilt avsnitt
+- **Organiserar** transaktionsdata i en välstrukturerad HTML-tabell
+- **Definierar** tabellrubriker för kolumnerna Datum, Objekt och Belopp
+- **Lämnar** tabellens body tom så att dynamiskt innehåll kan läggas till senare
 
-> 💡 **Proffstips**: När du skapar HTML-mallar, om du vill se hur det kommer att se ut, kan du kommentera ut `<template>` och `</template>`-raderna genom att omsluta dem med `<!-- -->`.
+> 💡 **Proffstips**: När du skapar HTML-mallar och vill se hur de kommer att se ut kan du kommentera bort `<template>` och `</template>` raderna genom att omsluta dem med `<!-- -->`.
 
 ### 🔄 **Pedagogisk avstämning**
-**Förståelse för mallsystemet**: Innan du implementerar JavaScript, säkerställ att du förstår:
+**Förståelse för mallsystemet**: Innan du implementerar JavaScript bör du försäkra dig om att du förstår:
 - ✅ Hur mallar skiljer sig från vanliga HTML-element
 - ✅ Varför mallar förblir dolda tills de aktiveras av JavaScript
 - ✅ Vikten av semantisk HTML-struktur i mallar
-- ✅ Hur mallar möjliggör återanvändbara UI-komponenter
+- ✅ Hur mallar möjliggör återanvändbara gränssnittskomponenter
 
-**Snabb självtest**: Vad händer om du tar bort `<template>`-taggarna runt din HTML?
-*Svar: Innehållet blir direkt synligt och förlorar sin mallfunktionalitet*
+**Snabbt självtest**: Vad händer om du tar bort `<template>` taggarna runt din HTML?
+*Svar: Innehållet blir omedelbart synligt och förlorar sin mallfunktion*
 
-**Arkitekturfördelar**: Mallar ger:
+**Arkitekturfördelar**: Mallar ger följande fördelar:
 - **Återanvändbarhet**: En definition, flera instanser
-- **Prestanda**: Ingen överflödig HTML-parsing
-- **Underhållbarhet**: Centraliserad UI-struktur
-- **Flexibilitet**: Dynamiskt innehållsbyte
+- **Prestanda**: Ingen onödig parsning av HTML
+- **Underhållbarhet**: Centraliserad gränssnittsstruktur
+- **Flexibilitet**: Dynamisk innehållsväxling
 
-✅ Varför tror du att vi använder `id`-attribut på mallarna? Skulle vi kunna använda något annat som klasser?
+✅ Varför tror du att vi använder `id` attribut på mallarna? Skulle vi kunna använda något annat, till exempel klasser?
 
-## Göra mallarna levande med JavaScript
+## Ge mallarna liv med JavaScript
 
-Nu behöver vi göra våra mallar funktionella. Precis som en 3D-skrivare tar en digital ritning och skapar ett fysiskt objekt, tar JavaScript våra dolda mallar och skapar synliga, interaktiva element som användare kan se och använda.
+Nu behöver vi göra mallarna funktionella. Precis som en 3D-skrivare omvandlar en digital ritning till ett fysiskt objekt, omvandlar JavaScript våra dolda mallar till synliga, interaktiva element som användarna kan se och använda.
 
-Processen följer tre genomgående steg som utgör grunden för modern webbutveckling. När du förstår detta mönster känner du igen det i många ramverk och bibliotek.
+Processen består av tre konsekventa steg som utgör grunden för modern webbutveckling. När du väl förstår det här mönstret kommer du att känna igen det i många ramverk och bibliotek.
 
-Om du provar din nuvarande HTML-fil i en webbläsare, ser du att den fastnar på att visa `Loading...`. Det beror på att vi behöver lägga till viss JavaScript-kod för att instansiera och visa HTML-mallarna.
+Om du öppnar den aktuella HTML-filen i en webbläsare ser du att den fastnar på meddelandet `Loading...`. Det beror på att vi måste lägga till JavaScript-kod för att instansiera och visa HTML-mallarna.
 
-Att instansiera en mall görs vanligtvis i 3 steg:
+En mall instansieras vanligtvis i tre steg:
 
-1. Hämta mall-elementet i DOM, till exempel med [`document.getElementById`](https://developer.mozilla.org/docs/Web/API/Document/getElementById).
-2. Klona mall-elementet, med [`cloneNode`](https://developer.mozilla.org/docs/Web/API/Node/cloneNode).
-3. Fäst det i DOM under ett synligt element, till exempel med [`appendChild`](https://developer.mozilla.org/docs/Web/API/Node/appendChild).
+1. Hämta mallelementet från DOM, till exempel med [`document.getElementById`](https://developer.mozilla.org/docs/Web/API/Document/getElementById).
+2. Klona mallelementet med [`cloneNode`](https://developer.mozilla.org/docs/Web/API/Node/cloneNode).
+3. Lägg till det i DOM under ett synligt element, till exempel med [`appendChild`](https://developer.mozilla.org/docs/Web/API/Node/appendChild).
 
 ```mermaid
 flowchart TD
-    A[🔍 Steg 1: Hitta mall] --> B[📋 Steg 2: Klona mall]
-    B --> C[🔗 Steg 3: Foga till DOM]
+    A[🔍 Step 1: Find Template] --> B[📋 Step 2: Clone Template]
+    B --> C[🔗 Step 3: Attach to DOM]
     
     A1["document.getElementById('login')"] --> A
     B1["template.content.cloneNode(true)"] --> B  
     C1["app.appendChild(view)"] --> C
     
-    C --> D[👁️ Mall synlig för användare]
+    C --> D[👁️ Template Visible to User]
     
     style A fill:#e1f5fe
     style B fill:#f3e5f5
     style C fill:#e8f5e8
     style D fill:#fff3e0
 ```
+
 **Visuell genomgång av processen:**
 - **Steg 1** hittar den dolda mallen i DOM-strukturen
-- **Steg 2** skapar en arbetskopia som säkert kan ändras
-- **Steg 3** infogar kopian i den synliga sidans område
-- **Resultat** är en funktionell skärm som användare kan interagera med
+- **Steg 2** skapar en fungerande kopia som kan ändras utan risk
+- **Steg 3** infogar kopian i den synliga delen av sidan
+- **Resultat** är en fungerande vy som användarna kan interagera med
 
-✅ Varför behöver vi klona mallen innan vi fäster den i DOM? Vad tror du skulle hända om vi hoppade över detta steg?
+✅ Varför måste vi klona mallen innan vi lägger till den i DOM? Vad tror du skulle hända om vi hoppade över det här steget?
 
 ### Uppgift
 
-Skapa en ny fil som heter `app.js` i din projektmapp och importera den filen i `<head>`-sektionen av din HTML:
+Skapa en ny fil med namnet `app.js` i projektmappen och importera den filen i HTML-dokumentets `<head>` sektion:
 
 ```html
 <script src="app.js" defer></script>
 ```
 
-**Förstå denna script-import:**
+**Så här fungerar skriptimporten:**
 - **Länkar** JavaScript-filen till vårt HTML-dokument
-- **Använder** `defer` attributet för att säkerställa att skriptet körs efter att HTML-parsning är klar
-- **Möjliggör** åtkomst till alla DOM-element eftersom de laddats färdigt före skriptets körning
-- **Följer** moderna bästa praxis för skriptladdning och prestanda
+- **Använder** attributet `defer` för att se till att skriptet körs när HTML-parsningen är klar
+- **Möjliggör** åtkomst till alla DOM-element eftersom de har lästs in helt innan skriptet körs
+- **Följer** moderna rekommendationer för skriptinläsning och prestanda
 
-Nu i `app.js` skapar vi en ny funktion `updateRoute`:
+Nu ska vi i `app.js`skapa en ny funktion `updateRoute`:
 
 ```js
 function updateRoute(templateId) {
@@ -308,71 +312,73 @@ function updateRoute(templateId) {
 }
 ```
 
-**Steg för steg, detta händer:**
-- **Hittar** mall-elementet med dess unika ID
+**Så här går det till, steg för steg:**
+- **Hittar** mallelementet med dess unika ID
 - **Skapar** en djup kopia av mallens innehåll med `cloneNode(true)`
-- **Hittar** app-containern där innehållet ska visas
-- **Rensar** bort eventuellt befintligt innehåll från app-containern
-- **Infogar** den klonade mallens innehåll i den synliga DOM
+- **Hittar** app-behållaren där innehållet ska visas
+- **Rensar** allt befintligt innehåll i app-behållaren
+- **Infogar** det klonade mallinnehållet i den synliga DOM:en
 
-Anropa nu denna funktion med en av mallarna och titta på resultatet.
+Anropa nu funktionen med en av mallarna och titta på resultatet.
 
 ```js
 updateRoute('login');
 ```
 
-**Vad detta funktionsanrop åstadkommer:**
-- **Aktiverar** login-mallen genom att skicka dess ID som parameter
-- **Visar** hur man programmerbart växlar mellan olika app-skärmar
-- **Visar** inloggningsskärmen istället för meddelandet "Loading..."
+**Det här gör funktionsanropet:**
+- **Aktiverar** inloggningsmallen genom att skicka dess ID som parameter
+- **Demonstrerar** hur du växlar programmatiskt mellan olika appvyer
+- **Visar** inloggningsvyn i stället för meddelandet ”Loading...”
 
-✅ Vad är syftet med koden `app.innerHTML = '';`? Vad händer utan den?
+✅ Vad är syftet med den här koden `app.innerHTML = '';`? Vad händer utan den?
 
 ## Skapa rutter
 
-Routing handlar egentligen om att koppla URL:er till rätt innehåll. Tänk dig hur tidiga telefonister använde kopplingsbord för att koppla samtal – de tog emot en förfrågan och kopplade den till rätt destination. Webbrouting fungerar på liknande sätt, den tar en URL-förfrågan och avgör vilket innehåll som ska visas.
+Routning handlar i grunden om att koppla URL:er till rätt innehåll. Tänk på hur de tidiga telefonisterna använde kopplingsbord för att koppla samtal – de tog emot en förfrågan och vidarebefordrade den till rätt destination. Webbrountning fungerar på liknande sätt: den tar emot en URL-förfrågan och avgör vilket innehåll som ska visas.
 
 ```mermaid
 flowchart LR
-    A["🌐 URL-sökväg<br/>/dashboard"] --> B["🗺️ Rutter Objekt<br/>Uppslag"]
-    B --> C["🎯 Mall-ID<br/>'dashboard'"]
-    C --> D["📌 Hitta Mall<br/>getElementById"]
-    D --> E["👁️ Visa Skärm<br/>Kopiera & Lägg till"]
+    A["🌐 URL Path<br/>/dashboard"] --> B["🗺️ Routes Object<br/>Lookup"]
+    B --> C["🎯 Template ID<br/>'dashboard'"]
+    C --> D["📌 Find Template<br/>getElementById"]
+    D --> E["👁️ Display Screen<br/>Clone & Append"]
     
     F["📍 /login"] --> G["🎯 'login'"]
-    H["📍 /unknown"] --> I["❌ Hittades inte"]
-    I --> J["🔄 Omdirigera till /login"]
+    H["📍 /unknown"] --> I["❌ Not Found"]
+    I --> J["🔄 Redirect to /login"]
     
     style B fill:#e3f2fd
     style E fill:#e8f5e8
     style I fill:#ffebee
     style J fill:#fff3e0
 ```
-Traditionellt hanterade webbservrar detta genom att servera olika HTML-filer för olika URL:er. Eftersom vi bygger en enkelsidig app behöver vi hantera denna routing själva med JavaScript. Detta ger oss mer kontroll över användarupplevelsen och prestandan.
+
+Traditionellt har webbservrar hanterat detta genom att leverera olika HTML-filer för olika URL:er. Eftersom vi bygger en ensidig webbapp måste vi hantera routningen själva med JavaScript. Det ger oss större kontroll över användarupplevelsen och prestandan.
 
 ```mermaid
 flowchart LR
-    A["🌐 URL-väg<br/>/dashboard"] --> B["🗺️ Rutter Objekt<br/>Uppslagning"]
-    B --> C["🎯 Mall-ID<br/>'dashboard'"]
-    C --> D["📄 Hitta Mall<br/>getElementById"]
-    D --> E["👁️ Visa Skärm<br/>Klon & Bifoga"]
+    A["🌐 URL Path<br/>/dashboard"] --> B["🗺️ Routes Object<br/>Lookup"]
+    B --> C["🎯 Template ID<br/>'dashboard'"]
+    C --> D["📄 Find Template<br/>getElementById"]
+    D --> E["👁️ Display Screen<br/>Clone & Append"]
     
     F["📍 /login"] --> G["🎯 'login'"]
-    H["📍 /unknown"] --> I["❌ Hittades inte"]
-    I --> J["🔄 Omdirigera till /login"]
+    H["📍 /unknown"] --> I["❌ Not Found"]
+    I --> J["🔄 Redirect to /login"]
     
     style B fill:#e3f2fd
     style E fill:#e8f5e8
     style I fill:#ffebee
     style J fill:#fff3e0
 ```
-**Förstå routningsflödet:**
-- **URL-förändringar** triggar en uppslagning i vår routes-konfiguration
-- **Giltiga rutter** mappas till specifika mall-ID:n för renderering
-- **Ogiltiga rutter** triggar fallback-beteende för att undvika trasiga tillstånd
-- **Mall-rendering** följer den trestegsprocess vi lärde oss tidigare
 
-När vi pratar om en webbapp kallar vi *Routing* viljan att koppla **URL:er** till specifika skärmar som ska visas. På en webbplats med flera HTML-filer görs detta automatiskt eftersom filvägar återspeglas i URL:en. Till exempel, med dessa filer i din projektmapp:
+**Så fungerar routningsflödet:**
+- **URL:en ändras** och utlöser en sökning i vår ruttkonfiguration
+- **Giltiga rutter** kopplas till specifika mall-ID:n för rendering
+- **Ogiltiga rutter** utlöser ett reservbeteende för att undvika trasiga tillstånd
+- **Mallrendering** följer processen i tre steg som vi gick igenom tidigare
+
+När vi pratar om en webbapp kallar vi *routning* avsikten att koppla **URL:er** till de specifika vyer som ska visas. På en webbplats med flera HTML-filer sker detta automatiskt eftersom filsökvägarna återspeglas i URL:en. Om du till exempel har följande filer i projektmappen:
 
 ```
 mywebsite/index.html
@@ -380,7 +386,7 @@ mywebsite/login.html
 mywebsite/admin/index.html
 ```
 
-Om du skapar en webbserver med `mywebsite` som rot, blir URL-mappningen:
+Om du skapar en webbserver med `mywebsite` som rot blir URL-kopplingen följande:
 
 ```
 https://site.com            --> mywebsite/index.html
@@ -388,11 +394,11 @@ https://site.com/login.html --> mywebsite/login.html
 https://site.com/admin/     --> mywebsite/admin/index.html
 ```
 
-Men för vår webbapp använder vi en enda HTML-fil som innehåller alla skärmar, så detta standardbeteende hjälper oss inte. Vi måste skapa denna karta manuellt och uppdatera den visade mallen med JavaScript.
+Men i vår webbapp använder vi en enda HTML-fil som innehåller alla vyer, så standardbeteendet hjälper oss inte. Vi måste skapa den här kopplingen manuellt och uppdatera den visade mallen med JavaScript.
 
 ### Uppgift
 
-Vi använder ett enkelt objekt för att implementera en [karta](https://en.wikipedia.org/wiki/Associative_array) mellan URL-vägar och våra mallar. Lägg till detta objekt högst upp i din `app.js`-fil.
+Vi använder ett enkelt objekt för att skapa en [mappning](https://en.wikipedia.org/wiki/Associative_array) mellan URL-sökvägar och våra mallar. Lägg till objektet högst upp i filen `app.js` .
 
 ```js
 const routes = {
@@ -401,12 +407,13 @@ const routes = {
 };
 ```
 
-**Förstå denna routes-konfiguration:**
-- **Definierar** en mappning mellan URL-vägar och mallidentifikatorer
-- **Använder** objektsyntax där nycklar är URL-vägar och värden innehåller mallinformation
-- **Möjliggör** enkel uppslagning av vilken mall som ska visas för en given URL
-- **Tillhandahåller** en skalbar struktur för att lägga till nya rutter framöver
-Nu ska vi ändra lite på funktionen `updateRoute`. Istället för att direkt skicka `templateId` som argument vill vi hämta det genom att först titta på den aktuella URL:en, och sedan använda vår karta för att få motsvarande template ID-värde. Vi kan använda [`window.location.pathname`](https://developer.mozilla.org/docs/Web/API/Location/pathname) för att enbart ta vägdelen från URL:en.
+**Så fungerar ruttkonfigurationen:**
+- **Definierar** en mappning mellan URL-sökvägar och mallidentifierare
+- **Använder** objektsyntax där nycklarna är URL-sökvägar och värdena innehåller mallinformation
+- **Möjliggör** enkel sökning efter vilken mall som ska visas för en viss URL
+- **Ger** en skalbar struktur för att lägga till nya rutter i framtiden
+
+Nu ska vi ändra lite på `updateRoute` funktionen. I stället för att skicka `templateId` direkt som argument vill vi hämta värdet genom att först titta på den aktuella URL:en och sedan använda vår mappning för att få motsvarande mall-ID. Vi kan använda [`window.location.pathname`](https://developer.mozilla.org/docs/Web/API/Location/pathname) för att bara hämta sökvägsdelen från URL:en.
 
 ```js
 function updateRoute() {
@@ -421,22 +428,22 @@ function updateRoute() {
 }
 ```
 
-**Nedbrytning av vad som sker här:**
-- **Extraherar** den aktuella vägen från webbläsarens URL med hjälp av `window.location.pathname`
+**Så här fungerar det:**
+- **Hämtar** den aktuella sökvägen från webbläsarens URL med hjälp av `window.location.pathname`
 - **Slår upp** motsvarande ruttkonfiguration i vårt routes-objekt
-- **Hämtar** template ID från ruttkonfigurationen
-- **Följer** samma template-renderingsprocess som tidigare
-- **Skapar** ett dynamiskt system som svarar på URL-förändringar
+- **Hämtar** mall-ID:t från ruttkonfigurationen
+- **Följer** samma process för mallrendering som tidigare
+- **Skapar** ett dynamiskt system som reagerar på URL-ändringar
 
-Här har vi kartlagt de rutter vi deklarerat till motsvarande template. Du kan testa att det fungerar korrekt genom att manuellt ändra URL:en i din webbläsare.
+Här kopplade vi de rutter som vi deklarerade till motsvarande mall. Du kan kontrollera att det fungerar som det ska genom att ändra URL:en manuellt i webbläsaren.
 
-✅ Vad händer om du skriver in en okänd väg i URL:en? Hur skulle vi kunna lösa det?
+✅ Vad händer om du anger en okänd sökväg i URL:en? Hur skulle vi kunna lösa det?
 
 ## Lägga till navigering
 
-Med routing på plats behöver användare ett sätt att navigera i appen. Traditionella webbplatser laddar om hela sidor när man klickar på länkar, men vi vill uppdatera både URL och innehåll utan siduppdatering. Det skapar en smidigare upplevelse, liknande hur skrivbordsapplikationer byter mellan olika vyer.
+När routningen är på plats behöver användarna ett sätt att navigera i appen. Traditionella webbplatser läser in hela sidan på nytt när man klickar på länkar, men vi vill uppdatera både URL:en och innehållet utan att läsa in sidan på nytt. Det ger en smidigare upplevelse, liknande hur skrivbordsprogram växlar mellan olika vyer.
 
-Vi behöver samordna två saker: att uppdatera webbläsarens URL så att användare kan bokmärka sidor och dela länkar, och att visa rätt innehåll. När det implementeras rätt blir navigeringen sömlös, som användare förväntar sig i moderna appar.
+Vi behöver samordna två saker: uppdatera webbläsarens URL så att användarna kan bokmärka sidor och dela länkar, och visa rätt innehåll. När detta implementeras korrekt får vi den sömlösa navigering som användare förväntar sig av moderna appar.
 
 ```mermaid
 sequenceDiagram
@@ -445,76 +452,77 @@ sequenceDiagram
     participant App
     participant Template
     
-    User->>Browser: Klickar på "Logga in"-länk
-    Browser->>App: onclick-händelse utlöst
-    App->>App: preventDefault() & navigera('/dashboard')
+    User->>Browser: Clicks "Login" link
+    Browser->>App: onclick event triggered
+    App->>App: preventDefault() & navigate('/dashboard')
     App->>Browser: history.pushState('/dashboard')
-    Browser->>Browser: URL uppdateras till /dashboard
-    App->>App: updateRoute() anropad
-    App->>Template: Hitta och klona dashboard-mall
-    Template->>App: Returnera klonat innehåll
-    App->>Browser: Ersätt appinnehåll med mall
-    Browser->>User: Visa dashboard-skärm
+    Browser->>Browser: URL updates to /dashboard
+    App->>App: updateRoute() called
+    App->>Template: Find & clone dashboard template
+    Template->>App: Return cloned content
+    App->>Browser: Replace app content with template
+    Browser->>User: Display dashboard screen
     
-    Note over User,Template: Användaren klickar på webbläsarens bakåtknapp
+    Note over User,Template: User clicks browser back button
     
-    User->>Browser: Klickar på bakåtknappen
-    Browser->>Browser: Historiken går tillbaka till /login
-    Browser->>App: popstate-händelse utlöses
-    App->>App: updateRoute() anropas automatiskt
-    App->>Template: Hitta och klona login-mall
-    Template->>App: Returnera klonat innehåll
-    App->>Browser: Ersätt appinnehåll med mall
-    Browser->>User: Visa inloggningsskärm
+    User->>Browser: Clicks back button
+    Browser->>Browser: History moves back to /login
+    Browser->>App: popstate event fired
+    App->>App: updateRoute() called automatically
+    App->>Template: Find & clone login template
+    Template->>App: Return cloned content
+    App->>Browser: Replace app content with template
+    Browser->>User: Display login screen
 ```
-### 🔄 **Pedagogisk kontrollpunkt**
-**Single-Page Application-arkitektur**: Kontrollera att du förstår hela systemet:
-- ✅ Hur skiljer sig klientbaserad routing från traditionell serverbaserad routing?
-- ✅ Varför är History API viktigt för korrekt SPA-navigering?
-- ✅ Hur möjliggör mallar dynamiskt innehåll utan siduppdateringar?
-- ✅ Vilken roll spelar händelsehantering för att avlyssna navigation?
 
-**Systemintegration**: Din SPA visar:
-- **Templatehantering**: Återanvändbara UI-komponenter med dynamiskt innehåll
-- **Klientbaserad routing**: URL-hantering utan serveranrop
-- **Händelsedriven arkitektur**: Responsiv navigering och användarinteraktioner
-- **Webbläsarintegration**: Bra stöd för historik- och framåt-/bakåtknappar
-- **Prestandaoptimering**: Snabba övergångar och minskad serverbelastning
+### 🔄 **Pedagogisk avstämning**
+**Ensidig app-arkitektur**: Kontrollera att du förstår hela systemet:
+- ✅ Hur skiljer sig routning på klientsidan från traditionell routning på serversidan?
+- ✅ Varför är History API avgörande för korrekt SPA-navigering?
+- ✅ Hur möjliggör mallar dynamiskt innehåll utan att sidan läses in på nytt?
+- ✅ Vilken roll har händelsehantering när navigering fångas upp?
+
+**Systemintegration**: Din SPA visar upp:
+- **Mallhantering**: Återanvändbara UI-komponenter med dynamiskt innehåll
+- **Routning på klientsidan**: URL-hantering utan serverförfrågningar
+- **Händelsestyrd arkitektur**: Responsiv navigering och användarinteraktioner
+- **Webbläsarintegration**: Korrekt stöd för historik samt knapparna/Tillbaka och Framåt
+- **Prestandaoptimering**: Snabba övergångar och minskad belastning på servern
 
 **Professionella mönster**: Du har implementerat:
-- **Modell-Vy-separation**: Mallar separerade från applikationslogik
-- **Tillståndshantering**: Synkronisering av URL-tillstånd med visat innehåll
-- **Progressiv förbättring**: JavaScript förbättrar grundläggande HTML-funktionalitet
-- **Användarupplevelse**: Smidig, app-liknande navigering utan siduppdateringar
+- **Separation av modell och vy**: Mallar separerade från programmets logik
+- **Tillståndshantering**: URL-tillstånd synkroniserat med det visade innehållet
+- **Progressiv förbättring**: JavaScript utökar grundläggande HTML-funktionalitet
+- **Användarupplevelse**: Smidig, appliknande navigering utan att sidan läses in på nytt
 
-> � **Arkitekturinformation**: Navigationssystemkomponenter
+> � **Arkitekturinsikt**: Navigeringssystemets komponenter
 >
-> **Vad du bygger:**
-> - **🔄 URL-hantering**: Uppdaterar adressfältet utan sidladdning
-> - **📋 Templatesystem**: Växlar dynamiskt innehåll baserat på aktuell rutt  
-> - **📚 Historikintegration**: Behåller back-/forward-knappfunktionalitet
-> - **🛡️ Felhantering**: Smidiga återfallslösningar för ogiltiga eller saknade rutter
+> **Det du bygger:**
+> - **🔄 URL-hantering**: Uppdaterar webbläsarens adressfält utan att sidan läses in på nytt
+> - **📋 Mallsystem**: Byter ut innehåll dynamiskt utifrån den aktuella rutten  
+> - **📚 Historikintegration**: Bevarar webbläsarens funktion för Tillbaka-/och Framåt-knapparna
+> - **🛡️ Felhantering**: Smidiga reservlösningar för ogiltiga rutter eller rutter som saknas
 >
-> **Hur komponenter samverkar:**
-> - **Lyssnar** på navigationshändelser (klick, historikändringar)
-> - **Uppdaterar** URL med hjälp av History API
-> - **Renderar** korrekt template för nya rutten
-> - **Bibehåller** en sömlös användarupplevelse hela tiden
+> **Så samverkar komponenterna:**
+> - **Lyssnar** efter navigeringshändelser (klick, historikändringar)
+> - **Uppdaterar** URL:en med History API
+> - **Renderar** rätt mall för den nya rutten
+> - **Upprätthåller** en sömlös användarupplevelse hela tiden
 
-Nästa steg för vår app är att lägga till möjlighet att navigera mellan sidor utan att behöva ändra URL manuellt. Det innebär två saker:
+Nästa steg för vår app är att lägga till möjligheten att navigera mellan sidor utan att behöva ändra URL:en manuellt. Det innebär två saker:
 
   1. Uppdatera den aktuella URL:en
-  2. Uppdatera den visade templaten baserat på den nya URL:en
+  2. Uppdatera den visade mallen utifrån den nya URL:en
 
-Vi har redan tagit hand om andra delen med funktionen `updateRoute`, så vi måste lista ut hur vi uppdaterar den aktuella URL:en.
+Vi har redan tagit hand om den andra delen med `updateRoute` funktionen, så nu behöver vi lista ut hur vi uppdaterar den aktuella URL:en.
 
-Vi kommer att använda JavaScript och mer specifikt [`history.pushState`](https://developer.mozilla.org/docs/Web/API/History/pushState) som tillåter att uppdatera URL och skapa en ny post i webbläsarens historik utan att ladda om HTML:en.
+Vi behöver använda JavaScript, närmare bestämt [`history.pushState`](https://developer.mozilla.org/docs/Web/API/History/pushState) som gör det möjligt att uppdatera URL:en och skapa en ny post i webbläsarhistoriken utan att läsa in HTML-koden på nytt.
 
-> ⚠️ **Viktigt**: Medan HTML-ankarelementet [`<a href>`](https://developer.mozilla.org/docs/Web/HTML/Element/a) kan användas solo för att skapa länkar till olika URL:er, kommer det som standard att ladda om HTML när man klickar. Det är nödvändigt att hindra detta beteende vid routing med egen JavaScript, med funktionen preventDefault() i klickhändelsen.
+> ⚠️ **Viktig anmärkning**: Även om HTML-elementet för ankarlänkar [`<a href>`](https://developer.mozilla.org/docs/Web/HTML/Element/a) kan användas på egen hand för att skapa hyperlänkar till olika URL:er, läser det som standard in HTML-koden på nytt i webbläsaren. När du hanterar routning med egen JavaScript-kod måste du förhindra detta beteende genom att använda preventDefault() funktionen för klickhändelsen.
 
 ### Uppgift
 
-Låt oss skapa en ny funktion som vi kan använda för att navigera i vår app:
+Skapa en ny funktion som vi kan använda för att navigera i appen:
 
 ```js
 function navigate(path) {
@@ -523,15 +531,15 @@ function navigate(path) {
 }
 ```
 
-**Förstå denna navigeringsfunktion:**
-- **Uppdaterar** webbläsarens URL till ny väg med `history.pushState`
-- **Lägger till** en ny post i historikstacken för back-/forwardknappar
-- **Trigger** funktionen `updateRoute()` för att visa motsvarande template
-- **Bibehåller** single-page app-upplevelsen utan siduppdateringar
+**Så fungerar den här navigeringsfunktionen:**
+- **Uppdaterar** webbläsarens URL till den nya sökvägen med hjälp av `history.pushState`
+- **Lägger till** en ny post i webbläsarens historik för korrekt stöd för knapparna Tillbaka-/och Framåt
+- **Utlöser** funktionen `updateRoute()` för att visa motsvarande mall
+- **Bevarar** upplevelsen av en ensidig app utan att sidan läses in på nytt
 
-Denna metod uppdaterar först den aktuella URL:en utifrån den angivna vägen, sedan uppdateras templaten. Egenskapen `window.location.origin` returnerar URL-rot, vilket låter oss bygga upp en fullständig URL från en viss väg.
+Den här metoden uppdaterar först den aktuella URL:en utifrån den angivna sökvägen och uppdaterar sedan mallen. Egenskapen `window.location.origin` returnerar URL-roten, så att vi kan återskapa en fullständig URL från en angiven sökväg.
 
-Nu när vi har denna funktion kan vi ta itu med problemet när en väg inte matchar någon definierad rutt. Vi modifierar `updateRoute` genom att lägga till ett fallback till en av befintliga rutter om vi inte hittar någon match.
+Nu när vi har den här funktionen kan vi lösa problemet som uppstår när en sökväg inte matchar någon definierad rutt. Vi ändrar `updateRoute` funktionen genom att lägga till en reservrutt bland de befintliga rutterna om vi inte hittar någon matchning.
 
 ```js
 function updateRoute() {
@@ -550,15 +558,15 @@ function updateRoute() {
 }
 ```
 
-**Viktiga punkter att minnas:**
-- **Kontrollerar** om en rutt finns för den aktuella vägen
-- **Omdirigerar** till inloggningssidan när en ogiltig rutt nås
-- **Ger** en fallback-mekanism som förhindrar brutna navigeringar
-- **Säkerställer** att användare alltid ser en giltig sida, även med felaktiga URL:er
+**Viktiga punkter att komma ihåg:**
+- **Kontrollerar** om det finns en rutt för den aktuella sökvägen
+- **Omdirigerar** till inloggningssidan när en ogiltig rutt används
+- **Tillhandahåller** en reservlösning som förhindrar trasig navigering
+- **Säkerställer** att användarna alltid ser en giltig vy, även vid felaktiga URL:er
 
-Om ingen rutt hittas omdirigerar vi nu till sidan `login`.
+Om en rutt inte kan hittas omdirigerar vi nu till `login` sidan.
 
-Låt oss nu skapa en funktion som hämtar URL när en länk klickas och som stoppar webbläsarens standardlänkbeteende:
+Nu skapar vi en funktion som hämtar URL:en när man klickar på en länk och förhindrar webbläsarens standardbeteende för länkar:
 
 ```js
 function onLinkClick(event) {
@@ -567,11 +575,11 @@ function onLinkClick(event) {
 }
 ```
 
-**Nedbrytning av denna klickhanterare:**
-- **Förhindrar** webbläsarens standardlänkbeteende med `preventDefault()`
-- **Hämtar** destinations-URL från den klickade länkens element
-- **Anropar** vår egna navigate-funktion istället för att ladda om sidan
-- **Bibehåller** en smidig single-page application-upplevelse
+**Så fungerar den här klickhanteraren:**
+- **Förhindrar** webbläsarens standardbeteende för länkar med hjälp av `preventDefault()`
+- **Hämtar** mål-URL:en från det klickade länkelementet
+- **Anropar** vår anpassade navigeringsfunktion i stället för att läsa in sidan på nytt
+- **Bevarar** den smidiga upplevelsen av en ensidig app
 
 ```html
 <a href="/dashboard" onclick="onLinkClick(event)">Login</a>
@@ -579,23 +587,23 @@ function onLinkClick(event) {
 <a href="/login" onclick="onLinkClick(event)">Logout</a>
 ```
 
-**Vad denna onclick-bindning åstadkommer:**
-- **Kopplar** varje länk till vårt egna navigationssystem
-- **Sänder** klickhändelsen till vår funktion `onLinkClick` för bearbetning
-- **Möjliggör** smidig navigering utan siduppdateringar
-- **Bibehåller** korrekt URL-struktur som användare kan bokmärka och dela
+**Vad den här onclick-kopplingen åstadkommer:**
+- **Kopplar** varje länk till vårt anpassade navigeringssystem
+- **Skickar** klickhändelsen till vår `onLinkClick` funktion för bearbetning
+- **Möjliggör** smidig navigering utan att sidan läses in på nytt
+- **Bevarar** en korrekt URL-struktur som användarna kan bokmärka eller dela
 
-Attributet [`onclick`](https://developer.mozilla.org/docs/Web/API/GlobalEventHandlers/onclick) binder `click`-händelsen till JavaScript-kod, här anropet till funktionen `navigate()`.
+Attributet [`onclick`](https://developer.mozilla.org/docs/Web/API/GlobalEventHandlers/onclick) kopplar `click` händelsen till JavaScript-kod, här anropet till `navigate()` funktionen.
 
-Testa att klicka på dessa länkar, du bör nu kunna navigera mellan olika vyer i din app.
+Prova att klicka på de här länkarna. Nu bör du kunna navigera mellan appens olika vyer.
 
-✅ Metoden `history.pushState` är en del av HTML5-standarden och implementerad i [alla moderna webbläsare](https://caniuse.com/?search=pushState). Om du skapar en webbapp för äldre webbläsare finns ett knep som kan användas istället: med en [hash (`#`)](https://en.wikipedia.org/wiki/URI_fragment) före vägen kan du implementera routing som fungerar med vanlig ankarnavigation och inte laddar om sidan, eftersom dess syfte var att skapa interna länkar inom en sida.
+✅ Metoden `history.pushState` ingår i HTML5-standarden och stöds av [alla moderna webbläsare](https://caniuse.com/?search=pushState). Om du bygger en webbapp för äldre webbläsare finns det ett knep som kan ersätta det här API:et: använd ett [hashtecken (`#`)](https://en.wikipedia.org/wiki/URI_fragment) före sökvägen. Då kan du implementera routning som fungerar med vanlig ankarnavigering och inte läser in sidan på nytt, eftersom dess syfte var att skapa interna länkar inom en sida.
 
-## Göra tillbaka- och framåtknapparna funktionella
+## Få knapparna Tillbaka och Framåt att fungera
 
-Tillbaka- och framåtknappar är grundläggande för webbsurfning, precis som NASA:s kontrollrum kan granska tidigare systemtillstånd under rymduppdrag. Användare förväntar sig att dessa knappar fungerar; om de inte gör det bryts förväntad surfupplevelse.
+Knapparna Tillbaka och Framåt är grundläggande för webbsurfning, ungefär som att NASA:s uppdragskontrollanter kan granska tidigare systemtillstånd under rymduppdrag. Användarna förväntar sig att de här knapparna ska fungera, och när de inte gör det förstörs den förväntade surfupplevelsen.
 
-Vår single-page app behöver extra konfiguration för att stödja detta. Webbläsaren håller en historikstack (som vi lagt till med `history.pushState`), men när användare navigerar historiken måste appen svara med att uppdatera visat innehåll enligt detta.
+Vår ensidiga app behöver ytterligare konfiguration för att stödja detta. Webbläsaren har en historikstack (som vi har lagt till poster i med `history.pushState`), men när användarna navigerar genom historiken måste appen reagera genom att uppdatera det visade innehållet.
 
 ```mermaid
 sequenceDiagram
@@ -604,220 +612,222 @@ sequenceDiagram
     participant App
     participant Template
     
-    User->>Browser: Klickar på "Logga in"-länk
-    Browser->>App: onclick-händelse utlöses
-    App->>App: preventDefault() & navigera('/dashboard')
+    User->>Browser: Clicks "Login" link
+    Browser->>App: onclick event triggered
+    App->>App: preventDefault() & navigate('/dashboard')
     App->>Browser: history.pushState('/dashboard')
-    Browser->>Browser: URL uppdateras till /dashboard
-    App->>App: updateRoute() anropas
-    App->>Template: Hitta & klona dashboard-mall
-    Template->>App: Returnerar klonat innehåll
-    App->>Browser: Ersätt appinnehåll med mall
-    Browser->>User: Visa dashboard-skärm
+    Browser->>Browser: URL updates to /dashboard
+    App->>App: updateRoute() called
+    App->>Template: Find & clone dashboard template
+    Template->>App: Return cloned content
+    App->>Browser: Replace app content with template
+    Browser->>User: Display dashboard screen
     
-    Note over User,Template: Användaren klickar på webbläsarens bakåtknapp
+    Note over User,Template: User clicks browser back button
     
-    User->>Browser: Klickar på bakåtknapp
-    Browser->>Browser: Historiken går tillbaka till /login
-    Browser->>App: popstate-händelse utlöses
-    App->>App: updateRoute() anropas automatiskt
-    App->>Template: Hitta & klona login-mall
-    Template->>App: Returnerar klonat innehåll
-    App->>Browser: Ersätt appinnehåll med mall
-    Browser->>User: Visa inloggningsskärm
+    User->>Browser: Clicks back button
+    Browser->>Browser: History moves back to /login
+    Browser->>App: popstate event fired
+    App->>App: updateRoute() called automatically
+    App->>Template: Find & clone login template
+    Template->>App: Return cloned content
+    App->>Browser: Replace app content with template
+    Browser->>User: Display login screen
 ```
+
 **Viktiga interaktionspunkter:**
-- **Användaråtgärder** initierar navigation via klick eller webbläsarknappar
-- **Appen avlyssnar** klick på länkar för att förhindra sidladdningar
-- **History API** hanterar URL-förändringar och historikstack
-- **Templates** tillhandahåller innehåll för varje sida
-- **Eventlyssnare** ser till att appen svarar på alla navigeringssätt
+- **Användaråtgärder** startar navigering via klick eller webbläsarknappar
+- **Appen fångar upp** klick på länkar för att förhindra att sidan läses in på nytt
+- **History API** hanterar URL-ändringar och webbläsarens historikstack
+- **Mallar** tillhandahåller innehållsstrukturen för varje vy
+- **Händelseavlyssnare** ser till att appen reagerar på alla typer av navigering
 
-Användningen av `history.pushState` skapar nya poster i webbläsarens navigationshistorik. Du kan kontrollera detta genom att hålla inne *tillbaka-knappen* i din webbläsare, den bör visa något liknande:
+Användning av `history.pushState` skapar nya poster i webbläsarens navigeringshistorik. Du kan kontrollera det genom att hålla ned *tillbakaknappen* i webbläsaren. Då bör något i stil med detta visas:
 
-![Screenshot av historik](../../../../translated_images/sv/history.7fdabbafa521e064.webp)
+![Skärmbild av navigeringshistoriken](../../../../translated_images/sv/history.7fdabbafa521e064.webp)
 
-Om du klickar på tillbaka-knappen några gånger kommer du se att den aktuella URL:en ändras och historiken uppdateras, men samma template fortsätter att visas.
+Om du klickar på tillbakaknappen några gånger ser du att den aktuella URL:en ändras och historiken uppdateras, men samma mall fortsätter att visas.
 
-Detta beror på att applikationen inte vet att vi måste anropa `updateRoute()` varje gång historiken ändras. Om du tittar i dokumentationen för [`history.pushState`](https://developer.mozilla.org/docs/Web/API/History/pushState) ser du att om tillståndet ändras – alltså om vi gått till en annan URL – triggas ett [`popstate`](https://developer.mozilla.org/docs/Web/API/Window/popstate_event)-event. Vi ska använda det för att fixa detta problem.
+Det beror på att programmet inte vet att vi behöver anropa `updateRoute()` varje gång historiken ändras. Om du tittar på [`history.pushState` dokumentationen](https://developer.mozilla.org/docs/Web/API/History/pushState)ser du att händelsen [`popstate`](https://developer.mozilla.org/docs/Web/API/Window/popstate_event) utlöses om tillståndet ändras – det vill säga när vi går till en annan URL. Vi använder den för att åtgärda problemet.
 
 ### Uppgift
 
-För att se till att rätt template visas när webbläsarhistoriken ändras ska vi koppla en funktion som anropar `updateRoute()`. Det gör vi längst ned i vår `app.js`-fil:
+För att se till att den visade mallen uppdateras när webbläsarhistoriken ändras kopplar vi en ny funktion som anropar `updateRoute()`. Det gör vi längst ned i vår `app.js` fil:
 
 ```js
 window.onpopstate = () => updateRoute();
 updateRoute();
 ```
 
-**Förstå denna historikintegration:**
-- **Lyssnar** på `popstate`-händelser som uppstår när användare navigerar med webbläsarknappar
-- **Använder** en arrowfunktion för kortfattad syntax i eventhanteraren
-- **Anropar** automatiskt `updateRoute()` när historikens tillstånd ändras
-- **Initierar** appen genom att anropa `updateRoute()` när sidan laddas
-- **Säkerställer** att rätt template visas oavsett hur användaren navigerar
+**Så fungerar den här historikintegrationen:**
+- **Lyssnar** efter `popstate` händelser som inträffar när användare navigerar med webbläsarknapparna
+- **Använder** en pilfunktion för en kortfattad syntax för händelsehanteraren
+- **Anropar** `updateRoute()` automatiskt när historiktillståndet ändras
+- **Initierar** appen genom att anropa `updateRoute()` när sidan läses in första gången
+- **Säkerställer** att rätt mall visas oavsett hur användarna navigerar
 
-> 💡 **Proffstips**: Vi använde en [arrowfunktion](https://developer.mozilla.org/docs/Web/JavaScript/Reference/Functions/Arrow_functions) här för att deklarera vår `popstate`-eventhanterare för korthet, men en vanlig funktion skulle fungera lika bra.
+> 💡 **Proffstips**: Vi använde en [pilfunktion](https://developer.mozilla.org/docs/Web/JavaScript/Reference/Functions/Arrow_functions) här för att deklarera vår `popstate` händelsehanterare på ett kortfattat sätt, men en vanlig funktion skulle fungera likadant.
 
-Här är en repetitionsvideo om arrowfunktioner:
+Här är en uppfriskningsvideo om pilfunktioner:
 
-[![Arrow Functions](https://img.youtube.com/vi/OP6eEbOj2sc/0.jpg)](https://youtube.com/watch?v=OP6eEbOj2sc "Arrow Functions")
+[![Pilfunktioner](https://img.youtube.com/vi/OP6eEbOj2sc/0.jpg)](https://youtube.com/watch?v=OP6eEbOj2sc "Arrow Functions")
 
-> 🎥 Klicka på bilden ovan för en video om arrowfunktioner.
+> 🎥 Klicka på bilden ovan för att se en video om pilfunktioner.
 
-Testa nu att använda tillbaka- och framåtknapparna i din webbläsare, och se till att visad rutt uppdateras korrekt den här gången.
+Prova nu att använda webbläsarens knappar Tillbaka och Framåt och kontrollera att den visade rutten uppdateras korrekt den här gången.
 
-### ⚡ **Vad du kan göra de närmaste 5 minuterna**
-- [ ] Testa navigeringen i din bankapp med webbläsarens bakåt-/framåtknappar
-- [ ] Prova att skriva olika URL:er manuellt i adressfältet för att testa routing
-- [ ] Öppna webbläsarens DevTools och inspektera hur mallar klonas in i DOM
-- [ ] Experimentera med att lägga till console.log-utskrifter för att följa routingflödet
+### ⚡ **Vad du kan göra under de kommande 5 minuterna**
+- [ ] Testa navigeringen i bankappen med webbläsarens Tillbaka-/och Framåt-knappar
+- [ ] Prova att skriva in olika URL:er manuellt i adressfältet för att testa routningen
+- [ ] Öppna webbläsarens DevTools och undersök hur mallar klonas till DOM:en
+- [ ] Prova att lägga till console.log-utskrifter för att följa routningsflödet
 
-### 🎯 **Vad du kan åstadkomma under denna timme**
-- [ ] Klara efter-lektionsquizzen och förstå SPA-arkitekturkoncept
-- [ ] Lägg till CSS-styling för att göra dina bankapp-mallar professionella
-- [ ] Implementera en 404-felsida med korrekt felhantering
-- [ ] Skapa en credits-sida med extra routingfunktionalitet
-- [ ] Lägg till laddningstillstånd och övergångar mellan mallbyten
+### 🎯 **Vad du kan åstadkomma under den här timmen**
+- [ ] Gör klart testet efter lektionen och lär dig begreppen bakom SPA-arkitektur
+- [ ] Lägg till CSS-stil så att mallarna i bankappen ser professionella ut
+- [ ] Implementera utmaningen med en 404-felsida och korrekt felhantering
+- [ ] Skapa utmaningen med en credits-sida och ytterligare routningsfunktioner
+- [ ] Lägg till laddningstillstånd och övergångar när du växlar mellan mallar
 
-### 📅 **Din veckolånga SPA-utvecklingsresa**
-- [ ] Bygg en komplett bankapp med formulär, databehandling och persistens
-- [ ] Lägg till avancerade routingfunktioner som ruttparametrar och nästlade rutter
-- [ ] Implementera navigation guards och autentiseringsbaserad routing
-- [ ] Skapa återanvändbara templatekomponenter och ett komponentbibliotek
-- [ ] Lägg till animationer och övergångar för mjukare användarupplevelse
-- [ ] Distribuera din SPA till en hostingtjänst och konfigurera routing korrekt
+### 📅 **Din veckolånga resa mot att utveckla SPA:er**
+- [ ] Färdigställ hela bankappen med formulär, datahantering och beständig lagring
+- [ ] Lägg till avancerade routningsfunktioner, till exempel ruttparametrar och nästlade rutter
+- [ ] Implementera navigeringsskydd och autentiseringsbaserad routning
+- [ ] Skapa återanvändbara mallkomponenter och ett komponentbibliotek
+- [ ] Lägg till animationer och övergångar för en smidigare användarupplevelse
+- [ ] Distribuera din SPA till en värdplattform och konfigurera routningen korrekt
 
-### 🌟 **Din månads långa frontendarkitektur-mästarklass**
+### 🌟 **Din månadslånga resa mot att bemästra frontend-arkitektur**
 - [ ] Bygg komplexa SPA:er med moderna ramverk som React, Vue eller Angular
 - [ ] Lär dig avancerade mönster och bibliotek för tillståndshantering
-- [ ] Bemästra byggverktyg och utvecklingsflöden för SPA-utveckling
-- [ ] Implementera Progressive Web App-funktioner och offline-stöd
-- [ ] Studera prestandaoptimeringstekniker för stora SPA:er
-- [ ] Bidra till öppna källkodsprojekt för SPA:er och dela din kunskap
+- [ ] Bemästra byggverktyg och utvecklingsflöden för utveckling av SPA:er
+- [ ] Implementera funktioner för progressiva webbappar och offlinefunktionalitet
+- [ ] Studera tekniker för prestandaoptimering i storskaliga SPA:er
+- [ ] Bidra till SPA-projekt med öppen källkod och dela med dig av dina kunskaper
 
-## 🎯 Din tidslinje för att behärska Single-Page Applications
+## 🎯 Tidslinje för att bemästra ensidiga appar
 
 ```mermaid
 timeline
-    title SPA-utveckling & Modern Webbarkitektur Lärande Progression
+    title SPA Development & Modern Web Architecture Learning Progression
     
-    section Grundläggande (20 minuter)
-        Mallsystem: HTML-mallelement
-                       : DOM-manipulering
-                       : Innehållskloning
-                       : Dynamisk rendering
+    section Foundation (20 minutes)
+        Template Systems: HTML template elements
+                        : DOM manipulation
+                        : Content cloning
+                        : Dynamic rendering
         
-    section Routing Grunder (30 minuter)
-        Klientsidesnavigering: URL-hantering
-                             : History API
-                             : Ruttmappning
-                             : Händelsehantering
+    section Routing Basics (30 minutes)
+        Client-side Navigation: URL management
+                              : History API
+                              : Route mapping
+                              : Event handling
         
-    section Användarupplevelse (40 minuter)
-        Navigationsfinslipning: Webbläsarintegration
-                               : Tillbaka-knapp stöd
-                               : Felhantering
-                               : Smidiga övergångar
+    section User Experience (40 minutes)
+        Navigation Polish: Browser integration
+                         : Back button support
+                         : Error handling
+                         : Smooth transitions
         
-    section Arkitekturmönster (50 minuter)
-        Professionella SPA: Komponentsystem
-                           : Tillståndshantering
-                           : Prestandaoptimering
-                           : Felgränser
+    section Architecture Patterns (50 minutes)
+        Professional SPAs: Component systems
+                         : State management
+                         : Performance optimization
+                         : Error boundaries
         
-    section Avancerade Tekniker (1 vecka)
-        Ramverksintegration: React Router
+    section Advanced Techniques (1 week)
+        Framework Integration: React Router
                              : Vue Router
                              : Angular Router
-                             : Tillståndsbibliotek
+                             : State libraries
         
-    section Produktionsfärdigheter (1 månad)
-        Företagsutveckling: Byggsystem
-                            : Teststrategier
-                            : Implementeringspipelines
-                            : Prestandaövervakning
+    section Production Skills (1 month)
+        Enterprise Development: Build systems
+                              : Testing strategies
+                              : Deployment pipelines
+                              : Performance monitoring
 ```
-### 🛠️ Din kompilering av verktyg för SPA-utveckling
 
-Efter denna lektion har du nu bemästrat:
-- **Templatearkitektur**: Återanvändbara HTML-komponenter med dynamisk innehållsrendering
-- **Klientbaserad routing**: URL-hantering och navigation utan siduppdateringar
-- **Webbläsarintegration**: Användning av History API och back-/forward-knappstöd
-- **Händelsedrivna system**: Navigationshantering och användarinteraktionsstyrning
-- **DOM-manipulation**: Mallkloning, bytesinnehåll och elementhantering
-- **Felhantering**: Smidiga återfallslösningar för ogiltiga rutter och saknat innehåll
-- **Prestandamönster**: Effektiv innehållsladdning och renderingsstrategier
+### 🛠️ Sammanfattning av din verktygslåda för SPA-utveckling
 
-**Tillämpningar i verkliga livet**: Dina SPA-utvecklingsfärdigheter är direkt användbara för:
-- **Moderna webbapplikationer**: React, Vue, Angular och andra ramverksutvecklingar
-- **Progressiva webbappar**: Offline-kapabla appar med appliknande upplevelser
-- **Företagsdashboards**: Komplexa affärsappar med flera vyer
+När du har slutfört den här lektionen har du nu bemästrat:
+- **Mallarkitektur**: Återanvändbara HTML-komponenter med dynamisk innehållsrendering
+- **Routning på klientsidan**: URL-hantering och navigering utan att sidan läses in på nytt
+- **Webbläsarintegration**: Användning av History API och stöd för knapparna Tillbaka-/och Framåt
+- **Händelsestyrda system**: Navigeringshantering och hantering av användarinteraktioner
+- **DOM-manipulering**: Kloning av mallar, innehållsväxling och elementhantering
+- **Felhantering**: Smidiga reservlösningar för ogiltiga rutter och innehåll som saknas
+- **Prestandamönster**: Effektiva strategier för innehållsinhämtning och rendering
+
+**Tillämpningar i verkligheten**: Dina kunskaper i SPA-utveckling kan direkt användas för:
+- **Moderna webbapplikationer**: Utveckling med React, Vue, Angular och andra ramverk
+- **Progressiva webbappar**: Program som fungerar offline och ger en appliknande upplevelse
+- **Företagsinstrumentpaneler**: Komplexa affärsapplikationer med flera vyer
 - **E-handelsplattformar**: Produktkataloger, kundvagnar och kassaflöden
-- **Innehållshantering**: Dynamisk innehållsskapande och redigeringsgränssnitt
-- **Mobilutveckling**: Hybridappar som använder webteknologier
+- **Innehållshantering**: Gränssnitt för att skapa och redigera dynamiskt innehåll
+- **Mobilutveckling**: Hybridappar som använder webbteknik
 
-**Professionella färdigheter du fått**: Du kan nu:
-- **Arkitektera** enskilda-sidapplikationer med korrekt separering av ansvarsområden  
-- **Implementera** klientsidesroutningssystem som skalas med applikationens komplexitet  
-- **Felsöka** komplexa navigationsflöden med webbläsarens utvecklarverktyg  
-- **Optimera** applikationsprestanda genom effektiv mallhantering  
-- **Designa** användarupplevelser som känns inhemska och responsiva  
+**Förvärvade yrkeskunskaper**: Nu kan du:
+- **Utforma** ensidiga applikationer med tydlig ansvarsfördelning
+- **Implementera** klientbaserade routningssystem som kan skalas med applikationens komplexitet
+- **Felsöka** komplexa navigeringsflöden med hjälp av webbläsarens utvecklarverktyg
+- **Optimera** applikationens prestanda genom effektiv mallhantering
+- **Utforma** användarupplevelser som känns inbyggda och responsiva
 
-**Behärskade frontendutvecklingskoncept**:  
-- **Komponentarkitektur**: Återanvändbara UI-mönster och mallsystem  
-- **Status-synkronisering**: URL-statushantering och webbläsarens historik  
-- **Händelsestyrd programmering**: Hantering av användarinteraktioner och navigering  
-- **Prestandaoptimering**: Effektiv DOM-manipulation och innehållsladdning  
-- **Användarupplevelsedesign**: Smidiga övergångar och intuitiv navigering  
+**Frontendutvecklingskoncept du har bemästrat**:
+- **Komponentarkitektur**: Återanvändbara UI-mönster och mallsystem
+- **Tillståndssynkronisering**: Hantering av URL-tillstånd och webbläsarhistorik
+- **Händelsestyrd programmering**: Hantering av användarinteraktion och navigering
+- **Prestandaoptimering**: Effektiv DOM-manipulation och innehållsladdning
+- **Användarupplevelsedesign**: Smidiga övergångar och intuitiv navigering
 
-**Nästa steg**: Du är redo att utforska moderna frontendramverk, avancerad status-hantering eller bygga komplexa företagsapplikationer!  
+**Nästa nivå**: Du är redo att utforska moderna frontendramverk, avancerad tillståndshantering eller bygga komplexa företagsapplikationer!
 
-🌟 **Prestationsupplåst**: Du har byggt en professionell grund för en enskild-sidapplikation med moderna webbarkitektur-mönster!  
+🌟 **Prestation upplåst**: Du har byggt en grund för professionella ensidiga applikationer med moderna webbarkitekturmönster!
 
----  
+---
 
-## GitHub Copilot Agent-utmaning 🚀  
+## GitHub Copilot Agent-utmaning 🚀
 
-Använd Agent-läget för att slutföra följande utmaning:  
+Använd agentläget för att slutföra följande utmaning:
 
-**Beskrivning:** Förbättra bankappen genom att implementera felhantering och en 404-sidmall för ogiltiga rutter, vilket förbättrar användarupplevelsen vid navigering till icke-existerande sidor.  
+**Beskrivning:** Förbättra bankappen genom att implementera felhantering och en 404-sidmall för ogiltiga rutter, så att användarupplevelsen förbättras när användare navigerar till sidor som inte finns.
 
-**Uppmaning:** Skapa en ny HTML-mall med id "not-found" som visar en användarvänlig 404-felsida med styling. Modifiera sedan JavaScript-routningslogiken för att visa denna mall när användarna navigerar till ogiltiga URL:er, och lägg till en "Gå hem"-knapp som navigerar tillbaka till inloggningssidan.  
+**Prompt:** Skapa en ny HTML-mall med id:t "not-found" som visar en användarvänlig 404-felsida med formatering. Ändra sedan JavaScript-routningslogiken så att den här mallen visas när användare navigerar till ogiltiga URL:er, och lägg till en knapp med texten "Gå till startsidan" som navigerar tillbaka till inloggningssidan.
 
-Läs mer om [agent mode](https://code.visualstudio.com/blogs/2025/02/24/introducing-copilot-agent-mode) här.  
+Läs mer om [agentläget](https://code.visualstudio.com/blogs/2025/02/24/introducing-copilot-agent-mode) här.
 
-## 🚀 Utmaning  
+## 🚀 Utmaning
 
-Lägg till en ny mall och rutt för en tredje sida som visar krediter för denna app.  
+Lägg till en ny mall och en rutt för en tredje sida som visar information om appens upphovspersoner.
 
-**Utmaningsmål:**  
-- **Skapa** en ny HTML-mall med lämplig innehållsstruktur  
-- **Lägg till** den nya rutten i din ruttkonfigurationsobjekt  
-- **Inkludera** navigationslänkar till och från krediter-sidan  
-- **Testa** att all navigering fungerar korrekt med webbläsarens historik  
+**Mål för utmaningen:**
+- **Skapa** en ny HTML-mall med en lämplig innehållsstruktur
+- **Lägg till** den nya rutten i konfigurationsobjektet för rutter
+- **Inkludera** navigeringslänkar till och från sidan med information om upphovspersonerna
+- **Testa** att all navigering fungerar korrekt med webbläsarhistoriken
 
-## Quiz efter föreläsning  
+## Quiz efter föreläsningen
 
-[Quiz efter föreläsning](https://ff-quizzes.netlify.app/web/quiz/42)  
+[Quiz efter föreläsningen](https://ff-quizzes.netlify.app/web/quiz/42)
 
-## Granskning & Självstudier  
+## Repetition och självstudier
 
-Routing är en av de överraskande knepiga delarna av webbutveckling, särskilt när webben går från siduppdateringar till Single Page Application-siduppdateringar. Läs lite om [hur Azure Static Web App-tjänsten](https://docs.microsoft.com/azure/static-web-apps/routes/?WT.mc_id=academic-77807-sagibbon) hanterar routing. Kan du förklara varför några av de beslut som beskrivs i detta dokument är nödvändiga?  
+Routning är en av de förvånansvärt knepiga delarna av webbutveckling, särskilt när webben går från att ladda om sidor till omladdning i ensidiga applikationer. Läs lite om [hur tjänsten Azure Static Web Apps](https://learn.microsoft.com/azure/static-web-apps/configuration?WT.mc_id=academic-77807-sagibbon) hanterar routning. Kan du förklara varför vissa av besluten som beskrivs i det dokumentet är nödvändiga?
 
-**Ytterligare lärresurser:**  
-- **Utforska** hur populära ramverk som React Router och Vue Router implementerar klientsidesrouting  
-- **Forska** i skillnaderna mellan hashbaserad routing och history API-routing  
-- **Lär dig** om serversidesrendering (SSR) och hur det påverkar routingstrategier  
-- **Undersök** hur progressiva webbappar (PWA) hanterar routing och navigering  
+**Ytterligare lärresurser:**
+- **Utforska** hur populära ramverk som React Router och Vue Router implementerar klientbaserad routning
+- **Undersök** skillnaderna mellan hashbaserad routning och routning med History API
+- **Lär dig** om rendering på serversidan (SSR) och hur den påverkar routningsstrategier
+- **Ta reda på** hur progressiva webbappar (PWA:er) hanterar routning och navigering
 
-## Uppgift  
+## Uppgift
 
-[Förbättra routingen](assignment.md)
+[Förbättra routningen](assignment.md)
 
 ---
 
 <!-- CO-OP TRANSLATOR DISCLAIMER START -->
-**Friskrivning**:
-Detta dokument har översatts med hjälp av AI-översättningstjänsten [Co-op Translator](https://github.com/Azure/co-op-translator). Vi strävar efter noggrannhet, men var medveten om att automatiska översättningar kan innehålla fel eller felaktigheter. Det ursprungliga dokumentet på dess modersmål bör anses vara den auktoritativa källan. För kritisk information rekommenderas professionell mänsklig översättning. Vi ansvarar inte för några missförstånd eller feltolkningar som uppstår från användningen av denna översättning.
+**Ansvarsfriskrivning**:
+Detta dokument har översatts med hjälp av AI-översättningstjänsten [Co-op Translator](https://github.com/Azure/co-op-translator). Även om vi strävar efter noggrannhet, var vänlig notera att automatiska översättningar kan innehålla fel eller brister. Det ursprungliga dokumentet på dess modersmål bör betraktas som den auktoritativa källan. För kritisk information rekommenderas professionell mänsklig översättning. Vi ansvarar inte för några missförstånd eller feltolkningar som uppstår till följd av användningen av denna översättning.
 <!-- CO-OP TRANSLATOR DISCLAIMER END -->

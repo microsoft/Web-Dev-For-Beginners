@@ -16,6 +16,7 @@ journey
       Build formations: 5: Student
       Optimize performance: 4: Student
 ```
+
 The Canvas API is one of web development's most powerful features for creating dynamic, interactive graphics right in your browser. In this lesson, we'll transform that blank HTML `<canvas>` element into a game world filled with heroes and monsters. Think of the canvas as your digital art board where code becomes visual.
 
 We're building on what you learned in the previous lesson, and now we'll dive into the visual aspects. You'll learn how to load and display game sprites, position elements precisely, and create the visual foundation for your space game. This bridges the gap between static web pages and dynamic, interactive experiences.
@@ -51,6 +52,7 @@ mindmap
       Animations
       Layering
 ```
+
 ## Pre-Lecture Quiz
 
 [Pre-lecture quiz](https://ff-quizzes.netlify.app/web/quiz/31)
@@ -96,6 +98,7 @@ quadrantChart
     Power-up: [0.7, 0.6]
     UI Elements: [0.9, 0.1]
 ```
+
 ![the canvas's grid](../../../../translated_images/en/canvas_grid.5f209da785ded492.webp)
 > Image from [MDN](https://developer.mozilla.org/docs/Web/API/Canvas_API/Tutorial/Drawing_shapes)
 
@@ -121,6 +124,7 @@ flowchart LR
     style C fill:#e8f5e8
     style I fill:#fff3e0
 ```
+
 1. **Get a reference** to your Canvas element from the DOM (just like any other HTML element)
 2. **Get the 2D rendering context** – this provides all the drawing methods
 3. **Start drawing!** Use the context's built-in methods to create your graphics
@@ -199,13 +203,14 @@ sequenceDiagram
     
     Note over JS,Canvas: Async loading prevents UI blocking
 ```
+
 ### Basic Image Loading
 
 ```javascript
 const img = new Image();
 img.src = 'path/to/my/image.png';
 img.onload = () => {
-  // Imagen cargada y lista para ser usada
+  // Image loaded and ready to be used
   console.log('Image loaded successfully!');
 };
 ```
@@ -304,6 +309,7 @@ flowchart TD
     style J fill:#e8f5e8
     style I fill:#fff3e0
 ```
+
 ## Now It's Time to Start Building Your Game
 
 Now we'll put everything together to create the visual foundation of your space game. You have a solid understanding of canvas fundamentals and image loading techniques, so this hands-on section will guide you through building a complete game screen with properly positioned sprites.
@@ -340,7 +346,7 @@ your-work/
 - **A JavaScript file** where you'll write all your game rendering magic
 - **A package.json** that sets up a development server so you can test locally
 
-Open this folder in Visual Studio Code to begin development. You'll need a local development environment with Visual Studio Code, NPM, and Node.js installed. If you don't have `npm` set up on your computer, [here's how to install it](https://www.npmjs.com/get-npm).
+Open this folder in Visual Studio Code to begin development. Install [Node.js](https://nodejs.org/en/download) if you haven't already; it includes `npm`.
 
 Start your development server by navigating to the `your-work` folder:
 
@@ -415,6 +421,7 @@ flowchart LR
     style B fill:#e8f5e8
     style C fill:#fff3e0
 ```
+
 Then, create nested loops to draw the enemy formation:
 
 ```javascript
@@ -567,6 +574,7 @@ timeline
                                 : Real-time effects
                                 : 3D graphics
 ```
+
 ### 🛠️ Your Canvas Graphics Toolkit Summary
 
 After completing this lesson, you now have:
@@ -611,5 +619,5 @@ After completing this lesson, you now have:
 
 <!-- CO-OP TRANSLATOR DISCLAIMER START -->
 **Disclaimer**:
-This document has been translated using the AI translation service [Co-op Translator](https://github.com/Azure/co-op-translator). While we strive for accuracy, please be aware that automated translations may contain errors or inaccuracies. The original document in its native language should be considered the authoritative source. For critical information, professional human translation is recommended. We are not liable for any misunderstandings or misinterpretations arising from the use of this translation.
+This document has been translated using AI translation service [Co-op Translator](https://github.com/Azure/co-op-translator). While we strive for accuracy, please be aware that automated translations may contain errors or inaccuracies. The original document in its native language should be considered the authoritative source. For critical information, professional human translation is recommended. We are not liable for any misunderstandings or misinterpretations arising from the use of this translation.
 <!-- CO-OP TRANSLATOR DISCLAIMER END -->

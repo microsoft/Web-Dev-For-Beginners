@@ -1,40 +1,41 @@
-# Browser Extension Project Del 3: Lär dig om Bakgrundsuppgifter och Prestanda
+# Webbläsartilläggsprojekt del 3: Lär dig mer om bakgrundsjobb och prestanda
 
 ```mermaid
 journey
-    title Din resa för prestandaoptimering
-    section Grund
-      Lär dig webbläsarverktyg: 3: Student
-      Förstå profilering: 4: Student
-      Identifiera flaskhalsar: 4: Student
-    section Utökade funktioner
-      Bygg färgsystem: 4: Student
-      Skapa bakgrundsuppgifter: 5: Student
-      Uppdatera ikoner dynamiskt: 5: Student
-    section Optimering
-      Övervaka prestanda: 5: Student
-      Felsök problem: 4: Student
-      Förbättra användarupplevelsen: 5: Student
+    title Your Performance Optimization Journey
+    section Foundation
+      Learn browser tools: 3: Student
+      Understand profiling: 4: Student
+      Identify bottlenecks: 4: Student
+    section Extension Features
+      Build color system: 4: Student
+      Create background tasks: 5: Student
+      Update icons dynamically: 5: Student
+    section Optimization
+      Monitor performance: 5: Student
+      Debug issues: 4: Student
+      Polish experience: 5: Student
 ```
-Har du någonsin undrat vad som gör att vissa webbläsartillägg känns snabba och responsiva medan andra verkar slöa? Hemligheten ligger i vad som händer bakom kulisserna. Medan användare klickar runt i ditt tilläggs gränssnitt finns en hel värld av bakgrundsprocesser som tyst hanterar datahämtning, ikonuppdateringar och systemresurser.
 
-Detta är vår sista lektion i serien om webbläsartillägg, och vi ska få din koldioxidavtrycksspårare att fungera smidigt. Du kommer att lägga till dynamiska ikonuppdateringar och lära dig hur du upptäcker prestandaproblem innan de blir problem. Det är som att trimma en racerbils motor - små optimeringar kan göra en enorm skillnad i hur allt fungerar.
+Har du någonsin undrat varför vissa webbläsartillägg känns snabba och responsiva medan andra verkar tröga? Hemligheten ligger i det som händer bakom kulisserna. Medan användarna klickar runt i tilläggets gränssnitt pågår en hel värld av bakgrundsprocesser som tyst hanterar datahämtning, ikonuppdateringar och systemresurser.
 
-När vi är klara kommer du ha ett polerat tillägg och förstå de prestandaprinciper som skiljer bra webbappar från fantastiska. Nu dyker vi in i webbläsaroptimeringens värld.
+Det här är den sista lektionen i vår serie om webbläsartillägg, och vi ska få din koldioxidavtrycksmätare att fungera smidigt. Du lägger till dynamiska ikonuppdateringar och lär dig att upptäcka prestandaproblem innan de blir verkliga problem. Det är som att trimma en racerbil – små optimeringar kan göra stor skillnad för hur allt fungerar.
 
-## Förföreläsningsquiz
+När vi är klara har du ett välpolerat tillägg och förstått de prestandaprinciper som skiljer bra webbappar från fantastiska. Nu dyker vi in i webbläsaroptimeringens värld.
 
-[Förföreläsningsquiz](https://ff-quizzes.netlify.app/web/quiz/27)
+## Quiz före lektionen
+
+[Quiz före lektionen](https://ff-quizzes.netlify.app/web/quiz/27)
 
 ### Introduktion
 
-I våra tidigare lektioner byggde du ett formulär, kopplade det till ett API och hanterade asynkron datahämtning. Ditt tillägg tar form fint.
+I våra tidigare lektioner byggde du ett formulär, kopplade det till ett API och tog dig an asynkron datahämtning. Ditt tillägg börjar ta fin form.
 
-Nu behöver vi lägga till den sista finishen – som att få tilläggsikonen att ändra färg baserat på koldioxiddata. Det påminner mig om hur NASA var tvungna att optimera varje system på Apollo-rymdfarkosten. De hade inte råd med några bortkastade cykler eller minne eftersom liv berodde på prestanda. Även om vårt webbläsartillägg inte är lika kritiskt, gäller samma principer – effektiv kod skapar bättre användarupplevelser.
+Nu behöver vi lägga till de sista detaljerna – till exempel att ändra färg på tilläggsikonen utifrån koldioxiddata. Det får mig att tänka på hur NASA var tvungna att optimera varje system på rymdfarkosten Apollo. De hade inte råd med några onödiga processorkretsar eller något slöseri med minne, eftersom liv hängde på prestandan. Vårt webbläsartillägg är inte riktigt lika kritiskt, men samma principer gäller – effektiv kod ger bättre användarupplevelser.
 
 ```mermaid
 mindmap
-  root((Prestanda & Bakgrundsuppgifter))
+  root((Performance & Background Tasks))
     Browser Performance
       Rendering Pipeline
       Asset Optimization
@@ -61,101 +62,103 @@ mindmap
       Real-time Updates
       User Experience
 ```
-## Grundläggande om Webbprestanda
 
-När din kod körs effektivt kan folk faktiskt *känna* skillnaden. Du vet det ögonblick när en sida laddas omedelbart eller en animation flyter smidigt? Det är bra prestanda i arbete.
+## Grunderna i webbprestanda
 
-Prestanda handlar inte bara om hastighet – det handlar om att skapa webbupplevelser som känns naturliga istället för klumpiga och frustrerande. På datorns tidiga dagar höll Grace Hopper berömt en nanosekund (en bit tråd ungefär en fot lång) på sitt skrivbord för att visa hur långt ljuset färdas på en miljarddels sekund. Det var hennes sätt att förklara varför varje mikrosekund spelar roll i datorvärlden. Låt oss utforska detektivverktygen som hjälper dig fatta vad som saktar ner saker.
+När din kod körs effektivt kan människor faktiskt *känna* skillnaden. Du vet den där känslan när en sida laddas direkt eller en animation flyter på smidigt? Det är god prestanda i praktiken.
 
-> "Webbplatsers prestanda handlar om två saker: hur snabbt sidan laddas, och hur snabbt koden på den körs." -- [Zack Grossbart](https://www.smashingmagazine.com/2012/06/javascript-profiling-chrome-developer-tools/)
+Prestanda handlar inte bara om hastighet – det handlar om att skapa webbupplevelser som känns naturliga i stället för klumpiga och frustrerande. I datorernas barndom hade Grace Hopper berömt en nanosekund (en bit tråd som var ungefär en fot lång) på sitt skrivbord för att visa hur långt ljuset färdas på en miljarddel av en sekund. Det var hennes sätt att förklara varför varje mikrosekund spelar roll inom databehandling. Låt oss utforska de verktyg som hjälper dig att ta reda på vad som gör saker långsamma.
 
-Ämnet om hur man får sina webbplatser blixtsnabba på alla sorters enheter, för alla sorters användare, i alla möjliga situationer, är föga förvånande mycket omfattande. Här är några punkter att ha i åtanke när du bygger ett standard webbprojekt eller ett webbläsartillägg.
+> ”Webbplatsens prestanda handlar om två saker: hur snabbt sidan laddas och hur snabbt koden på den körs.” – [Zack Grossbart](https://www.smashingmagazine.com/2012/06/javascript-profiling-chrome-developer-tools/)
 
-Det första steget i optimering av din sida är att förstå vad som faktiskt händer under huven. Lyckligtvis kommer din webbläsare med kraftfulla detektivverktyg inbyggda.
+Ämnet att göra webbplatser blixtsnabba på alla slags enheter, för alla slags användare och i alla slags situationer är föga förvånande väldigt omfattande. Här är några saker att tänka på när du bygger antingen ett vanligt webbprojekt eller ett webbläsartillägg.
+
+Det första steget i att optimera webbplatsen är att förstå vad som faktiskt händer under ytan. Som tur är har webbläsaren kraftfulla verktyg för undersökning inbyggda.
 
 ```mermaid
 flowchart LR
-    A[HTML] --> B[Parsa]
-    B --> C[DOM-träd]
-    D[CSS] --> E[Parsa]
+    A[HTML] --> B[Parse]
+    B --> C[DOM Tree]
+    D[CSS] --> E[Parse]
     E --> F[CSSOM]
-    G[JavaScript] --> H[Utför]
+    G[JavaScript] --> H[Execute]
     
-    C --> I[Renderträd]
+    C --> I[Render Tree]
     F --> I
     H --> I
     
     I --> J[Layout]
-    J --> K[Måla]
-    K --> L[Sammansätt]
-    L --> M[Visa]
+    J --> K[Paint]
+    K --> L[Composite]
+    L --> M[Display]
     
-    subgraph "Kritisk rendering väg"
-        N["1. Parsa HTML"]
-        O["2. Parsa CSS"]
-        P["3. Utför JS"]
-        Q["4. Bygg renderträd"]
-        R["5. Layout element"]
-        S["6. Måla pixlar"]
-        T["7. Sammansätt lager"]
+    subgraph "Critical Rendering Path"
+        N["1. Parse HTML"]
+        O["2. Parse CSS"]
+        P["3. Execute JS"]
+        Q["4. Build Render Tree"]
+        R["5. Layout Elements"]
+        S["6. Paint Pixels"]
+        T["7. Composite Layers"]
     end
     
     style M fill:#e8f5e8
     style I fill:#fff3e0
     style H fill:#ffebee
 ```
-För att öppna utvecklarverktygen i Edge klickar du på de tre prickarna uppe till höger, gå sedan till Fler verktyg > Utvecklarverktyg. Eller använd kortkommandot: `Ctrl` + `Shift` + `I` på Windows eller `Option` + `Command` + `I` på Mac. När du är där, klicka på fliken Prestanda – det är här du gör din undersökning.
 
-**Här är din prestandadetektivutrustning:**
-- **Öppna** Utvecklarverktyg (du kommer använda dessa hela tiden som utvecklare!)
-- **Gå** till fliken Prestanda – tänk på det som din webbapps träningsklocka
-- **Tryck** på Spela in-knappen och se sidan i aktion
-- **Studera** resultaten för att upptäcka vad som saktar ner
+Öppna utvecklarverktygen i Edge genom att klicka på de tre prickarna längst upp till höger och sedan välja Fler verktyg > Utvecklarverktyg. Du kan också använda kortkommandot: `Ctrl` + `Shift` + `I` i Windows eller `Option` + `Command` + `I` på Mac. När du är där klickar du på fliken Prestanda – det är här du gör din undersökning.
 
-Låt oss prova. Öppna en webbplats (Microsoft.com fungerar bra för detta) och klicka på 'Spela in'-knappen. Uppdatera sidan och se hur profileraren fångar allt som händer. När du stoppar inspelningen ser du en detaljerad sammanställning av hur webbläsaren 'skriver skript', 'renderar' och 'målar' sidan. Det påminner om hur mission control övervakar varje system under en raketuppskjutning – du får realtidsdata på exakt vad som händer och när.
+**Här är dina verktyg för prestandautredning:**
+- **Öppna** utvecklarverktygen (du kommer att använda dem hela tiden som utvecklare!)
+- **Gå** till fliken Prestanda – tänk på den som din webbapps aktivitetsmätare
+- **Klicka på** inspelningsknappen och se sidan i arbete
+- **Studera** resultaten för att upptäcka vad som gör saker långsamma
 
-![Edge profilerer](../../../../translated_images/sv/profiler.5a4a62479c5df01c.webp)
+Låt oss prova. Öppna en webbplats (Microsoft.com fungerar bra för det här) och klicka på knappen ”Spela in”. Uppdatera sedan sidan och se hur profileraren registrerar allt som händer. När du stoppar inspelningen får du en detaljerad översikt över hur webbläsaren ”kör skript”, ”renderar” och ”målar upp” webbplatsen. Det påminner mig om hur kontrollrummet övervakar varje system under en raketuppskjutning – du får realtidsdata om exakt vad som händer och när.
 
-✅ [Microsoft Dokumentationen](https://docs.microsoft.com/microsoft-edge/devtools-guide/performance/?WT.mc_id=academic-77807-sagibbon) har massor mer detaljer om du vill fördjupa dig
+![Edge-profileraren](../../../../translated_images/sv/profiler.5a4a62479c5df01c.webp)
 
-> Proffs tipset: Rensa din webbläsares cache innan testning för att se hur din sida presterar för första gången besökare – det är oftast ganska annorlunda från återkommande besök!
+✅ [Microsoft-dokumentationen](https://learn.microsoft.com/microsoft-edge/devtools-guide-chromium/performance/?WT.mc_id=academic-77807-sagibbon) innehåller mycket mer information om du vill fördjupa dig
 
-Välj delar av profiler-tidslinjen för att zooma in på händelser som sker medan din sida laddas.
+> Proffstips: Rensa webbläsarens cache innan du testar för att se hur webbplatsen fungerar för förstagångsbesökare – det skiljer sig vanligtvis en hel del från återbesök.!
 
-Få en ögonblicksbild av din sidas prestanda genom att välja en del av profiler-tidslinjen och titta i sammanfattningspanelen:
+Markera delar av profilens tidslinje för att zooma in på händelser som inträffar medan sidan laddas.
 
-![Edge profiler snapshot](../../../../translated_images/sv/snapshot.97750180ebcad737.webp)
+Få en ögonblicksbild av sidans prestanda genom att markera en del av profilens tidslinje och titta i sammanfattningspanelen:
 
-Kolla i Event Log-panelen för att se om något event tog längre än 15 ms:
+![Ögonblicksbild från Edge-profileraren](../../../../translated_images/sv/snapshot.97750180ebcad737.webp)
 
-![Edge event log](../../../../translated_images/sv/log.804026979f3707e0.webp)
+Kontrollera panelen Händelselogg för att se om någon händelse tog längre än 15 ms:
 
-✅ Lär känna din profiler! Öppna utvecklarverktygen på denna sida och se om det finns några flaskhalsar. Vad är den långsammaste tillgången att ladda? Den snabbaste?
+![Händelselogg i Edge](../../../../translated_images/sv/log.804026979f3707e0.webp)
+
+✅ Bekanta dig med profileraren! Öppna utvecklarverktygen på den här webbplatsen och se om det finns några flaskhalsar. Vilken resurs laddas långsammast? Vilken laddas snabbast?
 
 ```mermaid
 flowchart TD
-    A[Öppna DevTools] --> B[Navigera till Prestanda-fliken]
-    B --> C[Klicka på inspelningsknappen]
-    C --> D[Utför åtgärder]
-    D --> E[Stoppa inspelning]
-    E --> F{Analysera resultat}
+    A[Open DevTools] --> B[Navigate to Performance Tab]
+    B --> C[Click Record Button]
+    C --> D[Perform Actions]
+    D --> E[Stop Recording]
+    E --> F{Analyze Results}
     
-    F --> G[Kontrollera tidslinje]
-    F --> H[Granska nätverk]
-    F --> I[Undersök skript]
-    F --> J[Identifiera målningshändelser]
+    F --> G[Check Timeline]
+    F --> H[Review Network]
+    F --> I[Examine Scripts]
+    F --> J[Identify Paint Events]
     
-    G --> K{Långa uppgifter?}
-    H --> L{Stora resurser?}
-    I --> M{Renderingsblockerande?}
-    J --> N{Kostsamma målningar?}
+    G --> K{Long Tasks?}
+    H --> L{Large Assets?}
+    I --> M{Render Blocking?}
+    J --> N{Expensive Paints?}
     
-    K -->|Ja| O[Optimera JavaScript]
-    L -->|Ja| P[Komprimera resurser]
-    M -->|Ja| Q[Lägg till Async/Defer]
-    N -->|Ja| R[Förenkla stilar]
+    K -->|Yes| O[Optimize JavaScript]
+    L -->|Yes| P[Compress Assets]
+    M -->|Yes| Q[Add Async/Defer]
+    N -->|Yes| R[Simplify Styles]
     
-    O --> S[Testa igen]
+    O --> S[Test Again]
     P --> S
     Q --> S
     R --> S
@@ -164,143 +167,145 @@ flowchart TD
     style F fill:#fff3e0
     style S fill:#e8f5e8
 ```
+
 ## Vad du ska leta efter när du profilerar
 
-Att köra profileraren är bara början – den riktiga färdigheten är att veta vad de där färgglada graferna faktiskt berättar för dig. Oroa dig inte, du kommer lära dig läsa dem. Erfarna utvecklare har lärt sig att upptäcka varningstecken innan de blir fullständiga problem.
+Att köra profileraren är bara början – den verkliga färdigheten ligger i att förstå vad de färgglada diagrammen faktiskt visar. Oroa dig inte, du lär dig snart att läsa dem. Erfarna utvecklare har lärt sig att upptäcka varningssignaler innan de blir fullskaliga problem.
 
-Låt oss prata om de vanliga misstänkta – prestandabovarna som brukar smyga sig in i webbprojekt. Precis som Marie Curie noggrant kontrollerade strålningsnivåer i sitt labb, måste vi hålla koll på vissa mönster som signalerar problem på gång. Att fånga dessa tidigt kommer spara dig (och dina användare) mycket frustration.
+Låt oss prata om de vanliga misstänkta – prestandabovarna som brukar smyga sig in i webbprojekt. Precis som Marie Curie noggrant behövde övervaka strålningsnivåerna i sitt laboratorium måste vi hålla utkik efter vissa mönster som tyder på att problem är på väg. Om du upptäcker dem tidigt besparar du (dig och dina användare) mycket frustration.
 
-**Tillgångsstorlekar**: Webbplatser har blivit "tyngre" genom åren, och mycket av den extra vikten kommer från bilder. Det är som om vi packat alltmer i våra digitala resväskor.
+**Resursstorlekar**: Webbplatser har blivit ”tyngre” genom åren, och en stor del av den extra vikten kommer från bilder. Det är som om vi har stoppat mer och mer i våra digitala resväskor.
 
-✅ Kolla in [Internet Archive](https://httparchive.org/reports/page-weight) för att se hur sidornas storlek vuxit över tid – det är ganska avslöjande.
+✅ Besök [Internet Archive](https://httparchive.org/reports/page-weight) för att se hur sidstorlekarna har vuxit över tid – det är ganska avslöjande.
 
-**Så här håller du tillgångarna optimerade:**
-- **Komprimera** bilderna! Moderna format som WebP kan drastiskt minska filstorlekar
-- **Servera** rätt bildstorlek för varje enhet – inga jättestora skrivbordsbilder till mobiler
-- **Minifiera** din CSS och JavaScript – varje byte räknas
-- **Använd** lazy loading så bilder bara laddas när användare faktiskt scrollar till dem
+**Så här optimerar du resurserna:**
+- **Komprimera** bilderna! Moderna format som WebP kan minska filstorleken rejält
+- **Leverera** rätt bildstorlek för varje enhet – du behöver inte skicka enorma datorbilder till telefoner
+- **Minifiera** CSS och JavaScript – varje byte räknas
+- **Använd** lazy loading så att bilder bara laddas ned när användarna faktiskt skrollar fram till dem
 
-**DOM-traverseringar**: Webbläsaren måste bygga sitt Dokumentobjektsmodell baserat på koden du skriver, så det är till fördel för sidans prestanda att hålla dina taggar minimala, använda och styla bara det som sidan behöver. I detta avseende kan överflödig CSS associerad med en sida optimeras; stilar som bara behövs för en sida behöver inte inkluderas i huvudstilmallen, till exempel.
+**DOM-genomgångar**: Webbläsaren måste bygga sin dokumentobjektmodell utifrån koden du skriver. För att sidans prestanda ska bli bra bör du därför hålla antalet taggar nere och bara använda och utforma det som sidan behöver. I det här sammanhanget kan överflödig CSS kopplad till en sida optimeras; formatmallar som bara behöver användas på en sida behöver till exempel inte ingå i huvudformatmallen.
 
-**Nyckelstrategier för DOM-optimering:**
-- **Minimerar** antalet HTML-element och nästlingsnivåer
-- **Tar bort** oanvända CSS-regler och konsoliderar stilmallar effektivt
-- **Organiserar** CSS för att bara ladda det som behövs för varje sida
-- **Strukturerar** HTML semantiskt för bättre webbläsartolkning
+**Viktiga strategier för DOM-optimering:**
+- **Minimera** antalet HTML-element och nästlingsnivåer
+- **Ta bort** oanvända CSS-regler och slå effektivt samman formatmallar
+- **Organisera** CSS så att bara det som behövs för varje sida laddas
+- **Strukturera** HTML semantiskt för bättre tolkning i webbläsaren
 
-**JavaScript**: Varje JavaScript-utvecklare bör vaka över 'render-blocking'-skript som måste laddas innan resten av DOM kan traverseras och renderas i webbläsaren. Överväg att använda `defer` med dina inline-skript (såsom i Terrarium-modulen).
+**JavaScript**: Alla JavaScript-utvecklare bör se upp för skript som blockerar rendering och måste laddas innan resten av DOM:en kan gås igenom och ritas upp i webbläsaren. Överväg att använda `defer` med dina infogade skript (som i Terrarium-modulen).
 
-**Moderna JavaScript-optimeringstekniker:**
-- **Använder** `defer`-attributet för att ladda skript efter DOM-tolkning
-- **Implementerar** kodsplittring för att ladda bara nödvändig JavaScript
-- **Tillämpa** lazy loading för icke-kritisk funktionalitet
-- **Minimerar** användning av tunga bibliotek och ramverk när det är möjligt
+**Moderna tekniker för JavaScript-optimering:**
+- **Använder** attributet `defer` för att ladda skript efter att DOM-tolkningen är klar
+- **Implementerar** koddelning för att bara ladda nödvändig JavaScript
+- **Använder** lazy loading för funktioner som inte är kritiska
+- **Minimerar** användningen av tunga bibliotek och ramverk när det är möjligt
 
-✅ Testa några sidor på en [Site Speed Test website](https://www.webpagetest.org/) för att lära dig mer om vanliga kontroller som görs för att bedöma webbplatsens prestanda.
+✅ Testa några webbplatser med [ett verktyg för hastighetstest av webbplatser](https://www.webpagetest.org/) för att lära dig mer om de vanliga kontrollerna som görs för att fastställa webbplatsens prestanda.
 
-### 🔄 **Pedagogisk Kontrollpunkt**
-**Prestandaförståelse**: Innan du bygger tilläggsfunktioner, säkerställ att du kan:
+### 🔄 **Pedagogisk avstämning**
+**Förståelse för prestanda**: Innan du bygger funktioner i tillägget bör du kunna:
 - ✅ Förklara den kritiska renderingsvägen från HTML till pixlar
 - ✅ Identifiera vanliga prestandaflaskhalsar i webbapplikationer
-- ✅ Använda webbläsarens utvecklarverktyg för att profilera sidprestanda
-- ✅ Förstå hur tillgångsstorlek och DOM-komplexitet påverkar hastighet
+- ✅ Använda webbläsarens utvecklarverktyg för att profilera sidans prestanda
+- ✅ Förstå hur resursstorlek och DOM-komplexitet påverkar hastigheten
 
-**Snabb Självtest**: Vad händer när du har render-blocking JavaScript?
-*Svar: Webbläsaren måste ladda ner och exekvera skriptet innan den kan fortsätta tolka HTML och rendera sidan*
+**Snabbt självtest**: Vad händer när du har JavaScript som blockerar rendering?
+*Svar: Webbläsaren måste ladda ned och köra skriptet innan den kan fortsätta tolka HTML och rendera sidan*
 
-**Verklig prestandapåverkan**:
-- **100 ms fördröjning**: Användare märker avmattningen
-- **1 sekunds fördröjning**: Användarna börjar tappa fokus
-- **3+ sekunder**: 40% av användarna lämnar sidan
-- **Mobila nätverk**: Prestanda betyder ännu mer
+**Prestandans påverkan i verkligheten**:
+- **100 ms fördröjning**: Användarna märker att det går långsammare
+- **1 sekunds fördröjning**: Användarna börjar tappa koncentrationen
+- **3+ sekunder**: 40 % av användarna lämnar sidan
+- **Mobilnätverk**: Prestandan är ännu viktigare
 
-Nu när du har en idé om hur webbläsaren renderar tillgångarna du skickar, låt oss titta på de sista sakerna du behöver göra för att slutföra ditt tillägg:
+Nu när du har en uppfattning om hur webbläsaren renderar resurserna du skickar till den ska vi titta på de sista sakerna du behöver göra för att slutföra tillägget:
 
-### Skapa en funktion för att räkna ut färg
+### Skapa en funktion för att beräkna färg
 
-Nu skapar vi en funktion som omvandlar numeriska data till meningsfulla färger. Tänk på det som ett trafikljussystem – grönt för ren energi, rött för hög koldioxidintensitet.
+Nu skapar vi en funktion som omvandlar numeriska data till meningsfulla färger. Tänk på den som ett trafikljus – grönt för ren energi och rött för hög koldioxidintensitet.
 
-Denna funktion tar CO2-data från vårt API och avgör vilken färg som bäst representerar miljöpåverkan. Det påminner om hur forskare använder färgkodning i värmekartor för att visualisera komplexa datamönster – från havstemperaturer till stjärnbildning. Lägg till detta i `/src/index.js`, precis efter de `const`-variabler vi tidigare satte upp:
+Den här funktionen hämtar CO2-data från vårt API och avgör vilken färg som bäst representerar miljöpåverkan. Det liknar hur forskare använder färgkodning i värmekartor för att visualisera komplexa datamönster – från havstemperaturer till stjärnbildning. Lägg till den här i `/src/index.js`, direkt efter de `const` variabler som vi skapade tidigare:
 
 ```mermaid
 flowchart LR
-    A[CO2 Värde] --> B[Hitta Närmaste Skalpunkt]
-    B --> C[Få Skala Index]
-    C --> D[Kartlägg till Färg]
-    D --> E[Skicka till Bakgrund]
+    A[CO2 Value] --> B[Find Closest Scale Point]
+    B --> C[Get Scale Index]
+    C --> D[Map to Color]
+    D --> E[Send to Background]
     
-    subgraph "Färgskala"
-        F["0-150: Grön (Ren)"]
-        G["150-600: Gul (Måttlig)"]
-        H["600-750: Orange (Hög)"]
-        I["750+: Brun (Mycket Hög)"]
+    subgraph "Color Scale"
+        F["0-150: Green (Clean)"]
+        G["150-600: Yellow (Moderate)"]
+        H["600-750: Orange (High)"]
+        I["750+: Brown (Very High)"]
     end
     
-    subgraph "Meddelandepassning"
-        J[Innehållsskript]
+    subgraph "Message Passing"
+        J[Content Script]
         K[chrome.runtime.sendMessage]
-        L[Bakgrundsskript]
-        M[Ikonuppdatering]
+        L[Background Script]
+        M[Icon Update]
     end
     
     style A fill:#e1f5fe
     style D fill:#e8f5e8
     style E fill:#fff3e0
 ```
+
 ```javascript
 function calculateColor(value) {
-	// Definiera CO2-intensitetsskala (gram per kWh)
+	// Define CO2 intensity scale (grams per kWh)
 	const co2Scale = [0, 150, 600, 750, 800];
-	// Motsvarande färger från grönt (rent) till mörkbrunt (högt kolinnehåll)
+	// Corresponding colors from green (clean) to dark brown (high carbon)
 	const colors = ['#2AA364', '#F5EB4D', '#9E4229', '#381D02', '#381D02'];
 
-	// Hitta det närmaste skalvärdet till vår input
+	// Find the closest scale value to our input
 	const closestNum = co2Scale.sort((a, b) => {
 		return Math.abs(a - value) - Math.abs(b - value);
 	})[0];
 	
 	console.log(`${value} is closest to ${closestNum}`);
 	
-	// Hitta index för färgkartläggning
+	// Find the index for color mapping
 	const num = (element) => element > closestNum;
 	const scaleIndex = co2Scale.findIndex(num);
 
 	const closestColor = colors[scaleIndex];
 	console.log(scaleIndex, closestColor);
 
-	// Skicka färguppdateringsmeddelande till bakgrundsskriptet
+	// Send color update message to background script
 	chrome.runtime.sendMessage({ action: 'updateIcon', value: { color: closestColor } });
 }
 ```
 
-**Låt oss bryta ner denna smarta lilla funktion:**
-- **Sätter upp** två arrayer – en för CO2-nivåer, en annan för färger (grönt = rent, brunt = smutsigt!)
-- **Hittar** närmaste match till vårt verkliga CO2-värde med hjälp av smart arraysortering
-- **Tar** färgen med samma index via findIndex()-metoden
-- **Skickar** ett meddelande till Chromes bakgrundsskript med vår valda färg
-- **Använder** mallliteraler (de där backticks) för renare strängformatering
+**Så här fungerar den här smarta lilla funktionen:**
+- **Skapar** två arrayer – en för CO2-nivåer och en annan för färger (grönt = rent, brunt = smutsigt!)
+- **Hittar** den närmaste matchningen till det faktiska CO2-värdet med hjälp av smart sortering av arrayer
+- **Hämtar** den matchande färgen med metoden findIndex() -
+- **Skickar** ett meddelande till Chromes bakgrundsskript med den valda färgen
+- **Använder** mallsträngar (de där omvända apostroferna) för tydligare strängformatering
 - **Håller** allt organiserat med const-deklarationer
 
-`chrome.runtime` [API](https://developer.chrome.com/extensions/runtime) är som nervsystemet i ditt tillägg – det hanterar all bakom kulisserna-kommunikation och uppgifter:
+API:et `chrome.runtime` [API](https://developer.chrome.com/extensions/runtime) är som nervsystemet i tillägget – det hanterar all kommunikation och alla uppgifter bakom kulisserna:
 
-> "Använd chrome.runtime API för att hämta bakgrundssidan, få detaljer om manifestet, och lyssna på och svara på händelser i appens eller tilläggets livscykel. Du kan också använda detta API för att konvertera relativa URL-vägar till fullständigt kvalificerade URL:er."
+> ”Använd chrome.runtime-API:et för att hämta bakgrundssidan, returnera information om manifestet samt lyssna efter och svara på händelser i appens eller tilläggets livscykel. Du kan också använda API:et för att konvertera relativa URL-sökvägar till fullständiga URL:er.”
 
-**Varför Chrome Runtime API är så praktiskt:**
-- **Låter** olika delar av tillägget prata med varandra
-- **Hanterar** bakgrundsarbete utan att frysa användargränssnittet
-- **Sköter** tilläggets livscykelhändelser
-- **Gör** meddelandeutbyte mellan skript supersmidigt
+**Varför Chrome Runtime API är så användbart:**
+- **Låter** olika delar av tillägget kommunicera med varandra
+- **Hanterar** bakgrundsarbete utan att låsa användargränssnittet
+- **Hanterar** tilläggets livscykelhändelser
+- **Gör** meddelandeöverföring mellan skript busenkelt
 
-✅ Om du utvecklar detta webbläsartillägg för Edge, kan det överraska dig att du använder ett chrome-API. Nyare Edge-versioner körs på Chromium-motorn, så du kan utnyttja dessa verktyg.
+✅ Om du utvecklar det här webbläsartillägget för Edge kanske det förvånar dig att du använder ett Chrome-API. De nyare versionerna av Edge körs på webbläsarmotorn Chromium, så du kan använda de här verktygen.
 
 ```mermaid
 architecture-beta
-    group browser(logos:chrome)[Webbläsare]
+    group browser(logos:chrome)[Browser]
     
     service popup(logos:html5)[Popup UI] in browser
-    service content(logos:javascript)[Innehållsskript] in browser
-    service background(database)[Bakgrundsskript] in browser
-    service api(logos:api)[Extern API] in browser
+    service content(logos:javascript)[Content Script] in browser
+    service background(database)[Background Script] in browser
+    service api(logos:api)[External API] in browser
     
     popup:R -- L:content
     content:R -- L:background
@@ -311,13 +316,14 @@ architecture-beta
     popup:R -- L:junctionCenter
     junctionCenter:R -- L:background
 ```
-> **Proffs-tips**: Vill du profilera ett webbläsartillägg, starta utvecklarverktygen från tillägget självt, eftersom det är en egen separat webbläsarinstans. Detta ger dig tillgång till tilläggsspecifika prestandamått.
 
-### Sätt en standardikonfärg
+> **Proffstips**: Om du vill profilera ett webbläsartillägg startar du utvecklarverktygen från själva tillägget, eftersom det körs som en separat webbläsarinstans. Då får du tillgång till prestandamått som är specifika för tillägget.
 
-Innan vi börjar hämta riktiga data, låt oss ge vårt tillägg en startpunkt. Ingen gillar att stirra på en tom eller trasig ikon. Vi börjar med en grön färg så användarna vet att tillägget fungerar från det ögonblick det installeras.
+### Ange en standardfärg för ikonen
 
-I din `init()`-funktion, ställ in den gröna standardikonen:
+Innan vi börjar hämta verkliga data ger vi tillägget en startpunkt. Ingen vill stirra på en tom eller trasig ikon. Vi börjar med en grön färg så att användarna ser att tillägget fungerar så fort de installerar det.
+
+I din `init()` funktion ställer vi in den gröna standardikonen:
 
 ```javascript
 chrome.runtime.sendMessage({
@@ -328,261 +334,261 @@ chrome.runtime.sendMessage({
 });
 ```
 
-**Vad denna initialisering åstadkommer:**
-- **Sätter** en neutral grön färg som standardläge
-- **Ger** omedelbar visuell återkoppling när tillägget laddas
+**Det här åstadkommer initieringen:**
+- **Anger** en neutral grön färg som standardläge
+- **Ger** omedelbar visuell återkoppling när tillägget läses in
 - **Etablerar** kommunikationsmönstret med bakgrundsskriptet
-- **Säkerställer** att användare ser ett fungerande tillägg innan data laddas
+- **Säkerställer** att användarna ser ett fungerande tillägg innan data har lästs in
+### Anropa funktionen och kör anropet
 
-### Anropa funktionen, kör anropet
+Nu kopplar vi ihop allt så att ikonen automatiskt uppdateras med rätt färg när nya CO2-data kommer in. Det är som att ansluta den sista kretsen i en elektronisk enhet – plötsligt fungerar alla enskilda delar som ett enda system.
 
-Nu kopplar vi ihop allt så att när färsk CO2-data kommer in, uppdateras din ikon automatiskt med rätt färg. Det är som att koppla den sista kretsen i en elektronisk enhet – plötsligt fungerar alla komponenter som ett system.
-
-Lägg till denna rad precis efter att du fått CO2-datan från API:et:
+I `displayCarbonUsage()`, ersätt `// TODO: calculateColor(carbonIntensity)` kommentaren med den här raden, direkt efter att du har läst CO2-data från API:et:
 
 ```javascript
-// Efter att ha hämtat CO2-data från API:et
-// låt CO2 = data.data[0].intensity.actual;
-calculateColor(CO2);
+// carbonIntensity comes from reading.intensity.forecast
+calculateColor(carbonIntensity);
 ```
 
-**Denna integration uppnår:**
-- **Kopplar** API-datans flöde med det visuella indikatorsystemet
-- **Trigger** ikonuppdateringar automatiskt när nya data anländer
-- **Säkerställer** realtidsvisuell återkoppling baserat på aktuell koldioxidintensitet
-- **Behåller** separationen av ansvar mellan datahämtning och visningslogik
+**Den här integreringen åstadkommer följande:**
+- **Kopplar** API:ets dataflöde till systemet med visuella indikatorer
+- **Utlöser** automatiska ikonuppdateringar när nya data kommer in
+- **Säkerställer** visuell återkoppling i realtid utifrån den aktuella koldioxidintensiteten
+- **Upprätthåller** åtskillnaden mellan datahämtning och visningslogik
 
-Och slutligen, i `/dist/background.js`, lägg till lyssnaren för dessa bakgrundsåtgärdssamtal:
+Till sist, i `/dist/background.js`, lägger du till lyssnaren för de här bakgrundsåtgärdsanropen:
 
 ```javascript
-// Lyssna efter meddelanden från innehållsskriptet
+// Listen for messages from the content script
 chrome.runtime.onMessage.addListener(function (msg, sender, sendResponse) {
 	if (msg.action === 'updateIcon') {
 		chrome.action.setIcon({ imageData: drawIcon(msg.value) });
 	}
 });
 
-// Rita en dynamisk ikon med Canvas API
-// Lånat från energy lollipop-tillägget - trevlig funktion!
+// Draw dynamic icon using Canvas API
+// Borrowed from energy lollipop extension - nice feature!
 function drawIcon(value) {
-	// Skapa en offscreen-canvas för bättre prestanda
+	// Create an offscreen canvas for better performance
 	const canvas = new OffscreenCanvas(200, 200);
 	const context = canvas.getContext('2d');
 
-	// Rita en färgad cirkel som representerar kolintensitet
+	// Draw a colored circle representing carbon intensity
 	context.beginPath();
 	context.fillStyle = value.color;
 	context.arc(100, 100, 50, 0, 2 * Math.PI);
 	context.fill();
 
-	// Returnera bilddata för webbläsarikonen
+	// Return the image data for the browser icon
 	return context.getImageData(50, 50, 100, 100);
 }
 ```
 
-**Detta bakgrundsskript gör:**
-- **Lyssnar** efter meddelanden från ditt huvudsakliga skript (som en receptionist som tar emot samtal)
-- **Bearbetar** de där 'updateIcon'-begärandena för att ändra din verktygsradsikon
-- **Skapar** nya ikoner på språng med Canvas API
-- **Ritar** en enkel färgad cirkel som visar aktuell koldioxidintensitet
-- **Uppdaterar** din webbläsarverktygsrad med den färska ikonen
-- **Använder** OffscreenCanvas för smidig prestanda (ingen UI-blockering)
+**Det här gör bakgrundsskriptet:**
+- **Lyssnar** efter meddelanden från huvudskriptet (ungefär som en receptionist som tar emot samtal)
+- **Behandlar** begäranden om ”updateIcon” för att ändra verktygsfältsikonen
+- **Skapar** nya ikoner i farten med Canvas API
+- **Ritar** en enkel färgad cirkel som visar den aktuella koldioxidintensiteten
+- **Uppdaterar** webbläsarens verktygsfält med den nya ikonen
+- **Använder** OffscreenCanvas för smidig prestanda (utan att blockera gränssnittet)
 
-✅ Du kommer lära dig mer om Canvas API i [Space Game-lektionerna](../../6-space-game/2-drawing-to-canvas/README.md).
+✅ Du får lära dig mer om Canvas API i lektionerna om [rymdspelet](../../6-space-game/2-drawing-to-canvas/README.md).
 
 ```mermaid
 sequenceDiagram
-    participant CS as Innehållsskript
-    participant BG as Bakgrundsskript
+    participant CS as Content Script
+    participant BG as Background Script
     participant Canvas as OffscreenCanvas
-    participant Browser as Webbläsarikon
+    participant Browser as Browser Icon
     
     CS->>BG: sendMessage({action: 'updateIcon', color})
     BG->>Canvas: new OffscreenCanvas(200, 200)
     Canvas->>Canvas: getContext('2d')
     Canvas->>Canvas: beginPath() + fillStyle + arc()
     Canvas->>Canvas: fill() + getImageData()
-    Canvas->>BG: Returnera bilddata
+    Canvas->>BG: Return image data
     BG->>Browser: chrome.action.setIcon(imageData)
-    Browser->>Browser: Uppdatera verktygsfältsikon
+    Browser->>Browser: Update toolbar icon
 ```
-### 🔄 **Pedagogisk Kontrollpunkt**
-**Fullständig Tilläggsförståelse**: Verifiera din kunskap om hela systemet:
-- ✅ Hur fungerar meddelandeutbyte mellan olika tilläggsskript?
-- ✅ Varför använder vi OffscreenCanvas istället för vanlig Canvas för prestanda?
-- ✅ Vilken roll spelar Chrome Runtime API i extension-arkitekturen?
-- ✅ Hur kartlägger färgberekningsalgoritmen data till visuell återkoppling?
 
-**Prestandahänsyn**: Din extension visar nu:
-- **Effektiv meddelandehantering**: Ren kommunikation mellan skriptkontexter
-- **Optimerad rendering**: OffscreenCanvas förhindrar UI-blockering
-- **Uppdateringar i realtid**: Dynamiska ikonändringar baserade på levande data
-- **Minneshantering**: Korrekt städning och resursbokning
+### 🔄 **Pedagogisk avstämning**
+**Förståelse för hela tillägget**: Kontrollera att du behärskar hela systemet:
+- ✅ Hur fungerar meddelandeöverföring mellan olika tilläggsskript?
+- ✅ Varför använder vi OffscreenCanvas i stället för vanlig Canvas för bättre prestanda?
+- ✅ Vilken roll spelar Chrome Runtime API i tilläggsarkitekturen?
+- ✅ Hur omvandlar färgberäkningsalgoritmen data till visuell återkoppling?
 
-**Dags att testa din extension:**
+**Prestandaöverväganden**: Ditt tillägg demonstrerar nu:
+- **Effektiv meddelandehantering**: Tydlig kommunikation mellan skriptkontexter
+- **Optimerad rendering**: OffscreenCanvas förhindrar att användargränssnittet blockeras
+- **Uppdateringar i realtid**: Dynamiska ikonändringar baserade på data i realtid
+- **Minneshantering**: Korrekt rensning och resurshantering
+
+**Dags att testa ditt tillägg:**
 - **Bygg** allt med `npm run build`
-- **Ladda om** din extension i webbläsaren (glöm inte detta steg)
-- **Öppna** din extension och se ikonen ändra färger
-- **Kontrollera** hur den svarar på verkliga CO2-data från hela världen
+- **Ladda om** ditt tillägg i webbläsaren (glöm inte det här steget)
+- **Öppna** ditt tillägg och se hur ikonen byter färg
+- **Kontrollera** hur det reagerar på faktiska koldioxiddata genom att ändra region till andra postnummerområden, till exempel `RG41` eller `TF8`
 
-Nu vet du på ett ögonblick om det är en bra tid att köra tvätten eller om du ska vänta på renare energi. Du har precis byggt något verkligt användbart och lärt dig om webbläsarprestanda på vägen.
+Nu ser du på ett ögonblick om det är ett bra tillfälle att tvätta eller om du bör vänta på renare energi. Du har just byggt något som verkligen är användbart och samtidigt lärt dig om webbläsarprestanda.
 
-## GitHub Copilot Agent Challenge 🚀
+## GitHub Copilot Agent-utmaning 🚀
 
 Använd Agent-läget för att slutföra följande utmaning:
 
-**Beskrivning:** Förbättra webbläsartilläggets prestandaövervakningsmöjligheter genom att lägga till en funktion som spårar och visar laddningstider för olika komponenter i tillägget.
+**Beskrivning:** Förbättra webbläsartilläggets funktioner för prestandaövervakning genom att lägga till en funktion som mäter och visar laddningstider för olika komponenter i tillägget.
 
-**Uppmaning:** Skapa ett system för prestandaövervakning för webbläsartillägget som mäter och loggar tiden det tar att hämta CO2-data från API:et, beräkna färger och uppdatera ikonen. Lägg till en funktion som heter `performanceTracker` som använder Performance API för att mäta dessa operationer och visar resultaten i webbläsarkonsolen med tidsstämplar och varaktighetsmått.
+**Prompt:** Skapa ett system för prestandaövervakning av webbläsartillägget som mäter och loggar tiden det tar att hämta CO2-data från API:et, beräkna färger och uppdatera ikonen. Lägg till en funktion som heter `performanceTracker` som använder Performance API för att mäta dessa åtgärder och visar resultaten i webbläsarkonsolen med tidsstämplar och varaktighetsmått.
 
-Läs mer om [agent mode](https://code.visualstudio.com/blogs/2025/02/24/introducing-copilot-agent-mode) här.
+Läs mer om [agentläget](https://code.visualstudio.com/blogs/2025/02/24/introducing-copilot-agent-mode) här.
 
 ## 🚀 Utmaning
 
-Här är ett intressant detektivuppdrag: välj några open source-webbplatser som funnits i många år (tänk Wikipedia, GitHub eller Stack Overflow) och gräv i deras commit-historik. Kan du hitta var de gjorde prestandaförbättringar? Vilka problem dök upp om och om igen?
+Här är ett intressant detektivuppdrag: välj ut några webbplatser med öppen källkod som har funnits i flera år (tänk Wikipedia, GitHub eller Stack Overflow) och granska deras commit-historik. Kan du se när de förbättrade prestandan? Vilka problem återkom gång på gång?
 
-**Din undersökningsmetod:**
-- **Sök** i commit-meddelanden efter ord som "optimize", "performance" eller "faster"
-- **Titta** efter mönster – rättar de ständigt samma typer av problem?
+**Så här kan du gå till väga:**
+- **Sök** i commit-meddelanden efter ord som "optimera", "prestanda" eller "snabbare"
+- **Leta** efter mönster – åtgärdar de hela tiden samma typer av problem?
 - **Identifiera** de vanligaste orsakerna till att webbplatser blir långsamma
-- **Dela** vad du upptäcker – andra utvecklare lär sig av verkliga exempel
+- **Dela** med dig av det du upptäcker – andra utvecklare lär sig av verkliga exempel
 
-## Post-Lecture Quiz
+## Kunskapskontroll efter lektionen
 
-[Post-lecture quiz](https://ff-quizzes.netlify.app/web/quiz/28)
+[Kunskapskontroll efter lektionen](https://ff-quizzes.netlify.app/web/quiz/28)
 
-## Återblick & Självstudier
+## Repetition och självstudier
 
-Överväg att prenumerera på ett [prestandanyhetsbrev](https://perf.email/)
+Överväg att prenumerera på ett [nyhetsbrev om prestanda](https://perf.email/)
 
-Undersök några av de sätt webbläsare mäter webbprestanda genom att titta i prestandaflikarna i deras utvecklarverktyg. Ser du några stora skillnader?
+Undersök några av sätten som webbläsare mäter webbprestanda på genom att titta på flikarna för prestanda i deras utvecklarverktyg. Hittar du några stora skillnader?
 
-### ⚡ **Vad du kan göra på 5 minuter**
-- [ ] Öppna webbläsarens Task Manager (Shift+Esc i Chrome) för att se extensionens resursanvändning
-- [ ] Använd DevTools fliken Performance för att spela in och analysera webbsidans prestanda
-- [ ] Kolla webbläsarens Extensions-sida för att se vilka tillägg som påverkar uppstartstiden
-- [ ] Testa att tillfälligt inaktivera tillägg för att se prestandaskillnader
+### ⚡ **Det här kan du göra på de kommande 5 minuterna**
+- [ ] Öppna webbläsarens aktivitetshanterare (Skift+Esc i Chrome) för att se tilläggets resursanvändning
+- [ ] Använd fliken Performance i DevTools för att spela in och analysera webbsidors prestanda
+- [ ] Se på webbläsarens sida för tillägg vilka tillägg som påverkar starttiden
+- [ ] Prova att tillfälligt inaktivera tillägg för att se skillnader i prestanda
 
-### 🎯 **Vad du kan åstadkomma under denna timme**
-- [ ] Gör post-lesson-quizen och förstå prestandakoncept
-- [ ] Implementera ett bakgrundsskript för din webbläsarextension
+### 🎯 **Det här kan du hinna med under den här timmen**
+- [ ] Gör kunskapskontrollen efter lektionen och förstå prestandabegreppen
+- [ ] Implementera ett bakgrundsskript för webbläsartillägget
 - [ ] Lär dig använda browser.alarms för effektiva bakgrundsuppgifter
-- [ ] Öva på meddelandehantering mellan innehållsskript och bakgrundsskript
-- [ ] Mät och optimera din extensions resursanvändning
+- [ ] Öva på meddelandeöverföring mellan innehållsskript och bakgrundsskript
+- [ ] Mät och optimera tilläggets resursanvändning
 
-### 📅 **Din veckolånga prestandaresa**
-- [ ] Skapa en högpresterande webbläsarextension med bakgrundsfunktionalitet
-- [ ] Bemästra service workers och modern extensionsarkitektur
-- [ ] Implementera effektiv datasynkronisering och cache-strategier
-- [ ] Lär dig avancerade felsökningstekniker för extension-prestanda
-- [ ] Optimera din extension både för funktionalitet och resurseffektivitet
-- [ ] Skapa omfattande tester för extension-prestandascenarier
+### 📅 **Din prestandaresa under en vecka**
+- [ ] Skapa ett högpresterande webbläsartillägg med bakgrundsfunktioner
+- [ ] Bemästra service workers och modern tilläggsarkitektur
+- [ ] Implementera effektiva strategier för datasynkronisering och cachning
+- [ ] Lär dig avancerade felsökningstekniker för tilläggsprestanda
+- [ ] Optimera tillägget för både funktionalitet och effektiv resursanvändning
+- [ ] Skapa omfattande tester för scenarier som rör tilläggsprestanda
 
-### 🌟 **Din månadsvisa optimeringsmästerskap**
-- [ ] Bygg enterprise-grade webbläsarextensioner med optimal prestanda
-- [ ] Lär dig om Web Workers, Service Workers och modern webbprestanda
-- [ ] Bidra till open source-projekt med fokus på prestandaoptimering
-- [ ] Bemästra webbläsarens interna funktioner och avancerade felsökningsmetoder
-- [ ] Skapa verktyg för prestandaövervakning och guider för bästa praxis
-- [ ] Bli en prestandaexpert som hjälper till att optimera webbtillämpningar
+### 🌟 **Din månadslånga resa mot optimering**
+- [ ] Bygg webbläsartillägg för företag med optimal prestanda
+- [ ] Lär dig mer om Web Workers, Service Workers och modern webbprestanda
+- [ ] Bidra till projekt med öppen källkod som fokuserar på prestandaoptimering
+- [ ] Bemästra webbläsarens interna funktioner och avancerade felsökningstekniker
+- [ ] Skapa verktyg för prestandaövervakning och guider med bästa praxis
+- [ ] Bli en prestandaexpert som hjälper till att optimera webbapplikationer
 
-## 🎯 Din masterplan för webbläsarextension
+## 🎯 Din tidslinje för att bemästra webbläsartillägg
 
 ```mermaid
 timeline
-    title Komplett Utvecklingsförlopp för Tillägg
+    title Complete Extension Development Progression
     
-    section Prestandagrunder (20 minuter)
-        Webbläsarprofilering: DevTools-mästerskap
-                         : Tidslinjeanalys
-                         : Flaskhalsidentifiering
-                         : Kritisk renderingsbana
+    section Performance Fundamentals (20 minutes)
+        Browser Profiling: DevTools mastery
+                         : Timeline analysis
+                         : Bottleneck identification
+                         : Critical rendering path
         
-    section Bakgrundsuppgifter (25 minuter)
-        Tilläggsarkitektur: Meddelandeöverföring
-                              : Bakgrundsskript
-                              : Användning av Runtime API
-                              : Kommunikation mellan kontexter
+    section Background Tasks (25 minutes)
+        Extension Architecture: Message passing
+                              : Background scripts
+                              : Runtime API usage
+                              : Cross-context communication
         
-    section Visuell feedback (30 minuter)
-        Dynamiskt UI: Färgberäkningsalgoritmer
-                  : Canvas API-integration
-                  : Ikongenerering
-                  : Uppdateringar i realtid
+    section Visual Feedback (30 minutes)
+        Dynamic UI: Color calculation algorithms
+                  : Canvas API integration
+                  : Icon generation
+                  : Real-time updates
         
-    section Prestandaoptimering (35 minuter)
-        Effektiv kod: Asynkrona operationer
-                      : Minneshantering
-                      : Resurssanering
-                      : Prestandaövervakning
+    section Performance Optimization (35 minutes)
+        Efficient Code: Async operations
+                      : Memory management
+                      : Resource cleanup
+                      : Performance monitoring
         
-    section Produktionsklart (45 minuter)
-        Polering & Testning: Kompatibilitet mellan webbläsare
-                        : Felhantering
-                        : Användarupplevelse
-                        : Prestandavalidering
+    section Production Ready (45 minutes)
+        Polish & Testing: Cross-browser compatibility
+                        : Error handling
+                        : User experience
+                        : Performance validation
         
-    section Avancerade funktioner (1 vecka)
-        Tilläggsekosystem: Chrome Web Store
-                           : Användarfeedback
-                           : Integrering av analysverktyg
-                           : Uppdateringshantering
+    section Advanced Features (1 week)
+        Extension Ecosystem: Chrome Web Store
+                           : User feedback
+                           : Analytics integration
+                           : Update management
         
-    section Professionell utveckling (2 veckor)
-        Företagstillägg: Teamsamarbete
-                             : Kodgranskning
-                             : CI/CD-pipelines
-                             : Säkerhetsgranskningar
+    section Professional Development (2 weeks)
+        Enterprise Extensions: Team collaboration
+                             : Code reviews
+                             : CI/CD pipelines
+                             : Security audits
         
-    section Expertmästerskap (1 månad)
-        Plattformsexpertis: Avancerade Chrome API:er
-                          : Prestandaoptimering
-                          : Arkitekturprinciper
-                          : Bidrag till öppen källkod
+    section Expert Mastery (1 month)
+        Platform Expertise: Advanced Chrome APIs
+                          : Performance optimization
+                          : Architecture patterns
+                          : Open source contribution
 ```
-### 🛠️ Din kompletta toolkit för extensionutveckling
 
-Efter att ha slutfört denna trilogi behärskar du nu:
-- **Webbläsararkitektur**: Djup förståelse för hur extensions integreras med webbläsarsystem
-- **Prestandaprofilering**: Förmåga att identifiera och åtgärda flaskhalsar med utvecklarverktyg
+### 🛠️ Din kompletta verktygslåda för utveckling av tillägg
+
+När du har slutfört den här trilogin behärskar du nu:
+- **Webbläsararkitektur**: Djup förståelse för hur tillägg integreras med webbläsarsystem
+- **Prestandaprofilering**: Förmåga att identifiera och åtgärda flaskhalsar med hjälp av utvecklarverktyg
 - **Asynkron programmering**: Moderna JavaScript-mönster för responsiva, icke-blockerande operationer
-- **API-integration**: Extern datahämtning med autentisering och felhantering
-- **Visuell design**: Dynamiska UI-uppdateringar och grafikgenerering baserad på Canvas
-- **Meddelandeflöde**: Kommunikation mellan skript i extensionsarkitekturer
-- **Användarupplevelse**: Laddningstillstånd, felhantering och intuitiva interaktioner
-- **Produktionstekniker**: Testning, felsökning och optimering för verklig användning
+- **API-integrering**: Hämtning av externa data och felhantering
+- **Visuell design**: Dynamiska uppdateringar av användargränssnittet och grafikgenerering med Canvas
+- **Meddelandeöverföring**: Kommunikation mellan skript i tilläggsarkitekturer
+- **Användarupplevelse**: Laddningstillstånd, felhantering och intuitiv interaktion
+- **Produktionsfärdigheter**: Testning, felsökning och optimering inför driftsättning i verkliga miljöer
 
-**Användningsområden i verkliga projekt**: Ditt extensionsutvecklingskunnande gäller direkt för:
-- **Progressiva webbappar**: Liknande arkitektur och prestandamönster
-- **Electron-skrivbordsappar**: Plattformoberoende appar med webtekniker
-- **Mobila hybridappar**: Cordova/PhoneGap-utveckling med web APIs
-- **Enterprise webbapplikationer**: Komplexa dashboards och produktivitetsverktyg
+**Tillämpningar i verkligheten**: Dina färdigheter inom tilläggsutveckling är direkt tillämpliga på:
+- **Progressiva webbappar**: Liknande arkitektur- och prestandamönster
+- **Electron-skrivbordsappar**: Plattformsoberoende appar som använder webbteknik
+- **Mobila hybridappar**: Cordova/PhoneGap-utveckling med webb-API:er
+- **Webbapplikationer för företag**: Komplexa instrumentpaneler och produktivitetsverktyg
 - **Chrome DevTools-tillägg**: Avancerade utvecklarverktyg och felsökning
-- **Web API-integration**: Alla applikationer som kommunicerar med externa tjänster
+- **Integrering av webb-API:er**: Alla program som kommunicerar med externa tjänster
 
 **Professionell påverkan**: Nu kan du:
-- **Bygga** produktionsfärdiga webbläsarextensioner från idé till lansering
-- **Optimera** webbapplikationers prestanda med branschstandard verktyg
-- **Konstruera** skalbara system med korrekt ansvarsfördelning
+- **Bygga** produktionsklara webbläsartillägg från idé till driftsättning
+- **Optimera** webbapplikationers prestanda med branschstandardens profileringsverktyg
+- **Utforma** skalbara system med tydlig separation av ansvarsområden
 - **Felsöka** komplexa asynkrona operationer och kommunikation mellan kontexter
-- **Bidra** till open source extension-projekt och webbläsarstandarder
+- **Bidra** till tilläggsprojekt med öppen källkod och webbläsarstandarder
 
-**Nya karriärmöjligheter**:
+**Möjligheter på nästa nivå**:
 - **Chrome Web Store-utvecklare**: Publicera tillägg för miljontals användare
 - **Webbprestandaingenjör**: Specialisera dig på optimering och användarupplevelse
-- **Webbläsarplattformutvecklare**: Bidra till webbläsarmotorns utveckling
-- **Utvecklingsramverksbyggare**: Skapa verktyg som hjälper andra utvecklare
-- **Utvecklarkommunikation**: Dela kunskap genom undervisning och content creation
+- **Webbläsarplattformutvecklare**: Bidra till utvecklingen av webbläsarmotorer
+- **Skapare av tilläggsramverk**: Bygg verktyg som hjälper andra utvecklare
+- **Utvecklarrelationer**: Dela kunskap genom undervisning och innehållsskapande
 
-🌟 **Uppnåelse låst upp**: Du har byggt en komplett, fungerande webbläsarextension som visar professionella utvecklingsrutiner och moderna webbstandarder!
+🌟 **Prestation upplåst**: Du har byggt ett komplett och fungerande webbläsartillägg som visar prov på professionella utvecklingsmetoder och moderna webbstandarder!
 
 ## Uppgift
 
-[Analysera en webbplats för prestanda](assignment.md)
+[Analysera en webbplats prestanda](assignment.md)
 
 ---
 
 <!-- CO-OP TRANSLATOR DISCLAIMER START -->
 **Ansvarsfriskrivning**:
-Detta dokument har översatts med hjälp av AI-översättningstjänsten [Co-op Translator](https://github.com/Azure/co-op-translator). Även om vi strävar efter noggrannhet, vänligen var medveten om att automatiska översättningar kan innehålla fel eller felaktigheter. Det ursprungliga dokumentet på dess modersmål bör betraktas som den auktoritativa källan. För kritisk information rekommenderas professionell human översättning. Vi ansvarar inte för några missförstånd eller feltolkningar som uppstår vid användning av denna översättning.
+Detta dokument har översatts med hjälp av AI-översättningstjänsten [Co-op Translator](https://github.com/Azure/co-op-translator). Även om vi strävar efter noggrannhet, var vänlig notera att automatiska översättningar kan innehålla fel eller brister. Det ursprungliga dokumentet på dess modersmål bör betraktas som den auktoritativa källan. För kritisk information rekommenderas professionell mänsklig översättning. Vi ansvarar inte för några missförstånd eller feltolkningar som uppstår till följd av användningen av denna översättning.
 <!-- CO-OP TRANSLATOR DISCLAIMER END -->

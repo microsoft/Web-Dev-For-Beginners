@@ -1,94 +1,96 @@
-# Construye un Juego Espacial Parte 2: Dibuja Héroe y Monstruos en el Canvas
+# Crear un juego espacial, parte 2: dibujar al héroe y a los monstruos en el lienzo
 
 ```mermaid
 journey
-    title Tu Trayectoria con Gráficos Canvas
-    section Fundamentos
-      Entender API de Canvas: 3: Student
-      Aprender sistema de coordenadas: 4: Student
-      Dibujar formas básicas: 4: Student
-    section Manejo de Imágenes
-      Cargar recursos del juego: 4: Student
-      Manejar carga asíncrona: 5: Student
-      Posicionar sprites: 5: Student
-    section Renderizado del Juego
-      Crear pantalla de juego: 5: Student
-      Construir formaciones: 5: Student
-      Optimizar rendimiento: 4: Student
+    title Your Canvas Graphics Journey
+    section Foundation
+      Understand Canvas API: 3: Student
+      Learn coordinate system: 4: Student
+      Draw basic shapes: 4: Student
+    section Image Handling
+      Load game assets: 4: Student
+      Handle async loading: 5: Student
+      Position sprites: 5: Student
+    section Game Rendering
+      Create game screen: 5: Student
+      Build formations: 5: Student
+      Optimize performance: 4: Student
 ```
-La API Canvas es una de las características más poderosas del desarrollo web para crear gráficos dinámicos e interactivos directamente en tu navegador. En esta lección, transformaremos ese elemento HTML `<canvas>` en blanco en un mundo de juego lleno de héroes y monstruos. Piensa en el canvas como tu tablero digital de arte donde el código se convierte en visual.
 
-Estamos construyendo sobre lo que aprendiste en la lección anterior, y ahora profundizaremos en los aspectos visuales. Aprenderás cómo cargar y mostrar sprites de juego, posicionar elementos con precisión y crear la base visual para tu juego espacial. Esto conecta la brecha entre páginas web estáticas y experiencias dinámicas e interactivas.
+La API Canvas es una de las funciones más potentes del desarrollo web para crear gráficos dinámicos e interactivos directamente en el navegador. En esta lección, transformaremos ese elemento HTML `<canvas>` vacío en un mundo de juego lleno de héroes y monstruos. Piensa en el lienzo como tu tablero de dibujo digital, donde el código se convierte en algo visual.
 
-Al final de esta lección, tendrás una escena de juego completa con tu nave heroica posicionada correctamente y formaciones enemigas listas para la batalla. Entenderás cómo los juegos modernos renderizan gráficos en navegadores y adquirirás habilidades para crear tus propias experiencias visuales interactivas. ¡Vamos a explorar los gráficos del canvas y darle vida a tu juego espacial!
+Partiremos de lo que aprendiste en la lección anterior y ahora profundizaremos en los aspectos visuales. Aprenderás a cargar y mostrar sprites de juego, a posicionar elementos con precisión y a crear la base visual para tu juego espacial. Esto tiende un puente entre las páginas web estáticas y las experiencias dinámicas e interactivas.
+
+Al final de esta lección, tendrás una escena de juego completa, con tu nave heroica colocada correctamente y formaciones enemigas listas para la batalla. Entenderás cómo los juegos modernos renderizan gráficos en los navegadores y adquirirás habilidades para crear tus propias experiencias visuales interactivas. ¡Exploremos los gráficos en canvas y demos vida a tu juego espacial!
 
 ```mermaid
 mindmap
-  root((Gráficos en Lienzo))
+  root((Canvas Graphics))
     Canvas Element
-      Característica de HTML5
-      Contexto 2D
-      Sistema de Coordenadas
-      Control de Píxeles
+      HTML5 Feature
+      2D Context
+      Coordinate System
+      Pixel Control
     Drawing Operations
-      Formas Básicas
-      Renderizado de Texto
-      Visualización de Imágenes
-      Dibujo de Rutas
+      Basic Shapes
+      Text Rendering
+      Image Display
+      Path Drawing
     Asset Management
-      Carga de Imágenes
-      Operaciones Asíncronas
-      Manejo de Errores
-      Rendimiento
+      Image Loading
+      Async Operations
+      Error Handling
+      Performance
     Game Rendering
-      Posicionamiento de Sprites
-      Disposición de Formación
-      Composición de Escena
-      Actualizaciones de Fotogramas
+      Sprite Positioning
+      Formation Layout
+      Scene Composition
+      Frame Updates
     Visual Effects
-      Colores y Estilos
-      Transformaciones
-      Animaciones
-      Capas
+      Colors & Styles
+      Transformations
+      Animations
+      Layering
 ```
-## Cuestionario Previo a la Clase
 
-[Cuestionario previo a la clase](https://ff-quizzes.netlify.app/web/quiz/31)
+## Cuestionario previo a la lección
 
-## El Canvas
+[Cuestionario previo a la lección](https://ff-quizzes.netlify.app/web/quiz/31)
 
-¿Entonces qué es exactamente este elemento `<canvas>`? Es la solución de HTML5 para crear gráficos dinámicos y animaciones en navegadores web. A diferencia de imágenes o videos regulares que son estáticos, el canvas te da control a nivel de píxel sobre todo lo que aparece en pantalla. Esto lo hace perfecto para juegos, visualizaciones de datos y arte interactivo. Piensa en él como una superficie de dibujo programable donde JavaScript es tu pincel.
+## El lienzo
 
-Por defecto, un elemento canvas se ve como un rectángulo transparente y en blanco en tu página. ¡Pero ahí reside su potencial! Su verdadero poder emerge cuando usas JavaScript para dibujar formas, cargar imágenes, crear animaciones y hacer que las cosas respondan a interacciones del usuario. Es similar a cómo los pioneros de gráficos de computadora en Bell Labs en los años 60 tenían que programar cada píxel para crear las primeras animaciones digitales.
+Entonces, ¿qué es exactamente este elemento `<canvas>`? Es la solución de HTML5 para crear gráficos y animaciones dinámicos en los navegadores web. A diferencia de las imágenes o los vídeos normales, que son estáticos, el lienzo te ofrece control a nivel de píxel sobre todo lo que aparece en la pantalla. Esto lo hace perfecto para juegos, visualizaciones de datos y arte interactivo. Piensa en él como una superficie de dibujo programable donde JavaScript es tu pincel.
 
-✅ Lee [más sobre la API Canvas](https://developer.mozilla.org/docs/Web/API/Canvas_API) en MDN.
+De forma predeterminada, un elemento canvas parece un rectángulo vacío y transparente en tu página. ¡Pero ahí es donde reside su potencial! Su verdadero poder aparece cuando usas JavaScript para dibujar formas, cargar imágenes, crear animaciones y hacer que las cosas respondan a las interacciones del usuario. Es similar a cómo los pioneros de los gráficos por computadora de Bell Labs, en la década de 1960, tenían que programar cada píxel para crear las primeras animaciones digitales.
 
-Así es como normalmente se declara, como parte del cuerpo de la página:
+✅ Lee [más información sobre la API Canvas](https://developer.mozilla.org/docs/Web/API/Canvas_API) en MDN.
+
+Así es como suele declararse, como parte del cuerpo de la página:
 
 ```html
 <canvas id="myCanvas" width="200" height="100"></canvas>
 ```
 
 **Esto es lo que hace este código:**
-- **Establece** el atributo `id` para que puedas referenciar específicamente este elemento canvas en JavaScript
-- **Define** el `width` en píxeles para controlar el tamaño horizontal del canvas
-- **Establece** el `height` en píxeles para determinar las dimensiones verticales del canvas
+- **Establece** el atributo `id` para que puedas hacer referencia a este elemento canvas específico en JavaScript
+- **Define** el `width` en píxeles para controlar el tamaño horizontal del lienzo
+- **Establece** el `height` en píxeles para determinar las dimensiones verticales del lienzo
 
-## Dibujando Geometría Simple
+## Dibujar geometría simple
 
-Ahora que sabes qué es el elemento canvas, ¡exploremos cómo dibujar en él! El canvas usa un sistema de coordenadas que podría ser familiar de la clase de matemáticas, pero hay un giro importante específico de gráficos por computadora.
+Ahora que sabes qué es el elemento canvas, ¡exploremos cómo dibujar en él! El lienzo usa un sistema de coordenadas que quizá te resulte familiar de las clases de matemáticas, pero hay una diferencia importante propia de los gráficos por computadora.
 
-El canvas usa coordenadas cartesianas con un eje x (horizontal) y un eje y (vertical) para posicionar todo lo que dibujas. Pero aquí está la diferencia clave: a diferencia del sistema de coordenadas de matemáticas, el punto de origen `(0,0)` empieza en la esquina superior izquierda, con valores x aumentando al moverse a la derecha y valores y aumentando al moverse hacia abajo. Este enfoque remonta a los primeros monitores de computadora donde los haces de electrones barrían de arriba hacia abajo, haciendo de la esquina superior izquierda el punto natural de inicio.
+El lienzo usa coordenadas cartesianas, con un eje x (horizontal) y un eje y (vertical), para posicionar todo lo que dibujas. Pero aquí está la diferencia clave: a diferencia del sistema de coordenadas de las clases de matemáticas, el punto de origen `(0,0)` empieza en la esquina superior izquierda; los valores de x aumentan al desplazarte hacia la derecha y los de y aumentan al desplazarte hacia abajo. Este enfoque se remonta a las primeras pantallas de computadora, donde los haces de electrones recorrían la pantalla de arriba abajo, lo que hacía de la esquina superior izquierda el punto de partida natural.
 
 ```mermaid
 quadrantChart
-    title Sistema de Coordenadas del Lienzo
-    x-axis Izquierda --> Derecha
-    y-axis Superior --> Inferior
-    quadrant-1 Cuadrante 1
-    quadrant-2 Cuadrante 2  
-    quadrant-3 Cuadrante 3
-    quadrant-4 Cuadrante 4
+    title Canvas Coordinate System
+    x-axis Left --> Right
+    y-axis Top --> Bottom
+    quadrant-1 Quadrant 1
+    quadrant-2 Quadrant 2  
+    quadrant-3 Quadrant 3
+    quadrant-4 Quadrant 4
     
     Origin Point: [0.1, 0.1]
     Hero Center: [0.5, 0.8]
@@ -96,23 +98,24 @@ quadrantChart
     Power-up: [0.7, 0.6]
     UI Elements: [0.9, 0.1]
 ```
-![grilla del canvas](../../../../translated_images/es/canvas_grid.5f209da785ded492.webp)
+
+![la cuadrícula del lienzo](../../../../translated_images/es/canvas_grid.5f209da785ded492.webp)
 > Imagen de [MDN](https://developer.mozilla.org/docs/Web/API/Canvas_API/Tutorial/Drawing_shapes)
 
-Para dibujar en el elemento canvas, seguirás el mismo proceso de tres pasos que forma la base de todos los gráficos en canvas. Una vez que lo hagas unas cuantas veces, se vuelve algo natural:
+Para dibujar en el elemento canvas, seguirás el mismo proceso de tres pasos que constituye la base de todos los gráficos en canvas. Una vez que lo hagas unas cuantas veces, te resultará natural:
 
 ```mermaid
 flowchart LR
-    A[Elemento Canvas HTML] --> B[Obtener Referencia del Canvas]
-    B --> C[Obtener Contexto 2D]
-    C --> D[Operaciones de Dibujo]
+    A[HTML Canvas Element] --> B[Get Canvas Reference]
+    B --> C[Get 2D Context]
+    C --> D[Drawing Operations]
     
-    D --> E[Dibujar Formas]
-    D --> F[Dibujar Texto]
-    D --> G[Dibujar Imágenes]
-    D --> H[Aplicar Estilos]
+    D --> E[Draw Shapes]
+    D --> F[Draw Text]
+    D --> G[Draw Images]
+    D --> H[Apply Styles]
     
-    E --> I[Renderizar en Pantalla]
+    E --> I[Render to Screen]
     F --> I
     G --> I
     H --> I
@@ -121,46 +124,47 @@ flowchart LR
     style C fill:#e8f5e8
     style I fill:#fff3e0
 ```
-1. **Obtener una referencia** a tu elemento Canvas desde el DOM (igual que cualquier otro elemento HTML)
-2. **Obtener el contexto de renderizado 2D** – esto provee todos los métodos para dibujar
-3. **¡Comenzar a dibujar!** Usa los métodos incorporados del contexto para crear tus gráficos
 
-Así queda en código:
+1. **Obtén una referencia** a tu elemento canvas desde el DOM (igual que con cualquier otro elemento HTML)
+2. **Obtén el contexto de renderizado 2D**: esto proporciona todos los métodos de dibujo
+3. **¡Empieza a dibujar!** Usa los métodos integrados del contexto para crear tus gráficos
+
+Así se ve en el código:
 
 ```javascript
-// Paso 1: Obtener el elemento canvas
+// Step 1: Get the canvas element
 const canvas = document.getElementById("myCanvas");
 
-// Paso 2: Obtener el contexto de renderizado 2D
+// Step 2: Get the 2D rendering context
 const ctx = canvas.getContext("2d");
 
-// Paso 3: Establecer el color de relleno y dibujar un rectángulo
+// Step 3: Set fill color and draw a rectangle
 ctx.fillStyle = 'red';
-ctx.fillRect(0, 0, 200, 200); // x, y, ancho, alto
+ctx.fillRect(0, 0, 200, 200); // x, y, width, height
 ```
 
-**Desglosemos paso a paso:**
-- **Capturamos** nuestro elemento canvas usando su ID y lo almacenamos en una variable
-- **Obtenemos** el contexto de renderizado 2D – este es nuestro kit de herramientas con métodos para dibujar
-- **Indicamos** al canvas que queremos llenar con rojo usando la propiedad `fillStyle`
-- **Dibujamos** un rectángulo comenzando en la esquina superior izquierda (0,0) que es de 200 píxeles de ancho y alto
+**Desglosemos esto paso a paso:**
+- **Tomamos** el elemento canvas usando su ID y lo guardamos en una variable
+- **Obtenemos** el contexto de renderizado 2D: este es nuestro conjunto de herramientas, lleno de métodos de dibujo
+- **Le indicamos** al lienzo que queremos rellenar las figuras de rojo usando la propiedad `fillStyle`
+- **Dibujamos** un rectángulo que empieza en la esquina superior izquierda (0,0) y mide 200 píxeles de ancho y alto
 
-✅ La API Canvas se centra mayormente en formas 2D, pero también puedes dibujar elementos 3D en un sitio web; para esto, podrías usar la [API WebGL](https://developer.mozilla.org/docs/Web/API/WebGL_API).
+✅ La API Canvas se centra principalmente en las formas 2D, pero también puedes dibujar elementos 3D en un sitio web; para ello, podrías usar la [API WebGL](https://developer.mozilla.org/docs/Web/API/WebGL_API).
 
-Con la API Canvas puedes dibujar todo tipo de cosas como:
+Con la API Canvas puedes dibujar todo tipo de cosas, como:
 
-- **Formas geométricas**, ya mostramos cómo dibujar un rectángulo, pero hay mucho más que puedes dibujar.
-- **Texto**, puedes dibujar texto con cualquier fuente y color que desees.
-- **Imágenes**, puedes dibujar una imagen basada en un recurso como un archivo .jpg o .png, por ejemplo.
+- **Formas geométricas**: ya mostramos cómo dibujar un rectángulo, pero hay muchas más cosas que puedes dibujar.
+- **Texto**: puedes dibujar texto con la fuente y el color que quieras.
+- **Imágenes**: puedes dibujar una imagen a partir de un recurso de imagen, como un .jpg o un .png.
 
-✅ ¡Pruébalo! Ya sabes dibujar un rectángulo, ¿puedes dibujar un círculo en una página? Mira algunos dibujos interesantes en Canvas en CodePen. Aquí hay un [ejemplo particularmente impresionante](https://codepen.io/dissimulate/pen/KrAwx).
+✅ ¡Pruébalo! Ya sabes dibujar un rectángulo; ¿puedes dibujar un círculo en una página? Echa un vistazo a algunos dibujos interesantes en Canvas en CodePen. Aquí tienes un [ejemplo especialmente impresionante](https://codepen.io/dissimulate/pen/KrAwx).
 
-### 🔄 **Chequeo Pedagógico**
-**Comprensión de los Fundamentos del Canvas**: Antes de pasar a la carga de imágenes, asegúrate de que puedes:
-- ✅ Explicar cómo el sistema de coordenadas del canvas difiere de las coordenadas matemáticas
+### 🔄 **Pausa pedagógica**
+**Comprensión de los fundamentos de Canvas**: antes de pasar a la carga de imágenes, asegúrate de poder:
+- ✅ Explicar en qué se diferencia el sistema de coordenadas del lienzo de las coordenadas matemáticas
 - ✅ Entender el proceso de tres pasos para las operaciones de dibujo en canvas
-- ✅ Identificar qué provee el contexto de renderizado 2D
-- ✅ Describir cómo funcionan juntos fillStyle y fillRect
+- ✅ Identificar qué proporciona el contexto de renderizado 2D
+- ✅ Describir cómo funcionan en conjunto fillStyle y fillRect
 
 **Autoevaluación rápida**: ¿Cómo dibujarías un círculo azul en la posición (100, 50) con radio 25?
 ```javascript
@@ -170,54 +174,55 @@ ctx.arc(100, 50, 25, 0, 2 * Math.PI);
 ctx.fill();
 ```
 
-**Métodos de dibujo en Canvas que ahora conoces**:
-- **fillRect()**: Dibuja rectángulos rellenos
-- **fillStyle**: Establece colores y patrones
-- **beginPath()**: Comienza nuevos caminos de dibujo
-- **arc()**: Crea círculos y curvas
+**Métodos de dibujo en Canvas que ya conoces**:
+- **fillRect()**: dibuja rectángulos rellenos
+- **fillStyle**: establece colores y patrones
+- **beginPath()**: inicia nuevas rutas de dibujo
+- **arc()**: crea círculos y curvas
 
-## Cargar y Dibujar un Recurso de Imagen
+## Cargar y dibujar un recurso de imagen
 
-Dibujar formas básicas es útil para comenzar, ¡pero la mayoría de los juegos necesitan imágenes reales! Los sprites, fondos, y texturas son lo que le dan a los juegos su atractivo visual. Cargar y mostrar imágenes en el canvas funciona diferente a dibujar formas geométricas, pero es sencillo una vez que entiendes el proceso.
+Dibujar formas básicas es útil para empezar, ¡pero la mayoría de los juegos necesitan imágenes de verdad! Los sprites, los fondos y las texturas son los que dan atractivo visual a los juegos. Cargar y mostrar imágenes en el lienzo funciona de manera distinta a dibujar formas geométricas, pero es sencillo una vez que entiendes el proceso.
 
-Necesitamos crear un objeto `Image`, cargar nuestro archivo de imagen (esto ocurre de forma asíncrona, es decir, "en segundo plano"), y luego dibujarlo en el canvas una vez que esté listo. Este enfoque asegura que tus imágenes se muestren correctamente sin bloquear tu aplicación mientras cargan.
+Necesitamos crear un objeto `Image`, cargar nuestro archivo de imagen (esto ocurre de forma asíncrona, es decir, «en segundo plano») y luego dibujarlo en el lienzo cuando esté listo. Este enfoque garantiza que las imágenes se muestren correctamente sin bloquear la aplicación mientras se cargan.
 
 ```mermaid
 sequenceDiagram
     participant JS as JavaScript
-    participant Img as Objeto Imagen
-    participant Server as Servidor de Archivos
-    participant Canvas as Contexto Canvas
+    participant Img as Image Object
+    participant Server as File Server
+    participant Canvas as Canvas Context
     
     JS->>Img: new Image()
-    JS->>Img: Establecer propiedad src
-    Img->>Server: Solicitar archivo de imagen
-    Server->>Img: Devolver datos de imagen
-    Img->>JS: Disparar evento onload
+    JS->>Img: Set src property
+    Img->>Server: Request image file
+    Server->>Img: Return image data
+    Img->>JS: Trigger onload event
     JS->>Canvas: drawImage(img, x, y)
-    Canvas->>Canvas: Renderizar en pantalla
+    Canvas->>Canvas: Render to screen
     
-    Note over JS,Canvas: Carga asíncrona evita bloqueo de interfaz
+    Note over JS,Canvas: Async loading prevents UI blocking
 ```
-### Carga Básica de Imágenes
+
+### Carga básica de imágenes
 
 ```javascript
 const img = new Image();
 img.src = 'path/to/my/image.png';
 img.onload = () => {
-  // Imagen cargada y lista para ser usada
+  // Image loaded and ready to be used
   console.log('Image loaded successfully!');
 };
 ```
 
-**Esto es lo que pasa en este código:**
-- **Creamos** un nuevo objeto Image para contener nuestro sprite o textura
+**Esto es lo que ocurre en este código:**
+- **Creamos** un objeto Image nuevo para guardar nuestro sprite o textura
 - **Le indicamos** qué archivo de imagen cargar estableciendo la ruta de origen
-- **Esperamos** el evento de carga para saber exactamente cuándo la imagen está lista para usar
+- **Esperamos** al evento de carga para saber exactamente cuándo está lista la imagen para usarse
 
-### Una Forma Mejor de Cargar Imágenes
+### Una forma mejor de cargar imágenes
 
-Aquí tienes una manera más robusta de manejar la carga de imágenes que los desarrolladores profesionales usan comúnmente. Envolveremos la carga de la imagen en una función basada en Promesas – este enfoque, popularizado cuando las Promesas en JavaScript se volvieron estándar en ES6, hace que tu código esté más organizado y maneja errores de forma elegante:
+Esta es una forma más robusta de gestionar la carga de imágenes, que los desarrolladores profesionales suelen usar. Envolveremos la carga de imágenes en una función basada en Promise; este enfoque, popularizado cuando las Promises de JavaScript se convirtieron en estándar en ES6, hace que el código esté más organizado y gestiona los errores de forma eficaz:
 
 ```javascript
 function loadAsset(path) {
@@ -233,38 +238,38 @@ function loadAsset(path) {
   });
 }
 
-// Uso moderno con async/await
+// Modern usage with async/await
 async function initializeGame() {
   try {
     const heroImg = await loadAsset('hero.png');
     const monsterImg = await loadAsset('monster.png');
-    // Las imágenes están ahora listas para usar
+    // Images are now ready to use
   } catch (error) {
     console.error('Failed to load game assets:', error);
   }
 }
 ```
 
-**Lo que hicimos aquí:**
-- **Envolvimos** toda esa lógica de carga en una Promesa para poder manejarla mejor
-- **Agregamos** manejo de errores que realmente nos dice si algo sale mal
-- **Usamos** la sintaxis moderna async/await porque es mucho más limpia de leer
-- **Incluimos** bloques try/catch para manejar con gracia cualquier inconveniente al cargar
+**Esto es lo que hemos hecho:**
+- **Envolvimos** toda esa lógica de carga de imágenes en una Promise para poder gestionarla mejor
+- **Añadimos** una gestión de errores que nos indica cuándo algo sale mal
+- **Usamos** la sintaxis moderna async/await porque es mucho más fácil de leer
+- **Incluimos** bloques try/catch para gestionar correctamente cualquier problema durante la carga
 
-Una vez que tus imágenes están cargadas, dibujarlas en el canvas es realmente sencillo:
+Una vez que se cargan las imágenes, dibujarlas en el lienzo es bastante sencillo:
 
 ```javascript
 async function renderGameScreen() {
   try {
-    // Cargar recursos del juego
+    // Load game assets
     const heroImg = await loadAsset('hero.png');
     const monsterImg = await loadAsset('monster.png');
 
-    // Obtener el lienzo y el contexto
+    // Get canvas and context
     const canvas = document.getElementById("myCanvas");
     const ctx = canvas.getContext("2d");
 
-    // Dibujar imágenes en posiciones específicas
+    // Draw images to specific positions
     ctx.drawImage(heroImg, canvas.width / 2, canvas.height / 2);
     ctx.drawImage(monsterImg, 0, 0);
   } catch (error) {
@@ -273,56 +278,57 @@ async function renderGameScreen() {
 }
 ```
 
-**Recorramos esto paso a paso:**
-- **Cargamos** tanto las imágenes de héroe como de monstruo en segundo plano usando await
-- **Capturamos** nuestro elemento canvas y obtenemos el contexto 2D que necesitamos
-- **Posicionamos** la imagen del héroe justo en el centro usando un poco de matemáticas de coordenadas
+**Veámoslo paso a paso:**
+- **Cargamos** las imágenes del héroe y del monstruo en segundo plano usando await
+- **Obtenemos** el elemento canvas y conseguimos el contexto de renderizado 2D que necesitamos
+- **Colocamos** la imagen del héroe justo en el centro usando unos sencillos cálculos de coordenadas
 - **Colocamos** la imagen del monstruo en la esquina superior izquierda para empezar nuestra formación enemiga
-- **Capturamos** cualquier error que pueda ocurrir durante la carga o el renderizado
+- **Capturamos** cualquier error que pueda producirse durante la carga o el renderizado
 
 ```mermaid
 flowchart TD
-    A[Cargar Recursos] --> B{¿Todas las Imágenes Cargadas?}
-    B -->|No| C[Mostrar Carga]
-    B -->|Sí| D[Obtener Contexto del Lienzo]
+    A[Load Assets] --> B{All Images Loaded?}
+    B -->|No| C[Show Loading]
+    B -->|Yes| D[Get Canvas Context]
     C --> B
-    D --> E[Limpia Pantalla]
-    E --> F[Dibujar Fondo]
-    F --> G[Dibujar Formación Enemiga]
-    G --> H[Dibujar Nave Heroe]
-    H --> I[Aplicar Efectos Visuales]
-    I --> J[Renderizar Fotograma]
+    D --> E[Clear Screen]
+    E --> F[Draw Background]
+    F --> G[Draw Enemy Formation]
+    G --> H[Draw Hero Ship]
+    H --> I[Apply Visual Effects]
+    I --> J[Render Frame]
     
-    subgraph "Pipeline de Renderizado"
-        K[Gestión de Recursos]
-        L[Composición de Escena]
-        M[Operaciones de Dibujo]
-        N[Salida de Fotograma]
+    subgraph "Rendering Pipeline"
+        K[Asset Management]
+        L[Scene Composition]
+        M[Drawing Operations]
+        N[Frame Output]
     end
     
     style A fill:#e1f5fe
     style J fill:#e8f5e8
     style I fill:#fff3e0
 ```
-## Ahora es el Momento de Empezar a Construir Tu Juego
 
-Ahora juntaremos todo para crear la base visual de tu juego espacial. Tienes una buena comprensión de los fundamentos del canvas y técnicas de carga de imágenes, así que esta sección práctica te guiará para construir una pantalla de juego completa con sprites posicionados adecuadamente.
+## Ahora es el momento de empezar a crear tu juego
 
-### Qué Construir
+Ahora lo juntaremos todo para crear la base visual de tu juego espacial. Ya tienes una sólida comprensión de los fundamentos de canvas y de las técnicas de carga de imágenes, así que esta sección práctica te guiará para crear una pantalla de juego completa con sprites bien posicionados.
 
-Construirás una página web con un elemento Canvas. Debe mostrar una pantalla negra de `1024*768`. Te hemos proporcionado dos imágenes:
+### Qué vas a crear
 
-- Nave héroe
+Crearás una página web con un elemento Canvas. Debería mostrar una pantalla negra `1024*768`. Te proporcionamos dos imágenes:
 
-   ![Nave héroe](../../../../translated_images/es/player.dd24c1afa8c71e9b.webp)
+- Nave heroica
 
-- Monstruo 5x5
+   ![Nave heroica](../../../../translated_images/es/player.dd24c1afa8c71e9b.webp)
+
+- Monstruo 5*5
 
    ![Nave monstruo](../../../../translated_images/es/enemyShip.5df2a822c16650c2.webp)
 
-### Pasos recomendados para comenzar desarrollo
+### Pasos recomendados para empezar el desarrollo
 
-Ubica los archivos iniciales que se han creado para ti en la subcarpeta `your-work`. La estructura de tu proyecto debería contener:
+Busca los archivos iniciales que se han creado para ti en la subcarpeta `your-work`. La estructura de tu proyecto debería contener:
 
 ```bash
 your-work/
@@ -334,46 +340,46 @@ your-work/
 └── package.json
 ```
 
-**Esto es con lo que trabajarás:**
-- **Los sprites del juego** están en la carpeta `assets/` para que todo esté organizado
-- **Tu archivo HTML principal** configura el elemento canvas y prepara todo
-- **Un archivo JavaScript** donde escribirás toda la magia de renderizado del juego
-- **Un package.json** que configura un servidor de desarrollo para que puedas probar localmente
+**Esto es lo que tienes:**
+- **Los sprites del juego** están en la carpeta `assets/` para mantener todo organizado
+- **El archivo HTML principal** configura el elemento canvas y lo deja todo listo
+- **Un archivo JavaScript** donde escribirás toda la magia del renderizado de tu juego
+- **Un package.json** que configura un servidor de desarrollo para que puedas hacer pruebas en local
 
-Abre esta carpeta en Visual Studio Code para comenzar el desarrollo. Necesitarás un entorno de desarrollo local con Visual Studio Code, NPM y Node.js instalados. Si no tienes `npm` configurado en tu computadora, [aquí tienes cómo instalarlo](https://www.npmjs.com/get-npm).
+Abre esta carpeta en Visual Studio Code para empezar a desarrollar. Instala [Node.js](https://nodejs.org/en/download) si aún no lo has hecho; incluye `npm`.
 
-Inicia tu servidor de desarrollo navegando a la carpeta `your-work`:
+Inicia el servidor de desarrollo desplazándote a la carpeta `your-work`:
 
 ```bash
 cd your-work
 npm start
 ```
 
-**Este comando hace cosas bastante útiles:**
+**Este comando hace cosas muy interesantes:**
 - **Inicia** un servidor local en `http://localhost:5000` para que puedas probar tu juego
-- **Sirve** todos tus archivos correctamente para que el navegador pueda cargarlos bien
-- **Vigila** tus archivos para cambios para que puedas desarrollar sin problemas
-- **Te da** un entorno profesional de desarrollo para probar todo
+- **Sirve** todos tus archivos correctamente para que el navegador pueda cargarlos
+- **Vigila** los cambios en tus archivos para que puedas desarrollar sin problemas
+- **Te proporciona** un entorno de desarrollo profesional para probarlo todo
 
-> 💡 **Nota**: Tu navegador mostrará una página en blanco inicialmente – ¡esto es esperado! A medida que agregues código, refresca tu navegador para ver tus cambios. Este enfoque de desarrollo iterativo es similar a cómo la NASA construyó la computadora de guía Apollo – probando cada componente antes de integrarlo al sistema más grande.
+> 💡 **Nota**: Al principio, el navegador mostrará una página en blanco; ¡es lo esperado! A medida que añadas código, actualiza el navegador para ver los cambios. Este enfoque de desarrollo iterativo es similar a cómo la NASA construyó la computadora de guiado del Apolo: probando cada componente antes de integrarlo en el sistema más grande.
 
 ### Añadir código
 
-Agrega el código requerido en `your-work/app.js` para completar las siguientes tareas:
+Añade el código necesario a `your-work/app.js` para completar las siguientes tareas:
 
-1. **Dibujar un canvas con fondo negro**
-   > 💡 **Así se hace**: Encuentra el TODO en `/app.js` y añade solo dos líneas. Establece `ctx.fillStyle` a negro, luego usa `ctx.fillRect()` comenzando en (0,0) con las dimensiones de tu canvas. ¡Fácil!
+1. **Dibujar un lienzo con fondo negro**
+   > 💡 **Así se hace**: Busca el TODO en `/app.js` y añade solo dos líneas. Establece `ctx.fillStyle` en negro y luego usa `ctx.fillRect()` empezando en (0,0) y con las dimensiones de tu lienzo. ¡Fácil!
 
-2. **Cargar texturas del juego**
-   > 💡 **Así se hace**: Usa `await loadAsset()` para cargar tus imágenes de jugador y enemigo. Almacénalas en variables para usarlas después. Recuerda – no aparecerán hasta que realmente las dibujes.
+2. **Cargar las texturas del juego**
+   > 💡 **Así se hace**: Usa `await loadAsset()` para cargar las imágenes del jugador y del enemigo. Guárdalas en variables para poder usarlas más adelante. Recuerda: ¡no aparecerán hasta que las dibujes!
 
-3. **Dibujar la nave héroe en el centro inferior**
-   > 💡 **Así se hace**: Usa `ctx.drawImage()` para posicionar tu héroe. Para la coordenada x, prueba `canvas.width / 2 - 45` para centrarla, y para la coordenada y usa `canvas.height - canvas.height / 4` para ponerla en la parte inferior.
+3. **Dibujar la nave heroica en el centro, en la parte inferior**
+   > 💡 **Así se hace**: Usa `ctx.drawImage()` para colocar a tu héroe. Para la coordenada x, prueba `canvas.width / 2 - 45` para centrarlo y, para la coordenada y, usa `canvas.height - canvas.height / 4` para colocarlo en la zona inferior.
 
-4. **Dibujar una formación 5×5 de naves enemigas**
-   > 💡 **Así se hace**: Encuentra la función `createEnemies` y configura un bucle anidado. Necesitarás hacer algunos cálculos para el espacio y la posición, pero no te preocupes – ¡te mostraré exactamente cómo!
+4. **Dibujar una formación de naves enemigas de 5×5**
+   > 💡 **Así se hace**: Busca la función `createEnemies` y configura un bucle anidado. Tendrás que hacer algunos cálculos de espaciado y posicionamiento, pero no te preocupes: ¡te mostraré exactamente cómo hacerlo!
 
-Primero, establece constantes para el formato adecuado de la formación enemiga:
+Primero, define constantes para disponer correctamente la formación enemiga:
 
 ```javascript
 const ENEMY_TOTAL = 5;
@@ -383,27 +389,27 @@ const START_X = (canvas.width - FORMATION_WIDTH) / 2;
 const STOP_X = START_X + FORMATION_WIDTH;
 ```
 
-**Esto es lo que hacen estas constantes:**
-- **Establecemos** 5 enemigos por fila y columna (una bonita cuadrícula 5×5)
-- **Definimos** cuánto espacio poner entre enemigos para que no se vean amontonados
-- **Calculamos** qué tan ancha será toda nuestra formación
-- **Determinar** dónde empezar y terminar para que la formación se vea centrada
+**Desglosemos qué hacen estas constantes:**
+- **Establecemos** 5 enemigos por fila y por columna (una bonita cuadrícula de 5×5)
+- **Definimos** cuánto espacio dejar entre los enemigos para que no se vean amontonados
+- **Calculamos** cuánto medirá toda la formación de ancho
+- **Determinamos** dónde empezar y terminar para que la formación quede centrada
 
 ```mermaid
 flowchart LR
-    A["Ancho del Lienzo: 1024px"] --> B["Ancho de la Formación: 490px"]
-    B --> C["Inicio X: 267px"]
-    C --> D["Espaciado Enemigo: 98px"]
+    A["Canvas Width: 1024px"] --> B["Formation Width: 490px"]
+    B --> C["Start X: 267px"]
+    C --> D["Enemy Spacing: 98px"]
     
-    subgraph "Formación de Enemigos 5x5"
-        E["Fila 1: Y=0"]
-        F["Fila 2: Y=50"]
-        G["Fila 3: Y=100"]
-        H["Fila 4: Y=150"]
-        I["Fila 5: Y=200"]
+    subgraph "5x5 Enemy Formation"
+        E["Row 1: Y=0"]
+        F["Row 2: Y=50"]
+        G["Row 3: Y=100"]
+        H["Row 4: Y=150"]
+        I["Row 5: Y=200"]
     end
     
-    subgraph "Espaciado de Columnas"
+    subgraph "Column Spacing"
         J["Col 1: X=267"]
         K["Col 2: X=365"]
         L["Col 3: X=463"]
@@ -415,7 +421,8 @@ flowchart LR
     style B fill:#e8f5e8
     style C fill:#fff3e0
 ```
-Luego, crea bucles anidados para dibujar la formación enemiga:
+
+Después, crea bucles anidados para dibujar la formación enemiga:
 
 ```javascript
 for (let x = START_X; x < STOP_X; x += ENEMY_SPACING) {
@@ -426,27 +433,27 @@ for (let x = START_X; x < STOP_X; x += ENEMY_SPACING) {
 ```
 
 **Esto es lo que hace este bucle anidado:**
-- El bucle externo **se mueve** de izquierda a derecha a través de nuestra formación
-- El bucle interno **va** de arriba a abajo para crear filas ordenadas
+- El bucle externo **se desplaza** de izquierda a derecha por nuestra formación
+- El bucle interno **avanza** de arriba abajo para crear filas ordenadas
 - **Dibujamos** cada sprite enemigo en las coordenadas x,y exactas que calculamos
-- Todo se mantiene **uniformemente espaciado** para que se vea profesional y organizado
+- Todo queda **espaciado uniformemente** para que se vea profesional y organizado
 
-### 🔄 **Chequeo Pedagógico**
-**Dominio del Renderizado de Juegos**: Verifica tu comprensión del sistema completo de renderizado:
-- ✅ ¿Cómo previene la carga asíncrona de imágenes que la interfaz se bloquee durante el inicio del juego?
-- ✅ ¿Por qué calculamos las posiciones de formación enemiga usando constantes en lugar de codificar directamente?
-- ✅ ¿Qué rol juega el contexto de renderizado 2D en las operaciones de dibujo?
-- ✅ ¿Cómo crean los bucles anidados formaciones de sprites organizadas?
+### 🔄 **Pausa pedagógica**
+**Dominio del renderizado del juego**: comprueba que entiendes el sistema de renderizado completo:
+- ✅ ¿Cómo evita la carga asíncrona de imágenes que se bloquee la interfaz de usuario al iniciar el juego?
+- ✅ ¿Por qué calculamos las posiciones de la formación enemiga usando constantes en lugar de valores codificados directamente?
+- ✅ ¿Qué función cumple el contexto de renderizado 2D en las operaciones de dibujo?
+- ✅ ¿Cómo crean los bucles anidados formaciones de sprites ordenadas?
 
-**Consideraciones de Rendimiento**: Tu juego ahora demuestra:
-- **Carga eficiente de recursos**: gestión de imágenes basada en Promesas
+**Consideraciones de rendimiento**: ahora tu juego demuestra:
+- **Carga eficiente de recursos**: gestión de imágenes basada en Promise
 - **Renderizado organizado**: operaciones de dibujo estructuradas
-- **Posicionamiento matemático**: ubicación calculada de sprites
-- **Manejo de errores**: gestión elegante de fallos
+- **Posicionamiento matemático**: colocación calculada de sprites
+- **Gestión de errores**: manejo de fallos controlado
 
-**Conceptos de Programación Visual**: Has aprendido:
-- **Sistemas de coordenadas**: Traduciendo matemáticas a posiciones en pantalla
-- **Gestión de sprites**: Carga y visualización de gráficos del juego
+**Conceptos de programación visual**: has aprendido:
+- **Sistemas de coordenadas**: convertir matemáticas en posiciones en pantalla
+- **Gestión de sprites**: cargar y mostrar gráficos de juego
 - **Algoritmos de formación**: Patrones matemáticos para diseños organizados
 - **Operaciones asíncronas**: JavaScript moderno para una experiencia de usuario fluida
 
@@ -454,162 +461,163 @@ for (let x = START_X; x < STOP_X; x += ENEMY_SPACING) {
 
 El resultado final debería verse así:
 
-![Black screen with a hero and 5*5 monsters](../../../../translated_images/es/partI-solution.36c53b48c9ffae2a.webp)
+![Pantalla negra con un héroe y monstruos en una cuadrícula de 5*5](../../../../translated_images/es/partI-solution.36c53b48c9ffae2a.webp)
 
 ## Solución
 
-Intenta resolverlo tú mismo primero, pero si te quedas atascado, echa un vistazo a una [solución](../../../../6-space-game/2-drawing-to-canvas/solution/app.js)
+Intenta resolverlo por tu cuenta primero, pero si te atascas, consulta una [solución](../../../../6-space-game/2-drawing-to-canvas/solution/app.js)
 
 ---
 
-## Desafío GitHub Copilot Agent 🚀
+## Desafío de GitHub Copilot Agent 🚀
 
 Usa el modo Agent para completar el siguiente desafío:
 
-**Descripción:** Mejora el lienzo de tu juego espacial añadiendo efectos visuales y elementos interactivos usando las técnicas de la API Canvas que has aprendido.
+**Descripción:** Mejora el lienzo de tu juego espacial añadiendo efectos visuales y elementos interactivos mediante las técnicas de la API Canvas que has aprendido.
 
-**Indicaciones:** Crea un nuevo archivo llamado `enhanced-canvas.html` con un lienzo que muestre estrellas animadas de fondo, una barra de salud pulsante para la nave heroica y naves enemigas que se desplazan lentamente hacia abajo. Incluye código JavaScript que dibuje estrellas titilantes usando posiciones y opacidad aleatorias, implemente una barra de salud que cambie de color según el nivel de salud (verde > amarillo > rojo), y anime las naves enemigas para que se muevan hacia abajo a diferentes velocidades.
+**Indicación:** Crea un archivo nuevo llamado `enhanced-canvas.html` con un lienzo que muestre estrellas animadas en el fondo, una barra de salud pulsante para la nave del héroe y naves enemigas que se muevan lentamente hacia abajo. Incluye código JavaScript que dibuje estrellas centelleantes usando posiciones y opacidades aleatorias, implemente una barra de salud que cambie de color según el nivel de salud (verde > amarillo > rojo) y anime las naves enemigas para que se muevan hacia abajo por la pantalla a diferentes velocidades.
 
-Aprende más sobre el [modo agent](https://code.visualstudio.com/blogs/2025/02/24/introducing-copilot-agent-mode) aquí.
+Obtén más información sobre el [modo Agent](https://code.visualstudio.com/blogs/2025/02/24/introducing-copilot-agent-mode) aquí.
 
 ## 🚀 Desafío
 
-Has aprendido a dibujar con la API Canvas enfocada en 2D; échale un vistazo a la [API WebGL](https://developer.mozilla.org/docs/Web/API/WebGL_API), y trata de dibujar un objeto 3D.
+Has aprendido a dibujar con la API Canvas, centrada en 2D; echa un vistazo a la [API WebGL](https://developer.mozilla.org/docs/Web/API/WebGL_API) e intenta dibujar un objeto 3D.
 
 ## Cuestionario posterior a la lección
 
 [Cuestionario posterior a la lección](https://ff-quizzes.netlify.app/web/quiz/32)
 
-## Revisión y Autoestudio
+## Repaso y estudio individual
 
-Aprende más sobre la API Canvas leyendo sobre ella en [este enlace](https://developer.mozilla.org/docs/Web/API/Canvas_API).
+Obtén más información sobre la API Canvas [leyendo sobre ella](https://developer.mozilla.org/docs/Web/API/Canvas_API).
 
 ### ⚡ **Lo que puedes hacer en los próximos 5 minutos**
 - [ ] Abre la consola del navegador y crea un elemento canvas con `document.createElement('canvas')`
-- [ ] Prueba a dibujar un rectángulo usando `fillRect()` sobre un contexto de canvas
+- [ ] Intenta dibujar un rectángulo usando `fillRect()` en un contexto de canvas
 - [ ] Experimenta con diferentes colores usando la propiedad `fillStyle`
-- [ ] Dibuja un círculo simple usando el método `arc()`
+- [ ] Dibuja un círculo sencillo usando el método `arc()`
 
 ### 🎯 **Lo que puedes lograr en esta hora**
-- [ ] Completa el cuestionario posterior a la lección y entiende los fundamentos del canvas
+- [ ] Completa el cuestionario posterior a la lección y comprende los fundamentos de canvas
 - [ ] Crea una aplicación de dibujo en canvas con varias formas y colores
-- [ ] Implementa carga de imágenes y renderizado de sprites para tu juego
-- [ ] Construye una animación sencilla que mueva objetos a través del canvas
-- [ ] Practica transformaciones de canvas como escalado, rotación y traslación
+- [ ] Implementa la carga de imágenes y la representación de sprites para tu juego
+- [ ] Crea una animación sencilla que mueva objetos por el canvas
+- [ ] Practica transformaciones de canvas como el escalado, la rotación y la traslación
 
-### 📅 **Tu viaje de una semana con Canvas**
+### 📅 **Tu recorrido de una semana con Canvas**
 - [ ] Completa el juego espacial con gráficos pulidos y animaciones de sprites
-- [ ] Domina técnicas avanzadas de canvas como degradados, patrones y composición
-- [ ] Crea visualizaciones interactivas usando canvas para representación de datos
-- [ ] Aprende técnicas de optimización de canvas para un rendimiento fluido
-- [ ] Construye una aplicación de dibujo o pintura con varias herramientas
+- [ ] Domina técnicas avanzadas de canvas, como degradados, patrones y composición
+- [ ] Crea visualizaciones interactivas usando canvas para representar datos
+- [ ] Aprende técnicas de optimización de canvas para lograr un rendimiento fluido
+- [ ] Crea una aplicación de dibujo o pintura con diversas herramientas
 - [ ] Explora patrones de programación creativa y arte generativo con canvas
 
-### 🌟 **Tu dominio gráfico en un mes**
+### 🌟 **Tu dominio de los gráficos en un mes**
 - [ ] Crea aplicaciones visuales complejas usando Canvas 2D y WebGL
-- [ ] Aprende conceptos de programación gráfica y fundamentos de shaders
-- [ ] Contribuye a bibliotecas gráficas de código abierto y herramientas de visualización
-- [ ] Domina la optimización de rendimiento para aplicaciones gráficas intensivas
-- [ ] Crea contenido educativo sobre programación canvas y gráficos por computadora
-- [ ] Conviértete en un experto en programación gráfica que ayuda a otros a crear experiencias visuales
+- [ ] Aprende conceptos de programación gráfica y los fundamentos de los shaders
+- [ ] Colabora en bibliotecas de gráficos y herramientas de visualización de código abierto
+- [ ] Domina la optimización del rendimiento para aplicaciones con uso intensivo de gráficos
+- [ ] Crea contenido educativo sobre programación con canvas y gráficos por computadora
+- [ ] Conviértete en un experto en programación gráfica que ayude a otros a crear experiencias visuales
 
-## 🎯 Tu línea de tiempo para dominar gráficos con Canvas
+## 🎯 Cronograma para dominar los gráficos con Canvas
 
 ```mermaid
 timeline
-    title Progresión de Aprendizaje de la API Canvas
+    title Canvas API Learning Progression
     
-    section Fundamentos de Canvas (15 minutos)
-        Operaciones Básicas: Referencia de elementos
-                         : Acceso al contexto 2D
-                         : Sistema de coordenadas
-                         : Dibujo de formas simples
+    section Canvas Fundamentals (15 minutes)
+        Basic Operations: Element reference
+                        : 2D context access
+                        : Coordinate system
+                        : Simple shape drawing
         
-    section Técnicas de Dibujo (20 minutos)
-        Primitivas Gráficas: Rectángulos y círculos
-                           : Colores y estilos
-                           : Renderizado de texto
-                           : Operaciones de rutas
+    section Drawing Techniques (20 minutes)
+        Graphics Primitives: Rectangles and circles
+                           : Colors and styles
+                           : Text rendering
+                           : Path operations
         
-    section Manejo de Imágenes (25 minutos)
-        Gestión de Recursos: Creación de objetos imagen
-                          : Patrones de carga asíncrona
-                          : Manejo de errores
-                          : Optimización de rendimiento
+    section Image Handling (25 minutes)
+        Asset Management: Image object creation
+                        : Async loading patterns
+                        : Error handling
+                        : Performance optimization
         
-    section Gráficos para Juegos (30 minutos)
-        Renderizado de Sprites: Algoritmos de posicionamiento
-                             : Cálculos de formación
-                             : Composición de escenas
-                             : Renderizado de fotogramas
+    section Game Graphics (30 minutes)
+        Sprite Rendering: Positioning algorithms
+                        : Formation calculations
+                        : Scene composition
+                        : Frame rendering
         
-    section Técnicas Avanzadas (40 minutos)
-        Efectos Visuales: Transformaciones
-                        : Animaciones
-                        : Superposición de capas
-                        : Gestión de estado
+    section Advanced Techniques (40 minutes)
+        Visual Effects: Transformations
+                      : Animations
+                      : Layering
+                      : State management
         
-    section Rendimiento (35 minutos)
-        Optimización: Dibujo eficiente
-                    : Gestión de memoria
-                    : Control de tasa de fotogramas
-                    : Caché de recursos
+    section Performance (35 minutes)
+        Optimization: Efficient drawing
+                    : Memory management
+                    : Frame rate control
+                    : Asset caching
         
-    section Habilidades Profesionales (1 semana)
-        Gráficos de Producción: Integración WebGL
-                             : Bibliotecas de Canvas
-                             : Motores de juego
-                             : Consideraciones multiplataforma
+    section Professional Skills (1 week)
+        Production Graphics: WebGL integration
+                           : Canvas libraries
+                           : Game engines
+                           : Cross-platform considerations
         
-    section Gráficos Avanzados (1 mes)
-        Aplicaciones Especializadas: Visualización de datos
-                                  : Arte interactivo
-                                  : Efectos en tiempo real
-                                  : Gráficos 3D
+    section Advanced Graphics (1 month)
+        Specialized Applications: Data visualization
+                                : Interactive art
+                                : Real-time effects
+                                : 3D graphics
 ```
-### 🛠️ Resumen de tu kit de herramientas de gráficos Canvas
 
-Después de completar esta lección, ahora tienes:
-- **Dominio de la API Canvas**: Entendimiento completo de la programación gráfica 2D
-- **Matemáticas de coordenadas**: Posicionamiento preciso y algoritmos de distribución
-- **Gestión de recursos**: Carga profesional de imágenes y manejo de errores
-- **Pipeline de renderizado**: Enfoque estructurado para la composición de escenas
-- **Gráficos para juegos**: Posicionamiento de sprites y cálculos de formaciones
-- **Programación asíncrona**: Patrones modernos de JavaScript para rendimiento fluido
+### 🛠️ Resumen de tu conjunto de herramientas de Canvas
+
+Al terminar esta lección, ya cuentas con:
+- **Dominio de la API Canvas**: Comprensión completa de la programación de gráficos 2D
+- **Matemáticas de coordenadas**: Algoritmos precisos de posicionamiento y diseño
+- **Gestión de recursos**: Carga profesional de imágenes y gestión de errores
+- **Canalización de renderizado**: Enfoque estructurado para componer escenas
+- **Gráficos de videojuegos**: Cálculos de posicionamiento y formación de sprites
+- **Programación asíncrona**: Patrones modernos de JavaScript para un rendimiento fluido
 - **Programación visual**: Traducción de conceptos matemáticos a gráficos en pantalla
 
-**Aplicaciones del mundo real**: Tus habilidades de Canvas se aplican directamente a:
+**Aplicaciones del mundo real**: Tus habilidades con Canvas se aplican directamente a:
 - **Visualización de datos**: Gráficos, diagramas y paneles interactivos
-- **Desarrollo de juegos**: Juegos 2D, simulaciones y experiencias interactivas
+- **Desarrollo de videojuegos**: Juegos 2D, simulaciones y experiencias interactivas
 - **Arte digital**: Programación creativa y proyectos de arte generativo
 - **Diseño UI/UX**: Gráficos personalizados y elementos interactivos
-- **Software educativo**: Herramientas visuales y simulaciones de aprendizaje
+- **Software educativo**: Herramientas de aprendizaje visual y simulaciones
 - **Aplicaciones web**: Gráficos dinámicos y visualizaciones en tiempo real
 
 **Habilidades profesionales adquiridas**: Ahora puedes:
 - **Crear** soluciones gráficas personalizadas sin bibliotecas externas
-- **Optimizar** el rendimiento del renderizado para experiencias de usuario fluidas
-- **Depurar** problemas visuales complejos usando herramientas de desarrollador del navegador
+- **Optimizar** el rendimiento del renderizado para ofrecer experiencias de usuario fluidas
+- **Depurar** problemas visuales complejos usando las herramientas para desarrolladores del navegador
 - **Diseñar** sistemas gráficos escalables usando principios matemáticos
-- **Integrar** gráficos Canvas con frameworks modernos de aplicaciones web
+- **Integrar** gráficos de Canvas con marcos de trabajo modernos para aplicaciones web
 
-**Métodos de la API Canvas que dominas**:
+**Métodos de la API Canvas que has dominado**:
 - **Gestión de elementos**: getElementById, getContext
 - **Operaciones de dibujo**: fillRect, drawImage, fillStyle
-- **Carga de recursos**: Objetos Image, patrones con Promise
-- **Posicionamiento matemático**: Cálculos de coordenadas, algoritmos de formación
+- **Carga de recursos**: objetos Image, patrones Promise
+- **Posicionamiento matemático**: cálculos de coordenadas, algoritmos de formación
 
-**Próximo nivel**: ¡Estás listo para añadir animación, interacción del usuario, detección de colisiones o explorar WebGL para gráficos 3D!
+**Siguiente nivel**: ¡Ya tienes todo listo para añadir animación, interacción con el usuario y detección de colisiones, o explorar WebGL para crear gráficos 3D!
 
-🌟 **Logro desbloqueado**: ¡Has construido un sistema completo de renderizado de juegos usando técnicas fundamentales de la API Canvas!
+🌟 **Logro desbloqueado**: ¡Has creado un sistema completo de renderizado de videojuegos usando técnicas fundamentales de la API Canvas!
 
 ## Tarea
 
-[Juega con la API Canvas](assignment.md)
+[Experimenta con la API Canvas](assignment.md)
 
 ---
 
 <!-- CO-OP TRANSLATOR DISCLAIMER START -->
-**Descargo de responsabilidad**:  
-Este documento ha sido traducido utilizando el servicio de traducción automática [Co-op Translator](https://github.com/Azure/co-op-translator). Aunque nos esforzamos por la precisión, tenga en cuenta que las traducciones automáticas pueden contener errores o inexactitudes. El documento original en su idioma nativo debe considerarse la fuente autorizada. Para información crítica, se recomienda la traducción profesional realizada por humanos. No nos hacemos responsables de ningún malentendido o interpretación errónea que pueda surgir del uso de esta traducción.
+**Descargo de responsabilidad**:
+Este documento ha sido traducido utilizando el servicio de traducción automática [Co-op Translator](https://github.com/Azure/co-op-translator). Aunque nos esforzamos por la precisión, tenga en cuenta que las traducciones automatizadas pueden contener errores o inexactitudes. El documento original en su idioma nativo debe considerarse la fuente autorizada. Para información crítica, se recomienda una traducción profesional humana. No somos responsables de cualquier malentendido o interpretación errónea que surja del uso de esta traducción.
 <!-- CO-OP TRANSLATOR DISCLAIMER END -->

@@ -1,38 +1,38 @@
-# Data Types Practice: E-handelskundvagn
+# Övning i datatyper: kundvagn för e-handel
 
 ## Instruktioner
 
-Föreställ dig att du bygger ett modernt e-handelssystem för kundvagnar. Denna uppgift hjälper dig att förstå hur olika JavaScript-datatyper samverkar för att skapa verkliga applikationer.
+Föreställ dig att du bygger ett modernt system för kundvagnar inom e-handel. Den här uppgiften hjälper dig att förstå hur olika JavaScript-datatyper samverkar för att skapa verkliga applikationer.
 
-### Din Uppgift
+### Din uppgift
 
-Skapa en omfattande analys av hur du skulle använda JavaScript-datatyper i en applikation för kundvagnar. För var och en av de sju primitiva datatyperna och objekten behöver du:
+Skapa en omfattande analys av hur du skulle använda JavaScript-datatyper i en kundvagnsapplikation. För var och en av de sju primitiva datatyperna och objekten ska du:
 
-1. **Identifiera** datatypen och dess syfte  
-2. **Förklara** varför denna datatyp är det bästa valet för specifika funktioner i kundvagnen  
-3. **Ge** realistiska kodexempel som visar datatypen i praktiken  
-4. **Beskriv** hur denna datatyp interagerar med andra delar av kundvagnen  
+1. **Identifiera** datatypen och dess syfte
+2. **Förklara** varför den här datatypen är det bästa valet för vissa funktioner i kundvagnen
+3. **Ge** realistiska kodexempel som visar datatypen i praktiken
+4. **Beskriv** hur den här datatypen samverkar med andra delar av kundvagnen
 
-### Obligatoriska Datatyper att Täckas
+### Datatyper som måste tas upp
 
-**Primitiva Datatyper:**  
-- **String**: Produktnamn, beskrivningar, användarinformation  
-- **Number**: Priser, kvantiteter, skatteberäkningar  
-- **Boolean**: Produktens tillgänglighet, användarpreferenser, kundvagnens status  
-- **Null**: Avsiktligt tomma värden (som saknade rabattkoder)  
-- **Undefined**: Oinitierade värden eller saknad data  
-- **Symbol**: Unika identifierare (avancerad användning)  
-- **BigInt**: Stora finansiella beräkningar (avancerad användning)  
+**Primitiva datatyper:**
+- **String**: Produktnamn, beskrivningar och användarinformation
+- **Number**: Priser, antal och skatteberäkningar
+- **Boolean**: Varors tillgänglighet, användarinställningar och kundvagnens status
+- **Null**: Avsiktligt tomma värden (som saknade rabattkoder)
+- **Undefined**: Oinitierade värden eller saknade data
+- **Symbol**: Unika identifierare (avancerad användning)
+- **BigInt**: Stora ekonomiska beräkningar (avancerad användning)
 
-**Referenstyper:**  
-- **Object**: Produktdetaljer, användarprofiler, kundvagnens innehåll  
-- **Array**: Lista över produkter, orderhistorik, kategorier  
+**Referenstyper:**
+- **Object**: Produktinformation, användarprofiler och kundvagnens innehåll
+- **Array**: Produktlistor, orderhistorik och kategorier
 
-### Exempelformat för Varje Datatyp
+### Exempelformat för varje datatyp
 
-För varje datatyp, strukturera ditt svar så här:
+Strukturera ditt svar så här för varje datatyp:
 
-```markdown
+````markdown
 ## [Data Type Name]
 
 **Purpose in Shopping Cart:** [Explain what this data type does]
@@ -43,50 +43,52 @@ För varje datatyp, strukturera ditt svar så här:
 ```javascript
 // Your realistic code example here
 ```
-  
-**Användning i Verkligheten:** [Beskriv hur detta skulle fungera i praktiken]  
 
-**Interaktioner:** [Förklara hur denna datatyp fungerar med andra]  
-```
+**Real-world Usage:** [Describe how this would work in practice]
 
-### Bonus Challenges
+**Interactions:** [Explain how this data type works with others]
+````
 
-1. **Type Coercion**: Show an example where JavaScript automatically converts between data types in your shopping cart (e.g., string "5" + number 10)
+### Extra utmaningar
 
-2. **Data Validation**: Demonstrate how you would check if user input is the correct data type before processing
+1. **Typkonvertering**: Visa ett exempel där JavaScript automatiskt konverterar mellan datatyper i kundvagnen (t.ex. strängen "5" + talet 10)
 
-3. **Performance Considerations**: Explain when you might choose one data type over another for performance reasons
+2. **Datavalidering**: Visa hur du skulle kontrollera att användarens inmatning har rätt datatyp innan du bearbetar den
 
-### Submission Guidelines
+3. **Prestandaöverväganden**: Förklara när du kan välja en datatyp framför en annan av prestandaskäl
 
-- Create a markdown document with clear headings for each data type
-- Include working JavaScript code examples
-- Use realistic e-commerce scenarios in your examples
-- Explain your reasoning clearly for beginners to understand
-- Test your code examples to ensure they work correctly
+### Inlämningsanvisningar
 
-## Rubric
+- Skapa ett Markdown-dokument med tydliga rubriker för varje datatyp
+- Ta med fungerande JavaScript-kodexempel
+- Använd realistiska e-handelsscenarier i dina exempel
+- Förklara dina resonemang tydligt så att nybörjare kan förstå
+- Testa kodexemplen för att säkerställa att de fungerar som de ska
 
-| Criteria | Exemplary (90-100%) | Proficient (80-89%) | Developing (70-79%) | Needs Improvement (Below 70%) |
+## Bedömningsmatris
+
+| Kriterier | Utmärkt (90-100%) | God (80-89%) | Under utveckling (70-79%) | Behöver förbättras (Under 70 %) |
 |----------|---------------------|---------------------|---------------------|------------------------------|
-| **Data Type Coverage** | All 7 primitive types and objects/arrays covered with detailed explanations | 6-7 data types covered with good explanations | 4-5 data types covered with basic explanations | Fewer than 4 data types or minimal explanations |
-| **Code Examples** | All examples are realistic, working, and well-commented | Most examples work and are relevant to e-commerce | Some examples work but may be generic | Code examples are incomplete or non-functional |
-| **Real-world Application** | Clearly connects each data type to practical shopping cart features | Good connection to e-commerce scenarios | Some connection to shopping cart context | Limited real-world application demonstrated |
-| **Technical Accuracy** | All technical information is correct and demonstrates deep understanding | Most technical information is accurate | Generally accurate with minor errors | Contains significant technical errors |
-| **Communication** | Explanations are clear, beginner-friendly, and well-organized | Good explanations that are mostly clear | Explanations are understandable but may lack clarity | Explanations are unclear or poorly organized |
-| **Bonus Elements** | Includes multiple bonus challenges with excellent execution | Includes one or more bonus challenges well done | Attempts bonus challenges with mixed success | No bonus challenges attempted |
+| **Täckning av datatyper** | Alla 7 primitiva typer och objekt/arrayer behandlas med utförliga förklaringar | 6–7 datatyper behandlas med bra förklaringar | 4–5 datatyper behandlas med grundläggande förklaringar | Färre än 4 datatyper eller minimala förklaringar |
+| **K exempel** | Alla exempel är realistiska, fungerar och har bra kommentarer | De flesta exemplen fungerar och är relevanta för e-handel | Vissa exempel fungerar, men kan vara generiska | K dexemplen är ofullständiga eller fungerar inte |
+| **Tillämpning i verkligheten** | Kopplar tydligt varje datatyp till praktiska funktioner i kundvagnen | Goda kopplingar till e-handelsscenarier | Viss koppling till kundvagnens sammanhang | Visar begränsad tillämpning i verkligheten |
+| **Teknisk korrekthet** | All teknisk information är korrekt och visar djup förståelse | Den mesta tekniska informationen är korrekt | I huvudsak korrekt med mindre fel | Innehåller betydande tekniska fel |
+| **Kommunikation** | Förklaringarna är tydliga, nybörjarvänliga och välorganiserade | Bra förklaringar som till största delen är tydliga | Förklaringarna går att förstå men kan vara otydliga | Förklaringarna är otydliga eller dåligt organiserade |
+| **Extra moment** | Tar upp flera extra utmaningar och genomför dem utmärkt | Tar upp en eller flera extra utmaningar på ett bra sätt | Försöker sig på extra utmaningar med blandat resultat | Inga extra utmaningar har försökts |
 
-### Learning Objectives
+### Lärandemål
 
-By completing this assignment, you will:
-- ✅ **Understand** the seven JavaScript primitive data types and their uses
-- ✅ **Apply** data types to real-world programming scenarios
-- ✅ **Analyze** when to choose specific data types for different purposes
-- ✅ **Create** working code examples that demonstrate data type usage
-- ✅ **Explain** technical concepts in beginner-friendly language
-- ✅ **Connect** fundamental programming concepts to practical applications  
+När du har slutfört den här uppgiften kommer du att kunna:
+- ✅ **Förstå** de sju primitiva JavaScript-datatyperna och hur de används
+- ✅ **Tillämpa** datatyper i programmeringsscenarier från verkligheten
+- ✅ **Analysera** när du bör välja specifika datatyper för olika ändamål
+- ✅ **Skapa** fungerande kodexempel som visar hur datatyper används
+- ✅ **Förklara** tekniska begrepp med ett språk som är lätt för nybörjare att förstå
+- ✅ **Koppla** grundläggande programmeringsbegrepp till praktiska tillämpningar
 
 ---
 
-**Ansvarsfriskrivning**:  
-Detta dokument har översatts med hjälp av AI-översättningstjänsten [Co-op Translator](https://github.com/Azure/co-op-translator). Även om vi strävar efter noggrannhet, bör det noteras att automatiska översättningar kan innehålla fel eller felaktigheter. Det ursprungliga dokumentet på dess ursprungliga språk bör betraktas som den auktoritativa källan. För kritisk information rekommenderas professionell mänsklig översättning. Vi ansvarar inte för eventuella missförstånd eller feltolkningar som uppstår vid användning av denna översättning.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Ansvarsfriskrivning**:
+Detta dokument har översatts med hjälp av AI-översättningstjänsten [Co-op Translator](https://github.com/Azure/co-op-translator). Även om vi strävar efter noggrannhet, var vänlig notera att automatiska översättningar kan innehålla fel eller brister. Det ursprungliga dokumentet på dess modersmål bör betraktas som den auktoritativa källan. För kritisk information rekommenderas professionell mänsklig översättning. Vi ansvarar inte för några missförstånd eller feltolkningar som uppstår till följd av användningen av denna översättning.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

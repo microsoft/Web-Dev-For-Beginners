@@ -1,42 +1,43 @@
-# Kuunda Kurasa za Wavuti Zenye Ufikiaji Rahisi
+# Kuunda Kurasa za Wavuti Zinazofikika
 
-![Yote Kuhusu Ufikiaji Rahisi](../../../../translated_images/sw/webdev101-a11y.8ef3025c858d897a.webp)
-> Sketchnote na [Tomomi Imura](https://twitter.com/girlie_mac)
+![Yote Kuhusu Ufikikaji](../../../../translated_images/sw/webdev101-a11y.8ef3025c858d897a.webp)
+> Mchoro wa sketchnote umetengenezwa na [Tomomi Imura](https://twitter.com/girlie_mac)
 
 ```mermaid
 journey
-    title Safari Yako ya Kujifunza Ufikiaji
-    section Msingi
-      Kuelewa Watumiaji: 5: You
-      Zana za Kupima: 4: You
-      Kanuni za POUR: 5: You
-    section Jenga Ujuzi
-      HTML ya Semantiki: 4: You
-      Ubunifu wa Kuona: 5: You
-      Mbinu za ARIA: 4: You
-    section Mazoezi ya Mtaalam
-      Urambazaji wa Kibodi: 5: You
-      Ufikiaji wa Fomu: 4: You
-      Upimaji wa Duniani: 5: You
+    title Your Accessibility Learning Adventure
+    section Foundation
+      Understanding Users: 5: You
+      Testing Tools: 4: You
+      POUR Principles: 5: You
+    section Build Skills
+      Semantic HTML: 4: You
+      Visual Design: 5: You
+      ARIA Techniques: 4: You
+    section Master Practice
+      Keyboard Navigation: 5: You
+      Form Accessibility: 4: You
+      Real-world Testing: 5: You
 ```
-## Mtihani wa Kabla ya Mwaliko
-[Mtihani wa kabla ya mwaliko](https://ff-quizzes.netlify.app/web/)
 
-> Nguvu ya Wavuti iko katika ulimwengu wake wote. Upatikanaji kwa kila mtu bila kujali ulemavu ni kipengele muhimu.
+## Jaribio la Kabla ya Somo
+[Jaribio la kabla ya somo](https://ff-quizzes.netlify.app/web/quiz/5)
+
+> Uwezo wa Wavuti unatokana na kuwa wa kila mtu. Ufikiaji kwa kila mtu bila kujali ulemavu ni kipengele muhimu.
 >
-> \- Sir Timothy Berners-Lee, Mkurugenzi wa W3C na mvumbuzi wa World Wide Web
+> \- Sir Timothy Berners-Lee, Mkurugenzi wa W3C na mvumbuzi wa Wavuti wa Ulimwenguni Pote
 
-Hapa kuna kitu ambacho kinaweza kukushangaza: unapounda tovuti zinazopatikana kwa wote, hutawasaidia tu watu wenye ulemavu—bali unafanya wavuti kuwa bora kwa kila mtu!
+Hili linaweza kukushangaza: unapounda tovuti zinazofikika, huwasaidii tu watu wenye ulemavu—kwa kweli unaifanya wavuti iwe bora kwa kila mtu!
 
-Je, umewahi kuona zile mionyo ya mtaa kwenye pembe za barabara? Awali zilikuwa zimetengenezwa kwa ajili ya viti vya magurudumu, lakini sasa zinawasaidia watu wenye strollers, wafanyakazi wa usambazaji wa mizigo, wasafiri wenye vali zenye magurudumu, na pia wanaume wa baiskeli. Hivyo ndizo funguo za usanifu wa wavuti za kupata ufikiaji rahisi—madhubuti yanayowasaidia kundi moja mara nyingi hufaidi kila mtu. Hilo si wazo zuri kabisa?
+Umewahi kuona njia panda kwenye kona za barabara? Hapo awali zilibuniwa kwa ajili ya viti vya magurudumu, lakini sasa zinawasaidia watu wenye mikokoteni ya watoto, wafanyakazi wa kusafirisha mizigo wenye mikokoteni, wasafiri wenye masanduku ya magurudumu, na waendesha baiskeli pia. Hivyo ndivyo hasa usanifu wa wavuti unaofikika unavyofanya kazi—masuluhisho yanayosaidia kundi moja mara nyingi huishia kuwanufaisha watu wote. Vizuri sana, sivyo?
 
-Katika somo hili, tutachunguza jinsi ya kuunda tovuti ambazo kweli zinafanya kazi kwa kila mtu, bila kujali wanavyotembelea wavuti. Utagundua mbinu za vitendo ambazo tayari zimejengwa ndani ya viwango vya wavuti, utajifunza kutumia zana za upimaji, na utaona jinsi ufikiaji rahisi unavyofanya tovuti zako zifae kutumika kwa watumiaji wote.
+Katika somo hili, tutachunguza jinsi ya kuunda tovuti zinazomfaa kila mtu, bila kujali jinsi anavyovinjari wavuti. Utajifunza mbinu za vitendo ambazo tayari zimejumuishwa katika viwango vya wavuti, utajaribu zana za kupima, na kuona jinsi ufikikaji unavyoifanya tovuti yako itumike kwa urahisi zaidi na watumiaji wote.
 
-Mwisho wa somo hili, utakuwa na uhakika wa kufanya ufikiaji kuwa sehemu ya kawaida ya mtiririko wako wa maendeleo. Tayari kuchunguza jinsi maamuzi ya kubuni kwa makini yanavyoweza kufungua wavuti kwa mabilioni ya watumiaji? Twende!
+Mwishoni mwa somo hili, utakuwa na ujasiri wa kufanya ufikikaji kuwa sehemu ya kawaida ya mchakato wako wa uundaji. Je, uko tayari kuchunguza jinsi maamuzi makini ya usanifu yanavyoweza kuwafungulia mabilioni ya watumiaji wavuti? Tuanze!
 
 ```mermaid
 mindmap
-  root((Ufikiaji wa Wavuti))
+  root((Web Accessibility))
     Users
       Screen readers
       Keyboard navigation
@@ -48,66 +49,67 @@ mindmap
       CSS focus indicators
       Keyboard events
     Benefits
-      Watazamaji wengi
-      SEO bora
-      Uzingatiaji wa sheria
-      Ubunifu wa ulimwengu wote
+      Wider audience
+      Better SEO
+      Legal compliance
+      Universal design
     Testing
       Automated tools
       Manual testing
       User feedback
       Real assistive tech
 ```
-> Unaweza kufuata somo hili kwenye [Microsoft Learn](https://docs.microsoft.com/learn/modules/web-development-101/accessibility/?WT.mc_id=academic-77807-sagibbon)!
 
-## Kuelewa Teknolojia Za Kusaidia
+> Unaweza kujifunza somo hili kwenye [Microsoft Learn](https://learn.microsoft.com/training/modules/web-development-101/accessibility/?WT.mc_id=academic-77807-sagibbon)!
 
-Kabla hatujaanza kuandika msimbo, tuchukue muda kuelewa jinsi watu wenye uwezo tofauti wanavyopata uzoefu wa wavuti. Hii si nadharia tu—kuelewa mifumo hii halisi ya kuvinjari kutakufanya kuwa mtaalamu bora zaidi!
+## Kuelewa Teknolojia saidizi
 
-Teknolojia za kusaidia ni zana za kushangaza ambazo husaidia watu wenye ulemavu kuingiliana na tovuti kwa njia ambazo zinaweza kukushangaza. Ukipata namna teknolojia hizi zinavyofanya kazi, kuunda uzoefu wa wavuti unaopatikana kwa wote kutakuwa rahisi zaidi kuelewa. Ni kama kujifunza kuona msimbo wako kwa macho ya mtu mwingine.
+Kabla hatujaanza kuandika msimbo, hebu tuchukue muda kuelewa jinsi watu wenye uwezo tofauti wanavyotumia wavuti. Haya si nadharia tu—kuelewa njia hizi halisi za kuvinjari kutakufanya kuwa msanidi bora zaidi!
 
-### Wasomaji wa skrini
+Teknolojia saidizi ni zana za ajabu zinazowasaidia watu wenye ulemavu kutumia tovuti kwa njia zinazoweza kukushangaza. Ukishaelewa jinsi teknolojia hizi zinavyofanya kazi, kuunda matumizi ya wavuti yanayofikika kunakuwa jambo la kawaida zaidi. Ni kama kujifunza kutazama msimbo wako kupitia macho ya mtu mwingine.
 
-[Wasomaji wa skrini](https://en.wikipedia.org/wiki/Screen_reader) ni vifaa vya kiteknolojia vyenye ufanisi ambavyo hubadilisha maandishi ya kidijitali kuwa matamshi au matokeo ya braille. Wakati wanatumika hasa kwa watu wenye ulemavu wa kuona, pia ni msaada mkubwa kwa watumiaji wenye matatizo ya kujifunza kama dyslexia.
+### Visomaji vya skrini
 
-Napenda kufikiria wasomaji wa skrini kama kuwa msimulizi mzuri sana anayeimba kitabu kwako. Huwanadi maudhui kwa sauti kwa mpangilio wa mantiki, hutangaza vipengele vinavyoshirikisha kama "kitufe" au "kiungo," na hutoa njia za mkato za kibodi za kuruka kuruka ukurasa. Lakini hapa ni kitu—wasomaji wa skrini wanaweza kufanya maajabu yao tu ikiwa tunaunda tovuti zikiwa na muundo sahihi na maudhui yenye maana. Hapa ndipo unapoingia wewe kama mtaalamu wa maendeleo!
+[Visomaji vya skrini](https://en.wikipedia.org/wiki/Screen_reader) ni teknolojia za kisasa zinazobadilisha maandishi ya dijitali kuwa sauti au maandishi ya nukta nundu. Ingawa hutumiwa hasa na watu wenye uoni hafifu, pia huwasaidia sana watumiaji wenye matatizo ya kujifunza kama vile disleksia.
 
-**Wasomaji maarufu wa skrini kwenye majukwaa mbalimbali:**
-- **Windows**: [NVDA](https://www.nvaccess.org/about-nvda/) (bure na maarufu zaidi), [JAWS](https://webaim.org/articles/jaws/), [Narrator](https://support.microsoft.com/windows/complete-guide-to-narrator-e4397a0d-ef4f-b386-d8ae-c172f109bdb1/?WT.mc_id=academic-77807-sagibbon) (imejengwa ndani)
-- **macOS/iOS**: [VoiceOver](https://support.apple.com/guide/voiceover/welcome/10) (imejengwa ndani na yenye uwezo mkubwa)
-- **Android**: [TalkBack](https://support.google.com/accessibility/android/answer/6283677) (imejengwa ndani)
-- **Linux**: [Orca](https://wiki.gnome.org/Projects/Orca) (bure na chanzo huria)
+Napenda kufikiria kisomaji cha skrini kama msimulizi mwenye akili sana anayekusomea kitabu. Husoma maudhui kwa sauti kwa mpangilio unaoeleweka, hutangaza vipengele shirikishi kama vile "kitufe" au "kiungo," na hutoa mikato ya kibodi ya kurukia sehemu mbalimbali za ukurasa. Lakini jambo muhimu ni hili—visomaji vya skrini vinaweza kufanya kazi yake vizuri tu tukijenga tovuti zenye muundo unaofaa na maudhui yenye maana. Hapo ndipo wewe kama msanidi unapohusika!
 
-**Jinsi wasomaji wa skrini wanavyovinjari maudhui ya wavuti:**
+**Visomaji maarufu vya skrini kwenye mifumo mbalimbali:**
+- **Windows**: [NVDA](https://www.nvaccess.org/about-nvda/) (bila malipo na maarufu zaidi), [JAWS](https://webaim.org/articles/jaws/), [Narrator](https://support.microsoft.com/en-us/accessibility/windows/narrator/complete-guide-to-narrator) (imejengewa ndani)
+- **macOS/iOS**: [VoiceOver](https://support.apple.com/guide/voiceover/welcome/10) (imejengewa ndani na yenye uwezo mkubwa)
+- **Android**: [TalkBack](https://support.google.com/accessibility/android/answer/6283677) (imejengewa ndani)
+- **Linux**: [Orca](https://wiki.gnome.org/Projects/Orca) (bila malipo na chanzo huria)
 
-Wasomaji wa skrini hutoa mbinu nyingi za kuvinjari ambazo hufanya kuvinjari kuwa rahisi kwa watumiaji wenye uzoefu:
-- **Kusoma kwa mfuatano**: Husoma maudhui kutoka juu hadi chini, kama kufuata kitabu
-- **Kuvinjari kwa alama za maeneo**: Kuruka kati ya sehemu za ukurasa (kichwa, nav, kuu, futi)
-- **Kuvinjari kwa vichwa**: Kuruka kati ya vichwa kuelewa muundo wa ukurasa
-- **Orodha za viungo**: Tengeneza orodha ya viungo vyote kwa upatikanaji wa haraka
-- **Dhibiti za fomu**: Vinjari moja kwa moja kati ya maeneo ya kuingiza na vitufe
+**Jinsi visomaji vya skrini vinavyopitia maudhui ya wavuti:**
 
-> 💡 **Hiki ni kitu kilichondhihirisha akili yangu**: 68% ya watumiaji wa wasomaji wa skrini huvinjari zaidi kwa vichwa ([Utafiti wa WebAIM](https://webaim.org/projects/screenreadersurvey9/#finding)). Hii ina maana muundo wa vichwa ni kama ramani ya watumiaji—ukifanya vibaya unawasaidia watu kupata njia haraka zaidi kupitia maudhui yako!
+Visomaji vya skrini hutoa mbinu mbalimbali za urambazaji zinazofanya kuvinjari kuwa na ufanisi kwa watumiaji wenye uzoefu:
+- **Kusoma kwa mfuatano**: Husoma maudhui kutoka juu hadi chini, kama kufuatilia kitabu
+- **Urambazaji wa maeneo muhimu**: Rukia kati ya sehemu za ukurasa (kichwa, urambazaji, sehemu kuu, kijachini)
+- **Urambazaji wa vichwa**: Rukia kati ya vichwa ili kuelewa muundo wa ukurasa
+- **Orodha za viungo**: Tengeneza orodha ya viungo vyote ili kuvifikia haraka
+- **Vidhibiti vya fomu**: Nenda moja kwa moja kati ya sehemu za kuingiza data na vitufe
 
-### Kuunda mtiririko wako wa upimaji
+> 💡 **Jambo lililonishangaza sana**: 68% ya watumiaji wa visomaji vya skrini hupitia maudhui hasa kwa kutumia vichwa ([Utafiti wa WebAIM](https://webaim.org/projects/screenreadersurvey9/#finding)). Hii ina maana kuwa muundo wa vichwa vyako ni kama ramani kwa watumiaji—ukiupanga vizuri, unawasaidia watu kupata njia katika maudhui yako haraka zaidi!
 
-Hapa kuna habari njema—upimaji mzuri wa ufikiaji hauhitaji kuwa mzito! Utataka kuunganisha zana za kiotomatiki (ni bora kwa kugundua matatizo dhahiri) na baadhi ya upimaji wa mkono. Hapa kuna mbinu ya kisistemati ambayo nimegundua hugundua matatizo mengi bila kutumia muda mwingi sana:
+### Kujenga utaratibu wako wa kupima
 
-**Mtiririko muhimu wa upimaji wa mkono:**
+Hizi ni habari njema—kupima ufikikaji kwa ufanisi si lazima kuwe jambo gumu! Utataka kuchanganya zana za kiotomatiki (ni bora sana katika kugundua matatizo yaliyo wazi) na majaribio ya moja kwa moja. Huu hapa utaratibu wa kimfumo ambao nimegundua kuwa hutambua matatizo mengi bila kutumia siku nzima:
+
+**Utaratibu muhimu wa majaribio ya mkono:**
 
 ```mermaid
 flowchart TD
-    A[🚀 Anza Kupima] --> B{⌨️ Uvinjari wa Kibodi}
-    B --> C[Tumia Tab kupitia vitu vyote vinavyoweza kushirikiana]
-    C --> D{🎧 Upimaji wa Kisomaji cha Skrini}
-    D --> E[Jaribio na NVDA/VoiceOver]
-    E --> F{🔍 Upimaji wa Kubadili Ukubwa}
-    F --> G[Badilisha ukubwa hadi 200% na upime utendaji]
-    G --> H{🎨 Ukaguzi wa Rangi/Mwingiliano}
-    H --> I[Thibitisha kuwa maandishi yote yanatimiza viwango vya mng’ao]
-    I --> J{👁️ Usimamizi wa Kuzingatia}
-    J --> K[Hakikisha viashirio vya kuzingatia vinaonekana]
-    K --> L[✅ Upimaji Umeisha]
+    A[🚀 Start Testing] --> B{⌨️ Keyboard Navigation}
+    B --> C[Tab through all interactive elements]
+    C --> D{🎧 Screen Reader Testing}
+    D --> E[Test with NVDA/VoiceOver]
+    E --> F{🔍 Zoom Testing}
+    F --> G[Zoom to 200% and test functionality]
+    G --> H{🎨 Color/Contrast Check}
+    H --> I[Verify all text meets contrast ratios]
+    I --> J{👁️ Focus Management}
+    J --> K[Ensure focus indicators are visible]
+    K --> L[✅ Testing Complete]
     
     style A fill:#e3f2fd
     style L fill:#e8f5e8
@@ -117,173 +119,176 @@ flowchart TD
     style H fill:#fce4ec
     style J fill:#e8eaf6
 ```
-**Orodha ya ukaguzi hatua kwa hatua:**
-1. **Kuvinjari kwa kibodi**: Tumia tu Tab, Shift+Tab, Enter, Space, na funguo za Mshale
-2. **Upimaji wa wasomaji wa skrini**: Washa NVDA, VoiceOver, au Narrator na vinjari ukiwa na macho yako yamefumba
-3. **Upimaji wa kunazana**: Pima kwa viwango vya kunazana 200% na 400%
-4. **Uhakiki wa mchanganyiko wa rangi**: Angalia maandishi yote na vipengele vya UI
-5. **Upimaji wa dalili za umakini**: Hakikisha vipengele vyote vinavyoshirikisha vina dalili za umakini zinazoonekana
 
-✅ **Anza na Lighthouse**: Fungua DevTools za kivinjari chako, endesha ukaguzi wa ufikiaji wa Lighthouse, kisha tumia matokeo kuongoza maeneo yako ya upimaji wa mkono.
+**Orodha ya ukaguzi wa majaribio hatua kwa hatua:**
+1. **Urambazaji wa kibodi**: Tumia Tab, Shift+Tab, Enter, Space, na vitufe vya mishale pekee
+2. **Jaribio la kisomaji cha skrini**: Washa NVDA, VoiceOver, au Narrator na uvinjari ukiwa umefumba macho
+3. **Jaribio la ukuzaji**: Jaribu viwango vya ukuzaji vya 200% na 400%
+4. **Uhakiki wa utofauti wa rangi**: Kagua maandishi yote na vipengele vyote vya kiolesura
+5. **Jaribio la viashiria vya fokasi**: Hakikisha vipengele vyote shirikishi vina hali za fokasi zinazoonekana
 
-### Zana za kunazana na kuongezea ukubwa
+✅ **Anza na Lighthouse**: Fungua DevTools za kivinjari chako, endesha ukaguzi wa ufikikaji wa Lighthouse, kisha tumia matokeo kuongoza maeneo utakayolenga katika majaribio yako ya mkono.
 
-Unajua jinsi unavyopiga kidole kunazana kwenye simu yako wakati maandishi ni madogo sana, au kuziangalia macho kidogo kwenye skrini ya kompyuta chini ya mwanga mkali? Watumiaji wengi hutegemea zana za kuongeza ukubwa kufanya maudhui yawe rahisi kusoma kila siku. Hii ni pamoja na watu wenye upofu mdogo, wazee, na mtu yeyote aliyewahi kujaribu kusoma tovuti nje.
+### Zana za ukuzaji na kufanya vitu vikubwa vionekane
 
-Teknolojia za kisasa za kunazana zimeendelea zaidi ya kuongeza ukubwa tu. Kuelewa jinsi zana hizi zinavyofanya kazi kutakusaidia kuunda muundo unaojibadilisha ambao unabaki kuwa bora na kuvutia hata wakati wa kunazana kwa kiwango chochote.
+Unajua jinsi wakati mwingine unavyobana skrini ya simu yako ili kukuza maandishi yanapokuwa madogo sana, au kukodoa macho kutazama skrini ya kompyuta yako ya mkononi kwenye mwanga mkali wa jua? Watumiaji wengi hutegemea zana za ukuzaji ili waweze kusoma maudhui kila siku. Hawa ni pamoja na watu wenye uoni hafifu, watu wazima, na mtu yeyote ambaye amewahi kujaribu kusoma tovuti akiwa nje.
 
-**Uwezo wa kunazana wa vivinjari vya kisasa:**
-- **Kunazana kwa ukurasa**: Hupanua maudhui yote kwa uwiano (maandishi, picha, muundo) - hii ni njia inayopendekezwa
-- **Kunazana kwa maandishi pekee**: Huongeza ukubwa wa fonti huku ikidumisha muundo wa awali
-- **Kidonge cha kunazana**: Mvuto wa kugusa kwenye simu kwa kuongeza ukubwa kwa muda mfupi
-- **Msaada wa kivinjari**: Vivinjari vyote vya kisasa vina msaada wa kunazana hadi 500% bila kuvunja utendaji
+Teknolojia za kisasa za ukuzaji zimeendelea zaidi ya kufanya vitu viwe vikubwa tu. Kuelewa jinsi zana hizi zinavyofanya kazi kutakusaidia kuunda miundo inayojibadilisha ambayo hubaki kufanya kazi na kuvutia katika kiwango chochote cha ukuzaji.
 
-**Programu maalum za kuongeza ukubwa:**
-- **Windows**: [Magnifier](https://support.microsoft.com/windows/use-magnifier-to-make-things-on-the-screen-easier-to-see-414948ba-8b1c-d3bd-8615-0e5e32204198) (imejengwa ndani), [ZoomText](https://www.freedomscientific.com/training/zoomtext/getting-started/)
-- **macOS/iOS**: [Zoom](https://www.apple.com/accessibility/mac/vision/) (imejengwa ndani na sifa za hali ya juu)
+**Uwezo wa kisasa wa ukuzaji wa kivinjari:**
+- **Ukuzaji wa ukurasa**: Hukuzia maudhui yote kwa uwiano (maandishi, picha, mpangilio) - hii ndiyo njia inayopendekezwa
+- **Ukuzaji wa maandishi pekee**: Huongeza ukubwa wa fonti huku ukidumisha mpangilio wa awali
+- **Kubana ili kukuza**: Usaidizi wa ishara ya simu kwa ukuzaji wa muda
+- **Usaidizi wa vivinjari**: Vivinjari vyote vya kisasa huunga mkono ukuzaji hadi 500% bila kuathiri utendaji
 
-> ⚠️ **Tafakari za Ubunifu**: WCAG inahitaji maudhui kubaki na kazi hata kama yamepandishwa ukubwa hadi 200%. Kiwango hiki, kusogea upande hadi upande kunapaswa kuwa kidogo, na vipengele vyote vinavyoshirikisha vinapaswa kubaki vinapatikana.
+**Programu maalum za ukuzaji:**
+- **Windows**: [Magnifier](https://support.microsoft.com/windows/use-magnifier-to-make-things-on-the-screen-easier-to-see-414948ba-8b1c-d3bd-8615-0e5e32204198) (imejengewa ndani), [ZoomText](https://www.freedomscientific.com/training/zoomtext/getting-started/)
+- **macOS/iOS**: [Zoom](https://www.apple.com/accessibility/mac/vision/) (imejengewa ndani pamoja na vipengele vya kina)
 
-✅ **Pima muundo wako unaojibadilisha**: Panua kivinjari chako hadi 200% na 400%. Je, muundo wako unajibadilisha kwa neema? Je, bado unaweza kufikia kila utendakazi bila kuchuja sana?
+> ⚠️ **Jambo la Kuzingatia katika Usanifu**: WCAG inahitaji maudhui yaendelee kufanya kazi yanapokuzwa hadi 200%. Katika kiwango hiki, usogezaji wa mlalo unapaswa kuwa mdogo, na vipengele vyote shirikishi vinapaswa kuendelea kufikika.
 
-## Zana za Kisasa za Upimaji wa Ufikiaji Rahisi
+✅ **Jaribu muundo wako unaojibadilisha**: Kuza kivinjari chako hadi 200% na 400%. Je, mpangilio wako unajirekebisha vizuri? Je, bado unaweza kufikia utendaji wote bila kusogeza skrini kupita kiasi?
 
-Sasa unapoelewa jinsi watu wanavyovinjari wavuti kwa kutumia teknolojia za kusaidia, tuchunguza zana zinazokusaidia kuunda na kupima tovuti zinazo patikana kwa wote.
+## Zana za Kisasa za Kupima Ufikikaji
 
-Fikiria hivi: zana za kiotomatiki ni nzuri kugundua matatizo dhahiri (kama kukosekana kwa maandishi ya alt), wakati upimaji wa mkono unakusaidia kuhakikisha tovuti yako inahisi nzuri kutumika katika dunia halisi. Pamoja, zinakupa uhakika kwamba tovuti zako zinatumika kwa kila mtu.
+Sasa kwa kuwa unaelewa jinsi watu wanavyovinjari wavuti kwa kutumia teknolojia saidizi, hebu tuchunguze zana zinazokusaidia kujenga na kupima tovuti zinazofikika.
 
-### Upimaji wa mchanganyiko wa rangi
+Fikiria hivi: zana za kiotomatiki ni nzuri katika kugundua matatizo yaliyo wazi (kama vile kukosekana kwa maandishi mbadala), huku majaribio ya moja kwa moja yakikusaidia kuhakikisha tovuti yako ni rahisi kutumia katika hali halisi. Kwa pamoja, yanakupa uhakika kuwa tovuti zako zinamfaa kila mtu.
 
-Hapa kuna habari njema: mchanganyiko wa rangi ni mojawapo ya matatizo ya kawaida ya ufikiaji rahisi, lakini pia ni miongoni mwa rahisi kutatuliwa. Mchanganyiko mzuri hufaidisha kila mtu—kuanzia watumiaji wenye ulemavu wa kuona hadi watu wanaojaribu kusoma simu zao pwani.
+### Kupima utofauti wa rangi
 
-**Matakwa ya mchanganyiko wa WCAG:**
+Hizi ni habari njema: utofauti wa rangi ni mojawapo ya matatizo ya kawaida ya ufikikaji, lakini pia ni mojawapo ya yaliyo rahisi zaidi kutatua. Utofauti mzuri huwanufaisha wote—kuanzia watumiaji wenye uoni hafifu hadi watu wanaojaribu kusoma simu zao ufukweni.
 
-| Aina ya Maandishi | WCAG AA (Chini) | WCAG AAA (Imboreshwa) |
+**Mahitaji ya utofauti wa rangi ya WCAG:**
+
+| Aina ya Maandishi | WCAG AA (Kiwango cha Chini) | WCAG AAA (Kilichoimarishwa) |
 |-----------|-------------------|---------------------|
-| **Maandishi ya kawaida** (chini ya 18pt) | uwiano wa 4.5:1 | uwiano wa 7:1 |
-| **Maandishi makubwa** (18pt+ au 14pt+ yenye herufi nzito) | uwiano wa 3:1 | uwiano wa 4.5:1 |
-| **Vipengele vya UI** (vitufe, mipaka ya fomu) | uwiano wa 3:1 | uwiano wa 3:1 |
+| **Maandishi ya kawaida** (chini ya 18pt) | Uwiano wa utofauti 4.5:1 | Uwiano wa utofauti 7:1 |
+| **Maandishi makubwa** (18pt+ au 14pt+ kwa herufi nzito) | Uwiano wa utofauti 3:1 | Uwiano wa utofauti 4.5:1 |
+| **Vipengele vya kiolesura** (vitufe, mipaka ya fomu) | Uwiano wa utofauti 3:1 | Uwiano wa utofauti 3:1 |
 
-**Zana muhimu za upimaji:**
-- [Colour Contrast Analyser](https://www.tpgi.com/color-contrast-checker/) - Programu ya desktop yenye chaguo la rangi
-- [WebAIM Contrast Checker](https://webaim.org/resources/contrastchecker/) - Mtandaoni na maoni ya papo hapo
-- [Stark](https://www.getstark.co/) - Kiendelezi cha zana za kubuni kwa Figma, Sketch, Adobe XD
-- [Accessible Colors](https://accessible-colors.com/) - Tafuta rangi zinazo patikana kwa watu wote
+**Zana muhimu za kupima:**
+- [Colour Contrast Analyser](https://www.tpgi.com/color-contrast-checker/) - Programu ya kompyuta yenye kichagua rangi
+- [WebAIM Contrast Checker](https://webaim.org/resources/contrastchecker/) - Zana ya wavuti yenye maoni ya papo hapo
+- [Stark](https://www.getstark.co/) - Programu-jalizi ya zana za usanifu kwa Figma, Sketch, Adobe XD
+- [Accessible Colors](https://accessible-colors.com/) - Tafuta paleti za rangi zinazofikika
 
-✅ **Tengeneza mchanganyiko bora wa rangi**: Anza na rangi za chapa yako na tumia zana za mchanganyiko kuunda mabadiliko yanayopatikana. Andika hizi kama tokeni za rangi za mfumo wako wa kubuni unaopatikana.
+✅ **Unda paleti bora za rangi**: Anza na rangi za chapa yako na utumie vikagua utofauti kuunda matoleo yanayofikika. Yaweke katika kumbukumbu kama tokeni za rangi zinazofikika za mfumo wako wa usanifu.
 
-### Ukaguzi kamili wa ufikiaji rahisi
+### Ukaguzi wa kina wa ufikikaji
 
-Upimaji bora zaidi wa ufikiaji rahisi unaunganisha mbinu nyingi. Hakuna zana moja inayogundua yote, hivyo kuunda utaratibu wa upimaji kwa njia mbalimbali huhakikisha ukaguzi wa kina.
+Upimaji bora zaidi wa ufikikaji huchanganya mbinu mbalimbali. Hakuna zana moja inayoweza kugundua kila kitu, kwa hiyo kujenga utaratibu wa majaribio unaotumia mbinu tofauti huhakikisha ukaguzi wa kina.
 
-**Upimaji wa kivinjari (umejengwa ndani ya DevTools):**
-- **Chrome/Edge**: Ukaguzi wa ufikiaji wa Lighthouse + Paneli ya Ufikiaji
-- **Firefox**: Mchunguzi wa Ufikiaji na mtazamo wa mti wa kina
-- **Safari**: Tabu ya ukaguzi kwenye Web Inspector na simulizi ya VoiceOver
+**Upimaji kupitia kivinjari (umejengewa ndani ya DevTools):**
+- **Chrome/Edge**: Ukaguzi wa ufikikaji wa Lighthouse + paneli ya Ufikikaji
+- **Firefox**: Kikaguzi cha Ufikikaji chenye mwonekano wa kina wa mti
+- **Safari**: Kichupo cha Ukaguzi katika Web Inspector chenye uigaji wa VoiceOver
 
-**Viongezeo vya kitaalamu vya upimaji:**
-- [axe DevTools](https://www.deque.com/axe/devtools/) - Ukaguzi wa kiotomatiki wa viwango vya sekta
-- [WAVE](https://wave.webaim.org/extension/) - Maoni ya kuona na kuonyesha makosa
-- [Accessibility Insights](https://accessibilityinsights.io/) - Suite kamili ya upimaji ya Microsoft
+**Viendelezi vya kitaalamu vya upimaji:**
+- [axe DevTools](https://www.deque.com/axe/devtools/) - Upimaji wa kiotomatiki unaotumika kama kiwango cha sekta
+- [WAVE](https://wave.webaim.org/extension/) - Maoni ya kuona yenye uangaziaji wa makosa
+- [Accessibility Insights](https://accessibilityinsights.io/) - Kifurushi kamili cha Microsoft cha upimaji
 
-**Amri za mstari na ushirikiano wa CI/CD:**
+**Ujumuishaji wa mstari wa amri na CI/CD:**
 - [axe-core](https://github.com/dequelabs/axe-core) - Maktaba ya JavaScript kwa upimaji wa kiotomatiki
-- [Pa11y](https://pa11y.org/) - Zana ya upimaji wa ufikiaji kwa amri za mstari
-- [Lighthouse CI](https://github.com/GoogleChrome/lighthouse-ci) - Alama za ufikiaji wa kiotomatiki
+- [Pa11y](https://pa11y.org/) - Zana ya kupima ufikikaji kupitia mstari wa amri
+- [Lighthouse CI](https://github.com/GoogleChrome/lighthouse-ci) - Upimaji wa kiotomatiki wa alama za ufikikaji
 
-> 🎯 **Lengo la upimaji**: Lenga alama ya ufikiaji ya Lighthouse ya 95+ kama msingi wako. Kumbuka, zana za kiotomatiki hugundua tu takriban 30-40% ya matatizo ya ufikiaji—upimaji wa mkono bado ni muhimu!
+> 🎯 **Lengo la Upimaji**: Lenga kupata alama ya ufikikaji ya Lighthouse ya 95+ kama kiwango chako cha msingi. Kumbuka, zana za kiotomatiki hugundua takriban 30-40% tu ya matatizo ya ufikikaji—upimaji wa mkono bado ni muhimu!
 
-### 🧠 **Kukagua Ujuzi wa Upimaji: Tayari Kupata Matatizo?**
+### 🧠 **Jaribio la Ujuzi wa Upimaji: Uko Tayari Kugundua Matatizo?**
 
-**Tuitaone jinsi unavyo jisikia kuhusu upimaji wa ufikiaji:**
-- Ni njia gani ya upimaji inayokuonekana kufaa zaidi kwako kwa sasa?
-- Je, unaweza kufikiria kutumia tu kibodi kuvinjari siku nzima?
-- Ni kizuizi kipi cha ufikiaji rahisi ambacho umepitia binafsi mtandaoni?
+**Hebu tuone unavyojisikia kuhusu upimaji wa ufikikaji:**
+- Ni mbinu gani ya upimaji inayoonekana rahisi zaidi kwako kuanza nayo sasa hivi?
+- Je, unaweza kufikiria kutumia urambazaji wa kibodi pekee kwa siku nzima?
+- Ni kizuizi gani kimoja cha ufikikaji ambacho umekutana nacho binafsi mtandaoni?
 
 ```mermaid
-pie title "Matatizo ya Ufikiaji Yaliyogunduliwa na Njia Mbali Mbali"
-    "Vyombo vya Kielektroniki" : 35
-    "Ujaribu wa Mikono" : 40
-    "Maoni ya Watumiaji" : 25
+pie title "Accessibility Issues Caught by Different Methods"
+    "Automated Tools" : 35
+    "Manual Testing" : 40
+    "User Feedback" : 25
 ```
-> **Kiongezaji wa kujiamini**: Wapimaji wa kitaalamu wa ufikiaji hutumia mchanganyiko huu halisi wa mbinu. Unajifunza mazoea ya kiwango cha sekta!
 
-## Kujenga Ufikiaji Rahisi Kutoka Mwanzoni
+> **Nyongeza ya kujiamini**: Wapimaji wa kitaalamu wa ufikikaji hutumia mchanganyiko huu huu wa mbinu. Unajifunza mbinu zinazotumika kama kiwango katika sekta!
 
-Ufikiaji rahisi hufanikiwa kwa kuujenga kwenye msingi wako tangu siku ya kwanza. Najua ni rahisi kudhani "Nitaongeza ufikiaji baadaye," lakini hiyo ni kama kujaribu kuongeza kizingiti cha wheelchair kwenye nyumba baada ya kujengwa. Inawezekana? Ndiyo. Rahisi? Sio kweli.
+## Kujenga Ufikikaji Kuanzia Msingi
 
-Fikiria ufikiaji rahisi kama kupanga nyumba—ni rahisi zaidi kujumuisha upatikanaji wa kiti cha magurudumu kwenye mipango yako ya awali ya usanifu kuliko kubadilisha kila kitu baadaye.
+Ufunguo wa kufanikisha ufikikaji ni kuujumuisha katika msingi wako tangu siku ya kwanza. Najua inavutia kufikiria "Nitaongeza ufikikaji baadaye," lakini hiyo ni kama kujaribu kuongeza njia panda kwenye nyumba baada ya kujengwa. Inawezekana? Ndiyo. Ni rahisi? Si hasa.
 
-### Kanuni za POUR: Msingi wako wa ufikiaji rahisi
+Fikiria ufikikaji kama kupanga nyumba—ni rahisi zaidi kujumuisha ufikikaji wa viti vya magurudumu katika mipango yako ya awali ya usanifu kuliko kurekebisha kila kitu baadaye.
 
-Miongozo ya Ufikiaji wa Maudhui ya Wavuti (WCAG) imejengwa kwa misingi minne ya msingi inayojulikana kama POUR. Usijali—hizi si dhana za maktaba za kitaaluma! Ni miongozo ya vitendo ya kuunda maudhui yanayofanya kazi kwa kila mtu.
+### Kanuni za POUR: Msingi wako wa ufikikaji
 
-Ukifanya kazi na POUR, kufanya maamuzi kuhusu ufikiaji rahisi kutakuwa rahisi zaidi kuelewa. Ni kama kuwa na orodha ya ukaguzi wa akili inayoongoza chaguzi zako za kubuni. Hebu tugawanye:
+Miongozo ya Ufikikaji wa Maudhui ya Wavuti (WCAG) imejengwa kuzunguka kanuni nne za msingi zinazounda kifupi cha POUR. Usijali—hizi si dhana ngumu za kitaaluma! Kwa kweli ni miongozo ya vitendo ya kuunda maudhui yanayomfaa kila mtu.
+
+Ukishaelewa POUR, kufanya maamuzi kuhusu ufikikaji kunakuwa jambo la kawaida zaidi. Ni kama kuwa na orodha ya kiakili inayokuongoza katika maamuzi yako ya usanifu. Hebu tuchambue:
 
 ```mermaid
 flowchart LR
-    A[🔍 INAWEZEKANA KUONEKANA<br/>Je, watumiaji wanaweza kuihisi?] --> B[🎮 INAWEZEKANA KUTUMIA<br/>Je, watumiaji wanaweza kuitumia?]
-    B --> C[📖 INAWEZEKANA KUELEWA<br/>Je, watumiaji wanaweza kuelewa?]
-    C --> D[💪 IMARA<br/>Je, inafanya kazi kila mahali?]
+    A[🔍 PERCEIVABLE<br/>Can users sense it?] --> B[🎮 OPERABLE<br/>Can users use it?]
+    B --> C[📖 UNDERSTANDABLE<br/>Can users get it?]
+    C --> D[💪 ROBUST<br/>Does it work everywhere?]
     
-    A1[Maandishi ya Alt<br/>Maelezo ya sauti<br/>Tofauti] --> A
-    B1[Kuingia kwa kibodi<br/>Hakuna shambulio la kifafa<br/>Muda wa mipaka] --> B
-    C1[Lugha wazi<br/>Inayotabirika<br/>Msaada wa makosa] --> C
-    D1[Msimbo halali<br/>Inayolingana<br/>Imara kwa siku zijazo] --> D
+    A1[Alt text<br/>Captions<br/>Contrast] --> A
+    B1[Keyboard access<br/>No seizures<br/>Time limits] --> B
+    C1[Clear language<br/>Predictable<br/>Error help] --> C
+    D1[Valid code<br/>Compatible<br/>Future-proof] --> D
     
     style A fill:#e1f5fe
     style B fill:#e8f5e8
     style C fill:#fff3e0
     style D fill:#f3e5f5
 ```
-**🔍 Kutambulika**: Taarifa lazima ziwasilishwe kwa njia ambazo watumiaji wanaweza kuziona kupitia hisia zao zilizopo
 
-- Toa mbadala wa maandishi kwa maudhui yasiyo ya maandishi (picha, video, sauti)
-- Hakikisha mchanganyiko wa rangi wa kutosha kwa maandishi yote na vipengele vya UI
-- Toa manukuu na waraka wa maandishi kwa maudhui ya multimedia
-- Buni maudhui ambayo yanabaki na utendaji wakati yanapopakuliwa ukubwa hadi 200%
-- Tumia sifa nyingi za hisia (sio rangi tu) kuwasilisha taarifa
+**🔍 Inayotambulika**: Taarifa lazima ziweze kuwasilishwa kwa njia ambazo watumiaji wanaweza kuzitambua kupitia hisi walizonazo
 
-**🎮 Kufikia**: Vipengele vyote vya kiolesura vinapaswa kufikiwa kupitia mbinu za kuingiza zilizopo
+- Toa matoleo ya maandishi kwa maudhui yasiyo ya maandishi (picha, video, sauti)
+- Hakikisha kuna utofauti wa rangi wa kutosha kwa maandishi yote na vipengele vyote vya kiolesura
+- Toa manukuu na nakala za maandishi kwa maudhui ya midia anuwai
+- Sanifu maudhui yanayoendelea kufanya kazi yanapokuzwa hadi 200%
+- Tumia sifa nyingi za hisi (si rangi pekee) kuwasilisha taarifa
 
-- Fanya utendaji wote upatikane kupitia kuvinjari kwa kibodi pekee
-- Wape watumiaji muda wa kutosha kusoma na kuingiliana na maudhui
-- Epuka maudhui yanayosababisha kifafa au matatizo ya vestibular
-- Saidia watumiaji kuvinjari kwa ufanisi na muundo wazi na alama za maeneo
-- Hakikisha vipengele vinavyoshirikisha vina ukubwa wa madhumuni unaotosheleza (minimum 44px)
+**🎮 Inayoweza Kuendeshwa**: Vipengele vyote vya kiolesura lazima viweze kuendeshwa kwa kutumia mbinu za kuingiza data zinazopatikana
 
-**📖 Kueleweka**: Taarifa na utendakazi wa UI vinapaswa kuwa wazi na kueleweka
+- Fanya utendaji wote ufikike kupitia urambazaji wa kibodi
+- Wape watumiaji muda wa kutosha wa kusoma na kutumia maudhui
+- Epuka maudhui yanayosababisha kifafa au matatizo ya mfumo wa usawaziko wa mwili
+- Wasaidie watumiaji kuvinjari kwa ufanisi kwa muundo na maeneo muhimu yaliyo wazi
+- Hakikisha vipengele shirikishi vina sehemu lengwa za ukubwa wa kutosha (angalau 44px)
 
-- Tumia lugha wazi na rahisi inayofaa hadhira yako
-- Hakikisha maudhui yanaonekana na kufanya kazi kwa njia zinazotarajiwa na thabiti
-- Toa maelekezo wazi na ujumbe za makosa kwa ingizo la mtumiaji
-- Msaidie watumiaji kuelewa na kusahihisha makosa katika fomu
-- Panga maudhui kwa mpangilio wa kusoma wenye mantiki na mpangilio wa taarifa
+**📖 Inayoeleweka**: Taarifa na utendaji wa kiolesura lazima viwe wazi na rahisi kueleweka
 
-**💪 Imara**: Maudhui lazima yafanye kazi kwa kuaminika kupitia teknolojia mbalimbali na vifaa vya kusaidia
+- Tumia lugha iliyo wazi na rahisi inayofaa hadhira yako
+- Hakikisha maudhui yanaonekana na kufanya kazi kwa njia zinazotabirika na thabiti
+- Toa maagizo na ujumbe wa hitilafu ulio wazi kwa taarifa zinazowekwa na mtumiaji
+- Wasaidie watumiaji kuelewa na kusahihisha makosa katika fomu
+- Panga maudhui kwa mpangilio wa usomaji unaoeleweka na ngazi ya taarifa
 
-- **Tumia HTML halali, ya maana kama msingi wako**
-- **Hakikisha uendeshaji na teknolojia za kusaidia za sasa na za baadaye**
-- **Fuata viwango vya wavuti na mazoea bora ya alama**
-- **Jaribu katika vivinjari tofauti, vifaa, na zana za kusaidia**
-- **Panga yaliyomo ili yaanguke polepole pale vipengele vya hali ya juu havitiwi maana**
+**💪 Imara**: Maudhui lazima yafanye kazi kwa kutegemewa katika teknolojia na vifaa saidizi mbalimbali
 
-### 🎯 **Ukaguzi wa Kanuni za POUR: Kufanya Ize**
+- **Tumia HTML halali ya kisemantiki kama msingi wako**
+- **Hakikisha ulinganifu na teknolojia saidizi za sasa na zijazo**
+- **Fuata viwango vya wavuti na mbinu bora za uandishi wa alama**
+- **Jaribu katika vivinjari, vifaa na zana saidizi mbalimbali**
+- **Panga maudhui ili yabaki yakifanya kazi vizuri vipengele vya kina visipoungwa mkono**
 
-**Fikiria haraka kuhusu misingi:**
-- Je, unaweza kufikiria kipengele cha tovuti kinachoshindwa kila kanuni ya POUR?
-- Ni kanuni ipi inayohisi kuwa ya asili kwako kama msanidi programu?
-- Kanuni hizi zinaweza kuboresha muundo kwa kila mtu vipi, si kwa watumiaji walio na ulemavu tu?
+### 🎯 **Jaribio la Kanuni za POUR: Kufanya Ziwe Sehemu Yako**
+
+**Tafakari fupi kuhusu misingi:**
+- Je, unaweza kufikiria kipengele cha tovuti kinachokiuka kila kanuni ya POUR?
+- Ni kanuni gani inayoonekana rahisi zaidi kwako kama msanidi?
+- Kanuni hizi zinawezaje kuboresha usanifu kwa kila mtu, si watumiaji wenye ulemavu pekee?
 
 ```mermaid
 quadrantChart
-    title MATRITI YA MABADILIKO YA PRINCIPLES ZA POUR
-    x-axis Juhudi Ndogo --> Juhudi Kuu
-    y-axis Athari Ndogo --> Athari Kuu
-    quadrant-1 Mafanikio ya Haraka
-    quadrant-2 Miradi Mikubwa
-    quadrant-3 Fikiria Baadaye
-    quadrant-4 Mkazo Mkakati
+    title POUR Principles Impact Matrix
+    x-axis Low Effort --> High Effort
+    y-axis Low Impact --> High Impact
+    quadrant-1 Quick Wins
+    quadrant-2 Major Projects
+    quadrant-3 Consider Later
+    quadrant-4 Strategic Focus
     
     Alt Text: [0.2, 0.9]
     Color Contrast: [0.3, 0.8]
@@ -292,26 +297,27 @@ quadrantChart
     ARIA Complex: [0.8, 0.7]
     Screen Reader Testing: [0.7, 0.6]
 ```
-> **Kumbuka**: Anza na maboresho yenye athari kubwa na juhudi ndogo. HTML ya kihisia na maandishi ya alt hukupa ongezeko kubwa la upatikanaji kwa juhudi ndogo!
 
-## Kuunda Muundo wa Kuonekana Unaopatikana
+> **Kumbuka**: Anza na maboresho yenye athari kubwa na yanayohitaji juhudi kidogo. HTML ya kisemantiki na maandishi mbadala hukupa ongezeko kubwa zaidi la ufikikaji kwa juhudi ndogo zaidi!
 
-Muundo mzuri wa kuonekana na upatikanaji huenda sambamba. Unapobuni ukiwa na upatikanaji akilini, mara nyingi unagundua kwamba vikwazo hivi hutoa suluhisho safi na maridadi zaidi linalonufaisha watumiaji wote.
+## Kuunda Usanifu wa Mwonekano Unaofikika
 
-Tuchunguze jinsi ya kuunda miundo inayovutia kwa macho inayofaa kwa kila mtu, bila kujali uwezo wao wa kuona au hali wanavyotazama yaliyomo yako.
+Muundo mzuri wa kuona na ufikivu huenda pamoja. Unapobuni ukizingatia ufikivu, mara nyingi hugundua kuwa vikwazo hivi huleta suluhisho safi na maridadi zaidi yanayowanufaisha watumiaji wote.
 
-### Mikakati ya rangi na upatikanaji wa kuona
+Hebu tuchunguze jinsi ya kuunda miundo inayovutia machoni na inayomfaa kila mtu, bila kujali uwezo wake wa kuona au hali anazotumia kutazama maudhui yako.
 
-Rangi ni zana yenye nguvu kwa mawasiliano, lakini haitakiwi kuwa njia pekee ya kutoa taarifa muhimu. Kubuni zaidi ya rangi huunda uzoefu thabiti, jumuishi unaofanya kazi katika hali zaidi.
+### Mikakati ya rangi na ufikivu wa kuona
 
-**Buni kwa ajili ya tofauti za kuona rangi:**
+Rangi ni njia bora ya kuwasiliana, lakini haipaswi kamwe kuwa njia pekee ya kuwasilisha taarifa muhimu. Kubuni bila kutegemea rangi hutengeneza matumizi jumuishi na thabiti zaidi yanayofanya kazi katika hali nyingi zaidi.
 
-Takriban asilimia 8 ya wanaume na 0.5% ya wanawake wana aina fulani ya tofauti ya kuona rangi (mara nyingi huitwa "kupofu rangi"). Aina zinazojulikana zaidi ni:
-- **Deuteranopia**: Ugumu kutofautisha nyekundu na kijani
-- **Protanopia**: Nyekundu inaonekana dhaifu zaidi
-- **Tritanopia**: Ugumu na buluu na manjano (adimu)
+**Buni ukizingatia tofauti za uwezo wa kuona rangi:**
 
-**Mikakati jumuishi ya rangi:**
+Takriban 8% ya wanaume na 0.5% ya wanawake wana aina fulani ya tofauti katika uwezo wa kuona rangi (ambayo mara nyingi huitwa "upofu wa rangi"). Aina zinazojulikana zaidi ni:
+- **Deuteranopia**: Ugumu wa kutofautisha nyekundu na kijani
+- **Protanopia**: Rangi nyekundu huonekana hafifu zaidi
+- **Tritanopia**: Ugumu wa kutofautisha samawati na njano (nadra)
+
+**Mikakati ya rangi jumuishi:**
 
 ```css
 /* ❌ Bad: Using only color to indicate status */
@@ -338,19 +344,19 @@ Takriban asilimia 8 ya wanaume na 0.5% ya wanawake wana aina fulani ya tofauti y
 }
 ```
 
-**Zaidi ya mahitaji ya msingi ya mlinganyo wa rangi:**
-- Jaribu uchaguzi wako wa rangi na simulator za upofu wa rangi
-- Tumia mifumo, muundo, au maumbo sambamba na rangi
-- Hakikisha hali za mwingiliano zinaweza kutofautishwa bila rangi
-- Fikiria jinsi muundo wako unaonekana katika hali ya mkanganyiko wa juu
+**Zaidi ya mahitaji ya msingi ya utofautishaji:**
+- Jaribu chaguo zako za rangi kwa kutumia viigaji vya upofu wa rangi
+- Tumia mifumo, maumbo ya uso au maumbo pamoja na uwekaji wa alama za rangi
+- Hakikisha hali za vipengele shirikishi bado zinaweza kutofautishwa bila kutumia rangi
+- Fikiria jinsi muundo wako unavyoonekana katika hali ya utofautishaji wa juu
 
-✅ **Jaribu upatikanaji wa rangi zako**: Tumia zana kama [Coblis](https://www.color-blindness.com/coblis-color-blindness-simulator/) kuona jinsi tovuti yako inavyoonekana kwa watumiaji wenye aina tofauti za kuona rangi.
+✅ **Jaribu ufikivu wa rangi zako**: Tumia zana kama [Coblis](https://www.color-blindness.com/coblis-color-blindness-simulator/) kuona jinsi tovuti yako inavyoonekana kwa watumiaji wenye aina tofauti za uwezo wa kuona rangi.
 
-### Viashirio vya umakini na muundo wa mwingiliano
+### Viashiria vya umakini na usanifu wa mwingiliano
 
-Viashirio vya umakini ni sawa na mshale wa kidijitali—vinaonyesha wapiga kibodi wapi wako kwenye ukurasa. Viashirio vya umakini vilivyo vizuri huongeza uzoefu kwa kila mtu kwa kufanya mwingiliano wazi na unaotarajiwa.
+Viashiria vya umakini ni sawa na kielekezi cha dijitali—huwaonyesha watumiaji wa kibodi walipo kwenye ukurasa. Viashiria vya umakini vilivyobuniwa vizuri huboresha matumizi kwa kila mtu kwa kufanya mwingiliano uwe wazi na unaotabirika.
 
-**Mambo ya kufuata kwa viashirio vya umakini vya kisasa:**
+**Mbinu bora za kisasa za viashiria vya umakini:**
 
 ```css
 /* Enhanced focus styles that work across browsers */
@@ -379,36 +385,36 @@ button:focus:not(:focus-visible) {
 }
 ```
 
-**Mahitaji ya kiashirio cha umakini:**
-- **Kuonekana**: Lazima iwe na mlinganyo wa angalau 3:1 na vitu vinavyozunguka
-- **Upana**: Unene wa angalau 2px kuzunguka kipengele chote
-- **Kubaki**: Inapaswa kubaki kuonekana hadi umakini uhamie mahali pengine
-- **Tofauti**: Lazima ionekane tofauti kwa macho kutoka kwa hali zingine za UI
+**Mahitaji ya viashiria vya umakini:**
+- **Kuonekana**: Lazima viwe na uwiano wa utofautishaji wa angalau 3:1 na vipengele vinavyovizunguka
+- **Upana**: Unene wa angalau 2px kuzunguka kipengele kizima
+- **Kuendelea kuonekana**: Vinapaswa kuendelea kuonekana hadi umakini uhamie mahali pengine
+- **Kutofautika**: Lazima vionekane tofauti na hali nyingine za UI
 
-> 💡 **Ushauri wa Kubuni**: Viashirio bora vya umakini mara nyingi hutumia mchanganyiko wa mipaka, kivuli cha kisanduku, na mabadiliko ya rangi kuhakikisha kuonekana kwa mandhari na muktadha tofauti.
+> 💡 **Dokezo la Ubunifu**: Viashiria bora vya umakini mara nyingi hutumia mchanganyiko wa outline, box-shadow na mabadiliko ya rangi ili kuhakikisha vinaonekana kwenye mandharinyuma na miktadha tofauti.
 
-✅ **Kagua viashirio vya umakini**: Tumia Tab kuzunguka kwenye tovuti yako na angalia vipengele vyenye viashirio vya umakini vya wazi. Kuna vishawishi vingi vigumu kuiona au havipo kabisa?
+✅ **Kagua viashiria vya umakini**: Tembea kwenye tovuti yako kwa kutumia Tab na uangalie ni vipengele vipi vilivyo na viashiria vya umakini vilivyo wazi. Je, kuna vigumu kuviona au ambavyo havipo kabisa?
 
-### HTML ya Kihisia: Msingi wa Upatikanaji
+### HTML ya kisemantiki: Msingi wa ufikivu
 
-HTML ya kihisia ni kama kumpa teknolojia za msaada mfumo wa GPS wa tovuti yako. Unapotumia vipengele sahihi vya HTML kwa madhumuni hayo, unatoa kwa zana kama wasomaji wa skrini, vibodi, na zingine ramani ya kina kusaidia watumiaji kusafiri kwa ufanisi.
+HTML ya kisemantiki ni kama kuipa teknolojia saidizi mfumo wa GPS wa tovuti yako. Unapotumia vipengele sahihi vya HTML kwa madhumuni yaliyokusudiwa, kimsingi unawapa visomaji skrini, kibodi na zana nyingine ramani ya kina inayowasaidia watumiaji kuvinjari kwa ufanisi.
 
-Hapa kuna mufano uliogusa: html ya kihisia ni tofauti kati ya maktaba iliyoandaliwa vyema yenye makundi wazi na alama za msaada dhidi ya ghala ambapo vitabu vinaachwa kiholela. Pamoja na kwamba pande zote zina vitabu sawa, ni ipi ungapendelea kutafuta kitu?
+Huu hapa mfano ulionielewesha vizuri: HTML ya kisemantiki ni tofauti kati ya maktaba iliyopangwa vizuri yenye kategoria zilizo wazi na ishara zenye manufaa, na ghala ambamo vitabu vimetapakaa kiholela. Maeneo yote mawili yana vitabu vilevile, lakini ungependa kujaribu kutafuta kitu katika eneo lipi? Ndiyo kabisa!
 
 ```mermaid
 flowchart TD
-    A[🏠 Hati ya HTML] --> B[📰 kichwa]
+    A[🏠 HTML Document] --> B[📰 header]
     A --> C[🧭 nav]
-    A --> D[📄 kuu]
-    A --> E[📋 miguuko]
+    A --> D[📄 main]
+    A --> E[📋 footer]
     
-    B --> B1[h1: Jina la Tovuti<br/>Nembo & chapa]
-    C --> C1[ul: Urambazaji<br/>Viungo vikuu]
-    D --> D1[makala: Yaliyomo<br/>sehemu: Sehemu ndogo]
-    D --> D2[aside: Ukanda wa upande<br/>Yaliyohusiana]
-    E --> E1[nav: Viungo vya miguuko<br/>Taarifa za Haki miliki]
+    B --> B1[h1: Site Name<br/>Logo & branding]
+    C --> C1[ul: Navigation<br/>Primary links]
+    D --> D1[article: Content<br/>section: Subsections]
+    D --> D2[aside: Sidebar<br/>Related content]
+    E --> E1[nav: Footer links<br/>Copyright info]
     
-    D1 --> D1a[h1: Kichwa cha ukurasa<br/>h2: Sehemu kuu<br/>h3: Sehemu ndogo]
+    D1 --> D1a[h1: Page title<br/>h2: Major sections<br/>h3: Subsections]
     
     style A fill:#e3f2fd
     style B fill:#e8f5e8
@@ -416,7 +422,8 @@ flowchart TD
     style D fill:#f3e5f5
     style E fill:#e0f2f1
 ```
-**Vipengele vya kujenga muundo wa ukurasa unaopatikana:**
+
+**Vipengele vya msingi vya muundo wa ukurasa unaofikika:**
 
 ```html
 <!-- Landmark elements provide page navigation structure -->
@@ -471,62 +478,63 @@ flowchart TD
 </footer>
 ```
 
-**Kwa nini HTML ya kihisia hubadilisha upatikanaji:**
+**Kwa nini HTML ya kisemantiki hubadilisha ufikivu:**
 
-| Kipengele cha Kihisia | Madhumuni | Faida kwa Msomaji wa Skrini |
-|-----------------------|-----------|-----------------------------|
-| `<header>` | Kichwa cha ukurasa au sehemu | "Maeneo ya bendera" - urambazaji haraka juu |
-| `<nav>` | Viungo vya urambazaji | "Maeneo ya urambazaji" - orodha ya sehemu za nav |
-| `<main>` | Yaliyomo kuu ya ukurasa | "Maeneo kuu" - ruka moja kwa moja kwenye yaliyomo |
-| `<article>` | Yaliyomo huru | Tangaza mipaka ya makala |
-| `<section>` | Makundi ya yaliyomo yaliyo na mada | Hutoa muundo wa yaliyomo |
-| `<aside>` | Yaliyomo ya upande yanayohusiana | "Maeneo ya nyongeza" |
-| `<footer>` | Msingi wa ukurasa au sehemu | "Maeneo ya taarifa za maudhui" |
+| Kipengele cha Kisemantiki | Madhumuni | Manufaa kwa Kisomaji Skrini |
+|------------------|---------|----------------------|
+| `<header>` | Kichwa cha ukurasa au sehemu | "Alama ya bango" - urambazaji wa haraka hadi juu |
+| `<nav>` | Viungo vya urambazaji | "Alama ya urambazaji" - orodha ya sehemu za urambazaji |
+| `<main>` | Maudhui makuu ya ukurasa | "Alama kuu" - ruka moja kwa moja hadi kwenye maudhui |
+| `<article>` | Maudhui yanayojitegemea | Hutangaza mipaka ya makala |
+| `<section>` | Makundi ya maudhui yenye mada | Hutoa muundo wa maudhui |
+| `<aside>` | Maudhui ya pembeni yanayohusiana | "Alama ya ziada" |
+| `<footer>` | Kijachini cha ukurasa au sehemu | "Alama ya taarifa za maudhui" |
 
-**Nguvu za wasomaji wa skrini na HTML ya kihisia:**
-- **Urambazaji wa maeneo**: Ruka kati ya sehemu kuu za ukurasa mara moja
-- **Muhtasari wa vichwa**: Tengeneza jedwali la yaliyomo kutoka kwa muundo wa vichwa vyako
-- **Orodha ya vipengele**: Tengeneza orodha ya viungo vyote, vitufe, au vidhibiti vya fomu
-- **Ufahamu wa muktadha**: Elewa uhusiano kati ya sehemu za yaliyomo
+**Uwezo mkubwa wa visomaji skrini kwa kutumia HTML ya kisemantiki:**
+- **Urambazaji wa alama**: Ruka papo hapo kati ya sehemu kuu za ukurasa
+- **Muhtasari wa vichwa**: Tengeneza jedwali la yaliyomo kutokana na muundo wa vichwa vyako
+- **Orodha za vipengele**: Tengeneza orodha za viungo, vitufe au vidhibiti vya fomu vyote
+- **Uelewa wa muktadha**: Elewa uhusiano kati ya sehemu za maudhui
 
-> 🎯 **Jaribio la Haraka**: Jaribu kuvinjari tovuti yako kwa msomaji wa skrini ukitumia njia za haraka za maeneo (D kwa eneo, H kwa kichwa, K kwa kiungo katika NVDA/JAWS). Je, urambazaji unafanya maana?
+> 🎯 **Jaribio la Haraka**: Jaribu kuvinjari tovuti yako kwa kutumia kisomaji skrini na njia za mkato za alama (D kwa alama, H kwa kichwa, K kwa kiungo katika NVDA/JAWS). Je, urambazaji unaeleweka?
 
-### 🏗️ **Ukaguzi wa Uwezo wa HTML ya Kihisia: Kujenga Misingi Imara**
+### 🏗️ **Ukaguzi wa Umahiri wa HTML ya Kisemantiki: Kujenga Misingi Imara**
 
-**Tuchunguze uelewa wako wa kihisia:**
-- Je, unaweza kutambua maeneo kwenye ukurasa kwa kuangalia HTML tu?
-- Ungeeleza vipi tofauti kati ya `<section>` na `<div>` kwa rafiki?
-- Ni kitu gani cha kwanza uangalie ikiwa mtumiaji wa msomaji wa skrini anaripoti shida za urambazaji?
+**Hebu tuchunguze uelewa wako wa semantiki:**
+- Je, unaweza kutambua alama kwenye ukurasa wa wavuti kwa kuangalia HTML pekee?
+- Ungemwelezeaje rafiki tofauti kati ya `<section>` na `<div>`?
+- Ungeangalia jambo gani kwanza ikiwa mtumiaji wa kisomaji skrini angeripoti matatizo ya urambazaji?
 
 ```mermaid
 stateDiagram-v2
-    [*] --> UnsementicHTML: supu ya div
-    UnsementicHTML --> SemanticHTML: Ongeza alama za maeneo
-    SemanticHTML --> AccessibleHTML: Jaribu na AT
-    AccessibleHTML --> [*]: Mafanikio ya mtumiaji!
+    [*] --> UnsementicHTML: div soup
+    UnsementicHTML --> SemanticHTML: Add landmarks
+    SemanticHTML --> AccessibleHTML: Test with AT
+    AccessibleHTML --> [*]: User success!
     
     note right of UnsementicHTML
-        Wasomaji wa skrini walipotea
-        Urambazaji wa kibodi uvunjikaji
+        Screen readers lost
+        Keyboard nav broken
     end note
     
     note right of AccessibleHTML
-        Urambazaji wazi
-        Kivinjari chenye ufanisi
+        Clear navigation
+        Efficient browsing
     end note
 ```
-> **Maarifa ya mtaalamu**: HTML ya kihisia bora hutatua takriban asilimia 70 ya matatizo ya upatikanaji kiotomatiki. Jifunze misingi hii na uko njiani sawa!
 
-✅ **Kagua muundo wako wa kihisia**: Tumia paneli ya Upatikanaji katika DevTools za kivinjari chako kuangalia mti wa upatikanaji na uhakikishe kuwa alamisho lako lina muundo wa mantiki.
+> **Dokezo la Mtaalamu**: HTML nzuri ya kisemantiki hutatua takriban 70% ya matatizo ya ufikivu yenyewe. Ielewe vizuri misingi hii nawe utakuwa umeanza safari yako vizuri!
 
-### Mpangilio wa vichwa: Kuunda muhtasari wa yaliyomo wa mantiki
+✅ **Kagua muundo wako wa kisemantiki**: Tumia paneli ya Ufikivu katika DevTools ya kivinjari chako kutazama mti wa ufikivu na kuhakikisha alama zako zinaunda muundo wenye mantiki.
 
-Vichwa ni muhimu sana kwa yaliyomo yanayopatikana—ni kama uti wa mgongo unaoshikilia kila kitu pamoja. Watumiaji wa wasomaji wa skrini hutegemea sana vichwa kuelewa na kuvinjari yaliyomo. Fikiria kama unatoa jedwali la yaliyomo kwa ukurasa wako.
+### Ngazi ya vichwa: Kuunda muhtasari wa maudhui wenye mantiki
 
-**Huu ni utaratibu wa dhahabu kwa vichwa:**
-Usicheze viwango. Endelea kwa mantiki kutoka `<h1>` hadi `<h2>` hadi `<h3>`, na kadhalika. Kumbuka ulipokuwa ukifanya muhtasari shuleni? Kanuni ni sawa kabisa—[h1 → h3 pasipo h2 katikati ni kosa].
+Vichwa ni muhimu sana kwa maudhui yanayofikika—ni kama uti wa mgongo unaounganisha kila kitu. Watumiaji wa visomaji skrini hutegemea sana vichwa ili kuelewa na kuvinjari maudhui yako. Fikiria kuwa unatoa jedwali la yaliyomo kwa ukurasa wako.
 
-**Mfano mzuri wa muundo wa vichwa:**
+**Hii hapa kanuni kuu ya vichwa:**
+Usiruke kamwe viwango. Fuata mpangilio wa kimantiki kutoka `<h1>` hadi `<h2>` hadi `<h3>`, na kuendelea. Unakumbuka ulivyokuwa ukitengeneza mihtasari shuleni? Ni kanuni hiyohiyo kabisa—usingeruka kutoka "I. Hoja Kuu" moja kwa moja hadi "C. Hoja Ndogo Ndogo" bila kuweka "A. Hoja Ndogo" katikati, sivyo?
+
+**Mfano wa muundo bora wa vichwa:**
 
 ```html
 <!-- ✅ Excellent: Logical, hierarchical progression -->
@@ -565,34 +573,34 @@ Usicheze viwango. Endelea kwa mantiki kutoka `<h1>` hadi `<h2>` hadi `<h3>`, na 
 <h1>Another main heading?</h1> <!-- Multiple h1s -->
 ```
 
-**Mambo ya kufuata kwa vichwa:**
-- **H1 moja kwa ukurasa**: Kwa kawaida kichwa kikuu cha ukurasa au kichwa cha maudhui kuu
-- **Maendeleo ya mantiki**: Usicheze viwango (h1 → h2 → h3, si h1 → h3)
-- **Maelezo yenye maana**: Fanya vichwa viwe na maana hata vikisomwa nje ya muktadha
-- **Mitindo ya kuona kwa CSS**: Tumia CSS kwa muonekano, viwango vya HTML kwa muundo
+**Mbinu bora za vichwa:**
+- **`<h1>` moja kwa kila ukurasa**: Kwa kawaida hiki huwa kichwa kikuu cha ukurasa au maudhui makuu
+- **Mpangilio wa kimantiki**: Usiruke kamwe viwango (h1 → h2 → h3, si h1 → h3)
+- **Maudhui yenye maelezo**: Hakikisha vichwa vina maana vinaposomwa nje ya muktadha
+- **Mtindo wa mwonekano kwa CSS**: Tumia CSS kwa mwonekano na viwango vya HTML kwa muundo
 
-**Takwimu za urambazaji wa wasomaji wa skrini:**
-- Asilimia 68 ya watumiaji hutumia vichwa kurambaza ([Utafiti wa WebAIM](https://webaim.org/projects/screenreadersurvey9/#finding))
-- Watumiaji wanatarajia kupata muhtasari wa vichwa wa mantiki
-- Vichwa hutoa njia ya haraka kuelewa muundo wa ukurasa
+**Takwimu za urambazaji kwa kisomaji skrini:**
+- 68% ya watumiaji wa visomaji skrini huvinjari kwa kutumia vichwa ([Utafiti wa WebAIM](https://webaim.org/projects/screenreadersurvey9/#finding))
+- Watumiaji wanatarajia kupata muhtasari wa vichwa wenye mantiki
+- Vichwa hutoa njia ya haraka zaidi ya kuelewa muundo wa ukurasa
 
-> 💡 **Ushauri wa Mtaalam**: Tumia nyongeza za kivinjari kama "HeadingsMap" kuona muundo wako wa vichwa. Inapaswa kusomeka kama jedwali la yaliyomo lililoandaliwa vizuri.
+> 💡 **Dokezo la Mtaalamu**: Tumia viendelezi vya kivinjari kama "HeadingsMap" ili kuona muundo wa vichwa vyako. Unapaswa kusomeka kama jedwali la yaliyomo lililopangwa vizuri.
 
-✅ **Jaribu muundo wa vichwa wako**: Tumia urambazaji wa vichwa wa msomaji wa skrini (kipindi H katika NVDA) kuruka kupitia vichwa vyako. Je, mfuatano unasimulia hadithi ya yaliyomo yako kwa mantiki?
+✅ **Jaribu muundo wako wa vichwa**: Tumia urambazaji wa vichwa wa kisomaji skrini (kitufe cha H katika NVDA) kuruka kati ya vichwa vyako. Je, mpangilio wake unasimulia maudhui yako kwa mantiki?
 
-### Mbinu za hali ya juu za upatikanaji wa kuona
+### Mbinu za hali ya juu za ufikivu wa kuona
 
-Zaidi ya msingi za tofauti na rangi, kuna mbinu za hali ya juu zinazosaidia kuunda uzoefu wa kuona jumuishi kabisa. Njia hizi huthibitisha kuwa yaliyomo yako yanapata kazi katika hali tofauti za mtazamo na teknolojia za msaada.
+Zaidi ya misingi ya utofautishaji na rangi, kuna mbinu za kisasa zinazosaidia kuunda matumizi ya kuona jumuishi kweli. Mbinu hizi huhakikisha maudhui yako yanafanya kazi katika hali tofauti za kutazama na kwa teknolojia saidizi tofauti.
 
 **Mikakati muhimu ya mawasiliano ya kuona:**
 
-- **Mrejesho wa njia nyingi**: Changanya alama za kuona, maandishi, na pengine sauti
-- **Ufichaji wa hatua kwa hatua**: Toa taarifa kwa sehemu ndogo zinazoweza kusomwa
-- **Mifumo ya mwingiliano thabiti**: Tumia desturi za UI zinazojulikana
-- **Typography inayojiboresha**: Pima maandishi ipasavyo katika vifaa mbalimbali
-- **Hali za upakiaji na makosa**: Toa mrejesho wazi kwa vitendo vyote vya mtumiaji
+- **Maoni ya njia nyingi**: Changanya ishara za kuona, maandishi na wakati mwingine sauti
+- **Uwasilishaji wa taarifa hatua kwa hatua**: Wasilisha taarifa katika vipande vinavyoweza kueleweka kwa urahisi
+- **Mitindo thabiti ya mwingiliano**: Tumia desturi zinazofahamika za UI
+- **Uchapaji unaobadilika kulingana na kifaa**: Rekebisha ukubwa wa maandishi ipasavyo katika vifaa mbalimbali
+- **Hali za upakiaji na hitilafu**: Toa maoni yaliyo wazi kwa kila kitendo cha mtumiaji
 
-**Zana za CSS kwa upatikanaji ulioboreshwa:**
+**Huduma za CSS za kuboresha ufikivu:**
 
 ```css
 /* Screen reader only text - visually hidden but accessible */
@@ -648,43 +656,43 @@ Zaidi ya msingi za tofauti na rangi, kuna mbinu za hali ya juu zinazosaidia kuun
 }
 ```
 
-> 🎯 **Mfano wa Upatikanaji**: "Kiungo cha kuruka" ni muhimu kwa watumiaji wa kibodi. Kiwajibike kwa kuwa kiashirio cha kwanza katika ukurasa na kuruka moja kwa moja kwenye maudhui kuu.
+> 🎯 **Mbinu ya Ufikivu**: "Kiungo cha kuruka" ni muhimu kwa watumiaji wa kibodi. Kinapaswa kuwa kipengele cha kwanza kwenye ukurasa wako kinachoweza kupewa umakini na kuruka moja kwa moja hadi eneo kuu la maudhui.
 
-✅ **Tekeleza urambazaji wa kuruka**: Ongeza viungo vya kuruka kwenye kurasa zako na vipime kwa kubonyeza Tab mara ukurasa unapopakia. Vinapaswa kuonekana na kuruhusu kuruka kwenye maudhui kuu.
+✅ **Tekeleza urambazaji wa kuruka**: Ongeza viungo vya kuruka kwenye kurasa zako na uvijaribu kwa kubonyeza Tab mara tu ukurasa unapopakia. Vinapaswa kuonekana na kukuwezesha kuruka hadi kwenye maudhui makuu.
 
-## Kuunda Maandishi Muhimu ya Viungo
+## Kuandika Maandishi ya Viungo Yenye Maana
 
-Viungo ni kama barabara kuu za mtandao, lakini maandishi duni ya viungo ni kama alama za barabara zinazosema "Sehemu" badala ya "Katikati mwa Chicago." Sio msaada sana, sivyo?
+Viungo kimsingi ni barabara kuu za wavuti, lakini maandishi ya kiungo yaliyoandikwa vibaya ni kama kuweka alama za barabarani zilizoandikwa tu "Mahali" badala ya "Katikati ya Jiji la Chicago." Hayasaidii sana, sivyo?
 
-Hii alinifurahisha sana nilipojifunza: wasomaji wa skrini wanaweza kutoa orodha ya viungo vyote kwenye ukurasa na kuonyesha kama orodha kubwa. Fikiria kama mtu angekupelekea orodha ya kila kiungo kwenye ukurasa wako. Je, kila kiungo kingeza maana peke yake? Hiyo ni jaribio la maandishi ya kiungo lako kutimiza!
+Hili hapa jambo lililonishangaza nilipojifunza kwa mara ya kwanza: visomaji skrini vinaweza kutoa viungo vyote kutoka kwenye ukurasa na kuvionyesha kama orodha moja kubwa. Fikiria mtu akikupa orodha ya kila kiungo kwenye ukurasa wako. Je, kila kiungo kingeeleweka chenyewe? Hilo ndilo jaribio ambalo maandishi ya viungo vyako yanapaswa kufaulu!
 
-### Kuelewa mifumo ya urambazaji wa viungo
+### Kuelewa mitindo ya urambazaji wa viungo
 
-Wasomaji wa skrini hutoa uwezo mkubwa wa urambazaji wa viungo unaotegemea maandishi mema ya viungo:
+Visomaji skrini vina vipengele madhubuti vya urambazaji wa viungo vinavyotegemea maandishi ya viungo yaliyoandikwa vizuri:
 
-**Njia za urambazaji wa viungo:**
-- **Kusoma mfululizo**: Viungo husomwa ndani ya muktadha kama sehemu ya mtiririko wa yaliyomo
-- **Utengenezaji wa orodha ya viungo**: Viungo vyote vya ukurasa vinakusanywa katika directory inayoweza kutafutwa
-- **Urambazaji wa haraka**: Ruka kati ya viungo ukitumia mbofyo za kibodi (K katika NVDA)
-- **Utafutaji**: Tafuta viungo maalum kwa kuandika sehemu ya maandishi
+**Mbinu za urambazaji wa viungo:**
+- **Usomaji wa mfululizo**: Viungo husomwa katika muktadha kama sehemu ya mtiririko wa maudhui
+- **Uundaji wa orodha ya viungo**: Viungo vyote vya ukurasa hukusanywa katika orodha inayoweza kutafutwa
+- **Urambazaji wa haraka**: Ruka kati ya viungo kwa kutumia njia za mkato za kibodi (K katika NVDA)
+- **Utendaji wa utafutaji**: Tafuta viungo mahususi kwa kuandika sehemu ya maandishi
 
 **Kwa nini muktadha ni muhimu:**
-Watumiaji wa wasomaji wa skrini wanapotengeneza orodha ya viungo, wanaona kama ifuatavyo:
+Watumiaji wa visomaji skrini wanapotengeneza orodha ya viungo, huona kitu kama hiki:
 - "Pakua ripoti"
-- "Jifunze zaidi"
-- "Bonyeza hapa"
+- "Pata maelezo zaidi"
+- "Bofya hapa"
 - "Sera ya faragha"
-- "Bonyeza hapa"
+- "Bofya hapa"
 
-Ni viungo viwili tu vinavyotoa taarifa za maana zikiangaliwa nje ya muktadha!
+Viungo viwili tu kati ya hivi ndivyo vinavyotoa taarifa muhimu vinaposomwa nje ya muktadha!
 
-> 📊 **Athari kwa Mtumiaji**: Watumiaji wa wasomaji wa skrini husaka orodha za viungo kuelewa yaliyomo haraka. Maandishi ya viungo yasiyoeleweka huwafanya warudi muktadha wa kila kiungo, kuchelewesha sana uzoefu wa kuvinjari.
+> 📊 **Athari kwa Mtumiaji**: Watumiaji wa visomaji skrini huchanganua orodha za viungo ili kuelewa maudhui ya ukurasa kwa haraka. Maandishi ya viungo ya jumla huwalazimisha kurudi kwenye muktadha wa kila kiungo, na hivyo kupunguza kasi ya kuvinjari kwao kwa kiasi kikubwa.
 
-### Makosa ya kawaida ya maandishi ya viungo kuepuka
+### Makosa ya kawaida ya maandishi ya viungo ya kuepuka
 
-Kuelewa nini hakifanyi kazi kunakusaidia kutambua na kurekebisha matatizo ya upatikanaji katika yaliyomo ya sasa.
+Kuelewa yasiyofanya kazi vizuri hukusaidia kutambua na kurekebisha matatizo ya ufikivu katika maudhui yaliyopo.
 
-**❌ Maandishi ya viungo yasiyoeleweka hayatoi muktadha:**
+**❌ Maandishi ya jumla ya viungo yasiyotoa muktadha:**
 
 ```html
 <!-- Meaningless when read from a link list -->
@@ -710,17 +718,17 @@ Kuelewa nini hakifanyi kazi kunakusaidia kutambua na kurekebisha matatizo ya upa
 <a href="/contact">Go</a> | <a href="/about">See</a> | <a href="/help">View</a>
 ```
 
-**Kwa nini mifano hii inashindwa:**
-- **"Bonyeza hapa"** hawaitoi watumiaji taarifa yoyote kuhusu marudio
-- **"Soma zaidi"** mara nyingi hurudia na kuleta mkanganyiko
-- **Anwani za URL ghafi** ni vigumu kwa wasomaji wa skrini kutoa sauti kwa usahihi
-- **Maneno moja-tu** kama "Nenda" au "Tazama" hayana muktadha wa kueleweka
+**Kwa nini mitindo hii haifanyi kazi:**
+- **"Bofya hapa"** haiwapi watumiaji taarifa kuhusu wanakoelekezwa
+- **"Soma zaidi"** ikirudiwa mara nyingi husababisha mkanganyiko
+- **URL ghafi** ni ngumu kwa visomaji skrini kutamka kwa uwazi
+- **Maneno ya pekee** kama "Nenda" au "Tazama" hayatoi muktadha wa kueleza
 
 ### Kuandika maandishi bora ya viungo
 
-Maandishi ya viungo yaliyoeleweka hawanufaisha kila mtu—watumiaji waliotazama haraka wanaweza kuchambua viungo, na watumiaji wa wasomaji wa skrini huelewa marudio mara moja.
+Maandishi ya viungo yenye maelezo huwanufaisha wote—watumiaji wanaoweza kuona wanaweza kuchanganua viungo haraka, na watumiaji wa visomaji skrini huelewa mara moja vinakowapeleka.
 
-**✅ Mifano ya maandishi wazi, yenye maelezo ya viungo:**
+**✅ Mifano ya maandishi ya viungo yaliyo wazi na yenye maelezo:**
 
 ```html
 <!-- Descriptive text that explains the destination -->
@@ -747,18 +755,18 @@ Maandishi ya viungo yaliyoeleweka hawanufaisha kila mtu—watumiaji waliotazama 
 <a href="/help">Get help with your account</a>
 ```
 
-**Mambo ya kufuata kwa maandishi ya viungo:**
-- **Kuwa mahususi**: "Pakua ripoti ya kifedha ya robo mwaka" dhidi ya "Pakua"
-- **Jumuisha aina na ukubwa wa faili**: "(PDF, 1.2MB)" kwa faili zinazopakuliwa
-- **Taja ikiwa viungo hufungua kwa dirisha jipya**: "(hufungua dirisha jipya)" inapohitajika
-- **Tumia lugha hai**: "Wasiliana nasi" dhidi ya "Ukurasa wa mawasiliano"
-- **Fanya kifupi**: Lenga maneno 2-8 pale panapowezekana
+**Mbinu bora za maandishi ya viungo:**
+- **Toa maelezo mahususi**: "Pakua ripoti ya fedha ya robo mwaka" badala ya "Pakua"
+- **Jumuisha aina na ukubwa wa faili**: "(PDF, 1.2MB)" kwa faili zinazoweza kupakuliwa
+- **Eleza ikiwa viungo vitafunguka nje ya ukurasa huu**: "(hufunguka kwenye dirisha jipya)" inapofaa
+- **Tumia lugha ya vitendo**: "Wasiliana nasi" badala ya "Ukurasa wa mawasiliano"
+- **Fupisha**: Lenga maneno 2–8 inapowezekana
 
-### Mikakati ya hali ya juu ya upatikanaji wa viungo
+### Miundo ya hali ya juu ya ufikivu wa viungo
 
-Wakati mwingine vikwazo vya muundo wa kuona au mahitaji ya kiufundi yanahitaji suluhisho maalum. Hapa kuna mbinu za hali ya juu kwa hali changamani za kawaida:
+Wakati mwingine vikwazo vya muundo wa mwonekano au mahitaji ya kiufundi huhitaji suluhisho maalumu. Hizi hapa mbinu za kisasa za hali ngumu zinazojitokeza mara kwa mara:
 
-**Kutumia ARIA kwa muktadha ulioboreshwa:**
+**Kutumia ARIA kwa muktadha ulioimarishwa:**
 
 ```html
 <!-- When button text must be short but needs more context -->
@@ -778,7 +786,7 @@ Wakati mwingine vikwazo vya muundo wa kuona au mahitaji ya kiufundi yanahitaji s
 <p id="sustainability-summary">Detailed breakdown of our 2024 environmental goals and achievements</p>
 ```
 
-**Kuonyesha aina za faili na marudio ya nje:**
+**Kuonyesha aina za faili na viungo vinavyoelekeza nje:**
 
 ```html
 <!-- Method 1: Include information in visible link text -->
@@ -827,49 +835,50 @@ Wakati mwingine vikwazo vya muundo wa kuona au mahitaji ya kiufundi yanahitaji s
 }
 ```
 
-> ⚠️ **Muhimu**: Unapojumuisha `target="_blank"`, daima waambie watumiaji viungo hufungua kwenye dirisha au kichupo kipya. Mabadiliko yasiyotegemewa ya urambazaji yanaweza kuwa ya kuchanganya.
+> ⚠️ **Muhimu**: Unapotumia `target="_blank"`, wajulishe watumiaji kila mara kwamba kiungo hufunguka kwenye dirisha au kichupo kipya. Mabadiliko ya ghafla ya urambazaji yanaweza kuwachanganya.
 
-✅ **Jaribu muktadha wa viungo vyako**: Tumia zana za msanidi wa kivinjari kuunda orodha ya viungo vyote kwenye ukurasa wako. Je, unaelewa madhumuni ya kila kiungo bila muktadha wowote?
+✅ **Jaribu muktadha wa viungo vyako**: Tumia zana za usanidi za kivinjari chako kuunda orodha ya viungo vyote kwenye ukurasa wako. Je, unaweza kuelewa madhumuni ya kila kiungo bila muktadha wowote unaokizunguka?
 
-## ARIA: Kuimarisha Upatikanaji wa HTML
+## ARIA: Kuimarisha Ufikivu wa HTML
 
-[Maombi ya Mtandao Yenye Upatikanaji (ARIA)](https://developer.mozilla.org/docs/Web/Accessibility/ARIA) ni kama kuwa na mtafsiri wa ulimwengu kati ya programu zako za wavuti changamano na teknolojia za msaada. HTML peke yake inaposhindwa kuelezea kila kitu vipengele vyako vya mwingiliano vinavyofanya, ARIA huingia kutimiza pengo hilo.
+[Accessible Rich Internet Applications (ARIA)](https://developer.mozilla.org/docs/Web/Accessibility/ARIA) ni kama kuwa na mfasiri wa jumla kati ya programu zako changamano za wavuti na teknolojia saidizi. HTML pekee inaposhindwa kueleza kila kitu kinachofanywa na vipengele vyako shirikishi, ARIA hujaza mapengo hayo.
 
-Napenda kuifikiria ARIA kama kuongeza maelezo ya msaada kwenye HTML yako—kama maagizo ya jukwaani kwenye hati za kazi ambayo huwasaidia waigizaji kuelewa majukumu yao na uhusiano.
+Napenda kufikiria ARIA kama kuongeza maelezo ya kusaidia kwenye HTML yako—kama vile maelekezo ya jukwaani katika hati ya mchezo wa kuigiza yanayowasaidia waigizaji kuelewa nafasi na uhusiano wao.
 
-**Hii ndiyo kanuni muhimu kabisa kuhusu ARIA**: Daima tumia HTML ya kihisia kwanza, kisha ongeza ARIA ili kuimarisha. Fikiria ARIA kama viungo vya mchuzi, si sahani kuu. Inapaswa kufafanua na kuboresha muundo wa HTML, si kuubadilisha. Anza na misingi hii kwanza!
+**Hii ndiyo kanuni muhimu zaidi kuhusu ARIA**: Tumia HTML ya kisemantiki kwanza kila mara, kisha ongeza ARIA ili kuiboresha. Fikiria ARIA kama kiungo cha kuongeza ladha, si chakula kikuu. Inapaswa kufafanua na kuboresha muundo wako wa HTML, wala si kuuchukua nafasi. Anza kwa kuweka msingi huo vizuri!
 
 ### Utekelezaji wa kimkakati wa ARIA
 
-ARIA ni nguvu, lakini nguvu huleta wajibu. ARIA isiyotumiwa ipasavyo inaweza kufanya upatikanaji kuwa mbaya zaidi kuliko kutokuwepo kwake. Hapa ni lini na jinsi ya kuitumia kwa usahihi:
+ARIA ina uwezo mkubwa, lakini uwezo huo huambatana na wajibu. ARIA isiyotumika vizuri inaweza kufanya ufikivu uwe mbaya zaidi kuliko kutotumia ARIA kabisa. Hivi ndivyo unavyoweza kuitumia kwa ufanisi na wakati wa kuitumia:
 
 **✅ Tumia ARIA wakati:**
-- Unaunda vipengele vya mwingiliano maalum (accordion, tabo, carousel)
-- Kujenga yaliyomo yanayobadilika bila kurudisha ukurasa
-- Kutoa muktadha wa ziada kwa uhusiano mgumu wa UI
-- Kuhakikisha hali za upakiaji au masasisho ya yaliyomo ya moja kwa moja
-- Kuunda interfaces za programu zenye vidhibiti maalum
+- Unapotengeneza wijeti shirikishi maalumu (accordion, vichupo, mizunguko ya slaidi)
+- Unapounda maudhui yanayobadilika bila kupakia upya ukurasa
+- Unapotoa muktadha wa ziada kwa uhusiano changamano wa UI
+- Unapoonyesha hali za upakiaji au masasisho ya maudhui ya moja kwa moja
+- Unapounda violesura vinavyofanana na programu vyenye vidhibiti maalumu
 
 **❌ Epuka ARIA wakati:**
-- Vipengele vya kawaida vya HTML tayari vinatoa maana inayohitajika
-- Huwezi kutekeleza kwa usahihi
-- Inajirudia taarifa zilizotolewa na HTML ya kihisia
-- Hujajaribu na teknolojia halisi za msaada
+- Vipengele vya kawaida vya HTML tayari vinatoa semantiki zinazohitajika
+- Huna uhakika jinsi ya kuitumia kwa usahihi
+- Inarudia taarifa ambazo tayari zimetolewa na HTML ya kisemantiki
+- Hujajaribu kwa kutumia teknolojia saidizi halisi
 
-> 🎯 **Kanuni ya Dhahabu ya ARIA**: "Usibadilishe maana isipokuwa ni lazima kabisa, hakikisha upatikanaji wa kibodi kila wakati, na jaribu na teknolojia halisi za msaada."
-**Aina tano za ARIA:**
+> 🎯 **Kanuni Kuu ya ARIA**: "Usibadilishe semantiki isipokuwa lazima kabisa, hakikisha ufikivu wa kibodi kila wakati, na ujaribu kwa teknolojia saidizi halisi."
 
-1. **Majukumu**: Kipi kipengele hiki? (`button`, `tab`, `dialog`)
-2. **Sifa**: Ni sifa gani zilizopo? (`aria-required`, `aria-haspopup`)
+**Makundi matano ya ARIA:**
+
+1. **Majukumu**: Kipengele hiki ni nini? (`button`, `tab`, `dialog`)
+2. **Sifa**: Kina vipengele gani? (`aria-required`, `aria-haspopup`)
 3. **Hali**: Hali yake ya sasa ni ipi? (`aria-expanded`, `aria-checked`)
-4. **Alama za maeneo**: Iko wapi katika muundo wa ukurasa? (`banner`, `navigation`, `main`)
-5. **Maeneo ya kuishi**: Mabadiliko yanapaswa kutangazwa vipi? (`aria-live`, `aria-atomic`)
+4. **Alama**: Kipo wapi katika muundo wa ukurasa? (`banner`, `navigation`, `main`)
+5. **Maeneo ya moja kwa moja**: Mabadiliko yanapaswa kutangazwaje? (`aria-live`, `aria-atomic`)
 
-### Mifano muhimu ya ARIA kwa programu za wavuti za kisasa
+### Miundo muhimu ya ARIA kwa programu za kisasa za wavuti
 
-Mifano hii inatatua changamoto za kawaida zaidi za upatikanaji katika programu za wavuti zinazoshirikiana:
+Miundo hii hutatua changamoto za kawaida zaidi za ufikivu katika programu shirikishi za wavuti:
 
-**Kuita majina na kuelezea vipengele:**
+**Kutaja na kueleza vipengele:**
 
 ```html
 <!-- aria-label: Provides accessible name when visible text isn't sufficient -->
@@ -893,7 +902,7 @@ Mifano hii inatatua changamoto za kawaida zaidi za upatikanaji katika programu z
 </div>
 ```
 
-**Maeneo ya kuishi kwa yaliyomo mabadiliko:**
+**Maeneo ya moja kwa moja kwa maudhui yanayobadilika:**
 
 ```html
 <!-- Polite announcements (don't interrupt current speech) -->
@@ -915,7 +924,7 @@ Mifano hii inatatua changamoto za kawaida zaidi za upatikanaji katika programu z
 </div>
 ```
 
-**Mfano wa widget inayoshirikiana (accordion):**
+**Mfano wa wijeti shirikishi (accordion):**
 
 ```html
 <div class="accordion">
@@ -937,39 +946,39 @@ Mifano hii inatatua changamoto za kawaida zaidi za upatikanaji katika programu z
 ```
 
 ```javascript
-// JavaScript kusimamia hali ya kifungu
+// JavaScript to manage accordion state
 function toggleAccordion(trigger) {
   const panel = document.getElementById(trigger.getAttribute('aria-controls'));
   const isExpanded = trigger.getAttribute('aria-expanded') === 'true';
   
-  // Badilisha hali
+  // Toggle states
   trigger.setAttribute('aria-expanded', !isExpanded);
   panel.hidden = isExpanded;
   
-  // Tangaza mabadiliko kwa wasikilizaji wa skrini
+  // Announce change to screen readers
   const status = document.getElementById('status-updates');
   status.textContent = isExpanded ? 'Section collapsed' : 'Section expanded';
 }
 ```
 
-### Mazoezi bora ya utekelezaji wa ARIA
+### Mbinu bora za utekelezaji wa ARIA
 
-ARIA ni yenye nguvu lakini inahitaji utekelezaji wa tahadhari. Kufuatilia miongozo hii kunasaidia kuhakikisha ARIA yako inaongeza badala ya kuzuia upatikanaji:
+ARIA ina uwezo mkubwa lakini inahitaji kutekelezwa kwa uangalifu. Kufuata miongozo hii husaidia kuhakikisha kuwa ARIA yako inaboresha ufikivu badala ya kuuzuia:
 
 **🛡️ Kanuni za msingi:**
 
 ```mermaid
 flowchart TD
-    A[🚀 Anza na HTML ya semantiki] --> B{Je, HTML inatoa semantiki zinazohitajika?}
-    B -->|Ndiyo| C[✅ Tumia HTML pekee]
-    B -->|Hapana| D[Fikiria kuongeza ARIA]
-    D --> E{Je, unaweza kufanikisha kwa njia rahisi zaidi?}
-    E -->|Ndiyo| F[🔄 Raraisha mbinu]
-    E -->|Hapana| G[📝 Tekeleza ARIA kwa uangalifu]
-    G --> H[🧪 Jaribu na AT halisi]
-    H --> I{Inafanya kazi kama inavyotarajiwa?}
-    I -->|Hapana| J[🔧 Rekebisha na tatua]
-    I -->|Ndiyo| K[✅ Mafanikio!]
+    A[🚀 Start with semantic HTML] --> B{Does HTML provide needed semantics?}
+    B -->|Yes| C[✅ Use HTML only]
+    B -->|No| D[Consider ARIA enhancement]
+    D --> E{Can you achieve it with simpler means?}
+    E -->|Yes| F[🔄 Simplify approach]
+    E -->|No| G[📝 Implement ARIA carefully]
+    G --> H[🧪 Test with real AT]
+    H --> I{Works as expected?}
+    I -->|No| J[🔧 Debug and fix]
+    I -->|Yes| K[✅ Success!]
     J --> H
     F --> C
     
@@ -979,96 +988,99 @@ flowchart TD
     style G fill:#fff3e0
     style H fill:#f3e5f5
 ```
-1. **HTML ya maana kwanza**: Daima pendelea `<button>` kuliko `<div role="button">`
-2. **Usiharibu maana**: Kamwe usibadilishe maana ya HTML iliyopo (epuka `<h1 role="button">`)
-3. **Hifadhi upatikanaji wa kibodi**: Vipengele vyote vya ARIA vinavyoshirikiana lazima viwe vinavyofikika kikamilifu kwa kibodi
-4. **Jaribu na watumiaji halisi**: Msaada wa ARIA hutofautiana sana kati ya teknolojia za kusaidia
-5. **Anza kwa ufanisi**: Utekelezaji mgumu wa ARIA una uwezekano mkubwa wa makosa
 
-**🔍 Mchakato wa upimaji:**
+1. **HTML ya kisemantiki kwanza**: Pendelea `<button>` kila wakati badala ya `<div role="button">`
+2. **Usivunje semantiki**: Kamwe usibadilishe maana iliyopo ya HTML (epuka `<h1 role="button">`)
+3. **Dumisha ufikivu wa kibodi**: Vipengele vyote shirikishi vya ARIA lazima viweze kufikiwa kikamilifu kwa kibodi
+4. **Jaribu na watumiaji halisi**: Usaidizi wa ARIA hutofautiana sana kati ya teknolojia saidizi
+5. **Anza kwa urahisi**: Utekelezaji changamano wa ARIA una uwezekano mkubwa zaidi wa kuwa na hitilafu
+
+**🔍 Mchakato wa majaribio:**
 
 ```mermaid
 graph TD
-    A[Andika msimbo wa ARIA] --> B[Thibitisha HTML]
-    B --> C[Jaribu kwa kutumia kibodi pekee]
-    C --> D[Jaribu kwa msomaji wa skrini]
-    D --> E[Jaribu katika vivinjari tofauti]
-    E --> F{Kuna matatizo?}
-    F -->|Ndiyo| G[Rekebisha na jaribu tena]
-    F -->|Hapana| H[Utekelezaji umekamilika]
+    A[Write ARIA code] --> B[Validate HTML]
+    B --> C[Test with keyboard only]
+    C --> D[Test with screen reader]
+    D --> E[Test across browsers]
+    E --> F{Issues found?}
+    F -->|Yes| G[Fix and re-test]
+    F -->|No| H[Implementation complete]
     G --> B
 ```
-**🚫 Makosa ya kawaida ya ARIA yasiyotakiwa:**
 
-- **Taarifa zinazopingana**: Usipinge maana ya HTML
-- **Kulika sana kwa lebo**: Taarifa nyingi sana za ARIA huzidi uwezo wa watumiaji
-- **ARIA isiyobadilika**: Kusahau kusasisha hali za ARIA wakati yaliyomo yanabadilika
-- **Utekelezaji usiolipimwa**: ARIA inayofanya kazi kwa nadharia lakini inashindwa vitendo
-- **Ukosefu wa msaada wa kibodi**: Majukumu ya ARIA bila mwingiliano unaohusiana wa kibodi
+**🚫 Makosa ya kawaida ya ARIA ya kuepuka:**
 
-> 💡 **Rasilimali za Upimaji**: Tumia zana kama [accessibility-checker](https://www.npmjs.com/package/accessibility-checker) kwa uthibitishaji wa ARIA wa moja kwa moja, lakini daima jaribu na wasomaji wa skrini halisi kwa uzoefu kamili.
+- **Taarifa zinazokinzana**: Usipingane na semantiki za HTML
+- **Kuweka lebo nyingi kupita kiasi**: Taarifa nyingi mno za ARIA huwazidia watumiaji
+- **ARIA isiyobadilika**: Kusahau kusasisha hali za ARIA maudhui yanapobadilika
+- **Utekelezaji usiojaribiwa**: ARIA inayofanya kazi kinadharia lakini hushindwa katika matumizi halisi
+- **Kukosa usaidizi wa kibodi**: Majukumu ya ARIA yasiyo na mwingiliano unaolingana wa kibodi
 
-### 🎭 **Ukaguzi wa Ujuzi wa ARIA: Uko Tayari kwa Mwingiliano Mgonjwa?**
+> 💡 **Nyenzo za majaribio**: Tumia zana kama [kikagua ufikivu](https://github.com/IBMa/equal-access) cha IBM ili kuthibitisha ARIA kiotomatiki, lakini jaribu kila wakati kwa visoma skrini halisi ili kupata matumizi kamili.
 
-**Pima ujasiri wako wa ARIA:**
-- Ungechagua lini ARIA badala ya HTML ya maana? (Kibukizi: karibu kamwe!)
-- Je, unaweza kuelezea kwa nini `<div role="button">` kawaida ni mbaya kuliko `<button>`?
-- Nini jambo muhimu zaidi kukumbuka kuhusu upimaji wa ARIA?
+### 🎭 **Jaribio la Ujuzi wa ARIA: Uko Tayari kwa Mwingiliano Changamano?**
+
+**Pima ujasiri wako kuhusu ARIA:**
+- Ni wakati gani ungechagua ARIA badala ya HTML ya kisemantiki? (Dokezo: karibu kamwe!)
+- Je, unaweza kueleza kwa nini `<div role="button">` kwa kawaida ni mbaya zaidi kuliko `<button>`?
+- Ni jambo gani muhimu zaidi la kukumbuka kuhusu majaribio ya ARIA?
 
 ```mermaid
-pie title "Mifumo ya Matumizi ya ARIA Maarufu"
-    "Lebo & Maelezo" : 40
-    "Maeneo Hai" : 25
-    "Hali za Vifaa" : 20
-    "Dhibiti Maenezi" : 15
+pie title "Common ARIA Usage Patterns"
+    "Labels & Descriptions" : 40
+    "Live Regions" : 25
+    "Widget States" : 20
+    "Complex Controls" : 15
 ```
-> **Maarifa muhimu**: Matumizi mengi ya ARIA ni kwa kuweka lebo na kuelezea vipengele. Mifano ngumu ya widgets ni nadra zaidi kuliko unavyofikiria!
 
-✅ **Jifunze kutoka kwa wataalamu**: Soma [ARIA Authoring Practices Guide](https://w3c.github.io/aria-practices/) kwa mifano iliyothibitishwa na utekelezaji wa widgets changamano zinazoshirikiana.
+> **Ufahamu muhimu**: Matumizi mengi ya ARIA ni kwa ajili ya kuweka lebo na kueleza vipengele. Miundo changamano ya wijeti si ya kawaida sana kama unavyoweza kudhani!
 
-## Kufanya Picha na Media Ziwe Rahisi Kupata
+✅ **Jifunze kutoka kwa wataalamu**: Jifunze [Mwongozo wa Mbinu Bora za Uandishi wa ARIA](https://w3c.github.io/aria-practices/) ili kupata miundo na utekelezaji wa wijeti shirikishi changamano iliyojaribiwa kwa kina.
 
-Maudhui ya kuona na sauti ni sehemu muhimu za uzoefu wa wavuti wa kisasa, lakini yanaweza kuleta vizingiti ikiwa hayatekelezwi kwa uangalifu. Lengo ni kuhakikisha habari na athari za hisia za media yako zinawafikia kila mtumiaji. Mara unapoanza, inakuwa tabia ya kawaida.
+## Kufanya Picha na Midia Ifikike
 
-Aina tofauti za media zinahitaji mbinu tofauti za upatikanaji. Ni kama kupika—huwezi kutibu samaki mwembamba kama unavyomtibu steak yenye uzito. Kuelewa tofauti hizi kunakusaidia kuchagua suluhisho sahihi kwa kila hali.
+Maudhui ya kuona na sauti ni sehemu muhimu za matumizi ya kisasa ya wavuti, lakini yanaweza kuleta vikwazo yasipotekelezwa kwa uangalifu. Lengo ni kuhakikisha kuwa taarifa na athari za kihisia za midia yako zinawafikia watumiaji wote. Ukishazoea, itakuwa jambo la kawaida kwako.
 
-### Mkakati wa upatikanaji wa picha
+Aina tofauti za midia zinahitaji mbinu tofauti za ufikivu. Ni kama kupika—hungepika samaki laini kwa namna ileile unayopika nyama ngumu ya ng'ombe. Kuelewa tofauti hizi hukusaidia kuchagua suluhisho linalofaa kwa kila hali.
 
-Kila picha kwenye tovuti yako ina kusudi. Kuelewa kusudi hilo kunakusaidia kuandika maandishi ya mbadala bora na kuunda uzoefu wa kujumuisha zaidi.
+### Ufikivu wa picha kwa mikakati
 
-**Aina nne za picha na mikakati ya maandishi ya alt:**
+Kila picha kwenye tovuti yako ina kusudi. Kuelewa kusudi hilo hukusaidia kuandika maandishi bora ya mbadala na kuunda matumizi jumuishi zaidi.
 
-**Picha za taarifa** - zinaeleza taarifa muhimu:
+**Aina nne za picha na mikakati ya maandishi yake mbadala:**
+
+**Picha za taarifa** - hutoa taarifa muhimu:
 ```html
-<img src="../../../../translated_images/sw/chart.31c7eb0eb5c4450d.png" alt="Sales increased 25% from Q1 to Q2 2024">
+<img src="chart.png" alt="Sales increased 25% from Q1 to Q2 2024">
 ```
 
-**Picha za mapambo** - ni za kuona tu na haina thamani ya taarifa:
+**Picha za mapambo** - za mwonekano tu, hazina thamani ya taarifa:
 ```html
-<img src="../../../../translated_images/sw/decorative-border.b2f3c4d6634fb79d.png" alt="" role="presentation">
+<img src="decorative-border.png" alt="" role="presentation">
 ```
 
-**Picha za kazi** - hutumika kama vitufe au vidhibiti:
+**Picha zinazotekeleza kazi** - hutumika kama vitufe au vidhibiti:
 ```html
 <button>
   <img src="search-icon.svg" alt="Search">
 </button>
 ```
 
-**Picha ngumu** - chati, michoro, infographics:
+**Picha changamano** - chati, michoro, infografiki:
 ```html
-<img src="../../../../translated_images/sw/complex-chart.c831f461a363b446.png" alt="Quarterly sales data" aria-describedby="chart-description">
+<img src="complex-chart.png" alt="Quarterly sales data" aria-describedby="chart-description">
 <div id="chart-description">
   <p>Detailed description: Sales data shows a steady increase across all quarters...</p>
 </div>
 ```
 
-### Upatikanaji wa video na sauti
+### Ufikivu wa video na sauti
 
 **Mahitaji ya video:**
-- **Manukuu**: Toleo la maandishi la yaliyosemwa na athari za sauti
-- **Maelezo ya sauti**: Maandishi ya vipengele vya kuona kwa watumiaji wamesioona
-- **Nakala**: Toleo kamili la maandishi ya sauti na maudhui ya kuona
+- **Manukuu**: Toleo la maandishi la mazungumzo na madoido ya sauti
+- **Maelezo ya sauti**: Usimulizi wa vipengele vya kuona kwa watumiaji wasioona
+- **Nakala**: Toleo kamili la maandishi ya maudhui yote ya sauti na kuona
 
 ```html
 <video controls>
@@ -1079,10 +1091,10 @@ Kila picha kwenye tovuti yako ina kusudi. Kuelewa kusudi hilo kunakusaidia kuand
 ```
 
 **Mahitaji ya sauti:**
-- **Nakala**: Toleo la maandishi la yaliyosemwa yote
-- **Viashiria vya kuona**: Kwa maudhui ya sauti tu, toa vidokezo vya kuona
+- **Nakala**: Toleo la maandishi la maudhui yote yanayozungumzwa
+- **Viashiria vya kuona**: Kwa maudhui ya sauti pekee, toa vidokezo vya kuona
 
-### Mbinu za picha za kisasa
+### Mbinu za kisasa za picha
 
 **Kutumia CSS kwa picha za mapambo:**
 ```css
@@ -1092,32 +1104,32 @@ Kila picha kwenye tovuti yako ina kusudi. Kuelewa kusudi hilo kunakusaidia kuand
 }
 ```
 
-**Picha zinazojibadilisha na upatikanaji:**
+**Picha zinazojibadilisha kulingana na kifaa na zenye ufikivu:**
 ```html
 <picture>
   <source media="(min-width: 800px)" srcset="large-chart.png">
   <source media="(min-width: 400px)" srcset="medium-chart.png">
-  <img src="../../../../translated_images/sw/small-chart.c50c7b1bbcce43d8.png" alt="Website traffic increased 40% after accessibility improvements">
+  <img src="small-chart.png" alt="Website traffic increased 40% after accessibility improvements">
 </picture>
 ```
 
-✅ **Jaribu upatikanaji wa picha**: Tumia msomaji wa skrini kuvinjari ukurasa wenye picha. Je, unapata taarifa za kutosha kuelewa maudhui?
+✅ **Jaribu ufikivu wa picha**: Tumia kisoma skrini kuvinjari ukurasa wenye picha. Je, unapata taarifa za kutosha kuelewa maudhui?
 
-## Uvinjari wa kibodi na usimamizi wa umakini
+## Urambazaji wa kibodi na udhibiti wa umakini
 
-Watumiaji wengi huvinjari wavuti kwa kutumia kibodi yao peke yake. Hii ni pamoja na watu wenye ulemavu wa mwendo, watumiaji wenye nguvu ambao hupata kibodi kuwa kasi zaidi kuliko panya, na mtu yeyote ambaye panya wake haifanyi kazi. Kuhakikisha tovuti yako inafanya kazi vizuri na kibodi ni muhimu na mara nyingi hufanya tovuti yako kuwa bora kwa kila mtu.
+Watumiaji wengi huvinjari wavuti kwa kutumia kibodi pekee. Hawa ni pamoja na watu wenye ulemavu wa viungo vya mwendo, watumiaji mahiri wanaoona kibodi kuwa ya haraka kuliko kipanya, na mtu yeyote ambaye kipanya chake kimeacha kufanya kazi. Kuhakikisha kuwa tovuti yako inafanya kazi vizuri kwa kutumia kibodi ni muhimu na mara nyingi huifanya tovuti yako kuwa bora zaidi kwa kila mtu.
 
 ```mermaid
 flowchart LR
-    A[⌨️ Urambazaji kwa Kibodi] --> B[Mpangilio wa Tab]
-    A --> C[Viashirio vya Kuzingatia]
-    A --> D[Viungo vya Ruka]
-    A --> E[Njia za Mkato za Kibodi]
+    A[⌨️ Keyboard Navigation] --> B[Tab Order]
+    A --> C[Focus Indicators]
+    A --> D[Skip Links]
+    A --> E[Keyboard Shortcuts]
     
-    B --> B1[Mfuatano wa mantiki<br/>Vipengele vyote shirikishi<br/>Hakuna mitego ya tab]
-    C --> C1[Miisho inayoonekana<br/>Kontrasti ya juu<br/>Mipaka wazi]
-    D --> D1[Ruka hadi kuu<br/>Ruka hadi nav<br/>Pita rudia]
-    E --> E1[Kimbia kufunga<br/>Ingiza kuwasha<br/>Mishale katika makundi]
+    B --> B1[Logical sequence<br/>All interactive elements<br/>No tab traps]
+    C --> C1[Visible outlines<br/>High contrast<br/>Clear boundaries]
+    D --> D1[Skip to main<br/>Skip to nav<br/>Bypass repetitive]
+    E --> E1[Escape to close<br/>Enter to activate<br/>Arrows in groups]
     
     style A fill:#e3f2fd
     style B fill:#e8f5e8
@@ -1125,19 +1137,20 @@ flowchart LR
     style D fill:#f3e5f5
     style E fill:#e0f2f1
 ```
-### Mifano muhimu ya uvinjari wa kibodi
 
-**Mwingiliano wa kawaida wa kibodi:**
-- **Tab**: Hamisha umakini mbele kupitia vipengele vinavyoshirikiana
-- **Shift + Tab**: Hamisha umakini nyuma
+### Miundo muhimu ya urambazaji wa kibodi
+
+**Vitendo vya kawaida vya kibodi:**
+- **Tab**: Sogeza umakini mbele kupitia vipengele shirikishi
+- **Shift + Tab**: Sogeza umakini nyuma
 - **Enter**: Washa vitufe na viungo
-- **Space**: Washa vitufe, angalia masanduku ya alama
-- **Mfunguo wa mshale**: Vinjari ndani ya makundi ya vipengele (vitufe vya redio, menyu)
-- **Escape**: Funga modali, menyu zinazoshuka, au ghairi shughuli
+- **Space**: Washa vitufe, weka alama kwenye visanduku vya kuteua
+- **Vitufe vya mishale**: Nenda ndani ya vikundi vya vipengele (vitufe vya redio, menyu)
+- **Escape**: Funga madirisha ibukizi, menyu kunjuzi, au ghairi shughuli
 
-### Mazoezi bora ya usimamizi wa umakini
+### Mbinu bora za kudhibiti umakini
 
-**Viashiria vinavyoonekana vya umakini:**
+**Viashiria vya umakini vinavyoonekana:**
 ```css
 /* Ensure focus is always visible */
 button:focus-visible {
@@ -1151,7 +1164,7 @@ button:focus-visible {
 }
 ```
 
-**Viungo vya kuruka kwa uvinjari mzuri:**
+**Viungo vya kuruka kwa urambazaji bora:**
 ```html
 <a href="#main-content" class="skip-link">Skip to main content</a>
 <a href="#navigation" class="skip-link">Skip to navigation</a>
@@ -1164,7 +1177,7 @@ button:focus-visible {
 </main>
 ```
 
-**Mpangilio sahihi wa tab:**
+**Mpangilio sahihi wa vichupo:**
 ```html
 <!-- Use semantic HTML for natural tab order -->
 <form>
@@ -1178,12 +1191,12 @@ button:focus-visible {
 </form>
 ```
 
-### Kufungwa kwa umakini ndani ya modali
+### Kuzuia umakini ndani ya madirisha ibukizi
 
-Unapo fungua mazungumzo ya modali, umakini unapaswa kufungwa ndani ya modali:
+Unapofungua madirisha ibukizi ya mazungumzo, umakini unapaswa kuzuiwa ndani ya dirisha ibukizi:
 
 ```javascript
-// Utekelezaji wa kisasa wa mtego wa mkazo
+// Modern focus trap implementation
 function trapFocus(element) {
   const focusableElements = element.querySelectorAll(
     'button, [href], input, select, textarea, [tabindex]:not([tabindex="-1"])'
@@ -1208,18 +1221,18 @@ function trapFocus(element) {
     }
   });
   
-  // Zingatia kipengele cha kwanza unapo fungua dirisha la modali
+  // Focus first element when modal opens
   firstElement.focus();
 }
 ```
 
-✅ **Jaribu uvinjari wa kibodi**: Jaribu kuvinjari tovuti yako kwa kutumia funguo ya Tab pekee. Je, unaweza kufikia vipengele vyote vinavyoshirikiana? Je, mpangilio wa umakini ni wa kimantiki? Je, viashiria vya umakini vinaonekana vizuri?
+✅ **Jaribu urambazaji wa kibodi**: Jaribu kuvinjari tovuti yako kwa kutumia kitufe cha Tab pekee. Je, unaweza kufikia vipengele vyote shirikishi? Je, mpangilio wa umakini una mantiki? Je, viashiria vya umakini vinaonekana wazi?
 
-## Upatikanaji wa fomu
+## Ufikivu wa fomu
 
-Fomu ni muhimu kwa mwingiliano wa mtumiaji na zinahitaji umakini maalum katika upatikanaji.
+Fomu ni muhimu kwa mwingiliano wa watumiaji na zinahitaji uangalifu maalumu kuhusu ufikivu.
 
-### Uhusiano kati ya lebo na kidhibiti cha fomu
+### Uhusiano kati ya lebo na vidhibiti vya fomu
 
 **Kila kidhibiti cha fomu kinahitaji lebo:**
 ```html
@@ -1237,9 +1250,9 @@ Fomu ni muhimu kwa mwingiliano wa mtumiaji na zinahitaji umakini maalum katika u
 <input type="search" aria-label="Search products" placeholder="Search...">
 ```
 
-### Usimamizi wa makosa na uthibitishaji
+### Kushughulikia na kuthibitisha makosa
 
-**Ujumbe wa makosa yanayopatikana:**
+**Ujumbe wa makosa unaofikika:**
 ```html
 <label for="email">Email Address:</label>
 <input type="email" id="email" name="email" 
@@ -1250,15 +1263,15 @@ Fomu ni muhimu kwa mwingiliano wa mtumiaji na zinahitaji umakini maalum katika u
 </div>
 ```
 
-**Mazoezi bora ya uthibitishaji wa fomu:**
-- Tumia `aria-invalid` kuonyesha sehemu zilizo na hitilafu
-- Toa ujumbe wa makosa wazi na maalum
+**Mbinu bora za kuthibitisha fomu:**
+- Tumia `aria-invalid` kuonyesha sehemu zisizo sahihi
+- Toa ujumbe wa makosa ulio wazi na mahususi
 - Tumia `role="alert"` kwa matangazo muhimu ya makosa
 - Onyesha makosa mara moja na pia wakati wa kuwasilisha fomu
 
-### Seti za fomu na upangaji wa vikundi
+### Vikundi vya sehemu za fomu
 
-**Fanya vikundi vya vidhibiti vinavyohusiana:**
+**Panga vidhibiti vya fomu vinavyohusiana pamoja:**
 ```html
 <fieldset>
   <legend>Shipping Address</legend>
@@ -1279,72 +1292,73 @@ Fomu ni muhimu kwa mwingiliano wa mtumiaji na zinahitaji umakini maalum katika u
 </fieldset>
 ```
 
-## Safari yako ya Upatikanaji: Mambo Muhimu
+## Safari Yako ya Ufikivu: Mambo Muhimu ya Kukumbuka
 
-Hongera! Umejifunza maarifa ya msingi ya kuunda uzoefu wa wavuti unaojumuisha kweli. Hii ni jambo la kufurahisha sana! Upatikanaji wa wavuti siyo tu kuhusu kukagua masharti—ni kuhusu kutambua njia mbalimbali watu wanavyoshirikiana na maudhui ya kidijitali na kubuni kwa ajili ya ugumu huo mzuri.
+Hongera! Umepata maarifa ya msingi ya kuunda matumizi ya wavuti jumuishi kweli. Haya ni mambo ya kusisimua sana! Ufikivu wa wavuti si kuhusu tu kuweka alama kwenye visanduku vya uzingatiaji—ni kuhusu kutambua njia mbalimbali ambazo watu hutumia kuingiliana na maudhui ya kidijitali na kubuni kwa ajili ya utofauti huo wa ajabu.
 
-Sasa wewe ni sehemu ya jamii inayokua ya watengenezaji wanaoelewa kuwa muundo mzuri hufanyia kila mtu kazi. Karibu katika klabu!
+Sasa wewe ni sehemu ya jumuiya inayozidi kukua ya wasanidi programu wanaoelewa kuwa muundo bora hufanya kazi kwa kila mtu. Karibu kwenye klabu!
 
-**🎯 Kifaa chako cha upatikanaji sasa kina:**
+**🎯 Zana zako za ufikivu sasa zinajumuisha:**
 
-| Kanuni Msingi | Utekelezaji | Athari |
+| Kanuni ya Msingi | Utekelezaji | Athari |
 |----------------|----------------|---------|
-| **Msingi wa Semantic HTML** | Tumia vipengele sahihi vya HTML kwa kusudi lao | Wasomaji wa skrini wanaweza kuvinjari kwa ufanisi, kibodi zinafanya kazi moja kwa moja |
-| **Ubunifu wa Visual Unaojumuisha** | Mwangaza wa kutosha, matumizi ya rangi zenye maana, viashiria vya umakini vinavyoonekana | Wazi kwa kila mtu katika hali yoyote ya mwanga |
-| **Maudhui Yanayobainisha** | Maandishi ya viungo yenye maana, maandishi mbadala, vichwa vya habari | Watumiaji huelewa maudhui bila muktadha wa kuona |
-| **Upatikanaji wa Kibodi** | Mpangilio wa tab, mbinu za mkato za kibodi, usimamizi wa umakini | Upatikanaji wa mwendo na ufanisi kwa watumiaji wenye nguvu |
-| **Kuongeza ARIA** | Matumizi ya kimkakati kujaza mapengo ya maana | Programu changamano zinafanya kazi na teknolojia za kusaidia |
-| **Upimaji Kamili** | Zana za otomatiki + uhakiki wa mikono + upimaji na watumiaji halisi | Gusa matatizo kabla hayajawaathiri watumiaji |
+| **Msingi wa HTML ya Kisemantiki** | Tumia vipengele sahihi vya HTML kwa madhumuni yaliyokusudiwa | Visoma skrini vinaweza kuvinjari kwa ufanisi, kibodi hufanya kazi moja kwa moja |
+| **Muundo Jumuishi wa Mwonekano** | Utofautishaji wa kutosha, matumizi yenye maana ya rangi, viashiria vya umakini vinavyoonekana | Uwazi kwa kila mtu katika hali yoyote ya mwanga |
+| **Maudhui Yenye Maelezo** | Maandishi ya viungo yenye maana, maandishi mbadala, vichwa | Watumiaji huelewa maudhui bila muktadha wa kuona |
+| **Ufikivu wa Kibodi** | Mpangilio wa vichupo, mikato ya kibodi, udhibiti wa umakini | Ufikivu wa viungo vya mwendo na ufanisi kwa watumiaji mahiri |
+| **Uboreshaji wa ARIA** | Matumizi ya kimkakati kuziba mapengo ya kisemantiki | Programu changamano hufanya kazi na teknolojia saidizi |
+| **Majaribio ya Kina** | Zana za kiotomatiki + ukaguzi wa mkono + majaribio na watumiaji halisi | Tambua matatizo kabla hayajawaathiri watumiaji |
 
 **🚀 Hatua zako zinazofuata:**
 
-1. **Jumuisha upatikanaji katika mchakato wako**: Tafuta majaribio kuwa sehemu ya kawaida ya maendeleo yako
-2. **Jifunze kutoka kwa watumiaji halisi**: Tafuta maoni kutoka kwa watu wanaotumia teknolojia za msaada
-3. **Dumisha taarifa mpya**: Mbinu za upatikanaji hubadilika na teknolojia na viwango vipya
-4. **Tetea ujumuishaji**: Sambaza maarifa yako na fanya upatikanaji kuwa kipaumbele cha timu
+1. **Jumuisha ufikivu katika mtiririko wako wa kazi**: Fanya majaribio yawe sehemu ya kawaida ya mchakato wako wa uundaji
+2. **Jifunze kutoka kwa watumiaji halisi**: Tafuta maoni kutoka kwa watu wanaotumia teknolojia saidizi
+3. **Endelea kupata habari mpya**: Mbinu za ufikivu hubadilika pamoja na teknolojia na viwango vipya
+4. **Tetea ujumuishi**: Shiriki maarifa yako na ufanye ufikivu uwe kipaumbele cha timu
 
-> 💡 **Kumbuka**: Vizingiti vya upatikanaji mara nyingi huleta suluhisho bunifu na zuri ambazo zinawafaidisha wote. Njia za kupita, maelezo ya manukuu, na udhibiti wa sauti zilianza kama sifa za upatikanaji na kuwa maboresho makuu.
+> 💡 **Kumbuka**: Vikwazo vya ufikivu mara nyingi husababisha suluhisho bunifu na maridadi yanayomnufaisha kila mtu. Njia panda za pembezoni mwa barabara, manukuu na vidhibiti vya sauti vyote vilianza kama vipengele vya ufikivu na baadaye vikawa maboresho ya kawaida.
 
-**Sababu ya biashara ni wazi kabisa**: Tovuti zinazopatikana humfikia mtumiaji zaidi, zina nafasi bora katika injini za utafutaji, zina gharama ndogo za matengenezo, na zinazuia hatari za kisheria. Lakini kwa kweli? Sababu kuu ya kuhudhuria upatikanaji ni zaidi sana. Tovuti zinazopatikana zinaakisi maadili bora ya wavuti—ufungaji, ujumuishaji, na wazo kwamba kila mtu anastahili upatikanaji sawa wa habari.
+**Hoja ya kibiashara iko wazi kabisa**: Tovuti zinazofikika huwafikia watumiaji wengi zaidi, huorodheshwa vizuri zaidi kwenye injini za utafutaji, hugharimu kidogo kutunza na huepuka hatari za kisheria. Lakini kwa kweli? Sababu halisi ya kujali ufikivu ni ya kina zaidi. Tovuti zinazofikika hujumuisha maadili bora ya wavuti—uwazi, ujumuishi na wazo kwamba kila mtu anastahili kupata taarifa kwa usawa.
 
-Sasa umewekwa vifaa vya kujenga wavuti jumuishi wa siku za usoni. Kila tovuti inayopatikana unayounda hufanya mtandao kuwa mahali pa kukaribisha kila mtu. Hiyo ni jambo la kushangaza unapotafakari!
+Sasa una ujuzi wa kujenga wavuti jumuishi ya siku zijazo. Kila tovuti inayofikika unayounda hufanya intaneti iwe mahali panapomkaribisha kila mtu zaidi. Ukifikiria hilo, ni jambo la kushangaza sana!
 
-## Rasilimali Zaidi
+## Nyenzo za Ziada
 
-Endelea safari yako ya kujifunza upatikanaji na rasilimali muhimu hizi:
+Endelea na safari yako ya kujifunza kuhusu ufikivu kwa kutumia nyenzo hizi muhimu:
 
-**📚 Viwango Rasmi na Miongozo:**
-- [Mwongozo wa WCAG 2.1](https://www.w3.org/WAI/WCAG21/quickref/) - Kiwango rasmi cha upatikanaji chenye rejea ya haraka
-- [Mwongozo wa Mazoezi ya Uandishi wa ARIA](https://w3c.github.io/aria-practices/) - Mifano kamili ya widgets zinazoshirikiana
-- [Mwongozo wa WebAIM](https://webaim.org/) - Miongozo ya vitendo, rafiki kwa wanaoanza
+**📚 Viwango na Miongozo Rasmi:**
+- [Miongozo ya WCAG 2.1](https://www.w3.org/WAI/WCAG21/quickref/) - Kiwango rasmi cha ufikivu chenye rejeleo la haraka
+- [Mwongozo wa Mbinu Bora za Uandishi wa ARIA](https://w3c.github.io/aria-practices/) - Miundo ya kina ya wijeti shirikishi
+- [Miongozo ya WebAIM](https://webaim.org/) - Mwongozo wa vitendo na rafiki kwa wanaoanza kuhusu ufikivu
 
-**🛠️ Zana na Rasilimali za Upimaji:**
-- [axe DevTools](https://www.deque.com/axe/devtools/) - Upimaji wa upatikanaji wa kiwango cha sekta
-- [Orodha ya Kazi ya Mradi wa A11y](https://www.a11yproject.com/checklist/) - Hakiki ya upatikanaji hatua kwa hatua
-- [Accessibility Insights](https://accessibilityinsights.io/) - Suite kamili ya upimaji wa Microsoft
-- [Color Oracle](https://colororacle.org/) - Msimulizi wa ulemavu wa rangi kwa majaribio ya muundo
+**🛠️ Zana na Nyenzo za Majaribio:**
+- [axe DevTools](https://www.deque.com/axe/devtools/) - Majaribio ya ufikivu yanayotumika kama kiwango cha sekta
+- [Orodha ya Ukaguzi ya A11y Project](https://www.a11yproject.com/checklist/) - Uthibitishaji wa ufikivu hatua kwa hatua
+- [Accessibility Insights](https://accessibilityinsights.io/) - Zana kamili ya majaribio ya Microsoft
+- [Color Oracle](https://colororacle.org/) - Kiigaji cha upofu wa rangi kwa ajili ya majaribio ya muundo
 
-**🎓 Kujifunza na Jamii:**
-- [Utafiti wa Wasomaji wa Skrini wa WebAIM](https://webaim.org/projects/screenreadersurvey9/) - Mapendeleo na tabia za watumiaji halisi
-- [Vipengele Jumuishi](https://inclusive-components.design/) - Mifano ya vipengele vya upatikanaji wa kisasa
-- [Kahawa ya A11y](https://a11y.coffee/) - Vidokezo na maarifa ya haraka ya upatikanaji
-- [Mpango wa Upatikanaji wa Wavuti (WAI)](https://www.w3.org/WAI/) - Rasilimali kamili za upatikanaji za W3C
+**🎓 Kujifunza na Jumuiya:**
+- [Utafiti wa Visoma Skrini wa WebAIM](https://webaim.org/projects/screenreadersurvey9/) - Mapendeleo na mienendo ya watumiaji halisi
+- [Vipengele Jumuishi](https://inclusive-components.design/) - Miundo ya kisasa ya vipengele vinavyofikika
+- [A11y Coffee](https://a11y.coffee/) - Vidokezo na maarifa ya haraka kuhusu ufikivu
+- [Mpango wa Ufikivu wa Wavuti (WAI)](https://www.w3.org/WAI/) - Nyenzo kamili za ufikivu za W3C
 
 **🎥 Kujifunza kwa Vitendo:**
-- [Mwongozo wa Mwandishi wa Upatikanaji](https://www.accessibility-developer-guide.com/) - Miongozo ya utekelezaji wa vitendo
-- [Deque University](https://dequeuniversity.com/) - Kozi za kitaalamu za mafunzo ya upatikanaji
+- [Mwongozo wa Ufikivu kwa Wasanidi Programu](https://www.accessibility-developer-guide.com/) - Mwongozo wa utekelezaji wa vitendo
+- [Chuo Kikuu cha Deque](https://dequeuniversity.com/) - Kozi za mafunzo ya kitaalamu kuhusu ufikivu
 
-## Changamoto ya Github Copilot Agent 🚀
+## Changamoto ya Wakala wa GitHub Copilot 🚀
 
 Tumia hali ya Agent kukamilisha changamoto ifuatayo:
 
-**Maelezo:** Unda kipengele cha mazungumzo cha modali kinachopatikana kinachoonyesha usimamizi sahihi wa umakini, sifa za ARIA, na mifano ya uvinjari wa kibodi.
+**Maelezo:** Unda kipengele cha dirisha ibukizi la mazungumzo kinachofikika na kinachoonyesha udhibiti sahihi wa umakini, sifa za ARIA na miundo ya urambazaji wa kibodi.
 
-**Kichocheo:** Tunga kipengele kamili cha mazungumzo cha modali kwa HTML, CSS, na JavaScript kinachojumuisha: kufungwa kwa umakini ipasavyo, kufunga kwa funguo ya ESC, kufunga kwa kubofya nje, sifa za ARIA kwa wasomaji wa skrini, na viashiria vinavyoonekana vya umakini. Modali inapaswa kuwa na fomu iliyo na lebo sahihi na usimamizi wa makosa. Hakikisha kipengele kinakidhi viwango vya WCAG 2.1 AA.
+**Maelekezo:** Jenga kipengele kamili cha dirisha ibukizi la mazungumzo kwa kutumia HTML, CSS na JavaScript ambacho kinajumuisha: kuzuia umakini ipasavyo, kufunga kwa kitufe cha ESC, kufunga kwa kubofya nje, sifa za ARIA kwa visoma skrini na viashiria vya umakini vinavyoonekana. Dirisha ibukizi linapaswa kuwa na fomu yenye lebo zinazofaa na ushughulikiaji wa makosa. Hakikisha kipengele kinatimiza viwango vya WCAG 2.1 AA.
+
 
 ## 🚀 Changamoto
 
-Chukua HTML hii uandike upya iwe rahisi kupatikana zaidi iwezekanavyo, ukizingatia mikakati uliyojifunza.
+Chukua HTML hii na uiandike upya ili iweze kufikika kadiri iwezekanavyo, kwa kutumia mikakati uliyojifunza.
 
 ```html
 <!DOCTYPE html>
@@ -1402,90 +1416,91 @@ Chukua HTML hii uandike upya iwe rahisi kupatikana zaidi iwezekanavyo, ukizingat
 </html>
 ```
 
-**Marekebisho makuu yaliyofanywa:**
-- Kuongezwa kwa muundo sahihi wa semantic HTML
-- Marekebisho ya mfuatano wa vichwa (h1 moja tu, maendeleo ya mantiki)
-- Kuongezwa kwa maandishi ya maana kwa viungo badala ya "bonyeza hapa"
-- Kuongezwa kwa lebo za ARIA sahihi za uvinjari
-- Kuongezwa kwa sifa za lang na meta sahihi
-- Kutumia kipengele cha kitufe kwa vipengele vinavyoshirikiana
-- Kupangilia maudhui ya miguu kwa alama sahihi za maeneo
+**Maboresho muhimu yaliyofanywa:**
+- Imeongezwa muundo sahihi wa HTML ya kisemantiki
+- Imerekebishwa ngazi ya vichwa (h1 moja, mfuatano wenye mantiki)
+- Imeongezwa maandishi ya viungo yenye maana badala ya "bofya hapa"
+- Imejumuishwa lebo sahihi za ARIA kwa urambazaji
+- Imeongezwa sifa ya lang na lebo sahihi za meta
+- Kipengele cha button kimetumika kwa vipengele shirikishi
+- Maudhui ya kijachini yamepangwa kwa kutumia alama sahihi za sehemu
 
-## Mtihani wa Baada ya Mtaala
-[Mtihani wa baada ya mtaala](https://ff-quizzes.netlify.app/web/en/)
+## Jaribio la Baada ya Somo
+[Jaribio la baada ya somo](https://ff-quizzes.netlify.app/web/quiz/6)
 
-## Mapitio & Kujisomea
+## Mapitio na Kujisomea
 
-Serikali nyingi zina sheria kuhusu mahitaji ya upatikanaji. Soma kuhusu sheria za upatikanaji za nchi yako. Ni nini kinachofunikwa, na ni nini hakifunikwi? Mfano ni [tovuti hii ya serikali](https://accessibility.blog.gov.uk/).
+Serikali nyingi zina sheria kuhusu mahitaji ya ufikivu. Jifunze kuhusu sheria za ufikivu katika nchi yako. Ni mambo gani yanayohusika, na yapi hayahusiki? Mfano ni [tovuti hii ya serikali](https://accessibility.blog.gov.uk/).
 
-## Kazi
+## Kazi ya Nyumbani
+ 
+[Changanua tovuti isiyofikika](assignment.md)
 
-[Chambua tovuti isiyopatikana](assignment.md)
-
-Shukrani: [Turtle Ipsum](https://github.com/Instrument/semantic-html-sample) na Instrument
+Shukrani: [Turtle Ipsum](https://github.com/Instrument/semantic-html-sample) ya Instrument
 
 ---
 
-## 🚀 Ratiba yako ya Ustadi wa Upatikanaji
+## 🚀 Ratiba ya Umahiri Wako wa Ufikivu
 
-### ⚡ **Nini Unaweza Kufanya Katika Dakika 5 Zijazo**
-- [ ] Sakinisha nyongeza ya axe DevTools kwenye kivinjari chako
-- [ ] Endesha ukaguzi wa upatikanaji wa Lighthouse kwenye tovuti unayopendelea
-- [ ] Jaribu kuvinjari tovuti yoyote kwa kutumia funguo ya Tab pekee
-- [ ] Jaribu msomaji wa skrini aliyejumuishwa kwenye kivinjari chako (Narrator/VoiceOver)
+### ⚡ **Unachoweza Kufanya Katika Dakika 5 Zijazo**
+- [ ] Sakinisha kiendelezi cha axe DevTools kwenye kivinjari chako
+- [ ] Fanya ukaguzi wa ufikivu wa Lighthouse kwenye tovuti unayoipenda
+- [ ] Jaribu kuvinjari tovuti yoyote kwa kutumia kitufe cha Tab pekee
+- [ ] Jaribu kisoma skrini kilichojengewa ndani ya kivinjari chako (Narrator/VoiceOver)
 
-### 🎯 **Nini Unaweza Kufanikisha Katika Saa Hii**
-- [ ] Kamilisha mtihani wa baada ya somo na tafakari juu ya maarifa ya upatikanaji
-- [ ] Fanya mazoezi ya kuandika maandishi mkaltifu kwa picha 10 tofauti
-- [ ] Kagua muundo wa kichwa cha tovuti kwa kutumia nyongeza ya HeadingsMap
-- [ ] Rekebisha matatizo ya upatikanaji yaliyo kwenye changamoto ya HTML
-- [ ] Jaribu tofauti ya rangi kwenye mradi wako wa sasa kwa kutumia zana ya WebAIM
+### 🎯 **Unachoweza Kukamilisha Katika Saa Hii**
+- [ ] Kamilisha jaribio la baada ya somo na tafakari kuhusu maarifa ya ufikivu
+- [ ] Fanya mazoezi ya kuandika maandishi mbadala yenye maana kwa picha 10 tofauti
+- [ ] Kagua muundo wa vichwa vya tovuti ukitumia kiendelezi cha HeadingsMap
+- [ ] Rekebisha matatizo ya ufikivu yaliyopatikana kwenye HTML ya changamoto
+- [ ] Jaribu utofautishaji wa rangi kwenye mradi wako wa sasa kwa kutumia zana ya WebAIM
 
-### 📅 **Safari yako ya Upatikanaji kwa Wiki Hii**
-- [ ] Kamilisha kazi ya kuchambua tovuti isiyopatikana
-- [ ] Weka mazingira yako ya maendeleo na zana za upimaji upatikanaji
-- [ ] Funza kuvinjari kwa kibodi kwenye tovuti 5 tofauti zinazochanganya
-- [ ] Tengeneza fomu rahisi yenye lebo sahihi, usimamizi wa makosa, na ARIA
-- [ ] Jiunge na jamii ya upatikanaji (A11y Slack, jukwaa la WebAIM)
-- [ ] Tazama watumiaji halisi wenye ulemavu wakivinjari tovuti (YouTube ina mifano mizuri)
+### 📅 **Safari Yako ya Ufikivu ya Wiki Moja**
+- [ ] Kamilisha kazi ya nyumbani ya kuchanganua tovuti isiyofikika
+- [ ] Sanidi mazingira yako ya uundaji kwa kutumia zana za majaribio ya ufikivu
+- [ ] Fanya mazoezi ya urambazaji wa kibodi kwenye tovuti changamano 5 tofauti
+- [ ] Jenga fomu rahisi yenye lebo sahihi, ushughulikiaji wa makosa na ARIA
+- [ ] Jiunge na jumuiya ya ufikivu (A11y Slack, jukwaa la WebAIM)
+- [ ] Tazama watumiaji wenye ulemavu halisi wanapovinjari tovuti (YouTube ina mifano mizuri)
 
 ### 🌟 **Mabadiliko Yako ya Mwezi Mzima**
-- [ ] Ingiza upimaji wa upatikanaji katika mchakato wako wa maendeleo
-- [ ] Changia katika mradi wa chanzo huria kwa kurekebisha matatizo ya upatikanaji
-- [ ] Fanya upimaji wa matumizi na mtu anaye tumia teknolojia ya kuongezea
-- [ ] Tengeneza maktaba ya sehemu zinazo patikana kwa urahisi kwa timu yako
-- [ ] Tetea upatikanaji mahali pako pa kazi au jamii
-- [ ] Mwelekeze mtu mpya kuhusu dhana za upatikanaji
+- [ ] Jumuisha majaribio ya ufikivu katika mtiririko wako wa kazi wa uundaji
+- [ ] Changia kwenye mradi huria kwa kurekebisha matatizo ya ufikivu
+- [ ] Fanya majaribio ya utumiaji na mtu anayetumia teknolojia saidizi
+- [ ] Tengeneza maktaba ya vipengele inayofikika kwa timu yako
+- [ ] Tetea ufikivu katika sehemu yako ya kazi au jamii
+- [ ] Mwelekeze mtu anayeanza kujifunza dhana za ufikivu
 
-### 🏆 **Kukagua Hatua ya Mwisho ya Bingwa wa Upatikanaji**
+### 🏆 **Tathmini ya Mwisho ya Bingwa wa Ufikiaji**
 
-**Sherehekea safari yako ya upatikanaji:**
-- Nini kilichoshangaza zaidi ulichojifunza kuhusu jinsi watu wanavyotumia mtandao?
-- Ni kanuni gani ya upatikanaji inayokufaa zaidi katika mtindo wako wa maendeleo?
-- Je, kujifunza kuhusu upatikanaji kumebadilisha mtazamo wako kuhusu muundo vipi?
-- Ni maboresho gani ya kwanza ya upatikanaji unayotaka kufanya katika mradi halisi?
+**Sherehekea safari yako ya kujifunza kuhusu ufikiaji:**
+- Ni jambo gani la kushangaza zaidi ulilojifunza kuhusu jinsi watu wanavyotumia wavuti?
+- Ni kanuni gani ya ufikiaji inayolingana zaidi na mtindo wako wa utengenezaji?
+- Kujifunza kuhusu ufikiaji kumebadilishaje mtazamo wako kuhusu usanifu?
+- Ni uboreshaji gani wa kwanza wa ufikiaji unaotaka kufanya katika mradi halisi?
 
 ```mermaid
 journey
-    title Mabadiliko Yako ya Kujiamini Kuhusu Upatikanaji
-    section Leo
-      Kufunikwa: 3: You
-      Kuulizia: 4: You
-      Kupewa Motisha: 5: You
-    section Wiki Hii
-      Kufanyakazi: 4: You
-      Kujaribu: 5: You
-      Kuelewa: 5: You
-    section Mwezi Ujao
-      Kutetea: 5: You
-      Kuongoza: 5: You
-      Ushirikiano Kwa Chaguo La Msingi: 5: You
+    title Your Accessibility Confidence Evolution
+    section Today
+      Overwhelmed: 3: You
+      Curious: 4: You
+      Motivated: 5: You
+    section This Week
+      Practicing: 4: You
+      Testing: 5: You
+      Understanding: 5: You
+    section Next Month
+      Advocating: 5: You
+      Leading: 5: You
+      Inclusive by Default: 5: You
 ```
-> 🌍 **Sasa wewe ni bingwa wa upatikanaji!** Unaelewa kwamba uzoefu mzuri wa mtandao unafaa kwa kila mtu, bila kujali wanavyopata huduma za mtandao. Kila sehemu inayopatikana unayotengeneza huifanya intaneti kuwa jumuishi zaidi. Mtandao unahitaji watengenezaji kama wewe wanaoona upatikanaji si kikwazo, bali fursa ya kuunda uzoefu bora kwa watumiaji wote. Karibu kwenye harakati! 🎉
+
+> 🌍 **Sasa wewe ni bingwa wa ufikiaji!** Unaelewa kwamba matumizi bora ya wavuti hufanya kazi kwa kila mtu, bila kujali jinsi anavyoifikia wavuti. Kila kipengele kinachofikika unachounda hufanya intaneti iwe jumuishi zaidi. Wavuti inahitaji watengenezaji kama wewe, wanaoona ufikiaji si kama kizuizi, bali kama fursa ya kuunda matumizi bora kwa watumiaji wote. Karibu kwenye harakati! 🎉
 
 ---
 
 <!-- CO-OP TRANSLATOR DISCLAIMER START -->
-**Kauli ya Kusamehewa**:  
-Nyaraka hii imetafsiriwa kwa kutumia huduma ya tafsiri ya AI [Co-op Translator](https://github.com/Azure/co-op-translator). Ingawa tunajitahidi kuwa sahihi, tafadhali fahamu kwamba tafsiri za kiotomatiki zinaweza kuwa na makosa au kasoro. Nakala asili ya nyaraka katika lugha yake ya asili ndiyo chanzo cha kuaminika zaidi. Kwa taarifa muhimu, tafsiri ya kitaalamu na ya binadamu inashauriwa. Hatubeba dhamana kuhusu kutoelewana au tafsiri zisizo sahihi zinazotokana na matumizi ya tafsiri hii.
+**Kionyozo**:
+Hati hii imetafsiriwa kwa kutumia huduma ya tafsiri ya AI [Co-op Translator](https://github.com/Azure/co-op-translator). Ingawa tunajitahidi kupata usahihi, tafadhali fahamu kwamba tafsiri za kiotomatiki zinaweza kuwa na makosa au upungufu wa usahihi. Hati ya asili katika lugha yake halisi inapaswa kuchukuliwa kama chanzo cha mamlaka. Kwa taarifa muhimu, tafsiri ya kitaalamu inayofanywa na binadamu inapendekezwa. Hatutojibu kwa kuelewa vibaya au tafsiri potofu zinazotokea kutokana na matumizi ya tafsiri hii.
 <!-- CO-OP TRANSLATOR DISCLAIMER END -->

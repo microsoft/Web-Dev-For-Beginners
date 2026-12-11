@@ -1,53 +1,53 @@
-# Unda Tovuti ya Resume Kutumia VSCode.dev
+# Tengeneza Tovuti ya Wasifu wa Kazi kwa Kutumia VSCode.dev
 
-Badilisha matarajio yako ya kazi kwa kujenga tovuti ya kitaalamu ya resume inayowasilisha ujuzi na uzoefu wako kwa njia ya kisasa na ya kuvutia. Badala ya kutuma PDF za kawaida, fikiria kuwapa waajiri tovuti maridadi na inayojibadilisha kulingana na kifaa, inayodhihirisha sifa zako na uwezo wako wa maendeleo ya wavuti.
+Badilisha matarajio yako ya kazi kwa kujenga tovuti ya kitaalamu ya wasifu wa kazi inayoonyesha ujuzi na uzoefu wako katika muundo wa kisasa na shirikishi. Badala ya kutuma PDF za kawaida, fikiria kuwapa waajiri tovuti maridadi inayojibadilisha kulingana na kifaa, inayoonyesha sifa zako na uwezo wako wa kutengeneza wavuti.
 
-Kazi hii ya vitendo itakusaidia kutumia ujuzi wako wa VSCode.dev huku ukitengeneza kitu chenye manufaa halisi kwa kazi yako. Utapitia mchakato mzima wa maendeleo ya wavuti – kuanzia kuunda hifadhi hadi kupeleka – yote ndani ya kivinjari chako.
+Kazi hii ya vitendo inakupa fursa ya kutumia ujuzi wako wote wa VSCode.dev huku ukitengeneza kitu chenye manufaa halisi kwa kazi yako. Utapitia mtiririko mzima wa kazi ya utengenezaji wa wavuti – kuanzia kuunda hazina hadi kuchapisha tovuti – yote ndani ya kivinjari chako.
 
-Kwa kukamilisha mradi huu, utakuwa na uwepo wa mtandaoni wa kitaalamu ambao unaweza kushirikishwa kwa urahisi na waajiri watarajiwa, kusasishwa kadri ujuzi wako unavyokua, na kubadilishwa ili kuendana na chapa yako binafsi. Hii ni aina ya mradi wa vitendo unaoonyesha ujuzi halisi wa maendeleo ya wavuti.
+Kwa kukamilisha mradi huu, utakuwa na uwepo wa kitaalamu mtandaoni ambao unaweza kushiriki kwa urahisi na waajiri watarajiwa, kusasisha kadiri ujuzi wako unavyokua, na kubinafsisha ili uendane na chapa yako binafsi. Huu ndio aina hasa ya mradi wa vitendo unaoonyesha ujuzi halisi wa utengenezaji wa wavuti.
 
 ## Malengo ya Kujifunza
 
 Baada ya kukamilisha kazi hii, utaweza:
 
-- **Kuunda** na kusimamia mradi kamili wa maendeleo ya wavuti ukitumia VSCode.dev
-- **Kujenga** tovuti ya kitaalamu ukitumia vipengele vya HTML vya kimantiki
-- **Kustaili** muundo unaojibadilisha kwa kutumia mbinu za kisasa za CSS
-- **Kutumia** vipengele vya maingiliano ukitumia teknolojia za msingi za wavuti
-- **Kupeleka** tovuti ya moja kwa moja inayoweza kufikiwa kupitia URL inayoshirikika
-- **Kuonyesha** mbinu bora za kudhibiti toleo wakati wa mchakato wa maendeleo
+- **Kuunda** na kusimamia mradi kamili wa utengenezaji wa wavuti kwa kutumia VSCode.dev
+- **Kupanga** tovuti ya kitaalamu kwa kutumia vipengele vya HTML vya kisemantiki
+- **Kupamba** miundo inayojibadilisha kulingana na kifaa kwa kutumia mbinu za kisasa za CSS
+- **Kutumia** vipengele shirikishi kwa kutumia teknolojia za msingi za wavuti
+- **Kuchapisha** tovuti inayopatikana kupitia URL inayoweza kushirikiwa
+- **Kuonyesha** mbinu bora za udhibiti wa matoleo katika mchakato mzima wa utengenezaji
 
 ## Mahitaji ya Awali
 
 Kabla ya kuanza kazi hii, hakikisha una:
 
-- Akaunti ya GitHub (unda moja kwenye [github.com](https://github.com/) ikiwa unahitaji)
-- Kukamilisha somo la VSCode.dev linalohusu urambazaji wa kiolesura na operesheni za msingi
-- Uelewa wa msingi wa muundo wa HTML na dhana za ustaili wa CSS
+- Akaunti ya GitHub (fungua moja kwenye [github.com](https://github.com/) ikihitajika)
+- Umekamilisha somo la VSCode.dev linalohusu urambazaji wa kiolesura na shughuli za msingi
+- Uelewa wa msingi wa muundo wa HTML na dhana za upambaji wa CSS
 
-## Kuanzisha Mradi na Kuunda Hifadhi
+## Kuweka Mradi na Kuunda Hazina
 
-Tuanzishe msingi wa mradi wako. Mchakato huu unafanana na mtiririko wa kazi halisi ambapo miradi huanza na uanzishaji sahihi wa hifadhi na upangaji wa muundo.
+Tuanze kwa kuweka msingi wa mradi wako. Mchakato huu unaiga mitiririko halisi ya kazi ya utengenezaji ambapo miradi huanza kwa kuanzisha hazina ipasavyo na kupanga muundo.
 
-### Hatua ya 1: Unda Hifadhi Yako ya GitHub
+### Hatua ya 1: Unda Hazina Yako ya GitHub
 
-Kuanzisha hifadhi maalum kunahakikisha mradi wako umeandaliwa vizuri na kudhibitiwa toleo tangu mwanzo.
+Kuweka hazina maalumu kunahakikisha mradi wako umepangwa ipasavyo na kudhibitiwa kwa matoleo tangu mwanzo.
 
-1. **Tembelea** [GitHub.com](https://github.com) na uingie kwenye akaunti yako
-2. **Bonyeza** kitufe cha kijani "New" au ikoni ya "+" kwenye kona ya juu kulia
-3. **Taja** hifadhi yako `my-resume` (au chagua jina la kibinafsi kama `john-smith-resume`)
-4. **Ongeza** maelezo mafupi: "Tovuti ya kitaalamu ya resume iliyojengwa kwa HTML na CSS"
-5. **Chagua** "Public" ili kufanya resume yako ipatikane kwa waajiri watarajiwa
-6. **Angalia** "Add a README file" ili kuunda maelezo ya awali ya mradi
-7. **Bonyeza** "Create repository" ili kukamilisha uanzishaji
+1. **Nenda** kwenye [GitHub.com](https://github.com) na uingie katika akaunti yako
+2. **Bofya** kitufe cha kijani cha "New" au ikoni ya "+" iliyo kwenye kona ya juu kulia
+3. **Ipe** hazina yako jina `my-resume` (au chagua jina binafsi kama `john-smith-resume`)
+4. **Ongeza** maelezo mafupi: "Tovuti ya kitaalamu ya wasifu wa kazi iliyotengenezwa kwa HTML na CSS"
+5. **Chagua** "Public" ili kufanya wasifu wako upatikane kwa waajiri watarajiwa
+6. **Weka tiki** kwenye "Add a README file" ili kuunda maelezo ya awali ya mradi
+7. **Bofya** "Create repository" ili kukamilisha usanidi
 
-> 💡 **Kidokezo cha Kutaja Hifadhi**: Tumia majina yanayoelezea, ya kitaalamu yanayoonyesha wazi madhumuni ya mradi. Hii husaidia wakati wa kushirikisha na waajiri au wakati wa ukaguzi wa portfolio.
+> 💡 **Dokezo kuhusu Majina ya Hazina**: Tumia majina ya kueleweka na ya kitaalamu yanayoonyesha wazi madhumuni ya mradi. Hii husaidia unaposhiriki na waajiri au wakati wa mapitio ya jalada la kazi.
 
 ### Hatua ya 2: Anzisha Muundo wa Mradi
 
-Kwa kuwa VSCode.dev inahitaji angalau faili moja kufungua hifadhi, tutaunda faili yetu kuu ya HTML moja kwa moja kwenye GitHub kabla ya kubadilisha kwa mhariri wa wavuti.
+Kwa kuwa VSCode.dev inahitaji angalau faili moja ili kufungua hazina, tutaunda faili yetu kuu ya HTML moja kwa moja kwenye GitHub kabla ya kubadili kwenda kwenye kihariri cha wavuti.
 
-1. **Bonyeza** kiungo cha "creating a new file" kwenye hifadhi yako mpya
+1. **Bofya** kiungo cha "creating a new file" katika hazina yako mpya
 2. **Andika** `index.html` kama jina la faili
 3. **Ongeza** muundo huu wa awali wa HTML:
 
@@ -66,49 +66,50 @@ Kwa kuwa VSCode.dev inahitaji angalau faili moja kufungua hifadhi, tutaunda fail
 </html>
 ```
 
-4. **Andika** ujumbe wa kujitolea: "Ongeza muundo wa awali wa HTML"
-5. **Bonyeza** "Commit new file" ili kuhifadhi mabadiliko yako
+4. **Andika** ujumbe wa commit: "Ongeza muundo wa awali wa HTML"
+5. **Bofya** "Commit new file" ili kuhifadhi mabadiliko yako
 
 ![Kuunda faili ya awali kwenye GitHub](../../../../translated_images/sw/new-file-github.com.c886796d800e8056.webp)
 
-**Hiki ndicho uanzishaji huu wa awali unakamilisha:**
-- **Unaunda** muundo sahihi wa hati ya HTML5 na vipengele vya kimantiki
-- **Unajumuisha** tagi ya meta ya viewport kwa utangamano wa muundo unaojibadilisha
-- **Unaweka** kichwa cha ukurasa kinachoonekana kwenye tabo za kivinjari
-- **Unaunda** msingi wa upangaji wa maudhui ya kitaalamu
+**Hivi ndivyo usanidi huu wa awali unavyosaidia:**
+- **Huunda** muundo sahihi wa hati ya HTML5 kwa kutumia vipengele vya kisemantiki
+- **Hujumuisha** lebo ya meta ya viewport kwa uoanifu wa muundo unaojibadilisha kulingana na kifaa
+- **Huweka** kichwa cha ukurasa kinachoeleza maudhui na kuonekana kwenye vichupo vya kivinjari
+- **Huunda** msingi wa kupanga maudhui kitaalamu
 
-## Kufanya Kazi Ndani ya VSCode.dev
 
-Sasa kwa kuwa msingi wa hifadhi yako umeanzishwa, hebu tubadilishe kwa VSCode.dev kwa kazi kuu ya maendeleo. Mhariri huu wa wavuti unatoa zana zote zinazohitajika kwa maendeleo ya wavuti ya kitaalamu.
+## Kufanya Kazi katika VSCode.dev
 
-### Hatua ya 3: Fungua Mradi Wako Kwenye VSCode.dev
+Sasa kwa kuwa msingi wa hazina yako umewekwa, tubadilishe kwenda VSCode.dev kwa kazi kuu ya utengenezaji. Kihariri hiki cha wavuti kina zana zote zinazohitajika kwa utengenezaji wa wavuti kitaalamu.
 
-1. **Tembelea** [vscode.dev](https://vscode.dev) kwenye tabo mpya ya kivinjari
-2. **Bonyeza** "Open Remote Repository" kwenye skrini ya kukaribisha
-3. **Nakili** URL ya hifadhi yako kutoka GitHub na ubandike kwenye kisanduku cha ingizo
+### Hatua ya 3: Fungua Mradi Wako katika VSCode.dev
+
+1. **Nenda** kwenye [vscode.dev](https://vscode.dev) katika kichupo kipya cha kivinjari
+2. **Bofya** "Open Remote Repository" kwenye skrini ya kukaribisha
+3. **Nakili** URL ya hazina yako kutoka GitHub na uibandike kwenye sehemu ya ingizo
 
    Muundo: `https://github.com/your-username/my-resume`
    
-   *Badilisha `your-username` na jina halisi la mtumiaji wa GitHub*
+   *Badilisha `your-username` kwa jina lako halisi la mtumiaji la GitHub*
 
 4. **Bonyeza** Enter ili kupakia mradi wako
 
-✅ **Kiashiria cha mafanikio**: Unapaswa kuona faili za mradi wako kwenye upau wa kando wa Explorer na `index.html` ikipatikana kwa kuhariri kwenye eneo kuu la mhariri.
+✅ **Kiashiria cha mafanikio**: Unapaswa kuona faili za mradi wako kwenye upau wa pembeni wa Explorer na `index.html` ikiwa tayari kuhaririwa katika eneo kuu la kihariri.
 
-![Mradi umepakiwa kwenye VSCode.dev](../../../../translated_images/sw/project-on-vscode.dev.e79815a9a95ee7fe.webp)
+![Mradi umepakiwa katika VSCode.dev](../../../../translated_images/sw/project-on-vscode.dev.e79815a9a95ee7fe.webp)
 
-**Unachokiona kwenye kiolesura:**
-- **Upau wa kando wa Explorer**: **Unaonyesha** faili za hifadhi yako na muundo wa folda
-- **Eneo la mhariri**: **Linaonyesha** maudhui ya faili zilizochaguliwa kwa kuhariri
-- **Upau wa shughuli**: **Unatoa** ufikiaji wa vipengele kama Udhibiti wa Chanzo na Viendelezi
-- **Upau wa hali**: **Unaonyesha** hali ya muunganisho na taarifa za tawi la sasa
+**Utakachoona kwenye kiolesura:**
+- **Upau wa pembeni wa Explorer**: **Huonyesha** faili za hazina yako na muundo wa folda
+- **Eneo la kihariri**: **Huonyesha** maudhui ya faili zilizochaguliwa ili kuzihariri
+- **Upau wa shughuli**: **Hutoa** ufikiaji wa vipengele kama Source Control na Extensions
+- **Upau wa hali**: **Huonyesha** hali ya muunganisho na maelezo ya tawi la sasa
 
-### Hatua ya 4: Jenga Maudhui ya Resume Yako
+### Hatua ya 4: Jenga Maudhui ya Wasifu Wako wa Kazi
 
-Badilisha maudhui ya mfano kwenye `index.html` na muundo kamili wa resume. HTML hii inatoa msingi wa uwasilishaji wa kitaalamu wa sifa zako.
+Badilisha maudhui ya kishikilia nafasi katika `index.html` kwa muundo kamili wa wasifu wa kazi. HTML hii hutoa msingi wa kuwasilisha sifa zako kitaalamu.
 
 <details>
-<summary><b>Muundo Kamili wa Resume ya HTML</b></summary>
+<summary><b>Muundo Kamili wa HTML wa Wasifu wa Kazi</b></summary>
 
 ```html
 <!DOCTYPE html>
@@ -117,7 +118,7 @@ Badilisha maudhui ya mfano kwenye `index.html` na muundo kamili wa resume. HTML 
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link href="style.css" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@7.3.1/css/all.min.css" integrity="sha512-QeR2VH+lsBE5LSAe1Q5EnTBbe7XTBubt8dG93Y7gidSgdMCr8nVqKcfKAMyN96SV8KDbZVTDXChatu5G2KQGzg==" crossorigin="anonymous" referrerpolicy="no-referrer">
     <title>Your Name - Professional Resume</title>
 </head>
 <body>
@@ -209,26 +210,26 @@ Badilisha maudhui ya mfano kwenye `index.html` na muundo kamili wa resume. HTML 
 ```
 </details>
 
-**Mwongozo wa ubinafsishaji:**
-- **Badilisha** maandishi yote ya mfano na taarifa zako halisi
-- **Rekebisha** sehemu kulingana na kiwango chako cha uzoefu na mwelekeo wa kazi
-- **Ongeza** au ondoa sehemu kama inavyohitajika (mfano, Vyeti, Kazi za Kujitolea, Lugha)
-- **Jumuisha** viungo vya wasifu wako halisi na miradi
+**Mwongozo wa kubinafsisha:**
+- **Badilisha** maandishi yote ya kishikilia nafasi kwa maelezo yako halisi
+- **Rekebisha** sehemu kulingana na kiwango cha uzoefu wako na mwelekeo wa kazi
+- **Ongeza** au ondoa sehemu inapohitajika (kwa mfano, Vyeti, Kazi za Kujitolea, Lugha)
+- **Jumuisha** viungo vya wasifu na miradi yako halisi
 
-### Hatua ya 5: Unda Faili Zinazosaidia
+### Hatua ya 5: Unda Faili Saidizi
 
-Tovuti za kitaalamu zinahitaji muundo wa faili uliopangwa. Unda stylesheet ya CSS na faili za usanidi zinazohitajika kwa mradi kamili.
+Tovuti za kitaalamu zinahitaji miundo ya faili iliyopangwa. Unda faili ya mitindo ya CSS na faili za usanidi zinazohitajika kwa mradi kamili.
 
-1. **Hover** juu ya jina la folda ya mradi wako kwenye upau wa kando wa Explorer
-2. **Bonyeza** ikoni ya "New File" (📄+) inayojitokeza
+1. **Elekeza kishale** juu ya jina la folda ya mradi wako kwenye upau wa pembeni wa Explorer
+2. **Bofya** ikoni ya "New File" (📄+) inayoonekana
 3. **Unda** faili hizi moja baada ya nyingine:
-   - `style.css` (kwa ustaili na muundo)
-   - `codeswing.json` (kwa usanidi wa kiendelezi cha hakikisho)
+   - `style.css` (kwa ajili ya mitindo na mpangilio)
+   - `codeswing.json` (kwa ajili ya usanidi wa kiendelezi cha hakikisho)
 
 **Kuunda faili ya CSS (`style.css`):**
 
 <details>
-<summary><b>Ustaili wa CSS wa Kitaalamu</b></summary>
+<summary><b>Mitindo ya CSS ya Kitaalamu</b></summary>
 
 ```css
 /* Modern Resume Styling */
@@ -411,144 +412,172 @@ li:before {
 ```
 
 **Kuelewa vipengele vya CSS:**
-- **Inatumia** CSS Grid kwa muundo wa kitaalamu unaojibadilisha
-- **Inatekeleza** mpangilio wa rangi za kisasa na vichwa vya gradient
-- **Inajumuisha** athari za hover na mabadiliko laini kwa maingiliano
-- **Inatoa** muundo unaojibadilisha unaofanya kazi kwenye saizi zote za kifaa
-- **Inaongeza** mitindo inayofaa kuchapisha kwa kizazi cha PDF
+- **Hutumia** CSS Grid kwa muundo wa mpangilio wa kitaalamu unaojibadilisha kulingana na kifaa
+- **Hutumia** mipangilio ya kisasa ya rangi pamoja na vichwa vyenye mabadiliko ya taratibu ya rangi
+- **Hujumuisha** madoido ya kuelekeza kishale na mabadiliko laini kwa ajili ya mwingiliano
+- **Hutoa** muundo unaojibadilisha kulingana na kifaa unaofanya kazi kwenye ukubwa wote wa vifaa
+- **Huongeza** mitindo inayofaa kuchapishwa kwa ajili ya kutengeneza PDF
+
 
 ### Hatua ya 6: Sakinisha na Sanidi Viendelezi
 
-Viendelezi vinaboresha uzoefu wako wa maendeleo kwa kutoa uwezo wa hakikisho la moja kwa moja na zana bora za mtiririko wa kazi. Kiendelezi cha CodeSwing ni muhimu sana kwa miradi ya maendeleo ya wavuti.
+Viendelezi huboresha utumiaji wako wa kutengeneza programu kwa kutoa uwezo wa kuona hakikisho la moja kwa moja na zana bora za mtiririko wa kazi. Kiendelezi cha CodeSwing ni muhimu hasa kwa miradi ya utengenezaji wa wavuti.
 
 **Kusakinisha Kiendelezi cha CodeSwing:**
 
-1. **Bonyeza** ikoni ya Viendelezi (🧩) kwenye Upau wa Shughuli
-2. **Tafuta** "CodeSwing" kwenye kisanduku cha utafutaji cha soko
-3. **Chagua** kiendelezi cha CodeSwing kutoka kwa matokeo ya utafutaji
-4. **Bonyeza** kitufe cha bluu cha "Install"
+1. **Bofya** ikoni ya Extensions (🧩) katika Activity Bar
+2. **Tafuta** "CodeSwing" kwenye kisanduku cha kutafutia cha marketplace
+3. **Chagua** kiendelezi cha CodeSwing kutoka kwenye matokeo ya utafutaji
+4. **Bofya** kitufe cha bluu cha "Install"
 
 ![Kusakinisha kiendelezi cha CodeSwing](../../../../8-code-editor/images/install-extension.gif)
 
-**CodeSwing inatoa nini:**
-- **Inaruhusu** hakikisho la moja kwa moja la tovuti yako unavyohariri
-- **Inaonyesha** mabadiliko kwa wakati halisi bila kuhitaji kuhuisha kwa mikono
-- **Inasaidia** aina mbalimbali za faili ikiwa ni pamoja na HTML, CSS, na JavaScript
-- **Inatoa** uzoefu wa mazingira ya maendeleo yaliyojumuishwa
+**CodeSwing hutoa:**
+- **Huwezesha** kuona hakikisho la moja kwa moja la tovuti yako unapohariri
+- **Huonyesha** mabadiliko papo hapo bila kuhitaji kusasisha kwa mkono
+- **Husaidia** aina nyingi za faili zikiwemo HTML, CSS, na JavaScript
+- **Hutoa** mazingira jumuishi ya utengenezaji wa programu
 
-**Matokeo ya haraka baada ya usakinishaji:**
-Mara tu CodeSwing itakaposakinishwa, utaona hakikisho la moja kwa moja la tovuti yako ya resume likijitokeza kwenye mhariri. Hii inakuwezesha kuona jinsi tovuti yako inavyoonekana unavyofanya mabadiliko.
+**Matokeo ya haraka baada ya kusakinisha:**
+Mara tu CodeSwing itakaposakinishwa, utaona hakikisho la moja kwa moja la tovuti yako ya wasifu wa kazi likionekana kwenye kihariri. Hii hukuwezesha kuona jinsi tovuti yako inavyoonekana unapofanya mabadiliko.
 
 ![Kiendelezi cha CodeSwing kikionyesha hakikisho la moja kwa moja](../../../../translated_images/sw/after-codeswing-extension-pb.0ebddddcf73b5509.webp)
 
 **Kuelewa kiolesura kilichoboreshwa:**
-- **Muonekano wa mgawanyiko**: **Unaonyesha** msimbo wako upande mmoja na hakikisho la moja kwa moja upande mwingine
-- **Sasisho za wakati halisi**: **Zinaonyesha** mabadiliko mara moja unapoandika
-- **Hakikisho la maingiliano**: **Linaruhusu** kujaribu viungo na maingiliano
-- **Simulizi ya simu**: **Inatoa** uwezo wa kupima muundo unaojibadilisha
+- **Mwonekano wa sehemu mbili**: **Huonyesha** msimbo wako upande mmoja na hakikisho la moja kwa moja upande mwingine
+- **Masasisho ya papo hapo**: **Huonyesha** mabadiliko mara moja unapoandika
+- **Hakikisho shirikishi**: **Hukuwezesha** kujaribu viungo na mwingiliano
+- **Uigaji wa vifaa vya mkononi**: **Hutoa** uwezo wa kupima muundo unaojibadilisha kulingana na kifaa
 
-### Hatua ya 7: Udhibiti wa Toleo na Uchapishaji
+### Hatua ya 7: Udhibiti wa Matoleo na Kuchapisha
 
-Sasa kwa kuwa tovuti yako ya resume imekamilika, tumia Git kuhifadhi kazi yako na kuifanya ipatikane mtandaoni.
+Sasa kwa kuwa tovuti yako ya wasifu wa kazi imekamilika, tumia Git kuhifadhi kazi yako na kuifanya ipatikane mtandaoni.
 
-**Kujitolea mabadiliko yako:**
+**Kufanya commit ya mabadiliko yako:**
 
-1. **Bonyeza** ikoni ya Udhibiti wa Chanzo (🌿) kwenye Upau wa Shughuli
-2. **Kagua** faili zote ulizounda na kurekebisha kwenye sehemu ya "Changes"
-3. **Stage** mabadiliko yako kwa kubonyeza ikoni ya "+" karibu na kila faili
-4. **Andika** ujumbe wa kujitolea unaoelezea, kama:
-   - "Ongeza tovuti kamili ya resume na muundo unaojibadilisha"
-   - "Tekeleza ustaili wa kitaalamu na muundo wa maudhui"
-5. **Bonyeza** alama ya tiki (✓) ili kujitolea na kusukuma mabadiliko yako
+1. **Bofya** ikoni ya Source Control (🌿) katika Activity Bar
+2. **Kagua** faili zote ulizounda na kurekebisha katika sehemu ya "Changes"
+3. **Weka** mabadiliko yako kwenye staging kwa kubofya ikoni ya "+" iliyo karibu na kila faili
+4. **Andika** ujumbe wa commit unaoeleza mabadiliko, kama vile:
+   - "Ongeza tovuti kamili ya wasifu wa kazi yenye muundo unaojibadilisha kulingana na kifaa"
+   - "Tekeleza mitindo ya kitaalamu na muundo wa maudhui"
+5. **Bofya** alama ya tiki (✓) ili kufanya commit na kusukuma mabadiliko yako
 
-**Mifano ya ujumbe wa kujitolea bora:**
-- "Ongeza maudhui ya resume ya kitaalamu na ustaili"
-- "Tekeleza muundo unaojibadilisha kwa utangamano wa simu"
-- "Sasisha taarifa za mawasiliano na viungo vya miradi"
+**Mifano ya ujumbe bora wa commit:**
+- "Ongeza maudhui na mitindo ya kitaalamu ya wasifu wa kazi"
+- "Tekeleza muundo unaojibadilisha kulingana na kifaa ili uoane na vifaa vya mkononi"
+- "Sasisha maelezo ya mawasiliano na viungo vya miradi"
 
-> 💡 **Kidokezo cha Kitaalamu**: Ujumbe mzuri wa kujitolea husaidia kufuatilia mabadiliko ya mradi wako na kuonyesha umakini wa maelezo – sifa ambazo waajiri wanathamini.
+> 💡 **Dokezo la Kitaalamu**: Ujumbe mzuri wa commit husaidia kufuatilia maendeleo ya mradi wako na huonyesha umakini kwa undani – sifa ambazo waajiri huzithamini.
 
-**Kupata tovuti yako iliyochapishwa:**
-Mara tu unapojitolea, unaweza kurudi kwenye hifadhi yako ya GitHub ukitumia menyu ya hamburger (☰) kwenye kona ya juu kushoto. Tovuti yako ya resume sasa inadhibitiwa toleo na iko tayari kupelekwa au kushirikishwa.
+**Kufikia tovuti yako iliyochapishwa:**
+Baada ya kufanya commit, unaweza kurudi kwenye hazina yako ya GitHub kwa kutumia menyu ya hamburger (☰) iliyo kwenye kona ya juu kushoto. Tovuti yako ya wasifu wa kazi sasa inadhibitiwa kwa matoleo na iko tayari kuchapishwa au kushirikiwa.
 
-## Matokeo na Hatua Zifuatazo
+## Matokeo na Hatua Zinazofuata
 
-**Hongera! 🎉** Umefanikiwa kuunda tovuti ya kitaalamu ya resume ukitumia VSCode.dev. Mradi wako unaonyesha:
+**Hongera! 🎉** Umefanikiwa kuunda tovuti ya kitaalamu ya wasifu wa kazi kwa kutumia VSCode.dev. Mradi wako unaonyesha:
 **Ujuzi wa kiufundi ulioonyeshwa:**
-- **Usimamizi wa hifadhi**: Umeunda na kupanga muundo kamili wa mradi
-- **Maendeleo ya wavuti**: Umejenga tovuti inayojibadilisha ukitumia HTML5 na CSS3 ya kisasa
-- **Udhibiti wa toleo**: Umetekeleza mtiririko sahihi wa Git na ujumbe wa kujitolea wa maana
-- **Ustadi wa zana**: Umetumia kwa ufanisi kiolesura cha VSCode.dev na mfumo wa viendelezi
+- **Usimamizi wa hazina**: Umeunda na kupanga muundo kamili wa mradi
+- **Utengenezaji wa wavuti**: Umejenga tovuti inayojibadilisha kulingana na kifaa kwa kutumia HTML5 na CSS3 za kisasa
+- **Udhibiti wa matoleo**: Umetekeleza mtiririko sahihi wa kazi wa Git wenye commits zenye maana
+- **Uwezo wa kutumia zana**: Umetumia kiolesura cha VSCode.dev na mfumo wa viendelezi kwa ufanisi
 
-**Matokeo ya kitaalamu yaliyopatikana:**
-- **Uwepo wa mtandaoni**: URL inayoshirikika inayowasilisha sifa zako
-- **Muundo wa kisasa**: Njia mbadala ya kuvutia ya resume za PDF za kawaida
-- **Ujuzi unaoonekana**: Ushahidi halisi wa uwezo wako wa maendeleo ya wavuti
-- **Usasishaji rahisi**: Msingi unaoweza kuboreshwa na kubadilishwa kila wakati
+**Matokeo ya kitaalamu yaliyofikiwa:**
+- **Uwepo mtandaoni**: URL inayoweza kushirikiwa inayoonyesha sifa zako
+- **Muundo wa kisasa**: Mbadala shirikishi wa wasifu wa kawaida wa PDF
+- **Ujuzi unaoweza kuonyeshwa**: Ushahidi halisi wa uwezo wako wa kutengeneza wavuti
+- **Masasisho rahisi**: Msingi unaoweza kuendelea kuuboresha na kuubinafsisha
 
-### Chaguzi za Upelekwaji
+### Chaguo za Kuchapisha
 
-Ili kufanya resume yako ipatikane kwa waajiri, zingatia chaguzi hizi za kuhifadhi:
+Ili kufanya wasifu wako upatikane kwa waajiri, zingatia huduma hizi za upangishaji:
 
 **GitHub Pages (Inapendekezwa):**
-1. Nenda kwenye Mipangilio ya hifadhi yako kwenye GitHub
-2. Tembea hadi sehemu ya "Pages"
-3. Chagua "Deploy from a branch" na chagua "main"
+1. Nenda kwenye Settings za hazina yako kwenye GitHub
+2. Sogeza chini hadi sehemu ya "Pages"
+3. Chagua "Deploy from a branch" na uchague "main"
 4. Tovuti yako itapatikana kwenye `https://your-username.github.io/my-resume`
 
-**Majukwaa mbadala:**
-- **Netlify**: Upelekwaji wa kiotomatiki na vikoa maalum
-- **Vercel**: Upelekwaji wa haraka na vipengele vya kisasa vya kuhifadhi
-- **GitHub Codespaces**: Mazingira ya maendeleo yenye hakikisho lililojengwa ndani
+**Mifumo mingine:**
+- **Netlify**: Kuchapisha kiotomatiki kwa kutumia vikoa maalumu
+- **Vercel**: Kuchapisha kwa haraka kwa kutumia vipengele vya kisasa vya upangishaji
+- **GitHub Codespaces**: Mazingira ya utengenezaji yenye hakikisho lililojengewa ndani
 
 ### Mapendekezo ya Uboreshaji
 
 Endelea kukuza ujuzi wako kwa kuongeza vipengele hivi:
 
-**Uboreshaji wa kiufundi:**
-- **Maingiliano ya JavaScript**: Ongeza kusogeza laini au vipengele vya maingiliano
-- **Kubadilisha hali ya giza**: Tekeleza kubadilisha mandhari kwa upendeleo wa mtumiaji
-- **Fomu ya mawasiliano**: Ruhusu mawasiliano ya moja kwa moja kutoka kwa waajiri watarajiwa
-- **Uboreshaji wa SEO**: Ongeza tagi za meta na data iliyopangwa kwa mwonekano bora wa utafutaji
+**Maboresho ya kiufundi:**
+- **Mwingiliano wa JavaScript**: Ongeza usogezaji laini au vipengele shirikishi
+- **Kigeuza hali nyeusi**: Tekeleza ubadilishaji wa mandhari kulingana na mapendeleo ya mtumiaji
+- **Fomu ya mawasiliano**: Wezesha mawasiliano ya moja kwa moja kutoka kwa waajiri watarajiwa
+- **Uboreshaji wa SEO**: Ongeza lebo za meta na data iliyopangwa ili kuboresha mwonekano katika matokeo ya utafutaji
 
-**Uboreshaji wa maudhui:**
-- **Portfolio ya miradi**: Unganisha na hifadhi za GitHub na maonyesho ya moja kwa moja
-- **Uwasilishaji wa ujuzi**: Unda upau wa maendeleo au mifumo ya ukadiriaji wa ujuzi
+**Maboresho ya maudhui:**
+- **Jalada la miradi**: Weka viungo vya hazina za GitHub na maonyesho ya moja kwa moja
+- **Uwasilishaji wa ujuzi kwa picha**: Unda pau za maendeleo au mifumo ya kukadiria ujuzi
 - **Sehemu ya ushuhuda**: Jumuisha mapendekezo kutoka kwa wenzako au wakufunzi
-- **Muungano wa blogu**: Ongeza sehemu ya blogu kuonyesha safari yako ya kujifunza
+- **Muunganisho wa blogu**: Ongeza sehemu ya blogu ili kuonyesha safari yako ya kujifunza
 
 ## Changamoto ya Wakala wa GitHub Copilot 🚀
 
-Tumia hali ya Wakala kukamilisha changamoto ifuatayo:
+Tumia hali ya Agent kukamilisha changamoto ifuatayo:
 
-**Maelezo:** Boresha tovuti yako ya resume kwa vipengele vya hali ya juu vinavyoonyesha uwezo wa kitaalamu wa maendeleo ya wavuti na kanuni za kisasa za muundo.
+**Maelezo:** Boresha tovuti yako ya wasifu wa kazi kwa vipengele vya kina vinavyoonyesha uwezo wa kitaalamu wa kutengeneza wavuti na kanuni za kisasa za usanifu.
 
-**Maelekezo:** Ukijenga juu ya tovuti yako ya resume iliyopo, tekeleza vipengele hivi vya hali ya juu:
-1. Ongeza kubadilisha mandhari ya giza/nuru na mabadiliko laini
-2. Unda sehemu ya ujuzi wa maingiliano yenye upau wa maendeleo unaoonyesha michoro
+**Agizo:** Kwa kutumia tovuti yako ya sasa ya wasifu wa kazi, tekeleza vipengele hivi vya kina:
+1. Ongeza kigeuza mandhari ya nyeusi/nyeupe chenye mabadiliko laini
+2. Unda sehemu shirikishi ya ujuzi yenye pau za maendeleo zilizohuishwa
 3. Tekeleza fomu ya mawasiliano yenye uthibitishaji wa fomu
-4. Ongeza sehemu ya portfolio ya miradi yenye athari za hover na popups za modal
+4. Ongeza sehemu ya jalada la miradi yenye madoido ya kuelekeza kishale na madirisha ibukizi
 5. Jumuisha sehemu ya blogu yenye angalau machapisho 3 ya mfano kuhusu safari yako ya kujifunza
-6. Boresha SEO kwa tagi sahihi za meta, data iliyopangwa, na utendaji
-7. Peleka tovuti iliyoboreshwa ukitumia GitHub Pages au Netlify
-8. Andika maelezo ya vipengele vyote vipya kwenye README.md yako na picha za skrini
+6. Boresha SEO kwa kutumia lebo sahihi za meta, data iliyopangwa, na utendaji bora
+7. Chapisha tovuti iliyoboreshwa kwa kutumia GitHub Pages au Netlify
+8. Andika maelezo ya vipengele vyote vipya katika README.md yako pamoja na picha za skrini
 
-Tovuti yako iliyoboreshwa inapaswa kuonyesha umahiri wa mazoea ya kisasa ya maendeleo ya wavuti ikiwa ni pamoja na muundo unaojibadilisha, maingiliano ya JavaScript, na mtiririko wa kazi wa
-- **Ufikiaji**: Jifunze miongozo ya WCAG kwa muundo wa wavuti unaojumuisha kila mtu  
-- **Utendaji**: Chunguza zana kama Lighthouse kwa uboreshaji  
-- **SEO**: Elewa misingi ya uboreshaji wa injini za utafutaji  
+Tovuti yako iliyoboreshwa inapaswa kuonyesha umahiri wa mbinu za kisasa za utengenezaji wa wavuti, zikiwemo muundo unaojibadilisha kulingana na kifaa, mwingiliano wa JavaScript, na mitiririko ya kitaalamu ya kuchapisha tovuti.
 
-**Maendeleo ya Kitaaluma:**  
-- **Ujenzi wa Portfolio**: Tengeneza miradi ya ziada kuonyesha ujuzi tofauti  
-- **Chanzo Huria**: Changia miradi iliyopo ili kupata uzoefu wa kushirikiana  
-- **Mitandao**: Shiriki tovuti yako ya wasifu katika jumuiya za watengenezaji kwa maoni  
-- **Kujifunza Endelevu**: Endelea kufuatilia mitindo na teknolojia za maendeleo ya wavuti  
+## Nyongeza ya Changamoto
+
+Uko tayari kuendeleza zaidi ujuzi wako? Jaribu changamoto hizi za kina:
+
+**📱 Muundo Mpya Unaotanguliza Simu:** Jenga upya tovuti yako kikamilifu kwa kutumia mbinu inayotanguliza simu pamoja na CSS Grid na Flexbox
+
+**🔍 Uboreshaji wa SEO:** Tekeleza SEO ya kina ikijumuisha lebo za meta, data iliyopangwa, na uboreshaji wa utendaji
+
+**🌐 Usaidizi wa Lugha Nyingi:** Ongeza vipengele vya ujanibishaji ili kusaidia lugha nyingi
+
+**📊 Muunganisho wa Takwimu za Matumizi:** Ongeza Google Analytics ili kufuatilia ushiriki wa wageni na kuboresha maudhui yako
+
+**🚀 Uboreshaji wa Utendaji:** Pata alama kamili za Lighthouse katika kategoria zote
+
+## Mapitio na Kujisomea
+
+Panua maarifa yako kwa kutumia nyenzo hizi:
+
+**Vipengele vya Kina vya VSCode.dev:**
+- [Nyaraka za VSCode.dev](https://code.visualstudio.com/docs/editor/vscode-web?WT.mc_id=academic-0000-alfredodeza) - Mwongozo kamili wa uhariri unaotegemea wavuti
+- [GitHub Codespaces](https://docs.github.com/en/codespaces) - Mazingira ya utengenezaji kwenye wingu
+
+**Mbinu Bora za Utengenezaji wa Wavuti:**
+- **Muundo Unaobadilika kulingana na Kifaa**: Jifunze CSS Grid na Flexbox kwa miundo ya kisasa
+- **Ufikiaji**: Jifunze miongozo ya WCAG kwa usanifu wa wavuti unaojumuisha wote
+- **Utendaji**: Chunguza zana kama Lighthouse kwa ajili ya uboreshaji
+- **SEO**: Elewa misingi ya uboreshaji wa injini za utafutaji
+
+**Maendeleo ya Kitaaluma:**
+- **Kuunda Kwingineko**: Unda miradi ya ziada ili kuonyesha ujuzi mbalimbali
+- **Programu Huria**: Changia katika miradi iliyopo ili kupata uzoefu wa kushirikiana
+- **Kujenga Mtandao wa Mahusiano**: Shiriki tovuti yako ya wasifu katika jumuiya za wasanidi programu ili kupata maoni
+- **Kuendelea Kujifunza**: Endelea kufuatilia mitindo na teknolojia za ukuzaji wavuti
 
 ---
 
-**Hatua Zako Zifuatazo:** Shiriki tovuti yako ya wasifu na marafiki, familia, au washauri kwa maoni. Tumia mapendekezo yao kuboresha na kuboresha muundo wako. Kumbuka, mradi huu si tu wasifu – ni onyesho la ukuaji wako kama mtengenezaji wa wavuti!
+**Hatua Zako Zinazofuata:** Shiriki tovuti yako ya wasifu na marafiki, familia, au washauri ili kupata maoni. Tumia mapendekezo yao kuboresha na kuendeleza muundo wako. Kumbuka, mradi huu si wasifu tu – ni onyesho la maendeleo yako kama msanidi programu wa wavuti!
 
 ---
 
-**Kanusho**:  
-Hati hii imetafsiriwa kwa kutumia huduma ya tafsiri ya AI [Co-op Translator](https://github.com/Azure/co-op-translator). Ingawa tunajitahidi kwa usahihi, tafadhali fahamu kuwa tafsiri za kiotomatiki zinaweza kuwa na makosa au kutokuwa sahihi. Hati ya asili katika lugha yake ya awali inapaswa kuzingatiwa kama chanzo cha mamlaka. Kwa taarifa muhimu, tafsiri ya kitaalamu ya binadamu inapendekezwa. Hatutawajibika kwa kutoelewana au tafsiri zisizo sahihi zinazotokana na matumizi ya tafsiri hii.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Kionyozo**:
+Hati hii imetafsiriwa kwa kutumia huduma ya tafsiri ya AI [Co-op Translator](https://github.com/Azure/co-op-translator). Ingawa tunajitahidi kupata usahihi, tafadhali fahamu kwamba tafsiri za kiotomatiki zinaweza kuwa na makosa au upungufu wa usahihi. Hati ya asili katika lugha yake halisi inapaswa kuchukuliwa kama chanzo cha mamlaka. Kwa taarifa muhimu, tafsiri ya kitaalamu inayofanywa na binadamu inapendekezwa. Hatutojibu kwa kuelewa vibaya au tafsiri potofu zinazotokea kutokana na matumizi ya tafsiri hii.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

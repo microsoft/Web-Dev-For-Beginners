@@ -1,14 +1,14 @@
 # Aplicación de cuestionarios
 
-Estos cuestionarios son los cuestionarios previos y posteriores a las clases del plan de estudios de ciencia de datos en https://aka.ms/webdev-beginners
+Estos cuestionarios son los cuestionarios previos y posteriores a las clases del plan de estudios de desarrollo web en https://aka.ms/webdev-beginners
 
-## Agregar un conjunto de cuestionarios traducidos
+## Cómo añadir un conjunto de cuestionarios traducido
 
-Agrega una traducción de cuestionarios creando estructuras de cuestionarios correspondientes en las carpetas `assets/translations`. Los cuestionarios originales están en `assets/translations/en`. Los cuestionarios están divididos en varios grupos. Asegúrate de alinear la numeración con la sección de cuestionarios adecuada. Hay un total de 40 cuestionarios en este plan de estudios, comenzando desde el número 0.
+Añade una traducción de los cuestionarios creando estructuras de cuestionarios coincidentes en la carpeta `src/assets/locales`. Los cuestionarios canónicos están en `src/assets/locales/en.json`. Los cuestionarios se dividen en varios grupos. Asegúrate de que la numeración coincida con la sección de cuestionarios adecuada. Hay 48 cuestionarios en total en este plan de estudios, numerados a partir del 1, y cada cuestionario tiene exactamente 3 preguntas, cada una con una respuesta correcta.
 
   
 <details>
-<summary>Así es la estructura de un archivo de traducción:</summary>
+<summary>Este es el formato de un archivo de traducción:</summary>
 
 ```
 [
@@ -26,11 +26,11 @@ Agrega una traducción de cuestionarios creando estructuras de cuestionarios cor
                         "answerOptions": [
                             {
                                 "answerText": "Option 1 title",
-                                "isCorrect": true
+                                "isCorrect": "true"
                             },
                             {
                                 "answerText": "Option 2 title",
-                                "isCorrect": false
+                                "isCorrect": "false"
                             }
                         ]
                     }
@@ -42,56 +42,33 @@ Agrega una traducción de cuestionarios creando estructuras de cuestionarios cor
 ```
 </details>
 
-Después de editar las traducciones, edita el archivo index.js en la carpeta de traducción para importar todos los archivos siguiendo las convenciones en `en`.
+> Escribe `isCorrect` como la cadena `"true"` o `"false"`, como en `en.json`. La aplicación la compara con la cadena `"true"`.
 
-Edita el archivo `index.js` en `assets/translations` para importar los nuevos archivos traducidos. 
-
-Por ejemplo, si tu archivo JSON de traducción es `ex.json`, usa 'ex' como clave de localización y luego ingrésalo como se muestra a continuación para importarlo:
-
-<details>
-<summary>index.js</summary>
-
-```
-import ex from "./ex.json";
-
-// if 'ex' is localization key then enter it like so in `messages` to expose it 
-
-const messages = {
-  ex: ex[0],
-};
-
-export default messages;
-```
-
-</details>
+Nombra el archivo según el idioma del navegador (por ejemplo, `fr.json` o `pt-BR.json`). El [cargador de configuraciones regionales](../../../quiz-app/src/assets/locales/index.js) detecta los archivos JSON en el momento de la compilación. Descarga solo el archivo coincidente: primero busca la etiqueta de idioma completa, luego el idioma y, por último, recurre al inglés. El texto de los cuestionarios en persa se lee de derecha a izquierda; la navegación en inglés mantiene su propia dirección.
 
 ## Ejecutar la aplicación de cuestionarios localmente
 
 ### Requisitos previos
 
-- Una cuenta de GitHub
-- [Node.js y Git](https://nodejs.org/)
+- [Node.js](https://nodejs.org/) 26 (la versión LTS activa actual) o posterior, y [Git](https://git-scm.com/)
 
 ### Instalación y configuración
 
-1. Crea un repositorio a partir de esta [plantilla](https://github.com/new?template_name=Web-Dev-For-Beginners&template_owner=microsoft) 
-
-1. Clona tu nuevo repositorio y navega a la carpeta quiz-app
+1. Desde la raíz de la copia de trabajo de tu curso, ve a la aplicación de cuestionarios:
 
    ```bash
-   git clone https://github.com/your-github-organization/repo-name
-   cd repo-name/quiz-app
+   cd quiz-app
    ```
 
-1. Instala los paquetes y dependencias de npm
+1. Instala los paquetes y las dependencias de npm
 
    ```bash
-   npm install
+   npm ci
    ```
 
-### Construir la aplicación
+### Compilar la aplicación
 
-1. Para construir la solución, ejecuta:
+1. Para compilar la solución, ejecuta:
 
    ```bash
    npm run build
@@ -105,76 +82,82 @@ export default messages;
     npm run dev
     ```
 
-### [Opcional] Linter
+### [Opcional] Análisis estático
 
-1. Para asegurarte de que el código está correctamente lintado, ejecuta:
+1. Para comprobar que el código cumple las reglas de lint, ejecuta:
 
     ```bash
     npm run lint
     ```
 
-## Desplegar la aplicación de cuestionarios en Azure 
+## Implementar la aplicación de cuestionarios en Azure 
 
 ### Requisitos previos
-- Una suscripción a Azure. Regístrate gratis [aquí](https://aka.ms/azure-free).
+- Una suscripción de Azure. Regístrate gratis [aquí](https://aka.ms/azure-free).
 
-    _Estimación de costos para desplegar esta aplicación de cuestionarios: GRATIS_
+    _Estimación del costo de implementación de esta aplicación de cuestionarios: GRATIS_
 
-[![Deploy to Azure](https://aka.ms/deploytoazurebutton)](https://portal.azure.com/#create/Microsoft.StaticApp)
+[![Implementar en Azure](https://aka.ms/deploytoazurebutton)](https://portal.azure.com/#create/Microsoft.StaticApp)
 
-Una vez que hayas iniciado sesión en Azure a través del enlace anterior, selecciona una suscripción y un grupo de recursos, luego:
+Una vez que hayas iniciado sesión en Azure mediante el enlace anterior, selecciona una suscripción y un grupo de recursos y, luego:
 
-- Detalles de la aplicación web estática: Proporciona un nombre y selecciona un plan de alojamiento.
-- Inicio de sesión en GitHub: Configura tu fuente de despliegue como GitHub, luego inicia sesión y completa los campos requeridos en el formulario:
+- Detalles de Static Web App: Proporciona un nombre y selecciona un plan de hospedaje
+- Inicio de sesión de GitHub: Establece GitHub como origen de implementación, inicia sesión y completa los campos obligatorios del formulario:
     - *Organización* – Elige tu organización.
     - *Repositorio* – Selecciona el repositorio del plan de estudios Web Dev for Beginners. 
     - *Rama* - Selecciona una rama (main) 
-- Presets de construcción: Azure Static Web Apps utiliza un algoritmo de detección para identificar el framework utilizado en tu aplicación. 
+- Ajustes preestablecidos de compilación: Azure Static Web Apps utiliza un algoritmo de detección para identificar el marco de trabajo que usa tu aplicación. 
     - *Ubicación de la aplicación* - ./quiz-app
     - *Ubicación de la API* -
     - *Ubicación de salida* - dist
-- Despliegue: Haz clic en 'Review + Create', luego 'Create'.
+- Implementación: Haz clic en 'Revisar y crear' y, luego, en 'Crear'
 
-    Una vez desplegado, se creará un archivo de flujo de trabajo en el directorio *.github* de tu repositorio. Este archivo de flujo de trabajo contiene instrucciones sobre los eventos que activarán un nuevo despliegue de la aplicación en Azure, por ejemplo, _un **push** en la rama **main**, etc.
+    Una vez implementada, se creará un archivo de flujo de trabajo en el directorio *.github* de tu repositorio. Este archivo contiene instrucciones sobre los eventos que desencadenarán una nueva implementación de la aplicación en Azure, por ejemplo, _un **push** en la rama **main**_, etc.
 
     <details>
-    <summary>Ejemplo de archivo de flujo de trabajo</summary>
-    Aquí tienes un ejemplo de cómo podría verse el archivo de flujo de trabajo de GitHub Actions:
+    <summary>Archivo de flujo de trabajo de ejemplo</summary>
+
+    Este es un ejemplo de cómo podría verse el archivo de flujo de trabajo de GitHub Actions. Azure genera el archivo real, por lo que los nombres y las versiones pueden ser diferentes.
+
+    ```yaml
     name: Azure Static Web Apps CI/CD
 
-    ```
     on:
-    push:
+      push:
         branches:
-        - main
-    pull_request:
+          - main
+      pull_request:
         types: [opened, synchronize, reopened, closed]
         branches:
-        - main
+          - main
 
     jobs:
-    build_and_deploy_job:
+      build_and_deploy_job:
         runs-on: ubuntu-latest
         name: Build and Deploy Job
         steps:
-        - uses: actions/checkout@v2
-        - name: Build And Deploy
+          - uses: actions/checkout@v7
+          - name: Build And Deploy
             id: builddeploy
             uses: Azure/static-web-apps-deploy@v1
             with:
-            azure_static_web_apps_api_token: ${{ secrets.AZURE_STATIC_WEB_APPS_API_TOKEN }}
-            repo_token: ${{ secrets.GITHUB_TOKEN }}
-            action: "upload"
-            app_location: "quiz-app" # App source code path
-            api_location: ""API source code path optional
-            output_location: "dist" #Built app content directory - optional
+              azure_static_web_apps_api_token: ${{ secrets.AZURE_STATIC_WEB_APPS_API_TOKEN }}
+              repo_token: ${{ secrets.GITHUB_TOKEN }}
+              action: "upload"
+              app_location: "quiz-app" # App source code path
+              api_location: "" # API source code path - optional
+              output_location: "dist" # Built app content directory - optional
     ```
 
     </details>
 
-- Post-despliegue: Después de que el despliegue esté completo, haz clic en 'Go to Deployment' y luego en 'View app in browser'.
+- Después de la implementación: Cuando finalice la implementación, haz clic en 'Ir a la implementación' y, luego, en 'Ver aplicación en el navegador'.
 
-Una vez que tu acción de GitHub (flujo de trabajo) se ejecute correctamente, actualiza la página en vivo para ver tu aplicación.
+Cuando la acción de GitHub (flujo de trabajo) se ejecute correctamente, actualiza la página activa para ver tu aplicación.
 
-**Descargo de responsabilidad**:  
-Este documento ha sido traducido utilizando el servicio de traducción automática [Co-op Translator](https://github.com/Azure/co-op-translator). Aunque nos esforzamos por garantizar la precisión, tenga en cuenta que las traducciones automatizadas pueden contener errores o imprecisiones. El documento original en su idioma nativo debe considerarse como la fuente autorizada. Para información crítica, se recomienda una traducción profesional realizada por humanos. No nos hacemos responsables de malentendidos o interpretaciones erróneas que puedan surgir del uso de esta traducción.
+---
+
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Descargo de responsabilidad**:
+Este documento ha sido traducido utilizando el servicio de traducción automática [Co-op Translator](https://github.com/Azure/co-op-translator). Aunque nos esforzamos por la precisión, tenga en cuenta que las traducciones automatizadas pueden contener errores o inexactitudes. El documento original en su idioma nativo debe considerarse la fuente autorizada. Para información crítica, se recomienda una traducción profesional humana. No somos responsables de cualquier malentendido o interpretación errónea que surja del uso de esta traducción.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

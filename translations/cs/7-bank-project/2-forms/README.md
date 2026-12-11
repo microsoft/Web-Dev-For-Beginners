@@ -1,102 +1,104 @@
-# Vytvoření bankovní aplikace část 2: Vytvoření přihlašovacího a registračního formuláře
+# Vytvoření bankovní aplikace, část 2: Vytvoření přihlašovacího a registračního formuláře
 
 ```mermaid
 journey
-    title Vaše cesta vývojem formulářů
-    section Základy HTML
-      Pochopit prvky formuláře: 3: Student
-      Naučit se typy vstupů: 4: Student
-      Ovládnout přístupnost: 4: Student
-    section Integrace JavaScriptu
-      Zpracovat odeslání formuláře: 4: Student
-      Implementovat AJAX komunikaci: 5: Student
-      Zpracovat odpovědi serveru: 5: Student
-    section Validace systémů
-      Vytvořit vícestupňovou validaci: 5: Student
-      Zlepšit uživatelský zážitek: 5: Student
-      Zajistit integritu dat: 5: Student
+    title Your Form Development Journey
+    section HTML Foundation
+      Understand form elements: 3: Student
+      Learn input types: 4: Student
+      Master accessibility: 4: Student
+    section JavaScript Integration
+      Handle form submission: 4: Student
+      Implement AJAX communication: 5: Student
+      Process server responses: 5: Student
+    section Validation Systems
+      Create multi-layer validation: 5: Student
+      Enhance user experience: 5: Student
+      Ensure data integrity: 5: Student
 ```
-## Přednáškový kvíz
 
-[Přednáškový kvíz](https://ff-quizzes.netlify.app/web/quiz/43)
+## Kvíz před lekcí
 
-Už jste někdy vyplňovali formulář online a formulář vám odmítl váš formát e-mailu? Nebo jste ztratili všechny informace po kliknutí na odeslat? S těmito frustrujícími zážitky se setkal asi každý.
+[Kvíz před lekcí](https://ff-quizzes.netlify.app/web/quiz/43)
 
-Formuláře jsou mostem mezi vašimi uživateli a funkcionalitou vaší aplikace. Stejně jako pečlivé protokoly, které používají letečtí dispečeři, aby bezpečně naváděli letadla na letiště, dobře navržené formuláře poskytují jasnou zpětnou vazbu a zabraňují nákladným chybám. Naopak špatné formuláře mohou uživatele odradit rychleji, než jakékoliv nedorozumění na rušném letišti.
+Už se vám někdy stalo, že online formulář odmítl formát vašeho e-mailu? Nebo že jste po kliknutí na tlačítko Odeslat přišli o všechny údaje? S těmito frustrujícími situacemi jsme se setkali všichni.
 
-V této lekci proměníme vaši statickou bankovní aplikaci v interaktivní aplikaci. Naučíte se stavět formuláře, které validují uživatelský vstup, komunikují se servery a poskytují užitečnou zpětnou vazbu. Přemýšlejte o tom jako o vytváření ovládacího rozhraní, které umožní uživatelům navigovat funkcemi vaší aplikace.
+Formuláře propojují uživatele s funkcemi vaší aplikace. Stejně jako pečlivé postupy, které dispečeři letového provozu používají k bezpečnému navádění letadel do cíle, dobře navržené formuláře poskytují jasnou zpětnou vazbu a předcházejí nákladným chybám. Špatné formuláře naopak mohou uživatele odradit rychleji než nedorozumění na rušném letišti.
 
-Na konci budete mít kompletní systém přihlášení a registrace s validací, která uživatele vede ke zdaru místo frustrace.
+V této lekci proměníme vaši statickou bankovní aplikaci v interaktivní aplikaci. Naučíte se vytvářet formuláře, které ověřují vstupy uživatelů, komunikují se servery a poskytují užitečnou zpětnou vazbu. Představte si to jako vytvoření ovládacího rozhraní, které uživatelům umožní procházet funkce vaší aplikace.
+
+Na konci budete mít kompletní systém přihlašování a registrace s ověřováním, které uživatele vede k úspěchu, nikoli k frustraci.
 
 ```mermaid
 mindmap
-  root((Vývoj formulářů))
-    HTML Základy
-      Sémantické prvky
-      Typy vstupů
-      Přístupnost
-      Asociace štítků
-    Uživatelská zkušenost
-      Odezva validace
-      Prevence chyb
-      Stav načítání
-      Zprávy o úspěchu
-    Integrace JavaScriptu
-      Zpracování událostí
-      AJAX komunikace
-      Zpracování dat
-      Správa chyb
-    Validace vrstev
-      HTML5 validace
-      Logika na klientovi
-      Bezpečnost na serveru
-      Progresivní vylepšení
-    Moderní vzory
+  root((Form Development))
+    HTML Foundation
+      Semantic Elements
+      Input Types
+      Accessibility
+      Label Association
+    User Experience
+      Validation Feedback
+      Error Prevention
+      Loading States
+      Success Messaging
+    JavaScript Integration
+      Event Handling
+      AJAX Communication
+      Data Processing
+      Error Management
+    Validation Layers
+      HTML5 Validation
+      Client-side Logic
+      Server-side Security
+      Progressive Enhancement
+    Modern Patterns
       Fetch API
       Async/Await
       Form Data API
-      Zpracování Promise
+      Promise Handling
 ```
+
 ## Předpoklady
 
-Než začneme s tvorbou formulářů, ujistěme se, že máte vše správně nastaveno. Tato lekce navazuje přímo na předchozí, takže pokud jste přeskakovali dopředu, možná budete chtít se vrátit a nejprve zajistit, že základ funguje.
+Než začneme vytvářet formuláře, ujistěme se, že máte vše správně nastavené. Tato lekce navazuje přesně tam, kde jsme skončili v předchozí lekci. Pokud jste ji přeskočili, bude nejlepší se vrátit a nejprve zprovoznit základy.
 
 ### Požadované nastavení
 
 | Komponenta | Stav | Popis |
 |-----------|--------|-------------|
-| [HTML šablony](../1-template-route/README.md) | ✅ Požadováno | Základní struktura vaší bankovní aplikace |
-| [Node.js](https://nodejs.org) | ✅ Požadováno | JavaScript runtime pro server |
-| [Bankovní API server](../api/README.md) | ✅ Požadováno | Backendová služba pro ukládání dat |
+| [Šablony HTML](../1-template-route/README.md) | ✅ Požadováno | Základní struktura bankovní aplikace |
+| [Node.js](https://nodejs.org) | ✅ Požadováno | Běhové prostředí JavaScriptu pro server |
+| [Server Bank API](../api/README.md) | ✅ Požadováno | Backendová služba pro ukládání dat |
 
-> 💡 **Tip pro vývoj**: Budete současně spouštět dva oddělené servery – jeden pro front-end bankovní aplikace a druhý pro backend API. Toto nastavení odpovídá reálnému vývoji, kde frontend a backend služby fungují nezávisle.
+> 💡 **Tip pro vývoj**: Budete současně provozovat dva samostatné servery – jeden pro bankovní aplikaci na frontendu a druhý pro backendové API. Toto uspořádání odpovídá reálnému vývoji, kde frontendové a backendové služby fungují nezávisle.
 
 ### Konfigurace serveru
 
-**Vaše vývojové prostředí bude obsahovat:**
-- **Frontendový server**: Serveruje vaši bankovní aplikaci (obvykle port `3000`)
-- **Backendový API server**: Zpracovává ukládání a načítání dat (port `5000`)
-- **Oba servery** mohou běžet současně bez konfliktů
+**Vaše vývojové prostředí bude zahrnovat:**
+- **Frontendový server**: Zpřístupňuje vaši bankovní aplikaci (obvykle na portu `3000`)
+- **Backendový server API**: Zajišťuje ukládání a načítání dat (port `5000`)
+- **Oba servery** mohou běžet současně, aniž by si překážely
 
 **Testování připojení k API:**
 ```bash
 curl http://localhost:5000/api
-# Očekávaná odpověď: "Bank API v1.0.0"
+# Expected response: "Bank API v1.0.0"
 ```
 
-**Pokud vidíte odpověď s verzí API, můžete pokračovat!**
+**Pokud se zobrazí odpověď s verzí API, můžete pokračovat!**
 
 ---
 
-## Porozumění HTML formulářům a ovládacím prvkům
+## Seznámení s formuláři a ovládacími prvky HTML
 
-HTML formuláře jsou způsob, jak uživatelé komunikují s vaší webovou aplikací. Představte si je jako telegrafní systém, který v 19. století spojoval vzdálená místa – jsou to komunikační protokoly mezi záměrem uživatele a reakcí aplikace. Pokud jsou navrženy promyšleně, zachytí chyby, poradí s formátem vstupu a nabídnou užitečné návrhy.
+Formuláře HTML slouží k tomu, aby uživatelé mohli komunikovat s vaší webovou aplikací. Představte si je jako telegrafní systém, který v 19. století spojoval vzdálená místa – jde o komunikační protokol mezi záměrem uživatele a odpovědí aplikace. Promyšleně navržené formuláře zachycují chyby, pomáhají správně formátovat vstupy a nabízejí užitečné návrhy.
 
-Moderní formuláře jsou výrazně sofistikovanější než základní textová pole. HTML5 zavedlo specializované typy inputů, které automaticky řeší validaci e-mailu, formátování čísel a výběr datumu. Tyto vylepšení zlepšují přístupnost i uživatelskou zkušenost na mobilech.
+Moderní formuláře jsou mnohem propracovanější než základní textová pole. HTML5 přineslo specializované typy vstupů, které automaticky ověřují e-mailové adresy, formátují čísla a umožňují výběr data. Tato vylepšení přinášejí výhody v oblasti přístupnosti i používání na mobilních zařízeních.
 
-### Základní prvky formuláře
+### Základní prvky formulářů
 
-**Stavební kameny, které každý formulář potřebuje:**
+**Stavební kameny každého formuláře:**
 
 ```html
 <!-- Basic form structure -->
@@ -108,23 +110,23 @@ Moderní formuláře jsou výrazně sofistikovanější než základní textová
 </form>
 ```
 
-**Co tento kód dělá:**
-- **Vytvoří** kontejner formuláře s unikátním identifikátorem
-- **Určí** HTTP metodu pro odeslání dat
-- **Propojí** popisky s inputy pro přístupnost
+**Tento kód dělá následující:**
+- **Vytvoří** kontejner formuláře s jedinečným identifikátorem
+- **Určuje** metodu HTTP pro odesílání dat
+- **Propojí** popisky se vstupními poli kvůli přístupnosti
 - **Definuje** tlačítko pro odeslání formuláře
 
 ### Moderní typy vstupů a atributy
 
 | Typ vstupu | Účel | Příklad použití |
 |------------|---------|---------------|
-| `text` | Obecný textový vstup | `<input type="text" name="username">` |
-| `email` | Validace e-mailu | `<input type="email" name="email">` |
+| `text` | Obecné textové pole | `<input type="text" name="username">` |
+| `email` | Ověřování e-mailu | `<input type="email" name="email">` |
 | `password` | Skrytý textový vstup | `<input type="password" name="password">` |
-| `number` | Numerický vstup | `<input type="number" name="balance" min="0">` |
+| `number` | Číselný vstup | `<input type="number" name="balance" min="0">` |
 | `tel` | Telefonní čísla | `<input type="tel" name="phone">` |
 
-> 💡 **Výhoda moderního HTML5**: Použití konkrétních typů vstupů poskytuje automatickou validaci, vhodné klávesnice na mobilech a lepší podporu přístupnosti bez potřeby JavaScriptu navíc!
+> 💡 **Výhoda moderního HTML5**: Použití konkrétních typů vstupů umožňuje automatické ověřování, zobrazí vhodnou klávesnici na mobilních zařízeních a zlepšuje přístupnost bez nutnosti přidávat JavaScript!
 
 ### Typy tlačítek a jejich chování
 
@@ -135,16 +137,16 @@ Moderní formuláře jsou výrazně sofistikovanější než základní textová
 <button type="button">Custom Action</button> <!-- No default behavior -->
 ```
 
-**Co každý typ tlačítka dělá:**
-- **Tlačítka submit**: Spustí odeslání formuláře a pošlou data na uvedený endpoint
-- **Tlačítka reset**: Obnoví všechna pole formuláře do počátečního stavu
-- **Běžná tlačítka**: Nemají žádné výchozí chování, vyžadují vlastní JavaScript
+**Funkce jednotlivých typů tlačítek:**
+- **Tlačítka pro odeslání**: Spustí odeslání formuláře a odešlou data na určený koncový bod
+- **Tlačítka pro obnovení**: Obnoví všechna pole formuláře do původního stavu
+- **Běžná tlačítka**: Nemají žádné výchozí chování; jejich funkčnost je třeba zajistit vlastním JavaScriptem
 
-> ⚠️ **Důležitá poznámka**: Element `<input>` je samo-uzavírací a nevyžaduje uzavírací tag. Moderní doporučený zápis je `<input>` bez lomítka.
+> ⚠️ **Důležitá poznámka**: Prvek `<input>` je samouzavírací a nevyžaduje uzavírací značku. Moderní doporučený postup je psát `<input>` bez lomítka.
 
 ### Vytvoření přihlašovacího formuláře
 
-Nyní vytvoříme praktický přihlašovací formulář, který ukáže moderní postupy tvorby HTML formulářů. Začneme základní strukturou a postupně přidáme prvky pro přístupnost a validaci.
+Vytvořme praktický přihlašovací formulář, který ukáže moderní postupy pro formuláře HTML. Začneme základní strukturou a postupně ji vylepšíme o funkce přístupnosti a ověřování.
 
 ```html
 <template id="login">
@@ -163,41 +165,42 @@ Nyní vytvoříme praktický přihlašovací formulář, který ukáže moderní
 </template>
 ```
 
-**Rozbor toho, co se zde děje:**
-- **Strukturuje** formulář pomocí semantických HTML5 prvků
-- **Seskupuje** související prvky do `div` kontejnerů s významnými třídami
-- **Propojuje** popisky s inputy pomocí atributů `for` a `id`
-- **Zahrnuje** moderní atributy jako `autocomplete` a `placeholder` pro lepší UX
-- **Přidává** `novalidate` pro řízení validace pomocí JavaScriptu místo výchozích prohlížečových
+**Co se zde děje:**
+- **Strukturuje** formulář pomocí sémantických prvků HTML5
+- **Seskupuje** související prvky pomocí `div` kontejnerů se smysluplnými třídami
+- **Propojuje** popisky se vstupními poli pomocí atributů `for` a `id` atributů
+- **Obsahuje** moderní atributy, jako jsou `autocomplete` a `placeholder` pro lepší uživatelský komfort
+- **Přidává** `novalidate` pro zpracování ověřování pomocí JavaScriptu namísto výchozího chování prohlížeče
 
 ### Síla správných popisků
 
-**Proč jsou popisky důležité pro moderní webový vývoj:**
+**Proč jsou popisky důležité pro moderní vývoj webu:**
 
 ```mermaid
 graph TD
-    A[Popisek prvku] --> B[Podpora čtečky obrazovky]
-    A --> C[Rozšíření cíle kliknutí]
-    A --> D[Validace formuláře]
-    A --> E[Výhody pro SEO]
+    A[Label Element] --> B[Screen Reader Support]
+    A --> C[Click Target Expansion]
+    A --> D[Form Validation]
+    A --> E[SEO Benefits]
     
-    B --> F[Přístupné pro všechny uživatele]
-    C --> G[Lepší mobilní zážitek]
-    D --> H[Jasné chybové zprávy]
-    E --> I[Lepší pozice ve vyhledávání]
+    B --> F[Accessible to all users]
+    C --> G[Better mobile experience]
+    D --> H[Clear error messaging]
+    E --> I[Better search ranking]
 ```
-**Co správné popisky přináší:**
-- **Umožňuje** čtečkám obrazovky jasně oznámit pole formuláře
-- **Zvětšuje** klickující oblast (kliknutí na popisek zaostří input)
-- **Zlepšuje** použitelnost na mobilech s většími dotykovými oblastmi
-- **Podporuje** validaci s významnými chybovými hláškami
-- **Zvyšuje** SEO poskytnutím sémantického významu prvkům formuláře
 
-> 🎯 **Cíl přístupnosti**: Každý vstup ve formuláři by měl mít přiřazený popisek. Tento jednoduchý zvyk dělá formuláře použitelnými pro všechny, včetně uživatelů s handicapem, a zlepšuje zážitek pro všechny.
+**Co zajišťují správné popisky:**
+- **Umožňují** čtečkám obrazovky jasně oznamovat pole formuláře
+- **Rozšiřují** klikací oblast (kliknutím na popisek se aktivuje vstupní pole)
+- **Zlepšují** použitelnost na mobilních zařízeních díky větším dotykovým cílům
+- **Podporují** ověřování formuláře pomocí srozumitelných chybových zpráv
+- **Vylepšují** SEO tím, že prvkům formuláře dodávají sémantický význam
+
+> 🎯 **Cíl přístupnosti**: Každé vstupní pole formuláře by mělo mít přiřazený popisek. Tento jednoduchý postup zpřístupní vaše formuláře všem, včetně lidí se zdravotním postižením, a zlepší uživatelský zážitek pro každého.
 
 ### Vytvoření registračního formuláře
 
-Registrační formulář vyžaduje podrobnější údaje pro vytvoření kompletního uživatelského účtu. Postavme ho s využitím moderních HTML5 funkcí a lepší přístupností.
+Registrační formulář vyžaduje podrobnější údaje pro vytvoření kompletního uživatelského účtu. Vytvořme jej s moderními funkcemi HTML5 a lepší přístupností.
 
 ```html
 <hr/>
@@ -231,122 +234,123 @@ Registrační formulář vyžaduje podrobnější údaje pro vytvoření komplet
 </form>
 ```
 
-**Výše jsme:**
-- **Uspořádali** každé pole do kontejnerů `div` pro lepší stylování a rozvržení
-- **Přidali** vhodné atributy `autocomplete` pro podporu automatického vyplňování
-- **Zařadili** užitečné výplňové texty (placeholder), které uživatele vedou
-- **Nastavili** smysluplné výchozí hodnoty pomocí atributu `value`
-- **Použili** validační atributy jako `required`, `maxlength` a `min`
-- **Využili** `type="number"` pro pole saldo s podporou desetinných čísel
+**V uvedeném příkladu jsme:**
+- **Uspořádali** každé pole do kontejneru div, což usnadňuje stylování a rozvržení
+- **Přidali** vhodné `autocomplete` atributy pro podporu automatického vyplňování v prohlížeči
+- **Zahrnuli** užitečný zástupný text, který uživateli napovídá, co zadat
+- **Nastavili** rozumné výchozí hodnoty pomocí atributu `value` atributu
+- **Použili** ověřovací atributy, například `required`, `maxlength`a `min`
+- **Použili** `type="number"` pro pole zůstatku s podporou desetinných míst
 
 ### Prozkoumání typů vstupů a jejich chování
 
-**Moderní typy vstupů zlepšují funkcionalitu:**
+**Moderní typy vstupů nabízejí rozšířené funkce:**
 
 | Funkce | Výhoda | Příklad |
 |---------|---------|----------|
-| `type="number"` | Numerická klávesnice na mobilu | Usnadňuje zadání zůstatku |
-| `step="0.01"` | Kontrola desetinných míst | Umožňuje haléře u měny |
-| `autocomplete` | Automatické doplňování prohlížečem | Rychlejší vyplňování formuláře |
-| `placeholder` | Kontextové nápovědy | Vedou uživatele k správnému formátu |
+| `type="number"` | Číselná klávesnice na mobilním zařízení | Snazší zadávání zůstatku |
+| `step="0.01"` | Nastavení přesnosti desetinných míst | Umožňuje zadávat haléře v částce |
+| `autocomplete` | Automatické vyplňování v prohlížeči | Rychlejší vyplnění formuláře |
+| `placeholder` | Kontextové nápovědy | Pomáhají uživateli vědět, co očekávat |
 
-> 🎯 **Výzva přístupnosti**: Zkuste formuláře obsáhnout pouze klávesnicí! Použijte `Tab` pro přechod mezi poli, `Space` pro zaškrtnutí políček a `Enter` pro odeslání. Tento test vám pomůže pochopit, jak s formuláři pracují uživatelé čteček obrazovky.
+> 🎯 **Výzva k přístupnosti**: Zkuste procházet formuláře pouze pomocí klávesnice! Pomocí klávesy `Tab` přecházejte mezi poli, `Space` zaškrtávejte políčka a `Enter` odesílejte formulář. Tato zkušenost vám pomůže pochopit, jak s formuláři pracují uživatelé čteček obrazovky.
 
-### 🔄 **Pedagogická kontrola**
-**Porozumění základům formulářů**: Před implementací JavaScriptu si ověřte:
-- ✅ Jak semantické HTML vytváří přístupné struktury formulářů
-- ✅ Proč typy vstupů jsou důležité pro mobilní klávesnice a validaci
+### 🔄 **Průběžná kontrola znalostí**
+**Porozumění základům formulářů**: Než začnete implementovat JavaScript, ujistěte se, že rozumíte následujícímu:
+- ✅ Jak sémantické HTML vytváří přístupné struktury formulářů
+- ✅ Proč jsou typy vstupů důležité pro mobilní klávesnice a ověřování
 - ✅ Vztah mezi popisky a ovládacími prvky formuláře
 - ✅ Jak atributy formuláře ovlivňují výchozí chování prohlížeče
 
-**Krátký sebetest**: Co se stane, když odešlete formulář bez JavaScriptové obsluhy?
-*Odpověď: Prohlížeč provede výchozí odeslání, obvykle přesměrováním na URL z atributu action*
+**Rychlý autotest**: Co se stane, když odešlete formulář bez zpracování pomocí JavaScriptu?
+*Odpověď: Prohlížeč provede výchozí odeslání, obvykle přesměruje na adresu URL uvedenou v atributu action*
 
-**Výhody HTML5 formulářů**: Moderní formuláře nabízejí:
-- **Vestavěnou validaci**: Automatickou kontrolu formátu e-mailu a čísel
-- **Optimalizaci pro mobily**: Vhodné klávesnice pro různé typy vstupů
-- **Přístupnost**: Podporu čteček obrazovky a navigace klávesnicí
-- **Postupné vylepšování**: Fungují i při vypnutém JavaScriptu
+**Výhody formulářů HTML5**: Moderní formuláře nabízejí:
+- **Vestavěné ověřování**: Automatickou kontrolu formátu e-mailů a čísel
+- **Optimalizaci pro mobilní zařízení**: Vhodnou klávesnici pro různé typy vstupů
+- **Přístupnost**: Podporu čteček obrazovky a ovládání klávesnicí
+- **Postupné vylepšování**: Fungují, i když je JavaScript vypnutý
 
-## Porozumění metodám odesílání formulářů
+## Seznámení s metodami odesílání formulářů
 
-Když uživatel vyplní váš formulář a stiskne odeslat, data musí někam jít – obvykle na server, který je uloží. Existuje několik způsobů, jak to může proběhnout, a znát, který použít, vám může později ušetřit problémy.
+Když někdo vyplní váš formulář a klikne na tlačítko Odeslat, je třeba někam poslat zadaná data – obvykle na server, který je může uložit. Existuje několik způsobů, jak to udělat. Když budete vědět, který z nich použít, ušetříte si později řadu starostí.
 
-Podívejme se, co se vlastně stane po kliknutí na tlačítko odeslat.
+Podívejme se, co se skutečně stane, když někdo klikne na tlačítko pro odeslání.
 
 ### Výchozí chování formuláře
 
-Nejdříve si ukažme, co se stane při základním odeslání formuláře:
+Nejprve si ukažme, co se stane při základním odeslání formuláře:
 
-**Otestujte své formuláře:**
-1. Klikněte na tlačítko *Registrace* ve vašem formuláři
+**Vyzkoušejte své formuláře:**
+1. Klikněte na tlačítko *Registrovat* ve formuláři
 2. Sledujte změny v adresním řádku prohlížeče
-3. Všimněte si, jak se stránka znovu načte a data jsou v URL
+3. Všimněte si, že se stránka znovu načte a data se zobrazí v URL
 
-![Screenshot změny URL v prohlížeči po kliknutí na tlačítko Registrace](../../../../translated_images/cs/click-register.e89a30bf0d4bc9ca.webp)
+![Snímek obrazovky zobrazující změnu adresy URL v prohlížeči po kliknutí na tlačítko Registrovat](../../../../translated_images/cs/click-register.e89a30bf0d4bc9ca.webp)
 
-### Porovnání HTTP metod
+### Porovnání metod HTTP
 
 ```mermaid
 graph TD
-    A[Odeslání formuláře] --> B{HTTP Metoda}
-    B -->|GET| C[Data v URL]
-    B -->|POST| D[Data v těle požadavku]
+    A[Form Submission] --> B{HTTP Method}
+    B -->|GET| C[Data in URL]
+    B -->|POST| D[Data in Request Body]
     
-    C --> E[Viditelné v adresním řádku]
-    C --> F[Omezená velikost dat]
-    C --> G[Možnost uložit do záložek]
+    C --> E[Visible in address bar]
+    C --> F[Limited data size]
+    C --> G[Bookmarkable]
     
-    D --> H[Skryté z URL]
-    D --> I[Velká kapacita dat]
-    D --> J[Bezpečnější]
+    D --> H[Hidden from URL]
+    D --> I[Large data capacity]
+    D --> J[More secure]
 ```
-**Pochopení rozdílů:**
 
-| Metoda | Případ použití | Umístění dat | Úroveň zabezpečení | Limit velikosti |
+**Seznamte se s rozdíly:**
+
+| Metoda | Použití | Umístění dat | Úroveň zabezpečení | Omezení velikosti |
 |--------|----------|---------------|----------------|-------------|
-| `GET` | Vyhledávací dotazy, filtry | Parametry v URL | Nízká (viditelná) | cca 2000 znaků |
-| `POST` | Uživatelské účty, citlivá data | Tělo požadavku | Vyšší (skrytá) | Prakticky neomezený |
+| `GET` | Vyhledávací dotazy, filtry | Parametry URL | Nízká (viditelná) | ~2 000 znaků |
+| `POST` | Uživatelské účty, citlivé údaje | Tělo požadavku | Vyšší (skrytá) | Bez praktického omezení |
 
-**Základní rozdíly:**
-- **GET**: Přidává data formuláře do URL jako parametry (vhodné pro vyhledávání)
-- **POST**: Posílá data v těle požadavku (nutné pro citlivé informace)
-- **Omezení GET**: Omezení velikosti, viditelnost dat, ukládání do historie prohlížeče
-- **Výhody POST**: Větší kapacita dat, ochrana soukromí, podpora nahrávání souborů
+**Porozumění základním rozdílům:**
+- **GET**: Přidává data formuláře do URL jako parametry dotazu (vhodná pro vyhledávání)
+- **POST**: Vkládá data do těla požadavku (nezbytná pro citlivé informace)
+- **Omezení metody GET**: Omezená velikost, viditelná data, trvalý záznam v historii prohlížeče
+- **Výhody metody POST**: Velká kapacita dat, ochrana soukromí, podpora nahrávání souborů
 
-> 💡 **Doporučený postup:** Pro vyhledávací formuláře a filtry používejte `GET`, pro registraci uživatelů, přihlašování a tvorbu dat používejte `POST`.
+> 💡 **Doporučený postup**: Používejte metodu `GET` pro vyhledávací formuláře a filtry (načítání dat)a metodu `POST` pro registraci uživatelů, přihlašování a vytváření dat.
 
-### Konfigurace odeslání formuláře
+### Nastavení odesílání formuláře
 
-Nakonfigurujme váš registrační formulář tak, aby správně komunikoval s backendovým API pomocí metody POST:
+Nastavme registrační formulář tak, aby správně komunikoval s backendovým API pomocí metody POST:
 
 ```html
 <form id="registerForm" action="//localhost:5000/api/accounts" 
       method="POST" novalidate>
 ```
 
-**Co tato konfigurace dělá:**
-- **Směřuje** odeslání formuláře na váš API endpoint
+**Tato konfigurace dělá následující:**
+- **Směruje** odeslání formuláře na koncový bod vašeho API
 - **Používá** metodu POST pro bezpečný přenos dat
-- **Zahrnuje** `novalidate` pro řízení validace pomocí JavaScriptu
+- **Zahrnuje** `novalidate` pro zpracování ověřování pomocí JavaScriptu
 
 ### Testování odeslání formuláře
 
-**Postupujte podle těchto kroků k testu formuláře:**
-1. **Vyplňte** registrační formulář svými informacemi
-2. **Klikněte** na tlačítko "Vytvořit účet"
+**Při testování formuláře postupujte takto:**
+1. **Vyplňte** registrační formulář svými údaji
+2. **Klikněte na** tlačítko „Vytvořit účet“
 3. **Sledujte** odpověď serveru v prohlížeči
 
-![Okno prohlížeče na adrese localhost:5000/api/accounts, zobrazující JSON řetězec s údaji uživatele](../../../../translated_images/cs/form-post.61de4ca1b964d91a.webp)
+![Okno prohlížeče na adrese localhost:5000/api/accounts, zobrazující řetězec JSON s uživatelskými daty](../../../../translated_images/cs/form-post.61de4ca1b964d91a.webp)
 
-**Co byste měli vidět:**
-- **Prohlížeč přesměruje** na URL API endpointu
-- **JSON odpověď** obsahující nově vytvořená data účtu
-- **Potvrzení serveru**, že účet byl úspěšně vytvořen
+**Měli byste vidět:**
+- **Přesměrování prohlížeče** na adresu URL koncového bodu API
+- **Odpověď JSON** obsahující data nově vytvořeného účtu
+- **Potvrzení serveru** že účet byl úspěšně vytvořen
 
-> 🧪 **Čas na experiment**: Zkuste se zaregistrovat znovu se stejným uživatelským jménem. Jakou odpověď dostanete? Pomůže vám to pochopit, jak server zpracovává duplicitní data a chyby.
+> 🧪 **Čas na experiment**: Zkuste se zaregistrovat znovu se stejným uživatelským jménem. Jakou odpověď dostanete? Pomůže vám to pochopit, jak server zpracovává duplicitní data a chybové stavy.
 
-### Porozumění JSON odpovědím
+### Seznámení s odpověďmi JSON
 
 **Když server úspěšně zpracuje váš formulář:**
 ```json
@@ -359,19 +363,19 @@ Nakonfigurujme váš registrační formulář tak, aby správně komunikoval s b
 }
 ```
 
-**Tato odpověď potvrzuje:**
-- **Vytvoření** nového účtu s vámi zadanými údaji
-- **Přiřazení** unikátního identifikátoru pro budoucí použití
-- **Vrácení** všech informací o účtu pro kontrolu
-- **Indikaci** úspěšného uložení do databáze
+**Tato odpověď potvrzuje, že server:**
+- **Vytvořil** nový účet se zadanými údaji
+- **Přiřadil** jedinečný identifikátor pro budoucí použití
+- **Vrací** všechny údaje o účtu pro ověření
+- **Označuje** úspěšné uložení do databáze
 
 ## Moderní zpracování formulářů pomocí JavaScriptu
 
-Tradiční odesílání formulářů způsobuje kompletní načtení stránky, podobně jako první vesmírné mise, které vyžadovaly úplné restartování systému při korekci kurzu. Tento přístup narušuje uživatelský zážitek a ztrácí stav aplikace.
+Tradiční odesílání formulářů způsobuje opětovné načtení celé stránky – podobně jako rané vesmírné mise vyžadovaly úplné restartování systému, aby bylo možné upravit kurz. Tento přístup narušuje uživatelský zážitek a vede ke ztrátě stavu aplikace.
 
-JavaScriptové zpracování formulářů funguje jako průběžné naváděcí systémy moderních vesmírných lodí – provádí úpravy v reálném čase, aniž by se ztratil kontext navigace. Můžeme odchytit odesílání formuláře, poskytnout okamžitou zpětnou vazbu, elegantně řešit chyby a aktualizovat rozhraní podle odpovědí serveru, přičemž uživatel zůstává v aplikaci.
+Zpracování formulářů pomocí JavaScriptu funguje jako průběžné naváděcí systémy moderních kosmických lodí – umožňuje provádět úpravy v reálném čase bez ztráty orientace. Můžeme zachytit odeslání formuláře, okamžitě poskytnout zpětnou vazbu, elegantně zpracovat chyby a aktualizovat rozhraní podle odpovědí serveru, aniž bychom uživatele vytrhli z místa, kde se v aplikaci nachází.
 
-### Proč se vyhnout načítání stránky?
+### Proč se vyhnout opětovnému načítání stránky?
 
 ```mermaid
 sequenceDiagram
@@ -379,47 +383,48 @@ sequenceDiagram
     participant SPA
     participant Server
     
-    User->>SPA: Odeslání formuláře
-    SPA->>Server: AJAX požadavek
-    Server-->>SPA: JSON odpověď
-    SPA->>User: Aktualizace rozhraní
+    User->>SPA: Submits form
+    SPA->>Server: AJAX request
+    Server-->>SPA: JSON response
+    SPA->>User: Updates interface
     
-    Note over User,SPA: Žádné obnovení stránky!
+    Note over User,SPA: No page reload!
 ```
-**Výhody JavaScriptového zpracování formulářů:**
-- **Udržuje** stav aplikace a kontext uživatele
+
+**Výhody zpracování formulářů pomocí JavaScriptu:**
+- **Zachovává** stav aplikace a kontext uživatele
 - **Poskytuje** okamžitou zpětnou vazbu a indikátory načítání
-- **Umožňuje** dynamické řešení chyb a validaci
-- **Vytváří** plynulé uživatelské zážitky podobné aplikacím
-- **Podporuje** podmíněnou logiku podle odpovědí ze serveru
+- **Umožňuje** dynamické zpracování chyb a ověřování
+- **Vytváří** plynulý uživatelský zážitek podobný aplikacím
+- **Podporuje** podmíněnou logiku podle odpovědí serveru
 
-### Přechod od tradičních ke moderním formulářům
+### Přechod od tradičních k moderním formulářům
 
-**Výzvy tradičního přístupu:**
-- **Přesměrovává** uživatele pryč z aplikace
-- **Ztrácí** aktuální stav a kontext aplikace
-- **Vyžaduje** plné načítání stránky i pro jednoduché operace
-- **Poskytuje** omezenou kontrolu nad zpětnou vazbou uživatele
+**Nevýhody tradičního přístupu:**
+- **Přesměrovává** uživatele mimo vaši aplikaci
+- **Ztrácí** aktuální stav aplikace a kontext
+- **Vyžaduje** úplné opětovné načtení stránky i při jednoduchých operacích
+- **Nabízí** omezenou kontrolu nad zpětnou vazbou pro uživatele
 
-**Výhody moderního JavaScriptového přístupu:**
-- **Drží** uživatele v rámci aplikace
-- **Zachovává** všechny stavy a data aplikace
-- **Umožňuje** validaci a zpětnou vazbu v reálném čase
+**Výhody moderního přístupu s JavaScriptem:**
+- **Udržuje** uživatele ve vaší aplikaci
+- **Zachovává** veškerý stav a data aplikace
+- **Umožňuje** ověřování a zpětnou vazbu v reálném čase
 - **Podporuje** postupné vylepšování a přístupnost
 
-### Implementace JavaScriptového zpracování formulářů
+### Implementace zpracování formulářů pomocí JavaScriptu
 
-Nahraďme tradiční odesílání formulářů moderní manipulací událostí v JavaScriptu:
+Nahraďme tradiční odesílání formulářů moderním zpracováním událostí pomocí JavaScriptu:
 
 ```html
 <!-- Remove the action attribute and add event handling -->
 <form id="registerForm" method="POST" novalidate>
 ```
 
-**Přidejte registrační logiku do souboru `app.js`:**
+**Přidejte logiku registrace do souboru `app.js` souboru:**
 
 ```javascript
-// Moderní zpracování formulářů řízené událostmi
+// Modern event-driven form handling
 function register() {
   const registerForm = document.getElementById('registerForm');
   const formData = new FormData(registerForm);
@@ -429,49 +434,50 @@ function register() {
   console.log('Form data prepared:', data);
 }
 
-// Připojit posluchač událostí při načtení stránky
+// Attach event listener when the page loads
 document.addEventListener('DOMContentLoaded', () => {
   const registerForm = document.getElementById('registerForm');
   registerForm.addEventListener('submit', (event) => {
-    event.preventDefault(); // Zabránit výchozímu odeslání formuláře
+    event.preventDefault(); // Prevent default form submission
     register();
   });
 });
 ```
 
 **Co se zde děje:**
-- **Zabraňuje** výchozímu odeslání formuláře pomocí `event.preventDefault()`
-- **Získává** prvek formuláře pomocí moderního výběru DOM
-- **Vydělává** data formuláře přes mocné API `FormData`
-- **Převádí** FormData na běžný objekt pomocí `Object.fromEntries()`
+- **Zabrání** výchozímu odeslání formuláře pomocí `event.preventDefault()`
+- **Získá** prvek formuláře pomocí moderního výběru z DOM
+- **Extrahuje** data formuláře pomocí výkonného rozhraní `FormData` rozhraní
+- **Převádí** FormData na obyčejný objekt pomocí `Object.fromEntries()`
 - **Serializuje** data do formátu JSON pro komunikaci se serverem
-- **Loguje** zpracovaná data pro ladění a kontrolu
+- **Zaznamenává** zpracovaná data pro ladění a ověření
 
-### Porozumění API FormData
+### Porozumění rozhraní API FormData
 
-**API FormData poskytuje silné nástroje pro zpracování formulářů:**
+**Rozhraní API FormData poskytuje výkonné zpracování formulářů:**
+
 ```javascript
-// Příklad toho, co FormData zachytí
+// Example of what FormData captures
 const formData = new FormData(registerForm);
 
-// FormData automaticky zachytí:
+// FormData automatically captures:
 // {
 //   "user": "john_doe",
-//   "currency": "$",
-//   "description": "Osobní účet",
+//   "currency": "$", 
+//   "description": "Personal account",
 //   "balance": "100"
 // }
 ```
 
-**Výhody API FormData:**
+**Výhody rozhraní API FormData:**
 - **Komplexní sběr**: Zachycuje všechny prvky formuláře včetně textu, souborů a složitých vstupů
-- **Povědomí o typech**: Automaticky zpracovává různé typy vstupů bez nutnosti vlastního kódu
-- **Efektivita**: Odstraňuje ruční sběr polí pomocí jediného volání API
-- **Přizpůsobivost**: Zachovává funkčnost při vývoji struktury formuláře
+- **Rozpoznávání typů**: Automaticky zpracovává různé typy vstupů bez vlastního kódu
+- **Efektivita**: Eliminuje ruční sběr polí jediným voláním API
+- **Přizpůsobivost**: Zachovává funkčnost i při změnách struktury formuláře
 
 ### Vytvoření funkce pro komunikaci se serverem
 
-Nyní si vytvoříme robustní funkci pro komunikaci s vaším API serverem pomocí moderních JavaScriptových vzorů:
+Nyní vytvoříme robustní funkci pro komunikaci se serverem API pomocí moderních vzorů JavaScriptu:
 
 ```javascript
 async function createAccount(account) {
@@ -485,7 +491,7 @@ async function createAccount(account) {
       body: account
     });
     
-    // Zkontrolujte, zda byla odpověď úspěšná
+    // Check if the response was successful
     if (!response.ok) {
       throw new Error(`HTTP error! status: ${response.status}`);
     }
@@ -504,44 +510,45 @@ async function createAccount(account) {
 sequenceDiagram
     participant JS as JavaScript
     participant Fetch as Fetch API
-    participant Server as Backendový server
+    participant Server as Backend Server
     
-    JS->>Fetch: fetch() požadavek
+    JS->>Fetch: fetch() request
     Fetch->>Server: HTTP POST
-    Server-->>Fetch: JSON odpověď
-    Fetch-->>JS: čekání na odpověď
-    JS->>JS: Zpracování dat
+    Server-->>Fetch: JSON response
+    Fetch-->>JS: await response
+    JS->>JS: Process data
 ```
-**Co tato moderní implementace dosahuje:**
-- **Používá** `async/await` pro čitelný asynchronní kód
+
+**Co tato moderní implementace umožňuje:**
+- **Používá** `async/await` pro přehledný asynchronní kód
 - **Zahrnuje** správné zpracování chyb pomocí bloků try/catch
 - **Kontroluje** stav odpovědi před zpracováním dat
-- **Nastavuje** vhodné hlavičky pro komunikaci JSON
-- **Poskytuje** detailní chybové zprávy pro ladění
-- **Vrací** konzistentní datovou strukturu pro úspěšné i chybové případy
+- **Nastavuje** vhodné hlavičky pro komunikaci ve formátu JSON
+- **Poskytuje** podrobné chybové zprávy pro ladění
+- **Vrací** jednotnou datovou strukturu pro úspěšné případy i případy chyb
 
-### Síla moderního Fetch API
+### Síla moderního rozhraní API Fetch
 
-**Výhody Fetch API oproti starším metodám:**
+**Výhody rozhraní API Fetch oproti starším metodám:**
 
-| Vlastnost | Výhoda | Implementace |
-|-----------|---------|--------------|
-| Na Promise založené | Čistý asynchronní kód | `await fetch()` |
-| Přizpůsobení požadavku | Plná kontrola nad HTTP | Hlavičky, metody, tělo |
-| Zpracování odpovědi | Flexibilní zpracování dat | `.json()`, `.text()`, `.blob()` |
+| Funkce | Výhoda | Implementace |
+|---------|---------|----------------|
+| Založeno na promise | Přehledný asynchronní kód | `await fetch()` |
+| Přizpůsobení požadavků | Plná kontrola nad HTTP | Hlavičky, metody, tělo |
+| Zpracování odpovědí | Flexibilní parsování dat | `.json()`, `.text()`, `.blob()` |
 | Zpracování chyb | Komplexní zachytávání chyb | Bloky try/catch |
 
-> 🎥 **Další informace**: [Async/Await Tutorial](https://youtube.com/watch?v=YwmlRkrxvkk) - Porozumění asynchronním JavaScriptovým vzorům pro moderní webový vývoj.
+> 🎥 **Další informace**: [Výukový kurz Async/Await](https://youtube.com/watch?v=YwmlRkrxvkk) – porozumění vzorům asynchronního JavaScriptu pro moderní vývoj webových aplikací.
 
-**Klíčové koncepty pro komunikaci se serverem:**
-- **Async funkce** umožňují pozastavení provádění do doby odpovědi ze serveru
-- **Klíčové slovo await** činí asynchronní kód čitelným jako synchronní
-- **Fetch API** poskytuje moderní, na Promise založené HTTP požadavky
-- **Zpracování chyb** zajišťuje, že aplikace elegantně reaguje na síťové problémy
+**Klíčové pojmy pro komunikaci se serverem:**
+- **Asynchronní funkce** umožňují pozastavit provádění a počkat na odpovědi serveru
+- **Klíčové slovo await** zajišťuje, že se asynchronní kód čte jako synchronní kód
+- **Rozhraní API Fetch** poskytuje moderní požadavky HTTP založené na promise
+- **Zpracování chyb** zajišťuje, že vaše aplikace bude na problémy se sítí reagovat elegantně
 
 ### Dokončení registrační funkce
 
-Spojme vše dohromady s kompletní, do produkce připravenou registrační funkcí:
+Spojme nyní vše dohromady pomocí úplné registrační funkce připravené pro produkční prostředí:
 
 ```javascript
 async function register() {
@@ -549,15 +556,15 @@ async function register() {
   const submitButton = registerForm.querySelector('button[type="submit"]');
   
   try {
-    // Zobrazit stav načítání
+    // Show loading state
     submitButton.disabled = true;
     submitButton.textContent = 'Creating Account...';
     
-    // Zpracovat data formuláře
+    // Process form data
     const formData = new FormData(registerForm);
     const jsonData = JSON.stringify(Object.fromEntries(formData));
     
-    // Odeslat na server
+    // Send to server
     const result = await createAccount(jsonData);
     
     if (result.error) {
@@ -569,14 +576,14 @@ async function register() {
     console.log('Account created successfully!', result);
     alert(`Welcome, ${result.user}! Your account has been created.`);
     
-    // Resetovat formulář po úspěšné registraci
+    // Reset form after successful registration
     registerForm.reset();
     
   } catch (error) {
     console.error('Unexpected error:', error);
     alert('An unexpected error occurred. Please try again.');
   } finally {
-    // Obnovit stav tlačítka
+    // Restore button state
     submitButton.disabled = false;
     submitButton.textContent = 'Create Account';
   }
@@ -585,92 +592,93 @@ async function register() {
 
 **Tato vylepšená implementace zahrnuje:**
 - **Poskytuje** vizuální zpětnou vazbu během odesílání formuláře
-- **Zakáže** tlačítko odeslání, aby se zabránilo duplicitním odesláním
-- **Zpracovává** očekávané i neočekávané chyby elegantně
-- **Zobrazuje** přívětivé zprávy o úspěchu a chybách
+- **Zakazuje** tlačítko pro odeslání, aby zabránila duplicitnímu odeslání
+- **Elegantně zpracovává** očekávané i neočekávané chyby
+- **Zobrazuje** uživatelsky přívětivé zprávy o úspěchu a chybách
 - **Resetuje** formulář po úspěšné registraci
-- **Obnovuje** stav UI bez ohledu na výsledek
+- **Obnovuje** stav uživatelského rozhraní bez ohledu na výsledek
 
-### Testování vaší implementace
+### Testování implementace
 
-**Otevřete nástroje pro vývojáře ve vašem prohlížeči a otestujte registraci:**
+**Otevřete vývojářské nástroje prohlížeče a otestujte registraci:**
 
-1. **Otevřete** konzoli prohlížeče (F12 → karta Console)
+1. **Otevřete** konzoli prohlížeče (F12 → karta Konzole)
 2. **Vyplňte** registrační formulář
-3. **Klikněte** na "Vytvořit účet"
-4. **Sledujte** zprávy v konzoli a zpětnou vazbu uživatele
+3. **Klikněte** na „Vytvořit účet“
+4. **Sledujte** zprávy v konzoli a zpětnou vazbu pro uživatele
 
-![Screenshot showing log message in the browser console](../../../../translated_images/cs/browser-console.efaf0b51aaaf6778.webp)
+![Snímek obrazovky zobrazující zprávu protokolu v konzoli prohlížeče](../../../../translated_images/cs/browser-console.efaf0b51aaaf6778.webp)
 
 **Co byste měli vidět:**
-- **Stav načítání** se objeví na tlačítku odeslání
-- **Logy v konzoli** ukazují detailní informace o procesu
-- **Zpráva o úspěchu** se zobrazí po úspěšném vytvoření účtu
-- **Formulář se automaticky resetuje** po úspěšném odeslání
+- **Na tlačítku pro odeslání** se zobrazí stav načítání
+- **Záznamy v konzoli** zobrazují podrobné informace o průběhu
+- **Po úspěšném vytvoření účtu** se zobrazí zpráva o úspěchu
+- **Po úspěšném odeslání** se formulář automaticky resetuje
 
-> 🔒 **Bezpečnostní poznámka**: V současnosti data cestují přes HTTP, což není pro produkci bezpečné. Ve skutečných aplikacích vždy používejte HTTPS pro šifrování přenosu dat. Více o [HTTPS bezpečnosti](https://en.wikipedia.org/wiki/HTTPS) a proč je zásadní pro ochranu uživatelských dat.
+> 🔒 **Bezpečnostní upozornění**: Data se nyní přenášejí přes HTTP, které není pro produkční prostředí bezpečné. V reálných aplikacích vždy používejte HTTPS k šifrování přenosu dat. Další informace o [zabezpečení HTTPS](https://en.wikipedia.org/wiki/HTTPS) a důvodech, proč je nezbytné pro ochranu uživatelských dat, najdete zde.
 
 ### 🔄 **Pedagogická kontrola**
-**Integrace moderního JavaScriptu**: Ověřte své porozumění asynchronnímu zpracování formulářů:
-- ✅ Jak `event.preventDefault()` změní výchozí chování formuláře?
-- ✅ Proč je API FormData efektivnější než manuální sběr polí?
-- ✅ Jak asynchronní vzory async/await zlepšují čitelnost kódu?
+**Integrace moderního JavaScriptu**: Ověřte si, jak rozumíte asynchronnímu zpracování formulářů:
+- ✅ Jak `event.preventDefault()` mění výchozí chování formuláře?
+- ✅ Proč je rozhraní API FormData efektivnější než ruční sběr polí?
+- ✅ Jak vzory async/await zlepšují čitelnost kódu?
 - ✅ Jakou roli hraje zpracování chyb v uživatelské zkušenosti?
 
-**Architektura systému**: Vaše zpracování formulářů demonstruje:
-- **Programování řízené událostmi**: Formuláře reagují na uživatelské akce bez načítání stránky
-- **Asynchronní komunikaci**: Požadavky na server neblokují uživatelské rozhraní
-- **Zpracování chyb**: Graceful degradace při selhání sítě
-- **Správu stavu**: Aktualizace UI odpovídají odpovědím serveru
-- **Postupné vylepšování**: Základní funkčnost funguje, JavaScript ji doplňuje
+**Architektura systému**: Zpracování formulářů ukazuje:
+- **Programování řízené událostmi**: Formuláře reagují na akce uživatelů bez opětovného načtení stránky
+- **Asynchronní komunikace**: Požadavky na server neblokují uživatelské rozhraní
+- **Zpracování chyb**: Elegantní omezení funkcí při selhání síťových požadavků
+- **Správa stavu**: Aktualizace uživatelského rozhraní náležitě odrážejí odpovědi serveru
+- **Postupné vylepšování**: Základní funkčnost funguje a JavaScript ji rozšiřuje
 
 **Profesionální vzory**: Implementovali jste:
-- **Jednotnou odpovědnost**: Funkce mají jasně definované a zaměřené účely
-- **HRanicové zpracování chyb**: Bloky try/catch zabraňují pádům aplikace
-- **Uživatelskou zpětnou vazbu**: Stavy načítání a hlášení úspěchů/chyb
-- **Transformaci dat**: FormData na JSON pro komunikaci se serverem
+- **Jednu odpovědnost**: Funkce mají jasné a konkrétní účely
+- **Hranice chyb**: Bloky try/catch zabraňují pádům aplikace
+- **Zpětnou vazbu pro uživatele**: Stavy načítání a zprávy o úspěchu či chybě
+- **Transformaci dat**: Převod FormData na JSON pro komunikaci se serverem
 
-## Komplexní validace formuláře
+## Komplexní ověřování formulářů
 
-Validace formuláře zabraňuje frustrující situaci, kdy uživatel objevuje chyby až po odeslání. Podobně jako mnoho záložních systémů na Mezinárodní vesmírné stanici efektivní validace využívá více vrstev bezpečnostních kontrol.
+Ověřování formulářů předchází frustrující situaci, kdy chyby zjistíte až po odeslání. Podobně jako několik redundantních systémů na Mezinárodní vesmírné stanici zahrnuje i účinné ověřování více vrstev bezpečnostních kontrol.
 
-Optimální přístup kombinuje validaci na úrovni prohlížeče pro okamžitou zpětnou vazbu, JavaScriptovou validaci pro lepší uživatelský zážitek a serverovou validaci pro zabezpečení a integritu dat. Tato redundance zajišťuje spokojenost uživatele i ochranu systému.
+Optimální přístup kombinuje ověřování na úrovni prohlížeče pro okamžitou zpětnou vazbu, ověřování v JavaScriptu pro lepší uživatelskou zkušenost a ověřování na straně serveru pro bezpečnost a integritu dat. Tato redundance zajišťuje spokojenost uživatelů i ochranu systému.
 
-### Porozumění vrstvám validace
+### Porozumění vrstvám ověřování
 
 ```mermaid
 graph TD
-    A[Uživatelský vstup] --> B[HTML5 Validace]
-    B --> C[Vlastní JavaScriptová validace]
-    C --> D[Klientská část dokončena]
-    D --> E[Serverová validace]
-    E --> F[Ukládání dat]
+    A[User Input] --> B[HTML5 Validation]
+    B --> C[Custom JavaScript Validation]
+    C --> D[Client-Side Complete]
+    D --> E[Server-Side Validation]
+    E --> F[Data Storage]
     
-    B -->|Neplatné| G[Chybová zpráva prohlížeče]
-    C -->|Neplatné| H[Vlastní zobrazení chyby]
-    E -->|Neplatné| I[Odezva serveru s chybou]
+    B -->|Invalid| G[Browser Error Message]
+    C -->|Invalid| H[Custom Error Display]
+    E -->|Invalid| I[Server Error Response]
 ```
-**Strategie více vrstev validace:**
-- **HTML5 validace**: Okamžité kontroly v prohlížeči
-- **JavaScriptová validace**: Vlastní logika a uživatelský zážitek
-- **Serverová validace**: Konečné zabezpečení a kontrola integrity dat
-- **Postupné vylepšování**: Funguje i bez JavaScriptu
 
-### HTML5 validační atributy
+**Strategie vícevrstvého ověřování:**
+- **Ověřování HTML5**: Okamžité kontroly v prohlížeči
+- **Ověřování JavaScriptem**: Vlastní logika a uživatelská zkušenost
+- **Ověřování na serveru**: Závěrečné kontroly zabezpečení a integrity dat
+- **Postupné vylepšování**: Funguje i v případě, že je JavaScript zakázán
 
-**Moderní validační nástroje k dispozici:**
+### Atributy ověřování HTML5
+
+**Moderní nástroje pro ověřování, které máte k dispozici:**
 
 | Atribut | Účel | Příklad použití | Chování prohlížeče |
-|---------|-------|-----------------|--------------------|
-| `required` | Povinná pole | `<input required>` | Zabráňuje odeslání prázdného |
-| `minlength`/`maxlength` | Omezení délky textu | `<input maxlength="20">` | Vynucuje limity znaků |
-| `min`/`max` | Číselné rozsahy | `<input min="0" max="1000">` | Validuje čísla podle mezí |
-| `pattern` | Vlastní regex pravidla | `<input pattern="[A-Za-z]+">` | Odpovídá specifickým formátům |
-| `type` | Validace datového typu | `<input type="email">` | Validace specifických formátů |
+|-----------|---------|---------------|------------------|
+| `required` | Povinná pole | `<input required>` | Zabraňuje odeslání prázdného formuláře |
+| `minlength`/`maxlength` | Limity délky textu | `<input maxlength="20">` | Vynucuje omezení počtu znaků |
+| `min`/`max` | Číselné rozsahy | `<input min="0" max="1000">` | Ověřuje hranice čísel |
+| `pattern` | Vlastní pravidla regex | `<input pattern="[A-Za-z]+">` | Odpovídá konkrétním formátům |
+| `type` | Ověření datového typu | `<input type="email">` | Ověření specifické pro daný formát |
 
-### CSS stylování validace
+### Stylování ověřování v CSS
 
-**Vytvořte vizuální zpětnou vazbu pro stavy validace:**
+**Vytvořte vizuální zpětnou vazbu pro stavy ověřování:**
 
 ```css
 /* Valid input styling */
@@ -695,17 +703,17 @@ input:focus:invalid {
 }
 ```
 
-**Co tyto vizuální prvky dělají:**
-- **Zelené okraje**: Signalizují úspěšnou validaci, jako zelená světla v řídicím centru
-- **Červené okraje**: Označují chyby vyžadující pozornost
-- **Zvýraznění fokusu**: Poskytuje jasný vizuální kontext aktuálního pole
-- **Konzistentní stylování**: Umožňuje uživatelům naučit se předvídatelné vzory UI
+**Co tyto vizuální prvky zajišťují:**
+- **Zelené okraje**: Označují úspěšné ověření, podobně jako zelená světla v řídicím středisku mise
+- **Červené okraje**: Signalizují chyby ověřování, které vyžadují pozornost
+- **Zvýraznění při zaměření**: Poskytuje jasný vizuální kontext aktuálního umístění vstupu
+- **Jednotný styl**: Vytváří předvídatelné vzory rozhraní, kterým se uživatelé mohou naučit
 
-> 💡 **Tip**: Použijte CSS pseudo-třídy `:valid` a `:invalid` pro okamžitou vizuální zpětnou vazbu při zadávání, čímž vytvoříte responzivní a užitečné rozhraní.
+> 💡 **Tip**: Pomocí pseudotříd CSS `:valid` a `:invalid` můžete uživatelům při psaní poskytovat okamžitou vizuální zpětnou vazbu a vytvořit tak responzivní a užitečné rozhraní.
 
-### Implementace komplexní validace
+### Implementace komplexního ověřování
 
-Vylepšete svůj registrační formulář robustní validací, která nabízí vynikající uživatelský zážitek a kvalitu dat:
+Vylepšeme váš registrační formulář robustním ověřováním, které zajistí skvělou uživatelskou zkušenost a vysokou kvalitu dat:
 
 ```html
 <form id="registerForm" method="POST" novalidate>
@@ -748,209 +756,212 @@ Vylepšete svůj registrační formulář robustní validací, která nabízí v
 </form>
 ```
 
-**Co vylepšená validace obsahuje:**
-- **Kombinuje** indikátory povinných polí s užitečnými popisy
-- **Zahrnuje** atributy `pattern` pro kontrolu formátu
-- **Poskytuje** atributy `title` pro přístupnost a tooltipy
-- **Přidává** pomocný text pro usměrnění uživatele
-- **Používá** sémantickou HTML strukturu pro lepší přístupnost
+**Porozumění vylepšenému ověřování:**
+- **Kombinuje** označení povinných polí s užitečnými popisy
+- **Zahrnuje** atributy `pattern` pro ověřování formátu
+- **Poskytuje** atributy `title` pro přístupnost a popisky
+- **Přidává** pomocný text, který uživatele navádí při zadávání
+- **Používá** sémantickou strukturu HTML pro lepší přístupnost
 
-### Pokročilá validační pravidla
+### Pokročilá pravidla ověřování
 
-**Co jednotlivá pravidla validace dělají:**
+**Co jednotlivá pravidla ověřování zajišťují:**
 
-| Pole | Pravidla validace | Uživatelský přínos |
-|-------|-------------------|--------------------|
-| Uživatelské jméno | `required`, `minlength="3"`, `maxlength="20"`, `pattern="[a-zA-Z0-9_]+"` | Zajišťuje platné a unikátní identifikátory |
-| Měna | `required`, `maxlength="3"`, `pattern="[A-Z$€£¥₹]+"` | Přijímá běžné měnové symboly |
-| Stav účtu | `min="0"`, `step="0.01"`, `type="number"` | Zabraňuje záporným stavům |
-| Popis | `maxlength="100"` | Rozumné omezení délky |
+| Pole | Pravidla ověřování | Přínos pro uživatele |
+|-------|------------------|--------------|
+| Uživatelské jméno | `required`, `minlength="3"`, `maxlength="20"`, `pattern="[a-zA-Z0-9_]+"` | Zajišťuje platné a jedinečné identifikátory |
+| Měna | `required`, `maxlength="3"`, `pattern="[A-Z$€£¥₹]+"` | Přijímá běžné symboly měn |
+| Zůstatek | `min="0"`, `step="0.01"`, `type="number"` | Zabraňuje záporným zůstatkům |
+| Popis | `maxlength="100"` | Přiměřené limity délky |
 
-### Testování chování validace
+### Testování chování ověřování
 
-**Vyzkoušejte tyto validační scénáře:**
+**Vyzkoušejte tyto scénáře ověřování:**
 1. **Odešlete** formulář s prázdnými povinnými poli
 2. **Zadejte** uživatelské jméno kratší než 3 znaky
-3. **Zkuste** speciální znaky v poli uživatelského jména
-4. **Zadejte** zápornou částku stavu účtu
+3. **Vyzkoušejte** speciální znaky v poli uživatelského jména
+4. **Zadejte** zápornou částku zůstatku
 
-![Screenshot showing the validation error when trying to submit the form](../../../../translated_images/cs/validation-error.8bd23e98d416c22f.webp)
+![Snímek obrazovky zobrazující chybu ověřování při pokusu o odeslání formuláře](../../../../translated_images/cs/validation-error.8bd23e98d416c22f.webp)
 
 **Co uvidíte:**
-- **Prohlížeč zobrazí** nativní validační zprávy
-- **Styling se změní** podle stavů `:valid` a `:invalid`
-- **Odeslání formuláře** je zablokováno, dokud všechny validace neprojdou
-- **Fokus se automaticky** přesune na první neplatné pole
+- **Prohlížeč zobrazí** nativní zprávy ověřování
+- **Stylování se mění** podle stavů `:valid` a `:invalid`
+- **Odeslání formuláře** je zablokováno, dokud neproběhnou všechna ověření
+- **Zaměření se automaticky** přesune na první neplatné pole
 
-### Validace na klientské a serverové straně
+### Ověřování na straně klienta a serveru
 
 ```mermaid
 graph LR
-    A[Validace na straně klienta] --> B[Okamžitá zpětná vazba]
-    A --> C[lepší uživatelský zážitek]
-    A --> D[Snížené zatížení serveru]
+    A[Client-Side Validation] --> B[Instant Feedback]
+    A --> C[Better UX]
+    A --> D[Reduced Server Load]
     
-    E[Validace na straně serveru] --> F[Bezpečnost]
-    E --> G[Integrita dat]
-    E --> H[Obchodní pravidla]
+    E[Server-Side Validation] --> F[Security]
+    E --> G[Data Integrity]
+    E --> H[Business Rules]
     
-    A -.-> I[Oboje nutné]
+    A -.-> I[Both Required]
     E -.-> I
 ```
+
 **Proč potřebujete obě vrstvy:**
-- **Klientská validace**: Poskytuje okamžitou zpětnou vazbu a zlepšuje uživatelský zážitek
-- **Serverová validace**: Zajišťuje bezpečnost a zvládá složité obchodní pravidla
-- **Kombinovaný přístup**: Vyvíjí robustní, uživatelsky přívětivé a bezpečné aplikace
-- **Postupné vylepšování**: Funguje i bez JavaScriptu
+- **Ověřování na straně klienta**: Poskytuje okamžitou zpětnou vazbu a zlepšuje uživatelskou zkušenost
+- **Ověřování na straně serveru**: Zajišťuje bezpečnost a zpracovává složitá obchodní pravidla
+- **Kombinovaný přístup**: Vytváří robustní, uživatelsky přívětivé a zabezpečené aplikace
+- **Postupné vylepšování**: Funguje i tehdy, když je JavaScript zakázán
 
-> 🛡️ **Bezpečnostní připomínka**: Nikdy nespoléhejte pouze na klientskou validaci! Zlovolní uživatelé mohou obejít kontroly na klientovi, proto je serverová validace nezbytná pro bezpečnost a integritu dat.
+> 🛡️ **Bezpečnostní připomenutí**: Nikdy nespoléhejte pouze na ověřování na straně klienta! Škodliví uživatelé mohou kontroly na straně klienta obejít, proto je ověřování na straně serveru nezbytné pro zabezpečení a integritu dat.
 
-### ⚡ **Co můžete stihnout za 5 minut**
-- [ ] Otestovat formulář se špatnými daty a sledovat validační zprávy
-- [ ] Zkusit odeslat formulář s vypnutým JavaScriptem a zkontrolovat HTML5 validaci
-- [ ] Otevřít nástroje pro vývojáře a zkontrolovat odesílaná data
-- [ ] Experimentovat s různými typy vstupů a sledovat změny mobilní klávesnice
+### ⚡ **Co můžete stihnout během příštích 5 minut**
+- [ ] Otestujte formulář s neplatnými daty a prohlédněte si zprávy ověřování
+- [ ] Zkuste odeslat formulář se zakázaným JavaScriptem a prohlédněte si ověřování HTML5
+- [ ] Otevřete vývojářské nástroje prohlížeče a zkontrolujte data formuláře odesílaná serveru
+- [ ] Vyzkoušejte různé typy vstupů a sledujte změny mobilní klávesnice
 
-### 🎯 **Co zvládnete během této hodiny**
-- [ ] Dokončit kvíz po lekci a pochopit koncepty zpracování formulářů
-- [ ] Implementovat komplexní validaci s okamžitou zpětnou vazbou
-- [ ] Přidat CSS stylování pro profesionálně vypadající formuláře
-- [ ] Vytvořit zpracování chyb pro duplicitní uživatelská jména a chyby serveru
-- [ ] Přidat pole pro potvrzení hesla s odpovídající validací
+### 🎯 **Co můžete stihnout během této hodiny**
+- [ ] Dokončete závěrečný kvíz lekce a osvojte si koncepty zpracování formulářů
+- [ ] Implementujte náročný úkol s komplexním ověřováním a zpětnou vazbou v reálném čase
+- [ ] Přidejte stylování CSS a vytvořte profesionálně vypadající formuláře
+- [ ] Ošetřete chyby způsobené duplicitními uživatelskými jmény a chybami serveru
+- [ ] Přidejte pole pro potvrzení hesla s ověřováním shody
 
-### 📅 **Váš týdenní plán zvládnutí formulářů**
-- [ ] Dokončit kompletní bankovní aplikaci s pokročilými funkcemi formulářů
-- [ ] Implementovat možnost nahrávání souborů pro profilové fotografie či dokumenty
-- [ ] Přidat vícestupňové formuláře s indikátory postupu a správou stavu
-- [ ] Vytvořit dynamické formuláře, které se přizpůsobují na základě výběrů uživatele
-- [ ] Zajistit automatické ukládání a obnovu formulářů pro lepší UX
-- [ ] Přidat pokročilou validaci jako ověřování emailu a formátování telefonních čísel
+### 📅 **Vaše týdenní cesta k mistrovství ve formulářích**
+- [ ] Dokončete celou bankovní aplikaci s pokročilými funkcemi formulářů
+- [ ] Implementujte možnost nahrávání souborů pro profilové obrázky nebo dokumenty
+- [ ] Přidejte vícekrokové formuláře s indikátory průběhu a správou stavu
+- [ ] Vytvořte dynamické formuláře, které se přizpůsobují výběru uživatele
+- [ ] Implementujte automatické ukládání a obnovu formulářů pro lepší uživatelskou zkušenost
+- [ ] Přidejte pokročilé ověřování, například ověření e-mailu a formátování telefonních čísel
 
-### 🌟 **Měsíční plán zvládnutí frontend vývoje**
-- [ ] Vyvíjet komplexní formulářové aplikace s podmíněnou logikou a workflow
-- [ ] Naučit se knihovny a frameworky pro rychlý vývoj formulářů
-- [ ] Ovládnout zásady přístupnosti a inkluzivního designu
-- [ ] Implementovat internacionalizaci a lokalizaci formulářů
-- [ ] Vytvářet znovupoužitelné knihovny komponent a designové systémy
-- [ ] Přispívat do open source projektů zaměřených na formuláře a sdílet osvědčené postupy
+### 🌟 **Vaše měsíční cesta k mistrovství ve vývoji frontendu**
+- [ ] Vytvářejte složité formulářové aplikace s podmíněnou logikou a pracovními postupy
+- [ ] Naučte se používat knihovny a frameworky pro formuláře, které urychlují vývoj
+- [ ] Osvojte si pokyny pro přístupnost a principy inkluzivního designu
+- [ ] Implementujte internacionalizaci a lokalizaci pro globální formuláře
+- [ ] Vytvářejte opakovaně použitelné knihovny komponent formulářů a návrhové systémy
+- [ ] Přispívejte do open source projektů zaměřených na formuláře a sdílejte osvědčené postupy
 
-## 🎯 Časová osa vašeho zvládnutí vývoje formulářů
+## 🎯 Časová osa vašeho mistrovství ve vývoji formulářů
 
 ```mermaid
 timeline
-    title Vývoj formulářů & průběh učení uživatelského zážitku
+    title Form Development & User Experience Learning Progression
     
-    section Základy HTML (15 minut)
-        Sémantické formuláře: Prvky formuláře
-                          : Typy vstupů
-                          : Štítky a přístupnost
-                          : Postupné zlepšování
+    section HTML Foundation (15 minutes)
+        Semantic Forms: Form elements
+                      : Input types
+                      : Labels and accessibility
+                      : Progressive enhancement
         
-    section Integrace JavaScriptu (25 minut)
-        Zpracování událostí: Odeslání formuláře
-                          : Sbírání dat
-                          : AJAX komunikace
-                          : Async/await vzory
+    section JavaScript Integration (25 minutes)
+        Event Handling: Form submission
+                      : Data collection
+                      : AJAX communication
+                      : Async/await patterns
         
-    section Validacní systémy (35 minut)
-        Vícevrstvá bezpečnost: Validace HTML5
-                            : Logika na straně klienta
-                            : Ověření na straně serveru
-                            : Zpracování chyb
+    section Validation Systems (35 minutes)
+        Multi-layer Security: HTML5 validation
+                            : Client-side logic
+                            : Server-side verification
+                            : Error handling
         
-    section Uživatelský zážitek (45 minut)
-        Vylepšení rozhraní: Stav načítání
-                          : Zprávy o úspěchu
-                          : Obnova po chybě
-                          : Funkce přístupnosti
+    section User Experience (45 minutes)
+        Interface Polish: Loading states
+                        : Success messaging
+                        : Error recovery
+                        : Accessibility features
         
-    section Pokročilé vzory (1 týden)
-        Profesionální formuláře: Dynamická validace
-                              : Vícekrokové pracovní postupy
-                              : Nahrávání souborů
-                              : Zpětná vazba v reálném čase
+    section Advanced Patterns (1 week)
+        Professional Forms: Dynamic validation
+                          : Multi-step workflows
+                          : File uploads
+                          : Real-time feedback
         
-    section Firemní dovednosti (1 měsíc)
-        Produkční aplikace: Knihovny formulářů
-                          : Testovací strategie
-                          : Optimalizace výkonu
-                          : Nejlepší praxe v bezpečnosti
+    section Enterprise Skills (1 month)
+        Production Applications: Form libraries
+                               : Testing strategies
+                               : Performance optimization
+                               : Security best practices
 ```
-### 🛠️ Shrnutí nástrojů pro vývoj formulářů
 
-Po dokončení této lekce ovládáte:
-- **HTML5 formuláře**: Sémantická struktura, typy vstupů a přístupnost
-- **JavaScriptové zpracování formulářů**: Správa událostí, sběr dat a AJAX komunikace
-- **Architekturu validace**: Vícevrstevná validace pro bezpečnost a UX
-- **Asynchronní programování**: Moderní fetch API a vzory async/await
-- **Řízení chyb**: Komplexní zpracování chyb a systémy zpětné vazby
-- **Návrh uživatelského zážitku**: Stavy načítání, zprávy o úspěchu a obnovení po chybách
-- **Postupné vylepšování**: Formuláře fungující ve všech prohlížečích a podmínkách
+### 🛠️ Přehled nástrojů pro vývoj formulářů
 
-**Praktické použití**: Vaše dovednosti použijete v:
-- **E-commerce aplikacích**: Procesy nákupu, registrace a formuláře plateb
-- **Podnikových softwarech**: Systémy pro zadávání dat, reportování a workflow
-- **Systémech pro správu obsahu**: Publikační platformy, uživatelsky generovaný obsah administrace
-- **Finančních aplikacích**: Bankovní rozhraní, investiční platformy, transakční systémy
-- **Zdravotních systémech**: Portály pacientů, plánování schůzek, lékařské formuláře
-- **Vzdělávacích platformách**: Registrace kurzů, nástroje pro hodnocení a LMS
+Po dokončení této lekce nyní ovládáte:
+- **Formuláře HTML5**: Sémantickou strukturu, typy vstupů a funkce přístupnosti
+- **Zpracování formulářů v JavaScriptu**: Správu událostí, sběr dat a komunikaci AJAX
+- **Architekturu ověřování**: Vícevrstvé ověřování pro zabezpečení a uživatelskou zkušenost
+- **Asynchronní programování**: Moderní rozhraní API Fetch a vzory async/await
+- **Správu chyb**: Komplexní zpracování chyb a systémy zpětné vazby pro uživatele
+- **Návrh uživatelské zkušenosti**: Stavy načítání, zprávy o úspěchu a obnova po chybách
+- **Postupné vylepšování**: Formuláře, které fungují ve všech prohlížečích a s různými možnostmi
 
-**Získané profesionální dovednosti**: Umíte nyní:
-- **Navrhovat** přístupné formuláře fungující pro všechny uživatele, včetně handicapovaných
-- **Implementovat** bezpečnou validaci zamezující poškození dat a bezpečnostním rizikům
-- **Vytvářet** responzivní UI s jasnou zpětnou vazbou a vedením uživatele
-- **Ladit** komplexní interakce formulářů pomocí nástrojů pro vývojáře a analýzy sítě
-- **Optimalizovat** výkon formulářů pomocí efektivní správy dat a validace
+**Aplikace z praxe**: Vaše dovednosti ve vývoji formulářů můžete přímo využít v:
+- **Aplikacích elektronického obchodování**: Procesech objednávek, registraci účtů a platebních formulářích
+- **Podnikovém softwaru**: Systémech pro zadávání dat, rozhraních pro vytváření sestav a aplikacích pro pracovní postupy
+- **Správě obsahu**: Publikačních platformách, obsahu vytvářeném uživateli a administračních rozhraních
+- **Finančních aplikacích**: Bankovních rozhraních, investičních platformách a transakčních systémech
+- **Zdravotnických systémech**: Pacientských portálech, plánování schůzek a formulářích zdravotních záznamů
+- **Vzdělávacích platformách**: Registraci do kurzů, nástrojích pro hodnocení a systémech řízení výuky
 
-**Ovládnuté koncepty frontendového vývoje**:
-- **Architektura řízená událostmi**: Zpracování uživatelských akcí a systém reflexí
-- **Asynchronní programování**: Nezablokující komunikace se serverem a zpracování chyb
-- **Validace dat**: Bezpečnostní a integritní kontroly na klientovi i serveru
-- **Návrh UX**: Intuitivní rozhraní vedoucí uživatele k úspěchu
-- **Inženýrství přístupnosti**: Inkluzivní design vhodný pro různorodé potřeby uživatelů
+**Získané profesní dovednosti**: Nyní dokážete:
+- **Navrhovat** přístupné formuláře, které fungují pro všechny uživatele včetně osob se zdravotním postižením
+- **Implementovat** bezpečné ověřování formulářů, které předchází poškození dat a bezpečnostním zranitelnostem
+- **Vytvářet** responzivní uživatelská rozhraní, která poskytují jasnou zpětnou vazbu a pokyny
+- **Ladit** složité interakce formulářů pomocí vývojářských nástrojů prohlížeče a analýzy sítě
+- **Optimalizovat** výkon formulářů pomocí efektivního zpracování dat a strategií ověřování
 
-**Další krok**: Jste připraveni prozkoumat pokročilé knihovny formulářů, implementovat složitá validační pravidla nebo budovat podnikové systémy sběru dat!
+**Osvojené koncepty vývoje frontendu**:
+- **Architektura řízená událostmi**: Zpracování uživatelských interakcí a systémy reakcí
+- **Asynchronní programování**: Neblokující komunikace se serverem a zpracování chyb
+- **Ověřování dat**: Kontroly zabezpečení a integrity na straně klienta i serveru
+- **Návrh uživatelské zkušenosti**: Intuitivní rozhraní, která uživatele vedou k úspěchu
+- **Inženýrství přístupnosti**: Inkluzivní design, který vyhovuje různorodým potřebám uživatelů
 
-🌟 **Ocenění získáno**: Vytvořili jste kompletní systém zpracování formulářů s profesionální validací, zpracováním chyb a vzory zpětné vazby!
+**Další úroveň**: Jste připraveni prozkoumat pokročilé knihovny formulářů, implementovat složitá pravidla ověřování nebo vytvořit systémy pro sběr dat na podnikové úrovni!
 
----
-
-
+🌟 **Úspěch odemčen**: Vytvořili jste kompletní systém zpracování formulářů s profesionálním ověřováním, zpracováním chyb a vzory pro skvělou uživatelskou zkušenost!
 
 ---
 
-## Výzva GitHub Copilot Agenta 🚀
 
-Použijte režim Agenta k dokončení následující výzvy:
 
-**Popis:** Vylepšete registrační formulář o komplexní klientskou validaci a zpětnou vazbu uživatele. Tato výzva vám pomůže procvičit validaci formulářů, zpracování chyb a zlepšení uživatelské zkušenosti s interaktivní zpětnou vazbou.
-**Vyžádání:** Vytvořte kompletní systém ověřování formuláře pro registrační formulář, který zahrnuje: 1) Aktivní zpětnou vazbu ověřování pro každé pole během psaní uživatele, 2) Vlastní validační zprávy, které se zobrazují pod každým vstupním polem, 3) Pole pro potvrzení hesla s ověřováním shody, 4) Vizuální indikátory (například zelené fajfky pro platná pole a červená varování pro neplatná pole), 5) Tlačítko odeslání, které se aktivuje pouze, když všechny validace projdou. Použijte atributy HTML5 pro validaci, CSS pro stylování stavů validace a JavaScript pro interaktivní chování.
+---
+
+## Výzva s agentem GitHub Copilot 🚀
+
+Pomocí režimu agenta splňte následující výzvu:
+
+**Popis:** Vylepšete registrační formulář o komplexní validaci na straně klienta a zpětnou vazbu pro uživatele. Tato výzva vám pomůže procvičit validaci formulářů, zpracování chyb a zlepšování uživatelského prostředí pomocí interaktivní zpětné vazby.
+
+**Zadání:** Vytvořte kompletní systém validace registračního formuláře, který zahrnuje: 1) Zpětnou vazbu k validaci každého pole v reálném čase během psaní uživatele, 2) Vlastní validační zprávy, které se zobrazují pod každým vstupním polem, 3) Pole pro potvrzení hesla s validací shody, 4) Vizuální indikátory (například zelené zatržítko u platných polí a červená varování u neplatných), 5) Tlačítko pro odeslání, které se aktivuje pouze po úspěšném splnění všech validací. Použijte atributy validace HTML5, CSS pro stylování stavů validace a JavaScript pro interaktivní chování.
 
 Více informací o [režimu agenta](https://code.visualstudio.com/blogs/2025/02/24/introducing-copilot-agent-mode) najdete zde.
 
 ## 🚀 Výzva
 
-Zobrazte chybovou zprávu v HTML, pokud uživatel již existuje.
+Zobrazte v HTML chybovou zprávu, pokud uživatel již existuje.
 
-Zde je příklad, jak může finální přihlašovací stránka vypadat po malé úpravě stylů:
+Zde je příklad toho, jak může přihlašovací stránka vypadat po přidání trochy stylování:
 
-![Screenshot přihlašovací stránky po přidání CSS stylů](../../../../translated_images/cs/result.96ef01f607bf856a.webp)
+![Snímek obrazovky přihlašovací stránky po přidání stylů CSS](../../../../translated_images/cs/result.96ef01f607bf856a.webp)
 
 ## Kvíz po přednášce
 
 [Kvíz po přednášce](https://ff-quizzes.netlify.app/web/quiz/44)
 
-## Přehled a samostudium
+## Opakování a samostudium
 
-Vývojáři jsou velmi kreativní ve svých snahách o tvorbu formulářů, zejména pokud jde o strategie validace. Prozkoumejte různé způsoby vytváření formulářů prohlížením [CodePen](https://codepen.io/); dokážete najít nějaké zajímavé a inspirativní formuláře?
+Vývojáři při tvorbě formulářů projevili velkou kreativitu, zejména pokud jde o strategie validace. Seznamte se s různými postupy při vyplňování formulářů na [CodePen](https://codepen.io); najdete nějaké zajímavé a inspirativní formuláře?
 
 ## Zadání
 
-[Stylujte svou bankovní aplikaci](assignment.md)
+[Nastylujte svou bankovní aplikaci](assignment.md)
 
 ---
 
 <!-- CO-OP TRANSLATOR DISCLAIMER START -->
-**Disclaimer**:  
-Tento dokument byl přeložen pomocí AI překladatelské služby [Co-op Translator](https://github.com/Azure/co-op-translator). Přestože usilujeme o přesnost, mějte prosím na paměti, že automatizované překlady mohou obsahovat chyby nebo nepřesnosti. Originální dokument v jeho rodném jazyce by měl být považován za autoritativní zdroj. Pro zásadní informace se doporučuje profesionální lidský překlad. Nejsme odpovědní za jakékoli nedorozumění nebo nesprávné interpretace vyplývající z použití tohoto překladu.
+**Prohlášení o omezení odpovědnosti**:
+Tento dokument byl přeložen pomocí AI překladatelské služby [Co-op Translator](https://github.com/Azure/co-op-translator). Přestože usilujeme o co největší přesnost, mějte prosím na paměti, že automatizované překlady mohou obsahovat chyby nebo nepřesnosti. Originální dokument v jeho mateřském jazyce by měl být považován za autoritativní zdroj. Pro kritické informace se doporučuje profesionální lidský překlad. Nejsme odpovědní za jakékoli nedorozumění nebo nesprávné interpretace vzniklé použitím tohoto překladu.
 <!-- CO-OP TRANSLATOR DISCLAIMER END -->

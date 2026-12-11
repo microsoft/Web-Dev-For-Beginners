@@ -1,32 +1,34 @@
-# Carbon Trigger Browser Extension: Startkod
+# Carbon Trigger-webbläsartillägg: startkod
 
-Använd tmrow:s C02 Signal API för att spåra elförbrukning och bygg en webbläsartillägg så att du kan få en påminnelse direkt i din webbläsare om hur tung elförbrukningen är i din region. Att använda detta tillägg ad hoc hjälper dig att fatta beslut om dina aktiviteter baserat på denna information.
+Bygg ett popupfönster som hämtar prognosen för elens koldioxidintensitet i ett postnummerområde i Storbritannien. Den kostnadsfria [Carbon Intensity API](https://carbon-intensity.github.io/api-definitions/) rapporterar gram CO₂ per kilowattimme, inte hur mycket el ditt hushåll använder.
 
-![extension screenshot](../../../../translated_images/sv/extension-screenshot.0e7f5bfa110e92e3.webp)
+![det färdiga tillägget som visar koldioxiddata för London (SW1A)](../../../../translated_images/sv/2.1dae52ff08042246.webp)
 
-## Kom igång
+## Komma igång
 
-Du behöver ha [npm](https://npmjs.com) installerat. Ladda ner en kopia av denna kod till en mapp på din dator.
+Installera [Node.js och npm](https://nodejs.org/en/download), och öppna sedan en terminal i den här mappen.
 
-Installera alla nödvändiga paket:
+Installera alla paket som behövs:
 
 ```
-npm install
+npm ci
 ```
 
-Bygg tillägget med webpack:
+Bygg tillägget med webpack
 
 ```
 npm run build
 ```
 
-För att installera på Edge, använd menyn med de 'tre prickarna' i det övre högra hörnet av webbläsaren för att hitta panelen för Tillägg. Därifrån väljer du 'Ladda inpackat' för att ladda ett nytt tillägg. Öppna mappen 'dist' när du blir ombedd, så laddas tillägget. För att använda det behöver du en API-nyckel för CO2 Signal:s API ([skaffa en här via e-post](https://www.co2signal.com/) - ange din e-postadress i rutan på denna sida) och koden för din region ([hitta den här](http://api.electricitymap.org/v3/zones)) som motsvarar [Electricity Map](https://www.electricitymap.org/map) (i Boston, till exempel, använder jag 'US-NEISO').
+I Edge öppnar du panelen Tillägg och aktiverar **Utvecklarläge**, väljer **Läs in uppackat**, och väljer `dist` mapp. Startkoden visar popupfönstret, men när du skickar formuläret hämtas ingen avläsning ännu. Följ [lektionen om formulär och lokal lagring](../2-forms-browsers-local-storage/README.md) för att lägga till den funktionen.
 
-![installing](../../../../translated_images/sv/install-on-edge.78634f02842c4828.webp)
+![installation](../../../../translated_images/sv/install-on-edge.78634f02842c4828.webp)
 
-När API-nyckeln och regionen har matats in i tilläggets gränssnitt, bör den färgade pricken i webbläsartilläggsfältet ändras för att återspegla din regions energiförbrukning och ge dig en indikation på vilka energikrävande aktiviteter som är lämpliga att utföra. Konceptet bakom detta 'prick'-system fick jag från [Energy Lollipop-tillägget](https://energylollipop.com/) för utsläpp i Kalifornien.
+Om du vill jämföra ditt arbete med ett fungerande exempel kan du prova [det färdiga tillägget](../solution/README.md) med postnummerområdet `SW1A`. Du behöver ingen API-nyckel eller lokal adress.
 
 ---
 
-**Ansvarsfriskrivning**:  
-Detta dokument har översatts med hjälp av AI-översättningstjänsten [Co-op Translator](https://github.com/Azure/co-op-translator). Även om vi strävar efter noggrannhet, bör det noteras att automatiska översättningar kan innehålla fel eller inexaktheter. Det ursprungliga dokumentet på dess originalspråk bör betraktas som den auktoritativa källan. För kritisk information rekommenderas professionell mänsklig översättning. Vi ansvarar inte för eventuella missförstånd eller feltolkningar som uppstår vid användning av denna översättning.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Ansvarsfriskrivning**:
+Detta dokument har översatts med hjälp av AI-översättningstjänsten [Co-op Translator](https://github.com/Azure/co-op-translator). Även om vi strävar efter noggrannhet, var vänlig notera att automatiska översättningar kan innehålla fel eller brister. Det ursprungliga dokumentet på dess modersmål bör betraktas som den auktoritativa källan. För kritisk information rekommenderas professionell mänsklig översättning. Vi ansvarar inte för några missförstånd eller feltolkningar som uppstår till följd av användningen av denna översättning.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

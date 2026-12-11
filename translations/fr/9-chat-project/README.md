@@ -1,204 +1,237 @@
-# Construire un assistant de chat avec l’IA
+# Créer un assistant de chat avec l’IA
 
-Vous souvenez-vous dans Star Trek quand l’équipage discutait tranquillement avec l’ordinateur du vaisseau, lui posant des questions complexes et obtenant des réponses réfléchies ? Ce qui semblait relever de la pure science-fiction dans les années 1960 est désormais quelque chose que vous pouvez construire en utilisant les technologies web que vous connaissez déjà.
+Vous souvenez-vous, dans Star Trek, de la façon dont l’équipage discutait tranquillement avec l’ordinateur du vaisseau, lui posait des questions complexes et obtenait des réponses réfléchies ? Ce qui semblait relever de la pure science-fiction dans les années 1960 est désormais quelque chose que vous pouvez créer avec les technologies web que vous connaissez déjà.
 
-Dans cette leçon, nous allons créer un assistant de chat IA en utilisant HTML, CSS, JavaScript et une certaine intégration back-end. Vous découvrirez comment les mêmes compétences que vous apprenez peuvent se connecter à des services IA puissants capables de comprendre le contexte et de générer des réponses significatives.
+Dans cette leçon, nous allons créer un assistant de chat IA à l’aide de HTML, CSS, JavaScript et d’une intégration avec un backend. Vous découvrirez comment les mêmes compétences que vous avez acquises peuvent se connecter à de puissants services d’IA capables de comprendre le contexte et de générer des réponses pertinentes.
 
-Pensez à l’IA comme à une vaste bibliothèque qui peut non seulement trouver des informations mais aussi les synthétiser en réponses cohérentes, adaptées à vos questions spécifiques. Au lieu de parcourir des milliers de pages, vous obtenez des réponses directes et contextuelles.
+Imaginez l’IA comme une immense bibliothèque à laquelle vous avez accès, qui peut non seulement trouver des informations, mais aussi les synthétiser en réponses cohérentes adaptées à vos questions précises. Au lieu de parcourir des milliers de pages, vous obtenez des réponses directes et contextuelles.
 
-L’intégration se fait via des technologies web familières qui collaborent. HTML crée l’interface de chat, CSS gère le design visuel, JavaScript gère les interactions utilisateur, et une API back-end connecte tout cela aux services IA. C’est similaire à la façon dont différentes sections d’un orchestre jouent ensemble pour créer une symphonie.
+L’intégration repose sur des technologies web familières qui fonctionnent ensemble. HTML crée l’interface de chat, CSS gère la conception visuelle, JavaScript prend en charge les interactions utilisateur et une API backend relie le tout aux services d’IA. C’est comme les différentes sections d’un orchestre qui travaillent ensemble pour créer une symphonie.
 
-Nous construisons essentiellement un pont entre la communication humaine naturelle et le traitement machine. Vous apprendrez à la fois l’implémentation technique de l’intégration des services IA et les modèles de conception qui rendent les interactions intuitives.
+Nous construisons essentiellement un pont entre la communication humaine naturelle et le traitement par machine. Vous apprendrez à la fois la mise en œuvre technique de l’intégration d’un service d’IA et les modèles de conception qui rendent les interactions intuitives.
 
-À la fin de cette leçon, l’intégration IA vous paraîtra moins mystérieuse et plus comme une autre API avec laquelle vous travaillez. Vous comprendrez les modèles fondamentaux qui alimentent des applications comme ChatGPT et Claude, en utilisant les mêmes principes de développement web que vous apprenez.
+À la fin de cette leçon, l’intégration de l’IA vous semblera moins mystérieuse et davantage comparable à une autre API avec laquelle vous pouvez travailler. Vous comprendrez les modèles fondamentaux qui alimentent des applications comme ChatGPT et Claude, en utilisant les mêmes principes de développement web que vous avez appris.
 
 ## ⚡ Ce que vous pouvez faire dans les 5 prochaines minutes
 
-**Parcours de démarrage rapide pour développeurs pressés**
+**Parcours de démarrage rapide pour les développeurs pressés**
 
 ```mermaid
 flowchart LR
-    A[⚡ 5 minutes] --> B[Obtenir un jeton GitHub]
-    B --> C[Tester le terrain de jeu AI]
-    C --> D[Copier le code Python]
-    D --> E[Voir les réponses AI]
+    A[⚡ 5 minutes] --> B[Pick a model provider]
+    B --> C[Set LLM settings]
+    C --> D[Save Python code]
+    D --> E[See AI responses]
 ```
-- **Minute 1** : Visitez [GitHub Models Playground](https://github.com/marketplace/models/azure-openai/gpt-4o-mini/playground) et créez un jeton d’accès personnel
-- **Minute 2** : Testez les interactions IA directement dans l’interface du playground
-- **Minute 3** : Cliquez sur l’onglet « Code » et copiez l’extrait Python
-- **Minute 4** : Exécutez le code localement avec votre jeton : `GITHUB_TOKEN=your_token python test.py`
-- **Minute 5** : Regardez votre première réponse IA générée depuis votre propre code
 
-**Code de test rapide** :  
+- **Minute 1** : Choisissez un fournisseur de modèles : déployez un modèle dans [Microsoft Foundry](https://ai.azure.com/) ou installez [Ollama](https://ollama.com/) (voir [Choisir un fournisseur de modèles d’IA](#choosing-an-ai-model-provider))
+- **Minute 2** : Définissez les variables d’environnement `LLM_BASE_URL`, `LLM_API_KEY` et `LLM_MODEL` pour ce fournisseur (`export LLM_MODEL="gpt-5-mini"` sur macOS/Linux, `$env:LLM_MODEL="gpt-5-mini"` dans PowerShell)
+- **Minute 3** : Enregistrez le code ci-dessous sous le nom `test.py`
+- **Minute 4** : Exécutez-le : `python test.py`
+- **Minute 5** : Observez votre première réponse d’IA générée à partir de votre propre code
+
+**Code de test rapide** :
 ```python
 import os
 from openai import OpenAI
 
 client = OpenAI(
-    base_url="https://models.github.ai/inference",
-    api_key="your_token_here"
+    base_url=os.environ["LLM_BASE_URL"],
+    api_key=os.environ["LLM_API_KEY"]
 )
 
 response = client.chat.completions.create(
     messages=[{"role": "user", "content": "Hello AI!"}],
-    model="openai/gpt-4o-mini"
+    model=os.environ["LLM_MODEL"]
 )
 
 print(response.choices[0].message.content)
 ```
-  
-**Pourquoi c’est important** : En 5 minutes, vous vivrez la magie de l’interaction IA programmée. Cela représente la brique fondamentale qui alimente chaque application IA que vous utilisez.
 
-Voici à quoi ressemblera votre projet final : 
+**Pourquoi c’est important** : En 5 minutes, vous découvrirez la magie de l’interaction programmatique avec l’IA. C’est la brique fondamentale qui alimente toutes les applications d’IA que vous utilisez.
 
-![Interface de l'application de chat montrant une conversation entre l'utilisateur et l'assistant IA](../../../translated_images/fr/screenshot.0a1ee0d123df681b.webp)
+Voici à quoi ressemblera votre projet une fois terminé :
 
-## 🗺️ Votre parcours d’apprentissage au travers du développement d’applications IA
+![Interface d’une application de chat montrant une conversation entre un utilisateur et un assistant IA](../../../translated_images/fr/screenshot.0a1ee0d123df681b.webp)
+
+## 🗺️ Votre parcours d’apprentissage dans le développement d’applications d’IA
 
 ```mermaid
 journey
-    title De Développement Web à Intégration IA
-    section Comprendre les Fondations de l'IA
-      Découvrir les concepts de l'IA générative: 4: You
-      Explorer la plateforme GitHub Models: 6: You
-      Maîtriser les paramètres et prompts de l'IA: 8: You
-    section Intégration Backend
-      Construire un serveur API Python: 5: You
-      Implémenter des appels de fonctions IA: 7: You
-      Gérer les opérations asynchrones: 8: You
-    section Développement Frontend
-      Créer une interface de chat moderne: 6: You
-      Maîtriser les interactions en temps réel: 8: You
-      Construire une expérience utilisateur réactive: 9: You
-    section Application Professionnelle
-      Déployer un système IA complet: 7: You
-      Optimiser les modèles de performance: 8: You
-      Créer une application prête pour la production: 9: You
-```  
-**Votre destination de parcours** : À la fin de cette leçon, vous aurez construit une application complète propulsée par IA en utilisant les mêmes technologies et modèles qui pilotent des assistants IA modernes comme ChatGPT, Claude et Google Bard.
+    title From Web Development to AI Integration
+    section Understanding AI Foundations
+      Discover generative AI concepts: 4: You
+      Connect to an AI model provider: 6: You
+      Master AI parameters and prompts: 8: You
+    section Backend Integration
+      Build Python API server: 5: You
+      Implement AI function calls: 7: You
+      Handle async operations: 8: You
+    section Frontend Development
+      Create modern chat interface: 6: You
+      Master real-time interactions: 8: You
+      Build responsive user experience: 9: You
+    section Professional Application
+      Deploy complete AI system: 7: You
+      Optimize performance patterns: 8: You
+      Create production-ready app: 9: You
+```
+
+**Votre objectif** : À la fin de cette leçon, vous aurez créé une application complète basée sur l’IA, à l’aide des mêmes technologies et modèles qui alimentent les assistants d’IA modernes comme ChatGPT, Claude et Google Bard.
 
 ## Comprendre l’IA : du mystère à la maîtrise
 
-Avant de plonger dans le code, comprenons ce avec quoi nous travaillons. Si vous avez déjà utilisé des API, vous connaissez le schéma de base : envoyer une requête, recevoir une réponse.
+Avant de nous plonger dans le code, voyons ce que nous allons utiliser. Si vous avez déjà utilisé des API, vous connaissez le principe de base : envoyer une requête, recevoir une réponse.
 
-Les API IA suivent une structure similaire, mais au lieu de récupérer des données préenregistrées depuis une base de données, elles génèrent des réponses nouvelles basées sur des modèles appris à partir d’énormes quantités de texte. Pensez-y comme la différence entre un système de catalogue de bibliothèque et un bibliothécaire savant qui peut synthétiser l’information provenant de multiples sources.
+Les API d’IA suivent une structure similaire, mais au lieu de récupérer des données préstockées dans une base de données, elles génèrent de nouvelles réponses à partir de modèles appris sur d’immenses quantités de texte. Imaginez la différence entre le catalogue d’une bibliothèque et un bibliothécaire érudit capable de synthétiser des informations provenant de plusieurs sources.
 
-### Qu’est-ce que « l’IA générative » exactement ?
+### Qu’est-ce que l’« IA générative » au juste ?
 
-Considérez comment la pierre de Rosette a permis aux chercheurs de comprendre les hiéroglyphes égyptiens en trouvant des correspondances entre des langues connues et inconnues. Les modèles IA fonctionnent de la même manière – ils identifient des modèles dans d’énormes volumes de texte pour comprendre le fonctionnement du langage, puis utilisent ces modèles pour générer des réponses adaptées à de nouvelles questions.
+Imaginez que la pierre de Rosette ait permis aux chercheurs de comprendre les hiéroglyphes égyptiens en repérant des correspondances entre des langues connues et inconnues. Les modèles d’IA fonctionnent de la même manière : ils repèrent des modèles dans d’immenses quantités de texte pour comprendre le fonctionnement du langage, puis s’en servent pour générer des réponses adaptées à de nouvelles questions.
 
-**Laissez-moi décomposer cela avec une comparaison simple :**
-- **Base de données traditionnelle** : Comme demander votre acte de naissance – vous obtenez toujours le même document exact
-- **Moteur de recherche** : Comme demander à un bibliothécaire de trouver des livres sur les chats – il vous montre ce qui est disponible
-- **IA générative** : Comme demander à un ami savant sur les chats – il vous raconte des choses intéressantes avec ses propres mots, adaptées à ce que vous voulez savoir
+**Voici une comparaison simple :**
+- **Base de données traditionnelle** : comme demander votre acte de naissance : vous obtenez exactement le même document à chaque fois
+- **Moteur de recherche** : comme demander à un bibliothécaire de trouver des livres sur les chats : il vous montre ce qui est disponible
+- **IA générative** : comme demander à un ami érudit de vous parler des chats : il vous raconte des choses intéressantes avec ses propres mots, en fonction de ce que vous voulez savoir
 
 ```mermaid
 graph LR
-    A[Votre Question] --> B[Modèle IA]
-    B --> C[Reconnaissance de Motifs]
-    C --> D[Génération de Contenu]
-    D --> E[Réponse Contextuelle]
+    A[Your Question] --> B[AI Model]
+    B --> C[Pattern Recognition]
+    C --> D[Content Generation]
+    D --> E[Contextual Response]
     
-    F[Données d'Entraînement<br/>Livres, Articles, Web] --> B
-```  
-### Comment les modèles IA apprennent (version simple)
+    F[Training Data<br/>Books, Articles, Web] --> B
+```
 
-Les modèles IA apprennent par exposition à des jeux de données énormes contenant des textes extraits de livres, articles, conversations. Au travers de ce processus, ils identifient des modèles sur :
-- La structure des pensées dans la communication écrite
-- Quels mots apparaissent souvent ensemble
-- Comment les conversations s’enchaînent typiquement
-- Les différences contextuelles entre la communication formelle et informelle
+### Comment les modèles d’IA apprennent (version simplifiée)
 
-**C’est similaire à la façon dont les archéologues déchiffrent les langues anciennes** : ils analysent des milliers d’exemples pour comprendre grammaire, vocabulaire et contexte culturel, devenant ensuite capables d’interpréter de nouveaux textes en utilisant ces modèles appris.
+Les modèles d’IA apprennent en étant exposés à d’immenses jeux de données comprenant des textes de livres, d’articles et de conversations. Au cours de ce processus, ils repèrent des modèles dans :
+- La façon dont les idées sont structurées dans les communications écrites
+- Les mots qui apparaissent fréquemment ensemble
+- Le déroulement habituel des conversations
+- Les différences contextuelles entre les communications formelles et informelles
 
-### Pourquoi GitHub Models ?
+**C’est comparable au travail des archéologues qui déchiffrent des langues anciennes** : ils analysent des milliers d’exemples pour comprendre la grammaire, le vocabulaire et le contexte culturel, jusqu’à pouvoir interpréter de nouveaux textes grâce aux modèles ainsi appris.
 
-Nous utilisons GitHub Models pour une raison pratique – cela nous donne accès à une IA de niveau entreprise sans avoir à mettre en place notre propre infrastructure IA (ce que croyez-moi, vous ne voulez pas faire maintenant !). Pensez-y comme utiliser une API météo au lieu d’essayer de prédire le temps vous-même en installant des stations météo partout.
+### Choisir un fournisseur de modèles d’IA
 
-C’est en gros de « l’IA en tant que service », et le meilleur dans tout ça ? C’est gratuit pour commencer, vous pouvez donc expérimenter sans craindre de vous retrouver avec une grosse facture.
+Nous utilisons un modèle d’IA prêt à l’emploi pour une raison très pratique : il nous donne accès à une IA puissante sans avoir à mettre en place notre propre infrastructure d’IA (et croyez-moi, ce n’est pas ce que vous voulez faire tout de suite !). Imaginez utiliser une API météo au lieu d’essayer de prévoir vous-même le temps en installant des stations météorologiques partout.
+
+C’est essentiellement de l’« IA en tant que service ». Notre code utilise la bibliothèque Python OpenAI, compatible avec tout fournisseur qui propose une API compatible avec OpenAI. Vous pouvez donc changer de fournisseur en modifiant trois paramètres au lieu de votre code.
+
+> ℹ️ Cette leçon utilisait auparavant GitHub Models. [GitHub a mis fin à GitHub Models le 30 juillet 2026](https://blog.github.com/changelog/2026-07-01-github-models-is-being-fully-retired-on-july-30-2026/) et recommande plutôt Microsoft Foundry.
 
 ```mermaid
 graph LR
-    A[Interface de chat frontend] --> B[Votre API backend]
-    B --> C[API des modèles GitHub]
-    C --> D[Traitement du modèle IA]
+    A[Frontend Chat UI] --> B[Your Backend API]
+    B --> C[AI Provider API]
+    C --> D[AI Model Processing]
     D --> C
     C --> B
     B --> A
-```  
-Nous utiliserons GitHub Models pour notre intégration back-end, qui fournit un accès à des capacités IA professionnelles via une interface conviviale pour développeurs. Le [GitHub Models Playground](https://github.com/marketplace/models/azure-openai/gpt-4o-mini/playground) sert d’environnement de test où vous pouvez expérimenter différents modèles IA et comprendre leurs capacités avant de les implémenter dans le code.
+```
 
-## 🧠 Écosystème de développement d’applications IA
+Si vous souhaitez vous exercer à envoyer des messages sans compte ni téléchargement de modèle, utilisez l’[exercice d’écho local](../10-ai-framework-project/solution/README.md#practice-without-a-model). Il répète votre message au lieu de générer une réponse. Pour obtenir des réponses générées, choisissez l’un de ces fournisseurs :
+
+| | Microsoft Foundry | Ollama |
+|---|---|---|
+| **Où le modèle s’exécute** | Dans le cloud | Sur votre propre ordinateur |
+| **Ce dont vous avez besoin** | Un abonnement Azure (l’utilisation du modèle peut être facturée ; vérifiez donc les tarifs et les quotas) | Un ordinateur disposant d’assez d’espace disque et de mémoire pour exécuter un modèle |
+| **Idéal pour** | Des réponses rapides et les modèles les plus récents | Des expérimentations gratuites hors ligne |
+
+#### Option 1 : Microsoft Foundry
+
+1. Accédez à [Microsoft Foundry](https://ai.azure.com/) et créez un projet (ou ouvrez-en un).
+2. Ouvrez le [catalogue de modèles](https://ai.azure.com/catalog/models) et déployez un modèle de chat, par exemple `gpt-5-mini`.
+3. Sur la page **Overview** du projet, copiez le **point de terminaison** et la **clé API**.
+4. Utilisez ces paramètres (vous les placerez dans un fichier `.env` [plus loin dans cette leçon](#setting-up-your-environment-file)). Utilisez le nom de votre ressource dans l’URL et le nom de votre déploiement comme modèle :
+
+   ```bash
+   LLM_BASE_URL=https://<your-resource-name>.services.ai.azure.com/openai/v1/
+   LLM_API_KEY=<your-foundry-api-key>
+   LLM_MODEL=gpt-5-mini
+   ```
+
+#### Option 2 : Ollama (gratuit, fonctionne localement)
+
+1. Installez [Ollama](https://ollama.com/).
+2. Téléchargez un modèle : `ollama pull gemma4:e4b`
+3. Utilisez ces paramètres. Ollama ignore la clé, mais la bibliothèque OpenAI en a tout de même besoin :
+
+   ```bash
+   LLM_BASE_URL=http://localhost:11434/v1/
+   LLM_API_KEY=ollama
+   LLM_MODEL=gemma4:e4b
+   ```
+
+## 🧠 Écosystème du développement d’applications d’IA
 
 ```mermaid
 mindmap
-  root((Développement IA))
+  root((AI Development))
     Understanding AI
       Generative Models
-        Reconnaissance de motifs
-        Génération de contenu
-        Compréhension du contexte
-        Synthèse de réponse
+        Pattern Recognition
+        Content Generation
+        Context Understanding
+        Response Synthesis
       AI Parameters
-        Contrôle de la température
-        Limites de jetons
-        Filtrage Top-p
-        Messages système
+        Temperature Control
+        Token Limits
+        Top-p Filtering
+        System Prompts
     Backend Architecture
       API Integration
-        Modèles GitHub
-        Authentification
-        Gestion des requêtes
-        Gestion des erreurs
+        Model Providers
+        Authentication
+        Request Handling
+        Error Management
       Python Infrastructure
-        Framework FastAPI
-        Opérations asynchrones
-        Sécurité de l’environnement
-        Configuration CORS
+        FastAPI Framework
+        Async Operations
+        Environment Security
+        CORS Configuration
     Frontend Experience
       Chat Interface
-        Mises à jour en temps réel
-        Historique des messages
-        Retours des utilisateurs
-        États de chargement
+        Real-time Updates
+        Message History
+        User Feedback
+        Loading States
       Modern Web Tech
-        Classes ES6
+        ES6 Classes
         Async/Await
-        Manipulation du DOM
-        Gestion des événements
+        DOM Manipulation
+        Event Handling
     Professional Patterns
       Security Best Practices
-        Gestion des jetons
-        Validation des entrées
-        Prévention XSS
-        Frontières d’erreur
+        Token Management
+        Input Validation
+        XSS Prevention
+        Error Boundaries
       Production Readiness
-        Optimisation des performances
-        Design adaptatif
-        Accessibilité
-        Stratégies de test
-```  
-**Principe clé** : Le développement d’applications IA combine des compétences traditionnelles de développement web avec l’intégration de services IA, créant des applications intelligentes qui paraissent naturelles et réactives pour les utilisateurs.
+        Performance Optimization
+        Responsive Design
+        Accessibility
+        Testing Strategies
+```
 
-![Interface du GitHub Models AI Playground avec sélection de modèle et zone de test](../../../translated_images/fr/playground.d2b927122224ff8f.webp)
+**Principe fondamental** : Le développement d’applications d’IA combine les compétences traditionnelles en développement web et l’intégration de services d’IA afin de créer des applications intelligentes qui semblent naturelles et réactives aux utilisateurs.
 
-**Voici ce qui rend le playground si utile :**
-- **Essayez** différents modèles IA comme GPT-4o-mini, Claude et d’autres (tous gratuits !)
+**Essayez votre modèle avant d’écrire du code.** Quel que soit le fournisseur choisi, il est utile de faire quelques essais au préalable :
 - **Testez** vos idées et vos prompts avant d’écrire du code
-- **Obtenez** des extraits de code prêts à l’emploi dans votre langage de programmation préféré
-- **Ajustez** des paramètres comme le niveau de créativité ou la longueur de la réponse pour voir comment cela impacte le résultat
+- **Comparez** les réponses de différents modèles à une même question
+- **Ajustez** des paramètres comme le niveau de créativité et la longueur des réponses pour voir leur effet sur le résultat
 
-Une fois que vous avez joué un peu, cliquez simplement sur l’onglet « Code » et choisissez votre langage pour obtenir le code d’implémentation dont vous avez besoin.
+Dans Microsoft Foundry, ouvrez votre déploiement dans le terrain de jeu du portail. Avec Ollama, exécutez `ollama run gemma4:e4b` pour discuter avec le modèle dans votre terminal.
 
-![Choix dans le playground montrant options de génération de code pour différents langages](../../../translated_images/fr/playground-choice.1d23ba7d407f4758.webp)
+## Configuration de l’intégration du backend Python
 
-## Mise en place de l’intégration back-end Python
-
-Passons maintenant à l’implémentation de l’intégration IA en utilisant Python. Python est excellent pour les applications IA grâce à sa syntaxe simple et ses bibliothèques puissantes. Nous commencerons avec le code du playground GitHub Models puis le refactoriserons en une fonction réutilisable, prête pour la production.
+Passons maintenant à la mise en œuvre de l’intégration de l’IA avec Python. Python est excellent pour les applications d’IA grâce à sa syntaxe simple et à ses bibliothèques puissantes. Nous allons commencer par un court script qui appelle votre modèle, puis le refactoriser en une fonction réutilisable et prête pour la production.
 
 ### Comprendre l’implémentation de base
 
-Lorsque vous récupérez le code Python du playground, vous obtenez quelque chose qui ressemble à ceci. Ne vous inquiétez pas si cela vous semble beaucoup au début – parcourons-le pas à pas :
+Voici le script de départ. Ne vous inquiétez pas s’il vous semble un peu complexe au premier abord : parcourons-le étape par étape :
 
 ```python
 """Run this model in Python
@@ -208,11 +241,10 @@ Lorsque vous récupérez le code Python du playground, vous obtenez quelque chos
 import os
 from openai import OpenAI
 
-# Pour vous authentifier avec le modèle, vous devrez générer un jeton d'accès personnel (PAT) dans vos paramètres GitHub.
-# Créez votre jeton PAT en suivant les instructions ici : https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/managing-your-personal-access-tokens
+# Read the provider settings you chose in "Choosing an AI model provider"
 client = OpenAI(
-    base_url="https://models.github.ai/inference",
-    api_key=os.environ["GITHUB_TOKEN"],
+    base_url=os.environ["LLM_BASE_URL"],
+    api_key=os.environ["LLM_API_KEY"],
 )
 
 response = client.chat.completions.create(
@@ -226,26 +258,23 @@ response = client.chat.completions.create(
             "content": "What is the capital of France?",
         }
     ],
-    model="openai/gpt-4o-mini",
-    temperature=1,
-    max_tokens=4096,
-    top_p=1
+    model=os.environ["LLM_MODEL"],
 )
 
 print(response.choices[0].message.content)
 ```
-  
-**Voici ce qui se passe dans ce code :**
-- **Nous importons** les outils nécessaires : `os` pour lire les variables d’environnement et `OpenAI` pour communiquer avec l’IA
-- **Nous configurons** le client OpenAI pour qu’il pointe vers les serveurs IA de GitHub au lieu d’OpenAI directement
-- **Nous authentifions** avec un jeton GitHub spécial (plus d’infos là-dessus dans une minute !)
-- **Nous structurons** notre conversation avec différents « rôles » – pensez-y comme poser la scène pour une pièce de théâtre
-- **Nous envoyons** notre requête à l’IA avec quelques paramètres de réglage fin
-- **Nous extrayons** le texte de réponse réel à partir de toutes les données retournées
 
-### Comprendre les rôles des messages : le cadre de conversation IA
+**Voici ce que fait ce code :**
+- **Nous importons** les outils dont nous avons besoin : `os` pour lire les variables d’environnement et `OpenAI` pour communiquer avec l’IA
+- **Nous configurons** le client OpenAI pour qu’il se connecte au fournisseur de votre choix (`LLM_BASE_URL`) plutôt qu’à OpenAI directement
+- **Nous nous authentifions** à l’aide de la clé API de votre fournisseur (nous verrons dans un instant comment la protéger !)
+- **Nous structurons** notre conversation avec différents « rôles » ; imaginez que nous préparons le décor d’une pièce de théâtre
+- **Nous envoyons** notre requête au modèle indiqué dans `LLM_MODEL`
+- **Nous extrayons** le texte de la réponse proprement dit de toutes les données reçues
 
-Les conversations IA utilisent une structure spécifique avec différents « rôles » qui servent des buts distincts :
+### Comprendre les rôles des messages : le cadre de conversation de l’IA
+
+Les conversations avec l’IA utilisent une structure précise, avec différents « rôles » qui remplissent des fonctions distinctes :
 
 ```python
 messages=[
@@ -259,148 +288,142 @@ messages=[
     }
 ]
 ```
-  
-**Pensez-y comme diriger une pièce de théâtre :**
-- **Rôle système** : Comme les didascalies pour un acteur – indique à l’IA comment se comporter, quelle personnalité adopter et comment répondre
-- **Rôle utilisateur** : La question ou le message réel de la personne utilisant votre application
-- **Rôle assistant** : La réponse de l’IA (vous ne l’envoyez pas, mais elle apparaît dans l’historique de la conversation)
 
-**Analogie dans la vie réelle** : Imaginez que vous présentez un ami à quelqu’un lors d’une fête :
-- **Message système** : « Voici mon amie Sarah, elle est médecin et explique très bien les concepts médicaux simplement »
-- **Message utilisateur** : « Peux-tu expliquer comment fonctionnent les vaccins ? »
-- **Réponse assistant** : Sarah répond en tant que médecin aimable, pas en tant qu’avocat ou chef cuisinier
+**Imaginez que vous mettez en scène une pièce de théâtre :**
+- **Rôle système** : comme les indications scéniques d’un acteur ; il indique à l’IA comment se comporter, quelle personnalité adopter et comment répondre
+- **Rôle utilisateur** : la question ou le message de la personne qui utilise votre application
+- **Rôle assistant** : la réponse de l’IA (vous ne l’envoyez pas, mais elle apparaît dans l’historique de la conversation)
 
-### Comprendre les paramètres IA : ajuster le comportement des réponses
+**Analogie concrète** : imaginez que vous présentez un ami à quelqu’un lors d’une fête :
+- **Message système** : « Voici mon amie Sarah, médecin, qui sait très bien expliquer des concepts médicaux simplement »
+- **Message utilisateur** : « Peux-tu m’expliquer le fonctionnement des vaccins ? »
+- **Réponse de l’assistant** : Sarah répond en médecin sympathique, et non en avocate ou en cheffe cuisinière
 
-Les paramètres numériques dans les appels API IA contrôlent la manière dont le modèle génère les réponses. Ces réglages vous permettent d’ajuster le comportement de l’IA selon différents cas d’usage :
+### Comprendre les paramètres de l’IA : ajuster le comportement des réponses
 
-#### Température (0,0 à 2,0) : le cadran de créativité
+Les paramètres numériques des appels aux API d’IA contrôlent la façon dont le modèle génère ses réponses. Ces réglages vous permettent d’adapter le comportement de l’IA à différents cas d’usage :
 
-**Ce que ça fait** : Contrôle le niveau de créativité ou de prévisibilité des réponses de l’IA.
+> ⚠️ **Tous les modèles n’acceptent pas ces paramètres.** Les modèles de raisonnement tels que `gpt-5-mini` rejettent `temperature`, `top_p` et `max_tokens`. Pour les essayer, utilisez un modèle qui les prend en charge, comme un modèle Ollama ou `Llama-3.3-70B-Instruct` du catalogue de modèles Foundry. C’est pourquoi la fonction `call_llm` finale n’envoie que les paramètres que vous lui transmettez.
 
-**Pensez-y comme au niveau d’improvisation d’un musicien de jazz :**
-- **Température = 0,1** : Rejoue la même mélodie à chaque fois (très prévisible)
-- **Température = 0,7** : Ajoute des variations subtiles tout en restant reconnaissable (créativité équilibrée)
-- **Température = 1,5** : Jazz expérimental complet avec des tournures inattendues (très imprévisible)
+#### Température (de 0,0 à 2,0) : le réglage de créativité
+
+**Ce que cela fait** : contrôle le degré de créativité ou de prévisibilité des réponses de l’IA.
+
+**Imaginez le niveau d’improvisation d’un musicien de jazz :**
+- **Température = 0.1** : jouer exactement la même mélodie à chaque fois (très prévisible)
+- **Température = 0.7** : ajouter quelques variations de bon goût tout en restant reconnaissable (créativité équilibrée)
+- **Température = 1.5** : improviser un jazz expérimental aux tournures inattendues (très imprévisible)
 
 ```python
-# Réponses très prévisibles (bon pour les questions factuelles)
+# Very predictable responses (good for factual questions)
 response = client.chat.completions.create(
     messages=[{"role": "user", "content": "What is 2+2?"}],
-    temperature=0.1  # Dirait presque toujours "4"
+    temperature=0.1  # Will almost always say "4"
 )
 
-# Réponses créatives (bon pour le brainstorming)
+# Creative responses (good for brainstorming)
 response = client.chat.completions.create(
     messages=[{"role": "user", "content": "Write a creative story opening"}],
-    temperature=1.2  # Générera des histoires uniques et inattendues
+    temperature=1.2  # Will generate unique, unexpected stories
 )
 ```
-  
-#### Max Tokens (1 à 4096+) : le contrôleur de longueur de réponse
 
-**Ce que ça fait** : Définit une limite à la longueur de la réponse de l’IA.
+#### Nombre maximal de jetons (de 1 à 4096+) : contrôle de la longueur de la réponse
 
-**Pensez aux tokens comme approximativement équivalents à des mots** (environ 1 token = 0,75 mots en anglais) :
-- **max_tokens=50** : Court et concis (comme un SMS)
-- **max_tokens=500** : Un paragraphe ou deux agréables
-- **max_tokens=2000** : Une explication détaillée avec des exemples
+**Ce que cela fait** : définit une limite à la longueur de la réponse de l’IA.
+
+**Considérez les jetons comme à peu près équivalents à des mots** (environ 1 jeton = 0,75 mot en anglais) :
+- **max_tokens=50** : court et concis (comme un SMS)
+- **max_tokens=500** : un ou deux paragraphes bien développés
+- **max_tokens=2000** : une explication détaillée accompagnée d’exemples
 
 ```python
-# Réponses courtes et concises
+# Short, concise answers
 response = client.chat.completions.create(
     messages=[{"role": "user", "content": "Explain JavaScript"}],
-    max_tokens=100  # Oblige à une explication brève
+    max_tokens=100  # Forces a brief explanation
 )
 
-# Réponses détaillées et complètes
+# Detailed, comprehensive answers  
 response = client.chat.completions.create(
     messages=[{"role": "user", "content": "Explain JavaScript"}],
-    max_tokens=1500  # Permet des explications détaillées avec des exemples
+    max_tokens=1500  # Allows for detailed explanations with examples
 )
 ```
-  
-#### Top_p (0,0 à 1,0) : le paramètre de focus
 
-**Ce que ça fait** : Contrôle à quel point l’IA reste focalisée sur les réponses les plus probables.
+#### Top_p (de 0,0 à 1,0) : le paramètre de focalisation
 
-**Imaginez que l’IA possède un énorme vocabulaire, classé par probabilité de chaque mot :**
-- **top_p=0,1** : Ne considère que les 10% de mots les plus probables (très concentré)
-- **top_p=0,9** : Considère 90% des mots possibles (plus créatif)
-- **top_p=1,0** : Considère tout (variété maximale)
+**Ce que cela fait** : contrôle la capacité de l’IA à se concentrer sur les réponses les plus probables.
 
-**Par exemple** : Si vous demandez « Le ciel est généralement... »
-- **top_p bas** : Dit presque toujours « bleu »
-- **top_p élevé** : Peut dire « bleu », « nuageux », « vaste », « changeant », « magnifique », etc.
+**Imaginez que l’IA dispose d’un vocabulaire immense, classé selon la probabilité de chaque mot :**
+- **top_p=0.1** : ne considère que les 10 % de mots les plus probables (très ciblé)
+- **top_p=0.9** : considère 90 % des mots possibles (plus créatif)
+- **top_p=1.0** : considère tout (variété maximale)
 
-### Mise en pratique : combinaisons de paramètres pour différents cas d’usage
+**Par exemple** : si vous demandez « Le ciel est généralement… »
+- **Faible top_p** : répond presque certainement « bleu »
+- **Élevé top_p** : pourrait répondre « bleu », « nuageux », « immense », « changeant », « magnifique », etc.
+
+### Tout assembler : combinaisons de paramètres adaptées à différents cas d’usage
 
 ```python
-# Pour des réponses factuelles et cohérentes (comme un bot de documentation)
+# For factual, consistent answers (like a documentation bot)
 factual_params = {
     "temperature": 0.2,
     "max_tokens": 300,
     "top_p": 0.3
 }
 
-# Pour l'assistance en écriture créative
+# For creative writing assistance
 creative_params = {
     "temperature": 1.1,
     "max_tokens": 1000,
     "top_p": 0.9
 }
 
-# Pour des réponses conversationnelles et utiles (équilibrées)
+# For conversational, helpful responses (balanced)
 conversational_params = {
     "temperature": 0.7,
     "max_tokens": 500,
     "top_p": 0.8
 }
 ```
-  
+
 ```mermaid
 quadrantChart
-    title Matrice d'Optimisation des Paramètres de l'IA
-    x-axis Faible Créativité --> Forte Créativité
-    y-axis Réponse Courte --> Réponse Longue
+    title AI Parameter Optimization Matrix
+    x-axis Low Creativity --> High Creativity
+    y-axis Short Response --> Long Response
     
-    quadrant-1 Contenu Créatif
-    quadrant-2 Analyse Approfondie
-    quadrant-3 Faits Rapides
-    quadrant-4 IA Conversationnelle
+    quadrant-1 Creative Content
+    quadrant-2 Detailed Analysis
+    quadrant-3 Quick Facts
+    quadrant-4 Conversational AI
     
     Documentation Bot: [0.2, 0.3]
     Customer Service: [0.4, 0.4]
     General Assistant: [0.7, 0.5]
     Creative Writer: [0.9, 0.9]
     Brainstorming Tool: [0.8, 0.8]
-```  
-**Pourquoi ces paramètres comptent** : Différentes applications ont besoin de types de réponses différents. Un bot service client doit être cohérent et factuel (température basse), alors qu’un assistant d’écriture créative doit être imaginatif et varié (température haute). Comprendre ces paramètres vous donne le contrôle sur la personnalité et le style de réponse de votre IA.  
 ```
 
-**Here's what's happening in this code:**
-- **We import** the tools we need: `os` for reading environment variables and `OpenAI` for talking to the AI
-- **We set up** the OpenAI client to point to GitHub's AI servers instead of OpenAI directly
-- **We authenticate** using a special GitHub token (more on that in a minute!)
-- **We structure** our conversation with different "roles" – think of it like setting the scene for a play
-- **We send** our request to the AI with some fine-tuning parameters
-- **We extract** the actual response text from all the data that comes back
+**Comprendre l’importance de ces paramètres** : les différentes applications nécessitent différents types de réponses. Un robot de service client doit être cohérent et factuel (température basse), tandis qu’un assistant d’écriture créative doit faire preuve d’imagination et de variété (température élevée). La compréhension de ces paramètres vous permet de contrôler la personnalité de votre IA et son style de réponse.
 
-> 🔐 **Security Note**: Never hardcode API keys in your source code! Always use environment variables to store sensitive credentials like your `GITHUB_TOKEN`.
+> 🔐 **Note de sécurité** : ne codez jamais vos clés API en dur dans votre code source ! Utilisez toujours des variables d’environnement pour stocker des identifiants sensibles comme votre `LLM_API_KEY`.
 
-### Creating a Reusable AI Function
+### Créer une fonction d’IA réutilisable
 
-Let's refactor this code into a clean, reusable function that we can easily integrate into our web application:
+Enregistrez l'exemple suivant sous le nom `llm.py`, dans le même dossier que le fichier `api.py` que vous allez créer ensuite. Le point de terminaison web importera `call_llm` depuis ce module.
 
 ```python
 import asyncio
+import logging
+import os
+from dotenv import load_dotenv
 from openai import AsyncOpenAI
 
-# Use AsyncOpenAI for better performance
-client = AsyncOpenAI(
-    base_url="https://models.github.ai/inference",
-    api_key=os.environ["GITHUB_TOKEN"],
-)
+load_dotenv()
+logger = logging.getLogger(__name__)
 
 async def call_llm_async(prompt: str, system_message: str = "You are a helpful assistant."):
     """
@@ -414,23 +437,17 @@ async def call_llm_async(prompt: str, system_message: str = "You are a helpful a
         str: The AI's response to the prompt
     """
     try:
-        response = await client.chat.completions.create(
-            messages=[
-                {
-                    "role": "system",
-                    "content": system_message,
-                },
-                {
-                    "role": "user",
-                    "content": prompt,
-                }
-            ],
-            model="openai/gpt-4o-mini",
-            temperature=1,
-            max_tokens=4096,
-            top_p=1
-        )
-        return response.choices[0].message.content
+        async with AsyncOpenAI(
+            base_url=os.environ["LLM_BASE_URL"], api_key=os.environ["LLM_API_KEY"]
+        ) as client:
+            response = await client.chat.completions.create(
+                messages=[
+                    {"role": "system", "content": system_message},
+                    {"role": "user", "content": prompt},
+                ],
+                model=os.environ["LLM_MODEL"],
+            )
+            return response.choices[0].message.content
     except Exception as e:
         logger.error(f"AI API error: {str(e)}")
         return "I'm sorry, I'm having trouble processing your request right now."
@@ -440,49 +457,49 @@ def call_llm(prompt: str, system_message: str = "You are a helpful assistant."):
     """Synchronous wrapper for async AI calls."""
     return asyncio.run(call_llm_async(prompt, system_message))
 ```
-  
+
 **Comprendre cette fonction améliorée :**
-- **Accepte** deux paramètres : le prompt de l’utilisateur et un message système optionnel
-- **Fournit** un message système par défaut pour un comportement assistant général
-- **Utilise** des annotations de type Python appropriées pour une meilleure documentation du code
-- **Inclut** une docstring détaillée expliquant l’objectif et les paramètres de la fonction
-- **Retourne** uniquement le contenu de la réponse, facilitant son usage dans notre API web
-- **Maintient** les mêmes paramètres de modèle pour un comportement IA cohérent
+- **Accepte** deux paramètres : le prompt de l'utilisateur et un message système facultatif
+- **Fournit** un message système par défaut pour le comportement général de l'assistant
+- **Utilise** des annotations de type Python appropriées pour améliorer la documentation du code
+- **Inclut** une docstring détaillée expliquant l'objectif et les paramètres de la fonction
+- **Renvoie** uniquement le contenu de la réponse, ce qui facilite son utilisation dans notre API web
+- **Utilise** les mêmes paramètres du fournisseur (`LLM_BASE_URL`, `LLM_API_KEY` et `LLM_MODEL`) que le script de démarrage
 
-### La magie des prompts système : programmer la personnalité de l’IA
+### La magie des prompts système : programmer la personnalité de l'IA
 
-Si les paramètres contrôlent la manière dont l’IA pense, les prompts système contrôlent qui l’IA pense être. C’est honnêtement l’une des parties les plus fascinantes du travail avec l’IA – vous donnez essentiellement à l’IA une personnalité complète, un niveau d’expertise et un style de communication.
+Si les paramètres contrôlent la façon dont l'IA réfléchit, les prompts système contrôlent qui l'IA pense être. C'est honnêtement l'un des aspects les plus intéressants du travail avec l'IA : vous lui donnez essentiellement une personnalité complète, un niveau d'expertise et un style de communication.
 
-**Pensez aux prompts système comme au choix d’acteurs différents pour différents rôles** : Au lieu d’avoir un assistant générique, vous pouvez créer des experts spécialisés pour diverses situations. Besoin d’un professeur patient ? D’un partenaire de brainstorming créatif ? D’un conseiller d’affaires direct ? Changez simplement le prompt système !
+**Imaginez les prompts système comme le casting de différents acteurs pour différents rôles** : au lieu d'avoir un assistant générique, vous pouvez créer des experts spécialisés selon les situations. Besoin d'un professeur patient ? D'un partenaire créatif pour trouver des idées ? D'un conseiller d'affaires direct ? Il suffit de changer le prompt système !
 
 #### Pourquoi les prompts système sont si puissants
 
-Voici la partie fascinante : les modèles IA ont été entraînés sur d’innombrables conversations où les gens adoptent différents rôles et niveaux d’expertise. Lorsque vous donnez un rôle spécifique à l’IA, c’est comme activer un interrupteur qui déploie tous ces modèles appris.
+Voici ce qui est fascinant : les modèles d'IA ont été entraînés sur d'innombrables conversations où les gens adoptent différents rôles et niveaux d'expertise. Lorsque vous attribuez un rôle précis à l'IA, c'est comme si vous activiez un interrupteur qui déclenche tous ces schémas appris.
 
-**C’est comme le jeu d’acteur méthode pour l’IA** : dites à un acteur « vous êtes un vieux professeur sage » et regardez comment il ajuste instantanément posture, vocabulaire et manières. L’IA fait quelque chose de remarquablement similaire avec les modèles de langage.
+**C'est comme la méthode de l'Actors Studio pour l'IA** : dites à un acteur « tu es un vieux professeur sage » et observez comment il adapte automatiquement sa posture, son vocabulaire et ses manières. L'IA fait quelque chose de remarquablement similaire avec les schémas linguistiques.
 
-#### Concevoir des prompts système efficaces : l’art et la science
+#### Concevoir des prompts système efficaces : art et science
 
-**L’anatomie d’un excellent prompt système :**
-1. **Rôle/Identité** : Qui est l’IA ?
-2. **Expertise** : Que sait-elle ?
-3. **Style de communication** : Comment s’exprime-t-elle ?
-4. **Instructions spécifiques** : Sur quoi doit-elle se concentrer ?
+**L'anatomie d'un excellent prompt système :**
+1. **Rôle/Identité** : qui est l'IA ?
+2. **Expertise** : que sait-elle ?
+3. **Style de communication** : comment s'exprime-t-elle ?
+4. **Instructions précises** : sur quoi doit-elle se concentrer ?
 
 ```python
-# ❌ Invite système vague
+# ❌ Vague system prompt
 "You are helpful."
 
-# ✅ Invite système détaillée et efficace
+# ✅ Detailed, effective system prompt
 "You are Dr. Sarah Chen, a senior software engineer with 15 years of experience at major tech companies. You explain programming concepts using real-world analogies and always provide practical examples. You're patient with beginners and enthusiastic about helping them understand complex topics."
 ```
-  
+
 #### Exemples de prompts système avec contexte
 
-Voyons comment différents prompts système créent des personnalités IA complètement différentes :
+Voyons comment différents prompts système créent des personnalités d'IA complètement différentes :
 
 ```python
-# Exemple 1 : Le professeur patient
+# Example 1: The Patient Teacher
 teacher_prompt = """
 You are an experienced programming instructor who has taught thousands of students. 
 You break down complex concepts into simple steps, use analogies from everyday life, 
@@ -490,7 +507,7 @@ and always check if the student understands before moving on. You're encouraging
 and never make students feel bad for not knowing something.
 """
 
-# Exemple 2 : Le collaborateur créatif
+# Example 2: The Creative Collaborator  
 creative_prompt = """
 You are a creative writing partner who loves brainstorming wild ideas. You're 
 enthusiastic, imaginative, and always build on the user's ideas rather than 
@@ -498,7 +515,7 @@ replacing them. You ask thought-provoking questions to spark creativity and
 offer unexpected perspectives that make stories more interesting.
 """
 
-# Exemple 3 : Le conseiller commercial stratégique
+# Example 3: The Strategic Business Advisor
 business_prompt = """
 You are a strategic business consultant with an MBA and 20 years of experience 
 helping startups scale. You think in frameworks, provide structured advice, 
@@ -506,35 +523,35 @@ and always consider both short-term tactics and long-term strategy. You ask
 probing questions to understand the full business context before giving advice.
 """
 ```
-  
+
 #### Voir les prompts système en action
 
-Testons la même question avec différents prompts système pour voir les différences spectaculaires :
+Testons la même question avec différents prompts système pour observer les différences frappantes :
 
-**Question** : « Comment gérer l’authentification utilisateur dans mon application web ? »
+**Question** : « Comment gérer l'authentification des utilisateurs dans mon application web ? »
 
 ```python
-# Avec une invite de l'enseignant :
+# With teacher prompt:
 teacher_response = call_llm(
     "How do I handle user authentication in my web app?",
     teacher_prompt
 )
-# Réponse typique : « Excellente question ! Décomposons l'authentification en étapes simples.
-# Imaginez-le comme un videur de boîte de nuit vérifiant les pièces d'identité... »
+# Typical response: "Great question! Let's break authentication down into simple steps. 
+# Think of it like a nightclub bouncer checking IDs..."
 
-# Avec une invite commerciale :
+# With business prompt:
 business_response = call_llm(
     "How do I handle user authentication in my web app?", 
     business_prompt
 )
-# Réponse typique : « D'un point de vue stratégique, l'authentification est cruciale pour la confiance des utilisateurs et la conformité réglementaire.
-# Laissez-moi vous présenter un cadre tenant compte de la sécurité,
-# de l'expérience utilisateur et de la scalabilité... »
+# Typical response: "From a strategic perspective, authentication is crucial for user 
+# trust and regulatory compliance. Let me outline a framework considering security, 
+# user experience, and scalability..."
 ```
-  
-#### Techniques avancées de prompts système
 
-**1. Mise en contexte** : Fournissez un contexte à l’IA  
+#### Techniques avancées de prompt système
+
+**1. Définition du contexte** : donnez des informations générales à l'IA
 ```python
 system_prompt = """
 You are helping a junior developer who just started their first job at a startup. 
@@ -542,8 +559,8 @@ They know basic HTML/CSS/JavaScript but are new to backend development and datab
 Be encouraging and explain things step-by-step without being condescending.
 """
 ```
-  
-**2. Formatage de la sortie** : Dites à l’IA comment structurer les réponses  
+
+**2. Formatage de la sortie** : indiquez à l'IA comment structurer ses réponses
 ```python
 system_prompt = """
 You are a technical mentor. Always structure your responses as:
@@ -554,8 +571,8 @@ You are a technical mentor. Always structure your responses as:
 5. Next Steps for Learning
 """
 ```
-  
-**3. Définition des contraintes** : Définissez ce que l’IA ne doit PAS faire  
+
+**3. Définition des contraintes** : précisez ce que l'IA ne doit PAS faire
 ```python
 system_prompt = """
 You are a coding tutor focused on teaching best practices. Never write complete 
@@ -563,130 +580,133 @@ solutions for the user - instead, guide them with hints and questions so they
 learn by doing. Always explain the 'why' behind coding decisions.
 """
 ```
-  
-#### Pourquoi c’est important pour votre assistant de chat
 
-Comprendre les invites système vous donne un pouvoir incroyable pour créer des assistants IA spécialisés :  
-- **Bot de service client** : Utile, patient, conscient des politiques  
-- **Tuteur d’apprentissage** : Encourageant, étape par étape, vérifie la compréhension  
-- **Partenaire créatif** : Imaginatif, construit sur les idées, pose la question « et si ? »  
-- **Expert technique** : Précis, détaillé, conscient de la sécurité
+#### Pourquoi c'est important pour votre assistant conversationnel
 
-**L’idée clé** : Vous n’appelez pas simplement une API IA – vous créez une personnalité IA personnalisée qui sert votre cas d’usage spécifique. C’est ce qui rend les applications IA modernes adaptées et utiles plutôt que génériques.
+Comprendre les prompts système vous donne un pouvoir incroyable pour créer des assistants IA spécialisés :
+- **Bot de service client** : serviable, patient, attentif aux politiques
+- **Tuteur pédagogique** : encourageant, explique étape par étape, vérifie la compréhension
+- **Partenaire créatif** : imaginatif, développe les idées, demande « et si ? »
+- **Expert technique** : précis, détaillé, attentif à la sécurité
 
-### 🎯 Vérification pédagogique : Programmation de la personnalité IA
+**L'idée essentielle** : vous ne faites pas qu'appeler une API d'IA : vous créez une personnalité d'IA personnalisée qui répond à votre cas d'utilisation particulier. C'est ce qui donne aux applications modernes d'IA une apparence personnalisée et utile plutôt que générique.
 
-**Pause et réflexion** : Vous venez d’apprendre à programmer des personnalités IA par des invites système. C’est une compétence fondamentale dans le développement moderne d’applications IA.
+### 🎯 Point pédagogique : programmer la personnalité de l'IA
 
-**Auto-évaluation rapide** :  
-- Pouvez-vous expliquer en quoi les invites système diffèrent des messages utilisateur classiques ?  
-- Quelle est la différence entre les paramètres temperature et top_p ?  
-- Comment créeriez-vous une invite système pour un cas d’utilisation spécifique (comme un tuteur de code) ?
+**Prenez un moment pour réfléchir** : vous venez d'apprendre à programmer des personnalités d'IA au moyen de prompts système. C'est une compétence fondamentale dans le développement moderne d'applications d'IA.
 
-**Lien avec le monde réel** : Les techniques d’invite système que vous avez apprises sont utilisées dans toutes les grandes applications IA – de l’assistance au codage de GitHub Copilot à l’interface conversationnelle de ChatGPT. Vous maîtrisez les mêmes modèles utilisés par les équipes produits IA des grandes entreprises tech.
+**Autoévaluation rapide** :
+- Pouvez-vous expliquer en quoi les prompts système diffèrent des messages utilisateur ordinaires ?
+- Quelle est la différence entre les paramètres temperature et top_p ?
+- Comment créeriez-vous un prompt système pour un cas d'utilisation précis (comme un tuteur en programmation) ?
 
-**Question défi** : Comment pourriez-vous concevoir différentes personnalités IA pour différents types d’utilisateurs (débutant vs expert) ? Réfléchissez à comment un même modèle IA sous-jacent peut servir différents publics via l’ingénierie des invites.
+**Lien avec le monde réel** : les techniques de prompt système que vous avez apprises sont utilisées dans toutes les grandes applications d'IA, de l'assistance à la programmation de GitHub Copilot à l'interface conversationnelle de ChatGPT. Vous maîtrisez les mêmes schémas que les équipes de produits d'IA des grandes entreprises technologiques.
 
-## Construire l’API Web avec FastAPI : Votre hub de communication IA haute performance
+**Question défi** : comment pourriez-vous concevoir différentes personnalités d'IA pour différents types d'utilisateurs (débutant ou expert) ? Réfléchissez à la façon dont un même modèle d'IA sous-jacent pourrait répondre aux besoins de différents publics grâce à l'ingénierie des prompts.
 
-Construisons maintenant le backend qui connecte votre frontend aux services IA. Nous allons utiliser FastAPI, un framework Python moderne qui excelle dans la création d’API pour applications IA.
+## Créer l'API web avec FastAPI : votre plateforme de communication IA haute performance
 
-FastAPI offre plusieurs avantages pour ce type de projet : support natif de l’async pour gérer des requêtes concurrentes, génération automatique de documentation API, et excellente performance. Votre serveur FastAPI agit comme intermédiaire qui reçoit les requêtes du frontend, communique avec les services IA, et renvoie les réponses formatées.
+Construisons maintenant le backend qui relie votre frontend aux services d'IA. Nous utiliserons FastAPI, un framework Python moderne particulièrement adapté à la création d'API pour les applications d'IA.
 
-### Pourquoi FastAPI pour les applications IA ?
+FastAPI offre plusieurs avantages pour ce type de projet : la prise en charge asynchrone intégrée pour gérer les requêtes simultanées, la génération automatique de la documentation de l'API et d'excellentes performances. Votre serveur FastAPI sert d'intermédiaire : il reçoit les requêtes du frontend, communique avec les services d'IA et renvoie des réponses formatées.
 
-Vous vous demandez peut-être : « Ne puis-je pas appeler directement l’IA depuis mon JavaScript frontend ? » ou « Pourquoi FastAPI plutôt que Flask ou Django ? » Excellentes questions !
+### Pourquoi FastAPI pour les applications d'IA ?
 
-**Voici pourquoi FastAPI est parfait pour ce que nous construisons :**  
-- **Async par défaut** : Peut gérer plusieurs requêtes IA simultanément sans blocage  
-- **Docs automatiques** : Visitez `/docs` et obtenez gratuitement une documentation API interactive superbe  
-- **Validation intégrée** : Détecte les erreurs avant qu’elles ne causent des problèmes  
-- **Ultra rapide** : Un des frameworks Python les plus rapides  
-- **Python moderne** : Profite des dernières fonctionnalités avancées de Python
+Vous vous demandez peut-être : « Ne puis-je pas appeler directement l'IA depuis le JavaScript de mon frontend ? » ou « Pourquoi FastAPI plutôt que Flask ou Django ? » Excellentes questions !
 
-**Et pourquoi avons-nous besoin d’un backend :**
+**Voici pourquoi FastAPI est idéal pour ce que nous construisons :**
+- **Asynchrone par défaut** : peut gérer plusieurs requêtes à l'IA à la fois sans rester bloqué
+- **Documentation automatique** : consultez `/docs` et obtenez gratuitement une magnifique documentation d'API interactive
+- **Validation intégrée** : détecte les erreurs avant qu'elles ne causent des problèmes
+- **Ultra-rapide** : l'un des frameworks Python les plus rapides qui soient
+- **Python moderne** : utilise les fonctionnalités Python les plus récentes et les plus performantes
 
-**Sécurité** : Votre clé API IA est comme un mot de passe – si vous la placez dans le JavaScript frontend, toute personne qui voit le code source de votre site web pourrait la voler et utiliser vos crédits IA. Le backend garde les identifiants sensibles en sécurité.
+**Et voici pourquoi nous avons besoin d'un backend :**
 
-**Limitation de débit et contrôle** : Le backend vous permet de contrôler la fréquence des requêtes utilisateurs, d’implémenter l’authentification, et d’ajouter des logs pour suivre l’usage.
+**Sécurité** : votre clé d'API d'IA est comme un mot de passe : si vous la mettez dans le JavaScript du frontend, toute personne consultant le code source de votre site web pourrait la voler et utiliser vos crédits d'IA. Le backend protège les identifiants sensibles.
 
-**Traitement des données** : Vous pourriez vouloir sauvegarder les conversations, filtrer du contenu inapproprié, ou combiner plusieurs services IA. Le backend est l’endroit où cette logique vit.
+**Limitation du débit et contrôle** : le backend vous permet de contrôler la fréquence des requêtes des utilisateurs, de mettre en place l'authentification des utilisateurs et d'ajouter une journalisation pour suivre l'utilisation.
 
-**L’architecture ressemble à un modèle client-serveur :**  
-- **Frontend** : couche interface utilisateur pour l’interaction  
-- **Backend API** : couche de traitement et de routage des requêtes  
-- **Service IA** : calcul externe et génération de réponses  
-- **Variables d’environnement** : stockage sécurisé de la configuration et des identifiants
+**Traitement des données** : vous voudrez peut-être enregistrer les conversations, filtrer les contenus inappropriés ou combiner plusieurs services d'IA. C'est dans le backend que se trouve cette logique.
+
+**L'architecture ressemble à un modèle client-serveur :**
+- **Frontend** : couche d'interface utilisateur pour les interactions
+- **API backend** : couche de traitement et de routage des requêtes
+- **Service d'IA** : calcul externe et génération de réponses
+- **Variables d'environnement** : configuration sécurisée et stockage des identifiants
 
 ### Comprendre le flux requête-réponse
 
-Suivons ce qui se passe quand un utilisateur envoie un message :
+Suivons le déroulement lorsqu'un utilisateur envoie un message :
 
 ```mermaid
 sequenceDiagram
-    participant User as 👤 Utilisateur
+    participant User as 👤 User
     participant Frontend as 🌐 Frontend
-    participant API as 🔧 Serveur FastAPI
-    participant AI as 🤖 Service IA
+    participant API as 🔧 FastAPI Server
+    participant AI as 🤖 AI Service
     
-    User->>Frontend: Tape "Bonjour IA !"
-    Frontend->>API: POST /hello {"message": "Bonjour IA !"}
-    Note over API: Valide la requête<br/>Ajoute une invite système
-    API->>AI: Envoie la requête formatée
-    AI->>API: Retourne la réponse IA
-    Note over API: Traite la réponse<br/>Enregistre la conversation
-    API->>Frontend: {"response": "Bonjour ! Comment puis-je aider ?"}
-    Frontend->>User: Affiche le message IA
-```  
-**Comprendre chaque étape :**  
-1. **Interaction utilisateur** : la personne tape dans l’interface de chat  
-2. **Traitement frontend** : JavaScript capture l’entrée et la formate en JSON  
-3. **Validation API** : FastAPI valide automatiquement la requête avec les modèles Pydantic  
-4. **Intégration IA** : le backend ajoute le contexte (invite système) et appelle le service IA  
-5. **Gestion de la réponse** : l’API reçoit la réponse IA et peut la modifier si besoin  
-6. **Affichage frontend** : JavaScript affiche la réponse dans l’interface de chat
+    User->>Frontend: Types "Hello AI!"
+    Frontend->>API: POST /hello {"message": "Hello AI!"}
+    Note over API: Validates request<br/>Adds system prompt
+    API->>AI: Sends formatted request
+    AI->>API: Returns AI response
+    Note over API: Processes response<br/>Logs conversation
+    API->>Frontend: {"response": "Hello! How can I help?"}
+    Frontend->>User: Displays AI message
+```
 
-### Comprendre l’architecture API
+**Comprendre chaque étape :**
+1. **Interaction utilisateur** : la personne saisit du texte dans l'interface de chat
+2. **Traitement par le frontend** : JavaScript capture la saisie et la formate en JSON
+3. **Validation de l'API** : FastAPI valide automatiquement la requête à l'aide des modèles Pydantic
+4. **Intégration de l'IA** : le backend ajoute du contexte (prompt système) et appelle le service d'IA
+5. **Gestion de la réponse** : l'API reçoit la réponse de l'IA et peut la modifier si nécessaire
+6. **Affichage par le frontend** : JavaScript affiche la réponse dans l'interface de chat
+
+### Comprendre l'architecture de l'API
 
 ```mermaid
 sequenceDiagram
     participant Frontend
     participant FastAPI
     participant AI Function
-    participant GitHub Models
+    participant AI Provider
     
-    Frontend->>FastAPI: POST /hello {"message": "Bonjour IA !"}
+    Frontend->>FastAPI: POST /hello {"message": "Hello AI!"}
     FastAPI->>AI Function: call_llm(message, system_prompt)
-    AI Function->>GitHub Models: requête API
-    GitHub Models->>AI Function: réponse IA
-    AI Function->>FastAPI: texte de réponse
-    FastAPI->>Frontend: {"response": "Bonjour ! Comment puis-je vous aider ?"}
-```  
+    AI Function->>AI Provider: API request
+    AI Provider->>AI Function: AI response
+    AI Function->>FastAPI: response text
+    FastAPI->>Frontend: {"response": "Hello! How can I help?"}
+```
+
 ```mermaid
 flowchart TD
-    A[Saisie Utilisateur] --> B[Validation Frontend]
-    B --> C[Requête HTTP POST]
-    C --> D[Routeur FastAPI]
-    D --> E[Validation Pydantic]
-    E --> F[Appel Fonction IA]
-    F --> G[API Modèles GitHub]
-    G --> H[Traitement de la Réponse]
-    H --> I[Réponse JSON]
-    I --> J[Mise à jour Frontend]
+    A[User Input] --> B[Frontend Validation]
+    B --> C[HTTP POST Request]
+    C --> D[FastAPI Router]
+    D --> E[Pydantic Validation]
+    E --> F[AI Function Call]
+    F --> G[AI Provider API]
+    G --> H[Response Processing]
+    H --> I[JSON Response]
+    I --> J[Frontend Update]
     
-    subgraph "Couche de Sécurité"
-        K[Middleware CORS]
-        L[Variables d'Environnement]
-        M[Gestion des Erreurs]
+    subgraph "Security Layer"
+        K[CORS Middleware]
+        L[Environment Variables]
+        M[Error Handling]
     end
     
     D --> K
     F --> L
     H --> M
-```  
-### Création de l’application FastAPI
+```
 
-Construisons notre API pas à pas. Créez un fichier nommé `api.py` avec le code FastAPI suivant :
+### Créer l'application FastAPI
+
+Construisons notre API étape par étape. Créez un fichier nommé `api.py` contenant le code FastAPI suivant :
 
 ```python
 # api.py
@@ -696,27 +716,27 @@ from pydantic import BaseModel
 from llm import call_llm
 import logging
 
-# Configurer la journalisation
+# Configure logging
 logging.basicConfig(level=logging.INFO)
 logger = logging.getLogger(__name__)
 
-# Créer l'application FastAPI
+# Create FastAPI application
 app = FastAPI(
     title="AI Chat API",
     description="A high-performance API for AI-powered chat applications",
     version="1.0.0"
 )
 
-# Configurer le CORS
+# Configure CORS
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["*"],  # Configurer correctement pour la production
+    allow_origins=["*"],  # Configure appropriately for production
     allow_credentials=True,
     allow_methods=["*"],
     allow_headers=["*"],
 )
 
-# Modèles Pydantic pour la validation des requêtes/réponses
+# Pydantic models for request/response validation
 class ChatMessage(BaseModel):
     message: str
 
@@ -738,18 +758,16 @@ async def health_check():
     return {"status": "healthy", "service": "ai-chat-api"}
 
 @app.post("/hello", response_model=ChatResponse)
-async def chat_endpoint(chat_message: ChatMessage):
+def chat_endpoint(chat_message: ChatMessage):
     """Main chat endpoint that processes messages and returns AI responses."""
     try:
-        # Extraire et valider le message
+        # Extract and validate message
         message = chat_message.message.strip()
         if not message:
             raise HTTPException(status_code=400, detail="Message cannot be empty")
         
-        logger.info(f"Processing message: {message[:50]}...")
-        
-        # Appeler le service IA (note : call_llm devrait être asynchrone pour de meilleures performances)
-        ai_response = await call_llm_async(message, "You are a helpful and friendly assistant.")
+        logger.info("Processing chat message")
+        ai_response = call_llm(message, "You are a helpful and friendly assistant.")
         
         logger.info("AI response generated successfully")
         return ChatResponse(response=ai_response)
@@ -762,239 +780,231 @@ async def chat_endpoint(chat_message: ChatMessage):
 
 if __name__ == "__main__":
     import uvicorn
-    uvicorn.run(app, host="0.0.0.0", port=5000, reload=True)
+    # reload=True needs the app as an import string: "file_name:variable_name"
+    uvicorn.run("api:app", host="0.0.0.0", port=5000, reload=True)
 ```
-  
-**Comprendre l’implémentation FastAPI :**  
-- **Imports** FastAPI pour les fonctionnalités modernes du framework web et Pydantic pour validation des données  
-- **Crée** la documentation API automatique (disponible à `/docs` quand le serveur tourne)  
-- **Active** le middleware CORS pour permettre les requêtes frontend provenant d’origines différentes  
-- **Définit** les modèles Pydantic pour validation et documentation automatiques des requêtes/réponses  
-- **Utilise** des endpoints async pour de meilleures performances lors de requêtes concurrentes  
-- **Implémente** des codes HTTP adéquats et gestion d’erreurs avec HTTPException  
-- **Inclut** un logging structuré pour monitoring et débogage  
-- **Fournit** un endpoint de vérification de l’état de santé pour surveiller le service
 
-**Avantages clés de FastAPI par rapport aux frameworks traditionnels :**  
-- **Validation automatique** : les modèles Pydantic garantissent l’intégrité des données avant traitement  
-- **Docs interactives** : visitez `/docs` pour une documentation API autogénérée et testable  
-- **Sécurité de typage** : les annotations Python préviennent erreurs d’exécution et améliorent la qualité du code  
-- **Support async** : gérer plusieurs requêtes IA simultanément sans blocage  
-- **Performance** : traitement des requêtes nettement plus rapide pour des applications en temps réel
+**Comprendre l'implémentation FastAPI :**
+- **Importe** FastAPI pour les fonctionnalités du framework web moderne et Pydantic pour la validation des données
+- **Crée** automatiquement la documentation de l'API (accessible à l'adresse `/docs` lorsque le serveur est en marche)
+- **Active** le middleware CORS pour autoriser les requêtes du frontend provenant d'autres origines
+- **Définit** des modèles Pydantic pour la validation et la documentation automatiques des requêtes et réponses
+- **Utilise** un point de terminaison de chat `def` ordinaire, afin que FastAPI exécute le helper synchrone `call_llm` dans un thread de travail
+- **Met en œuvre** des codes d'état HTTP appropriés et la gestion des erreurs avec HTTPException
+- **Inclut** une journalisation structurée pour la surveillance et le débogage
+- **Fournit** un point de terminaison de contrôle d'état pour surveiller l'état du service
 
-### Comprendre CORS : Le gardien de sécurité du web
+**Principaux avantages de FastAPI par rapport aux frameworks traditionnels :**
+- **Validation automatique** : les modèles Pydantic garantissent l'intégrité des données avant leur traitement
+- **Documentation interactive** : consultez `/docs` pour accéder à une documentation d'API générée automatiquement et testable
+- **Sécurité des types** : les annotations de type Python préviennent les erreurs d'exécution et améliorent la qualité du code
+- **Prise en charge asynchrone** : gérez simultanément plusieurs requêtes à l'IA sans blocage
+- **Performances** : traitement des requêtes nettement plus rapide pour les applications en temps réel
 
-CORS (Cross-Origin Resource Sharing) est comme un agent de sécurité dans un immeuble qui vérifie si les visiteurs ont le droit d’entrer. Comprenons pourquoi c’est important et comment cela affecte votre application.
+### Comprendre CORS : le gardien de la sécurité du web
 
-#### Qu’est-ce que CORS et pourquoi existe-t-il ?
+CORS (Cross-Origin Resource Sharing, ou partage des ressources entre origines différentes) est comme un agent de sécurité à l'entrée d'un bâtiment, qui vérifie si les visiteurs sont autorisés à entrer. Voyons pourquoi c'est important et quel est son effet sur votre application.
 
-**Le problème** : Imaginez que n’importe quel site web puisse envoyer des requêtes au site de votre banque en votre nom, sans votre accord. Ce serait un cauchemar de sécurité ! Les navigateurs empêchent cela par défaut grâce à la « politique de même origine ».
+#### Qu'est-ce que CORS et pourquoi existe-t-il ?
 
-**Politique de même origine** : Les navigateurs autorisent uniquement les pages web à faire des requêtes vers le même domaine, port, et protocole d’où elles ont été chargées.
+**Le problème** : imaginez que n'importe quel site web puisse envoyer des requêtes au site de votre banque en votre nom sans votre autorisation. Ce serait un cauchemar en matière de sécurité ! Les navigateurs empêchent cela par défaut grâce à la « politique de même origine ».
 
-**Analogie réelle** : C’est comme la sécurité d’un immeuble d’appartements – seuls les résidents (même origine) peuvent entrer par défaut. Si vous voulez laisser un ami (origine différente) visiter, vous devez dire explicitement à la sécurité que c’est OK.
+**Politique de même origine** : un navigateur empêche normalement le JavaScript d'une origine de lire une réponse provenant d'une autre origine. Une origine est une combinaison de protocole, de nom d'hôte et de port. CORS permet à un serveur d'indiquer au navigateur quelles autres origines sont autorisées à lire ses réponses.
+
+**Analogie avec le monde réel** : c'est comme la sécurité d'un immeuble : par défaut, seuls les résidents (même origine) peuvent entrer. Pour autoriser un ami (origine différente) à venir, vous devez explicitement dire au gardien que c'est permis.
 
 #### CORS dans votre environnement de développement
 
-Pendant le développement, votre frontend et backend tournent sur des ports différents :  
-- Frontend : `http://localhost:3000` (ou file:// si vous ouvrez le HTML directement)  
+Pendant le développement, votre frontend et votre backend s'exécutent sur des ports différents :
+- Frontend : `http://localhost:3000` (ou file:// si vous ouvrez directement le fichier HTML)
 - Backend : `http://localhost:5000`
 
-Ce sont des « origines différentes » même s’ils sont sur le même ordinateur !
+Ils sont considérés comme des « origines différentes », même s'ils se trouvent sur le même ordinateur !
 
 ```python
 from fastapi.middleware.cors import CORSMiddleware
 
-app = FastAPI(__name__)
-CORS(app)   # Cela indique aux navigateurs : "Il est acceptable que d'autres origines fassent des requêtes à cette API"
+# Replace the middleware block in api.py; do not create a second app.
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=["http://localhost:3000"],
+    allow_methods=["POST"],
+    allow_headers=["Content-Type"],
+)
 ```
-  
-**Ce que la configuration CORS fait en pratique :**  
-- **Ajoute** des en-têtes HTTP spéciaux dans les réponses API qui disent aux navigateurs « cette requête cross-origin est autorisée »  
-- **Gère** les requêtes « preflight » (les navigateurs vérifient parfois les permissions avant d’envoyer la requête réelle)  
-- **Évite** l’erreur redoutée « bloqué par la politique CORS » dans la console de votre navigateur
 
-#### Sécurité CORS : développement vs production
+**En pratique, la configuration CORS :**
+- **Ajoute** des en-têtes HTTP spéciaux aux réponses de l'API, qui indiquent aux navigateurs « cette requête inter-origines est autorisée »
+- **Gère** les requêtes « préliminaires » (les navigateurs vérifient parfois les autorisations avant d'envoyer la requête proprement dite)
+- **Évite** la redoutable erreur « bloqué par la politique CORS » dans la console de votre navigateur
 
-```python
-# 🚨 Développement : Autorise TOUS les origines (pratique mais non sécurisé)
-CORS(app)
+#### Sécurité CORS : développement ou production
 
-# ✅ Production : Autoriser uniquement votre domaine frontend spécifique
-CORS(app, origins=["https://yourdomain.com", "https://www.yourdomain.com"])
+Utilisez l'adresse à laquelle vous servez réellement le frontend dans `allow_origins`. Pour un frontend déployé, il s'agit de son origine HTTPS plutôt que de `localhost`. CORS n'est pas un mécanisme d'authentification : il n'empêche pas un client autre qu'un navigateur d'appeler votre API. Gardez ce projet d'apprentissage privé.
 
-# 🔒 Avancé : Différents origines pour différents environnements
-if app.debug:  # Mode développement
-    CORS(app, origins=["http://localhost:3000", "http://127.0.0.1:3000"])
-else:  # Mode production
-    CORS(app, origins=["https://yourdomain.com"])
-```
-  
-**Pourquoi c’est important** : En développement, `CORS(app)` est comme laisser votre porte d’entrée ouverte – pratique mais pas sécurisé. En production, vous devez spécifier exactement quels sites web peuvent accéder à votre API.
+#### Scénarios CORS courants et solutions
 
-#### Scénarios courants CORS et solutions
+| Scénario | Problème | Solution |
+|----------|---------|----------|
+| **Développement local** | Le frontend ne peut pas accéder au backend | Ajouter CORSMiddleware à FastAPI |
+| **GitHub Pages + Heroku** | Le frontend déployé ne peut pas accéder à l'API | Ajouter l'URL GitHub Pages aux origines CORS |
+| **Domaine personnalisé** | Erreurs CORS en production | Mettre à jour les origines CORS pour correspondre à votre domaine |
+| **Application mobile** | L'application ne peut pas accéder à l'API web | Ajouter le domaine de votre application ou utiliser `*` avec précaution |
 
-| Scénario             | Problème                         | Solution                                |
-|----------------------|---------------------------------|----------------------------------------|
-| **Développement local** | Le frontend ne peut pas joindre le backend | Ajouter CORSMiddleware à FastAPI       |
-| **GitHub Pages + Heroku** | Frontend déployé ne peut pas joindre l’API | Ajouter l’URL GitHub Pages dans les origines CORS |
-| **Domaine personnalisé** | Erreurs CORS en production       | Mettre à jour les origines CORS pour correspondre à votre domaine |
-| **Application mobile**    | L’app ne peut pas joindre l’API web | Ajouter le domaine de l’app ou utiliser `*` avec précaution |
-
-**Astuce pro** : Vous pouvez vérifier les en-têtes CORS dans les outils développeur de votre navigateur, onglet Réseau. Cherchez des en-têtes comme `Access-Control-Allow-Origin` dans la réponse.
+**Conseil de pro** : vous pouvez vérifier les en-têtes CORS dans les outils de développement de votre navigateur, sous l'onglet Réseau. Recherchez des en-têtes comme `Access-Control-Allow-Origin` dans la réponse.
 
 ### Gestion des erreurs et validation
 
-Notez comment notre API inclut une gestion correcte des erreurs :
+Remarquez que notre API inclut une gestion adéquate des erreurs :
 
 ```python
-# Valider que nous avons reçu un message
+# Validate that we received a message
 if not message:
-    return jsonify({"error": "Message field is required"}), 400
+    raise HTTPException(status_code=400, detail="Message cannot be empty")
 ```
-  
-**Principes clés de validation :**  
-- **Vérifie** les champs obligatoires avant traitement des requêtes  
-- **Renvoie** des messages d’erreur clairs en format JSON  
-- **Utilise** des codes HTTP appropriés (400 pour requêtes incorrectes)  
-- **Fournit** un retour clair pour aider les développeurs frontend à déboguer
 
-## Mise en place et lancement de votre backend
+**Principes essentiels de validation :**
+- **Vérifie** la présence des champs obligatoires avant de traiter les requêtes
+- **Renvoie** des messages d'erreur pertinents au format JSON
+- **Utilise** des codes d'état HTTP appropriés (400 pour les requêtes incorrectes)
+- **Fournit** des indications claires pour aider les développeurs frontend à déboguer les problèmes
 
-Maintenant que notre intégration IA et serveur FastAPI sont prêts, mettons tout en route. Le processus d’installation implique l’installation des dépendances Python, la configuration des variables d’environnement, et le lancement de votre serveur de développement.
+## Configuration et démarrage de votre backend
 
-### Configuration de l’environnement Python
+Maintenant que notre intégration de l'IA et notre serveur FastAPI sont prêts, mettons tout en marche. La configuration consiste à installer les dépendances Python, à configurer les variables d'environnement et à démarrer votre serveur de développement.
 
-Mettons en place votre environnement de développement Python. Les environnements virtuels fonctionnent comme l’approche compartimentée du Projet Manhattan – chaque projet a son espace isolé avec ses outils et dépendances spécifiques, évitant les conflits entre projets différents.
+### Configuration de l'environnement Python
+
+Utilisez Python 3.12 ou une version plus récente. Un environnement virtuel permet de séparer les paquets de ce projet de ceux de vos autres projets Python. Sur macOS ou Linux :
 
 ```bash
-# Naviguez vers votre répertoire backend
-cd backend
+# From the repository root, to run the supplied solution:
+cd 9-chat-project/solution/backend/python
 
-# Créez un environnement virtuel (comme créer une pièce propre pour votre projet)
-python -m venv venv
+# Create a virtual environment (like creating a clean room for your project)
+python3 -m venv venv
 
-# Activez-le (Linux/Mac)
+# Activate it (Linux/Mac)
 source ./venv/bin/activate
 
-# Sous Windows, utilisez :
-# venv\Scripts\activate
-
-# Installez les bons trucs
-pip install openai fastapi uvicorn python-dotenv
+python -m pip install openai fastapi uvicorn python-dotenv
 ```
-  
-**Ce que nous venons de faire :**  
-- **Créé** notre propre petit bubble Python où installer les packages sans affecter autre chose  
-- **Activé** cet environnement pour que le terminal utilise celui-ci spécifiquement  
-- **Installé** les essentiels : OpenAI pour la magie IA, FastAPI pour notre API web, Uvicorn pour le lancement, et python-dotenv pour la gestion sécurisée des secrets
 
-**Dépendances clés expliquées :**  
-- **FastAPI** : framework web moderne et rapide avec documentation API automatique  
-- **Uvicorn** : serveur ASGI ultra rapide qui exécute les applications FastAPI  
-- **OpenAI** : bibliothèque officielle pour les modèles GitHub et intégration API OpenAI  
-- **python-dotenv** : chargement sécurisé des variables d’environnement depuis les fichiers .env
+Sous Windows, ouvrez PowerShell et utilisez :
 
-### Configuration de l’environnement : garder les secrets en sécurité
+```powershell
+cd 9-chat-project/solution/backend/python
+py -3 -m venv venv
+.\venv\Scripts\Activate.ps1
+python -m pip install openai fastapi uvicorn python-dotenv
+```
 
-Avant de démarrer notre API, parlons d’une des leçons les plus importantes du développement web : comment garder vos secrets vraiment secrets. Les variables d’environnement fonctionnent comme un coffre-fort sécurisé accessible uniquement par votre application.
+Dans l'invite de commandes, activez-le avec `venv\Scripts\activate.bat` à la place.
 
-#### Qu’est-ce que les variables d’environnement ?
+**Ce que nous venons de faire :**
+- **Avons créé** notre propre petite bulle Python dans laquelle installer des paquets sans rien affecter d'autre
+- **L'avons activée** afin que notre terminal sache utiliser cet environnement précis
+- **Avons installé** l'essentiel : OpenAI pour la magie de l'IA, FastAPI pour notre API web, Uvicorn pour l'exécuter et python-dotenv pour gérer les secrets en toute sécurité
 
-**Pensez aux variables d’environnement comme un coffre-fort** – vous y mettez vos objets précieux, et seuls vous (et votre app) avez la clé pour les sortir. Au lieu d’écrire des infos sensibles directement dans votre code (où littéralement tout le monde peut les voir), vous les stockez en sécurité dans l’environnement.
+**Explication des principales dépendances :**
+- **FastAPI** : framework web moderne et rapide avec documentation automatique de l'API
+- **Uvicorn** : serveur ASGI ultra-rapide qui exécute les applications FastAPI
+- **OpenAI** : bibliothèque officielle OpenAI, qui fonctionne également avec des fournisseurs compatibles avec OpenAI, tels que Microsoft Foundry et Ollama
+- **python-dotenv** : chargement sécurisé des variables d'environnement depuis des fichiers .env
 
-**Voici la différence :**  
-- **La mauvaise méthode** : écrire votre mot de passe sur un post-it collé à votre écran  
-- **La bonne méthode** : garder votre mot de passe dans un gestionnaire de mots de passe sécurisé auquel vous seul avez accès
+### Configuration de l'environnement : protéger les secrets
 
-#### Pourquoi les variables d’environnement comptent
+Avant de démarrer notre API, parlons de l'une des leçons les plus importantes du développement web : comment garder réellement vos secrets secrets. Les variables d'environnement sont comme un coffre-fort sécurisé auquel seule votre application peut accéder.
+
+#### Que sont les variables d'environnement ?
+
+**Pensez aux variables d’environnement comme à un coffre-fort** – vous y mettez vos objets de valeur, et vous seul (ainsi que votre application) avez la clé pour les récupérer. Au lieu d’écrire directement des informations sensibles dans votre code (où littéralement tout le monde peut les voir), vous les stockez en toute sécurité dans l’environnement.
+
+**Voici la différence :**
+- **La mauvaise méthode** : Écrire votre mot de passe sur un pense-bête et le coller sur votre écran
+- **La bonne méthode** : Conserver votre mot de passe dans un gestionnaire de mots de passe sécurisé auquel vous seul avez accès
+
+#### Pourquoi les variables d’environnement sont importantes
 
 ```python
-# 🚨 NE JAMAIS FAIRE CECI - Clé API visible par tous
+# 🚨 NEVER DO THIS - API key visible to everyone
 client = OpenAI(
-    api_key="ghp_1234567890abcdef...",  # N'importe qui peut la voler !
-    base_url="https://models.github.ai/inference"
+    api_key="my-secret-key-1234567890",  # Anyone can steal this!
+    base_url="https://my-resource.services.ai.azure.com/openai/v1/"
 )
 
-# ✅ FAIRE CECI - Clé API stockée en toute sécurité
+# ✅ DO THIS - API key stored securely
 client = OpenAI(
-    api_key=os.environ["GITHUB_TOKEN"],  # Seule votre application peut y accéder
-    base_url="https://models.github.ai/inference"
+    api_key=os.environ["LLM_API_KEY"],  # Only your app can access this
+    base_url=os.environ["LLM_BASE_URL"]
 )
 ```
-  
-**Ce qui arrive quand vous codez en dur vos secrets :**  
-1. **Exposition dans le contrôle de version** : toute personne ayant accès à votre dépôt Git voit votre clé API  
-2. **Répertoires publics** : si vous poussez sur GitHub, votre clé est visible par Internet entier  
-3. **Partage en équipe** : les autres développeurs voient votre clé personnelle  
-4. **Failles de sécurité** : si quelqu’un vole votre clé, il peut utiliser vos crédits IA
 
-#### Mise en place de votre fichier d’environnement
+**Ce qui se passe lorsque vous codez vos secrets en dur :**
+1. **Exposition dans le contrôle de version** : Toute personne ayant accès à votre dépôt Git voit votre clé API
+2. **Dépôts publics** : Si vous poussez votre code sur GitHub, votre clé est visible par tout Internet
+3. **Partage avec l’équipe** : Les autres développeurs qui travaillent sur votre projet ont accès à votre clé API personnelle
+4. **Failles de sécurité** : Si quelqu’un vole votre clé API, il peut utiliser vos crédits d’IA
+
+#### Configurer votre fichier d’environnement
 
 Créez un fichier `.env` dans votre répertoire backend. Ce fichier stocke vos secrets localement :
 
 ```bash
-# Fichier .env - Ceci ne doit JAMAIS être commis dans Git
-GITHUB_TOKEN=your_github_personal_access_token_here
-FASTAPI_DEBUG=True
-ENVIRONMENT=development
+# .env file - This should NEVER be committed to Git
+LLM_BASE_URL=https://<your-resource-name>.services.ai.azure.com/openai/v1/
+LLM_API_KEY=your_api_key_here
+LLM_MODEL=gpt-5-mini
 ```
-  
-**Comprendre le fichier .env :**  
-- **Un secret par ligne** au format `CLÉ=valeur`  
-- **Pas d’espaces** autour du signe égal  
-- **Pas de guillemets** nécessaires autour des valeurs (en général)  
-- **Commentaires** commencent par `#`
 
-#### Création de votre token d’accès personnel GitHub
+Vous utilisez Ollama ? Utilisez les valeurs Ollama de [Choisir un fournisseur de modèles d’IA](#choosing-an-ai-model-provider) pour les trois lignes `LLM_` à la place.
 
-Votre token GitHub est comme un mot de passe spécial qui donne à votre application la permission d’utiliser les services IA de GitHub :
+**Comprendre le fichier .env :**
+- **Un secret par ligne** au format `KEY=value`
+- **Pas d’espaces** autour du signe égal
+- **Pas besoin de guillemets** autour des valeurs (en général)
+- Les **commentaires** commencent par `#`
 
-**Création du token pas à pas :**  
-1. **Allez dans les paramètres GitHub** → Paramètres développeur → Tokens d’accès personnel → Tokens (classiques)  
-2. **Cliquez sur « Générer un nouveau token (classique) »**  
-3. **Configurez la date d’expiration** (30 jours pour test, plus long en production)  
-4. **Sélectionnez les scopes** : Cochez « repo » et toute autre permission nécessaire  
-5. **Générez le token** et copiez-le immédiatement (vous ne pourrez plus le voir !)  
-6. **Collez-le dans votre fichier .env**
+#### Trouver votre clé API
 
-```bash
-# Exemple de ce à quoi ressemble votre jeton (c'est faux !)
-GITHUB_TOKEN=ghp_1A2B3C4D5E6F7G8H9I0J1K2L3M4N5O6P7Q8R
-```
-  
-#### Chargement des variables d’environnement en Python
+Votre clé API est comme un mot de passe spécial qui autorise votre application à utiliser les modèles d’IA de votre fournisseur :
+
+- **Microsoft Foundry** : copiez la clé depuis la page **Overview** de votre projet (voir [Option 1 : Microsoft Foundry](#option-1-microsoft-foundry)) et collez-la dans votre fichier `.env`. Traitez-la comme un mot de passe et ne la partagez jamais.
+- **Ollama** : fonctionne sur votre propre ordinateur et ne vérifie pas les clés ; n’importe quelle valeur, comme `ollama`, convient.
+
+#### Charger les variables d’environnement en Python
 
 ```python
 import os
 from dotenv import load_dotenv
+from openai import OpenAI
 
-# Charger les variables d'environnement à partir du fichier .env
+# Load environment variables from .env file
 load_dotenv()
 
-# Vous pouvez désormais y accéder en toute sécurité
-api_key = os.environ.get("GITHUB_TOKEN")
+# Now you can access them securely
+api_key = os.environ.get("LLM_API_KEY")
 if not api_key:
-    raise ValueError("GITHUB_TOKEN not found in environment variables!")
+    raise ValueError("LLM_API_KEY not found in environment variables!")
 
 client = OpenAI(
     api_key=api_key,
-    base_url="https://models.github.ai/inference"
+    base_url=os.environ["LLM_BASE_URL"]
 )
 ```
-  
-**Ce que fait ce code :**  
-- **Charge** votre fichier .env et rend les variables disponibles dans Python  
-- **Vérifie** si le token requis existe (bonne gestion d’erreur !)  
-- **Lève** une erreur claire si le token manque  
-- **Utilise** le token en toute sécurité sans l’exposer dans le code
 
-#### Sécurité Git : Le fichier .gitignore
+**Ce que fait ce code :**
+- **Charge** votre fichier .env et rend les variables disponibles pour Python
+- **Vérifie** si la clé requise existe (bonne gestion des erreurs !)
+- **Déclenche** une erreur explicite si la clé est manquante
+- **Utilise** la clé de manière sécurisée sans l’exposer dans le code
 
-Votre fichier `.gitignore` indique à Git quels fichiers ne jamais suivre ou uploader :
+#### Sécurité Git : le fichier .gitignore
+
+Votre fichier `.gitignore` indique à Git quels fichiers ne jamais suivre ni téléverser :
 
 ```bash
-# .gitignore - Ajoutez ces lignes
+# .gitignore - Add these lines
 .env
 *.env
 .env.local
@@ -1003,35 +1013,36 @@ __pycache__/
 venv/
 .vscode/
 ```
-  
-**Pourquoi c’est crucial** : une fois `.env` ajouté à `.gitignore`, Git ignore votre fichier d’environnement, vous évitant de téléverser accidentellement vos secrets sur GitHub.
 
-#### Environnements différents, secrets différents
+**Pourquoi c’est essentiel** : Une fois `.env` ajouté à `.gitignore`, Git ignorera votre fichier d’environnement et vous empêchera de téléverser accidentellement vos secrets sur GitHub.
 
-Les applications professionnelles utilisent différentes clés API pour différents environnements :
+#### Des environnements différents, des secrets différents
+
+Les applications professionnelles utilisent différentes clés API selon les environnements :
 
 ```bash
-# .env.developpement
-GITHUB_TOKEN=your_development_token
+# .env.development
+LLM_API_KEY=your_development_key
 DEBUG=True
 
-# .env.production
-GITHUB_TOKEN=your_production_token
+# .env.production  
+LLM_API_KEY=your_production_key
 DEBUG=False
 ```
-  
-**Pourquoi c’est important** : Vous ne voulez pas que vos expérimentations de développement impactent votre quota IA de production, et vous souhaitez différents niveaux de sécurité selon les environnements.
 
-### Démarrage de votre serveur de développement : donner vie à votre FastAPI
-Voici venu le moment excitant : lancer votre serveur de développement FastAPI et voir votre intégration IA prendre vie ! FastAPI utilise Uvicorn, un serveur ASGI ultra-rapide spécialement conçu pour les applications Python asynchrones.
+**Pourquoi c’est important** : Vous ne voulez pas que vos essais de développement affectent votre quota d’utilisation de l’IA en production, et vous voulez des niveaux de sécurité différents selon les environnements.
+
+### Démarrer votre serveur de développement : donner vie à FastAPI
+
+Voici maintenant le moment enthousiasmant : démarrer votre serveur de développement FastAPI et voir votre intégration d’IA prendre vie ! FastAPI utilise Uvicorn, un serveur ASGI ultrarapide spécialement conçu pour les applications Python asynchrones.
 
 #### Comprendre le processus de démarrage du serveur FastAPI
 
 ```bash
-# Méthode 1 : Exécution directe en Python (avec rechargement automatique)
+# Method 1: Direct Python execution (includes auto-reload)
 python api.py
 
-# Méthode 2 : Utilisation directe de Uvicorn (plus de contrôle)
+# Method 2: Using Uvicorn directly (more control)
 uvicorn api:app --host 0.0.0.0 --port 5000 --reload
 ```
 
@@ -1040,18 +1051,18 @@ Lorsque vous exécutez cette commande, voici ce qui se passe en coulisses :
 **1. Python charge votre application FastAPI** :
 - Importe toutes les bibliothèques requises (FastAPI, Pydantic, OpenAI, etc.)
 - Charge les variables d’environnement depuis votre fichier `.env`
-- Crée l’instance de l’application FastAPI avec documentation automatique
+- Crée l’instance de l’application FastAPI avec la documentation générée automatiquement
 
 **2. Uvicorn configure le serveur ASGI** :
-- Se lie au port 5000 avec des capacités de gestion asynchrone des requêtes
+- Se lie au port 5000 avec la gestion asynchrone des requêtes
 - Configure le routage des requêtes avec validation automatique
-- Active le rechargement à chaud pour le développement (redémarrage lors de modifications)
-- Génère une documentation interactive de l’API
+- Active le rechargement à chaud pour le développement (redémarre lorsque des fichiers sont modifiés)
+- Génère une documentation API interactive
 
 **3. Le serveur commence à écouter** :
 - Votre terminal affiche : `INFO: Uvicorn running on http://0.0.0.0:5000`
-- Le serveur peut gérer plusieurs requêtes IA simultanément
-- Votre API est prête avec une documentation automatique à `http://localhost:5000/docs`
+- Le serveur peut traiter plusieurs requêtes d’IA simultanément
+- Votre API est prête et sa documentation automatique est disponible à `http://localhost:5000/docs`
 
 #### Ce que vous devriez voir lorsque tout fonctionne
 
@@ -1065,46 +1076,45 @@ INFO:     Waiting for application startup.
 INFO:     Application startup complete.
 ```
 
-**Comprendre la sortie FastAPI :**
-- **Will watch for changes** : Rechargement automatique activé pour le développement
-- **Uvicorn running** : Serveur ASGI haute performance est actif
-- **Started reloader process** : Observateur de fichiers pour redémarrages automatiques
-- **Application startup complete** : Application FastAPI initialisée avec succès
-- **Interactive docs available** : Visitez `/docs` pour la documentation automatique de l’API
+**Comprendre la sortie de FastAPI :**
+- **Surveillera les modifications** : le rechargement automatique est activé pour le développement
+- **Uvicorn est en cours d’exécution** : le serveur ASGI haute performance est actif
+- **Processus de rechargement démarré** : surveillance des fichiers pour les redémarrages automatiques
+- **Démarrage de l’application terminé** : l’application FastAPI a été initialisée avec succès
+- **Documentation interactive disponible** : consultez `/docs` pour accéder à la documentation API automatique
 
-#### Tester votre FastAPI : plusieurs approches puissantes
+#### Tester votre FastAPI : plusieurs méthodes efficaces
 
-FastAPI fournit plusieurs moyens pratiques pour tester votre API, y compris une documentation interactive automatique :
+FastAPI propose plusieurs méthodes pratiques pour tester votre API, notamment une documentation interactive générée automatiquement :
 
-**Méthode 1 : Documentation interactive de l’API (recommandée)**
-1. Ouvrez votre navigateur et allez sur `http://localhost:5000/docs`
-2. Vous verrez Swagger UI avec tous vos endpoints documentés
-3. Cliquez sur `/hello` → « Try it out » → Entrez un message de test → « Execute »
-4. Voyez la réponse directement dans le navigateur avec une mise en forme adéquate
+**Méthode 1 : documentation API interactive (recommandée)**
+1. Ouvrez votre navigateur et accédez à `http://localhost:5000/docs`
+2. Vous verrez Swagger UI avec la documentation de tous vos points de terminaison
+3. Cliquez sur `/hello` → « Try it out » → Saisissez un message de test → « Execute »
+4. Consultez directement la réponse dans le navigateur, avec une mise en forme appropriée
 
-**Méthode 2 : Test simple via navigateur**
-1. Allez sur `http://localhost:5000` pour le point d’entrée racine
-2. Allez sur `http://localhost:5000/health` pour vérifier la santé du serveur
+**Méthode 2 : test simple dans le navigateur**
+1. Accédez à `http://localhost:5000` pour le point de terminaison racine
+2. Accédez à `http://localhost:5000/health` pour vérifier l’état du serveur
 3. Cela confirme que votre serveur FastAPI fonctionne correctement
 
-**Méthode 2 : Test en ligne de commande (avancé)**
+**Méthode 3 : test en ligne de commande (avancé)**
 ```bash
-# Test avec curl (si disponible)
+# Test with curl (if available)
 curl -X POST http://localhost:5000/hello \
   -H "Content-Type: application/json" \
   -d '{"message": "Hello AI!"}'
 
-# Réponse attendue :
-# {"response": "Bonjour ! Je suis votre assistant IA. Comment puis-je vous aider aujourd'hui ?"}
+# Expected response:
+# {"response": "Hello! I'm your AI assistant. How can I help you today?"}
 ```
 
-**Méthode 3 : Script de test Python**
+**Méthode 4 : script de test Python** (installez d’abord `requests` dans votre environnement virtuel)
 ```python
-# test_api.py - Créez ce fichier pour tester votre API
+# test_api.py - Create this file to test your API
 import requests
-import json
 
-# Tester le point de terminaison de l'API
+# Test the API endpoint
 url = "http://localhost:5000/hello"
 data = {"message": "Tell me a joke about programming"}
 
@@ -1118,123 +1128,74 @@ else:
 
 #### Résolution des problèmes courants au démarrage
 
-| Message d’erreur | Signification | Comment réparer |
-|------------------|---------------|-----------------|
-| `ModuleNotFoundError: No module named 'fastapi'` | FastAPI non installé | Lancez `pip install fastapi uvicorn` dans votre environnement virtuel |
-| `ModuleNotFoundError: No module named 'uvicorn'` | Serveur ASGI non installé | Lancez `pip install uvicorn` dans votre environnement virtuel |
-| `KeyError: 'GITHUB_TOKEN'` | Variable d’environnement introuvable | Vérifiez votre fichier `.env` et l’appel à `load_dotenv()` |
-| `Address already in use` | Le port 5000 est occupé | Tuez les autres processus utilisant le port 5000 ou changez de port |
+| Message d’erreur | Signification | Solution |
+|---------------|---------------|------------|
+| `ModuleNotFoundError: No module named 'fastapi'` | FastAPI n’est pas installé | Exécutez `pip install fastapi uvicorn` dans votre environnement virtuel |
+| `ModuleNotFoundError: No module named 'uvicorn'` | Le serveur ASGI n’est pas installé | Exécutez `pip install uvicorn` dans votre environnement virtuel |
+| `OSError: Missing environment variable(s): LLM_API_KEY` | Variable d’environnement introuvable | Vérifiez que votre fichier `.env` contient `LLM_BASE_URL`, `LLM_API_KEY` et `LLM_MODEL`, et qu’il se trouve dans le même dossier que `api.py` |
+| `Address already in use` | Le port 5000 est occupé | Arrêtez les autres processus utilisant le port 5000 ou changez de port |
 | `ValidationError` | Les données de la requête ne correspondent pas au modèle Pydantic | Vérifiez que le format de votre requête correspond au schéma attendu |
-| `HTTPException 422` | Entité non traitable | La validation de la requête a échoué, vérifiez `/docs` pour le format correct |
-| `OpenAI API error` | Échec d’authentification au service IA | Vérifiez que votre token GitHub est correct et dispose des bonnes permissions |
+| `HTTPException 422` | Entité non traitable | La validation de la requête a échoué ; vérifiez `/docs` pour connaître le format correct |
+| `OpenAI API error` | Échec de l’authentification auprès du service d’IA | Vérifiez que `LLM_BASE_URL`, `LLM_API_KEY` et `LLM_MODEL` correspondent à votre fournisseur (pour Microsoft Foundry, `LLM_MODEL` est le nom de votre déploiement) |
 
 #### Bonnes pratiques de développement
 
-**Rechargement à chaud** : FastAPI avec Uvicorn fournit un rechargement automatique lorsque vous enregistrez des modifications dans vos fichiers Python. Cela signifie que vous pouvez modifier votre code et tester immédiatement sans redémarrage manuel.
+**Rechargement à chaud** : FastAPI avec Uvicorn recharge automatiquement l’application lorsque vous enregistrez des modifications dans vos fichiers Python. Vous pouvez donc modifier votre code et le tester immédiatement sans redémarrer manuellement.
 
 ```python
-# Activer le rechargement à chaud explicitement
+# Enable hot reloading explicitly
 if __name__ == "__main__":
-    app.run(host="0.0.0.0", port=5000, debug=True)  # debug=True active le rechargement à chaud
+    import uvicorn
+    uvicorn.run("api:app", host="127.0.0.1", port=5000, reload=True)
 ```
 
-**Journalisation pour le développement** : Ajoutez des logs pour comprendre ce qui se passe :
+**Journalisation pour le développement** : Pour vérifier à quelle étape vous êtes arrivé, ajoutez une entrée de journal dans le gestionnaire `/hello` existant. Consignez l’événement, et non le message de quelqu’un, la réponse du modèle ou la clé API.
 
 ```python
-import logging
-
-# Configurer la journalisation
-logging.basicConfig(level=logging.INFO)
-logger = logging.getLogger(__name__)
-
-@app.route("/hello", methods=["POST"])
-def hello():
-    data = request.get_json()
-    message = data.get("message", "")
-    
-    logger.info(f"Received message: {message}")
-    
-    if not message:
-        logger.warning("Empty message received")
-        return jsonify({"error": "Message field is required"}), 400
-    
-    try:
-        response = call_llm(message, "You are a helpful and friendly assistant.")
-        logger.info(f"AI response generated successfully")
-        return jsonify({"response": response})
-    except Exception as e:
-        logger.error(f"AI API error: {str(e)}")
-        return jsonify({"error": "AI service temporarily unavailable"}), 500
+logger.info("Chat request validated")
 ```
 
-**Pourquoi la journalisation est utile** : Pendant le développement, vous pouvez voir exactement quelles requêtes arrivent, comment l’IA répond et où les erreurs surviennent. Cela accélère grandement le débogage.
+### Configurer GitHub Codespaces : le développement dans le cloud en toute simplicité
 
-### Configuration pour GitHub Codespaces : développement cloud simplifié
+GitHub Codespaces, c’est comme avoir un puissant ordinateur de développement dans le cloud, accessible depuis n’importe quel navigateur. Si vous travaillez dans Codespaces, quelques étapes supplémentaires sont nécessaires pour rendre votre backend accessible à votre frontend.
 
-GitHub Codespaces, c’est comme avoir un puissant ordinateur de développement dans le cloud accessible depuis n’importe quel navigateur. Si vous travaillez dans Codespaces, quelques étapes supplémentaires sont nécessaires pour rendre votre backend accessible à votre frontend.
+#### Comprendre le réseau de Codespaces
 
-#### Comprendre le réseau dans Codespaces
-
-Dans un environnement de développement local, tout fonctionne sur la même machine :
+Dans un environnement de développement local, tout s’exécute sur le même ordinateur :
 - Backend : `http://localhost:5000`
 - Frontend : `http://localhost:3000` (ou file://)
 
-Dans Codespaces, votre environnement s’exécute sur les serveurs GitHub, donc « localhost » a un sens différent. GitHub crée automatiquement des URL publiques pour vos services, mais vous devez les configurer correctement.
+Dans Codespaces, les serveurs s’exécutent sur une machine distante, tandis que votre navigateur fonctionne sur votre ordinateur. Une redirection de port privée relie les deux. Gardez la visibilité du port sur **Private** : cet exemple ne comporte ni connexion ni limite de dépenses sur le backend.
 
-#### Configuration étape par étape dans Codespaces
+#### Configuration de Codespaces étape par étape
 
-**1. Démarrez votre serveur backend** :
+**1. Démarrez les deux serveurs dans le codespace.** Suivez d’abord les [instructions de configuration du backend](./solution/backend/python/README.md). Depuis son dossier, avec votre environnement virtuel activé :
 ```bash
-cd backend
 python api.py
 ```
 
-Vous verrez le message habituel de démarrage FastAPI/Uvicorn, mais remarquez qu’il s’exécute dans l’environnement Codespace.
+Dans un deuxième terminal du codespace, servez le [frontend](./solution/frontend/README.md) sur le port 3000.
 
-**2. Configurez la visibilité du port** :
-- Cherchez l’onglet « Ports » dans le panneau inférieur de VS Code
-- Trouvez le port 5000 dans la liste
-- Faites un clic droit sur le port 5000
-- Sélectionnez « Port Visibility » → « Public »
+**2. Connectez-vous depuis votre ordinateur.** Dans un terminal **sur votre propre ordinateur**, connectez-vous à GitHub CLI (`gh auth login`), puis exécutez la commande suivante. Si vous y êtes invité, choisissez le même codespace et laissez la commande en cours d’exécution :
 
-**Pourquoi le rendre public ?** Par défaut, les ports Codespace sont privés (accessibles uniquement par vous). Le rendre public permet à votre frontend (qui tourne dans le navigateur) de communiquer avec votre backend.
-
-**3. Récupérez votre URL publique** :
-Après avoir rendu le port public, vous verrez une URL comme :
-```
-https://your-codespace-name-5000.app.github.dev
+```bash
+gh codespace ports forward 5000:5000 3000:3000
 ```
 
-**4. Mettez à jour votre configuration frontend** :
-```javascript
-// Dans votre frontend app.js, mettez à jour le BASE_URL:
-this.BASE_URL = "https://your-codespace-name-5000.app.github.dev";
-```
-
-#### Comprendre les URLs Codespace
-
-Les URLs Codespace suivent un modèle prédictible :
-```
-https://[codespace-name]-[port].app.github.dev
-```
-
-**Détail de la composition :**
-- `codespace-name` : Identifiant unique de votre Codespace (généralement inclut votre nom d’utilisateur)
-- `port` : Le numéro de port sur lequel votre service tourne (5000 pour notre app FastAPI)
-- `app.github.dev` : Domaine GitHub pour les applications Codespace
+La [commande de redirection](https://cli.github.com/manual/gh_codespace_ports_forward) se lie à loopback par défaut. Ouvrez `http://localhost:3000` sur votre ordinateur. Le frontend peut utiliser son adresse backend `http://localhost:5000` existante sans publier aucun des deux ports.
 
 #### Tester votre configuration Codespace
 
 **1. Testez directement le backend** :
-Ouvrez votre URL publique dans un nouvel onglet du navigateur. Vous devriez voir :
-```
-Welcome to the AI Chat API. Send POST requests to /hello with JSON payload containing 'message' field.
+Ouvrez `http://localhost:5000/health` dans un nouvel onglet du navigateur. Vous devriez voir :
+```json
+{"status":"healthy","service":"ai-chat-api"}
 ```
 
-**2. Testez avec les outils développeurs du navigateur** :
+**2. Testez avec les outils de développement du navigateur** :
 ```javascript
-// Ouvrez la console du navigateur et testez votre API
-fetch('https://your-codespace-name-5000.app.github.dev/hello', {
+// Open browser console and test your API
+fetch('http://localhost:5000/hello', {
   method: 'POST',
   headers: {'Content-Type': 'application/json'},
   body: JSON.stringify({message: 'Hello from Codespaces!'})
@@ -1243,64 +1204,63 @@ fetch('https://your-codespace-name-5000.app.github.dev/hello', {
 .then(data => console.log(data));
 ```
 
-#### Codespaces vs développement local
+#### Codespaces et développement local
 
 | Aspect | Développement local | GitHub Codespaces |
-|--------|---------------------|-------------------|
-| **Temps d’installation** | Plus long (installation Python, dépendances) | Instantané (environnement pré-configuré) |
-| **Accès URL** | `http://localhost:5000` | `https://xyz-5000.app.github.dev` |
-| **Configuration des ports** | Automatique | Manuelle (rendre les ports publics) |
-| **Persistance des fichiers** | Machine locale | Répertoire GitHub |
-| **Collaboration** | Partage d’environnement difficile | Partage facile du lien Codespace |
-| **Dépendance internet** | Uniquement pour les appels API IA | Requise pour tout |
+|--------|-------------------|-------------------|
+| **Dépendances** | Installer dans un environnement virtuel | Installer dans un environnement virtuel à l’intérieur du codespace |
+| **Adresse du backend dans votre navigateur** | `http://localhost:5000` | `http://localhost:5000` tant que la redirection privée est active |
+| **Emplacement des modifications** | Votre répertoire de travail local | Le codespace jusqu’à ce que vous les validiez et les poussiez |
+| **Dépendance à Internet** | Uniquement pour les appels à l’API d’IA | Nécessaire pour tout |
 
 #### Conseils pour le développement dans Codespaces
 
 **Variables d’environnement dans Codespaces** :
-Votre fichier `.env` fonctionne de la même façon dans Codespaces, mais vous pouvez aussi définir des variables d’environnement directement dans le Codespace :
+Votre fichier `.env` fonctionne de la même manière dans Codespaces, mais vous pouvez aussi définir directement les variables d’environnement dans le codespace :
 
 ```bash
-# Définir une variable d'environnement pour la session en cours
-export GITHUB_TOKEN="your_token_here"
+# Set environment variables for the current session
+export LLM_BASE_URL="https://<your-resource-name>.services.ai.azure.com/openai/v1/"
+export LLM_API_KEY="your_api_key_here"
+export LLM_MODEL="gpt-5-mini"
 
-# Ou l'ajouter à votre .bashrc pour la persistance
-echo 'export GITHUB_TOKEN="your_token_here"' >> ~/.bashrc
 ```
 
 **Gestion des ports** :
-- Codespaces détecte automatiquement lorsque votre application commence à écouter un port
-- Vous pouvez rediriger plusieurs ports simultanément (utile si vous ajoutez une base de données plus tard)
-- Les ports restent accessibles tant que votre Codespace est actif
+- Codespaces détecte automatiquement quand votre application commence à écouter sur un port
+- Vous pouvez rediriger plusieurs ports simultanément (pratique si vous ajoutez une base de données plus tard)
+- Les ports restent accessibles tant que votre Codespace est en cours d’exécution
 
-**Workflow de développement** :
-1. Faites des modifications dans VS Code
-2. FastAPI se recharge automatiquement (grâce au mode reload d’Uvicorn)
-3. Testez les modifications immédiatement via l’URL publique
-4. Committez et poussez quand c’est prêt
+**Flux de travail de développement** :
+1. Modifiez le code dans VS Code
+2. FastAPI recharge automatiquement l’application (grâce au mode de rechargement d’Uvicorn)
+3. Testez les modifications via le port local privé
+4. Validez et poussez vos modifications lorsque vous êtes prêt
 
-> 💡 **Astuce pro** : Mettez en favori l’URL de votre backend Codespace pendant le développement. Comme les noms des Codespaces sont stables, l’URL ne changera pas tant que vous utilisez le même Codespace.
+Une fois terminé, arrêtez la redirection en appuyant sur Ctrl+C dans le terminal local.
 
-## Création de l’interface chat frontend : où les humains rencontrent l’IA
+## Créer l’interface de chat frontend : là où les humains rencontrent l’IA
 
-Nous allons maintenant construire l’interface utilisateur – la partie qui détermine comment les gens interagissent avec votre assistant IA. Comme pour le design de l’interface originale de l’iPhone, l’objectif est de rendre la technologie complexe intuitive et naturelle à utiliser.
+Nous allons maintenant créer l’interface utilisateur, c’est-à-dire la partie qui détermine la façon dont les gens interagissent avec votre assistant d’IA. À l’image de la conception de l’interface du premier iPhone, nous cherchons à rendre une technologie complexe intuitive et facile à utiliser.
 
-### Comprendre l’architecture moderne du frontend
+### Comprendre l’architecture frontend moderne
 
-Notre interface chat sera ce que nous appelons une « application monopage » ou SPA. Au lieu de l’approche traditionnelle où chaque clic charge une nouvelle page, notre application se met à jour de façon fluide et instantanée :
+Notre interface de chat sera ce qu’on appelle une « application monopage », ou SPA. Au lieu de l’ancienne approche où chaque clic charge une nouvelle page, notre application se met à jour de manière fluide et instantanée :
 
-**Sites web anciens** : Comme lire un livre physique – vous tournez des pages complètement nouvelles  
-**Notre application de chat** : Comme utiliser votre téléphone – tout coule et se met à jour sans rupture
+**Anciens sites Web** : comme lire un livre imprimé : on tourne des pages complètement nouvelles
+**Notre application de chat** : comme utiliser son téléphone : tout s’enchaîne et se met à jour en toute fluidité
 
 ```mermaid
 graph TD
-    A[Utilisateur Tape un Message] --> B[JavaScript Capture l'Entrée]
-    B --> C[Valider & Formater les Données]
-    C --> D[Envoyer à l'API Backend]
-    D --> E[Afficher l'État de Chargement]
-    E --> F[Recevoir la Réponse de l'IA]
-    F --> G[Mettre à Jour l'Interface de Chat]
-    G --> H[Prêt pour le Message Suivant]
-```  
+    A[User Types Message] --> B[JavaScript Captures Input]
+    B --> C[Validate & Format Data]
+    C --> D[Send to Backend API]
+    D --> E[Display Loading State]
+    E --> F[Receive AI Response]
+    F --> G[Update Chat Interface]
+    G --> H[Ready for Next Message]
+```
+
 ```mermaid
 classDiagram
     class ChatApp {
@@ -1321,45 +1281,46 @@ classDiagram
         +setLoading(isLoading)
     }
     
-    ChatApp --> DOM : manipule
-    ChatApp --> FastAPI : envoie des requêtes
-```  
+    ChatApp --> DOM : manipulates
+    ChatApp --> FastAPI : sends requests
+```
+
 ### Les trois piliers du développement frontend
 
-Toute application frontend – des sites simples aux apps complexes comme Discord ou Slack – repose sur trois technologies fondamentales. Pensez-y comme à la base de tout ce que vous voyez et avec quoi vous interagissez sur le web :
+Chaque application frontend, des sites Web simples aux applications complexes comme Discord ou Slack, repose sur trois technologies fondamentales. Considérez-les comme la base de tout ce que vous voyez et avec quoi vous interagissez sur le Web :
 
-**HTML (Structure)** : C’est votre fondation  
-- Décide quels éléments existent (boutons, zones de texte, conteneurs)  
-- Donne du sens au contenu (c’est un titre, c’est un formulaire, etc.)  
+**HTML (structure)** : c’est votre fondation
+- Détermine les éléments présents (boutons, zones de texte, conteneurs)
+- Donne du sens au contenu (ceci est un titre, ceci est un formulaire, etc.)
 - Crée la structure de base sur laquelle tout le reste s’appuie
 
-**CSS (Présentation)** : C’est votre décorateur d’intérieur  
-- Rend tout joli (couleurs, polices, mises en page)  
-- Gère les différentes tailles d’écran (téléphone vs portable vs tablette)  
+**CSS (présentation)** : c’est votre décorateur d’intérieur
+- Rend l’ensemble esthétique (couleurs, polices, mises en page)
+- Gère les différentes tailles d’écran (téléphone, ordinateur portable ou tablette)
 - Crée des animations fluides et des retours visuels
 
-**JavaScript (Comportement)** : C’est votre cerveau  
-- Réagit aux actions utilisateurs (clics, saisies, défilement)  
-- Communique avec votre backend et met à jour la page  
-- Rend tout interactif et dynamique
+**JavaScript (comportement)** : c’est votre cerveau
+- Réagit aux actions des utilisateurs (clics, saisie, défilement)
+- Communique avec votre backend et met à jour la page
+- Rend l’ensemble interactif et dynamique
 
-**Pensez-y comme un projet architectural :**  
-- **HTML** : Le plan structurel (définition des espaces et relations)  
-- **CSS** : Le design esthétique et environnemental (style visuel et expérience utilisateur)  
-- **JavaScript** : Les systèmes mécaniques (fonctionnalité et interactivité)  
+**Imaginez la conception architecturale :**
+- **HTML** : le plan structurel (définition des espaces et des relations)
+- **CSS** : la conception esthétique et environnementale (style visuel et expérience utilisateur)
+- **JavaScript** : les systèmes mécaniques (fonctionnalité et interactivité)
 
 ### Pourquoi l’architecture JavaScript moderne est importante
 
-Notre application chat utilisera des patterns JavaScript modernes que vous rencontrerez dans des applications professionnelles. Comprendre ces concepts vous aidera à progresser en tant que développeur :
+Notre application de chat utilisera des modèles JavaScript modernes que vous retrouverez dans les applications professionnelles. Comprendre ces concepts vous aidera à progresser en tant que développeur :
 
-**Architecture basée sur les classes** : Nous organiserons notre code en classes, ce qui revient à créer des plans pour des objets  
-**Async/Await** : Manière moderne de gérer les opérations longues (comme les appels API)  
-**Programmation événementielle** : Notre app réagit aux actions de l’utilisateur (clics, pressions de touches) au lieu de tourner en boucle  
-**Manipulation du DOM** : Mise à jour dynamique du contenu de la page web selon les interactions utilisateur et les réponses API  
+**Architecture basée sur des classes** : nous organiserons notre code en classes, comme des plans de conception d’objets
+**Async/Await** : méthode moderne pour gérer les opérations qui prennent du temps (comme les appels API)
+**Programmation événementielle** : notre application réagit aux actions des utilisateurs (clics, pressions sur les touches) plutôt que de tourner en boucle
+**Manipulation du DOM** : mise à jour dynamique du contenu de la page Web en fonction des interactions des utilisateurs et des réponses de l’API
 
 ### Configuration de la structure du projet
 
-Créez un répertoire frontend avec cette structure organisée :
+Créez un répertoire frontend avec la structure organisée suivante :
 
 ```text
 frontend/
@@ -1369,17 +1330,17 @@ frontend/
 ```
 
 **Comprendre l’architecture :**
-- **Sépare** les préoccupations entre structure (HTML), comportement (JavaScript) et présentation (CSS)  
-- **Maintient** une structure de fichiers simple facile à naviguer et modifier  
-- **Suit** les meilleures pratiques web pour l’organisation et la maintenabilité  
+- **Sépare** les responsabilités entre la structure (HTML), le comportement (JavaScript) et la présentation (CSS)
+- **Maintient** une structure de fichiers simple, facile à parcourir et à modifier
+- **Suit** les bonnes pratiques de développement web en matière d’organisation et de facilité de maintenance
 
-### Construire la fondation HTML : structure sémantique pour l’accessibilité
+### Créer les bases du HTML : une structure sémantique pour l’accessibilité
 
-Commençons par la structure HTML. Le développement web moderne met l’accent sur le « HTML sémantique » – utiliser des éléments HTML qui décrivent clairement leur rôle, pas seulement leur apparence. Cela rend votre application accessible aux lecteurs d’écran, moteurs de recherche et autres outils.
+Commençons par la structure HTML. Le développement web moderne met l’accent sur le « HTML sémantique » : l’utilisation d’éléments HTML qui décrivent clairement leur rôle, et pas seulement leur apparence. Cela rend votre application accessible aux lecteurs d’écran, aux moteurs de recherche et à d’autres outils.
 
-**Pourquoi le HTML sémantique est important** : Imaginez décrire votre application de chat à quelqu’un au téléphone. Vous diriez « il y a un en-tête avec le titre, une zone principale où apparaissent les conversations, et un formulaire en bas pour taper les messages ». Le HTML sémantique utilise des éléments qui correspondent à cette description naturelle.
+**Pourquoi le HTML sémantique est important** : imaginez que vous décriviez votre application de chat à quelqu’un au téléphone. Vous diriez « il y a un en-tête avec le titre, une zone principale où les conversations s’affichent et un formulaire en bas pour saisir les messages ». Le HTML sémantique utilise des éléments qui correspondent à cette description naturelle.
 
-Créez `index.html` avec ce balisage structuré avec soin :
+Créez `index.html` avec ce balisage soigneusement structuré :
 
 ```html
 <!DOCTYPE html>
@@ -1424,74 +1385,74 @@ Créez `index.html` avec ce balisage structuré avec soin :
 **Comprendre chaque élément HTML et son rôle :**
 
 #### Structure du document
-- **`<!DOCTYPE html>`** : Indique au navigateur qu’il s’agit de HTML5 moderne  
-- **`<html lang="en">`** : Spécifie la langue de la page pour les lecteurs d’écran et outils de traduction  
-- **`<meta charset="UTF-8">`** : Assure un encodage de caractères correct pour le texte international  
-- **`<meta name="viewport"...>`** : Rend la page responsive en contrôlant le zoom et l’échelle  
+- **`<!DOCTYPE html>`** : indique au navigateur qu’il s’agit de HTML5 moderne
+- **`<html lang="en">`** : précise la langue de la page pour les lecteurs d’écran et les outils de traduction
+- **`<meta charset="UTF-8">`** : garantit un encodage correct des caractères pour les textes internationaux
+- **`<meta name="viewport"...>`** : rend la page adaptative aux mobiles en contrôlant le zoom et l’échelle
 
 #### Éléments sémantiques
-- **`<header>`** : Identifie clairement la section supérieure avec titre et description  
-- **`<main>`** : Désigne la zone de contenu principal (où ont lieu les conversations)  
-- **`<form>`** : Sémantiquement correct pour la saisie utilisateur, permet une bonne navigation clavier  
+- **`<header>`** : identifie clairement la section supérieure, avec son titre et sa description
+- **`<main>`** : désigne la zone de contenu principale (où se déroulent les conversations)
+- **`<form>`** : convient sémantiquement aux saisies utilisateur et permet une navigation au clavier adéquate
 
 #### Fonctionnalités d’accessibilité
-- **`role="log"`** : Indique aux lecteurs d’écran que cette zone contient un journal chronologique des messages  
-- **`aria-live="polite"`** : Annonce les nouveaux messages aux lecteurs d’écran sans interruption  
-- **`aria-label`** : Fournit des étiquettes descriptives pour les contrôles du formulaire  
-- **`required`** : Le navigateur valide que l’utilisateur entre un message avant l’envoi  
+- **`role="log"`** : indique aux lecteurs d’écran que cette zone contient un journal chronologique de messages
+- **`aria-live="polite"`** : annonce les nouveaux messages aux lecteurs d’écran sans les interrompre
+- **`aria-label`** : fournit des libellés descriptifs pour les contrôles de formulaire
+- **`required`** : le navigateur vérifie que les utilisateurs saisissent un message avant de l’envoyer
 
-#### Intégration CSS et JavaScript
-- **Attributs `class`** : Fournissent des points d’ancrage pour le style CSS (ex. `chat-container`, `input-group`)  
-- **Attributs `id`** : Permettent à JavaScript de cibler et manipuler des éléments spécifiques  
-- **Placement du script** : Le fichier JavaScript est chargé en fin de page pour que le HTML soit chargé d’abord  
+#### Intégration de CSS et JavaScript
+- **Attributs `class`** : fournissent des points d’ancrage pour le style CSS (par exemple, `chat-container`, `input-group`)
+- **Attributs `id`** : permettent à JavaScript de trouver et de manipuler des éléments spécifiques
+- **Emplacement du script** : le fichier JavaScript est chargé à la fin pour que le HTML se charge en premier
 
-**Pourquoi cette structure est efficace :**  
-- **Flux logique** : En-tête → Contenu principal → Formulaire d’entrée suit l’ordre naturel de lecture  
-- **Accessible au clavier** : Les utilisateurs peuvent naviguer avec la touche Tab à travers tous les éléments interactifs  
-- **Compatible avec les lecteurs d’écran** : Repères clairs et descriptions pour les utilisateurs malvoyants  
-- **Responsive** : La meta viewport permet un design adapté aux mobiles  
-- **Amélioration progressive** : Fonctionne même si le CSS ou JavaScript ne charge pas  
+**Pourquoi cette structure fonctionne :**
+- **Flux logique** : En-tête → Contenu principal → Formulaire de saisie, conformément à l’ordre de lecture naturel
+- **Accessible au clavier** : les utilisateurs peuvent parcourir tous les éléments interactifs avec la touche de tabulation
+- **Adapté aux lecteurs d’écran** : des repères et des descriptions clairs pour les personnes malvoyantes
+- **Adaptatif aux mobiles** : la balise meta viewport permet une conception adaptative
+- **Amélioration progressive** : fonctionne même si le CSS ou JavaScript ne se charge pas
 
-### Ajouter du JavaScript interactif : logique d’application web moderne
+### Ajouter un JavaScript interactif : logique d’application web moderne
 
-Passons maintenant à la création du code JavaScript qui donnera vie à notre interface de chat. Nous utiliserons des modèles JavaScript modernes que vous rencontrerez dans le développement web professionnel, notamment les classes ES6, async/await et la programmation événementielle.
+Créons maintenant le JavaScript qui donnera vie à notre interface de chat. Nous utiliserons des modèles JavaScript modernes que vous rencontrerez dans le développement web professionnel, notamment les classes ES6, async/await et la programmation événementielle.
 
 #### Comprendre l’architecture JavaScript moderne
 
-Au lieu d’écrire un code procédural (une série de fonctions qui s’exécutent dans l’ordre), nous allons créer une **architecture basée sur des classes**. Pensez à une classe comme un plan pour créer des objets – comme un plan d’architecte utilisé pour construire plusieurs maisons.
+Au lieu d’écrire du code procédural (une série de fonctions exécutées dans l’ordre), nous allons créer une **architecture fondée sur des classes**. Imaginez qu’une classe soit un plan servant à créer des objets, comme le plan d’un architecte qui peut servir à construire plusieurs maisons.
 
 **Pourquoi utiliser des classes pour les applications web ?**
-- **Organisation** : Toutes les fonctionnalités liées sont regroupées ensemble
-- **Réutilisabilité** : Vous pouvez créer plusieurs instances de chat sur la même page
-- **Maintenabilité** : Plus facile de déboguer et modifier des fonctionnalités spécifiques
-- **Standard professionnel** : Ce modèle est utilisé dans des frameworks comme React, Vue et Angular
+- **Organisation** : toutes les fonctionnalités associées sont regroupées
+- **Réutilisabilité** : vous pourriez créer plusieurs instances de chat sur la même page
+- **Facilité de maintenance** : il est plus facile de déboguer et de modifier des fonctionnalités spécifiques
+- **Norme professionnelle** : ce modèle est utilisé dans des frameworks comme React, Vue et Angular
 
 Créez `app.js` avec ce JavaScript moderne et bien structuré :
 
 ```javascript
-// app.js - Logique moderne de l'application de chat
+// app.js - Modern chat application logic
 
 class ChatApp {
     constructor() {
-        // Obtenir les références des éléments du DOM que nous devons manipuler
+        // Get references to DOM elements we'll need to manipulate
         this.messages = document.getElementById("messages");
         this.form = document.getElementById("chatForm");
         this.input = document.getElementById("messageInput");
         this.sendButton = document.getElementById("sendBtn");
         
-        // Configurez ici l'URL de votre backend
-        this.BASE_URL = "http://localhost:5000"; // Mettez à jour cela pour votre environnement
+        // Configure your backend URL here
+        this.BASE_URL = "http://localhost:5000"; // Update this for your environment
         this.API_ENDPOINT = `${this.BASE_URL}/hello`;
         
-        // Configurer les écouteurs d'événements lors de la création de l'application de chat
+        // Set up event listeners when the chat app is created
         this.initializeEventListeners();
     }
     
     initializeEventListeners() {
-        // Écouter la soumission du formulaire (lorsque l'utilisateur clique sur Envoyer ou appuie sur Entrée)
+        // Listen for form submission (when user clicks Send or presses Enter)
         this.form.addEventListener("submit", (e) => this.handleSubmit(e));
         
-        // Écouter également la touche Entrée dans le champ de saisie (meilleure expérience utilisateur)
+        // Also listen for Enter key in the input field (better UX)
         this.input.addEventListener("keypress", (e) => {
             if (e.key === "Enter" && !e.shiftKey) {
                 e.preventDefault();
@@ -1501,31 +1462,31 @@ class ChatApp {
     }
     
     async handleSubmit(event) {
-        event.preventDefault(); // Empêcher le formulaire de rafraîchir la page
+        event.preventDefault(); // Prevent form from refreshing the page
         
         const messageText = this.input.value.trim();
-        if (!messageText) return; // Ne pas envoyer de messages vides
+        if (!messageText) return; // Don't send empty messages
         
-        // Fournir un retour utilisateur indiquant qu'une action est en cours
+        // Provide user feedback that something is happening
         this.setLoading(true);
         
-        // Ajouter immédiatement le message de l'utilisateur au chat (interface optimiste)
+        // Add user message to chat immediately (optimistic UI)
         this.appendMessage(messageText, "user");
         
-        // Vider le champ de saisie pour que l'utilisateur puisse taper le message suivant
+        // Clear input field so user can type next message
         this.input.value = '';
         
         try {
-            // Appeler l'API IA et attendre la réponse
+            // Call the AI API and wait for response
             const reply = await this.callAPI(messageText);
             
-            // Ajouter la réponse de l'IA au chat
+            // Add AI response to chat
             this.appendMessage(reply, "assistant");
         } catch (error) {
             console.error('API Error:', error);
             this.appendMessage("Sorry, I'm having trouble connecting right now. Please try again.", "error");
         } finally {
-            // Réactiver l'interface, que la requête réussisse ou échoue
+            // Re-enable the interface regardless of success or failure
             this.setLoading(false);
         }
     }
@@ -1578,7 +1539,7 @@ class ChatApp {
     }
 }
 
-// Initialiser l'application de chat lorsque la page se charge
+// Initialize the chat application when the page loads
 document.addEventListener("DOMContentLoaded", () => {
     new ChatApp();
 });
@@ -1590,26 +1551,26 @@ document.addEventListener("DOMContentLoaded", () => {
 ```javascript
 class ChatApp {
     constructor() {
-        // Cela s'exécute lorsque vous créez une nouvelle instance de ChatApp
-        // C'est comme la fonction "setup" pour votre chat
+        // This runs when you create a new ChatApp instance
+        // It's like the "setup" function for your chat
     }
     
     methodName() {
-        // Les méthodes sont des fonctions qui appartiennent à la classe
-        // Elles peuvent accéder aux propriétés de la classe en utilisant "this"
+        // Methods are functions that belong to the class
+        // They can access class properties using "this"
     }
 }
 ```
 
 **Modèle async/await** :
 ```javascript
-// Ancienne manière (enfer des callbacks) :
+// Old way (callback hell):
 fetch(url)
   .then(response => response.json())
   .then(data => console.log(data))
   .catch(error => console.error(error));
 
-// Manière moderne (async/await) :
+// Modern way (async/await):
 try {
     const response = await fetch(url);
     const data = await response.json();
@@ -1620,40 +1581,40 @@ try {
 ```
 
 **Programmation événementielle** :
-Au lieu de vérifier constamment si quelque chose s’est produit, on "écoute" les événements :
+Au lieu de vérifier constamment si quelque chose s’est produit, nous « écoutons » les événements :
 ```javascript
-// Lorsque le formulaire est soumis, exécutez handleSubmit
+// When form is submitted, run handleSubmit
 this.form.addEventListener("submit", (e) => this.handleSubmit(e));
 
-// Lorsque la touche Entrée est pressée, exécutez également handleSubmit
+// When Enter key is pressed, also run handleSubmit
 this.input.addEventListener("keypress", (e) => { /* ... */ });
 ```
 
 **Manipulation du DOM** :
 ```javascript
-// Créer de nouveaux éléments
+// Create new elements
 const messageElement = document.createElement("div");
 
-// Modifier leurs propriétés
+// Modify their properties
 messageElement.className = "message user";
 messageElement.innerHTML = "Hello world!";
 
-// Ajouter à la page
+// Add to the page
 this.messages.appendChild(messageElement);
 ```
 
 #### Sécurité et bonnes pratiques
 
-**Prévention des XSS** :
+**Prévention des attaques XSS** :
 ```javascript
 escapeHtml(text) {
     const div = document.createElement('div');
-    div.textContent = text;  // Ceci échappe automatiquement le HTML
+    div.textContent = text;  // This automatically escapes HTML
     return div.innerHTML;
 }
 ```
 
-**Pourquoi c’est important** : Si un utilisateur tape `<script>alert('hack')</script>`, cette fonction garantit que cela s’affiche en texte et ne s’exécute pas comme du code.
+**Pourquoi c’est important** : si un utilisateur saisit `<script>alert('hack')</script>`, cette fonction garantit que le contenu s’affiche sous forme de texte au lieu d’être exécuté comme du code.
 
 **Gestion des erreurs** :
 ```javascript
@@ -1661,46 +1622,46 @@ try {
     const reply = await this.callAPI(messageText);
     this.appendMessage(reply, "assistant");
 } catch (error) {
-    // Afficher une erreur conviviale au lieu de faire planter l'application
+    // Show user-friendly error instead of breaking the app
     this.appendMessage("Sorry, I'm having trouble...", "error");
 }
 ```
 
-**Considérations sur l’expérience utilisateur** :
-- **Interface optimiste** : Ajouter immédiatement le message de l’utilisateur, ne pas attendre la réponse du serveur
-- **États de chargement** : Désactiver les boutons et afficher "Envoi..." pendant l’attente
-- **Défilement automatique** : Garder les messages les plus récents visibles
-- **Validation des entrées** : Ne pas envoyer de messages vides
-- **Raccourcis clavier** : La touche Entrée envoie les messages (comme dans les vraies applis de chat)
+**Considérations relatives à l’expérience utilisateur** :
+- **Interface optimiste** : ajoutez immédiatement le message de l’utilisateur, sans attendre la réponse du serveur
+- **États de chargement** : désactivez les boutons et affichez « Envoi en cours… » pendant l’attente
+- **Défilement automatique** : gardez les messages les plus récents visibles
+- **Validation de la saisie** : n’envoyez pas de messages vides
+- **Raccourcis clavier** : la touche Entrée envoie les messages (comme dans les applications de chat réelles)
 
 #### Comprendre le flux de l’application
 
-1. **Chargement de la page** → l’événement `DOMContentLoaded` se déclenche → création d’une `new ChatApp()`
-2. **Exécution du constructeur** → obtention des références DOM → configuration des écouteurs d’événements
-3. **L’utilisateur saisit un message** → appuie sur Entrée ou clique sur Envoyer → exécution de `handleSubmit`
-4. **handleSubmit** → validation de l’entrée → affichage de l’état de chargement → appel à l’API
-5. **Réponse de l’API** → ajout du message IA au chat → réactivation de l’interface
+1. **La page se charge** → l’événement `DOMContentLoaded` se déclenche → `new ChatApp()` est créé
+2. **Le constructeur s’exécute** → récupère les références des éléments DOM → configure les écouteurs d’événements
+3. **L’utilisateur saisit un message** → appuie sur Entrée ou clique sur Envoyer → `handleSubmit` s’exécute
+4. **handleSubmit** → valide la saisie → affiche l’état de chargement → appelle l’API
+5. **L’API répond** → ajoute le message de l’IA au chat → réactive l’interface
 6. **Prêt pour le message suivant** → l’utilisateur peut continuer à discuter
 
-Cette architecture est évolutive – vous pouvez facilement ajouter des fonctionnalités comme l’édition de messages, les téléchargements de fichiers ou plusieurs fils de conversation sans réécrire la structure de base.
+Cette architecture est évolutive : vous pourriez facilement ajouter des fonctionnalités comme la modification de messages, l’envoi de fichiers ou plusieurs fils de conversation sans réécrire la structure de base.
 
-### 🎯 Vérification pédagogique : Architecture frontend moderne
+### 🎯 Point pédagogique : architecture frontend moderne
 
-**Compréhension de l’architecture** : Vous avez mis en œuvre une application à page unique complète en utilisant des modèles JavaScript modernes. Cela représente un développement frontend de niveau professionnel.
+**Compréhension de l’architecture** : vous avez mis en œuvre une application monopage complète en utilisant des modèles JavaScript modernes. Cela représente un niveau de développement frontend professionnel.
 
-**Concepts clés maîtrisés** :
-- **Architecture basée sur des classes ES6** : code organisé et maintenable
+**Principaux concepts maîtrisés** :
+- **Architecture de classes ES6** : structure de code organisée et facile à maintenir
 - **Modèles async/await** : programmation asynchrone moderne
-- **Programmation événementielle** : conception d’interfaces réactives
-- **Bonnes pratiques de sécurité** : prévention des XSS et validation d’entrées
+- **Programmation événementielle** : conception d’interfaces utilisateur réactives
+- **Bonnes pratiques de sécurité** : prévention des attaques XSS et validation des saisies
 
-**Lien avec l’industrie** : Les modèles que vous avez appris (architecture orientée classe, opérations asynchrones, manipulation du DOM) forment la base des frameworks modernes comme React, Vue et Angular. Vous construisez avec la même logique architecturale utilisée dans les applications en production.
+**Lien avec l’industrie** : les modèles que vous avez appris (architecture fondée sur des classes, opérations asynchrones, manipulation du DOM) constituent la base de frameworks modernes comme React, Vue et Angular. Vous développez selon les mêmes principes architecturaux que ceux utilisés dans les applications en production.
 
-**Question de réflexion** : Comment étendriez-vous cette application de chat pour gérer plusieurs conversations ou l’authentification utilisateur ? Réfléchissez aux changements architecturaux nécessaires et à l’évolution de la structure de la classe.
+**Question de réflexion** : comment étendriez-vous cette application de chat pour gérer plusieurs conversations ou l’authentification des utilisateurs ? Pensez aux modifications architecturales nécessaires et à l’évolution de la structure des classes.
 
 ### Styliser votre interface de chat
 
-Créons maintenant une interface de chat moderne et visuellement attrayante avec du CSS. Un bon style donne à votre application un aspect professionnel et améliore l’expérience utilisateur globale. Nous utiliserons des fonctionnalités CSS modernes comme Flexbox, CSS Grid et les variables personnalisées pour un design responsive et accessible.
+Créons maintenant une interface de chat moderne et attrayante avec CSS. Un bon style donne à votre application une apparence professionnelle et améliore l’expérience utilisateur globale. Nous utiliserons des fonctionnalités CSS modernes comme Flexbox, CSS Grid et les propriétés personnalisées pour créer un design adaptatif et accessible.
 
 Créez `styles.css` avec ces styles complets :
 
@@ -1962,165 +1923,163 @@ body {
 ```
 
 **Comprendre l’architecture CSS :**
-- **Utilise** les propriétés personnalisées CSS (variables) pour un thème cohérent et une maintenance aisée
-- **Implémente** un layout Flexbox pour un design responsive et un alignement approprié
-- **Inclut** des animations douces pour l’apparition des messages sans être distrayantes
-- **Fournit** une distinction visuelle entre les messages utilisateur, les réponses IA et les états d’erreur
-- **Supporte** un design responsive fonctionnel sur ordinateurs et mobiles
-- **Prend en compte** l’accessibilité avec les préférences de réduction des animations et des contrastes appropriés
-- **Propose** un support du mode sombre selon les préférences système de l’utilisateur
+- **Utilise** des propriétés personnalisées CSS (variables) pour assurer une thématique cohérente et faciliter la maintenance
+- **Met en œuvre** une mise en page Flexbox pour une conception adaptative et un alignement adéquat
+- **Inclut** des animations fluides pour l’apparition des messages, sans être distrayantes
+- **Fournit** une distinction visuelle entre les messages de l’utilisateur, les réponses de l’IA et les états d’erreur
+- **Prend en charge** une conception adaptative qui fonctionne sur les ordinateurs de bureau et les appareils mobiles
+- **Tient compte** de l’accessibilité grâce aux préférences de réduction des animations et à des rapports de contraste adéquats
+- **Propose** un mode sombre en fonction des préférences système de l’utilisateur
 
-### Configuration de l’URL de votre backend
+### Configurer l’URL de votre backend
 
-La dernière étape consiste à mettre à jour la `BASE_URL` dans votre JavaScript pour qu’elle corresponde à votre serveur backend :
+Si vous suivez le tutoriel fondé sur les classes, définissez l’adresse du backend dans le constructeur :
 
 ```javascript
-// Pour le développement local
 this.BASE_URL = "http://localhost:5000";
-
-// Pour GitHub Codespaces (remplacez par votre URL réelle)
-this.BASE_URL = "https://your-codespace-name-5000.app.github.dev";
 ```
 
 **Déterminer l’URL de votre backend :**
-- **Développement local** : Utilisez `http://localhost:5000` si vous exécutez frontend et backend localement
-- **Codespaces** : Retrouvez l’URL de votre backend dans l’onglet Ports après avoir rendu le port 5000 public
-- **Production** : Remplacez par votre domaine réel lors du déploiement sur un service d’hébergement
+- **Développement local** : utilisez `http://localhost:5000` si le frontend et le backend s’exécutent tous deux localement
+- **Codespaces** : le transfert de port privé ci-dessus utilise la même adresse. Le [frontend fourni](../../../9-chat-project/solution/frontend/app.js) utilise un `const BASE_URL` plutôt qu’une propriété de classe ; sa valeur par défaut correspond déjà.
+- **Production** : remplacez-la par votre véritable domaine lors du déploiement sur un service d’hébergement
 
-> 💡 **Conseil de test** : Vous pouvez tester votre backend directement en visitant l’URL racine dans votre navigateur. Vous devriez voir le message de bienvenue de votre serveur FastAPI.
+> 💡 **Conseil de test** : vous pouvez tester directement votre backend en accédant à l’URL racine dans votre navigateur. Vous devriez voir le message d’accueil de votre serveur FastAPI.
 
 
 
-## Test et déploiement
+## Tests et déploiement
 
-Maintenant que vous avez construit les composants frontend et backend, testons que tout fonctionne ensemble et explorons les options de déploiement pour partager votre assistant de chat avec d’autres.
+Maintenant que vous avez créé les composants frontend et backend, testons leur bon fonctionnement conjoint et découvrons les options de déploiement pour partager votre assistant de chat avec d’autres personnes.
 
-### Flux de test local
+### Procédure de test local
 
 Suivez ces étapes pour tester votre application complète :
 
 ```mermaid
 graph TD
-    A[Démarrer le serveur backend] --> B[Configurer les variables d'environnement]
-    B --> C[Tester les points de terminaison API]
-    C --> D[Ouvrir le frontend dans le navigateur]
-    D --> E[Tester la fonctionnalité de chat]
-    E --> F[Déboguer les problèmes éventuels]
+    A[Start Backend Server] --> B[Configure Environment Variables]
+    B --> C[Test API Endpoints]
+    C --> D[Open Frontend in Browser]
+    D --> E[Test Chat Functionality]
+    E --> F[Debug Any Issues]
 ```
-**Processus de test étape par étape :**
+
+**Procédure de test étape par étape :**
 
 1. **Démarrez votre serveur backend** :
    ```bash
-   cd backend
-   source venv/bin/activate  # ou venv\Scripts\activate sous Windows
+   cd 9-chat-project/solution/backend/python
+   source venv/bin/activate  # or venv\Scripts\activate on Windows
    python api.py
    ```
 
 2. **Vérifiez que l’API fonctionne** :
    - Ouvrez `http://localhost:5000` dans votre navigateur
-   - Vous devriez voir le message de bienvenue de votre serveur FastAPI
+   - Vous devriez voir le message d’accueil de votre serveur FastAPI
 
 3. **Ouvrez votre frontend** :
-   - Naviguez dans votre dossier frontend
-   - Ouvrez `index.html` dans votre navigateur
+   - Accédez au répertoire de votre frontend
+   - Ouvrez `index.html` dans votre navigateur web
    - Ou utilisez l’extension Live Server de VS Code pour une meilleure expérience de développement
 
 4. **Testez la fonctionnalité de chat** :
-   - Tapez un message dans le champ de saisie
-   - Cliquez sur "Envoyer" ou appuyez sur Entrée
+   - Saisissez un message dans le champ de saisie
+   - Cliquez sur « Envoyer » ou appuyez sur Entrée
    - Vérifiez que l’IA répond de manière appropriée
-   - Consultez la console du navigateur pour détecter d’éventuelles erreurs JavaScript
+   - Vérifiez dans la console du navigateur qu’il n’y a pas d’erreurs JavaScript
 
-### Dépannage des problèmes courants
+### Résolution des problèmes courants
 
-| Problème           | Symptômes                      | Solution                                       |
-|--------------------|-------------------------------|------------------------------------------------|
-| **Erreur CORS**    | Le frontend n’atteint pas le backend | Assurez-vous que CORSMiddleware de FastAPI est configuré correctement |
-| **Erreur clé API** | Réponses 401 Unauthorized       | Vérifiez votre variable d’environnement `GITHUB_TOKEN`    |
-| **Connexion refusée** | Erreurs réseau dans le frontend | Vérifiez l’URL du backend et que le serveur Flask tourne    |
-| **Pas de réponse IA** | Réponses vides ou erreurs     | Consultez les logs backend pour quota API ou problèmes d’authentification |
+| Problème | Symptômes | Solution |
+|---------|----------|----------|
+| **Erreur CORS** | Le frontend ne parvient pas à joindre le backend | Vérifiez que CORSMiddleware de FastAPI est correctement configuré |
+| **Erreur de clé API** | Réponses 401 Unauthorized | Vérifiez votre variable d’environnement `LLM_API_KEY` |
+| **Connexion refusée** | Erreurs réseau dans le frontend | Vérifiez l’URL du backend et que le serveur FastAPI est en cours d’exécution |
+| **Aucune réponse de l’IA** | Réponses vides ou erreurs | Consultez les journaux du backend pour repérer les problèmes de quota API ou d’authentification |
 
-**Étapes courantes de débogage :**
-- **Vérifiez** la console des outils de développement du navigateur pour les erreurs JavaScript
-- **Confirmez** dans l’onglet Réseau que les requêtes API sont bien envoyées et reçoivent une réponse
-- **Examinez** la sortie terminal du backend pour les erreurs Python ou API
-- **Assurez-vous** que les variables d’environnement sont correctement chargées et accessibles
+**Étapes de débogage courantes :**
+- **Vérifiez** la console des outils de développement du navigateur pour repérer les erreurs JavaScript
+- **Vérifiez** dans l’onglet Réseau que les requêtes et les réponses de l’API aboutissent
+- **Consultez** la sortie du terminal backend pour repérer les erreurs Python ou les problèmes d’API
+- **Confirmez** que les variables d’environnement sont correctement chargées et accessibles
 
-## 📈 Votre progression dans le développement d’applications AI
+## 📈 Votre parcours vers la maîtrise du développement d’applications IA
 
 ```mermaid
 timeline
-    title Parcours complet de développement d'une application IA
+    title Complete AI Application Development Journey
     
-    section Fondations de l'IA
-        Comprendre l'IA générative
-            : Comprendre les concepts de reconnaissance de motifs
-            : Maîtriser le contrôle des paramètres IA
-            : Apprendre les techniques d'ingénierie de prompt
+    section AI Foundations
+        Understanding Generative AI
+            : Grasp pattern recognition concepts
+            : Master AI parameter control
+            : Learn prompt engineering techniques
         
-        Intégration des modèles GitHub
-            : Naviguer sur les plateformes de services IA
-            : Gérer l'authentification en toute sécurité
-            : Optimiser les paramètres du modèle
+        AI Provider Integration
+            : Navigate AI service platforms
+            : Handle authentication securely
+            : Optimize model parameters
     
-    section Développement Backend
-        Architecture API Python
-            : Construire des applications FastAPI
-            : Implémenter des opérations asynchrones
-            : Créer des points d'accès sécurisés
+    section Backend Development
+        Python API Architecture
+            : Build FastAPI applications
+            : Implement async operations
+            : Create secure endpoints
         
-        Intégration des services IA
-            : Se connecter aux APIs IA externes
-            : Gérer la limitation de débit
-            : Implémenter des limites d'erreur
+        AI Service Integration
+            : Connect to external AI APIs
+            : Handle rate limiting
+            : Implement error boundaries
     
-    section Maîtrise Frontend
-        Patterns modernes JavaScript
-            : Maîtriser l'architecture des classes ES6
-            : Implémenter les flux async/await
-            : Construire des interfaces réactives
+    section Frontend Mastery
+        Modern JavaScript Patterns
+            : Master ES6 class architecture
+            : Implement async/await flows
+            : Build responsive interfaces
         
-        Expérience utilisateur en temps réel
-            : Créer des interfaces de chat dynamiques
-            : Gérer les états de chargement
-            : Optimiser les interactions utilisateur
+        Real-time User Experience
+            : Create dynamic chat interfaces
+            : Handle loading states
+            : Optimize user interactions
     
-    section Prêt pour la production
-        Sécurité & Performance
-            : Implémenter une gestion sécurisée des tokens
-            : Prévenir les vulnérabilités XSS
-            : Optimiser les performances API
+    section Production Readiness
+        Security & Performance
+            : Implement secure token management
+            : Prevent XSS vulnerabilities
+            : Optimize API performance
         
-        Déploiement professionnel
-            : Construire des architectures évolutives
-            : Créer un code maintenable
-            : Documenter les processus de développement
+        Professional Deployment
+            : Build scalable architectures
+            : Create maintainable code
+            : Document development processes
 ```
-**🎓 Étape de graduation** : Vous avez construit avec succès une application complète alimentée par l’IA utilisant les mêmes technologies et architectures que celles qui animent les assistants IA modernes. Ces compétences représentent l’intersection entre le développement web traditionnel et l’intégration avancée d’IA.
 
-**🔄 Capacités de niveau supérieur** :
-- Prêt à explorer des frameworks AI avancés (LangChain, LangGraph)
-- Préparé à créer des applications AI multimodales (texte, image, voix)
-- Équipé pour implémenter des bases de données vectorielles et systèmes de recherche
-- Fondations posées pour l’apprentissage machine et l’ajustement fin des modèles AI
+**🎓 Étape de fin de parcours** : vous avez réussi à créer une application complète propulsée par l’IA en utilisant les mêmes technologies et modèles architecturaux que ceux qui alimentent les assistants IA modernes. Ces compétences se situent à la croisée du développement web traditionnel et de l’intégration de l’IA de pointe.
+
+**🔄 Compétences de niveau supérieur** :
+- Prêt à explorer des frameworks d’IA avancés (LangChain, LangGraph)
+- Préparé à créer des applications IA multimodales (texte, image, voix)
+- En mesure de mettre en œuvre des bases de données vectorielles et des systèmes de récupération
+- Bases posées pour l’apprentissage automatique et le réglage fin des modèles d’IA
 
 ## Défi GitHub Copilot Agent 🚀
 
 Utilisez le mode Agent pour relever le défi suivant :
 
-**Description :** Améliorez l’assistant de chat en ajoutant l’historique des conversations et la persistance des messages. Ce défi vous aidera à comprendre comment gérer l’état dans les applications de chat et implémenter le stockage des données pour améliorer l’expérience utilisateur.
+**Description :** Améliorez l’assistant de chat en ajoutant un historique des conversations et la persistance des messages. Ce défi vous aidera à comprendre comment gérer l’état dans les applications de chat et à mettre en œuvre le stockage des données pour améliorer l’expérience utilisateur.
 
-**Consigne :** Modifiez l’application de chat pour inclure un historique des conversations qui persiste entre les sessions. Ajoutez la fonctionnalité pour sauvegarder les messages dans le stockage local, afficher l’historique à l’ouverture de la page, et inclure un bouton "Effacer l’historique". Implémentez également des indicateurs de saisie et des horodatages des messages pour rendre l’expérience plus réaliste.
+**Consigne :** Modifiez l’application de chat pour inclure un historique des conversations qui persiste entre les sessions. Ajoutez une fonctionnalité permettant d’enregistrer les messages de chat dans le stockage local, d’afficher l’historique des conversations au chargement de la page et d’inclure un bouton « Effacer l’historique ». Ajoutez également des indicateurs de saisie et des horodatages aux messages pour rendre l’expérience de chat plus réaliste.
 
-En savoir plus sur le [mode agent](https://code.visualstudio.com/blogs/2025/02/24/introducing-copilot-agent-mode) ici.
+Pour en savoir plus sur le [mode Agent](https://code.visualstudio.com/blogs/2025/02/24/introducing-copilot-agent-mode), cliquez ici.
 
-## Projet : Construisez votre assistant AI personnel
+## Devoir : créer votre assistant IA personnel
 
-Vous allez maintenant créer votre propre implémentation d’assistant AI. Plutôt que de simplement reproduire le code du tutoriel, c’est l’occasion d’appliquer les concepts tout en construisant quelque chose qui reflète vos intérêts et cas d’usage.
+Vous allez maintenant créer votre propre assistant IA. Au lieu de simplement reproduire le code du tutoriel, vous aurez l’occasion d’appliquer les concepts tout en créant quelque chose qui reflète vos propres intérêts et cas d’utilisation.
 
 ### Exigences du projet
 
-Organisons votre projet avec une structure propre et organisée :
+Commençons par configurer votre projet avec une structure claire et organisée :
 
 ```text
 my-ai-assistant/
@@ -2136,69 +2095,69 @@ my-ai-assistant/
 └── README.md           # Tell the world about your creation
 ```
 
-### Tâches principales d’implémentation
+### Tâches principales de mise en œuvre
 
-**Développement backend :**
-- **Prenez** notre code FastAPI et faites-le vôtre
-- **Créez** une personnalité AI unique – peut-être un assistant cuisine, un partenaire d’écriture créative, ou un compagnon d’études ?
-- **Ajoutez** une gestion robuste des erreurs pour que votre app ne plante pas en cas de problème
-- **Rédigez** une documentation claire pour que quiconque puisse comprendre le fonctionnement de votre API
+**Développement du backend :**
+- **Reprenez** notre code FastAPI et appropriez-vous-le
+- **Créez** une personnalité unique pour l’IA : pourquoi pas un assistant culinaire serviable, un partenaire d’écriture créative ou un compagnon d’étude ?
+- **Ajoutez** une gestion robuste des erreurs pour que votre application ne plante pas en cas de problème
+- **Rédigez** une documentation claire pour toute personne souhaitant comprendre le fonctionnement de votre API
 
-**Développement frontend :**
-- **Concevez** une interface de chat intuitive et accueillante
-- **Écrivez** un JavaScript propre et moderne dont vous serez fier devant d’autres développeurs
-- **Créez** un style personnalisé reflétant la personnalité de votre AI – fun et coloré ? Sobre et minimaliste ? À vous de voir !
-- **Assurez-vous** que ça fonctionne parfaitement sur téléphones et ordinateurs
+**Développement du frontend :**
+- **Créez** une interface de chat intuitive et accueillante
+- **Écrivez** du JavaScript propre et moderne que vous serez fier de présenter à d’autres développeurs
+- **Concevez** un style personnalisé qui reflète la personnalité de votre IA : amusant et coloré ? Épuré et minimaliste ? À vous de choisir !
+- **Assurez-vous** que l’application fonctionne parfaitement sur les téléphones et les ordinateurs
 
 **Exigences de personnalisation :**
-- **Choisissez** un nom et une personnalité uniques pour votre assistant AI – peut-être quelque chose qui reflète vos centres d’intérêt ou les problèmes que vous souhaitez résoudre
-- **Personnalisez** le design visuel pour coller à l’ambiance de votre assistant
-- **Rédigez** un message de bienvenue engageant qui donne envie de commencer à discuter
-- **Testez** votre assistant avec divers types de questions pour voir ses réactions
+- **Choisissez** un nom et une personnalité uniques pour votre assistant IA : quelque chose qui reflète vos intérêts ou les problèmes que vous souhaitez résoudre, par exemple
+- **Personnalisez** le design visuel pour qu’il corresponde au style de votre assistant
+- **Rédigez** un message d’accueil captivant qui donne envie de commencer à discuter
+- **Testez** votre assistant avec différents types de questions pour voir comment il répond
 
-### Idées d’améliorations (optionnel)
+### Idées d’amélioration (facultatif)
 
-Envie d’aller plus loin ? Voici quelques idées amusantes à explorer :
+Envie de faire passer votre projet au niveau supérieur ? Voici quelques idées amusantes à explorer :
 
-| Fonctionnalité       | Description                          | Compétences exercées                |
-|---------------------|------------------------------------|-----------------------------------|
-| **Historique des messages** | Mémoriser les conversations même après rafraîchissement | Manipulation du localStorage, gestion JSON |
-| **Indicateurs de saisie** | Afficher "IA est en train d’écrire..." pendant l’attente | Animations CSS, programmation asynchrone |
-| **Horodatage des messages** | Afficher l’heure d’envoi de chaque message | Formatage date/heure, design UX |
-| **Exporter la conversation** | Permettre à l’utilisateur de télécharger ses échanges | Gestion fichiers, export de données |
-| **Changement de thème** | Basculer entre mode clair/sombre | Variables CSS, préférences utilisateur |
-| **Saisie vocale** | Ajouter la fonction reconnaissance vocale | API Web, accessibilité |
+| Fonctionnalité | Description | Compétences mises en pratique |
+|---------|-------------|------------------------|
+| **Historique des messages** | Conserver les conversations même après l’actualisation de la page | Utilisation de localStorage, traitement JSON |
+| **Indicateurs de saisie** | Afficher « L’IA est en train d’écrire… » pendant l’attente des réponses | Animations CSS, programmation asynchrone |
+| **Horodatages des messages** | Afficher la date et l’heure d’envoi de chaque message | Formatage de date et d’heure, conception UX |
+| **Exporter la conversation** | Permettre aux utilisateurs de télécharger leur conversation | Gestion de fichiers, exportation de données |
+| **Changement de thème** | Basculer entre le mode clair et le mode sombre | Variables CSS, préférences utilisateur |
+| **Saisie vocale** | Ajouter la fonctionnalité de conversion de la parole en texte | API Web, accessibilité |
 
 ### Tests et documentation
 
 **Assurance qualité :**
-- **Testez** votre application avec différents types de saisies et cas limites
-- **Vérifiez** que le design responsive fonctionne sur plusieurs tailles d’écran
-- **Contrôlez** l’accessibilité avec navigation clavier et lecteurs d’écran
-- **Validez** le HTML et CSS pour la conformité aux standards
+- **Testez** votre application avec différents types de données d’entrée et des cas limites
+- **Vérifiez** que le design adaptatif fonctionne sur différentes tailles d’écran
+- **Vérifiez** l’accessibilité à l’aide de la navigation au clavier et des lecteurs d’écran
+- **Validez** la conformité du HTML et du CSS aux normes
 
-**Exigences de documentation :**
-- **Rédigez** un README.md expliquant votre projet et comment le lancer
-- **Incluez** des captures d’écran de votre interface de chat en action
-- **Documentez** les fonctionnalités ou personnalisations uniques que vous avez ajoutées
-- **Fournissez** des instructions d’installation claires pour d’autres développeurs
+**Exigences en matière de documentation :**
+- **Rédigez** un README.md expliquant votre projet et comment l’exécuter
+- **Incluez** des captures d’écran de votre interface de clavardage en action
+- **Documentez** toute fonctionnalité ou personnalisation unique que vous avez ajoutée
+- **Fournissez** des instructions d’installation claires pour les autres développeurs
 
-### Consignes de rendu
+### Consignes de remise
 
-**Livrables du projet :**
+**Éléments à remettre :**
 1. Dossier complet du projet avec tout le code source
-2. README.md avec description et instructions d’installation
-3. Captures d’écran démontrant votre assistant de chat en fonctionnement
-4. Brève réflexion sur ce que vous avez appris et les défis rencontrés
+2. README.md avec la description du projet et les instructions d’installation
+3. Captures d’écran montrant votre assistant de clavardage en action
+4. Brève réflexion sur ce que vous avez appris et les difficultés que vous avez rencontrées
 
 **Critères d’évaluation :**
-- **Fonctionnalité** : L’assistant de chat fonctionne-t-il comme attendu ?
-- **Qualité du code** : Le code est-il bien organisé, commenté et maintenable ?
-- **Design** : L’interface est-elle esthétique et facile à utiliser ?
-- **Créativité** : Quelle est l’originalité et la personnalisation de votre réalisation ?
-- **Documentation** : Les instructions sont-elles claires et complètes ?
+- **Fonctionnalité** : L’assistant de clavardage fonctionne-t-il comme prévu ?
+- **Qualité du code** : Le code est-il bien organisé, commenté et facile à maintenir ?
+- **Design** : L’interface est-elle visuellement attrayante et conviviale ?
+- **Créativité** : Dans quelle mesure votre réalisation est-elle originale et personnalisée ?
+- **Documentation** : Les instructions d’installation sont-elles claires et complètes ?
 
-> 💡 **Conseil pour réussir** : Commencez par les exigences de base, puis ajoutez des améliorations une fois que tout fonctionne. Concentrez-vous sur une expérience principale soignée avant d’ajouter des fonctionnalités avancées.
+> 💡 **Conseil pour réussir** : Commencez par les exigences de base, puis ajoutez des améliorations une fois que tout fonctionne. Concentrez-vous sur la création d’une expérience de base soignée avant d’ajouter des fonctionnalités avancées.
 
 ## Solution
 
@@ -2206,11 +2165,11 @@ Envie d’aller plus loin ? Voici quelques idées amusantes à explorer :
 
 ## Défis bonus
 
-Prêt à faire passer votre assistant AI au niveau supérieur ? Essayez ces défis avancés qui approfondiront votre compréhension de l’intégration IA et du développement web.
+Prêt à faire passer votre assistant IA au niveau supérieur ? Essayez ces défis avancés qui approfondiront votre compréhension de l’intégration de l’IA et du développement Web.
 
 ### Personnalisation de la personnalité
 
-La vraie magie arrive quand vous donnez une personnalité unique à votre assistant AI. Expérimentez avec différents prompts système pour créer des assistants spécialisés :
+La véritable magie opère lorsque vous donnez une personnalité unique à votre assistant IA. Expérimentez différents prompts système pour créer des assistants spécialisés :
 
 **Exemple d’assistant professionnel :**
 ```python
@@ -2227,65 +2186,67 @@ call_llm(message, "You are an enthusiastic creative writing coach. Help users de
 call_llm(message, "You are a patient senior developer who explains complex programming concepts using simple analogies and practical examples.")
 ```
 
+### Améliorations du frontend
 
-### Améliorations frontend
-
-Transformez votre interface de chat avec ces améliorations visuelles et fonctionnelles :
+Transformez votre interface de clavardage grâce à ces améliorations visuelles et fonctionnelles :
 
 **Fonctionnalités CSS avancées :**
-- **Implémentez** des animations douces des messages et des transitions
-- **Ajoutez** des designs personnalisés pour les bulles de chat avec formes CSS et dégradés
-- **Créez** une animation d’indicateur de saisie quand l’IA "réfléchit"
-- **Concevez** des réactions emoji ou un système d’évaluation des messages
+- **Implémentez** des animations et des transitions fluides pour les messages
+- **Ajoutez** des bulles de clavardage personnalisées avec des formes et des dégradés CSS
+- **Créez** une animation d’indicateur de saisie pour signaler que l’IA « réfléchit »
+- **Concevez** des réactions avec des émojis ou un système d’évaluation des messages
 
 **Améliorations JavaScript :**
-- **Ajoutez** des raccourcis clavier (Ctrl+Entrée pour envoyer, Échap pour vider la saisie)
-- **Implémentez** une fonction de recherche et filtrage des messages
-- **Créez** une option d’exportation de conversation (téléchargement texte ou JSON)
-- **Ajoutez** une sauvegarde automatique dans localStorage pour éviter la perte des messages
+- **Ajoutez** des raccourcis clavier (Ctrl+Enter pour envoyer, Échap pour effacer le champ de saisie)
+- **Implémentez** une fonctionnalité de recherche et de filtrage des messages
+- **Créez** une fonctionnalité d’exportation des conversations (téléchargement au format texte ou JSON)
+- **Ajoutez** une sauvegarde automatique dans localStorage pour éviter de perdre des messages
 
-### Intégration IA avancée
+### Intégration avancée de l’IA
 
-**Personnalités AI multiples :**
-- **Créez** un menu déroulant pour changer de personnalité AI
-- **Sauvegardez** la personnalité préférée de l’utilisateur dans localStorage
-- **Implémentez** la gestion de contexte qui maintient le flux de la conversation
-- **Implémentez** des suggestions intelligentes basées sur le sujet de la conversation  
-- **Créez** des boutons de réponse rapide pour les questions courantes  
+**Personnalités multiples de l’IA :**
+- **Créez** une liste déroulante pour passer d’une personnalité d’IA à une autre
+- **Enregistrez** la personnalité préférée de l’utilisateur dans localStorage
+- **Implémentez** un changement de contexte qui préserve le fil de la conversation
 
-> 🎯 **Objectif d'apprentissage** : Ces défis bonus vous aident à comprendre les modèles avancés de développement web et les techniques d’intégration de l’IA utilisées dans les applications en production.  
+**Fonctionnalités de réponse intelligente :**
+- **Ajoutez** la prise en compte du contexte de la conversation (l’IA se souvient des messages précédents)
+- **Implémentez** des suggestions pertinentes en fonction du sujet de la conversation
+- **Créez** des boutons de réponse rapide pour les questions fréquentes
 
-## Résumé et étapes suivantes  
+> 🎯 **Objectif d’apprentissage** : Ces défis bonus vous aident à comprendre les modèles avancés de développement Web et les techniques d’intégration de l’IA utilisés dans les applications en production.
 
-Félicitations ! Vous avez réussi à construire un assistant de chat complet piloté par IA à partir de zéro. Ce projet vous a permis d’acquérir une expérience pratique avec les technologies modernes de développement web et l’intégration de l’IA – des compétences de plus en plus précieuses dans le paysage technologique actuel.  
+## Résumé et prochaines étapes
 
-### Ce que vous avez accompli  
+Félicitations ! Vous avez réussi à créer de toutes pièces un assistant de clavardage complet alimenté par l’IA. Ce projet vous a permis d’acquérir une expérience pratique des technologies modernes de développement Web et de l’intégration de l’IA – des compétences de plus en plus précieuses dans le paysage technologique actuel.
 
-Au cours de cette leçon, vous avez maîtrisé plusieurs technologies et concepts clés :  
+### Ce que vous avez accompli
 
-**Développement Backend :**  
-- **Intégré** l’API GitHub Models pour la fonctionnalité IA  
-- **Construit** une API RESTful avec Flask en gérant correctement les erreurs  
-- **Implémenté** une authentification sécurisée utilisant les variables d’environnement  
-- **Configuré** le CORS pour les requêtes cross-origin entre frontend et backend  
+Tout au long de cette leçon, vous avez maîtrisé plusieurs technologies et concepts clés :
 
-**Développement Frontend :**  
-- **Créé** une interface de chat responsive en HTML sémantique  
-- **Implémenté** du JavaScript moderne avec async/await et une architecture orientée classes  
-- **Conçu** une interface utilisateur attractive avec CSS Grid, Flexbox et animations  
-- **Ajouté** des fonctionnalités d’accessibilité et des principes de design responsive  
+**Développement backend :**
+- **Avez intégré** un fournisseur de modèles d’IA (Microsoft Foundry ou Ollama) pour les fonctionnalités d’IA
+- **Avez créé** une API RESTful avec FastAPI et une gestion appropriée des erreurs
+- **Avez mis en œuvre** une authentification sécurisée à l’aide de variables d’environnement
+- **Avez configuré** CORS pour les requêtes interorigines entre le frontend et le backend
 
-**Intégration Full-Stack :**  
-- **Connecté** frontend et backend via des appels API HTTP  
-- **Géré** les interactions utilisateurs en temps réel et le flux de données asynchrones  
-- **Implémenté** la gestion des erreurs et le retour utilisateur dans toute l’application  
-- **Testé** le workflow complet de l’application depuis la saisie utilisateur jusqu’à la réponse IA  
+**Développement frontend :**
+- **Avez créé** une interface de clavardage adaptative à l’aide de HTML sémantique
+- **Avez mis en œuvre** du JavaScript moderne avec async/await et une architecture basée sur des classes
+- **Avez conçu** une interface utilisateur attrayante avec CSS Grid, Flexbox et des animations
+- **Avez ajouté** des fonctionnalités d’accessibilité et appliqué les principes du design adaptatif
 
-### Résultats clés d’apprentissage  
+**Intégration full-stack :**
+- **Avez connecté** le frontend et le backend au moyen d’appels d’API HTTP
+- **Avez géré** les interactions utilisateur en temps réel et les flux de données asynchrones
+- **Avez mis en œuvre** la gestion des erreurs et les retours aux utilisateurs dans toute l’application
+- **Avez testé** le flux de travail complet de l’application, de la saisie de l’utilisateur à la réponse de l’IA
+
+### Principaux acquis d’apprentissage
 
 ```mermaid
 mindmap
-  root((Compétences de l'application de chat IA))
+  root((AI Chat App Skills))
     API Integration
       Authentication
       Error Handling
@@ -2302,72 +2263,76 @@ mindmap
       Prompt Engineering
       Model Parameters
       Conversation Flow
-```  
-Ce projet vous a introduit aux fondamentaux de la construction d’applications pilotées par IA, qui représentent l’avenir du développement web. Vous comprenez maintenant comment intégrer des capacités IA dans des applications web traditionnelles, créant des expériences utilisateurs attrayantes qui paraissent intelligentes et réactives.  
+```
 
-### Applications professionnelles  
+Ce projet vous a initié aux principes fondamentaux de la création d’applications alimentées par l’IA, qui représentent l’avenir du développement Web. Vous comprenez maintenant comment intégrer les capacités de l’IA aux applications Web traditionnelles pour créer des expériences utilisateur attrayantes, intelligentes et réactives.
 
-Les compétences que vous avez développées dans cette leçon sont directement applicables aux carrières modernes du développement logiciel :  
+### Applications professionnelles
 
-- **Développement web full-stack** avec des frameworks et API modernes  
-- **Intégration IA** dans les applications web et mobiles  
-- **Conception et développement d’API** pour des architectures microservices  
-- **Développement d’interfaces utilisateur** avec un focus sur l’accessibilité et le design responsive  
-- **Pratiques DevOps** incluant la configuration d’environnement et le déploiement  
+Les compétences que vous avez développées dans cette leçon sont directement applicables aux carrières modernes en développement logiciel :
 
-### Poursuivre votre parcours de développement IA  
+- **Développement Web full-stack** à l’aide de frameworks et d’API modernes
+- **Intégration de l’IA** dans les applications Web et mobiles
+- **Conception et développement d’API** pour les architectures de microservices
+- **Développement d’interfaces utilisateur** axé sur l’accessibilité et le design adaptatif
+- **Pratiques DevOps**, notamment la configuration de l’environnement et le déploiement
 
-**Étapes d’apprentissage suivantes :**  
-- **Explorer** des modèles IA et APIs plus avancés (GPT-4, Claude, Gemini)  
-- **Apprendre** les techniques d’ingénierie de prompt pour de meilleures réponses IA  
-- **Étudier** la conception de conversation et les principes UX des chatbots  
-- **S’informer** sur la sécurité IA, l’éthique et les pratiques responsables de développement IA  
-- **Construire** des applications plus complexes avec mémoire de conversation et conscience du contexte  
+### Poursuivre votre parcours en développement de l’IA
 
-**Idées de projets avancés :**  
-- Salles de chat multi-utilisateurs avec modération IA  
-- Chatbots de service client pilotés par IA  
-- Assistants de tutorat éducatif personnalisés  
-- Collaborateurs d’écriture créative avec différentes personnalités IA  
-- Assistants pour la documentation technique à destination des développeurs  
+**Prochaines étapes d’apprentissage :**
+- **Explorez** des modèles et des API d’IA plus avancés (GPT-4, Claude, Gemini)
+- **Apprenez** des techniques d’ingénierie des prompts pour obtenir de meilleures réponses de l’IA
+- **Étudiez** la conception de conversations et les principes d’expérience utilisateur des chatbots
+- **Étudiez** la sécurité de l’IA, l’éthique et les pratiques de développement responsable de l’IA
+- **Créez** des applications plus complexes dotées d’une mémoire conversationnelle et d’une prise en compte du contexte
 
-## Démarrer avec GitHub Codespaces  
+**Idées de projets avancés :**
+- Salles de clavardage multi-utilisateurs avec modération par l’IA
+- Chatbots de service client alimentés par l’IA
+- Assistants pédagogiques avec apprentissage personnalisé
+- Partenaires d’écriture créative dotés de différentes personnalités d’IA
+- Assistants de documentation technique pour les développeurs
 
-Vous souhaitez tester ce projet dans un environnement de développement cloud ? GitHub Codespaces fournit un environnement complet dans votre navigateur, parfait pour expérimenter les applications IA sans nécessité d’installation locale.  
+## Premiers pas avec GitHub Codespaces
 
-### Configuration de votre environnement de développement  
+Vous souhaitez essayer ce projet dans un environnement de développement infonuagique ? GitHub Codespaces fournit un environnement de développement complet dans votre navigateur, idéal pour expérimenter avec des applications d’IA sans avoir à configurer un environnement local.
 
-**Étape 1 : Créer à partir du modèle**  
-- **Accédez** au [dépôt Web Dev For Beginners](https://github.com/microsoft/Web-Dev-For-Beginners)  
-- **Cliquez** sur "Use this template" en haut à droite (assurez-vous d’être connecté à GitHub)  
+### Configuration de votre environnement de développement
 
-![Create from template interface showing the green "Use this template" button](../../../translated_images/fr/template.67ad477109d29a2b.webp)  
+**Étape 1 : Créer à partir du modèle**
+- **Accédez** au [dépôt Web Dev For Beginners](https://github.com/microsoft/Web-Dev-For-Beginners)
+- **Cliquez** sur « Use this template » dans le coin supérieur droit (assurez-vous d’être connecté à GitHub)
 
-**Étape 2 : Lancer Codespaces**  
-- **Ouvrez** votre nouveau dépôt créé  
-- **Cliquez** sur le bouton vert "Code" et sélectionnez "Codespaces"  
-- **Choisissez** "Create codespace on main" pour démarrer votre environnement de développement  
+![Interface de création à partir du modèle montrant le bouton vert « Use this template »](../../../translated_images/fr/template.67ad477109d29a2b.webp)
 
-![Create codespace interface with options for launching cloud development environment](../../../translated_images/fr/codespace.bcecbdf5d2747d3d.webp)  
+**Étape 2 : Lancer Codespaces**
+- **Ouvrez** le dépôt que vous venez de créer
+- **Cliquez** sur le bouton vert « Code », puis sélectionnez « Codespaces »
+- **Choisissez** « Create codespace on main » pour démarrer votre environnement de développement
 
-**Étape 3 : Configuration de l’environnement**  
-Une fois votre Codespace chargé, vous aurez accès à :  
-- **Python, Node.js préinstallés** ainsi que tous les outils de développement nécessaires  
-- **Interface VS Code** avec des extensions pour le développement web  
-- **Accès au terminal** pour lancer les serveurs backend et frontend  
-- **Redirection de port** pour tester vos applications  
+![Interface de création d’un codespace avec des options pour lancer un environnement de développement infonuagique](../../../translated_images/fr/codespace.bcecbdf5d2747d3d.webp)
 
-**Ce que Codespaces fournit :**  
-- **Élimine** les problèmes d’installation et de configuration locale  
-- **Offre** un environnement de développement cohérent sur différents appareils  
-- **Inclut** des outils et extensions préconfigurés pour le développement web  
-- **Propose** une intégration fluide avec GitHub pour le contrôle de version et la collaboration  
+**Étape 3 : Configuration de l’environnement**
+Une fois votre Codespace chargé, vous aurez accès à :
+- **Python, Node.js et tous les outils de développement nécessaires préinstallés**
+- **L’interface de VS Code** avec des extensions pour le développement Web
+- **L’accès au terminal** pour exécuter les serveurs backend et frontend
+- **La redirection de ports** pour tester vos applications
 
-> 🚀 **Conseil pro** : Codespaces est parfait pour apprendre et prototyper des applications IA car il gère automatiquement toute la configuration complexe de l’environnement, vous permettant de vous concentrer sur la construction et l’apprentissage plutôt que sur le dépannage de la configuration.
+**Étape 4 : Ajouter les paramètres de votre fournisseur d’IA**
+Codespaces ne vous fournit pas de clé d’IA. Ajoutez `LLM_BASE_URL`, `LLM_API_KEY` et `LLM_MODEL` en tant que [secrets Codespaces](https://docs.github.com/en/codespaces/managing-your-codespaces/managing-secrets-for-your-codespaces) ou placez-les dans le fichier `.env` de votre backend. Si vous utilisez Ollama, il doit s’exécuter au même endroit que votre backend ; Microsoft Foundry est donc généralement plus simple à utiliser dans un Codespace.
+
+**Ce que Codespaces vous offre :**
+- **Élimine** les problèmes de configuration et d’installation de l’environnement local
+- **Fournit** un environnement de développement cohérent sur différents appareils
+- **Inclut** des outils et des extensions préconfigurés pour le développement Web
+- **Offre** une intégration fluide avec GitHub pour le contrôle de version et la collaboration
+
+> 🚀 **Conseil de pro** : Codespaces est idéal pour apprendre et prototyper des applications d’IA, car il gère automatiquement toute la configuration complexe de l’environnement et vous permet de vous concentrer sur la création et l’apprentissage plutôt que sur le dépannage de la configuration.
 
 ---
 
 <!-- CO-OP TRANSLATOR DISCLAIMER START -->
-**Avertissement** :  
-Ce document a été traduit à l’aide du service de traduction automatique [Co-op Translator](https://github.com/Azure/co-op-translator). Bien que nous nous efforçons d’assurer l’exactitude, veuillez noter que les traductions automatiques peuvent contenir des erreurs ou des inexactitudes. Le document original dans sa langue d’origine doit être considéré comme la source faisant foi. Pour les informations critiques, une traduction professionnelle réalisée par un humain est recommandée. Nous déclinons toute responsabilité en cas de malentendus ou de mauvaises interprétations résultant de l’utilisation de cette traduction.
+**Avertissement** :
+Ce document a été traduit à l'aide du service de traduction automatique [Co-op Translator](https://github.com/Azure/co-op-translator). Bien que nous nous efforçions d'assurer l'exactitude, veuillez noter que les traductions automatisées peuvent contenir des erreurs ou des inexactitudes. Le document original dans sa langue native doit être considéré comme la source faisant autorité. Pour les informations critiques, il est recommandé de recourir à une traduction professionnelle réalisée par un humain. Nous ne saurions être tenus responsables des malentendus ou erreurs d'interprétation découlant de l'utilisation de cette traduction.
 <!-- CO-OP TRANSLATOR DISCLAIMER END -->

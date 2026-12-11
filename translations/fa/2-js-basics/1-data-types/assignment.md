@@ -1,38 +1,38 @@
-# تمرین انواع داده‌ها: سبد خرید تجارت الکترونیک
+# تمرین انواع داده: سبد خرید فروشگاه اینترنتی
 
 ## دستورالعمل‌ها
 
-تصور کنید که در حال ساخت یک سیستم سبد خرید مدرن برای تجارت الکترونیک هستید. این تمرین به شما کمک می‌کند تا بفهمید چگونه انواع داده‌های مختلف جاوااسکریپت با هم کار می‌کنند تا برنامه‌های واقعی ایجاد کنند.
+تصور کنید در حال ساخت یک سیستم مدرن سبد خرید برای فروشگاه اینترنتی هستید. این تکلیف به شما کمک می‌کند بفهمید انواع داده‌های مختلف جاوااسکریپت چگونه در کنار هم برای ساخت برنامه‌های کاربردی دنیای واقعی کار می‌کنند.
 
 ### وظیفه شما
 
-یک تحلیل جامع از نحوه استفاده از انواع داده‌های جاوااسکریپت در یک برنامه سبد خرید ایجاد کنید. برای هر یک از هفت نوع داده اولیۀ جاوااسکریپت و اشیاء، باید:
+تحلیلی جامع از نحوه استفاده از انواع داده‌های جاوااسکریپت در یک برنامه سبد خرید تهیه کنید. برای هر یک از هفت نوع دادهٔ ابتدایی و نیز اشیا، باید:
 
-1. **شناسایی** نوع داده و هدف آن
-2. **توضیح** اینکه چرا این نوع داده بهترین انتخاب برای ویژگی‌های خاص سبد خرید است
-3. **ارائه** مثال‌های کد واقعی که نوع داده را در عمل نشان دهند
-4. **توضیح** اینکه چگونه این نوع داده با سایر بخش‌های سبد خرید تعامل دارد
+1. **مشخص کنید** نوع داده چیست و چه کاربردی دارد
+2. **توضیح دهید** چرا این نوع داده برای ویژگی‌های مشخص سبد خرید بهترین انتخاب است
+3. **ارائه دهید** نمونه‌کدهای واقع‌گرایانه‌ای که کاربرد این نوع داده را نشان می‌دهند
+4. **شرح دهید** این نوع داده چگونه با بخش‌های دیگر سبد خرید تعامل می‌کند
 
-### انواع داده مورد نیاز برای پوشش
+### انواع دادهٔ الزامی
 
-**انواع داده اولیه:**
+**انواع دادهٔ ابتدایی:**
 - **رشته (String)**: نام محصولات، توضیحات، اطلاعات کاربر
-- **عدد (Number)**: قیمت‌ها، تعداد، محاسبات مالیات
-- **بولین (Boolean)**: موجودی کالا، ترجیحات کاربر، وضعیت سبد خرید
-- **تهی (Null)**: مقادیر به‌طور عمدی خالی (مثل کدهای تخفیف موجود نباشند)
-- **تعریف نشده (Undefined)**: مقادیر مقداردهی نشده یا داده‌های مفقود
-- **نماد (Symbol)**: شناسه‌های یکتا (استفاده پیشرفته)
-- **بیگ‌اینت (BigInt)**: محاسبات مالی بزرگ (استفاده پیشرفته)
+- **عدد (Number)**: قیمت‌ها، تعدادها، محاسبات مالیات
+- **بولی (Boolean)**: موجود بودن کالا، ترجیحات کاربر، وضعیت سبد خرید
+- **تهی (Null)**: مقادیر عمداً خالی (مانند کد تخفیف واردنشده)
+- **تعریف‌نشده (Undefined)**: مقادیر مقداردهی‌نشده یا داده‌های ناموجود
+- **نماد (Symbol)**: شناسه‌های یکتا (کاربرد پیشرفته)
+- **عدد صحیح بزرگ (BigInt)**: محاسبات مالی بزرگ (کاربرد پیشرفته)
 
 **انواع ارجاعی:**
-- **شیء (Object)**: جزئیات محصول، پروفایل‌های کاربری، محتوای سبد خرید
-- **آرایه (Array)**: لیست محصولات، تاریخچه سفارشات، دسته‌بندی‌ها
+- **شیء (Object)**: جزئیات محصول، پروفایل‌های کاربر، محتویات سبد خرید
+- **آرایه (Array)**: فهرست محصولات، سابقهٔ سفارش‌ها، دسته‌بندی‌ها
 
 ### قالب نمونه برای هر نوع داده
 
-برای هر نوع داده، پاسخ خود را به این صورت ساختاربندی کنید:
+پاسخ خود را برای هر نوع داده به این شکل تنظیم کنید:
 
-```markdown
+````markdown
 ## [Data Type Name]
 
 **Purpose in Shopping Cart:** [Explain what this data type does]
@@ -44,51 +44,51 @@
 // Your realistic code example here
 ```
 
-**استفاده در دنیای واقعی:** [توضیح دهید که چگونه این در عمل کار می‌کند]
+**Real-world Usage:** [Describe how this would work in practice]
 
-**تعاملات:** [توضیح دهید که این نوع داده چگونه با سایر انواع داده تعامل دارد]
-```
+**Interactions:** [Explain how this data type works with others]
+````
 
-### Bonus Challenges
+### چالش‌های امتیازی
 
-1. **Type Coercion**: Show an example where JavaScript automatically converts between data types in your shopping cart (e.g., string "5" + number 10)
+1. **تبدیل نوع**: نمونه‌ای نشان دهید که در آن جاوااسکریپت به‌طور خودکار بین انواع داده در سبد خرید شما تبدیل انجام می‌دهد (برای مثال، رشتهٔ "5" + عدد 10)
 
-2. **Data Validation**: Demonstrate how you would check if user input is the correct data type before processing
+2. **اعتبارسنجی داده**: نشان دهید چگونه پیش از پردازش، بررسی می‌کنید که ورودی کاربر از نوع دادهٔ صحیح باشد
 
-3. **Performance Considerations**: Explain when you might choose one data type over another for performance reasons
+3. **ملاحظات عملکردی**: توضیح دهید چه زمانی ممکن است به‌دلایل عملکردی، یک نوع داده را به نوع دیگری ترجیح دهید
 
-### Submission Guidelines
+### دستورالعمل‌های تحویل
 
-- Create a markdown document with clear headings for each data type
-- Include working JavaScript code examples
-- Use realistic e-commerce scenarios in your examples
-- Explain your reasoning clearly for beginners to understand
-- Test your code examples to ensure they work correctly
+- سندی با قالب Markdown و عنوان‌های مشخص برای هر نوع داده تهیه کنید
+- نمونه‌کدهای جاوااسکریپتِ قابل‌اجرا درج کنید
+- در نمونه‌های خود از سناریوهای واقع‌گرایانهٔ تجارت الکترونیک استفاده کنید
+- استدلال خود را به‌روشنی توضیح دهید تا افراد مبتدی بتوانند آن را درک کنند
+- نمونه‌کدهای خود را آزمایش کنید تا از درست کار کردن آن‌ها مطمئن شوید
 
-## Rubric
+## معیار ارزیابی
 
-| Criteria | Exemplary (90-100%) | Proficient (80-89%) | Developing (70-79%) | Needs Improvement (Below 70%) |
+| معیار | عالی (۹۰-۱۰۰٪) | مسلط (۸۰-۸۹٪) | در حال پیشرفت (۷۰-۷۹٪) | نیازمند بهبود (کمتر از ۷۰٪) |
 |----------|---------------------|---------------------|---------------------|------------------------------|
-| **Data Type Coverage** | All 7 primitive types and objects/arrays covered with detailed explanations | 6-7 data types covered with good explanations | 4-5 data types covered with basic explanations | Fewer than 4 data types or minimal explanations |
-| **Code Examples** | All examples are realistic, working, and well-commented | Most examples work and are relevant to e-commerce | Some examples work but may be generic | Code examples are incomplete or non-functional |
-| **Real-world Application** | Clearly connects each data type to practical shopping cart features | Good connection to e-commerce scenarios | Some connection to shopping cart context | Limited real-world application demonstrated |
-| **Technical Accuracy** | All technical information is correct and demonstrates deep understanding | Most technical information is accurate | Generally accurate with minor errors | Contains significant technical errors |
-| **Communication** | Explanations are clear, beginner-friendly, and well-organized | Good explanations that are mostly clear | Explanations are understandable but may lack clarity | Explanations are unclear or poorly organized |
-| **Bonus Elements** | Includes multiple bonus challenges with excellent execution | Includes one or more bonus challenges well done | Attempts bonus challenges with mixed success | No bonus challenges attempted |
+| **پوشش انواع داده** | هر ۷ نوع دادهٔ ابتدایی و اشیا/آرایه‌ها با توضیحات مفصل پوشش داده شده‌اند | ۶ تا ۷ نوع داده با توضیحات خوب پوشش داده شده‌اند | ۴ تا ۵ نوع داده با توضیحات پایه پوشش داده شده‌اند | کمتر از ۴ نوع داده یا توضیحات بسیار مختصر |
+| **نمونه‌کدها** | همهٔ نمونه‌ها واقع‌گرایانه، قابل‌اجرا و دارای توضیحات مناسب هستند | بیشتر نمونه‌ها کار می‌کنند و با تجارت الکترونیک مرتبط هستند | بعضی از نمونه‌ها کار می‌کنند، اما ممکن است کلی باشند | نمونه‌کدها ناقص یا غیرقابل‌اجرا هستند |
+| **کاربرد در دنیای واقعی** | هر نوع داده به‌روشنی به ویژگی‌های کاربردی سبد خرید پیوند داده شده است | ارتباط خوبی با سناریوهای تجارت الکترونیک دارد | تا حدی با بافت سبد خرید مرتبط است | کاربرد محدودی در دنیای واقعی نشان داده شده است |
+| **دقت فنی** | همهٔ اطلاعات فنی درست هستند و درک عمیقی را نشان می‌دهند | بیشتر اطلاعات فنی دقیق هستند | در کل دقیق، با خطاهای جزئی | دارای خطاهای فنی قابل‌توجه |
+| **ارتباط‌گیری** | توضیحات روشن، مناسب مبتدیان و به‌خوبی سازمان‌دهی شده‌اند | توضیحات خوب و عمدتاً روشن هستند | توضیحات قابل‌فهم‌اند، اما ممکن است وضوح کافی نداشته باشند | توضیحات نامفهوم یا به‌خوبی سازمان‌دهی نشده‌اند |
+| **موارد امتیازی** | چندین چالش امتیازی با اجرای عالی گنجانده شده‌اند | یک یا چند چالش امتیازی به‌خوبی انجام شده‌اند | چالش‌های امتیازی با موفقیت‌های متفاوت انجام شده‌اند | هیچ چالش امتیازی‌ای انجام نشده است |
 
-### Learning Objectives
+### اهداف یادگیری
 
-By completing this assignment, you will:
-- ✅ **Understand** the seven JavaScript primitive data types and their uses
-- ✅ **Apply** data types to real-world programming scenarios
-- ✅ **Analyze** when to choose specific data types for different purposes
-- ✅ **Create** working code examples that demonstrate data type usage
-- ✅ **Explain** technical concepts in beginner-friendly language
-- ✅ **Connect** fundamental programming concepts to practical applications
+با تکمیل این تکلیف، شما:
+- ✅ **درک خواهید کرد** هفت نوع دادهٔ ابتدایی جاوااسکریپت و کاربردهای آن‌ها را
+- ✅ **به‌کار خواهید گرفت** انواع داده را در سناریوهای برنامه‌نویسی دنیای واقعی
+- ✅ **تحلیل خواهید کرد** که برای هدف‌های مختلف چه زمانی باید انواع دادهٔ مشخصی را انتخاب کرد
+- ✅ **ایجاد خواهید کرد** نمونه‌کدهای قابل‌اجرایی که کاربرد انواع داده را نشان می‌دهند
+- ✅ **توضیح خواهید داد** مفاهیم فنی را به زبانی مناسب مبتدیان
+- ✅ **پیوند خواهید داد** مفاهیم بنیادی برنامه‌نویسی را با کاربردهای عملی
 
 ---
 
 <!-- CO-OP TRANSLATOR DISCLAIMER START -->
-**سلب مسئولیت**:  
-این سند با استفاده از خدمات ترجمه ماشینی [Co-op Translator](https://github.com/Azure/co-op-translator) ترجمه شده است. در حالی که ما در تلاش برای دقت هستیم، لطفاً توجه داشته باشید که ترجمه‌های خودکار ممکن است حاوی اشتباهات یا نواقصی باشند. سند اصلی به زبان بومی خود باید به عنوان منبع معتبر در نظر گرفته شود. برای اطلاعات حساس، استفاده از ترجمه حرفه‌ای انسانی توصیه می‌شود. ما در قبال هرگونه سوءتفاهم یا برداشت نادرست ناشی از استفاده این ترجمه مسئولیتی نداریم.
+**سلب مسئولیت**:
+این سند با استفاده از سرویس ترجمه هوش مصنوعی [Co-op Translator](https://github.com/Azure/co-op-translator) ترجمه شده است. در حالی که ما در تلاش برای دقت هستیم، لطفاً توجه داشته باشید که ترجمه‌های خودکار ممکن است شامل خطاها یا نادرستی‌هایی باشند. سند اصلی به زبان مادری خود باید به عنوان منبع معتبر در نظر گرفته شود. برای اطلاعات حیاتی، ترجمه حرفه‌ای انسانی توصیه می‌شود. ما در قبال هرگونه سوء تفاهم یا برداشت نادرست ناشی از استفاده از این ترجمه مسئولیتی نداریم.
 <!-- CO-OP TRANSLATOR DISCLAIMER END -->

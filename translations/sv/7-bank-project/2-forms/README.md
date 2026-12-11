@@ -1,100 +1,102 @@
-# Bygg en Bankapp Del 2: Bygg ett Inloggnings- och Registreringsformulär
+# Bygg en bankapp, del 2: Skapa ett inloggnings- och registreringsformulär
 
 ```mermaid
 journey
-    title Din Formulärutvecklingsresa
+    title Your Form Development Journey
     section HTML Foundation
-      Förstå formelement: 3: Student
-      Lär dig inputtyper: 4: Student
-      Bemästra tillgänglighet: 4: Student
+      Understand form elements: 3: Student
+      Learn input types: 4: Student
+      Master accessibility: 4: Student
     section JavaScript Integration
-      Hantera formulärinlämning: 4: Student
-      Implementera AJAX-kommunikation: 5: Student
-      Bearbeta serverresponser: 5: Student
+      Handle form submission: 4: Student
+      Implement AJAX communication: 5: Student
+      Process server responses: 5: Student
     section Validation Systems
-      Skapa månglagd validering: 5: Student
-      Förbättra användarupplevelsen: 5: Student
-      Säkerställ dataintegritet: 5: Student
+      Create multi-layer validation: 5: Student
+      Enhance user experience: 5: Student
+      Ensure data integrity: 5: Student
 ```
-## Förföreläsningsquiz
 
-[Förföreläsningsquiz](https://ff-quizzes.netlify.app/web/quiz/43)
+## Quiz före lektionen
 
-Har du någonsin fyllt i ett formulär online och fått det att avvisa din e-postadress? Eller förlorat all din information när du klickade på skicka? Vi har alla stött på dessa frustrerande upplevelser.
+[Quiz före lektionen](https://ff-quizzes.netlify.app/web/quiz/43)
 
-Formulär är bron mellan dina användare och din applikations funktionalitet. Precis som de noggranna protokoll som flygledare använder för att guida flygplan säkert till deras destinationer, ger välutformade formulär tydlig feedback och förhindrar kostsamma misstag. Dåliga formulär, å andra sidan, kan driva användare bort snabbare än ett missförstånd på en hektisk flygplats.
+Har du någon gång fyllt i ett formulär på nätet som avvisade din e-postadress? Eller förlorat all information när du klickade på Skicka? Vi har alla råkat ut för sådana frustrerande upplevelser.
 
-I den här lektionen kommer vi att omvandla din statiska bankapp till en interaktiv applikation. Du kommer att lära dig att bygga formulär som validerar användarinmatning, kommunicerar med servrar och ger hjälpsam feedback. Tänk på det som att bygga kontrollgränssnittet som låter användare navigera bland din applikations funktioner.
+Formulär är länken mellan dina användare och funktionerna i din applikation. Precis som de noggranna rutiner som flygledare använder för att säkert vägleda flygplan till deras destinationer ger väl utformade formulär tydlig återkoppling och förebygger kostsamma misstag. Dåliga formulär kan däremot få användare att lämna webbplatsen snabbare än ett missförstånd på en livlig flygplats.
 
-I slutet kommer du att ha ett komplett inloggnings- och registreringssystem med validering som vägleder användare mot framgång istället för frustration.
+I den här lektionen förvandlar vi din statiska bankapp till en interaktiv applikation. Du får lära dig att skapa formulär som validerar användarinmatning, kommunicerar med servrar och ger användbar återkoppling. Tänk på det som att bygga kontrollgränssnittet som låter användarna navigera bland applikationens funktioner.
+
+När du är klar har du ett komplett inloggnings- och registreringssystem med validering som hjälper användarna att lyckas i stället för att frustreras.
 
 ```mermaid
 mindmap
-  root((Formutveckling))
+  root((Form Development))
     HTML Foundation
-      Semantiska Element
-      Indatatyper
-      Tillgänglighet
-      Etikettassociation
+      Semantic Elements
+      Input Types
+      Accessibility
+      Label Association
     User Experience
-      Valideringsåterkoppling
-      Förebyggande av Fel
-      Laddningstillstånd
-      Framgångsmeddelanden
+      Validation Feedback
+      Error Prevention
+      Loading States
+      Success Messaging
     JavaScript Integration
-      Händelsehantering
-      AJAX-kommunikation
-      Databehandling
-      Felhantering
+      Event Handling
+      AJAX Communication
+      Data Processing
+      Error Management
     Validation Layers
-      HTML5-validering
-      Klientsideslogik
-      Serversidesäkerhet
-      Progressiv Förbättring
+      HTML5 Validation
+      Client-side Logic
+      Server-side Security
+      Progressive Enhancement
     Modern Patterns
       Fetch API
       Async/Await
-      Formulärdata API
-      Promisehantering
+      Form Data API
+      Promise Handling
 ```
+
 ## Förkunskaper
 
-Innan vi börjar bygga formulär, låt oss försäkra oss om att du har allt uppsatt korrekt. Den här lektionen fortsätter precis där vi slutade i den föregående, så om du hoppade framåt kanske du vill gå tillbaka och få grunderna att fungera först.
+Innan vi börjar bygga formulär ser vi till att allt är korrekt konfigurerat. Den här lektionen fortsätter där vi slutade i den föregående, så om du hoppade framåt kan det vara bra att gå tillbaka och först få grunderna på plats.
 
-### Krävd Uppställning
+### Nödvändig konfiguration
 
 | Komponent | Status | Beskrivning |
 |-----------|--------|-------------|
-| [HTML-mallar](../1-template-route/README.md) | ✅ Krävs | Din grundstruktur för bankappen |
-| [Node.js](https://nodejs.org) | ✅ Krävs | JavaScript-runtime för servern |
-| [Bank API-server](../api/README.md) | ✅ Krävs | Backend-tjänst för datalagring |
+| [HTML-mallar](../1-template-route/README.md) | ✅ Krävs | Din grundläggande bankapps struktur |
+| [Node.js](https://nodejs.org) | ✅ Krävs | JavaScript-körmiljö för servern |
+| [Bankens API-server](../api/README.md) | ✅ Krävs | Backendtjänst för datalagring |
 
-> 💡 **Utvecklingstips**: Du kommer att köra två separata servrar samtidigt – en för din front-end bankapp och en annan för backend-API:et. Denna uppställning speglar verklig utveckling där frontend- och backendtjänster fungerar oberoende.
+> 💡 **Utvecklingstips**: Du kommer att köra två separata servrar samtidigt – en för bankappens frontend och en annan för backend-API:t. Den här konfigurationen speglar verklig utveckling, där frontend- och backendtjänster körs oberoende av varandra.
 
 ### Serverkonfiguration
 
-**Din utvecklingsmiljö kommer inkludera:**
-- **Frontend-server**: Servar din bankapp (vanligtvis port `3000`)
-- **Backend API-server**: Hanterar datalagring och hämtning (port `5000`)
+**Din utvecklingsmiljö kommer att innehålla:**
+- **Frontendserver**: Visar din bankapp (vanligtvis port `3000`)
+- **Backend-API-server**: Hanterar lagring och hämtning av data (port `5000`)
 - **Båda servrarna** kan köras samtidigt utan konflikter
 
 **Testa din API-anslutning:**
 ```bash
 curl http://localhost:5000/api
-# Förväntat svar: "Bank API v1.0.0"
+# Expected response: "Bank API v1.0.0"
 ```
 
-**Om du ser API-versionens svar är du redo att gå vidare!**
+**Om du ser svaret med API-versionen är du redo att fortsätta!**
 
 ---
 
-## Förståelse av HTML-formulär och kontroller
+## Förstå HTML-formulär och kontroller
 
-HTML-formulär är hur användare kommunicerar med din webbapplikation. Tänk på dem som telegrafsystemet som kopplade samman avlägsna platser på 1800-talet – de är kommunikationsprotokollet mellan användarens avsikt och applikationens svar. När de är genomtänkta fångar de upp fel, guidar inmatningsformat och ger hjälpsamma förslag.
+HTML-formulär är ett sätt för användare att kommunicera med din webbapplikation. Tänk på dem som telegrafsystemet som förband avlägsna platser på 1800-talet – de är kommunikationsprotokollet mellan användarens avsikt och applikationens svar. När de utformas med omsorg fångar de upp fel, vägleder inmatningen och ger användbara förslag.
 
-Moderna formulär är betydligt mer sofistikerade än enkla textinmatningar. HTML5 introducerade specialiserade input-typer som automatiskt hanterar e-postvalidering, nummerformat och datumval. Dessa förbättringar gynnar både tillgänglighet och mobilanvändarupplevelser.
+Moderna formulär är betydligt mer avancerade än enkla textfält. HTML5 introducerade specialiserade inmatningstyper som automatiskt hanterar e-postvalidering, talformat och datumval. De här förbättringarna gynnar både tillgängligheten och användarupplevelsen på mobila enheter.
 
-### Viktiga Formellement
+### Viktiga formulärelement
 
 **Byggstenar som varje formulär behöver:**
 
@@ -109,24 +111,24 @@ Moderna formulär är betydligt mer sofistikerade än enkla textinmatningar. HTM
 ```
 
 **Det här gör koden:**
-- **Skapar** en formulärbehållare med ett unikt identifierare
-- **Anger** HTTP-metoden för datasändning
-- **Kopplar** etiketter till inmatningar för tillgänglighet
-- **Definierar** en skicka-knapp för att bearbeta formuläret
+- **Skapar** en formulärbehållare med en unik identifierare
+- **Anger** HTTP-metoden för att skicka data
+- **Kopplar** etiketter till inmatningsfält för tillgänglighet
+- **Definierar** en skicka-knapp för att behandla formuläret
 
-### Moderna Input-typer och Attribut
+### Moderna inmatningstyper och attribut
 
-| Input-typ | Syfte | Exempelanvändning |
+| Inmatningstyp | Syfte | Exempel på användning |
 |------------|---------|---------------|
-| `text` | Allmän textinmatning | `<input type="text" name="username">` |
+| `text` | Allmänt textfält | `<input type="text" name="username">` |
 | `email` | E-postvalidering | `<input type="email" name="email">` |
 | `password` | Dold textinmatning | `<input type="password" name="password">` |
 | `number` | Numerisk inmatning | `<input type="number" name="balance" min="0">` |
 | `tel` | Telefonnummer | `<input type="tel" name="phone">` |
 
-> 💡 **Moderna HTML5-fördelar**: Att använda specifika input-typer ger automatisk validering, lämpliga mobil-tangentbord och bättre tillgänglighetsstöd utan extra JavaScript!
+> 💡 **Fördel med modern HTML5**: Specifika inmatningstyper ger automatisk validering, lämpliga mobiltangentbord och bättre stöd för tillgänglighet utan extra JavaScript!
 
-### Knapp-typer och beteenden
+### Knappstyper och beteende
 
 ```html
 <!-- Different button behaviors -->
@@ -135,16 +137,16 @@ Moderna formulär är betydligt mer sofistikerade än enkla textinmatningar. HTM
 <button type="button">Custom Action</button> <!-- No default behavior -->
 ```
 
-**Det här gör varje knapp-typ:**
-- **Skicka-knappar**: Triggar formulärskick och skickar data till angiven slutpunkt
-- **Återställ-knappar**: Återställer alla formulärfält till ursprungligt tillstånd
-- **Vanliga knappar**: Ger inget standardbeteende, kräver skräddarsydd JavaScript-funktionalitet
+**Det här gör varje knappstyp:**
+- **Skicka-knappar**: Startar formulärskickning och skickar data till den angivna slutpunkten
+- **Återställningsknappar**: Återställer alla formulärfält till deras ursprungliga värden
+- **Vanliga knappar**: Har inget standardbeteende och kräver anpassad JavaScript för att få funktion
 
-> ⚠️ **Viktigt**: `<input>`-elementet är självlutande och kräver ingen avslutande tagg. Modern praxis är att skriva `<input>` utan snedstreck.
+> ⚠️ **Viktig information**: Elementet `<input>` är själavslutande och behöver ingen avslutande tagg. En modern rekommendation är att skriva `<input>` utan snedstrecket.
 
-### Bygga Ditt Inloggningsformulär
+### Skapa inloggningsformuläret
 
-Nu skapar vi ett praktiskt inloggningsformulär som visar moderna HTML-formulärsmetoder. Vi börjar med en grundstruktur och förbättrar den successivt med tillgänglighetsfunktioner och validering.
+Nu skapar vi ett praktiskt inloggningsformulär som visar moderna metoder för HTML-formulär. Vi börjar med en grundläggande struktur och förbättrar den stegvis med tillgänglighetsfunktioner och validering.
 
 ```html
 <template id="login">
@@ -163,41 +165,42 @@ Nu skapar vi ett praktiskt inloggningsformulär som visar moderna HTML-formulär
 </template>
 ```
 
-**Det som händer här:**
+**Så här fungerar det:**
 - **Strukturerar** formuläret med semantiska HTML5-element
-- **Grupperar** relaterade element med `div`-behållare med meningsfulla klasser
-- **Kopplar** etiketter till inmatningar med `for` och `id`-attribut
-- **Inkluderar** moderna attribut som `autocomplete` och `placeholder` för bättre UX
-- **Lägger till** `novalidate` för att hantera validering med JavaScript istället för webbläsarens standard
+- **Grupperar** relaterade element med hjälp av `div` behållare med beskrivande klasser
+- **Kopplar** etiketter till inmatningsfält med hjälp av attributen `for` och `id` attributen
+- **Inkluderar** moderna attribut som `autocomplete` och `placeholder` för bättre användarupplevelse
+- **Lägger till** `novalidate` för att hantera validering med JavaScript i stället för webbläsarens standardbeteende
 
-### Kraften i Korrekt Etikettering
+### Fördelarna med korrekta etiketter
 
-**Varför etiketter är viktiga för modern webbuteckling:**
+**Varför etiketter är viktiga i modern webbutveckling:**
 
 ```mermaid
 graph TD
-    A[Etikett Element] --> B[Skärmläsarstöd]
-    A --> C[Klickmål Expansion]
-    A --> D[Formulär Validering]
-    A --> E[SEO Fördelar]
+    A[Label Element] --> B[Screen Reader Support]
+    A --> C[Click Target Expansion]
+    A --> D[Form Validation]
+    A --> E[SEO Benefits]
     
-    B --> F[Tillgänglig för alla användare]
-    C --> G[Bättre mobilupplevelse]
-    D --> H[Tydliga felmeddelanden]
-    E --> I[Bättre sökrankning]
+    B --> F[Accessible to all users]
+    C --> G[Better mobile experience]
+    D --> H[Clear error messaging]
+    E --> I[Better search ranking]
 ```
-**Vad korrekta etiketter åstadkommer:**
-- **Möjliggör** att skärmläsare tydligt kan meddela formulärfält
-- **Ökar** klickytan (klick på etiketten fokuserar inmatningen)
-- **Förbättrar** mobilanvändning med större touchmål
-- **Stöder** formulärvalidering med meningsfulla felmeddelanden
-- **Förbättrar** SEO genom att ge semantisk mening åt formulärelement
 
-> 🎯 **Åtkomstmål**: Varje formulärinmatning bör ha en kopplad etikett. Denna enkla praxis gör dina formulär användbara för alla, inklusive personer med funktionsnedsättningar, och förbättrar upplevelsen för alla användare.
+**Det här åstadkommer korrekta etiketter:**
+- **Gör det möjligt för** skärmläsare att tydligt läsa upp formulärfält
+- **Utökar** den klickbara ytan (när etiketten klickas fokuseras inmatningsfältet)
+- **Förbättrar** användbarheten på mobiler med större tryckytor
+- **Stödjer** formulärvalidering med meningsfulla felmeddelanden
+- **Förbättrar** SEO genom att ge formulärelement semantisk betydelse
 
-### Skapa Registreringsformuläret
+> 🎯 **Tillgänglighetsmål**: Varje inmatningsfält i ett formulär bör ha en tillhörande etikett. Den här enkla metoden gör formulären användbara för alla, även personer med funktionsnedsättningar, och förbättrar upplevelsen för samtliga användare.
 
-Registreringsformuläret kräver mer detaljerad information för att skapa ett fullständigt användarkonto. Låt oss bygga det med moderna HTML5-funktioner och förbättrad tillgänglighet.
+### Skapa registreringsformuläret
+
+Registreringsformuläret behöver mer detaljerad information för att skapa ett komplett användarkonto. Vi bygger det med moderna HTML5-funktioner och förbättrad tillgänglighet.
 
 ```html
 <hr/>
@@ -231,94 +234,95 @@ Registreringsformuläret kräver mer detaljerad information för att skapa ett f
 </form>
 ```
 
-**I ovanstående har vi:**
-- **Organiserat** varje fält i container-divar för bättre styling och layout
-- **Lagt till** lämpliga `autocomplete`-attribut för webbläsarens autofyll-stöd
-- **Inkluderat** hjälpsam platshållartext för att vägleda användarinmatning
-- **Satt** rimliga default-värden med `value`-attributet
-- **Använt** valideringsattribut som `required`, `maxlength` och `min`
-- **Använt** `type="number"` för saldo-fältet med stöd för decimaltal
+**I koden ovan har vi:**
+- **Organiserat** varje fält i behållande div-element för bättre formatering och layout
+- **Lagt till** lämpliga `autocomplete` attribut för stöd för webbläsarens autofyllning
+- **Inkluderat** användbar platshållartext som vägleder användarens inmatning
+- **Angett** lämpliga standardvärden med hjälp av attributet `value` attributet
+- **Använt** valideringsattribut som `required`, `maxlength`, och `min`
+- **Använt** `type="number"` för saldofältet med stöd för decimaler
 
-### Utforska Input-typer och Beteenden
+### Utforska inmatningstyper och beteende
 
-**Moderna input-typer ger förbättrad funktionalitet:**
+**Moderna inmatningstyper erbjuder utökade funktioner:**
 
 | Funktion | Fördel | Exempel |
 |---------|---------|----------|
-| `type="number"` | Numeriskt tangentbord på mobil | Enkel saldo-inmatning |
-| `step="0.01"` | Kontroll av decimalprecision | Tillåter cent i valuta |
-| `autocomplete` | Webbläsarens autofyll | Snabbare formulärfyllnad |
-| `placeholder` | Kontextuella ledtrådar | Vägledning för användaren |
+| `type="number"` | Numeriskt tangentbord på mobilen | Enklare att ange saldo |
+| `step="0.01"` | Kontroll över decimalprecision | Möjliggör ören i valutabelopp |
+| `autocomplete` | Autofyllning i webbläsaren | Snabbare ifyllning av formulär |
+| `placeholder` | Kontextuella ledtrådar | Vägleder användarens förväntningar |
 
-> 🎯 **Tillgänglighetsutmaning**: Försök att navigera formulären enbart med tangentbordet! Använd `Tab` för att flytta mellan fält, `Space` för att markera kryssrutor och `Enter` för att skicka. Denna erfarenhet hjälper dig att förstå hur skärmläsaranvändare interagerar med dina formulär.
+> 🎯 **Tillgänglighetsutmaning**: Prova att navigera i formulären enbart med tangentbordet! Använd `Tab` för att gå mellan fälten, `Space` för att markera kryssrutor och `Enter` för att skicka formuläret. Den här upplevelsen hjälper dig att förstå hur användare av skärmläsare interagerar med dina formulär.
 
-### 🔄 **Pedagogisk Kontrollpunkt**
-**Förståelse av formulärgrund**: Innan du implementerar JavaScript, se till att du förstår:
-- ✅ Hur semantisk HTML skapar tillgängliga formstrukturer
-- ✅ Varför input-typer är viktiga för mobil-tangentbord och validering
+### 🔄 **Pedagogisk avstämning**
+**Förstå grunderna i formulär**: Innan du implementerar JavaScript bör du se till att du förstår:
+- ✅ Hur semantisk HTML skapar tillgängliga formulärstrukturer
+- ✅ Varför inmatningstyper är viktiga för mobiltangentbord och validering
 - ✅ Sambandet mellan etiketter och formulärkontroller
 - ✅ Hur formulärattribut påverkar webbläsarens standardbeteende
 
-**Snabb Självtest**: Vad händer om du skickar ett formulär utan JavaScript-hantering?
-*Svar: Webbläsaren utför standardinlämning, vanligtvis genom att omdirigera till action-URL*
+**Snabbt självtest**: Vad händer om du skickar ett formulär utan JavaScript-hantering?
+*Svar: Webbläsaren skickar formuläret på vanligt sätt och omdirigerar oftast till action-URL:en*
 
-**HTML5 Formulärfördelar**: Moderna formulär erbjuder:
-- **Inbyggd Validering**: Automatisk kontroll av e-post och nummerformat
-- **Mobiloptimering**: Lämpliga tangentbord för olika input-typer
-- **Tillgänglighet**: Skärmläsarstöd och tangentbordsnavigering
-- **Progressiv Förbättring**: Fungerar även utan JavaScript
+**Fördelar med HTML5-formulär**: Moderna formulär erbjuder:
+- **Inbyggd validering**: Automatisk kontroll av e-post- och talformat
+- **Mobilanpassning**: Lämpliga tangentbord för olika inmatningstyper
+- **Tillgänglighet**: Stöd för skärmläsare och tangentbordsnavigering
+- **Progressiv förbättring**: Fungerar även när JavaScript är inaktiverat
 
-## Förstå Formulärskickningsmetoder
+## Förstå metoder för att skicka formulär
 
-När någon fyller i ditt formulär och klickar på skicka, måste den datan gå någonstans – vanligtvis till en server som kan spara den. Det finns ett par olika sätt detta kan ske på, och att veta vilken du ska använda kan spara dig huvudvärk senare.
+När någon fyller i formuläret och klickar på Skicka måste informationen skickas någonstans – vanligtvis till en server som kan spara den. Det finns några olika sätt att göra det på, och om du vet vilket du ska använda kan du slippa en del problem längre fram.
 
-Låt oss titta på vad som egentligen händer när någon klickar på skickaknappen.
+Nu ska vi se vad som faktiskt händer när någon klickar på skicka-knappen.
 
-### Standardformulärsbeteende
+### Formulärets standardbeteende
 
-Först, låt oss se vad som händer med grundläggande formulärinlämning:
+Låt oss först observera vad som händer när ett formulär skickas på vanligt sätt:
 
 **Testa dina nuvarande formulär:**
-1. Klicka på *Registrera*-knappen i ditt formulär
+1. Klicka på *Registrera* -knappen i formuläret
 2. Observera ändringarna i webbläsarens adressfält
-3. Lägg märke till hur sidan laddas om och data visas i URL:en
+3. Lägg märke till att sidan läses in på nytt och att data visas i URL:en
 
-![Skärmdump på webbläsarens URL-ändring efter klick på Registrera-knappen](../../../../translated_images/sv/click-register.e89a30bf0d4bc9ca.webp)
+![Skärmbild av ändringen i webbläsarens URL efter att du klickat på knappen Registrera](../../../../translated_images/sv/click-register.e89a30bf0d4bc9ca.webp)
 
 ### Jämförelse av HTTP-metoder
 
 ```mermaid
 graph TD
-    A[Formulärsändning] --> B{HTTP-metod}
-    B -->|GET| C[Data i URL]
-    B -->|POST| D[Data i begärans kropp]
+    A[Form Submission] --> B{HTTP Method}
+    B -->|GET| C[Data in URL]
+    B -->|POST| D[Data in Request Body]
     
-    C --> E[Synlig i adressfältet]
-    C --> F[Begränsad datamängd]
-    C --> G[Kan bokmärkas]
+    C --> E[Visible in address bar]
+    C --> F[Limited data size]
+    C --> G[Bookmarkable]
     
-    D --> H[Dold från URL]
-    D --> I[Stor datakapacitet]
-    D --> J[Säkrare]
+    D --> H[Hidden from URL]
+    D --> I[Large data capacity]
+    D --> J[More secure]
 ```
+
 **Förstå skillnaderna:**
 
-| Metod | Användningsfall | Data-plats | Säkerhetsnivå | Storleksgräns |
+| Metod | Användningsområde | Dataplats | Säkerhetsnivå | Storleksgräns |
 |--------|----------|---------------|----------------|-------------|
-| `GET` | Sökfrågor, filter | URL-parametrar | Låg (synlig) | ~2000 tecken |
-| `POST` | Användarkonton, känslig data | Request body | Högre (dold) | Ingen praktisk gräns |
+| `GET` | Sökfrågor, filter | URL-parametrar | Låg (synlig) | ~2 000 tecken |
+| `POST` | Användarkonton, känslig information | Begärandekropp | Högre (dold) | Ingen praktisk gräns |
 
-**Grundläggande skillnader:**
-- **GET**: Lägger till formulärdata i URL:en som query-parametrar (passande för sökoperationer)
-- **POST**: Inkluderar data i förfrågningskroppen (väsentligt för känslig information)
-- **GET-begränsningar**: Storleksbegränsningar, synlig data, kvarvarande webbläsarhistorik
-- **POST-fördelar**: Stor datakapacitet, sekretesskydd, stöd för filuppladdning
+**Förstå de grundläggande skillnaderna:**
+- **GET**: Lägger till formulärdata i URL:en som frågeparametrar (lämpligt för sökningar)
+- **POST**: Inkluderar data i begärandekroppen (nödvändigt för känslig information)
+- **Begränsningar med GET**: Storleksbegränsningar, synlig data och beständig webbläsarhistorik
+- **Fördelar med POST**: Stor kapacitet, integritetsskydd och stöd för filuppladdning
 
-> 💡 **Bästa praxis**: Använd `GET` för sökformulär och filter (datahämtning), använd `POST` för användarregistrering, inloggning och skapande av data.
+> 💡 **Bästa praxis**: Använd `GET` för sökformulär och filter (hämtning av data)använd `POST` för användarregistrering, inloggning och skapande av data.
 
-### Konfigurera Formulärskickning
+### Konfigurera formulärskickning
 
-Låt oss konfigurera ditt registreringsformulär för att kommunicera korrekt med backend-API:et med POST-metoden:
+Nu konfigurerar vi registreringsformuläret så att det kommunicerar korrekt med backend-API:t med POST-metoden:
 
 ```html
 <form id="registerForm" action="//localhost:5000/api/accounts" 
@@ -326,29 +330,29 @@ Låt oss konfigurera ditt registreringsformulär för att kommunicera korrekt me
 ```
 
 **Det här gör konfigurationen:**
-- **Styr** formulärskickning till ditt API-slutpunkt
-- **Använder** POST-metoden för säker datatransmission
-- **Inkluderar** `novalidate` för validering med JavaScript
+- **Skickar** formuläret till din API-slutpunkt
+- **Använder** POST-metoden för säker dataöverföring
+- **Inkluderar** `novalidate` för att hantera validering med JavaScript
 
-### Testa Formulärskickning
+### Testa formulärskickningen
 
-**Följ dessa steg för att testa ditt formulär:**
-1. **Fyll i** registreringsformuläret med din information
-2. **Klicka** på "Skapa Konto"-knappen
-3. **Observera** serverns svar i din webbläsare
+**Följ de här stegen för att testa formuläret:**
+1. **Fyll i** registreringsformuläret med dina uppgifter
+2. **Klicka på** knappen ”Skapa konto”
+3. **Observera** serverns svar i webbläsaren
 
-![Ett webbläsarfönster med adressen localhost:5000/api/accounts, som visar en JSON-sträng med användardata](../../../../translated_images/sv/form-post.61de4ca1b964d91a.webp)
+![Ett webbläsarfönster på adressen localhost:5000/api/accounts, som visar en JSON-sträng med användardata](../../../../translated_images/sv/form-post.61de4ca1b964d91a.webp)
 
-**Det du bör se:**
-- **Webbläsaren omdirigerar** till API-slutpunkts-URL:en
-- **JSON-svar** innehållande ditt nyskapade kontodata
-- **Serverbekräftelse** att kontot skapades lyckat
+**Det här bör du se:**
+- **Webbläsaren omdirigeras** till API-slutpunktens URL
+- **JSON-svar** som innehåller det nyskapade kontots data
+- **Serverbekräftelse** på att kontot har skapats
 
-> 🧪 **Experimentera**: Försök registrera igen med samma användarnamn. Vilket svar får du? Detta hjälper dig att förstå hur servern hanterar duplicerad data och felvillkor.
+> 🧪 **Dags att experimentera**: Prova att registrera dig igen med samma användarnamn. Vilket svar får du? Det hjälper dig att förstå hur servern hanterar dubbletter och fel.
 
 ### Förstå JSON-svar
 
-**När servern bearbetar ditt formulär framgångsrikt:**
+**När servern har behandlat formuläret utan problem:**
 ```json
 {
   "user": "john_doe",
@@ -359,19 +363,19 @@ Låt oss konfigurera ditt registreringsformulär för att kommunicera korrekt me
 }
 ```
 
-**Detta svar bekräftar:**
-- **Skapar** ett nytt konto med dina angivna data
-- **Tilldelar** ett unikt ID för framtida referens
+**Det här svaret bekräftar att servern:**
+- **Skapar** ett nytt konto med de angivna uppgifterna
+- **Tilldelar** en unik identifierare för framtida referens
 - **Returnerar** all kontoinformation för verifiering
-- **Indikerar** framgångsrik lagring i databasen
+- **Visar** att data har lagrats i databasen
 
-## Modern Formhantering med JavaScript
+## Modern formulärhantering med JavaScript
 
-Traditionell formulärskickning orsakar full sida-omladdning, likt hur tidiga rymduppdrag krävde kompletta systemnollställningar för kursändringar. Denna metod stör användarupplevelsen och förlorar applikationstillståndet.
+Traditionell formulärskickning orsakar att hela sidan läses in på nytt, ungefär som när de tidiga rymdfärderna krävde en fullständig systemåterställning för att justera kursen. Det här avbryter användarupplevelsen och gör att applikationens tillstånd går förlorat.
 
-JavaScript-formhantering fungerar som kontinuerliga styrsystem som används av moderna rymdfarkoster – gör realtidsjusteringar utan att tappa navigationskontext. Vi kan avbryta formulärskick, ge omedelbar feedback, hantera fel elegant och uppdatera gränssnittet baserat på serverrespons samtidigt som användarens position bevaras i applikationen.
+Formulärhantering med JavaScript fungerar som de kontinuerliga styrsystemen i moderna rymdfarkoster – den gör justeringar i realtid utan att navigeringssammanhanget går förlorat. Vi kan fånga upp formulärskickningar, ge omedelbar återkoppling, hantera fel på ett smidigt sätt och uppdatera gränssnittet utifrån serversvar, samtidigt som användarens position i applikationen bevaras.
 
-### Varför undvika sida-omladdningar?
+### Varför undvika omladdning av sidan?
 
 ```mermaid
 sequenceDiagram
@@ -379,47 +383,48 @@ sequenceDiagram
     participant SPA
     participant Server
     
-    User->>SPA: Skickar in formulär
-    SPA->>Server: AJAX-förfrågan
-    Server-->>SPA: JSON-svar
-    SPA->>User: Uppdaterar gränssnitt
+    User->>SPA: Submits form
+    SPA->>Server: AJAX request
+    Server-->>SPA: JSON response
+    SPA->>User: Updates interface
     
-    Note over User,SPA: Ingen omladdning av sida!
+    Note over User,SPA: No page reload!
 ```
-**Fördelar med JavaScript-formhantering:**
-- **Bibehåller** applikationstillstånd och användarkontext
-- **Ger** omedelbar feedback och laddningsindikatorer
+
+**Fördelar med formulärhantering i JavaScript:**
+- **Bevarar** applikationens tillstånd och användarens sammanhang
+- **Ger** omedelbar återkoppling och laddningsindikatorer
 - **Möjliggör** dynamisk felhantering och validering
-- **Skapar** smidiga, app-liknande användarupplevelser
-- **Tillåter** villkorlig logik baserat på serverrespons
+- **Skapar** smidiga användarupplevelser som i en app
+- **Tillåter** villkorsstyrd logik baserad på serversvar
 
-### Övergång från Traditionella till Moderna Formulär
+### Övergång från traditionella till moderna formulär
 
-**Utmaningar med traditionell metod:**
+**Utmaningar med det traditionella tillvägagångssättet:**
 - **Omdirigerar** användare bort från din applikation
-- **Förlorar** aktuell applikationsstatus och kontext
-- **Kräver** fullständig omladdning för enkla operationer
-- **Ger** begränsad kontroll över användarfeedback
+- **Förlorar** applikationens aktuella tillstånd och sammanhang
+- **Kräver** att hela sidan läses in på nytt för enkla åtgärder
+- **Ger** begränsad kontroll över användaråterkoppling
 
-**Fördelar med modern JavaScript-metod:**
-- **Håller** användare inom din applikation
-- **Bevarar** hela applikationstillståndet och data
-- **Möjliggör** validering och feedback i realtid
-- **Stöder** progressiv förbättring och tillgänglighet
+**Fördelar med det moderna JavaScript-tillvägagångssättet:**
+- **Håller kvar** användarna i applikationen
+- **Bevarar** applikationens tillstånd och alla data
+- **Möjliggör** validering och återkoppling i realtid
+- **Stödjer** progressiv förbättring och tillgänglighet
 
-### Implementera JavaScript Formhantering
+### Implementera formulärhantering med JavaScript
 
-Låt oss ersätta traditionell formulärskickning med modern JavaScript-händelsehantering:
+Nu ersätter vi den traditionella formulärskickningen med modern händelsehantering i JavaScript:
 
 ```html
 <!-- Remove the action attribute and add event handling -->
 <form id="registerForm" method="POST" novalidate>
 ```
 
-**Lägg till registreringslogik i din `app.js`-fil:**
+**Lägg till registreringslogiken i din `app.js` fil:**
 
 ```javascript
-// Modern händelsestyrd formulärhantering
+// Modern event-driven form handling
 function register() {
   const registerForm = document.getElementById('registerForm');
   const formData = new FormData(registerForm);
@@ -429,49 +434,50 @@ function register() {
   console.log('Form data prepared:', data);
 }
 
-// Bifoga händelselyssnare när sidan laddas
+// Attach event listener when the page loads
 document.addEventListener('DOMContentLoaded', () => {
   const registerForm = document.getElementById('registerForm');
   registerForm.addEventListener('submit', (event) => {
-    event.preventDefault(); // Förhindra standardformulärsändning
+    event.preventDefault(); // Prevent default form submission
     register();
   });
 });
 ```
 
-**Vad som händer här:**
-- **Förhindrar** standardformulärskick med `event.preventDefault()`
-- **Hämtar** formulärelementet med modern DOM-selektion
-- **Extraherar** formulärdata med kraftfulla `FormData`-API:et
+**Så här fungerar det:**
+- **Förhindrar** standardmässig formulärskickning med `event.preventDefault()`
+- **Hämtar** formulärelementet med modern DOM-markering
+- **Hämtar ut** formulärdata med det kraftfulla `FormData` API:t
 - **Konverterar** FormData till ett vanligt objekt med `Object.fromEntries()`
-- **Serialiserar** datan till JSON-format för serverkommunikation
-- **Loggar** den bearbetade datan för felsökning och verifiering
+- **Serialiserar** data till JSON-format för kommunikation med servern
+- **Loggar** bearbetade data för felsökning och verifiering
 
-### Förstå FormData-API:et
+### Förstå FormData-API:t
 
-**FormData-API:et erbjuder kraftfull formulärhantering:**
+**FormData-API:t erbjuder kraftfulla funktioner för formulärhantering:**
+
 ```javascript
-// Exempel på vad FormData fångar
+// Example of what FormData captures
 const formData = new FormData(registerForm);
 
-// FormData fångar automatiskt:
+// FormData automatically captures:
 // {
 //   "user": "john_doe",
-//   "currency": "$",
-//   "description": "Personligt konto",
+//   "currency": "$", 
+//   "description": "Personal account",
 //   "balance": "100"
 // }
 ```
 
-**Fördelar med FormData API:**
-- **Omfattande samling**: Samlar alla formulärelement inklusive text, filer och komplexa inmatningar
-- **Typmedvetenhet**: Hanterar automatiskt olika inmatningstyper utan anpassad kodning
-- **Effektivitet**: Eliminerar manuell insamling av fält med ett enda API-anrop
-- **Anpassningsbarhet**: Behåller funktionalitet när formulärets struktur utvecklas
+**Fördelar med FormData-API:t:**
+- **Omfattande insamling**: Samlar in alla formulärelement, inklusive text, filer och komplexa inmatningar
+- **Typhantering**: Hanterar automatiskt olika typer av inmatningar utan anpassad kod
+- **Effektivitet**: Gör manuell insamling av fält överflödig med ett enda API-anrop
+- **Anpassningsbarhet**: Fungerar fortsatt när formulärets struktur utvecklas
 
 ### Skapa funktionen för serverkommunikation
 
-Låt oss nu bygga en robust funktion för att kommunicera med ditt API-server med moderna JavaScript-mönster:
+Nu ska vi skapa en robust funktion som kommunicerar med din API-server med moderna JavaScript-mönster:
 
 ```javascript
 async function createAccount(account) {
@@ -485,7 +491,7 @@ async function createAccount(account) {
       body: account
     });
     
-    // Kontrollera om svaret var framgångsrikt
+    // Check if the response was successful
     if (!response.ok) {
       throw new Error(`HTTP error! status: ${response.status}`);
     }
@@ -498,7 +504,7 @@ async function createAccount(account) {
 }
 ```
 
-**Förstå asynkron JavaScript:**
+**Förstå asynkront JavaScript:**
 
 ```mermaid
 sequenceDiagram
@@ -506,42 +512,43 @@ sequenceDiagram
     participant Fetch as Fetch API
     participant Server as Backend Server
     
-    JS->>Fetch: fetch() förfrågan
+    JS->>Fetch: fetch() request
     Fetch->>Server: HTTP POST
-    Server-->>Fetch: JSON svar
-    Fetch-->>JS: await svar
-    JS->>JS: Bearbeta data
+    Server-->>Fetch: JSON response
+    Fetch-->>JS: await response
+    JS->>JS: Process data
 ```
-**Vad denna moderna implementation uppnår:**
-- **Använder** `async/await` för läsbar asynkron kod
+
+**Vad den här moderna implementationen åstadkommer:**
+- **Använder** `async/await` för lättläst asynkron kod
 - **Inkluderar** korrekt felhantering med try/catch-block
-- **Kontrollerar** responsstatus innan data behandlas
-- **Sätter** lämpliga headers för JSON-kommunikation
+- **Kontrollerar** svarskoden innan data behandlas
+- **Anger** lämpliga headers för JSON-kommunikation
 - **Ger** detaljerade felmeddelanden för felsökning
-- **Returnerar** konsekvent datastruktur vid både framgång och fel
+- **Returnerar** en konsekvent datastruktur för lyckade och misslyckade fall
 
-### Kraften i den moderna Fetch API
+### Kraften i det moderna Fetch-API:t
 
-**Fördelar med Fetch API över äldre metoder:**
+**Fördelar med Fetch-API:t jämfört med äldre metoder:**
 
 | Funktion | Fördel | Implementation |
 |---------|---------|----------------|
-| Promise-baserad | Ren asynkron kod | `await fetch()` |
-| Anpassning av förfrågan | Full HTTP-kontroll | Headers, metoder, body |
-| Responsbehandling | Flexibel dataparsering | `.json()`, `.text()`, `.blob()` |
-| Felhantering | Omfattande felavlyssning | Try/catch-block |
+| Promise-baserat | Ren asynkron kod | `await fetch()` |
+| Anpassning av begäran | Full kontroll över HTTP | Headers, metoder, body |
+| Svarshantering | Flexibel datatolkning | `.json()`, `.text()`, `.blob()` |
+| Felhantering | Omfattande felhantering | Try/catch-block |
 
-> 🎥 **Lär dig mer**: [Async/Await Tutorial](https://youtube.com/watch?v=YwmlRkrxvkk) - Förstå asynkrona JavaScript-mönster för modern webbutveckling.
+> 🎥 **Läs mer**: [Async/Await-handledning](https://youtube.com/watch?v=YwmlRkrxvkk) – Förstå asynkrona JavaScript-mönster för modern webbutveckling.
 
-**Nyckelkoncept för serverkommunikation:**
-- **Async-funktioner** tillåter att pausa exekvering för att vänta på serversvar
-- **Await-nyckelordet** gör att asynkron kod läses som synkron
-- **Fetch API** tillhandahåller moderna, promise-baserade HTTP-förfrågningar
-- **Felhantering** säkerställer att din app reagerar graciöst vid nätverksproblem
+**Viktiga begrepp för serverkommunikation:**
+- **Async-funktioner** gör det möjligt att pausa körningen medan man väntar på svar från servern
+- **Nyckelordet await** gör att asynkron kod liknar synkron kod
+- **Fetch-API:t** erbjuder moderna, promise-baserade HTTP-anrop
+- **Felhantering** säkerställer att appen hanterar nätverksproblem på ett smidigt sätt
 
-### Komplettera registreringsfunktionen
+### Slutföra registreringsfunktionen
 
-Låt oss sammanfoga allt med en komplett, produktionsredo registreringsfunktion:
+Nu sätter vi ihop allt i en komplett, produktionsklar registreringsfunktion:
 
 ```javascript
 async function register() {
@@ -549,15 +556,15 @@ async function register() {
   const submitButton = registerForm.querySelector('button[type="submit"]');
   
   try {
-    // Visa laddningstillstånd
+    // Show loading state
     submitButton.disabled = true;
     submitButton.textContent = 'Creating Account...';
     
-    // Bearbeta formulärdata
+    // Process form data
     const formData = new FormData(registerForm);
     const jsonData = JSON.stringify(Object.fromEntries(formData));
     
-    // Skicka till servern
+    // Send to server
     const result = await createAccount(jsonData);
     
     if (result.error) {
@@ -569,108 +576,109 @@ async function register() {
     console.log('Account created successfully!', result);
     alert(`Welcome, ${result.user}! Your account has been created.`);
     
-    // Återställ formulär efter lyckad registrering
+    // Reset form after successful registration
     registerForm.reset();
     
   } catch (error) {
     console.error('Unexpected error:', error);
     alert('An unexpected error occurred. Please try again.');
   } finally {
-    // Återställ knappens tillstånd
+    // Restore button state
     submitButton.disabled = false;
     submitButton.textContent = 'Create Account';
   }
 }
 ```
 
-**Denna förbättrade implementation inkluderar:**
-- **Ger** visuell feedback under formulärinsändning
+**Den här förbättrade implementationen innehåller:**
+- **Ger** visuell återkoppling medan formuläret skickas
 - **Inaktiverar** skicka-knappen för att förhindra dubbla inskickningar
-- **Hanterar** både förväntade och oväntade fel elegant
-- **Visar** användarvänliga framgångs- och felmeddelanden
-- **Återställer** formuläret efter lyckad registrering
-- **Återställer** UI-läget oavsett resultat
+- **Hanterar** både förväntade och oväntade fel på ett smidigt sätt
+- **Visar** användarvänliga meddelanden om lyckade resultat och fel
+- **Återställer** formuläret efter en lyckad registrering
+- **Återställer** gränssnittets tillstånd oavsett resultat
 
-### Testa din implementation
+### Testa implementationen
 
 **Öppna webbläsarens utvecklarverktyg och testa registreringen:**
 
-1. **Öppna** webbläsarkonsolen (F12 → Console-fliken)
+1. **Öppna** webbläsarkonsolen (F12 → fliken Console)
 2. **Fyll i** registreringsformuläret
-3. **Klicka** på "Create Account"
-4. **Observera** konsolmeddelanden och användarfeedback
+3. **Klicka** ”Skapa konto”
+4. **Observera** meddelandena i konsolen och återkopplingen till användaren
 
-![Screenshot showing log message in the browser console](../../../../translated_images/sv/browser-console.efaf0b51aaaf6778.webp)
+![Skärmbild som visar loggmeddelandet i webbläsarkonsolen](../../../../translated_images/sv/browser-console.efaf0b51aaaf6778.webp)
 
-**Vad du bör se:**
-- **Laddningstillstånd** visas på skicka-knappen
-- **Konsolloggar** visar detaljerad information om processen
-- **Framgångsmeddelande** visas när kontoskapande lyckas
-- **Formuläret återställs** automatiskt efter lyckad inskickning
+**Det här bör du se:**
+- **Laddningstillståndet** visas på skicka-knappen
+- **Konsolloggarna** visar detaljerad information om processen
+- **Ett meddelande om att det lyckades** visas när kontot har skapats
+- **Formuläret återställs** automatiskt efter att det skickats in
 
-> 🔒 **Säkerhetstänk**: För närvarande skickas data över HTTP, vilket inte är säkert i produktion. I verkliga applikationer ska du alltid använda HTTPS för att kryptera datatrafiken. Läs mer om [HTTPS-säkerhet](https://en.wikipedia.org/wiki/HTTPS) och varför det är viktigt för att skydda användardata.
+> 🔒 **Säkerhetsaspekt**: Just nu skickas data via HTTP, vilket inte är säkert i en produktionsmiljö. I riktiga applikationer ska du alltid använda HTTPS för att kryptera dataöverföringen. Läs mer om [HTTPS-säkerhet](https://en.wikipedia.org/wiki/HTTPS) och varför det är viktigt för att skydda användardata.
 
-### 🔄 **Pedagogisk kontroll**
-**Modern JavaScript-integration**: Verifiera din förståelse av asynkron formulärhantering:
+### 🔄 **Pedagogisk avstämning**
+**Integration med modern JavaScript**: Kontrollera att du förstår asynkron formulärhantering:
 - ✅ Hur ändrar `event.preventDefault()` standardbeteendet för formulär?
-- ✅ Varför är FormData API mer effektivt än manuell fältinsamling?
-- ✅ Hur förbättrar async/await-mönster kodläsbarheten?
-- ✅ Vilken roll har felhantering i användarupplevelsen?
+- ✅ Varför är FormData-API:t effektivare än manuell insamling av fält?
+- ✅ Hur förbättrar mönster med async/await kodens läsbarhet?
+- ✅ Vilken roll spelar felhantering för användarupplevelsen?
 
-**Systemarkitektur**: Din formulärhantering visar:
-- **Händelsedriven programmering**: Formulär reagerar på användaråtgärder utan omladdning
-- **Asynkron kommunikation**: Serverförfrågningar blockerar inte användargränssnittet
-- **Felhantering**: Graciös nedbrytning vid nätverksfel
-- **Tillståndshantering**: UI uppdateras enligt serverns svar
-- **Progressiv förbättring**: Grundfunktionalitet fungerar, JavaScript förbättrar upplevelsen
+**Systemarkitektur**: Din formulärhantering visar prov på:
+- **Händelsestyrd programmering**: Formulär reagerar på användaråtgärder utan att sidan laddas om
+- **Asynkron kommunikation**: Serveranrop blockerar inte användargränssnittet
+- **Felhantering**: Smidig degradering när nätverksanrop misslyckas
+- **Tillståndshantering**: Uppdateringar av användargränssnittet återspeglar serversvar på ett lämpligt sätt
+- **Progressiv förbättring**: Grundfunktionerna fungerar och JavaScript förbättrar dem
 
 **Professionella mönster**: Du har implementerat:
-- **Enkelansvar**: Funktioner har tydliga och fokuserade syften
-- **Felgränser**: Try/catch-block förhindrar programmets krasch
-- **Användarfeedback**: Laddningstillstånd och framgångs/felmeddelanden
-- **Datatransformering**: Från FormData till JSON för serverkommunikation
+- **Enkelt ansvar**: Funktioner har tydliga och avgränsade syften
+- **Felgränser**: Try/catch-block förhindrar att applikationen kraschar
+- **Återkoppling till användaren**: Laddningstillstånd och meddelanden om lyckade resultat/och felmeddelanden
+- **Datatransformering**: FormData till JSON för kommunikation med servern
 
 ## Omfattande formulärvalidering
 
-Formulärvalidering förhindrar frustrationen av att upptäcka fel först efter inskickning. Precis som de många redundanta systemen på Internationella rymdstationen, använder effektiv validering flera lager av säkerhetskontroller.
+Formulärvalidering förhindrar den frustrerande upplevelsen av att upptäcka fel först efter att formuläret skickats in. Precis som Internationella rymdstationens många redundanta system använder effektiv validering flera lager av säkerhetskontroller.
 
-Den optimala metoden kombinerar webbläsarens inbyggda validering för omedelbar feedback, JavaScript-validering för förbättrad användarupplevelse och servervalidering för säkerhet och dataintegritet. Denna redundans säkerställer både användarnöjdhet och systemskydd.
+Den optimala metoden kombinerar validering i webbläsaren för omedelbar återkoppling, JavaScript-validering för en bättre användarupplevelse och validering på serversidan för säkerhet och dataintegritet. Den här redundansen säkerställer både användarnöjdhet och systemskydd.
 
 ### Förstå valideringslager
 
 ```mermaid
 graph TD
-    A[Användarinmatning] --> B[HTML5-validering]
-    B --> C[Anpassad JavaScript-validering]
-    C --> D[Klientsidan klar]
-    D --> E[Serverside validering]
-    E --> F[Datainlagring]
+    A[User Input] --> B[HTML5 Validation]
+    B --> C[Custom JavaScript Validation]
+    C --> D[Client-Side Complete]
+    D --> E[Server-Side Validation]
+    E --> F[Data Storage]
     
-    B -->|Ogiltig| G[Webbläsarfelmeddelande]
-    C -->|Ogiltig| H[Anpassad felvisning]
-    E -->|Ogiltig| I[Serverfelssvar]
+    B -->|Invalid| G[Browser Error Message]
+    C -->|Invalid| H[Custom Error Display]
+    E -->|Invalid| I[Server Error Response]
 ```
-**Strategi med flerskiktsvalidering:**
-- **HTML5-validering**: Omedelbara webbläsarkontroller
+
+**Valideringsstrategi med flera lager:**
+- **HTML5-validering**: Omedelbara kontroller i webbläsaren
 - **JavaScript-validering**: Anpassad logik och användarupplevelse
-- **Servervalidering**: Slutgiltiga säkerhets- och integritetskontroller
+- **Servervalidering**: Slutliga kontroller av säkerhet och dataintegritet
 - **Progressiv förbättring**: Fungerar även om JavaScript är inaktiverat
 
 ### HTML5-valideringsattribut
 
 **Moderna valideringsverktyg till ditt förfogande:**
 
-| Attribut | Syfte | Exempelanvändning | Webbläsarens beteende |
+| Attribut | Syfte | Exempel på användning | Webbläsarens beteende |
 |-----------|---------|---------------|------------------|
-| `required` | Obligatoriska fält | `<input required>` | Förhindrar tom inskickning |
-| `minlength`/`maxlength` | Begränsningar av textlängd | `<input maxlength="20">` | Tvingar teckenbegränsning |
-| `min`/`max` | Numeriska intervall | `<input min="0" max="1000">` | Validerar numeriska gränser |
+| `required` | Obligatoriska fält | `<input required>` | Förhindrar att formuläret skickas in tomt |
+| `minlength`/`maxlength` | Gränser för textlängd | `<input maxlength="20">` | Begränsar antalet tecken |
+| `min`/`max` | Numeriska intervall | `<input min="0" max="1000">` | Validerar talgränser |
 | `pattern` | Anpassade regex-regler | `<input pattern="[A-Za-z]+">` | Matchar specifika format |
-| `type` | Datatypvalidering | `<input type="email">` | Validering specifik för format |
+| `type` | Validering av datatyp | `<input type="email">` | Formatspecifik validering |
 
-### CSS-valideringsstil
+### CSS-stil för validering
 
-**Skapa visuell feedback för valideringstillstånd:**
+**Skapa visuell återkoppling för valideringstillstånd:**
 
 ```css
 /* Valid input styling */
@@ -695,17 +703,17 @@ input:focus:invalid {
 }
 ```
 
-**Vad dessa visuella signaler uppnår:**
-- **Gröna ramar**: Indikerar framgångsrik validering, likt grönt ljus i kontrollrummet
-- **Röda ramar**: Signalera valideringsfel som kräver uppmärksamhet
-- **Fokusmarkeringar**: Ger tydlig visuell kontext för aktuell inmatningsplats
-- **Konsekvent stil**: Skapar förutsägbara gränssnittsmönster användare kan lära sig
+**Vad de här visuella signalerna åstadkommer:**
+- **Gröna ramar**: Visar att valideringen lyckades, som gröna lampor i en kontrollcentral
+- **Röda ramar**: Visar valideringsfel som kräver åtgärd
+- **Fokusmarkeringar**: Ger tydlig visuell vägledning om var inmatningsfokus ligger
+- **Konsekvent utformning**: Skapar förutsägbara gränssnittsmönster som användare kan lära sig
 
-> 💡 **Proffs-tips**: Använd CSS-pseudoklasser `:valid` och `:invalid` för att ge omedelbar visuell feedback medan användare skriver, vilket skapar ett responsivt och hjälpsamt gränssnitt.
+> 💡 **Proffstips**: Använd `:valid` och `:invalid` CSS-pseudoklasser för att ge omedelbar visuell återkoppling medan användarna skriver och skapa ett responsivt och hjälpsamt gränssnitt.
 
 ### Implementera omfattande validering
 
-Låt oss förfina ditt registreringsformulär med robust validering som erbjuder utmärkt användarupplevelse och datakvalitet:
+Nu förbättrar vi registreringsformuläret med robust validering som ger en utmärkt användarupplevelse och hög datakvalitet:
 
 ```html
 <form id="registerForm" method="POST" novalidate>
@@ -749,208 +757,211 @@ Låt oss förfina ditt registreringsformulär med robust validering som erbjuder
 ```
 
 **Förstå den förbättrade valideringen:**
-- **Kombinerar** obligatoriska fältindikatorer med hjälpsamma beskrivningar
-- **Inkluderar** `pattern`-attribut för formatvalidering
-- **Ger** `title`-attribut för tillgänglighet och verktygstips
-- **Lägger till** hjälpsam text för att guida användarinmatning
+- **Kombinerar** markeringar för obligatoriska fält med hjälpsamma beskrivningar
+- **Inkluderar** `pattern` attribut för formatvalidering
+- **Tillhandahåller** `title` attribut för tillgänglighet och verktygstips
+- **Lägger till** hjälptext som vägleder användarens inmatning
 - **Använder** semantisk HTML-struktur för bättre tillgänglighet
 
 ### Avancerade valideringsregler
 
-**Vad varje valideringsregel uppnår:**
+**Vad varje valideringsregel åstadkommer:**
 
-| Fält | Valideringsregler | Användarnytta |
+| Fält | Valideringsregler | Fördel för användaren |
 |-------|------------------|--------------|
 | Användarnamn | `required`, `minlength="3"`, `maxlength="20"`, `pattern="[a-zA-Z0-9_]+"` | Säkerställer giltiga, unika identifierare |
-| Valuta | `required`, `maxlength="3"`, `pattern="[A-Z$€£¥₹]+"` | Accepterar vanliga valutasymboler |
-| Balans | `min="0"`, `step="0.01"`, `type="number"` | Förhindrar negativa saldon |
+| Valuta | `required`, `maxlength="3"`, `pattern="[A-Z$€£¥₹]+"` | Godtar vanliga valutasymboler |
+| Saldo | `min="0"`, `step="0.01"`, `type="number"` | Förhindrar negativa saldon |
 | Beskrivning | `maxlength="100"` | Rimliga längdbegränsningar |
 
 ### Testa valideringsbeteendet
 
-**Prova dessa valideringsscenarier:**
-1. **Skicka** formuläret med tomma obligatoriska fält
-2. **Ange** ett användarnamn kortare än 3 tecken
-3. **Försök** använda specialtecken i användarnamnsfältet
-4. **Fyll i** ett negativt saldo
+**Prova de här valideringsscenarierna:**
+1. **Skicka in** formuläret med tomma obligatoriska fält
+2. **Ange** ett användarnamn som är kortare än 3 tecken
+3. **Prova** specialtecken i användarnamnsfältet
+4. **Ange** ett negativt saldobelopp
 
-![Screenshot showing the validation error when trying to submit the form](../../../../translated_images/sv/validation-error.8bd23e98d416c22f.webp)
+![Skärmbild som visar valideringsfelet när formuläret försöker skickas in](../../../../translated_images/sv/validation-error.8bd23e98d416c22f.webp)
 
-**Vad du kommer att se:**
+**Det här kommer du att märka:**
 - **Webbläsaren visar** inbyggda valideringsmeddelanden
-- **Stiländringar** baserade på `:valid` och `:invalid` tillstånd
-- **Formulärinsändning** förhindras tills alla valideringar klarar
+- **Stiländringar** baserat på `:valid` och `:invalid` tillstånd
+- **Det går inte att skicka in formuläret** förrän alla valideringar har godkänts
 - **Fokus flyttas automatiskt** till det första ogiltiga fältet
 
-### Klient- vs servervalidering
+### Validering på klienten jämfört med på servern
 
 ```mermaid
 graph LR
-    A[Kund-sidig validering] --> B[Omedelbar återkoppling]
-    A --> C[Bättre användarupplevelse]
-    A --> D[Minskad serverbelastning]
+    A[Client-Side Validation] --> B[Instant Feedback]
+    A --> C[Better UX]
+    A --> D[Reduced Server Load]
     
-    E[Server-sidig validering] --> F[Säkerhet]
-    E --> G[Dataintegritet]
-    E --> H[Företagsregler]
+    E[Server-Side Validation] --> F[Security]
+    E --> G[Data Integrity]
+    E --> H[Business Rules]
     
-    A -.-> I[Båda krävs]
+    A -.-> I[Both Required]
     E -.-> I
 ```
+
 **Varför du behöver båda lagren:**
-- **Klientvalidering**: Ger omedelbar feedback och förbättrar användarupplevelse
-- **Servervalidering**: Säkerställer säkerhet och hanterar komplexa affärsregler
+- **Validering på klientsidan**: Ger omedelbar återkoppling och förbättrar användarupplevelsen
+- **Validering på serversidan**: Säkerställer säkerheten och hanterar komplexa affärsregler
 - **Kombinerad metod**: Skapar robusta, användarvänliga och säkra applikationer
 - **Progressiv förbättring**: Fungerar även när JavaScript är inaktiverat
 
-> 🛡️ **Säkerhetspåminnelse**: Lita aldrig enbart på klientvalidering! Illasinnade användare kan kringgå klientkontroller, så servervalidering är avgörande för säkerhet och dataintegritet.
+> 🛡️ **Säkerhetspåminnelse**: Lita aldrig enbart på validering på klientsidan! Illasinnade användare kan kringgå kontroller på klientsidan, så validering på serversidan är avgörande för säkerheten och dataintegriteten.
 
-### ⚡ **Vad du kan göra på 5 minuter**
-- [ ] Testa ditt formulär med ogiltiga data för att se valideringsmeddelanden
-- [ ] Försök skicka formuläret med JavaScript inaktiverat för att se HTML5-validering
-- [ ] Öppna webbläsarens DevTools och inspektera formulärdata som skickas till servern
-- [ ] Experimentera med olika inmatningstyper för att se förändringar i mobilens tangentbord
+### ⚡ **Vad du kan göra under de kommande 5 minuterna**
+- [ ] Testa formuläret med ogiltiga data för att se valideringsmeddelanden
+- [ ] Prova att skicka in formuläret med JavaScript inaktiverat för att se HTML5-validering
+- [ ] Öppna webbläsarens DevTools och granska formulärdata som skickas till servern
+- [ ] Prova olika inmatningstyper och se hur tangentbordet på mobilen ändras
 
-### 🎯 **Vad du kan uppnå under denna timme**
-- [ ] Klara post-lektionens frågesport och förstå formulärhanteringskoncepten
-- [ ] Implementera den omfattande valideringsutmaningen med realtidsfeedback
-- [ ] Lägg till CSS-styling för att skapa professionella formulär
-- [ ] Skapa felhantering för dubbla användarnamn och serverfel
-- [ ] Lägg till lösenordsbekräftelsefält med matchande validering
+### 🎯 **Vad du kan åstadkomma under den här timmen**
+- [ ] Gör testet efter lektionen och lär dig begreppen för formulärhantering
+- [ ] Genomför utmaningen med omfattande validering och återkoppling i realtid
+- [ ] Lägg till CSS-stil för att skapa professionella formulär
+- [ ] Skapa felhantering för användarnamn som redan används och serverfel
+- [ ] Lägg till fält för lösenordsbekräftelse med matchande validering
 
-### 📅 **Din veckolånga resa till formulärmästerskap**
-- [ ] Slutföra hela bankappen med avancerade formulärfunktioner
+### 📅 **Din veckolånga resa mot att bemästra formulär**
+- [ ] Slutför hela bankappen med avancerade formulärfunktioner
 - [ ] Implementera filuppladdning för profilbilder eller dokument
-- [ ] Lägg till flerstegsformulär med progressindikatorer och tillståndshantering
-- [ ] Skapa dynamiska formulär som anpassar sig efter användarval
-- [ ] Implementera formulärautosparande och återställning för bättre användarupplevelse
-- [ ] Lägg till avancerad validering som e-postverifiering och telefonnummerformatering
+- [ ] Lägg till flerstegsformulär med förloppsindikatorer och tillståndshantering
+- [ ] Skapa dynamiska formulär som anpassas efter användarens val
+- [ ] Implementera autosparande och återställning av formulär för en bättre användarupplevelse
+- [ ] Lägg till avancerad validering, som e-postverifiering och formatering av telefonnummer
 
-### 🌟 **Din månadsresa till frontend-mästerskap**
-- [ ] Bygg komplexa formapplikationer med villkorsstyrd logik och arbetsflöden
+### 🌟 **Din månadslånga resa mot att bemästra frontendutveckling**
+- [ ] Bygg komplexa formulärapplikationer med villkorslogik och arbetsflöden
 - [ ] Lär dig formulärbibliotek och ramverk för snabb utveckling
-- [ ] Bemästra tillgänglighetsriktlinjer och inkluderande designprinciper
-- [ ] Implementera internationalisering och lokalisering för globala formulär
-- [ ] Skapa återanvändbara formulärkomponentbibliotek och designsystem
-- [ ] Bidra till open source-formprojekt och dela bästa praxis
+- [ ] Bemästra riktlinjer för tillgänglighet och principer för inkluderande design
+- [ ] Implementera internationalisering och lokalisering för formulär som används globalt
+- [ ] Skapa återanvändbara bibliotek med formulärkomponenter och designsystem
+- [ ] Bidra till formulärprojekt med öppen källkod och dela bästa praxis
 
-## 🎯 Din tidslinje för formulärutvecklingsmästerskap
+## 🎯 Din tidslinje för att bemästra formulärutveckling
 
 ```mermaid
 timeline
-    title Formulärutveckling & Användarupplevelse Lärandeprogression
+    title Form Development & User Experience Learning Progression
     
-    section HTML-grund (15 minuter)
-        Semantiska formulär: Formulärelement
-                      : Indatatyper
-                      : Etiketter och tillgänglighet
-                      : Progressiv förbättring
+    section HTML Foundation (15 minutes)
+        Semantic Forms: Form elements
+                      : Input types
+                      : Labels and accessibility
+                      : Progressive enhancement
         
-    section JavaScript-integration (25 minuter)
-        Händelsehantering: Formulärinlämning
-                      : Datainsamling
-                      : AJAX-kommunikation
-                      : Async/await-mönster
+    section JavaScript Integration (25 minutes)
+        Event Handling: Form submission
+                      : Data collection
+                      : AJAX communication
+                      : Async/await patterns
         
-    section Valideringssystem (35 minuter)
-        Flerlagerssäkerhet: HTML5-validering
-                            : Klientsidans logik
-                            : Serversidans verifiering
-                            : Felhantering
+    section Validation Systems (35 minutes)
+        Multi-layer Security: HTML5 validation
+                            : Client-side logic
+                            : Server-side verification
+                            : Error handling
         
-    section Användarupplevelse (45 minuter)
-        Gränssnittspolering: Laddningstillstånd
-                        : Framgångsmeddelanden
-                        : Felåterställning
-                        : Tillgänglighetsfunktioner
+    section User Experience (45 minutes)
+        Interface Polish: Loading states
+                        : Success messaging
+                        : Error recovery
+                        : Accessibility features
         
-    section Avancerade mönster (1 vecka)
-        Professionella formulär: Dynamisk validering
-                          : Flerstegsflöden
-                          : Filuppladdningar
-                          : Realtidsåterkoppling
+    section Advanced Patterns (1 week)
+        Professional Forms: Dynamic validation
+                          : Multi-step workflows
+                          : File uploads
+                          : Real-time feedback
         
-    section Företagsfärdigheter (1 månad)
-        Produktionsapplikationer: Formulärsbibliotek
-                               : Teststrategier
-                               : Prestandaoptimering
-                               : Säkerhetsbästa praxis
+    section Enterprise Skills (1 month)
+        Production Applications: Form libraries
+                               : Testing strategies
+                               : Performance optimization
+                               : Security best practices
 ```
-### 🛠️ Sammanfattning av ditt formulärutvecklingsverktyg
 
-Efter denna lektion har du nu behärskat:
+### 🛠️ Sammanfattning av din verktygslåda för formulärutveckling
+
+När du har slutfört den här lektionen har du nu bemästrat:
 - **HTML5-formulär**: Semantisk struktur, inmatningstyper och tillgänglighetsfunktioner
-- **JavaScript-formhantering**: Eventhantering, datainsamling och AJAX-kommunikation
-- **Valideringsarkitektur**: Flerskiktsvalidering för säkerhet och användarupplevelse
-- **Asynkron programmering**: Modern fetch API och async/await-mönster
-- **Felhantering**: Omfattande felhantering och användarfeedbacksystem
-- **Användarupplevelsedesign**: Laddningstillstånd, framgångsmeddelanden och felåterhämtning
-- **Progressiv förbättring**: Formulär som fungerar i alla webbläsare och kapabiliteter
+- **Formulärhantering med JavaScript**: Händelsehantering, datainsamling och AJAX-kommunikation
+- **Valideringsarkitektur**: Validering i flera lager för säkerhet och användarupplevelse
+- **Asynkron programmering**: Modernt Fetch-API och mönster med async/await
+- **Felhantering**: Omfattande felhantering och system för återkoppling till användaren
+- **Utformning av användarupplevelsen**: Laddningstillstånd, meddelanden om lyckade resultat och felåterställning
+- **Progressiv förbättring**: Formulär som fungerar i alla webbläsare och med olika funktioner
 
-**Verkliga tillämpningar**: Dina formulärutvecklingsfärdigheter kan direkt användas till:
-- **E-handelsapplikationer**: Kassaprocesser, kontoregistrering och betalningsformulär
-- **Företagsprogramvara**: Datasystem, rapportgränssnitt och arbetsflödesapplikationer
-- **Innehållshantering**: Publiceringsplattformar, användargenererat innehåll och administrativa gränssnitt
-- **Finansapplikationer**: Bankgränssnitt, investeringsplattformar och transaktionssystem
-- **Hälsosystem**: Patientportaler, bokningssystem och medicinska formulär
+**Verkliga tillämpningar**: Dina kunskaper i formulärutveckling är direkt användbara för:
+- **E-handelsapplikationer**: Kassaflöden, kontoregistrering och betalningsformulär
+- **Företagsprogramvara**: Datainmatningssystem, rapporteringsgränssnitt och arbetsflödesapplikationer
+- **Innehållshantering**: Publiceringsplattformar, användarskapat innehåll och administrativa gränssnitt
+- **Finansiella applikationer**: Bankgränssnitt, investeringsplattformar och transaktionssystem
+- **Vårdsystem**: Patientportaler, tidsbokning och formulär för medicinska journaler
 - **Utbildningsplattformar**: Kursregistrering, bedömningsverktyg och lärplattformar
 
-**Professionella färdigheter du fått**: Du kan nu:
-- **Designa** tillgängliga formulär som fungerar för alla användare, även med funktionshinder
-- **Implementera** säker formulärvalidering som förhindrar datakorruption och säkerhetsbrister
-- **Skapa** responsiva användargränssnitt som ger tydlig feedback och vägledning
-- **Felsöka** komplexa formulärinteraktioner med webbläsarens utvecklarverktyg och nätverksanalys
-- **Optimera** formulärprestanda genom effektiv databehandling och valideringsstrategier
+**Professionella färdigheter du har fått**: Nu kan du:
+- **Utforma** tillgängliga formulär som fungerar för alla användare, även personer med funktionsnedsättningar
+- **Implementera** säker formulärvalidering som förhindrar dataförvanskning och säkerhetsbrister
+- **Skapa** responsiva användargränssnitt som ger tydlig återkoppling och vägledning
+- **Felsöka** komplexa formulärinteraktioner med hjälp av webbläsarens utvecklarverktyg och nätverksanalys
+- **Optimera** formulärens prestanda genom effektiv datahantering och valideringsstrategier
 
-**Frontend-utvecklingskoncept bemästrade**:
-- **Händelsedriven arkitektur**: Hantering av användarinteraktion och respons
+**Frontendutvecklingskoncept du har bemästrat**:
+- **Händelsestyrd arkitektur**: Hantering av användarinteraktioner och responssystem
 - **Asynkron programmering**: Icke-blockerande serverkommunikation och felhantering
-- **Datavalidering**: Klient- och server-säkerhet och integritetskontroller
-- **Användarupplevelsedesign**: Intuitiva gränssnitt som leder användaren till framgång
-- **Tillgänglighetsingenjör**: Inkluderande design som fungerar för olika användarbehov
+- **Datavalidering**: Säkerhets- och integritetskontroller på klient- och serversidan
+- **Utformning av användarupplevelsen**: Intuitiva gränssnitt som vägleder användarna mot framgång
+- **Tillgänglighetsutveckling**: Inkluderande design som fungerar för användare med olika behov
 
-**Nästa nivå**: Du är redo att utforska avancerade formulärbibliotek, implementera komplexa valideringsregler eller bygga företagsklassade datainsamlingssystem!
+**Nästa nivå**: Du är redo att utforska avancerade formulärbibliotek, implementera komplexa valideringsregler eller bygga datainsamlingssystem för företag!
 
-🌟 **Prestationsbelöning**: Du har byggt ett komplett formulärhanteringssystem med professionell validering, felhantering och användarupplevelsemönster!
-
----
-
-
+🌟 **Prestation upplåst**: Du har byggt ett komplett system för formulärhantering med professionell validering, felhantering och mönster för användarupplevelsen!
 
 ---
 
-## GitHub Copilot Agent Challenge 🚀
 
-Använd Agent-läge för att slutföra följande utmaning:
 
-**Beskrivning:** Förbättra registreringsformuläret med omfattande klientvalidering och användarfeedback. Denna utmaning hjälper dig att öva formulärvalidering, felhantering och förbättrad användarupplevelse med interaktiv feedback.
-**Prompt:** Skapa ett komplett formulärvalideringssystem för registreringsformuläret som inkluderar: 1) Valideringsfeedback i realtid för varje fält medan användaren skriver, 2) Egna valideringsmeddelanden som visas under varje inmatningsfält, 3) Ett lösenordsbekräftelsefält med validering för att matcha lösenordet, 4) Visuella indikatorer (som gröna bockar för giltiga fält och röda varningar för ogiltiga), 5) En skicka-knapp som endast blir aktiverad när alla valideringar har godkänts. Använd HTML5-valideringsattribut, CSS för styling av valideringstillstånden och JavaScript för interaktiv funktionalitet.
+---
 
-Läs mer om [agent mode](https://code.visualstudio.com/blogs/2025/02/24/introducing-copilot-agent-mode) här.
+## GitHub Copilot Agent-utmaning 🚀
+
+Använd Agent-läget för att slutföra följande utmaning:
+
+**Beskrivning:** Förbättra registreringsformuläret med omfattande validering på klientsidan och återkoppling till användaren. Den här utmaningen hjälper dig att öva på formulärvalidering, felhantering och att förbättra användarupplevelsen med interaktiv återkoppling.
+
+**Uppgift:** Skapa ett komplett system för formulärvalidering i registreringsformuläret som omfattar: 1) Valideringsåterkoppling i realtid för varje fält medan användaren skriver, 2) Anpassade valideringsmeddelanden som visas under varje inmatningsfält, 3) Ett fält för lösenordsbekräftelse med validering av att lösenorden matchar, 4) Visuella indikatorer (som gröna bockar för giltiga fält och röda varningar för ogiltiga fält), 5) En skicka-knapp som bara aktiveras när alla valideringar har godkänts. Använd HTML5-valideringsattribut, CSS för att utforma valideringstillstånden och JavaScript för det interaktiva beteendet.
+
+Läs mer om [agentläget](https://code.visualstudio.com/blogs/2025/02/24/introducing-copilot-agent-mode) här.
 
 ## 🚀 Utmaning
 
 Visa ett felmeddelande i HTML om användaren redan finns.
 
-Här är ett exempel på hur den slutliga inloggningssidan kan se ut efter lite styling:
+Så här kan den färdiga inloggningssidan se ut efter lite formgivning:
 
-![Screenshot of the login page after adding CSS styles](../../../../translated_images/sv/result.96ef01f607bf856a.webp)
+![Skärmbild av inloggningssidan efter att CSS-formatmallar har lagts till](../../../../translated_images/sv/result.96ef01f607bf856a.webp)
 
-## Quiz efter föreläsningen
+## Kunskapsfrågor efter föreläsningen
 
-[Post-lecture quiz](https://ff-quizzes.netlify.app/web/quiz/44)
+[Kunskapsfrågor efter föreläsningen](https://ff-quizzes.netlify.app/web/quiz/44)
 
-## Genomgång & Självstudier
+## Repetition och självstudier
 
-Utvecklare har blivit mycket kreativa i sina formulärbyggnadsinsatser, särskilt när det gäller valideringsstrategier. Lär dig om olika formulärflöden genom att titta på [CodePen](https://codepen.io/); kan du hitta några intressanta och inspirerande formulär?
+Utvecklare har varit mycket kreativa i sitt arbete med formulär, särskilt när det gäller valideringsstrategier. Läs om olika formulärflöden genom att titta igenom [CodePen](https://codepen.io); kan du hitta några intressanta och inspirerande formulär?
 
 ## Uppgift
 
-[Styla din bankapp](assignment.md)
+[Utforma din bankapp](assignment.md)
 
 ---
 
 <!-- CO-OP TRANSLATOR DISCLAIMER START -->
 **Ansvarsfriskrivning**:
-Detta dokument har översatts med hjälp av AI-översättningstjänsten [Co-op Translator](https://github.com/Azure/co-op-translator). Även om vi strävar efter noggrannhet, vänligen observera att automatiska översättningar kan innehålla fel eller brister. Det ursprungliga dokumentet på dess modersmål bör betraktas som den auktoritativa källan. För viktig information rekommenderas professionell mänsklig översättning. Vi ansvarar inte för några missförstånd eller feltolkningar som uppstår på grund av användningen av denna översättning.
+Detta dokument har översatts med hjälp av AI-översättningstjänsten [Co-op Translator](https://github.com/Azure/co-op-translator). Även om vi strävar efter noggrannhet, var vänlig notera att automatiska översättningar kan innehålla fel eller brister. Det ursprungliga dokumentet på dess modersmål bör betraktas som den auktoritativa källan. För kritisk information rekommenderas professionell mänsklig översättning. Vi ansvarar inte för några missförstånd eller feltolkningar som uppstår till följd av användningen av denna översättning.
 <!-- CO-OP TRANSLATOR DISCLAIMER END -->

@@ -1,38 +1,39 @@
-# Misingi ya JavaScript: Mbinu na Zana
+# Misingi ya JavaScript: Mbinu na Vitendaji
 
-![JavaScript Basics - Functions](../../../../translated_images/sw/webdev101-js-functions.be049c4726e94f8b.webp)
-> Sketchnote na [Tomomi Imura](https://twitter.com/girlie_mac)
+![Misingi ya JavaScript - Vitendaji](../../../../translated_images/sw/webdev101-js-functions.be049c4726e94f8b.webp)
+> Mchoro wa sketchnote wa [Tomomi Imura](https://twitter.com/girlie_mac)
 
 ```mermaid
 journey
-    title Safari Yako ya Kazi za JavaScript
-    section Msingi
+    title Your JavaScript Functions Adventure
+    section Foundation
       Function Syntax: 5: You
       Calling Functions: 4: You
       Parameters & Arguments: 5: You
-    section Dhana za Juu Zaidi
+    section Advanced Concepts
       Return Values: 4: You
       Default Parameters: 5: You
       Function Composition: 4: You
-    section JavaScript ya Kisasa
+    section Modern JavaScript
       Arrow Functions: 5: You
       Anonymous Functions: 4: You
       Higher-Order Functions: 5: You
 ```
-## Mtihani Kabla ya Mhodhi
-[Pre-lecture quiz](https://ff-quizzes.netlify.app)
 
-Kuandika msimbo huo huo mara nyingi ni moja ya hasa za kawaida katika uundaji programu. Zana (functions) huboresha tatizo hili kwa kukuwezesha kufunga msimbo kuwa vitengo vinavyoweza kutumika tena. Fikiria zana kama sehemu za viwango zilizoifanya mstari wa mkusanyiko wa Henry Ford kuwa ya mapinduzi – mara tu unapotengeneza kipengele kinachotegemewa, unaweza kukitumia popote unapohitaji bila kujenga upya kutoka mwanzo.
+## Jaribio la Kabla ya Somo
+[Jaribio la kabla ya somo](https://ff-quizzes.netlify.app/web/quiz/9)
 
-Zana zinakuwezesha kufunga vipande vya msimbo ili uweze kuvitumia tena katika programu yako nzima. Badala ya kunakili na kubandika mantiki ile ile kila mahali, unaweza kuunda zana mara moja na kuitisha inapohitajika. Njia hii hufanya msimbo wako kuwa na mpangilio mzuri na kufanya masasisho kuwa rahisi zaidi.
+Kuandika msimbo uleule mara kwa mara ni mojawapo ya mambo yanayokatisha tamaa zaidi katika upangaji programu. Vitendaji hutatua tatizo hili kwa kukuwezesha kuweka msimbo katika vizuizi vinavyoweza kutumiwa tena. Fikiria vitendaji kama sehemu sanifu zilizofanya mstari wa kuunganisha wa Henry Ford kuwa wa kimapinduzi – ukishaunda sehemu inayotegemeka, unaweza kuitumia popote inapohitajika bila kuijenga upya kuanzia mwanzo.
 
-Katika somo hili, utajifunza jinsi ya kuunda zana zako mwenyewe, kupitisha taarifa kwao, na kupata matokeo mazuri. Utaelewa tofauti kati ya zana na mbinu, ujifunze mbinu za kisasa za herufi, na kuona jinsi zana zinaweza kufanya kazi pamoja na zana nyingine. Tutajenga dhana hizi hatua kwa hatua.
+Vitendaji hukuruhusu kuunganisha vipande vya msimbo ili uweze kuvitumia tena kote kwenye programu yako. Badala ya kunakili na kubandika mantiki ileile kila mahali, unaweza kuunda kitendaji mara moja na kukiita inapohitajika. Mbinu hii hupanga msimbo wako na kurahisisha sana masasisho.
 
-[![Methods and Functions](https://img.youtube.com/vi/XgKsD6Zwvlc/0.jpg)](https://youtube.com/watch?v=XgKsD6Zwvlc "Methods and Functions")
+Katika somo hili, utajifunza jinsi ya kuunda vitendaji vyako mwenyewe, kuvipelekea taarifa na kupata matokeo yenye manufaa. Utajifunza tofauti kati ya vitendaji na mbinu, kujifunza mbinu za kisasa za sintaksia, na kuona jinsi vitendaji vinavyoweza kufanya kazi na vitendaji vingine. Tutajenga dhana hizi hatua kwa hatua.
 
-> 🎥 Bonyeza picha hapo juu kwa video kuhusu mbinu na zana.
+[![Mbinu na Vitendaji](https://img.youtube.com/vi/XgKsD6Zwvlc/0.jpg)](https://youtube.com/watch?v=XgKsD6Zwvlc "Mbinu na Vitendaji")
 
-> Unaweza kuchukua somo hili kwenye [Microsoft Learn](https://docs.microsoft.com/learn/modules/web-development-101-functions/?WT.mc_id=academic-77807-sagibbon)!
+> 🎥 Bofya picha iliyo hapo juu ili kutazama video kuhusu mbinu na vitendaji.
+
+> Unaweza kujifunza somo hili kwenye [Microsoft Learn](https://learn.microsoft.com/training/modules/web-development-101-functions/?WT.mc_id=academic-77807-sagibbon)!
 
 ```mermaid
 mindmap
@@ -66,31 +67,32 @@ mindmap
         No name needed
         Inline definition
 ```
-## Zana
 
-Zana ni kipande cha msimbo chenye kujitegemea kinachotekeleza kazi maalum. Inahifadhi mantiki ambayo unaweza kuitekeleza kila inapohitajika.
+## Vitendaji
 
-Badala ya kuandika msimbo ule ule mara nyingi katika programu yako, unaweza kuipakia ndani ya zana na kuitisha zana hiyo kila unaponihitaji. Njia hii hufanya msimbo wako usafi na kufanya masasisho kuwa rahisi. Fikiria changamoto ya matengenezo kama unahitaji kubadilisha mantiki iliyosambaa sehemu 20 tofauti za msimbo wako.
+Kitendaji ni kizuizi cha msimbo kinachojitegemea na kinachotekeleza kazi mahususi. Hufungasha mantiki unayoweza kutekeleza inapohitajika.
 
-Kukataa majina yako kwa usahihi ni muhimu. Zana iliyo na jina zuri inaelezea kusudi lake kwa uwazi – unapomuona `cancelTimer()`, unaelewa mara moja inavyofanya, kama vile kitufe kilicho na lebo wazi kinakuambia hasa kile kitakachotokea unapokibonyeza.
+Badala ya kuandika msimbo uleule mara nyingi katika programu yako, unaweza kuufungasha kwenye kitendaji na kukiita kila unapokihitaji. Mbinu hii hudumisha usafi wa msimbo wako na kurahisisha sana masasisho. Fikiria changamoto ya udumishaji iwapo ungelazimika kubadilisha mantiki iliyotawanyika katika maeneo 20 tofauti ya msimbo wako.
 
-## Kuunda na kuitisha zana
+Ni muhimu kuzipa vitendaji vyako majina yanayoeleza wazi kazi zake. Kitendaji kilichopewa jina zuri huwasilisha kusudi lake kwa uwazi – unapoona `cancelTimer()`, unaelewa mara moja kinachofanya, kama vile kitufe kilicho na lebo wazi kinavyokuambia hasa kitakachotokea unapokibofya. 
 
-Hebu tuchunguze jinsi ya kuunda zana. Sarufi inafuata muundo thabiti:
+## Kuunda na kuita kitendaji
+
+Hebu tuangalie jinsi ya kuunda kitendaji. Sintaksia hufuata muundo thabiti:
 
 ```javascript
-function nameOfFunction() { // ufafanuzi wa kazi
- // ufafanuzi/maumbo ya kazi
+function nameOfFunction() { // function definition
+ // function definition/body
 }
 ```
 
-Hebu tugawanye hii:
-- Neno `function` linamweleza JavaScript "Haya, ninaunda zana!"
-- `nameOfFunction` ni mahali unapoipa zana yako jina linaloelezea
-- Kipengele cha mabano `()` ni mahali pa kuongeza vigezo (tutafikia hapo hivi karibuni)
-- Mabano ya mviringo `{}` yana msimbo halisi unaotekelezwa unapoitisha zana
+Hebu tuchambue vipengele hivi:
+- Neno kuu `function` huiambia JavaScript, "Haya, ninaunda kitendaji!"
+- `nameOfFunction` ndipo unapokipa kitendaji chako jina linaloeleza kazi yake
+- Mabano `()` ndipo unapoweza kuongeza vigezo (tutazungumzia hilo hivi karibuni)
+- Mabano ya mabinda `{}` yana msimbo halisi unaoendeshwa unapokiita kitendaji
 
-Tengeneza zana rahisi ya salamu ili kuona hili kwa vitendo:
+Hebu tuunde kitendaji rahisi cha salamu ili kuona jinsi kinavyofanya kazi:
 
 ```javascript
 function displayGreeting() {
@@ -98,57 +100,58 @@ function displayGreeting() {
 }
 ```
 
-Zana hii inanukuu "Hello, world!" kwenye console. Ukimaliza kuitengeneza, unaweza kuitumia mara ngapi unavyotaka.
+Kitendaji hiki huchapisha "Hello, world!" kwenye dashibodi. Ukishakifafanua, unaweza kukitumia mara nyingi unavyohitaji.
 
-Ili kuitekeleza (au "kuitisha") zana yako, andika jina lake likifuatiwa na mabano. JavaScript inaruhusu kuainisha zana yako kabla au baada ya kuitisha – engine ya JavaScript itashughulikia mpangilio wa utekelezaji.
+Ili kutekeleza (au "kuita") kitendaji chako, andika jina lake likifuatiwa na mabano. JavaScript hukuruhusu kufafanua kitendaji chako kabla au baada ya kukiita – injini ya JavaScript itashughulikia mpangilio wa utekelezaji.
 
 ```javascript
-// kupiga simu kwa kazi yetu
+// calling our function
 displayGreeting();
 ```
 
-Unaporun mstari huu, unatenda msimbo wote ndani ya zana yako `displayGreeting`, ikionyesha "Hello, world!" kwenye console ya kivinjari chako. Unaweza kuitisha zana hii mara nyingi.
+Unapoendesha mstari huu, hutekeleza msimbo wote ulio ndani ya kitendaji chako cha `displayGreeting`, na kuonyesha "Hello, world!" kwenye dashibodi ya kivinjari chako. Unaweza kukiita kitendaji hiki mara nyingi.
 
-### 🧠 **Ukaguzi wa Misingi ya Zana: Kujenga Zana Zako za Kwanza**
+### 🧠 **Ukaguzi wa Misingi ya Vitendaji: Kuunda Vitendaji Vyako vya Kwanza**
 
-**Hebu tazama jinsi unavyohisi kuhusu zana za msingi:**
-- Unaweza kueleza kwa nini tunatumia mabano `{}` katika maelezo ya zana?
-- Nini hutokea ikiwa utaandika `displayGreeting` bila mabano?
-- Kwa nini unaweza kutaka kuitisha zana ile ile mara nyingi?
+**Hebu tuone jinsi unavyoelewa vitendaji vya msingi:**
+- Je, unaweza kueleza kwa nini tunatumia mabano ya mabinda `{}` katika fasili za vitendaji?
+- Nini hutokea ukiandika `displayGreeting` bila mabano?
+- Kwa nini unaweza kutaka kuita kitendaji kilekile mara nyingi?
 
 ```mermaid
 flowchart TD
-    A["✏️ Eleza Kazi"] --> B["📦 Funga Msimbo"]
-    B --> C["🏷️ Mpa Jina"]
-    C --> D["📞 Piga Unapotakiwa"]
-    D --> E["🔄 Tumia Tena Popote"]
+    A["✏️ Define Function"] --> B["📦 Package Code"]
+    B --> C["🏷️ Give it a Name"]
+    C --> D["📞 Call When Needed"]
+    D --> E["🔄 Reuse Anywhere"]
     
-    F["💡 Manufaa"] --> F1["Hakuna kurudia msimbo"]
-    F --> F2["Rahisi kudumisha"]
-    F --> F3["Mpangilio wazi"]
-    F --> F4["Upimaji rahisi"]
+    F["💡 Benefits"] --> F1["No code repetition"]
+    F --> F2["Easy to maintain"]
+    F --> F3["Clear organization"]
+    F --> F4["Easier testing"]
     
     style A fill:#e3f2fd
     style E fill:#e8f5e8
     style F fill:#fff3e0
 ```
-> **Kumbuka:** Umekuwa ukitumia **mbinu** katika masomo haya yote. `console.log()` ni mbinu – kwa msingi, zana inayomilikiwa na kitu cha `console`. Tofauti kuu ni kwamba mbinu zinahusishwa na vitu, wakati zana zinajitegemea. Waendelezaji wengi hutumia maneno haya kwa kubadilishana katika mazungumzo ya kawaida.
 
-### Mbinu bora za zana
+> **Dokezo:** Umekuwa ukitumia **mbinu** katika masomo haya yote. `console.log()` ni mbinu – kimsingi ni kitendaji kilicho sehemu ya kitu cha `console`. Tofauti kuu ni kwamba mbinu huhusishwa na vitu, ilhali vitendaji hujitegemea. Wasanidi programu wengi hutumia maneno haya kwa kubadilishana katika mazungumzo ya kawaida.
 
-Hapa kuna vidokezo vidogo vya kukusaidia kuandika zana nzuri:
+### Mbinu bora za vitendaji
 
-- Pata majina ya kueleweka na ya kuelezea – wewe mwenyewe utajisikia shukrani baadaye!
-- Tumia **camelCasing** kwa majina ya maneno mengi (kama `calculateTotal` badala ya `calculate_total`)
-- Hifadhi kila zana iangalie kufanikisha jambo moja vizuri
+Hapa kuna vidokezo vichache vya kukusaidia kuandika vitendaji bora:
 
-## Kupitisha taarifa kwa zana
+- Wape vitendaji vyako majina yaliyo wazi na yanayoeleza kazi zake – wewe wa baadaye utakushukuru!
+- Tumia **camelCasing** kwa majina yenye maneno mengi (kama vile `calculateTotal` badala ya `calculate_total`)
+- Hakikisha kila kitendaji kinalenga kufanya jambo moja vizuri
 
-Zana yetu `displayGreeting` ina kikomo – inaweza kuonyesha tu "Hello, world!" kwa kila mtu. Vigezo vinaturuhusu kufanya zana ziwe na ufanisi zaidi.
+## Kupitisha taarifa kwenye kitendaji
 
-**Vigezo** hufanya kama vifunga ambapo unaweza kuweka thamani tofauti kila unapotumia zana. Kwa njia hii, zana hiyo hiyo inaweza kufanya kazi na taarifa tofauti kila kuitisha.
+Kitendaji chetu cha `displayGreeting` kina mipaka – kinaweza tu kuonyesha "Hello, world!" kwa kila mtu. Vigezo huturuhusu kufanya vitendaji viwe vinavyoweza kubadilika na kuwa na manufaa zaidi.
 
-Unaorodhesha vigezo ndani ya mabano unapofafanua zana yako, ukitenganisha vigezo vingi na koma:
+**Vigezo** hufanya kazi kama nafasi za muda ambamo unaweza kuweka thamani tofauti kila unapotumia kitendaji. Kwa njia hii, kitendaji kilekile kinaweza kutumia taarifa tofauti kila kinapoitwa.
+
+Unaorodhesha vigezo ndani ya mabano unapofafanua kitendaji chako, na kutenganisha vigezo vingi kwa koma:
 
 ```javascript
 function name(param, param2, param3) {
@@ -156,9 +159,9 @@ function name(param, param2, param3) {
 }
 ```
 
-Kila kigezo hutenda kama kivutio cha nafasi – mtu atakapoitisha zana yako, atatoa thamani halisi zinazowekwa sehemu hizi.
+Kila kigezo hufanya kazi kama nafasi ya muda – mtu anapokiita kitendaji chako, atatoa thamani halisi zitakazowekwa katika nafasi hizi.
 
-Hebu tubadilishe zana ya salamu ya kupokea jina la mtu:
+Hebu tusasishe kitendaji chetu cha salamu ili kipokee jina la mtu:
 
 ```javascript
 function displayGreeting(name) {
@@ -167,44 +170,45 @@ function displayGreeting(name) {
 }
 ```
 
-Angalia jinsi tunavyotumia backticks (`` ` ``) na `${}` kuweka jina moja kwa moja ndani ya ujumbe wetu – hii huitwa templet literal, na ni njia rahisi ya kujenga misemo yenye vigezo vimechanganywa.
+Ona jinsi tunavyotumia alama za kunukuu za nyuma (`` ` ``) na `${}` ili kuingiza jina moja kwa moja kwenye ujumbe wetu – hii huitwa literal ya kiolezo, na ni njia rahisi sana ya kuunda mifuatano ya herufi iliyochanganywa na vigezo.
 
-Sasa tunapoitisha zana yetu, tunaweza kupitisha jina lolote:
+Sasa tunapokiita kitendaji chetu, tunaweza kupitisha jina lolote:
 
 ```javascript
 displayGreeting('Christopher');
-// inaonyesha "Hello, Christopher!" wakati inapoendeshwa
+// displays "Hello, Christopher!" when run
 ```
 
-JavaScript huchukua mfurushi wa maneno `'Christopher'`, kuuweka katika kigezo `name`, na kutengeneza ujumbe wa kibinafsi "Hello, Christopher!"
+JavaScript huchukua mfuatano wa herufi `'Christopher'`, huuweka kwenye kigezo cha `name`, na kuunda ujumbe binafsi "Hello, Christopher!"
 
 ```mermaid
 flowchart LR
-    A["🎯 Kuitwa kwa Kazi"] --> B["📥 Vigezo"]
-    B --> C["⚙️ Mwili wa Kazi"]
-    C --> D["📤 Matokeo"]
+    A["🎯 Function Call"] --> B["📥 Parameters"]
+    B --> C["⚙️ Function Body"]
+    C --> D["📤 Result"]
     
     A1["displayGreeting('Alice')"] --> A
-    B1["jina = 'Alice'"] --> B
-    C1["Template literal\n\`Hujambo, \${name}!\`"] --> C
-    D1["'Hujambo, Alice!'"] --> D
+    B1["name = 'Alice'"] --> B
+    C1["Template literal\n\`Hello, \${name}!\`"] --> C
+    D1["'Hello, Alice!'"] --> D
     
-    E["🔄 Aina za Vigezo"] --> E1["Mizungumzo"]
-    E --> E2["Nambari"]
-    E --> E3["Maandishi ya kweli au potofu"]
-    E --> E4["Vitu"]
-    E --> E5["Kazi"]
+    E["🔄 Parameter Types"] --> E1["Strings"]
+    E --> E2["Numbers"]
+    E --> E3["Booleans"]
+    E --> E4["Objects"]
+    E --> E5["Functions"]
     
     style A fill:#e3f2fd
     style C fill:#e8f5e8
     style D fill:#fff3e0
     style E fill:#f3e5f5
 ```
-## Thamani za chaguo-msingi
 
-Je, tungependa kufanya baadhi ya vigezo kuwa hiari? Hapo ndipo thamani za chaguo-msingi zinapokuja muhimu!
+## Thamani chaguomsingi
 
-Tuseme tunataka watu waweze kubadilisha neno la salamu, lakini ikiwa hawataeleza lolote, tutatumia "Hello" kama msaada. Unaweza kuweka thamani za chaguo-msingi kwa kutumia alama ya usawa, kama vile kuweka thamani ya variable:
+Vipi ikiwa tunataka kufanya baadhi ya vigezo viwe vya hiari? Hapo ndipo thamani chaguomsingi huwa na manufaa!
+
+Tuseme tunataka watu waweze kubinafsisha neno la salamu, lakini wasipolitaja, tutatumia tu "Hello" kama mbadala. Unaweza kuweka thamani chaguomsingi kwa kutumia alama ya sawa, kama vile unavyoweka thamani ya kigezo:
 
 ```javascript
 function displayGreeting(name, salutation='Hello') {
@@ -212,26 +216,26 @@ function displayGreeting(name, salutation='Hello') {
 }
 ```
 
-Hapa, `name` bado ni la lazima, lakini `salutation` ina thamani ya ziada ya `'Hello'` ikiwa hakuna atakayetoa salamu tofauti.
+Hapa, `name` bado kinahitajika, lakini `salutation` kina thamani mbadala ya `'Hello'` iwapo hakuna anayetoa salamu tofauti.
 
-Sasa tunaweza kuitisha zana hii kwa njia mbili tofauti:
+Sasa tunaweza kuita kitendaji hiki kwa njia mbili tofauti:
 
 ```javascript
 displayGreeting('Christopher');
-// inaonyesha "Hello, Christopher"
+// displays "Hello, Christopher"
 
 displayGreeting('Christopher', 'Hi');
-// inaonyesha "Hi, Christopher"
+// displays "Hi, Christopher"
 ```
 
-Katika utekelezaji wa kwanza, JavaScript inatumia "Hello" chaguo-msingi kwa sababu hatukuweka salamu yoyote. Katika utekelezaji wa pili, inatumia salamu yetu ya "Hi" badala yake. Uwezo huu hufanya zana ziwe za kubadilika kwa hali tofauti.
+Katika mwito wa kwanza, JavaScript hutumia "Hello" chaguomsingi kwa kuwa hatukutaja salamu. Katika mwito wa pili, hutumia "Hi" yetu maalum badala yake. Unyumbufu huu hufanya vitendaji viweze kuzoea hali tofauti.
 
-### 🎛️ **Ukaguzi wa Ustadi wa Vigezo: Kufanya Zana Ziwe na Uwezo wa Kubadilika**
+### 🎛️ **Ukaguzi wa Umahiri wa Vigezo: Kufanya Vitendaji Vibadilike**
 
-**Jaribu ufahamu wako wa vigezo:**
-- Nini tofauti kati ya kigezo na hoja?
-- Kwa nini thamani za chaguo-msingi ni muhimu katika uundaji programu wa kweli?
-- Unaweza kutabiri nini hutokea ikiwa utapitisha hoja nyingi zaidi kuliko vigezo?
+**Pima uelewa wako wa vigezo:**
+- Kuna tofauti gani kati ya kigezo na hoja?
+- Kwa nini thamani chaguomsingi zina manufaa katika upangaji programu wa ulimwengu halisi?
+- Je, unaweza kutabiri kinachotokea ukipitisha hoja nyingi kuliko vigezo?
 
 ```mermaid
 stateDiagram-v2
@@ -239,36 +243,37 @@ stateDiagram-v2
     [*] --> WithParams: function greet(name) {}
     [*] --> WithDefaults: function greet(name, greeting='Hi') {}
     
-    NoParams --> Static: Matokeo yanayofanana kila mara
-    WithParams --> Dynamic: Hubadilika kulingana na ingizo
-    WithDefaults --> Flexible: Ubinafsishaji wa hiari
+    NoParams --> Static: Same output always
+    WithParams --> Dynamic: Changes with input
+    WithDefaults --> Flexible: Optional customization
     
     Static --> [*]
     Dynamic --> [*]
     Flexible --> [*]
     
     note right of WithDefaults
-        Njia inayobadilika zaidi
-        Inakubaliana nyuma
+        Most flexible approach
+        Backwards compatible
     end note
 ```
-> **Ushauri wa kitaalamu**: Vigezo vya chaguo-msingi hufanya zana zako ziwe rafiki kwa mtumiaji. Watumiaji wanaweza kuanza haraka kwa thamani za kawaida, lakini bado kubadilisha inapohitajika!
 
-## Thamani za kurudishiwa
+> **Dokezo la kitaalamu**: Vigezo chaguomsingi hufanya vitendaji vyako viwe rahisi zaidi kutumia. Watumiaji wanaweza kuanza haraka kwa kutumia thamani chaguomsingi zinazofaa, lakini bado wanaweza kuzibinafsisha inapohitajika!
 
-Hadi sasa zana zetu zimekuwa zikichapisha ujumbe kwenye console, lakini je, ungetaka zana ikokotoe kitu na ikurudishie matokeo?
+## Thamani za marejesho
 
-Hapo ndipo **thamani za kurudishiwa** zinapokuja. Badala ya kuonyesha jambo tu, zana inaweza kurudisha thamani ambayo unaweza kuhifadhi katika variable au kuitumia sehemu nyingine za msimbo wako.
+Kufikia sasa, vitendaji vyetu vimekuwa vikichapisha tu ujumbe kwenye dashibodi, lakini vipi ikiwa unataka kitendaji kihesabu kitu na kukurudishia matokeo?
 
-Ili kurudisha thamani, tumia neno `return` linalo fuatwa na kile unachotaka kurudisha:
+Hapo ndipo **thamani za marejesho** zinapohusika. Badala ya kuonyesha tu kitu, kitendaji kinaweza kukurudishia thamani unayoweza kuhifadhi kwenye kigezo au kutumia katika sehemu nyingine za msimbo wako.
+
+Ili kurudisha thamani, unatumia neno kuu la `return` likifuatiwa na chochote unachotaka kurudisha:
 
 ```javascript
 return myVariable;
 ```
 
-Hapa kuna jambo muhimu: zana inapogonga kauli ya `return`, mara moja hukoma kutekeleza na kurudisha thamani hiyo kwa mtumiaji aliyoitisha.
+Kuna jambo muhimu hapa: kitendaji kinapofikia kauli ya `return`, husitisha utekelezaji mara moja na kumrudishia thamani hiyo aliyekiita.
 
-Turekebishe zana yetu ya salamu kurudisha ujumbe badala ya kuuchapisha:
+Hebu tubadilishe kitendaji chetu cha salamu kirudishe ujumbe badala ya kuuchapisha:
 
 ```javascript
 function createGreetingMessage(name) {
@@ -277,61 +282,63 @@ function createGreetingMessage(name) {
 }
 ```
 
-Sasa badala ya kuchapisha salamu, zana hii inatengeneza ujumbe na kuturudishia.
+Sasa badala ya kuchapisha salamu, kitendaji hiki huunda ujumbe na kuturudishia.
 
-Ili kutumia thamani iliyorejeshwa, tunaweza kuihifadhi katika variable kama thamani nyingine yoyote:
+Ili kutumia thamani iliyorejeshwa, tunaweza kuihifadhi kwenye kigezo kama thamani nyingine yoyote:
 
 ```javascript
 const greetingMessage = createGreetingMessage('Christopher');
 ```
 
-Sasa `greetingMessage` ina "Hello, Christopher" na tunaweza kuitumia mahali popote kwenye msimbo wetu – kuionyesha kwenye ukurasa wa wavuti, kuingiza barua pepe, au kuipitisha kwa zana nyingine.
+Sasa `greetingMessage` ina "Hello, Christopher" na tunaweza kuitumia popote kwenye msimbo wetu – kuionyesha kwenye ukurasa wa wavuti, kuijumuisha kwenye barua pepe, au kuipitisha kwa kitendaji kingine.
 
 ```mermaid
 flowchart TD
-    A["🔧 Uchakataji wa Kazi"] --> B{"kauli ya kurudi?"}
-    B -->|Ndiyo| C["📤 Thamani ya Kurudisha"]
-    B -->|Hapana| D["📭 Rudisha haijaainishwa"]
+    A["🔧 Function Processing"] --> B{"return statement?"}
+    B -->|Yes| C["📤 Return Value"]
+    B -->|No| D["📭 Return undefined"]
     
-    C --> E["💾 Hifadhi katika Kigezo"]
-    C --> F["🔗 Tumia katika Kauli"]
-    C --> G["📞 Pitia kwa Kazi"]
+    C --> E["💾 Store in Variable"]
+    C --> F["🔗 Use in Expression"]
+    C --> G["📞 Pass to Function"]
     
-    D --> H["⚠️ Kawaida haifai"]
+    D --> H["⚠️ Usually not useful"]
     
-    I["📋 Matumizi ya Thamani ya Kurudisha"] --> I1["Hesabu matokeo"]
-    I --> I2["Thibitisha ingizo"]
-    I --> I3["Badilisha data"]
-    I --> I4["Tengeneza vitu"]
+    I["📋 Return Value Uses"] --> I1["Calculate results"]
+    I --> I2["Validate input"]
+    I --> I3["Transform data"]
+    I --> I4["Create objects"]
     
     style C fill:#e8f5e8
     style D fill:#ffebee
     style I fill:#e3f2fd
 ```
-### 🔄 **Ukaguzi wa Thamani za Kurudishiwa: Kupata Matokeo**
 
-**Pima ufahamu wako wa thamani za kurudishiwa:**
-- Nini hutokea kwa msimbo baada ya kauli ya `return` katika zana?
-- Kwa nini kurudisha thamani ni bora zaidi kuliko kuchapisha tu kwenye console?
-- Je, zana inaweza kurudisha aina tofauti za thamani (mfuatano wa maneno, nambari, boolean)?
+### 🔄 **Ukaguzi wa Thamani za Marejesho: Kupata Matokeo**
+
+**Tathmini uelewa wako wa thamani za marejesho:**
+- Nini hutokea kwa msimbo unaofuata kauli ya `return` ndani ya kitendaji?
+- Kwa nini mara nyingi ni bora kurudisha thamani kuliko kuzichapisha tu kwenye dashibodi?
+- Je, kitendaji kinaweza kurudisha aina tofauti za thamani (mfuatano wa herufi, nambari, thamani ya kweli/uongo)?
 
 ```mermaid
-pie title "Aina za Thamani za Kurudisha Zilizotumika"
-    "Mikondo" : 30
-    "Nambari" : 25
-    "Vitu" : 20
-    "Booleani" : 15
-    "Safu" : 10
+pie title "Common Return Value Types"
+    "Strings" : 30
+    "Numbers" : 25
+    "Objects" : 20
+    "Booleans" : 15
+    "Arrays" : 10
 ```
-> **Uelewa muhimu**: Zana zinazorudisha thamani ni za kubadilika kwa sababu mtumiaji anaamua kufanya nini na matokeo. Hii hufanya msimbo wako kuwa wa moduli na unavyoweza kutumika tena!
 
-## Zana kama vigezo kwa zana nyingine
+> **Dhana kuu**: Vitendaji vinavyorudisha thamani vina matumizi mengi zaidi kwa sababu anayevita ndiye huamua cha kufanya na matokeo. Hii hufanya msimbo wako uwe wa moduli zaidi na uweze kutumiwa tena!
 
-Zana zinaweza kupitishwa kama vigezo kwa zana nyingine. Ingawa dhana hii inaweza kuonekana ngumu mwanzoni, ni sifa yenye nguvu inayowezesha mifumo flexible ya uundaji programu.
+## Vitendaji kama vigezo vya vitendaji vingine
 
-Mfumo huu ni wa kawaida sana wakati unataka kusema "wakati jambo fulani litokee, fanya jambo hili." Kwa mfano, "wakati kengele inamaliza, endesha msimbo huu" au "wakati mtumiaji anakibonyeza kitufe, ita zana hii."
+Vitendaji vinaweza kupitishwa kama vigezo kwa vitendaji vingine. Ingawa dhana hii inaweza kuonekana changamano mwanzoni, ni kipengele chenye nguvu kinachowezesha mitindo ya upangaji programu inayonyumbulika.
 
-Tazama `setTimeout`, ambayo ni zana ya ndani inayosubiri muda fulani na kisha kuendesha msimbo. Tunahitaji kuambia ni msimbo gani waendeshe – hii ni mfano bora wa kupitisha zana!
+Mtindo huu hutumika sana unapotaka kusema "jambo fulani linapotokea, fanya jambo hili jingine." Kwa mfano, "kipima muda kinapomaliza, endesha msimbo huu" au "mtumiaji anapobofya kitufe, ita kitendaji hiki."
+
+Hebu tuangalie `setTimeout`, ambacho ni kitendaji kilichojengewa ndani kinachosubiri muda fulani kisha kuendesha msimbo fulani. Tunahitaji kukiambia msimbo gani wa kuendesha – hii ni hali bora kabisa ya kupitisha kitendaji!
 
 Jaribu msimbo huu – baada ya sekunde 3, utaona ujumbe:
 
@@ -339,19 +346,19 @@ Jaribu msimbo huu – baada ya sekunde 3, utaona ujumbe:
 function displayDone() {
   console.log('3 seconds has elapsed');
 }
-// thamani ya kipimaji muda iko katika millisekunde
+// timer value is in milliseconds
 setTimeout(displayDone, 3000);
 ```
 
-Angalia jinsi tunavyopitisha `displayDone` (bila mabano) kwa `setTimeout`. Hatuwafanyi kuitisha zana sisi peke yetu – tunaikabidhi kwa `setTimeout` na kusema "iite ndani ya sekunde 3."
+Ona jinsi tunavyopitisha `displayDone` (bila mabano) kwa `setTimeout`. Hatukiiiti kitendaji wenyewe – tunakikabidhi kwa `setTimeout` na kusema "kiite baada ya sekunde 3."
 
-### Zana zisizo na majina
+### Vitendaji visivyo na majina
 
-Wakati mwingine unahitaji zana kwa jambo moja tu na hutaki kuipa jina. Fikiria – kama utatumia zana mara moja tu, kwa nini ujaze msimbo wako na jina ziada?
+Wakati mwingine unahitaji kitendaji kwa jambo moja tu na hutaki kukipa jina. Fikiria – ikiwa unatumia kitendaji mara moja tu, kwa nini uchafue msimbo wako kwa jina la ziada?
 
-JavaScript hukuwezesha kuunda **zana zisizo na majina** – zana zisizo na majina ambazo unaweza kuziainisha mahali unapotakiwa.
+JavaScript hukuruhusu kuunda **vitendaji visivyo na majina** – vitendaji visivyo na majina ambavyo unaweza kuvifafanua pale pale unapovihitaji.
 
-Hapa kuna jinsi tunaweza kuandika upya mfano wetu wa kengele tukitumia zana isiyo na jina:
+Hivi ndivyo tunavyoweza kuandika upya mfano wetu wa kipima muda kwa kutumia kitendaji kisicho na jina:
 
 ```javascript
 setTimeout(function() {
@@ -359,15 +366,15 @@ setTimeout(function() {
 }, 3000);
 ```
 
-Hii inapatikana matokeo sawa, lakini zana imefafanuliwa moja kwa moja ndani ya wito wa `setTimeout`, kuondoa hitaji la tangazo la zana tofauti.
+Hii hutoa matokeo yaleyale, lakini kitendaji kinafafanuliwa moja kwa moja ndani ya mwito wa `setTimeout`, na hivyo kuondoa hitaji la tangazo tofauti la kitendaji.
 
-### Zana za mshale mpana (Fat arrow functions)
+### Vitendaji vya mshale mnene
 
-JavaScript ya kisasa ina njia fupi zaidi ya kuandika zana inayoitwa **arrow functions**. Zinatumia `=>` (inavyoonekana kama mshale – umeielewa?) na ni maarufu sana kwa waendelezaji.
+JavaScript ya kisasa ina njia fupi zaidi ya kuandika vitendaji iitwayo **vitendaji vya mshale**. Hutumia `=>` (inayofanana na mshale – umeelewa?) na ni maarufu sana miongoni mwa wasanidi programu.
 
-Zana za mshale hukuruhusu kuacha neno `function` na kuandika msimbo wenye ufanisi zaidi.
+Vitendaji vya mshale hukuruhusu kuacha neno kuu la `function` na kuandika msimbo mfupi zaidi.
 
-Hapa ni mfano wa kengele ukitumia zana ya mshale:
+Huu hapa mfano wetu wa kipima muda ukitumia kitendaji cha mshale:
 
 ```javascript
 setTimeout(() => {
@@ -375,29 +382,29 @@ setTimeout(() => {
 }, 3000);
 ```
 
-`()` ni mahali pa vigezo (hali hii ni tupu), kisha mshale `=>`, na mwili wa zana ndani ya mabano. Hii hutoa utendakazi uleule kwa sarufi fupi zaidi.
+`()` ndipo vigezo vingekuwa (ni tupu katika hali hii), kisha huja mshale `=>`, na mwishowe mwili wa kitendaji ndani ya mabano ya mabinda. Hii hutoa utendakazi uleule kwa sintaksia fupi zaidi.
 
 ```mermaid
 flowchart LR
-    A["📝 Mitindo ya Function"] --> B["Ya Kawaida"]
-    A --> C["Upinde"]
-    A --> D["Isiyojulikana"]
+    A["📝 Function Styles"] --> B["Traditional"]
+    A --> C["Arrow"]
+    A --> D["Anonymous"]
     
     B --> B1["function name() {}"]
-    B --> B2["Iliyopandishwa"]
-    B --> B3["Iliyopangwa"]
+    B --> B2["Hoisted"]
+    B --> B3["Named"]
     
     C --> C1["const name = () => {}"]
-    C --> C2["Msamiati mfupi"]
-    C --> C3["Mtindo wa kisasa"]
+    C --> C2["Concise syntax"]
+    C --> C3["Modern style"]
     
     D --> D1["function() {}"]
-    D --> D2["Bila jina"]
-    D --> D3["Matumizi ya mara moja"]
+    D --> D2["No name"]
+    D --> D3["One-time use"]
     
-    E["⏰ Wakati wa Kutumia"] --> E1["Ya Kawaida: Functions zinazoweza kutumika tena"]
-    E --> E2["Upinde: Callbacks fupi"]
-    E --> E3["Isiyojulikana: Washughulikiaji wa matukio"]
+    E["⏰ When to Use"] --> E1["Traditional: Reusable functions"]
+    E --> E2["Arrow: Short callbacks"]
+    E --> E3["Anonymous: Event handlers"]
     
     style A fill:#e3f2fd
     style B fill:#e8f5e8
@@ -405,22 +412,23 @@ flowchart LR
     style D fill:#f3e5f5
     style E fill:#e0f2f1
 ```
+
 ### Wakati wa kutumia kila mbinu
 
-Ni lini unapaswa kutumia kila njia? Mwelekeo wa vitendo: ikiwa utatumia zana mara nyingi, ipa jina na uiainishe tofauti. Ikiwa ni kwa matumizi maalum mara moja, fikiria zana isiyo na jina. Zana za mshale na sarufi ya jadi zote ni chaguo halali, ingawa zana za mshale zinaenea sana katika misimbo ya JavaScript ya kisasa.
+Unapaswa kutumia kila mbinu lini? Mwongozo wa vitendo: ikiwa utatumia kitendaji mara nyingi, kipe jina na ukifafanue kando. Ikiwa ni kwa matumizi mahususi ya mara moja, fikiria kutumia kitendaji kisicho na jina. Vitendaji vya mshale na sintaksia ya kawaida ni chaguo halali, ingawa vitendaji vya mshale vimeenea katika misingi ya msimbo ya kisasa ya JavaScript.
 
-### 🎨 **Ukaguzi wa Mtindo wa Zana: Kuchagua Sarufi Sahihi**
+### 🎨 **Ukaguzi wa Umahiri wa Mitindo ya Vitendaji: Kuchagua Sintaksia Inayofaa**
 
-**Jaribu ufahamu wako wa sarufi:**
-- Ni lini unaweza kupendelea zana za mshale badala ya sarufi ya jadi za zana?
-- Faida kuu ya zana zisizo na majina ni nini?
-- Unaweza kufikiria hali ambapo zana iliyo na jina ni bora kuliko isiyo na jina?
+**Pima uelewa wako wa sintaksia:**
+- Ni wakati gani unaweza kupendelea vitendaji vya mshale badala ya sintaksia ya kawaida ya vitendaji?
+- Faida kuu ya vitendaji visivyo na majina ni ipi?
+- Je, unaweza kufikiria hali ambayo kitendaji chenye jina ni bora kuliko kisicho na jina?
 
 ```mermaid
 quadrantChart
-    title Matrii ya Uamuzi wa Uchaguzi wa Kazi
-    x-axis Rahisi --> Ngumu
-    y-axis Matumizi ya Mara Moja --> Yanayoweza Kutumika Mara Nyingi
+    title Function Choice Decision Matrix
+    x-axis Simple --> Complex
+    y-axis One-time use --> Reusable
     quadrant-1 Arrow Functions
     quadrant-2 Named Functions
     quadrant-3 Anonymous Functions
@@ -432,7 +440,8 @@ quadrantChart
     Class Methods: [0.8, 0.7]
     Mathematical Operations: [0.4, 0.6]
 ```
-> **Mwelekeo wa kisasa**: Zana za mshale zinakuwa chaguo la asili kwa waendelezaji wengi kwa sababu ya sarufi fupi, lakini zana za jadi bado zina nafasi zao!
+
+> **Mwelekeo wa kisasa**: Vitendaji vya mshale vinazidi kuwa chaguo-msingi kwa wasanidi programu wengi kwa sababu ya sintaksia yake fupi, lakini vitendaji vya kawaida bado vina nafasi yake!
 
 ---
 
@@ -440,65 +449,65 @@ quadrantChart
 
 ## 🚀 Changamoto
 
-Je, unaweza kuelezea tofauti kati ya zana na mbinu kwa sentensi moja? Jaribu sasa!
+Je, unaweza kueleza kwa sentensi moja tofauti kati ya vitendaji na mbinu? Jaribu!
 
 ## Changamoto ya Wakala wa GitHub Copilot 🚀
 
 Tumia hali ya Wakala kukamilisha changamoto ifuatayo:
 
-**Maelezo:** Unda maktaba ya zana za hisabati inayoonyesha dhana mbalimbali za zana zilizojadiliwa katika somo hili, ikijumuisha vigezo, thamani za chaguo-msingi, thamani za kurudishiwa, na zana za mshale.
+**Maelezo:** Unda maktaba ya vitendaji vya hisabati vinavyotumika kwa madhumuni mbalimbali, inayoonyesha dhana tofauti za vitendaji zilizojadiliwa katika somo hili, zikiwemo vigezo, thamani chaguomsingi, thamani za marejesho na vitendaji vya mshale.
 
-**Maelekezo:** Unda faili la JavaScript linaloitwa `mathUtils.js` lenye zana zifuatazo:
-1. Zana `add` inayopitisha vigezo viwili na kurudisha jumla yao
-2. Zana `multiply` ikiwa na thamani za chaguo-msingi za vigezo (kigezo cha pili kina thamani ya asili 1)
-3. Zana ya mshale `square` inayopitisha nambari na kurudisha mraba wake
-4. Zana `calculate` inayokubali zana nyingine kama kigezo na nambari mbili, kisha kutumia zana hiyo kwa nambari hizo
-5. Onyesha kuitisha kila zana kwa kesi za majaribio zinazofaa
+**Agizo:** Unda faili ya JavaScript inayoitwa `mathUtils.js` iliyo na vitendaji vifuatavyo:
+1. Kitendaji `add` kinachopokea vigezo viwili na kurudisha jumla yake
+2. Kitendaji `multiply` chenye thamani chaguomsingi za vigezo (kigezo cha pili kina chaguomsingi ya 1)
+3. Kitendaji cha mshale `square` kinachopokea nambari na kurudisha mraba wake
+4. Kitendaji `calculate` kinachopokea kitendaji kingine kama kigezo pamoja na nambari mbili, kisha kutumia kitendaji hicho kwa nambari hizo
+5. Onyesha jinsi ya kuita kila kitendaji kwa kutumia mifano inayofaa ya majaribio
 
 Jifunze zaidi kuhusu [hali ya wakala](https://code.visualstudio.com/blogs/2025/02/24/introducing-copilot-agent-mode) hapa.
 
-## Mtihani Baada ya Mhodhi
-[Post-lecture quiz](https://ff-quizzes.netlify.app)
+## Jaribio la Baada ya Somo
+[Jaribio la baada ya somo](https://ff-quizzes.netlify.app/web/quiz/10)
 
-## Mapitio & Kujisomea
+## Mapitio na Kujisomea
 
-Inafaa [kusoma zaidi kuhusu zana za mshale](https://developer.mozilla.org/docs/Web/JavaScript/Reference/Functions/Arrow_functions), kwani zinazidi kutumika katika misimbo ya kisasa. Fanya mazoezi ya kuandika zana, kisha uiongeze tena kwa sarufi hii.
+Inafaa [kusoma zaidi kidogo kuhusu vitendaji vya mshale](https://developer.mozilla.org/docs/Web/JavaScript/Reference/Functions/Arrow_functions), kwa kuwa vinazidi kutumiwa katika misingi ya misimbo. Jizoeze kuandika kitendaji, kisha ukiandike upya kwa kutumia sintaksia hii.
 
 ## Kazi ya Nyumbani
 
-[Burudika na Zana](assignment.md)
+[Furaha ya Vitendaji](assignment.md)
 
 ---
 
-## 🧰 **Muhtasari wa Kikokotoo cha Zana Zako za JavaScript**
+## 🧰 **Muhtasari wa Zana Zako za Vitendaji vya JavaScript**
 
 ```mermaid
 graph TD
-    A["🎯 Kazi za JavaScript"] --> B["📋 Ufafanuzi wa Kazi"]
-    A --> C["📥 Vigezo"]
-    A --> D["📤 Thamani za Kurudi"]
-    A --> E["🎨 Sintaksia ya Kisasa"]
+    A["🎯 JavaScript Functions"] --> B["📋 Function Declaration"]
+    A --> C["📥 Parameters"]
+    A --> D["📤 Return Values"]
+    A --> E["🎨 Modern Syntax"]
     
     B --> B1["function name() {}"]
-    B --> B2["Kutoa majina ya kueleweka"]
-    B --> B3["Vizuizi vya msimbo vinavyoweza kutumika tena"]
+    B --> B2["Descriptive naming"]
+    B --> B3["Reusable code blocks"]
     
-    C --> C1["Data za kuingiza"]
-    C --> C2["Thamani za msingi"]
-    C --> C3["Vigezo vingi"]
+    C --> C1["Input data"]
+    C --> C2["Default values"]
+    C --> C3["Multiple parameters"]
     
-    D --> D1["kauli ya kurudi"]
-    D --> D2["Kutoka kazi"]
-    D --> D3["Pitia data kurudi"]
+    D --> D1["return statement"]
+    D --> D2["Exit function"]
+    D --> D3["Pass data back"]
     
-    E --> E1["Kazi za mshale: () =>"]
-    E --> E2["Kazi zisizo na majina"]
-    E --> E3["Kazi za daraja la juu"]
+    E --> E1["Arrow functions: () =>"]
+    E --> E2["Anonymous functions"]
+    E --> E3["Higher-order functions"]
     
-    F["⚡ Manufaa Muhimu"] --> F1["Uwezekano wa kutumia msimbo tena"]
-    F --> F2["Mpangilio bora"]
-    F --> F3["Upimaji rahisi"]
-    F --> F4["Muundo wa modular"]
+    F["⚡ Key Benefits"] --> F1["Code reusability"]
+    F --> F2["Better organization"]
+    F --> F3["Easier testing"]
+    F --> F4["Modular design"]
     
     style A fill:#e3f2fd
     style B fill:#e8f5e8
@@ -507,69 +516,70 @@ graph TD
     style E fill:#e0f2f1
     style F fill:#fce4ec
 ```
+
 ---
 
-## 🚀 Muda wa Ukamilishaji wa Ustadi wa Zana za JavaScript Yako
+## 🚀 Ratiba Yako ya Kufahamu Vitendaji vya JavaScript
 
 ### ⚡ **Unachoweza Kufanya Katika Dakika 5 Zijazo**
-- [ ] Andika zana rahisi inayorudisha nambari unayopenda
-- [ ] Unda zana yenye vigezo viwili inayojumlisha vigezo hivyo pamoja
+- [ ] Andika kitendaji rahisi kinachorejesha nambari unayoipenda
+- [ ] Unda kitendaji chenye vigezo viwili kinavyovijumlisha
+- [ ] Jaribu kubadilisha kitendaji cha kawaida kuwa sintaksia ya kitendaji cha mshale
+- [ ] Fanyia mazoezi changamoto: eleza tofauti kati ya vitendaji na mbinu
 
-- [ ] Jaribu kubadilisha kazi ya kawaida kuwa sintaksia ya kazi ya mshale
-- [ ] Fanya mazoezi ya changamoto: eleza tofauti kati ya kazi na mbinu
+### 🎯 **Unachoweza Kutimiza Katika Saa Hii**
+- [ ] Kamilisha jaribio baada ya somo na upitie dhana zozote zinazochanganya
+- [ ] Jenga maktaba ya zana za hisabati kutoka kwenye changamoto ya GitHub Copilot
+- [ ] Unda kitendaji kinachotumia kitendaji kingine kama kigezo
+- [ ] Fanyia mazoezi uandishi wa vitendaji vyenye vigezo chaguomsingi
+- [ ] Fanyia majaribio maandishi ya violezo katika thamani zinazorejeshwa na vitendaji
 
-### 🎯 **Unachoweza Kufanikisha Saa Hii**
-- [ ] Kompleti jaribio la baada ya somo na kupitia dhana zozote zinazochanganya
-- [ ] Jenga maktaba ya zana za hisabati kutoka changamoto ya GitHub Copilot
-- [ ] Unda kazi inayotumia kazi nyingine kama parameta
-- [ ] Fanya mazoezi ya kuandika kazi zilizo na parameta za chaguo-msingi
-- [ ] Jaribu tempeleti za maneno katika thamani za kurudisha kazi
+### 📅 **Umahiri Wako wa Vitendaji wa Wiki Nzima**
+- [ ] Kamilisha zoezi la "Burudani na Vitendaji" kwa ubunifu
+- [ ] Rekebisha baadhi ya msimbo unaojirudia ulioandika ili uwe vitendaji vinavyoweza kutumiwa tena
+- [ ] Jenga kikokotoo kidogo kwa kutumia vitendaji pekee (bila vigeu vya kimataifa)
+- [ ] Fanyia mazoezi vitendaji vya mshale pamoja na mbinu za safu kama `map()` na `filter()`
+- [ ] Unda mkusanyiko wa vitendaji vya zana kwa kazi za kawaida
+- [ ] Jifunze vitendaji vya ngazi ya juu na dhana za upangaji programu wa kiutendaji
 
-### 📅 **Utaalamu Wako wa Kazi Kwa Wiki Nzima**
-- [ ] Kompleti kazi ya "Mchezo na Kazi" kwa ubunifu
-- [ ] Rekebisha baadhi ya msimbo unaorudiwa uliouandika kuwa kazi zinazotumika tena
-- [ ] Jenga kalkuleta ndogo ukitumia kazi pekee (hakuna vigezo vya ulimwengu)
-- [ ] Fanya mazoezi ya kazi za mshale kwa kutumia mbinu za safu kama `map()` na `filter()`
-- [ ] Unda mkusanyiko wa kazi za zana kwa kazi za kawaida
-- [ ] Soma kazi za ngazi ya juu na dhana za programu za kazi
+### 🌟 **Mabadiliko Yako ya Mwezi Mzima**
+- [ ] Bobea katika dhana za juu za vitendaji kama vile vifungashio na wigo
+- [ ] Jenga mradi unaotumia sana utungaji wa vitendaji
+- [ ] Changia katika miradi huria kwa kuboresha nyaraka za vitendaji
+- [ ] Mfundishe mtu mwingine kuhusu vitendaji na mitindo tofauti ya sintaksia
+- [ ] Chunguza mifumo ya upangaji programu wa kiutendaji katika JavaScript
+- [ ] Unda maktaba binafsi ya vitendaji vinavyoweza kutumiwa tena katika miradi ya baadaye
 
-### 🌟 **Mabadiliko Yako Kwa Mwezi Mzima**
-- [ ] Tawala dhana za juu za kazi kama closures na scope
-- [ ] Jenga mradi unaotumia sana muundo wa kazi
-- [ ] Changia kwenye chanzo wazi kwa kuboresha hati za kazi
-- [ ] Fundisha mtu mwingine kuhusu kazi na mtindo tofauti wa sintaksia
-- [ ] Chunguza mitazamo ya programu za kazi katika JavaScript
-- [ ] Unda maktaba binafsi ya kazi zinazotumika tena kwa miradi ya baadaye
+### 🏆 **Tathmini ya Mwisho ya Bingwa wa Vitendaji**
 
-### 🏆 **Ukaguzi wa Mwisho wa Bingwa wa Kazi**
-
-**Sherehekea utaalamu wako wa kazi:**
-- Ni kazi gani yenye manufaa zaidi uliyounda hadi sasa?
-- Je, kujifunza kuhusu kazi kumeathiri vipi mtazamo wako juu ya upangaji wa msimbo?
-- Ni sintaksia gani ya kazi unapendelea na kwa nini?
-- Ni tatizo gani halisi la dunia ungeweza kulitatua kwa kuandika kazi?
+**Sherehekea umahiri wako wa vitendaji:**
+- Ni kitendaji gani chenye manufaa zaidi ulichounda kufikia sasa?
+- Kujifunza kuhusu vitendaji kumebadilishaje namna unavyofikiri kuhusu upangaji wa msimbo?
+- Unapendelea sintaksia ipi ya kitendaji na kwa nini?
+- Ungetatua tatizo gani la ulimwengu halisi kwa kuandika kitendaji?
 
 ```mermaid
 journey
-    title Maendeleo ya Kujiamini Kwako Katika Kazi za Kazi
-    section Leo
-      Kushangaa Sintaksia: 3: You
-      Kuelewa Misingi: 4: You
-      Kuandika Kazi Rahisi: 5: You
-    section Wiki Hii
-      Kutumia Vigezo: 4: You
-      Kurudisha Thamani: 5: You
-      Sintaksia ya Kisasa: 5: You
-    section Mwezi Ujao
-      Uundaji wa Kazi: 5: You
-      Mifumo Changamfu: 5: You
-      Kufundisha Wengine: 5: You
+    title Your Function Confidence Evolution
+    section Today
+      Confused by Syntax: 3: You
+      Understanding Basics: 4: You
+      Writing Simple Functions: 5: You
+    section This Week
+      Using Parameters: 4: You
+      Returning Values: 5: You
+      Modern Syntax: 5: You
+    section Next Month
+      Function Composition: 5: You
+      Advanced Patterns: 5: You
+      Teaching Others: 5: You
 ```
-> 🎉 **Umeweza sana kuhusu mojawapo ya dhana zenye nguvu zaidi za programu!** Kazi ni msingi wa programu kubwa. Kila programu utakayojenga kutumia kazi kupanga, kutumia tena, na kuunda muundo wa msimbo. Sasa unaelewa jinsi ya kufunga mantiki katika vipengele vinavyoweza kutumika tena, na kufanya wewe kuwa mpogozaji wa msimbo mwenye ufanisi zaidi. Karibu kwenye dunia ya programu ya moduli! 🚀
+
+> 🎉 **Umebobea katika mojawapo ya dhana zenye nguvu zaidi za upangaji programu!** Vitendaji ni viambajengo vya programu kubwa zaidi. Kila programu utakayowahi kuunda itatumia vitendaji kupanga, kutumia tena na kupanga muundo wa msimbo. Sasa unaelewa jinsi ya kufungasha mantiki katika vipengele vinavyoweza kutumiwa tena, jambo linalokufanya uwe mtayarishaji programu mwenye ufanisi na tija zaidi. Karibu katika ulimwengu wa upangaji programu wa moduli! 🚀
 
 ---
 
 <!-- CO-OP TRANSLATOR DISCLAIMER START -->
-**Tangazo la Kukataa**:
-Hati hii imetafsiriwa kwa kutumia huduma ya tafsiri ya AI [Co-op Translator](https://github.com/Azure/co-op-translator). Ingawa tunajitahidi kuhakikisha usahihi, tafadhali fahamu kwamba tafsiri za kiotomatiki zinaweza kuwa na makosa au kasoro. Hati ya asili katika lugha yake ya asili inapaswa kuzingatiwa kama chanzo cha zaidi kuaminiwa. Kwa taarifa muhimu, tafsiri ya mtaalamu wa lugha ya binadamu inapendekezwa. Hatubeba dhamana yoyote kwa kutoelewana au tafsiri potofu zinazotokana na matumizi ya tafsiri hii.
+**Kionyozo**:
+Hati hii imetafsiriwa kwa kutumia huduma ya tafsiri ya AI [Co-op Translator](https://github.com/Azure/co-op-translator). Ingawa tunajitahidi kupata usahihi, tafadhali fahamu kwamba tafsiri za kiotomatiki zinaweza kuwa na makosa au upungufu wa usahihi. Hati ya asili katika lugha yake halisi inapaswa kuchukuliwa kama chanzo cha mamlaka. Kwa taarifa muhimu, tafsiri ya kitaalamu inayofanywa na binadamu inapendekezwa. Hatutojibu kwa kuelewa vibaya au tafsiri potofu zinazotokea kutokana na matumizi ya tafsiri hii.
 <!-- CO-OP TRANSLATOR DISCLAIMER END -->

@@ -20,6 +20,7 @@ journey
       Responsive design: 5: Student
       Glass reflections: 5: Student
 ```
+
 ![Introduction to CSS](../../../../translated_images/en/webdev101-css.3f7af5991bf53a20.webp)
 > Sketchnote by [Tomomi Imura](https://twitter.com/girlie_mac)
 
@@ -65,6 +66,7 @@ mindmap
       Viewport Meta
       Mobile First
 ```
+
 ## Pre-Lecture Quiz
 
 [Pre-lecture quiz](https://ff-quizzes.netlify.app/web/quiz/17)
@@ -162,6 +164,7 @@ flowchart TD
     style I fill:#339af0
     style L fill:#9775fa
 ```
+
 > 💡 **CSS Priority Order (highest to lowest):**
 > 1. **Inline styles** (style attribute)
 > 2. **IDs** (#myId)
@@ -323,7 +326,7 @@ In our terrarium, each plant needs similar styling but also needs individual pos
 **Here's the HTML structure for each plant:**
 ```html
 <div class="plant-holder">
-  <img class="plant" alt="Decorative plant for terrarium" id="plant1" src="../../../../translated_images/en/plant1.d18b18ffe73da18f.webp" />
+  <img class="plant" alt="Decorative plant for terrarium" id="plant1" src="./images/plant1.png" />
 </div>
 ```
 
@@ -391,6 +394,7 @@ quadrantChart
     Fixed: [0.9, 0.7]
     Sticky: [0.5, 0.9]
 ```
+
 | Position Value | Behavior | Use Case |
 |----------------|----------|----------|
 | `static` | Default flow, ignores top/left/right/bottom | Normal document layout |
@@ -475,6 +479,7 @@ flowchart LR
     style C fill:#8B4513
     style D fill:#e8f5e8
 ```
+
 ### Creating the Glass Jar Components
 
 Let's build the terrarium jar piece by piece. Each part uses absolute positioning and percentage-based sizing for responsive design:
@@ -617,7 +622,7 @@ Practice these concepts with these engaging, hands-on games:
 
 ### Additional Learning
 
-For comprehensive CSS fundamentals, complete this Microsoft Learn module: [Style your HTML app with CSS](https://docs.microsoft.com/learn/modules/build-simple-website/4-css-basics/?WT.mc_id=academic-77807-sagibbon)
+For comprehensive CSS fundamentals, complete this Microsoft Learn module: [Style your HTML app with CSS](https://learn.microsoft.com/training/modules/build-simple-website/4-css-basics/?WT.mc_id=academic-77807-sagibbon)
 
 ### ⚡ **What You Can Do in the Next 5 Minutes**
 - [ ] Open DevTools and inspect CSS styles on any website using the Elements panel
@@ -701,6 +706,7 @@ timeline
                         : Performance optimization
                         : Cross-browser compatibility
 ```
+
 ### 🛠️ Your CSS Toolkit Summary
 
 After completing this lesson, you now have:
@@ -722,5 +728,5 @@ After completing this lesson, you now have:
 
 <!-- CO-OP TRANSLATOR DISCLAIMER START -->
 **Disclaimer**:
-This document has been translated using the AI translation service [Co-op Translator](https://github.com/Azure/co-op-translator). While we strive for accuracy, please note that automated translations may contain errors or inaccuracies. The original document in its native language should be regarded as the authoritative source. For critical information, a professional human translation is recommended. We are not responsible for any misunderstandings or misinterpretations resulting from the use of this translation.
+This document has been translated using AI translation service [Co-op Translator](https://github.com/Azure/co-op-translator). While we strive for accuracy, please be aware that automated translations may contain errors or inaccuracies. The original document in its native language should be considered the authoritative source. For critical information, professional human translation is recommended. We are not liable for any misunderstandings or misinterpretations arising from the use of this translation.
 <!-- CO-OP TRANSLATOR DISCLAIMER END -->

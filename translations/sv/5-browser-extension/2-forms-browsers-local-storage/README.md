@@ -1,105 +1,104 @@
-# Webbläsartilläggsprojekt Del 2: Anropa ett API, använd Lokalt Lagringsutrymme
+# Webbläsartillägg, projekt del 2: Anropa ett API och använd Local Storage
 
 ```mermaid
 journey
-    title Din API-integrations- & lagringsresa
-    section Grund
-      Ställ in DOM-referenser: 3: Student
-      Lägg till händelselyssnare: 4: Student
-      Hantera formulärinlämning: 4: Student
-    section Datahantering
-      Implementera lokal lagring: 4: Student
-      Bygg API-anrop: 5: Student
-      Hantera asynkrona operationer: 5: Student
-    section Användarupplevelse
-      Lägg till felhantering: 5: Student
-      Skapa laddningsstatus: 4: Student
-      Förfina interaktioner: 5: Student
+    title Your API Integration & Storage Journey
+    section Foundation
+      Setup DOM references: 3: Student
+      Add event listeners: 4: Student
+      Handle form submission: 4: Student
+    section Data Management
+      Implement local storage: 4: Student
+      Build API calls: 5: Student
+      Handle async operations: 5: Student
+    section User Experience
+      Add error handling: 5: Student
+      Create loading states: 4: Student
+      Polish interactions: 5: Student
 ```
-## För-lectures quiz
 
-[För-lectures quiz](https://ff-quizzes.netlify.app/web/quiz/25)
+## Förberedande quiz
+
+[Förberedande quiz](https://ff-quizzes.netlify.app/web/quiz/25)
 
 ## Introduktion
 
-Kommer du ihåg det webbläsartillägg du började bygga? Just nu har du ett snyggt formulär, men det är i princip statiskt. Idag ska vi få det att leva genom att koppla det till verkliga data och ge det minne.
+Kommer du ihåg webbläsartillägget som du började bygga? Just nu har du ett snyggt formulär, men det är i princip statiskt. I dag ska vi ge det liv genom att koppla det till verkliga data och ge det ett minne.
 
-Tänk på Apollo-uppdragets kontroll-datorer – de visade inte bara fast information. De kommunicerade konstant med rymdfarkosten, uppdaterades med telemetridata och kom ihåg viktiga uppdragsparametrar. Det är den typen av dynamiskt beteende vi bygger idag. Ditt tillägg kommer att nå ut på internet, hämta verklig miljödata och komma ihåg dina inställningar till nästa gång.
+Tänk på datorerna i Apollos kontrollcentral – de visade inte bara fast information. De kommunicerade hela tiden med rymdfarkoster, uppdaterades med telemetridata och kom ihåg viktiga uppdragsparametrar. Det är den typen av dynamiskt beteende vi ska bygga i dag. Tillägget ska ansluta till internet, hämta verkliga miljödata och komma ihåg dina inställningar till nästa gång.
 
-API-integration kan låta komplext, men det handlar egentligen bara om att lära din kod att kommunicera med andra tjänster. Oavsett om du hämtar väderdata, sociala medier-flöden eller information om koldioxidavtryck som vi ska göra idag, handlar allt om att etablera dessa digitala kopplingar. Vi kommer också utforska hur webbläsare kan bevara information – på liknande sätt som bibliotek har använt kortkataloger för att komma ihåg var böcker hör hemma.
+API-integrering kan låta komplicerat, men det handlar egentligen bara om att lära koden att kommunicera med andra tjänster. Oavsett om du hämtar väderdata, flöden från sociala medier eller information om koldioxidavtryck, som vi ska göra i dag, handlar det om att upprätta dessa digitala anslutningar. Vi ska också undersöka hur webbläsare kan spara information – ungefär som bibliotek har använt kortkataloger för att komma ihåg var böcker hör hemma.
 
-I slutet av denna lektion kommer du ha ett webbläsartillägg som hämtar verklig data, lagrar användarinställningar och erbjuder en smidig upplevelse. Låt oss börja!
+När lektionen är slut har du ett webbläsartillägg som hämtar verkliga data, sparar användarinställningar och ger en smidig upplevelse. Då sätter vi igång!
 
 ```mermaid
 mindmap
-  root((Dynamiska Tillägg))
+  root((Dynamic Extensions))
     DOM Manipulation
-      Elementval
-      Händelsehantering
-      Tillståndshantering
-      UI-uppdateringar
+      Element Selection
+      Event Handling
+      State Management
+      UI Updates
     Local Storage
-      Datapersistens
-      Nyckel-värdepar
-      Sessionshantering
-      Användarpreferenser
+      Data Persistence
+      Key-Value Pairs
+      Session Management
+      User Preferences
     API Integration
-      HTTP-förfrågningar
-      Autentisering
-      Dataparsering
-      Felhantering
+      HTTP Requests
+      URL Building
+      Data Parsing
+      Error Handling
     Async Programming
-      Löften
+      Promises
       Async/Await
-      Fångst av fel
-      Icke-blockerande kod
+      Error Catching
+      Non-blocking Code
     User Experience
-      Laddningstillstånd
-      Felmeddelanden
-      Smidiga övergångar
-      Datavalidering
+      Loading States
+      Error Messages
+      Smooth Transitions
+      Data Validation
 ```
-✅ Följ de numrerade segmenten i rätt filer för att veta var du ska placera din kod
 
-## Ställ in elementen som ska manipuleras i tillägget
+✅ Följ de numrerade avsnitten i respektive fil för att se var du ska placera koden
 
-Innan din JavaScript kan manipulera gränssnittet behöver den referenser till specifika HTML-element. Tänk på det som ett teleskop som måste pekas mot särskilda stjärnor – innan Galileo kunde studera Jupiters månar, var han tvungen att lokalisera och fokusera på Jupiter själv.
+## Konfigurera elementen som ska hanteras i tillägget
 
-I din `index.js`-fil ska vi skapa `const`-variabler som fångar referenser till varje viktigt form-element. Detta liknar hur forskare märker sin utrustning – istället för att söka igenom hela laboratoriet varje gång kan de direkt komma åt det de behöver.
+Innan JavaScript kan hantera gränssnittet behöver det referenser till specifika HTML-element. Tänk på det som ett teleskop som måste riktas mot särskilda stjärnor – innan Galileo kunde studera Jupiters månar behövde han hitta och fokusera på Jupiter.
+
+I din `index.js` fil skapar vi `const` variabler som fångar referenser till alla viktiga formulärelement. Det liknar hur forskare märker sin utrustning – i stället för att leta igenom hela laboratoriet varje gång kan de komma direkt åt det de behöver.
 
 ```mermaid
 flowchart LR
-    A[JavaScript-kod] --> B[document.querySelector]
-    B --> C[CSS-selektorer]
-    C --> D[HTML-element]
+    A[JavaScript Code] --> B[document.querySelector]
+    B --> C[CSS Selectors]
+    C --> D[HTML Elements]
     
     D --> E[".form-data"]
     D --> F[".region-name"]
-    D --> G[".api-key"]
     D --> H[".loading"]
     D --> I[".errors"]
     D --> J[".result-container"]
     
-    E --> K[Formulärelement]
-    F --> L[Fält för inmatning]
-    G --> M[Fält för inmatning]
-    H --> N[Användargränssnittselement]
-    I --> O[Användargränssnittselement]
-    J --> P[Användargränssnittselement]
+    E --> K[Form Element]
+    F --> L[Input Field]
+    H --> N[UI Element]
+    I --> O[UI Element]
+    J --> P[UI Element]
     
     style A fill:#e1f5fe
     style D fill:#e8f5e8
     style K fill:#fff3e0
     style L fill:#fff3e0
-    style M fill:#fff3e0
 ```
+
 ```javascript
-// formulärfält
+// form fields
 const form = document.querySelector('.form-data');
 const region = document.querySelector('.region-name');
-const apiKey = document.querySelector('.api-key');
 
-// resultat
+// results
 const errors = document.querySelector('.errors');
 const loading = document.querySelector('.loading');
 const results = document.querySelector('.result-container');
@@ -110,15 +109,15 @@ const clearBtn = document.querySelector('.clear-btn');
 ```
 
 **Det här gör koden:**
-- **Fångar** formelement med `document.querySelector()` med CSS-klassväljare
-- **Skapar** referenser till inmatningsfält för regionsnamn och API-nyckel
-- **Etablerar** kopplingar till resultatvisnings-element för koldioxiddata
-- **Ställer in** åtkomst till UI-element som laddningsindikatorer och felmeddelanden
-- **Sparar** varje elementreferens i en `const`-variabel för enkel återanvändning i koden
+- **Fångar** formulärelement med hjälp av `document.querySelector()` med CSS-klassväljare
+- **Skapar** en referens till inmatningsfältet för postnummerområdet
+- **Upprättar** anslutningar till element som visar resultat för koldioxidutsläpp
+- **Konfigurerar** åtkomst till gränssnittselement som laddningsindikatorer och felmeddelanden
+- **Lagrar** varje elementreferens i en `const` variabel så att den enkelt kan återanvändas i koden
 
-## Lägg till event-lyssnare
+## Lägg till händelseavlyssnare
 
-Nu ska vi få ditt tillägg att reagera på användarens handlingar. Event-lyssnare är din kods sätt att övervaka användarinteraktioner. Tänk på dem som telefonväxlarna i tidiga telefoncentraler – de lyssnade efter inkommande samtal och kopplade rätt kretsar när någon ville göra en anslutning.
+Nu ska vi få tillägget att reagera på användaråtgärder. Händelseavlyssnare är kodens sätt att övervaka användarinteraktioner. Tänk på dem som operatörerna i de tidiga telefonväxlarna – de lyssnade efter inkommande samtal och kopplade in rätt kretsar när någon ville ringa.
 
 ```mermaid
 sequenceDiagram
@@ -128,69 +127,69 @@ sequenceDiagram
     participant API
     participant Storage
     
-    User->>Form: Fyller i region/API-nyckel
-    User->>Form: Klickar på skicka
-    Form->>JavaScript: Triggar submit-händelse
+    User->>Form: Fills out postcode area
+    User->>Form: Clicks submit
+    Form->>JavaScript: Triggers submit event
     JavaScript->>JavaScript: handleSubmit(e)
-    JavaScript->>Storage: Spara användarinställningar
-    JavaScript->>API: Hämta koldioxiddata
-    API->>JavaScript: Returnerar data
-    JavaScript->>Form: Uppdatera UI med resultat
+    JavaScript->>Storage: Save user preferences
+    JavaScript->>API: Fetch carbon data
+    API->>JavaScript: Returns data
+    JavaScript->>Form: Update UI with results
     
-    User->>Form: Klickar på rensa-knappen
-    Form->>JavaScript: Triggar klick-händelse
-    JavaScript->>Storage: Rensa sparad data
-    JavaScript->>Form: Återställ till initialt läge
+    User->>Form: Clicks clear button
+    Form->>JavaScript: Triggers click event
+    JavaScript->>Storage: Clear saved data
+    JavaScript->>Form: Reset to initial state
 ```
+
 ```javascript
 form.addEventListener('submit', (e) => handleSubmit(e));
 clearBtn.addEventListener('click', (e) => reset(e));
 init();
 ```
 
-**Förstå dessa koncept:**
-- **Fäster** en submit-lyssnare till formuläret som triggas när användare trycker på Enter eller klickar på skicka
-- **Kopplar** en klick-lyssnare till rensa-knappen för att återställa formuläret
-- **Skickar** event-objektet `(e)` till handlerfunktioner för extra kontroll
-- **Anropar** funktionen `init()` omedelbart för att ställa in tilläggets initiala tillstånd
+**Så här fungerar begreppen:**
+- **Kopplar** en avlyssnare för formulärets skickahändelse, som aktiveras när användare trycker på Enter eller klickar på skicka
+- **Kopplar** en klickavlyssnare till rensa-knappen så att formuläret återställs
+- **Skickar** händelseobjektet `(e)` till hanteringsfunktioner för ytterligare kontroll
+- **Anropar** den `init()` funktionen direkt för att konfigurera tilläggets ursprungliga tillstånd
 
-✅ Notera den kortsyntax för arrow-funktioner som används här. Det är en modern JavaScript-metod som är renare än traditionella funktionsuttryck, men båda fungerar lika bra!
+✅ Lägg märke till den förkortade syntaxen för pilfunktioner som används här. Den här moderna JavaScript-metoden är renare än traditionella funktionsuttryck, men båda fungerar lika bra!
 
-### 🔄 **Pedagogisk kontroll**
-**Förståelse för event-hantering**: Innan vi går vidare till initialisering, säkerställ att du kan:
-- ✅ Förklara hur `addEventListener` kopplar användarhandlingar till JavaScript-funktioner
-- ✅ Förstå varför vi skickar event-objektet `(e)` till handlerfunktioner
-- ✅ Känna igen skillnaden mellan `submit` och `click` events
-- ✅ Beskriva när funktionen `init()` körs och varför
+### 🔄 **Pedagogisk avstämning**
+**Förstå händelsehantering**: Innan du går vidare till initieringen bör du kunna:
+- ✅ Förklara hur `addEventListener` kopplar användaråtgärder till JavaScript-funktioner
+- ✅ Förstå varför vi skickar händelseobjektet `(e)` till hanteringsfunktioner
+- ✅ Känna igen skillnaden mellan `submit` och `click` händelser
+- ✅ Beskriva när `init()` funktionen körs och varför
 
-**Snabb självtest**: Vad skulle hända om du glömde `e.preventDefault()` vid formulärinlämning?
-*Svar: Sidan skulle laddas om, alla JavaScript-tillstånd skulle förloras och användarupplevelsen skulle avbrytas*
+**Snabb självtest**: Vad skulle hända om du glömde `e.preventDefault()` i en formulärinskickning?
+*Svar: Sidan skulle läsas in på nytt, vilket skulle göra att allt JavaScript-tillstånd går förlorat och användarupplevelsen avbryts*
 
-## Bygg initialiserings- och återställningsfunktionerna
+## Skapa initierings- och återställningsfunktionerna
 
-Låt oss skapa initialiseringslogiken för ditt tillägg. Funktionen `init()` är som ett skepps navigationssystem som kontrollerar sina instrument – den avgör det aktuella tillståndet och justerar gränssnittet därefter. Den kontrollerar om någon har använt ditt tillägg tidigare och laddar deras tidigare inställningar.
+Nu skapar vi initieringslogiken för tillägget. Funktionen `init()` är som ett fartygs navigationssystem som kontrollerar instrumenten – den avgör det aktuella tillståndet och anpassar gränssnittet därefter. Den kontrollerar om någon har använt tillägget tidigare och läser in de tidigare inställningarna.
 
-Funktionen `reset()` ger användare en nystart – ungefär som när forskare nollställer sina instrument mellan experiment för att säkerställa rena data.
+Funktionen `reset()` ger användarna en ny start – ungefär som när forskare återställer sina instrument mellan experiment för att säkerställa att data är rena.
 
 ```javascript
 function init() {
-	// Kontrollera om användaren tidigare har sparat API-uppgifter
-	const storedApiKey = localStorage.getItem('apiKey');
+	// Check if the user has already saved a postcode area
 	const storedRegion = localStorage.getItem('regionName');
 
-	// Sätt tilläggsikonen till generisk grön (platshållare för framtida lektion)
-	// TODO: Implementera ikonuppdatering i nästa lektion
+	// Set extension icon to generic green (placeholder for future lesson)
+	// TODO: Implement icon update in next lesson
 
-	if (storedApiKey === null || storedRegion === null) {
-		// Förstagångsanvändare: visa installationsformuläret
+	if (storedRegion === null) {
+		// First-time user: show the setup form
 		form.style.display = 'block';
 		results.style.display = 'none';
 		loading.style.display = 'none';
 		clearBtn.style.display = 'none';
 		errors.textContent = '';
 	} else {
-		// Återvändande användare: ladda deras sparade data automatiskt
-		displayCarbonUsage(storedApiKey, storedRegion);
+		// Returning user: load their saved data automatically
+		displayCarbonUsage(storedRegion);
 		results.style.display = 'none';
 		form.style.display = 'none';
 		clearBtn.style.display = 'block';
@@ -199,287 +198,329 @@ function init() {
 
 function reset(e) {
 	e.preventDefault();
-	// Rensa lagrad region för att tillåta användaren att välja en ny plats
+	// Clear stored region to allow user to choose a new location
 	localStorage.removeItem('regionName');
-	// Starta om initialiseringsprocessen
+	// Restart the initialization process
 	init();
 }
 ```
 
-**Förklaring av vad som händer här:**
-- **Hämtar** sparad API-nyckel och region från webbläsarens lokala lagring
-- **Kontrollerar** om det är en förstegangsanvändare (inga sparade uppgifter) eller återvändande användare
-- **Visar** inställningsformuläret för nya användare och döljer andra gränssnittselement
-- **Laddar** sparad data automatiskt för återvändande användare och visar återställningsalternativet
-- **Hantera** gränssnittets tillstånd baserat på tillgängliga data
+**Så här går det till:**
+- **Hämtar** det sparade postnummerområdet från webbläsarens lokala lagring
+- **Kontrollerar** om det här är en förstagångsanvändare (inget har sparats ännu) eller en återkommande användare
+- **Visar** konfigurationsformuläret för nya användare och döljer övriga gränssnittselement
+- **Läser in** sparade data automatiskt för återkommande användare och visar återställningsalternativet
+- **Hanterar** gränssnittets tillstånd utifrån vilka data som finns tillgängliga
 
-**Viktiga begrepp om Lokalt Lagringsutrymme:**
+**Viktiga begrepp om Local Storage:**
 - **Bevarar** data mellan webbläsarsessioner (till skillnad från session storage)
-- **Sparar** data som nyckel-värde-par med `getItem()` och `setItem()`
-- **Returnerar** `null` om ingen data finns för en given nyckel
-- **Ger** ett enkelt sätt att komma ihåg användarinställningar
+- **Lagrar** data som nyckel-värde-par med hjälp av `getItem()` och `setItem()`
+- **Returnerar** `null` när det inte finns några data för en viss nyckel
+- **Ger** ett enkelt sätt att komma ihåg användarinställningar och preferenser
 
-> 💡 **Förståelse av webbläsarlagring**: [LocalStorage](https://developer.mozilla.org/docs/Web/API/Window/localStorage) är som att ge ditt tillägg ett bestående minne. Tänk på hur det antika biblioteket i Alexandria lagrade skriftrullar – information fanns tillgänglig även när forskare gick iväg och kom tillbaka.
+> 💡 **Förstå webbläsarlagring**: [LocalStorage](https://developer.mozilla.org/docs/Web/API/Window/localStorage) är som att ge tillägget ett bestående minne. Tänk på hur det forntida biblioteket i Alexandria förvarade skriftrullar – informationen fanns kvar även när forskare gick därifrån och kom tillbaka.
 >
 > **Viktiga egenskaper:**
-> - **Består** även efter att du stänger webbläsaren
-> - **Överlever** omstart av dator och webbläsarkrascher
-> - **Ger** stort lagringsutrymme för användarinställningar
-> - **Erbjuder** direktåtkomst utan nätverksfördröjningar
+> - **Bevarar** data även efter att du stängt webbläsaren
+> - **Överlever** omstarter av datorn och webbläsarkrascher
+> - **Erbjuder** gott om lagringsutrymme för användarinställningar
+> - **Ger** omedelbar åtkomst utan nätverksfördröjningar
 
-> **Viktigt:** Ditt webbläsartillägg har sin egen isolerade lokala lagring som är separat från vanliga webbsidor. Detta ger säkerhet och förhindrar konflikter med andra webbplatser.
+> **Viktig information**: Webbläsartillägget har en egen, isolerad lokallagring som är separat från vanliga webbsidor. Det ökar säkerheten och förhindrar konflikter med andra webbplatser.
 
-Du kan se din lagrade data genom att öppna webbläsarens utvecklarverktyg (F12), gå till fliken **Application** och expandera sektionen **Local Storage**.
+Du kan visa dina sparade data genom att öppna webbläsarens utvecklarverktyg (F12), gå till fliken **Application** och expandera avsnittet **Local Storage** .
 
 ```mermaid
 stateDiagram-v2
-    [*] --> CheckStorage: Tillägg startar
-    CheckStorage --> FirstTime: Ingen sparad data
-    CheckStorage --> Returning: Data hittad
+    [*] --> CheckStorage: Extension starts
+    CheckStorage --> FirstTime: No stored data
+    CheckStorage --> Returning: Data found
     
-    FirstTime --> ShowForm: Visa installationsformulär
-    ShowForm --> UserInput: Användare anger data
-    UserInput --> SaveData: Spara i localStorage
-    SaveData --> FetchAPI: Hämta kol-data
+    FirstTime --> ShowForm: Display setup form
+    ShowForm --> UserInput: User enters data
+    UserInput --> SaveData: Store in localStorage
+    SaveData --> FetchAPI: Get carbon data
     
-    Returning --> LoadData: Läs från localStorage
-    LoadData --> FetchAPI: Hämta kol-data
+    Returning --> LoadData: Read from localStorage
+    LoadData --> FetchAPI: Get carbon data
     
-    FetchAPI --> ShowResults: Visa data
-    ShowResults --> UserAction: Användare interagerar
+    FetchAPI --> ShowResults: Display data
+    ShowResults --> UserAction: User interacts
     
-    UserAction --> Reset: Rensa-knapp klickad
-    UserAction --> ShowResults: Visa data
+    UserAction --> Reset: Clear button clicked
+    UserAction --> ShowResults: View data
     
-    Reset --> ClearStorage: Ta bort sparad data
-    ClearStorage --> FirstTime: Tillbaka till installation
+    Reset --> ClearStorage: Remove saved data
+    ClearStorage --> FirstTime: Back to setup
 ```
-![Local storage pane](../../../../translated_images/sv/localstorage.472f8147b6a3f8d1.webp)
 
-> ⚠️ **Säkerhetsaspekt:** I produktionsapplikationer innebär lagring av API-nycklar i LocalStorage säkerhetsrisker eftersom JavaScript kan komma åt dessa data. För lärande ändamål fungerar det bra, men riktiga applikationer bör använda säker serverlagring för känsliga uppgifter.
+När du har skickat formuläret `SW1A`visar avsnittet **Local Storage** en post för tillägget:
 
-## Hantera formulärinlämning
+| Nyckel | Värde |
+|---|---|
+| `regionName` | `SW1A` |
 
-Nu hanterar vi vad som händer när någon skickar in ditt formulär. Webbläsare laddar om sidan som standard när formulär skickas, men vi kommer att avbryta detta beteende för att skapa en smidigare upplevelse.
+> ⚠️ **Säkerhetsaspekt**: Ett postnummerområde är inte hemligt, så LocalStorage fungerar bra för det. Många API:er behöver däremot en API-nyckel, och all JavaScript-kod som körs på sidan kan läsa LocalStorage. Riktiga program lagrar i stället nycklar och andra autentiseringsuppgifter säkert på serversidan.
 
-Detta liknar hur uppdragskontrollen hanterar rymdfarkostkommunikation – istället för att återställa hela systemet för varje transmission, upprätthålls kontinuerlig drift samtidigt som ny information behandlas.
+## Hantera formulärinskickning
 
-Skapa en funktion som fångar formulärinlämningshändelsen och hämtar användarens input:
+Nu ska vi hantera vad som händer när någon skickar formuläret. Som standard läser webbläsare in sidan på nytt när ett formulär skickas, men vi fångar upp det beteendet för att skapa en smidigare upplevelse.
+
+Det här tillvägagångssättet liknar hur en kontrollcentral hanterar kommunikation med rymdfarkoster – i stället för att återställa hela systemet för varje överföring fortsätter driften medan ny information behandlas.
+
+Skapa en funktion som fångar formulärets skickahändelse och hämtar användarens inmatning:
 
 ```javascript
 function handleSubmit(e) {
 	e.preventDefault();
-	setUpUser(apiKey.value, region.value);
+	// Tidy the input: " sw1a " becomes "SW1A"
+	const postcodeArea = region.value.trim().toUpperCase();
+	setUpUser(postcodeArea);
 }
 ```
 
-**I ovanstående har vi:**
-- **Förhindrat** standardbeteendet vid formulärinlämning som skulle uppdatera sidan
-- **Extraherat** användar-input från API-nyckel och regionsfält
-- **Skickat** formulärdata till funktionen `setUpUser()` för bearbetning
-- **Behållit** single-page-application-beteende genom att undvika omladdningar
+**I koden ovan har vi:**
+- **Förhindrar** formulärets vanliga beteende, som annars skulle uppdatera sidan
+- **Rensar upp** värdet från fältet för postnummerområdet: `trim()` tar bort extra blanksteg och `toUpperCase()` gör bokstäverna till versaler
+- **Skickar** formulärdata till funktionen `setUpUser()` för behandling
+- **Bibehåller** beteendet hos en enkelsidesapplikation genom att undvika att sidan läses in på nytt
 
-✅ Kom ihåg att dina HTML-formulärfält har attributet `required`, så webbläsaren validerar automatiskt att användare anger både API-nyckel och region innan denna funktion körs.
+✅ Kom ihåg att formulärfälten i HTML innehåller attributet `required` så webbläsaren kontrollerar automatiskt att användaren anger ett postnummerområde innan funktionen körs.
 
-## Ställ in användarinställningar
+## Konfigurera användarinställningar
 
-Funktionen `setUpUser` ansvarar för att spara användarens uppgifter och påbörja det första API-anropet. Detta skapar en smidig övergång från inställning till att visa resultat.
+Funktionen `setUpUser` ansvarar för att spara användarens postnummerområde och starta det första API-anropet. Det skapar en smidig övergång från konfigurationen till visningen av resultat.
 
 ```javascript
-function setUpUser(apiKey, regionName) {
-	// Spara användaruppgifter för framtida sessioner
-	localStorage.setItem('apiKey', apiKey);
+function setUpUser(regionName) {
+	// Save the postcode area for future sessions
 	localStorage.setItem('regionName', regionName);
 	
-	// Uppdatera UI för att visa laddningstillstånd
+	// Update UI to show loading state
 	loading.style.display = 'block';
 	errors.textContent = '';
 	clearBtn.style.display = 'block';
 	
-	// Hämta kolanvändningsdata med användarens uppgifter
-	displayCarbonUsage(apiKey, regionName);
+	// Fetch carbon usage data for that area
+	displayCarbonUsage(regionName);
 }
 ```
 
-**Steg för steg händer detta:**
-- **Sparar** API-nyckel och regionsnamn till lokal lagring för framtida användning
-- **Visar** en laddningsindikator för att informera användaren om att data hämtas
-- **Rensar** eventuella tidigare felmeddelanden från vyn
-- **Visar** rensa-knappen för att användare ska kunna återställa inställningarna senare
-- **Initierar** API-anropet för att hämta verklig koldioxiddata
+**Steg för steg händer följande:**
+- **Sparar** postnummerområdet i lokal lagring för framtida bruk
+- **Visar** en laddningsindikator som informerar användarna om att data hämtas
+- **Rensar** eventuella tidigare felmeddelanden från visningen
+- **Visar** rensa-knappen så att användarna kan återställa sina inställningar senare
+- **Startar** API-anropet för att hämta verkliga data om koldioxidutsläpp
 
-Funktionen skapar en sömlös användarupplevelse genom att hantera data och UI-uppdateringar i en koordinerad åtgärd.
+Funktionen skapar en smidig användarupplevelse genom att samordnat hantera både datalagring och uppdateringar av användargränssnittet.
 
-## Visa koldioxiddata
+## Visa data om koldioxidutsläpp
 
-Nu kopplar vi ditt tillägg till externa datakällor via API:er. Detta förvandlar ditt tillägg från ett fristående verktyg till något som kan hämta realtidsinformation från internet.
+Nu kopplar vi tillägget till externa datakällor via API:er. Det förvandlar tillägget från ett fristående verktyg till något som kan hämta aktuell information från hela internet.
 
 **Förstå API:er**
 
-[API:er](https://www.webopedia.com/TERM/A/API.html) är hur olika applikationer kommunicerar med varandra. Tänk på dem som telegrafsystemet som kopplade ihop avlägsna städer på 1800-talet – operatörer skickade förfrågningar till fjärrstationer och fick svar med den begärda informationen. Varje gång du kollar sociala medier, ställer en fråga till en röstassistent eller använder en leveransapp, är API:er det som möjliggör dessa datautbyten.
+[API:er](https://developer.mozilla.org/en-US/docs/Glossary/API) är det som gör att olika program kan kommunicera med varandra. Tänk på dem som telegrafsystemet som förband avlägsna städer på 1800-talet – operatörer skickade förfrågningar till stationer långt borta och fick svar med den efterfrågade informationen. Varje gång du kollar sociala medier, ställer en fråga till en röstassistent eller använder en leveransapp förmedlar API:er dessa datautbyten.
 
 ```mermaid
 flowchart TD
-    A[Din Tillägg] --> B[HTTP-förfrågan]
-    B --> C[CO2 Signal API]
-    C --> D{Giltig Förfrågan?}
-    D -->|Ja| E[Fråga Databas]
-    D -->|Nej| F[Returnera Fel]
-    E --> G[Koldioxiddata]
-    G --> H[JSON-svar]
-    H --> I[Din Tillägg]
+    A[Your Extension] --> B[HTTP Request]
+    B --> C[Carbon Intensity API]
+    C --> D{Valid Request?}
+    D -->|Yes| E[Query Database]
+    D -->|No| F[Return Error]
+    E --> G[Carbon Data]
+    G --> H[JSON Response]
+    H --> I[Your Extension]
     F --> I
-    I --> J[Uppdatera UI]
+    I --> J[Update UI]
     
-    subgraph "API-förfrågan"
-        K[Huvuden: auth-token]
-        L[Parametrar: countryCode]
-        M[Metod: GET]
+    subgraph "API Request"
+        K["Path: /regional/postcode/SW1A"]
+        L["Header: Accept: application/json"]
+        M[Method: GET]
     end
     
-    subgraph "API-svar"
-        N[Koldioxidintensitet]
-        O[Fossila bränslen %]
-        P[Tidsstämpel]
+    subgraph "API Response"
+        N[Carbon Intensity]
+        O[Generation Mix]
+        P[Time Period]
     end
     
     style C fill:#e8f5e8
     style G fill:#fff3e0
     style I fill:#e1f5fe
 ```
-**Viktiga begrepp om REST API:er:**
-- **REST** står för 'Representational State Transfer'
-- **Använder** standard-HTTP-metoder (GET, POST, PUT, DELETE) för att interagera med data
+
+**Viktiga begrepp om REST-API:er:**
+- **REST** står för ”Representational State Transfer”
+- **Använder** standardiserade HTTP-metoder (GET, POST, PUT, DELETE) för att interagera med data
 - **Returnerar** data i förutsägbara format, vanligtvis JSON
-- **Erbjuder** konsekventa URL-baserade slutpunkter för olika typer av förfrågningar
+- **Erbjuder** konsekventa, URL-baserade slutpunkter för olika typer av förfrågningar
 
-✅ [CO2 Signal API](https://www.co2signal.com/) som vi använder tillhandahåller realtidsdata för koldioxidintensitet från elnät världen över. Detta hjälper användare att förstå miljöpåverkan av deras elförbrukning!
+✅ API:t [Carbon Intensity API](https://carbon-intensity.github.io/api-definitions/) som vi ska använda drivs av Storbritanniens nationella systemoperatör för energiförsörjningen (NESO). Det är gratis, kräver ingen API-nyckel och visar koldioxidintensiteten och bränslemixen som används för att producera el i varje region i Storbritannien. Uppgifterna uppdateras varje halvtimme. Det hjälper användarna att förstå miljöpåverkan från sin elanvändning!
 
-> 💡 **Förståelse av Asynkron JavaScript**: [`async`-nyckelordet](https://developer.mozilla.org/docs/Web/JavaScript/Reference/Statements/async_function) gör det möjligt för din kod att hantera flera operationer samtidigt. När du begär data från en server vill du inte att hela tillägget fryser – det vore som att flygledningen stannar all verksamhet medan ett plan svarar.
+> 💡 **Förstå asynkron JavaScript**: Nyckelordet [`async` gör det möjligt för koden att hantera flera operationer samtidigt. När du begär data från en server vill du inte att hela tillägget ska frysa – det vore som om flygledningen stoppade all verksamhet medan den väntade på svar från ett enda flygplan.](https://developer.mozilla.org/docs/Web/JavaScript/Reference/Statements/async_function) samtidigt.
 >
 > **Viktiga fördelar:**
-> - **Behåller** tilläggets responsivitet medan data laddas
-> - **Tillåter** annan kod att fortsätta exekvera under nätverksförfrågningar
-> - **Förbättrar** kodläsbarhet jämfört med traditionella callback-mönster
+> - **Bibehåller** tilläggets responsivitet medan data läses in
+> - **Låter** annan kod fortsätta köras under nätverksförfrågningar
+> - **Förbättrar** kodens läsbarhet jämfört med traditionella återanropsmönster
 > - **Möjliggör** smidig felhantering vid nätverksproblem
 
-Här är en snabb video om `async`:
+Här är en kort video om `async`:
 
-[![Async and Await för att hantera promises](https://img.youtube.com/vi/YwmlRkrxvkk/0.jpg)](https://youtube.com/watch?v=YwmlRkrxvkk "Async and Await för att hantera promises")
+[![Async och Await för hantering av promises](https://img.youtube.com/vi/YwmlRkrxvkk/0.jpg)](https://youtube.com/watch?v=YwmlRkrxvkk "Async and Await for managing promises")
 
 > 🎥 Klicka på bilden ovan för en video om async/await.
 
-### 🔄 **Pedagogisk kontroll**
-**Förståelse av asynkron programmering**: Innan du går in i API-funktionen, verifiera att du förstår:
-- ✅ Varför vi använder `async/await` istället för att blockera hela tillägget
-- ✅ Hur `try/catch`-block hanterar nätverksfel på ett smidigt sätt
+### 🔄 **Pedagogisk avstämning**
+**Förstå asynkron programmering**: Kontrollera att du förstår följande innan du går vidare till API-funktionen:
+- ✅ Varför vi använder `async/await` i stället för att blockera hela tillägget
+- ✅ Hur `try/catch` block hanterar nätverksfel smidigt
 - ✅ Skillnaden mellan synkrona och asynkrona operationer
-- ✅ Varför API-anrop kan misslyckas och hur man hanterar dessa fel
+- ✅ Varför API-anrop kan misslyckas och hur sådana fel hanteras
 
-**Verklighetsanknytning**: Tänk på vardagliga asynkrona exempel:
-- **Beställa mat**: Du väntar inte vid köket – får en kvittens och fortsätter med annat
-- **Skicka e-post**: Appen fryser inte vid sändning – du kan skriva fler e-postmeddelanden
-- **Ladda webbsidor**: Bilder laddas successivt och du kan redan läsa texten
+**Koppling till vardagen**: Tänk på de här vardagliga exemplen på asynkron aktivitet:
+- **Beställa mat**: Du väntar inte vid köket – du får ett kvitto och fortsätter med annat
+- **Skicka e-post**: E-postappen fryser inte medan meddelandet skickas – du kan skriva fler mejl
+- **Läsa in webbsidor**: Bilder läses in stegvis medan du redan kan läsa texten
 
-**API-autentiseringsflöde**:
+**Så går en API-förfrågan till**:
 ```mermaid
 sequenceDiagram
     participant Ext as Extension
-    participant API as CO2 Signal API
-    participant DB as Databas
+    participant API as Carbon Intensity API
+    participant DB as Database
     
-    Ext->>API: Begäran med auth-token
-    API->>API: Validera token
-    API->>DB: Fråga koldata
-    DB->>API: Returnera data
-    API->>Ext: JSON-svar
-    Ext->>Ext: Uppdatera UI
+    Ext->>API: GET /regional/postcode/SW1A
+    API->>API: Look up the region for SW1A
+    API->>DB: Query carbon data
+    DB->>API: Return data
+    API->>Ext: JSON response
+    Ext->>Ext: Update UI
 ```
-Skapa funktionen som hämtar och visar koldioxiddata:
+
+Skapa funktionen som hämtar och visar data om koldioxidutsläpp:
 
 ```javascript
-// Modern fetch API-metod (inga externa beroenden behövs)
-async function displayCarbonUsage(apiKey, region) {
+// Modern fetch API approach (no external dependencies needed)
+async function displayCarbonUsage(regionName) {
 	try {
-		// Hämta koldioxidintensitetsdata från CO2 Signal API
-		const response = await fetch('https://api.co2signal.com/v1/latest', {
-			method: 'GET',
-			headers: {
-				'auth-token': apiKey,
-				'Content-Type': 'application/json'
-			},
-			// Lägg till frågeparametrar för den specifika regionen
-			...new URLSearchParams({ countryCode: region }) && {
-				url: `https://api.co2signal.com/v1/latest?countryCode=${region}`
-			}
-		});
+		// Fetch carbon intensity data for the postcode area (no API key needed)
+		const response = await fetch(
+			`https://api.carbonintensity.org.uk/regional/postcode/${encodeURIComponent(regionName)}`,
+			{ headers: { Accept: 'application/json' } }
+		);
 
-		// Kontrollera om API-förfrågan lyckades
+		// Check if the API request was successful
 		if (!response.ok) {
 			throw new Error(`API request failed: ${response.status}`);
 		}
 
 		const data = await response.json();
-		const carbonData = data.data;
+		// The region and its latest reading are the first items in two arrays
+		const regionData = data.data[0];
+		const reading = regionData.data[0];
 
-		// Beräkna avrundat värde för koldioxidintensitet
-		const carbonIntensity = Math.round(carbonData.carbonIntensity);
+		const carbonIntensity = reading.intensity.forecast;
+		// Add up the share of electricity made from gas and coal
+		const fossilFuelPercentage = reading.generationmix
+			.filter((source) => source.fuel === 'gas' || source.fuel === 'coal')
+			.reduce((total, source) => total + source.perc, 0);
 
-		// Uppdatera användargränssnittet med hämtade data
+		// Update the user interface with fetched data
 		loading.style.display = 'none';
 		form.style.display = 'none';
-		myregion.textContent = region.toUpperCase();
+		myregion.textContent = `${regionData.shortname} (${regionName})`;
 		usage.textContent = `${carbonIntensity} grams (grams CO₂ emitted per kilowatt hour)`;
-		fossilfuel.textContent = `${carbonData.fossilFuelPercentage.toFixed(2)}% (percentage of fossil fuels used to generate electricity)`;
+		fossilfuel.textContent = `${fossilFuelPercentage.toFixed(2)}% (percentage of electricity made from gas and coal)`;
 		results.style.display = 'block';
 
-		// TODO: calculateColor(carbonIntensity) - implementera i nästa lektion
+		// TODO: calculateColor(carbonIntensity) - implement in next lesson
 
 	} catch (error) {
 		console.error('Error fetching carbon data:', error);
 		
-		// Visa användarvänligt felmeddelande
+		// Show user-friendly error message
 		loading.style.display = 'none';
 		results.style.display = 'none';
-		errors.textContent = 'Sorry, we couldn\'t fetch data for that region. Please check your API key and region code.';
+		errors.textContent = 'Sorry, we couldn\'t fetch data for that area. Please check the postcode area, for example SW1A.';
 	}
 }
 ```
 
-**Genomgång av vad som händer här:**
-- **Använder** den moderna `fetch()`-API:et istället för externa bibliotek som Axios för ren, beroendefri kod
-- **Implementerar** korrekt felkontroll med `response.ok` för att fånga API-fel tidigt
-- **Hanterar** asynkrona operationer med `async/await` för mer läsbar kodflöde
-- **Autentiserar** med CO2 Signal API via `auth-token`-headern
-- **Parser** JSON-svar och extraherar koldioxidintensitetsinformation
-- **Uppdaterar** flera UI-element med formaterad miljödata
-- **Visar** användarvänliga felmeddelanden när API-anrop misslyckas
+Här är ett exempel på den JSON som API:t skickade tillbaka för `SW1A` den 9 december 2026. Värdena ändras varje halvtimme:
 
-**Viktiga moderna JavaScript-koncept som demonstreras:**
-- **Template literals** med `${}`-syntax för ren strängformatering
-- **Felhantering** med try/catch för robusta applikationer
-- **Async/await**-mönster för smidig nätverkshantering
-- **Objektdestrukturering** för att extrahera specifika data från API-svar
-- **Metodkedjning** för flera DOM-manipulationer
+```json
+{
+  "data": [
+    {
+      "regionid": 13,
+      "dnoregion": "UKPN London",
+      "shortname": "London",
+      "postcode": "SW1A",
+      "data": [
+        {
+          "from": "2026-12-09T13:00Z",
+          "to": "2026-12-09T13:30Z",
+          "intensity": { "forecast": 224, "index": "high" },
+          "generationmix": [
+            { "fuel": "biomass", "perc": 4.4 },
+            { "fuel": "coal", "perc": 0 },
+            { "fuel": "imports", "perc": 6.2 },
+            { "fuel": "gas", "perc": 48.1 },
+            { "fuel": "nuclear", "perc": 8.7 },
+            { "fuel": "other", "perc": 0 },
+            { "fuel": "hydro", "perc": 0.1 },
+            { "fuel": "solar", "perc": 4.3 },
+            { "fuel": "wind", "perc": 28.2 }
+          ]
+        }
+      ]
+    }
+  ]
+}
+```
 
-✅ Denna funktion demonstrerar flera viktiga webbprogrammeringskoncept – kommunikation med externa servrar, hantering av autentisering, bearbetning av data, uppdatering av gränssnitt och felformuleringar. Dessa är grundläggande färdigheter som professionella utvecklare använder regelbundet.
+Gas och kol står tillsammans för 48,1 %, så tillägget visar 48,10 % fossila bränslen för London. Värdet `index` är API:ts egen bedömning, från ”mycket låg” till ”mycket hög”.
+
+**Så här går det till:**
+- **Använder** det moderna `fetch()` API:t i stället för externa bibliotek som Axios, vilket ger renare kod utan beroenden
+- **Implementerar** korrekt felkontroll med `response.ok` för att upptäcka API-fel tidigt
+- **Hanterar** asynkrona operationer med `async/await` för ett mer lättläst kodflöde
+- **Bygger** begärans URL utifrån postnummerområdet med en mallsträng, med hjälp av `encodeURIComponent()` så att värdet kan infogas säkert i en URL
+- **Tolkar** JSON-svaret och extraherar information om koldioxidintensiteten
+- **Summerar** andelarna för gas och kol i produktionsmixen med `filter()` och `reduce()`
+- **Uppdaterar** flera gränssnittselement med formaterade miljödata
+- **Ger** användarvänliga felmeddelanden när API-anrop misslyckas
+
+**Viktiga moderna JavaScript-begrepp som visas:**
+- **Mallsträngar** med `${}` syntax för tydlig strängformatering
+- **Felhantering** med try/catch-block för robusta program
+- **Async/await** mönstret för smidig hantering av nätverksförfrågningar
+- **Array-metoder** som `filter()` och `reduce()` för att arbeta med listor med data
+- **Metodkedjning** för flera DOM-manipuleringar
+
+✅ Funktionen demonstrerar flera viktiga koncept inom webbutveckling – kommunikation med externa servrar, bearbetning av data, uppdatering av gränssnitt och smidig felhantering. Det här är grundläggande färdigheter som professionella utvecklare använder regelbundet.
 
 ```mermaid
 flowchart TD
-    A[Starta API-anrop] --> B[Hämta begäran]
-    B --> C{Nätverk lyckades?}
-    C -->|Nej| D[Nätverksfel]
-    C -->|Ja| E{Svar OK?}
-    E -->|Nej| F[API-fel]
-    E -->|Ja| G[Analysera JSON]
-    G --> H{Giltiga data?}
-    H -->|Nej| I[Datafel]
-    H -->|Ja| J[Uppdatera UI]
+    A[Start API Call] --> B[Fetch Request]
+    B --> C{Network Success?}
+    C -->|No| D[Network Error]
+    C -->|Yes| E{Response OK?}
+    E -->|No| F[API Error]
+    E -->|Yes| G[Parse JSON]
+    G --> H{Valid Data?}
+    H -->|No| I[Data Error]
+    H -->|Yes| J[Update UI]
     
-    D --> K[Visa felmeddelande]
+    D --> K[Show Error Message]
     F --> K
     I --> K
-    J --> L[Göm laddning]
+    J --> L[Hide Loading]
     K --> L
     
     style A fill:#e1f5fe
@@ -487,168 +528,171 @@ flowchart TD
     style K fill:#ffebee
     style L fill:#f3e5f5
 ```
-### 🔄 **Pedagogisk kontroll**
-**Helhetssyn på systemet**: Säkerställ din behärskning av hela flödet:
+
+### 🔄 **Pedagogisk avstämning**
+**Fullständig förståelse av systemet**: Kontrollera att du behärskar hela flödet:
 - ✅ Hur DOM-referenser gör det möjligt för JavaScript att styra gränssnittet
-- ✅ Varför lokal lagring skapar beständighet mellan webbläsarsessioner
-- ✅ Hur async/await gör API-anrop utan att frysa tillägget
+- ✅ Varför localStorage gör att data finns kvar mellan webbläsarsessioner
+- ✅ Hur async/await gör API-anrop utan att tillägget låser sig
 - ✅ Vad som händer när API-anrop misslyckas och hur fel hanteras
-- ✅ Varför användarupplevelsen inkluderar laddningstillstånd och felmeddelanden
+- ✅ Varför användarupplevelsen omfattar laddningstillstånd och felmeddelanden
 
-🎉 **Vad du åstadkommit:** Du har skapat ett webbläsartillägg som:
-- **Kopplar** upp sig mot internet och hämtar verklig miljödata
-- **Bevarar** användarinställningar mellan sessioner
-- **Hanterar** fel smidigt istället för att krascha
-- **Ger** en smidig, professionell användarupplevelse
+🎉 **Det här har du åstadkommit:** Du har skapat ett webbläsartillägg som:
+- **Ansluter** till internet och hämtar verkliga miljödata
+- **Sparar** användarinställningar mellan sessioner
+- **Hanterar** fel på ett smidigt sätt i stället för att krascha
+- **Ger** en smidig och professionell användarupplevelse
 
-Testa ditt arbete genom att köra `npm run build` och uppdatera tillägget i webbläsaren. Du har nu en fungerande koldioxidfotspårsspårare. Nästa lektion lägger till dynamisk ikonfunktionalitet för att slutföra tillägget.
+Testa ditt arbete genom att köra `npm run build` och uppdatera tillägget i webbläsaren. Du har nu en fungerande koldioxidavtrycksmätare. Nästa lektion lägger till dynamisk ikonfunktionalitet för att göra tillägget komplett.
 
 ---
 
 ## GitHub Copilot Agent-utmaning 🚀
 
-Använd Agent-läget för att slutföra följande utmaning:
-**Beskrivning:** Förbättra webbläsartillägget genom att lägga till förbättrad felhantering och funktioner för användarupplevelsen. Denna utmaning hjälper dig att öva på att arbeta med API:er, lokal lagring och DOM-manipulation med moderna JavaScript-mönster.
+Använd Agent-läget för att genomföra följande utmaning:
 
-**Uppmaning:** Skapa en förbättrad version av funktionen displayCarbonUsage som inkluderar: 1) En retry-mekanism för misslyckade API-anrop med exponentiell backoff, 2) Indatavalidering för regionkoden innan API-anropet görs, 3) En laddningsanimation med progressindikatorer, 4) Cachning av API-svar i localStorage med utgångstid (cache i 30 minuter), och 5) En funktion för att visa historiska data från tidigare API-anrop. Lägg även till korrekt TypeScript-stil JSDoc-kommentarer för att dokumentera alla funktionsparametrar och returtyper.
+**Beskrivning:** Förbättra webbläsartillägget genom att lägga till förbättrad felhantering och funktioner för en bättre användarupplevelse. Utmaningen hjälper dig att öva på att arbeta med API:er, localStorage och DOM-manipulering med moderna JavaScript-mönster.
 
-Lär dig mer om [agent mode](https://code.visualstudio.com/blogs/2025/02/24/introducing-copilot-agent-mode) här.
+**Prompt:** Skapa en förbättrad version av funktionen displayCarbonUsage som innehåller: 1) En mekanism för att försöka igen vid misslyckade API-anrop, med exponentiell backoff, 2) Validering av regionkoden innan API-anropet görs, 3) En laddningsanimation med förloppsindikatorer, 4) Cachelagring av API-svar i localStorage med tidsstämplar för när de upphör att gälla (cache i 30 minuter), och 5) En funktion som visar historiska data från tidigare API-anrop. Lägg också till ordentliga TypeScript-liknande JSDoc-kommentarer som dokumenterar alla funktionsparametrar och returtyper.
+
+Läs mer om [agentläget](https://code.visualstudio.com/blogs/2025/02/24/introducing-copilot-agent-mode) här.
 
 ## 🚀 Utmaning
 
-Utöka din förståelse för API:er genom att utforska den stora mängd webbläsarbaserade API:er som finns för webbutveckling. Välj ett av dessa webbläsar-API:er och bygg en liten demonstration:
+Fördjupa dina kunskaper om API:er genom att utforska det stora utbudet av webbläsarbaserade API:er för webbutveckling. Välj ett av dessa webbläsar-API:er och bygg en liten demonstration:
 
 - [Geolocation API](https://developer.mozilla.org/docs/Web/API/Geolocation_API) - Hämta användarens aktuella plats
-- [Notification API](https://developer.mozilla.org/docs/Web/API/Notifications_API) - Skicka skrivbordsnotiser
-- [HTML Drag and Drop API](https://developer.mozilla.org/docs/Web/API/HTML_Drag_and_Drop_API) - Skapa interaktiva draggränssnitt
-- [Web Storage API](https://developer.mozilla.org/docs/Web/API/Web_Storage_API) - Avancerade tekniker för lokal lagring
-- [Fetch API](https://developer.mozilla.org/docs/Web/API/Fetch_API) - Modern ersättning för XMLHttpRequest
+- [Notification API](https://developer.mozilla.org/docs/Web/API/Notifications_API) - Skicka skrivbordsaviseringar
+- [HTML Drag and Drop API](https://developer.mozilla.org/docs/Web/API/HTML_Drag_and_Drop_API) - Skapa interaktiva dra-och-släpp-gränssnitt
+- [Web Storage API](https://developer.mozilla.org/docs/Web/API/Web_Storage_API) - Avancerade tekniker för localStorage
+- [Fetch API](https://developer.mozilla.org/docs/Web/API/Fetch_API) - Modernt alternativ till XMLHttpRequest
 
-**Forskningsfrågor att överväga:**
-- Vilka verkliga problem löser detta API?
-- Hur hanterar API:et fel och edge cases?
-- Vilka säkerhetsaspekter finns vid användning av detta API?
-- Hur väl stödjs detta API i olika webbläsare?
+**Frågor att fundera över:**
+- Vilka problem i verkligheten löser detta API?
+- Hur hanterar API:et fel och specialfall?
+- Vilka säkerhetsaspekter bör man tänka på när man använder detta API?
+- Hur brett stöd har detta API i olika webbläsare?
 
-Efter din research, identifiera vilka egenskaper som gör ett API utvecklarvänligt och pålitligt.
+När du har gjort din undersökning kan du identifiera vilka egenskaper som gör ett API utvecklarvänligt och tillförlitligt.
 
-## Quiz efter föreläsningen
+## Frågesport efter lektionen
 
-[Quiz efter föreläsningen](https://ff-quizzes.netlify.app/web/quiz/26)
+[Frågesport efter lektionen](https://ff-quizzes.netlify.app/web/quiz/26)
 
-## Genomgång och Självstudier
+## Repetition och självstudier
 
-Du lärde dig om LocalStorage och API:er i denna lektion, båda mycket användbara för professionella webbutvecklare. Kan du fundera på hur dessa två saker samverkar? Fundera på hur du skulle arkitektera en webbplats som sparar objekt för att användas av ett API.
+I den här lektionen har du lärt dig om LocalStorage och API:er, som båda är mycket användbara för professionella webbutvecklare. Kan du fundera på hur de här två sakerna fungerar tillsammans? Tänk på hur du skulle utforma en webbplats som lagrar objekt som sedan ska användas av ett API.
 
-### ⚡ **Vad du kan göra de närmaste 5 minuterna**
-- [ ] Öppna DevTools Application-fliken och utforska localStorage på vilken webbplats som helst
+### ⚡ **Det här kan du göra på de kommande 5 minuterna**
+- [ ] Öppna fliken Application i DevTools och utforska localStorage på valfri webbplats
 - [ ] Skapa ett enkelt HTML-formulär och testa formulärvalidering i webbläsaren
-- [ ] Prova att spara och hämta data med localStorage i webbläsarens konsol
-- [ ] Inspektera formulärdata som skickas via fliken Network
+- [ ] Prova att lagra och hämta data med localStorage i webbläsarens konsol
+- [ ] Granska formulärdata som skickas med hjälp av fliken Network
 
-### 🎯 **Vad du kan åstadkomma denna timme**
-- [ ] Klara quizet efter lektionen och förstå koncept för formulärhantering
-- [ ] Bygga ett webbläsartilläggsformulär som sparar användarinställningar
-- [ ] Implementera klientbaserad formulärvalidering med hjälpsamma felmeddelanden
-- [ ] Öva på att använda chrome.storage API för lagrad data i tillägg
-- [ ] Skapa ett användargränssnitt som svarar på sparade användarinställningar
+### 🎯 **Det här kan du åstadkomma under den kommande timmen**
+- [ ] Gör frågesporten efter lektionen och förstå grunderna i formulärhantering
+- [ ] Bygg ett formulär i ett webbläsartillägg som sparar användarinställningar
+- [ ] Implementera validering av formulär på klientsidan med hjälpsamma felmeddelanden
+- [ ] Öva på att använda API:et chrome.storage för beständig lagring av tilläggsdata
+- [ ] Skapa ett användargränssnitt som reagerar på sparade användarinställningar
 
-### 📅 **Din veckolånga tilläggsutveckling**
-- [ ] Bygga ett fullfjädrat webbläsartillägg med formulärfunktionalitet
-- [ ] Bemästra olika lagringsalternativ: lokal, synkroniserad och sessionslagring
-- [ ] Implementera avancerade formulärfunktioner som autokomplettering och validering
-- [ ] Lägg till import/export-funktionalitet för användardata
-- [ ] Testa ditt tillägg noggrant i olika webbläsare
-- [ ] Putsa till användarupplevelsen och felhanteringen i ditt tillägg
+### 📅 **Ditt en veckas bygge av webbläsartillägg**
+- [ ] Skapa ett komplett webbläsartillägg med formulärfunktionalitet
+- [ ] Lär dig olika lagringsalternativ: local, sync och session storage
+- [ ] Implementera avancerade formulärfunktioner som autofyllning och validering
+- [ ] Lägg till import/och export av användardata
+- [ ] Testa tillägget noggrant i olika webbläsare
+- [ ] Förbättra användarupplevelsen och felhanteringen i tillägget
 
-### 🌟 **Din månadsvisa Web API-mästarklass**
-- [ ] Bygga komplexa applikationer med olika webbläsarlagrings-API:er
-- [ ] Lära dig offline-först-utvecklingsmönster
-- [ ] Bidra till öppen källkod projekt med datapersistering
-- [ ] Bemästra integritetsfokuserad utveckling och GDPR-efterlevnad
+### 🌟 **Din månadslånga satsning på att bemästra webb-API:er**
+- [ ] Bygg komplexa applikationer med olika API:er för lagring i webbläsaren
+- [ ] Lär dig utvecklingsmönster med offline som utgångspunkt
+- [ ] Bidra till projekt med öppen källkod som omfattar beständig datalagring
+- [ ] Bemästra integritetsfokuserad utveckling och efterlevnad av GDPR
 - [ ] Skapa återanvändbara bibliotek för formulärhantering och datahantering
-- [ ] Dela kunskap om web-API:er och tilläggsutveckling
+- [ ] Dela med dig av kunskap om webb-API:er och utveckling av tillägg
 
-## 🎯 Din tidslinje för fördjupad tilläggsutveckling
+## 🎯 Tidslinje för att bemästra utveckling av tillägg
 
 ```mermaid
 timeline
     title API Integration & Storage Learning Progression
     
-    section DOM Fundamentals (15 minuter)
-        Element References: querySelector-mästare
-                          : Eventlyssnarinställning
-                          : Grundläggande tillståndshantering
+    section DOM Fundamentals (15 minutes)
+        Element References: querySelector mastery
+                          : Event listener setup
+                          : State management basics
         
-    section Local Storage (20 minuter)
-        Data Persistence: Nyckel-värde-lagring
-                        : Sessionshantering
-                        : Hantering av användarpreferenser
-                        : Verktyg för inspektion av lagring
+    section Local Storage (20 minutes)
+        Data Persistence: Key-value storage
+                        : Session management
+                        : User preference handling
+                        : Storage inspection tools
         
-    section Form Handling (25 minuter)
-        User Input: Formulärvalidering
-                  : Händelseförhindrande
-                  : Datautvinning
-                  : UI-tillståndsövergångar
+    section Form Handling (25 minutes)
+        User Input: Form validation
+                  : Event prevention
+                  : Data extraction
+                  : UI state transitions
         
-    section API Integration (35 minuter)
-        External Communication: HTTP-förfrågningar
-                              : Autentiseringsmönster
-                              : JSON-dataparsning
-                              : Svarshantering
+    section API Integration (35 minutes)
+        External Communication: HTTP requests
+                              : Building request URLs
+                              : JSON data parsing
+                              : Response handling
         
-    section Async Programming (40 minuter)
-        Modern JavaScript: Promise-hantering
-                         : Async/await-mönster
-                         : Felhantering
-                         : Icke-blockerande operationer
+    section Async Programming (40 minutes)
+        Modern JavaScript: Promise handling
+                         : Async/await patterns
+                         : Error management
+                         : Non-blocking operations
         
-    section Error Handling (30 minuter)
-        Robust Applications: Try/catch-block
-                           : Användarvänliga meddelanden
-                           : Finstilt nedtrappning
-                           : Felsökningstekniker
+    section Error Handling (30 minutes)
+        Robust Applications: Try/catch blocks
+                           : User-friendly messages
+                           : Graceful degradation
+                           : Debugging techniques
         
-    section Advanced Patterns (1 vecka)
-        Professional Development: Cachningsstrategier
-                                : Begränsning av anropsfrekvens
-                                : Retry-mekanismer
-                                : Prestandaoptimering
+    section Advanced Patterns (1 week)
+        Professional Development: Caching strategies
+                                : Rate limiting
+                                : Retry mechanisms
+                                : Performance optimization
         
-    section Production Skills (1 månad)
-        Enterprise Features: Säkerhetsbästa praxis
-                           : API-versionering
-                           : Övervakning & loggning
-                           : Skalbar arkitektur
+    section Production Skills (1 month)
+        Enterprise Features: Security best practices
+                           : API versioning
+                           : Monitoring & logging
+                           : Scalable architecture
 ```
-### 🛠️ Din sammanfattning av verktyg för fullstackutveckling
 
-Efter att ha slutfört denna lektion har du nu:
-- **DOM-mästerskap**: Noggrann elementinriktning och manipulation
-- **Lagringskompetens**: Ihållande datahantering med localStorage
-- **API-integration**: Realtidsdatahämtning och autentisering
+### 🛠️ Översikt över din verktygslåda för fullstackutveckling
+
+När du har genomfört den här lektionen har du nu:
+- **Bemästrat DOM**: Exakt målinriktning och manipulering av element
+- **Lagringsexpertis**: Beständig datahantering med localStorage
+- **API-integration**: Hämtning av data i realtid och JSON-tolkning
 - **Asynkron programmering**: Icke-blockerande operationer med modern JavaScript
-- **Felhantering**: Robust applikation som hanterar fel smidigt
-- **Användarupplevelse**: Laddningstillstånd, validering och mjuka interaktioner
+- **Felhantering**: Robusta applikationer som hanterar fel på ett smidigt sätt
+- **Användarupplevelse**: Laddningstillstånd, validering och smidiga interaktioner
 - **Moderna mönster**: fetch API, async/await och ES6+-funktioner
 
-**Professionella färdigheter du fått**: Du har implementerat mönster som används i:
-- **Webbapplikationer**: Single-page-appar med externa datakällor
+**Professionella färdigheter**: Du har implementerat mönster som används i:
+- **Webbapplikationer**: Ensidiga appar med externa datakällor
 - **Mobilutveckling**: API-drivna appar med offlinefunktioner
-- **Skrivbordsprogramvara**: Electron-appar med ihållande lagring
-- **Företagssystem**: Autentisering, cachning och felhantering
-- **Moderna ramverk**: Datahanteringsmönster i React/Vue/Angular
+- **Skrivbordsprogram**: Electron-appar med beständig lagring
+- **Företagssystem**: Autentisering, cachelagring och felhantering
+- **Moderna ramverk**: React/Vue/Mönster för Angular-datahantering
 
-**Nästa nivå**: Du är redo att utforska avancerade ämnen som cachningsstrategier, realtids WebSocket-anslutningar eller komplex tillståndshantering!
+**Nästa steg**: Du är redo att utforska avancerade ämnen som cachelagringsstrategier, WebSocket-anslutningar i realtid eller komplex tillståndshantering!
 
 ## Uppgift
 
-[Anta ett API](assignment.md)
+[Välj ett API](assignment.md)
 
 ---
 
 <!-- CO-OP TRANSLATOR DISCLAIMER START -->
-**Ansvarsfriskrivning**:  
-Detta dokument har översatts med hjälp av AI-översättningstjänsten [Co-op Translator](https://github.com/Azure/co-op-translator). Även om vi strävar efter noggrannhet, bör du vara medveten om att automatiska översättningar kan innehålla fel eller brister. Det ursprungliga dokumentet på dess modersmål ska betraktas som den auktoritativa källan. För viktig information rekommenderas professionell human översättning. Vi ansvarar inte för eventuella missförstånd eller feltolkningar som uppstår till följd av användning av denna översättning.
+**Ansvarsfriskrivning**:
+Detta dokument har översatts med hjälp av AI-översättningstjänsten [Co-op Translator](https://github.com/Azure/co-op-translator). Även om vi strävar efter noggrannhet, var vänlig notera att automatiska översättningar kan innehålla fel eller brister. Det ursprungliga dokumentet på dess modersmål bör betraktas som den auktoritativa källan. För kritisk information rekommenderas professionell mänsklig översättning. Vi ansvarar inte för några missförstånd eller feltolkningar som uppstår till följd av användningen av denna översättning.
 <!-- CO-OP TRANSLATOR DISCLAIMER END -->

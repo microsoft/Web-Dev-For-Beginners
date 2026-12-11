@@ -20,6 +20,7 @@ journey
       Complex Conditions: 4: You
       Ternary Expressions: 5: You
 ```
+
 Have you ever wondered how applications make smart decisions? Like how a navigation system chooses the fastest route, or how a thermostat decides when to turn on the heat? This is the fundamental concept of decision-making in programming.
 
 Just as Charles Babbage's Analytical Engine was designed to follow different sequences of operations based on conditions, modern JavaScript programs need to make choices based on varying circumstances. This ability to branch and make decisions is what transforms static code into responsive, intelligent applications.
@@ -36,7 +37,7 @@ The ability to make decisions and control program flow is a fundamental aspect o
 
 > 🎥 Click the image above for a video about making decisions.
 
-> You can take this lesson on [Microsoft Learn](https://docs.microsoft.com/learn/modules/web-development-101-if-else/?WT.mc_id=academic-77807-sagibbon)!
+> You can take this lesson on [Microsoft Learn](https://learn.microsoft.com/training/modules/web-development-101-if-else/?WT.mc_id=academic-77807-sagibbon)!
 
 ```mermaid
 mindmap
@@ -70,6 +71,7 @@ mindmap
         Nested conditions
         Multiple criteria
 ```
+
 ## A Brief Recap on Booleans
 
 Before exploring decision-making, let's revisit Boolean values from our previous lesson. Named after mathematician George Boole, these values represent binary states – either `true` or `false`. There's no ambiguity, no middle ground.
@@ -126,6 +128,7 @@ flowchart LR
     style C fill:#e8f5e8
     style M fill:#fff3e0
 ```
+
 ### 🧠 **Comparison Mastery Check: Understanding Boolean Logic**
 
 **Test your comparison understanding:**
@@ -155,6 +158,7 @@ stateDiagram-v2
         Numerical comparisons
     end note
 ```
+
 > **Pro tip**: Always use `===` and `!==` for equality checks unless you specifically need type conversion. This prevents unexpected behavior!
 
 ## If Statement
@@ -202,6 +206,7 @@ flowchart TD
     style D fill:#ffebee
     style F fill:#e3f2fd
 ```
+
 ## If..Else Statement
 
 But what if you want your program to do something different when the condition is false? That's where `else` comes in – it's like having a backup plan.
@@ -251,6 +256,7 @@ flowchart TD
     style D fill:#e3f2fd
     style F fill:#f3e5f5
 ```
+
 > **Key insight**: If-else ensures exactly one path is taken. This guarantees your program always has a response to any condition!
 
 ## Switch Statement
@@ -327,6 +333,7 @@ flowchart TD
     style B fill:#fff3e0
     style M fill:#e8f5e8
 ```
+
 ✅ Test your understanding of this code and the following code by running it in a browser console. Change the values of the variable a to change the returned `console.log()`.
 
 ### 🔄 **Switch Statement Mastery: Multiple Options**
@@ -343,6 +350,7 @@ pie title "When to Use Each Decision Structure"
     "Switch statements" : 20
     "Ternary operators" : 15
 ```
+
 > **Best practice**: Use `switch` when comparing one variable against multiple specific values. Use `if-else` for range checks or complex conditions!
 
 ## Logical Operators and Booleans
@@ -390,6 +398,7 @@ flowchart LR
     style D fill:#f3e5f5
     style E fill:#e0f2f1
 ```
+
 ## Conditions and Decisions with Logical Operators
 
 Let's see these logical operators in action with a more realistic example:
@@ -436,6 +445,7 @@ stateDiagram-v2
         If A is false, B is never checked
     end note
 ```
+
 > **Performance tip**: JavaScript uses "short-circuit evaluation" - in `A && B`, if A is false, B isn't even evaluated. Use this to your advantage!
 
 ### Negation Operator
@@ -508,6 +518,7 @@ flowchart LR
     style E fill:#fff3e0
     style K fill:#e8f5e8
 ```
+
 ---
 
 
@@ -532,34 +543,34 @@ Use the Agent mode to complete the following challenge:
 - F: Below 60
 
 Requirements:
-1. Use an if-else statement to determine the letter grade  
-2. Use logical operators to check if the student passes (grade >= 60) AND has honors (grade >= 90)  
-3. Use a switch statement to provide specific feedback for each letter grade  
-4. Use a ternary operator to determine if the student is eligible for the next course (grade >= 70)  
-5. Include input validation to ensure the score is between 0 and 100  
+1. Use an if-else statement to determine the letter grade
+2. Use logical operators to check if the student passes (grade >= 60) AND has honors (grade >= 90)
+3. Use a switch statement to provide specific feedback for each letter grade
+4. Use a ternary operator to determine if the student is eligible for the next course (grade >= 70)
+5. Include input validation to ensure the score is between 0 and 100
 
-Test your program with various scores including edge cases like 59, 60, 89, 90, and invalid inputs.  
+Test your program with various scores including edge cases like 59, 60, 89, 90, and invalid inputs.
 
-Learn more about [agent mode](https://code.visualstudio.com/blogs/2025/02/24/introducing-copilot-agent-mode) here.  
+Learn more about [agent mode](https://code.visualstudio.com/blogs/2025/02/24/introducing-copilot-agent-mode) here.
 
 
-## Post-Lecture Quiz  
+## Post-Lecture Quiz
 
-[Post-lecture quiz](https://ff-quizzes.netlify.app/web/quiz/12)  
+[Post-lecture quiz](https://ff-quizzes.netlify.app/web/quiz/12)
 
-## Review & Self Study  
+## Review & Self Study
 
-Read more about the many operators available to the user [on MDN](https://developer.mozilla.org/docs/Web/JavaScript/Reference/Operators).  
+Read more about the many operators available to the user [on MDN](https://developer.mozilla.org/docs/Web/JavaScript/Reference/Operators).
 
-Go through Josh Comeau's wonderful [operator lookup](https://joshwcomeau.com/operator-lookup/)!  
+Go through Josh Comeau's wonderful [operator lookup](https://joshwcomeau.com/operator-lookup/)!
 
-## Assignment  
+## Assignment
 
-[Operators](assignment.md)  
+[Operators](assignment.md)
 
----  
+---
 
-## 🧠 **Your Decision-Making Toolkit Summary**  
+## 🧠 **Your Decision-Making Toolkit Summary**
 
 ```mermaid
 graph TD
@@ -595,47 +606,48 @@ graph TD
     style D fill:#f3e5f5
     style E fill:#e0f2f1
     style F fill:#fce4ec
-```  
----  
+```
 
-## 🚀 Your JavaScript Decision-Making Mastery Timeline  
+---
 
-### ⚡ **What You Can Do in the Next 5 Minutes**  
-- [ ] Practice comparison operators in your browser console  
-- [ ] Write a simple if-else statement that checks your age  
-- [ ] Try the challenge: rewrite an if-else using a ternary operator  
-- [ ] Test what happens with different "truthy" and "falsy" values  
+## 🚀 Your JavaScript Decision-Making Mastery Timeline
 
-### 🎯 **What You Can Accomplish This Hour**  
-- [ ] Complete the post-lesson quiz and review any confusing concepts  
-- [ ] Build the comprehensive grade calculator from the GitHub Copilot challenge  
-- [ ] Create a simple decision tree for a real-world scenario (like choosing what to wear)  
-- [ ] Practice combining multiple conditions with logical operators  
-- [ ] Experiment with switch statements for different use cases  
+### ⚡ **What You Can Do in the Next 5 Minutes**
+- [ ] Practice comparison operators in your browser console
+- [ ] Write a simple if-else statement that checks your age
+- [ ] Try the challenge: rewrite an if-else using a ternary operator
+- [ ] Test what happens with different "truthy" and "falsy" values
 
-### 📅 **Your Week-Long Logic Mastery**  
-- [ ] Complete the operators assignment with creative examples  
-- [ ] Build a mini quiz application using various conditional structures  
-- [ ] Create a form validator that checks multiple input conditions  
-- [ ] Practice Josh Comeau's [operator lookup](https://joshwcomeau.com/operator-lookup/) exercises  
-- [ ] Refactor existing code to use more appropriate conditional structures  
-- [ ] Study short-circuit evaluation and performance implications  
+### 🎯 **What You Can Accomplish This Hour**
+- [ ] Complete the post-lesson quiz and review any confusing concepts
+- [ ] Build the comprehensive grade calculator from the GitHub Copilot challenge
+- [ ] Create a simple decision tree for a real-world scenario (like choosing what to wear)
+- [ ] Practice combining multiple conditions with logical operators
+- [ ] Experiment with switch statements for different use cases
 
-### 🌟 **Your Month-Long Transformation**  
-- [ ] Master complex nested conditions and maintain code readability  
-- [ ] Build an application with sophisticated decision-making logic  
-- [ ] Contribute to open source by improving conditional logic in existing projects  
-- [ ] Teach someone else about different conditional structures and when to use each  
-- [ ] Explore functional programming approaches to conditional logic  
-- [ ] Create a personal reference guide for conditional best practices  
+### 📅 **Your Week-Long Logic Mastery**
+- [ ] Complete the operators assignment with creative examples
+- [ ] Build a mini quiz application using various conditional structures
+- [ ] Create a form validator that checks multiple input conditions
+- [ ] Practice Josh Comeau's [operator lookup](https://joshwcomeau.com/operator-lookup/) exercises
+- [ ] Refactor existing code to use more appropriate conditional structures
+- [ ] Study short-circuit evaluation and performance implications
 
-### 🏆 **Final Decision-Making Champion Check-in**  
+### 🌟 **Your Month-Long Transformation**
+- [ ] Master complex nested conditions and maintain code readability
+- [ ] Build an application with sophisticated decision-making logic
+- [ ] Contribute to open source by improving conditional logic in existing projects
+- [ ] Teach someone else about different conditional structures and when to use each
+- [ ] Explore functional programming approaches to conditional logic
+- [ ] Create a personal reference guide for conditional best practices
 
-**Celebrate your logical thinking mastery:**  
-- What's the most complex decision logic you've successfully implemented?  
-- Which conditional structure feels most natural to you and why?  
-- How has learning about logical operators changed your problem-solving approach?  
-- What real-world application would benefit from sophisticated decision-making logic?  
+### 🏆 **Final Decision-Making Champion Check-in**
+
+**Celebrate your logical thinking mastery:**
+- What's the most complex decision logic you've successfully implemented?
+- Which conditional structure feels most natural to you and why?
+- How has learning about logical operators changed your problem-solving approach?
+- What real-world application would benefit from sophisticated decision-making logic?
 
 ```mermaid
 journey
@@ -652,12 +664,13 @@ journey
       Advanced Patterns: 5: You
       Performance Awareness: 5: You
       Teaching Others: 5: You
-```  
+```
+
 > 🧠 **You've mastered the art of digital decision-making!** Every interactive application relies on conditional logic to respond intelligently to user actions and changing conditions. You now understand how to make your programs think, evaluate, and choose appropriate responses. This logical foundation will power every dynamic application you build! 🎉
 
 ---
 
 <!-- CO-OP TRANSLATOR DISCLAIMER START -->
 **Disclaimer**:
-This document has been translated using the AI translation service [Co-op Translator](https://github.com/Azure/co-op-translator). While we strive for accuracy, please note that automated translations may contain errors or inaccuracies. The original document in its native language should be considered the authoritative source. For critical information, professional human translation is recommended. We are not liable for any misunderstandings or misinterpretations arising from the use of this translation.
+This document has been translated using AI translation service [Co-op Translator](https://github.com/Azure/co-op-translator). While we strive for accuracy, please be aware that automated translations may contain errors or inaccuracies. The original document in its native language should be considered the authoritative source. For critical information, professional human translation is recommended. We are not liable for any misunderstandings or misinterpretations arising from the use of this translation.
 <!-- CO-OP TRANSLATOR DISCLAIMER END -->

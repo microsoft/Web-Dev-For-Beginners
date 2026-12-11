@@ -1,139 +1,142 @@
-# Construire une application bancaire Partie 3 : Méthodes de récupération et d’utilisation des données
+# Créer une application bancaire, partie 3 : méthodes de récupération et d’utilisation des données
 
-Pensez à l’ordinateur de l’Enterprise dans Star Trek - quand le Capitaine Picard demande l’état du vaisseau, l’information apparaît instantanément sans que toute l’interface ne s’arrête et se reconstruise. Ce flux d’informations fluide est exactement ce que nous construisons ici avec la récupération dynamique des données.
+Pensez à l’ordinateur de l’Enterprise dans Star Trek : lorsque le capitaine Picard demande l’état du vaisseau, les informations apparaissent instantanément, sans que toute l’interface s’arrête puis se reconstruise. C’est exactement ce flux d’informations fluide que nous allons créer ici avec la récupération dynamique des données.
 
-Pour l’instant, votre application bancaire est comme un journal imprimé - informative mais statique. Nous allons la transformer en quelque chose de plus proche du centre de contrôle de la NASA, où les données circulent en continu et se mettent à jour en temps réel sans interrompre le flux de travail de l’utilisateur.
+Pour le moment, votre application bancaire ressemble à un journal imprimé : informative, mais statique. Nous allons la transformer en quelque chose qui s’apparente davantage au centre de contrôle de mission de la NASA, où les données circulent en continu et sont mises à jour en temps réel sans interrompre le travail de l’utilisateur.
 
-Vous apprendrez à communiquer avec les serveurs de manière asynchrone, gérer des données qui arrivent à différents moments, et transformer des informations brutes en quelque chose de significatif pour vos utilisateurs. C’est la différence entre un simple démonstrateur et un logiciel prêt pour la production.
+Vous apprendrez à communiquer avec les serveurs de manière asynchrone, à gérer les données qui arrivent à des moments différents et à transformer des informations brutes en quelque chose d’utile pour vos utilisateurs. C’est ce qui distingue une démo d’un logiciel prêt pour la production.
 
 ## ⚡ Ce que vous pouvez faire dans les 5 prochaines minutes
 
-**Parcours rapide pour développeurs occupés**
+**Parcours de démarrage rapide pour les développeurs pressés**
 
 ```mermaid
 flowchart LR
-    A[⚡ 5 minutes] --> B[Configurer le serveur API]
-    B --> C[Test de récupération avec curl]
-    C --> D[Créer la fonction de connexion]
-    D --> E[Voir les données en action]
+    A[⚡ 5 minutes] --> B[Set up API server]
+    B --> C[Test fetch with curl]
+    C --> D[Create login function]
+    D --> E[See data in action]
 ```
-- **Minute 1-2** : Lancez votre serveur API (`cd api && npm start`) et testez la connexion
-- **Minute 3** : Créez une fonction basique `getAccount()` utilisant fetch
-- **Minute 4** : Branchez le formulaire de connexion avec `action="javascript:login()"`
+
+- **Minute 1-2** : Démarrez votre serveur API (`cd api && npm start`) et testez la connexion
+- **Minute 3** : Créez une fonction `getAccount()` de base avec fetch
+- **Minute 4** : Reliez le formulaire de connexion à l’aide de `action="javascript:login()"`
 - **Minute 5** : Testez la connexion et observez les données du compte apparaître dans la console
 
-**Commandes de test rapide** :  
+**Commandes de test rapide** :
 ```bash
-# Vérifier que l'API fonctionne
+# Verify API is running
 curl http://localhost:5000/api
 
-# Tester la récupération des données du compte
+# Test account data fetch
 curl http://localhost:5000/api/accounts/test
 ```
-  
-**Pourquoi c’est important** : En 5 minutes, vous verrez la magie de la récupération asynchrone des données qui alimente toutes les applications web modernes. C’est la base qui rend les applications réactives et vivantes.
 
-## 🗺️ Votre parcours d’apprentissage des applications web axées sur les données
+**Pourquoi c’est important** : En 5 minutes, vous découvrirez la magie de la récupération asynchrone des données qui alimente toutes les applications web modernes. C’est la base qui donne aux applications une apparence réactive et dynamique.
+
+## 🗺️ Votre parcours d’apprentissage des applications web pilotées par les données
 
 ```mermaid
 journey
-    title Des pages statiques aux applications dynamiques
-    section Comprendre l'évolution
-      Rechargements de page traditionnels: 3: You
-      Découvrir les avantages d'AJAX/SPA: 5: You
-      Maîtriser les modèles Fetch API: 7: You
-    section Construire l'authentification
-      Créer des fonctions de connexion: 4: You
-      Gérer les opérations asynchrones: 6: You
-      Gérer les sessions utilisateur: 8: You
-    section Mises à jour dynamiques de l'interface utilisateur
-      Apprendre la manipulation du DOM: 5: You
-      Construire des affichages de transactions: 7: You
-      Créer des tableaux de bord réactifs: 9: You
-    section Modèles professionnels
-      Rendu basé sur des templates: 6: You
-      Stratégies de gestion des erreurs: 7: You
-      Optimisation des performances: 8: You
-```  
-**Votre destination d’apprentissage** : À la fin de cette leçon, vous comprendrez comment les applications web modernes récupèrent, traitent et affichent les données de façon dynamique, créant l’expérience utilisateur fluide que nous attendons des applications professionnelles.
+    title From Static Pages to Dynamic Applications
+    section Understanding the Evolution
+      Traditional page reloads: 3: You
+      Discover AJAX/SPA benefits: 5: You
+      Master Fetch API patterns: 7: You
+    section Building Authentication
+      Create login functions: 4: You
+      Handle async operations: 6: You
+      Manage user sessions: 8: You
+    section Dynamic UI Updates
+      Learn DOM manipulation: 5: You
+      Build transaction displays: 7: You
+      Create responsive dashboards: 9: You
+    section Professional Patterns
+      Template-based rendering: 6: You
+      Error handling strategies: 7: You
+      Performance optimization: 8: You
+```
 
-## Quiz préalable à la leçon
+**Votre destination** : À la fin de cette leçon, vous comprendrez comment les applications web modernes récupèrent, traitent et affichent les données de manière dynamique, créant ainsi les expériences utilisateur fluides que nous attendons des applications professionnelles.
 
-[Quiz préalable à la leçon](https://ff-quizzes.netlify.app/web/quiz/45)
+## Quiz préalable au cours
+
+[Quiz préalable au cours](https://ff-quizzes.netlify.app/web/quiz/45)
 
 ### Prérequis
 
-Avant de plonger dans la récupération des données, assurez-vous d’avoir ces éléments prêts :
+Avant de vous lancer dans la récupération des données, assurez-vous d’avoir les éléments suivants :
 
-- **Leçon précédente** : Terminez le [formulaire de connexion et d’inscription](../2-forms/README.md) - nous allons construire sur cette base
-- **Serveur local** : Installez [Node.js](https://nodejs.org) et [exécutez le serveur API](../api/README.md) pour fournir les données de compte
-- **Connexion API** : Testez la connexion à votre serveur avec cette commande :
+- **Leçon précédente** : Terminez le [formulaire de connexion et d’inscription](../2-forms/README.md) : nous nous appuierons sur ces bases
+- **Serveur local** : Installez [Node.js](https://nodejs.org) et [lancez l’API du serveur](../api/README.md) pour fournir les données des comptes
+- **Connexion à l’API** : Testez la connexion à votre serveur avec cette commande :
 
 ```bash
 curl http://localhost:5000/api
-# Réponse attendue : "API bancaire v1.0.0"
+# Expected response: "Bank API v1.0.0"
 ```
-  
-Ce test rapide garantit que tous les éléments communiquent correctement :  
-- Vérifie que Node.js fonctionne correctement sur votre machine  
-- Confirme que votre serveur API est actif et répond  
-- Valide que votre app peut atteindre le serveur (comme vérifier la radio avant une mission)
 
-## 🧠 Aperçu de l’écosystème de gestion des données
+Ce test rapide vérifie que tous les composants communiquent correctement :
+- Vérifie que Node.js fonctionne correctement sur votre système
+- Confirme que votre serveur API est actif et répond
+- Vérifie que votre application peut joindre le serveur (comme lorsqu’on vérifie les communications radio avant une mission)
+
+## 🧠 Vue d’ensemble de l’écosystème de gestion des données
 
 ```mermaid
 mindmap
-  root((Gestion des données))
+  root((Data Management))
     Authentication Flow
       Login Process
-        Validation du formulaire
-        Vérification des identifiants
-        Gestion de la session
+        Form Validation
+        Credential Verification
+        Session Management
       User State
-        Objet global du compte
-        Gardes de navigation
-        Gestion des erreurs
+        Global Account Object
+        Navigation Guards
+        Error Handling
     API Communication
       Fetch Patterns
-        Requêtes GET
-        Requêtes POST
-        Réponses d’erreur
+        GET Requests
+        POST Requests
+        Error Responses
       Data Formats
-        Traitement JSON
-        Encodage URL
-        Analyse des réponses
+        JSON Processing
+        URL Encoding
+        Response Parsing
     Dynamic UI Updates
       DOM Manipulation
-        Mises à jour de texte sécurisées
-        Création d’éléments
-        Clonage de modèles
+        Safe Text Updates
+        Element Creation
+        Template Cloning
       User Experience
-        Mises à jour en temps réel
-        Messages d’erreur
-        États de chargement
+        Real-time Updates
+        Error Messages
+        Loading States
     Security Considerations
       XSS Prevention
-        Utilisation de textContent
-        Assainissement des entrées
-        Création de HTML sécurisé
+        textContent Usage
+        Input Sanitization
+        Safe HTML Creation
       CORS Handling
-        Requêtes cross-origin
-        Configuration des entêtes
-        Configuration du développement
-```  
-**Principe de base** : Les applications web modernes sont des systèmes d’orchestration des données - elles coordonnent entre interfaces utilisateur, APIs serveur, et modèles de sécurité des navigateurs pour créer des expériences fluides et réactives.
+        Cross-Origin Requests
+        Header Configuration
+        Development Setup
+```
+
+**Principe fondamental** : les applications web modernes sont des systèmes d’orchestration des données : elles coordonnent les interfaces utilisateur, les API serveur et les modèles de sécurité des navigateurs pour créer des expériences fluides et réactives.
 
 ---
 
 ## Comprendre la récupération des données dans les applications web modernes
 
-La manière dont les applications web gèrent les données a énormément évolué au cours des deux dernières décennies. Comprendre cette évolution vous aidera à apprécier pourquoi des techniques modernes comme AJAX et l’API Fetch sont si puissantes et pourquoi elles sont devenues des outils indispensables pour les développeurs web.
+La manière dont les applications web gèrent les données a considérablement évolué au cours des deux dernières décennies. Comprendre cette évolution vous aidera à apprécier la puissance des techniques modernes comme AJAX et l’API Fetch, et à comprendre pourquoi elles sont devenues des outils indispensables pour les développeurs web.
 
-Explorons comment les sites traditionnels fonctionnaient comparé aux applications dynamiques et réactives que nous construisons aujourd’hui.
+Voyons comment fonctionnaient les sites web traditionnels, en comparaison avec les applications dynamiques et réactives que nous créons aujourd’hui.
 
-### Applications multi-pages traditionnelles (MPA)
+### Applications multipages traditionnelles (MPA)
 
-Aux débuts du web, chaque clic était comme changer de chaîne sur une vieille télévision - l’écran devenait blanc, puis se branchait lentement sur le nouveau contenu. C’était la réalité des premières applications web, où chaque interaction signifiait reconstruire entièrement la page depuis zéro.
+Aux débuts du web, chaque clic ressemblait à un changement de chaîne sur un vieux téléviseur : l’écran devenait noir, puis se réglait lentement sur le nouveau contenu. C’était la réalité des premières applications web, où chaque interaction impliquait de reconstruire entièrement la page depuis le début.
 
 ```mermaid
 sequenceDiagram
@@ -141,23 +144,24 @@ sequenceDiagram
     participant Browser
     participant Server
     
-    User->>Browser: Clique sur un lien ou soumet un formulaire
-    Browser->>Server: Demande une nouvelle page HTML
-    Note over Browser: La page devient blanche
-    Server->>Browser: Renvoie la page HTML complète
-    Browser->>User: Affiche la nouvelle page (clignotement/rechargement)
+    User->>Browser: Clicks link or submits form
+    Browser->>Server: Requests new HTML page
+    Note over Browser: Page goes blank
+    Server->>Browser: Returns complete HTML page
+    Browser->>User: Displays new page (flash/reload)
 ```
-![Flux de mise à jour dans une application multi-page](../../../../translated_images/fr/mpa.7f7375a1a2d4aa77.webp)
 
-**Pourquoi cette approche semblait lourde :**  
-- Chaque clic impliquait de reconstruire toute la page depuis le début  
-- Les utilisateurs étaient interrompus dans leurs pensées par ces flashs de page agaçants  
-- Votre connexion Internet travaillait en surchauffe en téléchargeant le même en-tête et pied de page en boucle  
-- Les applications ressemblaient plus à cliquer dans un classeur qu’à utiliser un logiciel
+![Flux de mise à jour dans une application multipage](../../../../translated_images/fr/mpa.7f7375a1a2d4aa77.webp)
 
-### Applications monpage modernes (SPA)
+**Pourquoi cette approche semblait lourde :**
+- Chaque clic impliquait de reconstruire toute la page depuis le début
+- Les utilisateurs étaient interrompus en pleine réflexion par ces agaçants clignotements de page
+- Votre connexion Internet devait télécharger sans cesse le même en-tête et le même pied de page
+- Les applications ressemblaient davantage à un classeur à parcourir qu’à un logiciel à utiliser
 
-AJAX (Asynchronous JavaScript and XML) a complètement changé ce paradigme. À l’image du design modulaire de la Station Spatiale Internationale, où les astronautes peuvent remplacer des composants individuels sans tout reconstruire, AJAX nous permet de mettre à jour des parties spécifiques d’une page web sans tout recharger. Malgré le nom évoquant XML, on utilise aujourd’hui surtout JSON, mais le principe reste : ne mettre à jour que ce qui doit changer.
+### Applications monopages modernes (SPA)
+
+AJAX (JavaScript asynchrone et XML) a complètement changé la donne. À l’image de la conception modulaire de la Station spatiale internationale, où les astronautes peuvent remplacer des composants individuels sans reconstruire toute la structure, AJAX nous permet de mettre à jour des parties spécifiques d’une page web sans tout recharger. Malgré son nom qui mentionne XML, nous utilisons surtout JSON aujourd’hui, mais le principe fondamental reste le même : ne mettre à jour que ce qui doit changer.
 
 ```mermaid
 sequenceDiagram
@@ -166,48 +170,49 @@ sequenceDiagram
     participant JavaScript
     participant Server
     
-    User->>Browser: Interagit avec la page
-    Browser->>JavaScript: Déclenche le gestionnaire d'événements
-    JavaScript->>Server: Récupère uniquement les données nécessaires
-    Server->>JavaScript: Retourne les données JSON
-    JavaScript->>Browser: Met à jour des éléments spécifiques de la page
-    Browser->>User: Affiche le contenu mis à jour (sans rechargement)
+    User->>Browser: Interacts with page
+    Browser->>JavaScript: Triggers event handler
+    JavaScript->>Server: Fetches only needed data
+    Server->>JavaScript: Returns JSON data
+    JavaScript->>Browser: Updates specific page elements
+    Browser->>User: Shows updated content (no reload)
 ```
-![Flux de mise à jour dans une application monpage](../../../../translated_images/fr/spa.268ec73b41f992c2.webp)
 
-**Pourquoi les SPA sont tellement mieux ressenties :**  
-- Seules les parties effectivement modifiées sont mises à jour (intelligent, non ?)  
-- Plus d’interruptions brutales - vos utilisateurs restent dans leur flux  
-- Moins de données sur le réseau signifie un chargement plus rapide  
-- Tout est fluide et réactif, comme les apps sur votre téléphone
+![Flux de mise à jour dans une application monopage](../../../../translated_images/fr/spa.268ec73b41f992c2.webp)
 
-### L’évolution vers l’API moderne Fetch
+**Pourquoi les SPA sont tellement plus agréables :**
+- Seules les parties qui ont réellement changé sont mises à jour (pratique, non ?)
+- Fini les interruptions brutales : vos utilisateurs gardent le fil
+- Moins de données transitant par le réseau signifie un chargement plus rapide
+- Tout semble rapide et réactif, comme les applications sur votre téléphone
 
-Les navigateurs modernes proposent l’[API `Fetch`](https://developer.mozilla.org/docs/Web/API/Fetch_API), qui remplace l’ancienne [`XMLHttpRequest`](https://developer.mozilla.org/docs/Web/API/XMLHttpRequest/Using_XMLHttpRequest). Comme la différence entre utiliser un télégraphe et envoyer un email, Fetch API utilise les promesses pour un code asynchrone plus propre et gère naturellement le JSON.
+### L’évolution vers l’API Fetch moderne
 
-| Fonctionnalité | XMLHttpRequest | Fetch API |
-|----------------|----------------|-----------|
-| **Syntaxe** | Basée sur des callbacks complexes | Basée sur des promesses claires |
-| **Gestion JSON** | Analyse manuelle requise | Méthode intégrée `.json()` |
-| **Gestion des erreurs** | Informations d’erreur limitées | Détails d’erreur complets |
-| **Support moderne** | Compatibilité legacy | Promesses ES6+ et async/await |
+Les navigateurs modernes proposent l’[API `Fetch`](https://developer.mozilla.org/docs/Web/API/Fetch_API), qui remplace l’ancien [`XMLHttpRequest`](https://developer.mozilla.org/docs/Web/API/XMLHttpRequest/Using_XMLHttpRequest). C’est comme la différence entre utiliser un télégraphe et envoyer un courriel : l’API Fetch utilise des promesses pour produire un code asynchrone plus clair et gère naturellement JSON.
 
-> 💡 **Compatibilité des navigateurs** : Bonne nouvelle - l’API Fetch fonctionne dans tous les navigateurs modernes ! Si vous êtes curieux des versions spécifiques, [caniuse.com](https://caniuse.com/fetch) présente le tableau complet de compatibilité.  
->  
-**En résumé :**  
-- Fonctionne parfaitement sur Chrome, Firefox, Safari et Edge (en gros partout où sont vos utilisateurs)  
-- Seul Internet Explorer nécessite une aide supplémentaire (et honnêtement, il est temps de laisser tomber IE)  
-- Vous prépare parfaitement pour les élégants patterns async/await que nous utiliserons plus tard
+| Fonctionnalité | XMLHttpRequest | API Fetch |
+|---------|----------------|----------|
+| **Syntaxe** | Complexe, basée sur les rappels | Claire, basée sur les promesses |
+| **Gestion de JSON** | Analyse manuelle requise | Méthode `.json()` intégrée |
+| **Gestion des erreurs** | Informations limitées sur les erreurs | Détails complets sur les erreurs |
+| **Prise en charge moderne** | Compatibilité héritée | Promesses ES6+ et async/await |
 
-### Implémentation de la connexion utilisateur et récupération des données
+> 💡 **Compatibilité des navigateurs** : Bonne nouvelle : l’API Fetch fonctionne dans tous les navigateurs modernes ! Pour connaître les versions prises en charge, consultez [caniuse.com](https://caniuse.com/fetch), qui présente toutes les informations de compatibilité.
+> 
+**En résumé :**
+- Fonctionne parfaitement dans Chrome, Firefox, Safari et Edge (en gros, partout où se trouvent vos utilisateurs)
+- Seul Internet Explorer a besoin d’aide supplémentaire (et franchement, il est temps de laisser IE partir)
+- Vous prépare parfaitement aux élégants modèles async/await que nous utiliserons plus tard
 
-Passons maintenant à la mise en place du système de connexion qui transforme votre application bancaire d’un affichage statique à une application fonctionnelle. À l’image des protocoles d’authentification utilisés dans des installations militaires sécurisées, nous vérifierons les identifiants utilisateur puis fournirons l’accès à leurs données spécifiques.
+### Implémenter la connexion utilisateur et la récupération des données
 
-Nous construirons cela pas à pas, en commençant par l’authentification basique puis en ajoutant les capacités de récupération de données.
+Nous allons maintenant implémenter le système de connexion qui transformera votre application bancaire, d’un affichage statique en une application fonctionnelle. Comme les protocoles d’authentification utilisés dans les installations militaires sécurisées, nous vérifierons les identifiants des utilisateurs, puis leur donnerons accès à leurs données spécifiques.
 
-#### Étape 1 : Créer la base de la fonction de connexion
+Nous allons procéder par étapes, en commençant par une authentification de base, puis en ajoutant les fonctionnalités de récupération des données.
 
-Ouvrez votre fichier `app.js` et ajoutez une nouvelle fonction `login`. Elle gérera le processus d’authentification utilisateur :
+#### Étape 1 : Créer les bases de la fonction de connexion
+
+Ouvrez votre fichier `app.js` et ajoutez une nouvelle fonction `login`. Elle se chargera du processus d’authentification de l’utilisateur :
 
 ```javascript
 async function login() {
@@ -215,18 +220,18 @@ async function login() {
   const user = loginForm.user.value;
 }
 ```
-  
-**Décortiquons cela :**  
-- Ce mot-clé `async` ? Il indique à JavaScript « hé, cette fonction pourrait devoir patienter »  
-- On récupère notre formulaire depuis la page (rien de compliqué, juste retrouver par son ID)  
-- Puis on extrait ce que l’utilisateur a tapé comme nom d’utilisateur  
-- Astuce sympa : vous pouvez accéder à n’importe quel champ de formulaire par son attribut `name` - pas besoin d’appels supplémentaires getElementById !
 
-> 💡 **Accès aux formulaires** : Chaque contrôle de formulaire peut être accédé par son nom (défini en HTML via l’attribut `name`) en tant que propriété de l’élément formulaire. Cela offre une façon claire et lisible de récupérer les données du formulaire.
+**Voyons cela en détail :**
+- Ce mot-clé `async` ? Il indique à JavaScript : « Hé, cette fonction pourrait devoir attendre certaines choses »
+- Nous récupérons notre formulaire dans la page (rien de compliqué, il suffit de le trouver grâce à son identifiant)
+- Ensuite, nous récupérons le nom d’utilisateur saisi par l’utilisateur
+- Voici une astuce pratique : vous pouvez accéder à n’importe quel champ de formulaire grâce à son attribut `name`, sans avoir besoin d’appels supplémentaires à getElementById !
 
-#### Étape 2 : Créer la fonction de récupération des données de compte
+> 💡 **Accès aux formulaires** : chaque contrôle de formulaire est accessible par son nom (défini en HTML à l’aide de l’attribut `name`) comme propriété de l’élément de formulaire. C’est une façon claire et lisible de récupérer les données d’un formulaire.
 
-Ensuite, créons une fonction dédiée pour récupérer les données du compte depuis le serveur. Cela suit le même modèle que votre fonction d’inscription mais se concentre sur la récupération de données :
+#### Étape 2 : Créer la fonction de récupération des données du compte
+
+Ensuite, nous allons créer une fonction dédiée à la récupération des données du compte depuis le serveur. Elle suit le même modèle que votre fonction d’inscription, mais se concentre sur la récupération des données :
 
 ```javascript
 async function getAccount(user) {
@@ -238,55 +243,56 @@ async function getAccount(user) {
   }
 }
 ```
-  
-**Voici ce que fait ce code :**  
-- **Utilise** l’API `fetch` moderne pour demander les données de manière asynchrone  
-- **Construit** une URL de requête GET avec le paramètre du nom d’utilisateur  
-- **Applique** `encodeURIComponent()` pour gérer proprement les caractères spéciaux dans l’URL  
-- **Convertit** la réponse en format JSON pour faciliter la manipulation des données  
-- **Gère** les erreurs avec élégance en renvoyant un objet erreur plutôt que de planter
 
-> ⚠️ **Note de sécurité** : La fonction `encodeURIComponent()` gère les caractères spéciaux dans les URLs. À l’image des systèmes de codage utilisés dans les communications navales, elle assure que votre message arrive exactement comme prévu, sans risque qu’un caractère comme "#" ou "&" soit mal interprété.  
->  
-**Pourquoi c’est important :**  
-- Empêche les caractères spéciaux de casser les URLs  
-- Protège contre des attaques de manipulation d’URL  
-- Assure que votre serveur reçoit bien les données prévues  
-- Suit les bonnes pratiques de développement sécurisé
+**Voici ce que fait ce code :**
+- **Utilise** l’API moderne `fetch` pour demander des données de manière asynchrone
+- **Construit** une URL de requête GET avec le paramètre du nom d’utilisateur
+- **Applique** `encodeURIComponent()` pour gérer en toute sécurité les caractères spéciaux dans les URL
+- **Convertit** la réponse au format JSON pour faciliter la manipulation des données
+- **Gère** les erreurs avec élégance en renvoyant un objet d’erreur plutôt qu’en provoquant un plantage
+
+> ⚠️ **Note de sécurité** : la fonction `encodeURIComponent()` gère les caractères spéciaux dans les URL. Comme les systèmes de codage utilisés dans les communications navales, elle garantit que votre message arrive exactement comme prévu, en empêchant que des caractères comme « # » ou « & » soient mal interprétés.
+> 
+**Pourquoi c’est important :**
+- Empêche les caractères spéciaux de perturber les URL
+- Protège contre les attaques de manipulation d’URL
+- Garantit que votre serveur reçoit les données prévues
+- Respecte les pratiques de codage sécurisées
 
 #### Comprendre les requêtes HTTP GET
 
-Voici quelque chose qui pourrait vous surprendre : quand vous utilisez `fetch` sans options supplémentaires, il crée automatiquement une requête [`GET`](https://developer.mozilla.org/docs/Web/HTTP/Methods/GET). C’est parfait pour ce que nous faisons - demander au serveur « hé, puis-je voir les données de compte de cet utilisateur ? »
+Voici quelque chose qui pourrait vous surprendre : lorsque vous utilisez `fetch` sans option supplémentaire, cela crée automatiquement une requête [`GET`](https://developer.mozilla.org/docs/Web/HTTP/Methods/GET). C’est parfait pour ce que nous faisons : demander au serveur « Hé, est-ce que je peux voir les données du compte de cet utilisateur ? »
 
-Pensez aux requêtes GET comme des demandes polies d’emprunter un livre à la bibliothèque - vous demandez à voir quelque chose qui existe déjà. Les requêtes POST (que nous avons utilisées pour l’inscription) sont plutôt comme soumettre un nouveau livre à ajouter à la collection.
+Imaginez les requêtes GET comme une demande polie pour emprunter un livre à la bibliothèque : vous demandez à consulter quelque chose qui existe déjà. Les requêtes POST (utilisées pour l’inscription) ressemblent davantage à la soumission d’un nouveau livre à ajouter à la collection.
 
-| Requête GET | Requête POST |
-|-------------|--------------|
-| **But** | Récupérer des données existantes | Envoyer de nouvelles données au serveur |
-| **Paramètres** | Dans le chemin/chaîne de requête de l’URL | Dans le corps de la requête |
-| **Mise en cache** | Peut être mise en cache par les navigateurs | Typiquement non mise en cache |
-| **Sécurité** | Visible dans l’URL/logs | Cachée dans le corps de la requête |
+| Aspect | Requête GET | Requête POST |
+|--------|-------------|-------------|
+| **Objectif** | Récupérer des données existantes | Envoyer de nouvelles données au serveur |
+| **Paramètres** | Dans le chemin de l’URL ou la chaîne de requête | Dans le corps de la requête |
+| **Mise en cache** | Peut être mise en cache par les navigateurs | Généralement pas mise en cache |
+| **Sécurité** | Visible dans l’URL et les journaux | Cachée dans le corps de la requête |
 
 ```mermaid
 sequenceDiagram
-    participant B as Navigateur
-    participant S as Serveur
+    participant B as Browser
+    participant S as Server
     
-    Note over B,S: Requête GET (Récupération de données)
+    Note over B,S: GET Request (Data Retrieval)
     B->>S: GET /api/accounts/test
-    S-->>B: 200 OK + Données du compte
+    S-->>B: 200 OK + Account Data
     
-    Note over B,S: Requête POST (Soumission de données)
-    B->>S: POST /api/accounts + Nouvelles données du compte
-    S-->>B: 201 Créé + Confirmation
+    Note over B,S: POST Request (Data Submission)
+    B->>S: POST /api/accounts + New Account Data
+    S-->>B: 201 Created + Confirmation
     
-    Note over B,S: Gestion des erreurs
+    Note over B,S: Error Handling
     B->>S: GET /api/accounts/nonexistent
-    S-->>B: 404 Non trouvé + Message d'erreur
-```  
+    S-->>B: 404 Not Found + Error Message
+```
+
 #### Étape 3 : Tout assembler
 
-Voici la partie satisfaisante - connectons votre fonction de récupération des comptes au processus de connexion. C’est là que tout s’imbrique :
+Passons maintenant à la partie gratifiante : relions la fonction de récupération du compte au processus de connexion. C’est là que tout se met en place :
 
 ```javascript
 async function login() {
@@ -302,117 +308,119 @@ async function login() {
   navigate('/dashboard');
 }
 ```
-  
-Cette fonction suit une séquence claire :  
-- Extrait le nom d’utilisateur depuis le champ du formulaire  
-- Demande les données du compte utilisateur au serveur  
-- Gère les erreurs qui peuvent survenir durant le processus  
-- Stocke les données du compte et navigue vers le tableau de bord en cas de succès
 
-> 🎯 **Pattern Async/Await** : Comme `getAccount` est une fonction asynchrone, on utilise le mot-clé `await` pour suspendre l’exécution jusqu’à ce que le serveur réponde. Cela empêche le code de continuer avec des données indéfinies.
+Cette fonction suit une séquence claire :
+- Récupérer le nom d’utilisateur saisi dans le formulaire
+- Demander au serveur les données du compte de l’utilisateur
+- Gérer les erreurs qui surviennent pendant le processus
+- Stocker les données du compte et accéder au tableau de bord en cas de réussite
 
-#### Étape 4 : Créer un emplacement pour vos données
+> 🎯 **Modèle Async/Await** : puisque `getAccount` est une fonction asynchrone, nous utilisons le mot-clé `await` pour suspendre l’exécution jusqu’à ce que le serveur réponde. Cela empêche le code de continuer avec des données non définies.
 
-Votre application a besoin d’un endroit pour mémoriser les informations du compte une fois chargées. Pensez à cela comme la mémoire à court terme de votre app - un endroit pour garder sous la main les données de l’utilisateur actuel. Ajoutez cette ligne en haut de votre fichier `app.js` :
+#### Étape 4 : Créer un espace pour vos données
+
+Votre application a besoin d’un endroit où conserver les informations du compte une fois chargées. Imaginez cela comme la mémoire à court terme de votre application : un endroit où garder à portée de main les données de l’utilisateur actuel. Ajoutez cette ligne en haut de votre fichier `app.js` :
 
 ```javascript
-// Ceci contient les données du compte de l'utilisateur actuel
+// This holds the current user's account data
 let account = null;
 ```
-  
-**Pourquoi c’est nécessaire :**  
-- Garde les données du compte accessibles de partout dans votre app  
-- Commencer avec `null` signifie « personne n’est encore connecté »  
-- Est mise à jour quand quelqu’un se connecte ou s’inscrit avec succès  
-- Sert de source unique de vérité - pas de confusion sur l’utilisateur connecté
 
-#### Étape 5 : Connecter votre formulaire
+**Pourquoi en avons-nous besoin :**
+- Les données du compte restent accessibles depuis n’importe quelle partie de votre application
+- Commencer par `null` signifie que personne n’est encore connecté
+- La valeur est mise à jour lorsqu’une personne se connecte ou s’inscrit avec succès
+- Cela sert de source unique de vérité : aucune confusion sur l’identité de la personne connectée
 
-Connectons maintenant votre toute nouvelle fonction de connexion à votre formulaire HTML. Mettez à jour votre balise formulaire ainsi :
+#### Étape 5 : Relier votre formulaire
+
+Relions maintenant votre toute nouvelle fonction de connexion à votre formulaire HTML. Modifiez la balise de votre formulaire comme suit :
 
 ```html
 <form id="loginForm" action="javascript:login()">
   <!-- Your existing form inputs -->
 </form>
 ```
-  
-**Ce que ce petit changement fait :**  
-- Empêche le formulaire d’exécuter son comportement par défaut « recharger toute la page »  
-- Appelle votre fonction JavaScript personnalisée à la place  
-- Garde tout fluide, comme une application monpage  
-- Vous donne un contrôle total sur ce qui se passe quand les utilisateurs cliquent sur « Connexion »
+
+**Ce petit changement permet de :**
+- Empêcher le comportement par défaut du formulaire, qui consiste à « recharger toute la page »
+- Appeler votre fonction JavaScript personnalisée à la place
+- Garder une expérience fluide, comme dans une application monopage
+- Vous donner le contrôle total de ce qui se passe lorsque les utilisateurs cliquent sur « Connexion »
 
 #### Étape 6 : Améliorer votre fonction d’inscription
 
-Pour plus de cohérence, mettez à jour votre fonction `register` pour qu’elle stocke aussi les données du compte et navigue vers le tableau de bord :
+Par souci de cohérence, modifiez également votre fonction `register` afin qu’elle stocke les données du compte et accède au tableau de bord :
 
 ```javascript
-// Ajoutez ces lignes à la fin de votre fonction d'enregistrement
+// Add these lines at the end of your register function
 account = result;
 navigate('/dashboard');
 ```
-  
-**Cet ajout fournit :**  
-- **Transition fluide** de l’inscription vers le tableau de bord  
-- **Expérience utilisateur cohérente** entre le flux de connexion et d’inscription  
-- **Accès immédiat** aux données du compte après inscription réussie
+
+**Cette amélioration offre :**
+- Une transition **fluide** entre l’inscription et le tableau de bord
+- Une expérience utilisateur **cohérente** entre les parcours de connexion et d’inscription
+- Un accès **immédiat** aux données du compte après une inscription réussie
 
 #### Tester votre implémentation
 
 ```mermaid
 flowchart TD
-    A[Utilisateur saisit les identifiants] --> B[Fonction de connexion appelée]
-    B --> C[Récupérer les données du compte depuis le serveur]
-    C --> D{Données reçues avec succès ?}
-    D -->|Oui| E[Stocker les données du compte globalement]
-    D -->|Non| F[Afficher un message d'erreur]
-    E --> G[Naviguer vers le tableau de bord]
-    F --> H[L'utilisateur reste sur la page de connexion]
-```  
-**Il est temps de tester :**  
-1. Créez un nouveau compte pour vous assurer que tout fonctionne  
-2. Essayez de vous connecter avec ces mêmes identifiants  
-3. Jetez un œil à la console de votre navigateur (F12) si quelque chose semble bizarre  
-4. Assurez-vous d’arriver sur le tableau de bord après une connexion réussie
+    A[User enters credentials] --> B[Login function called]
+    B --> C[Fetch account data from server]
+    C --> D{Data received successfully?}
+    D -->|Yes| E[Store account data globally]
+    D -->|No| F[Display error message]
+    E --> G[Navigate to dashboard]
+    F --> H[User stays on login page]
+```
 
-Si quelque chose ne marche pas, pas de panique ! La plupart des problèmes sont des fautes de frappe ou un serveur API non lancé.
+**C’est le moment de faire un essai :**
+1. Créez un nouveau compte pour vérifier que tout fonctionne
+2. Essayez de vous connecter avec ces mêmes identifiants
+3. Consultez la console de votre navigateur (F12) si quelque chose semble anormal
+4. Vérifiez que vous arrivez sur le tableau de bord après une connexion réussie
 
-#### Un mot rapide sur la magie Cross-Origin
+Si quelque chose ne fonctionne pas, pas de panique ! La plupart des problèmes se résolvent facilement : une faute de frappe ou un serveur API qu’on a oublié de démarrer, par exemple.
 
-Vous vous demandez peut-être : « Comment mon app web peut-elle parler à ce serveur API alors qu’ils tournent sur des ports différents ? » Excellente question ! Cela touche à un point que tout développeur web rencontre tôt ou tard.
+#### Quelques mots sur la magie du cross-origin
 
-> 🔒 **Sécurité Cross-Origin** : Les navigateurs appliquent une « politique de même origine » pour empêcher les communications non autorisées entre domaines différents. À l’image du système de contrôle au Pentagone, ils vérifient que la communication est autorisée avant d’autoriser le transfert de données.  
->  
-**Dans notre configuration :**  
-- Votre app web tourne sur `localhost:3000` (serveur de dev)  
-- Votre serveur API tourne sur `localhost:5000` (serveur backend)  
-- Le serveur API inclut des [en-têtes CORS](https://developer.mozilla.org/docs/Web/HTTP/CORS) qui autorisent explicitement la communication avec votre app web
+Vous vous demandez peut-être : « Comment mon application web communique-t-elle avec ce serveur API alors qu’ils utilisent des ports différents ? » Excellente question ! Cela concerne un sujet auquel tous les développeurs web finissent par être confrontés.
 
-Cette configuration reflète le développement réel où les apps frontend et backend tournent généralement sur des serveurs séparés.
+> 🔒 **Sécurité cross-origin** : les navigateurs appliquent une « politique de même origine » pour empêcher les communications non autorisées entre différents domaines. Comme le système de contrôle d’accès du Pentagone, ils vérifient que les communications sont autorisées avant de permettre le transfert de données.
+> 
+**Dans notre configuration :**
+- Votre application web s’exécute sur `localhost:3000` (serveur de développement)
+- Votre serveur API s’exécute sur `localhost:5000` (serveur backend)
+- Le serveur API inclut des [en-têtes CORS](https://developer.mozilla.org/docs/Web/HTTP/CORS) qui autorisent explicitement les communications provenant de votre application web
 
-> 📚 **En savoir plus** : Approfondissez les APIs et la récupération de données avec ce [module complet Microsoft Learn sur les APIs](https://docs.microsoft.com/learn/modules/use-apis-discover-museum-art/?WT.mc_id=academic-77807-sagibbon).
+Cette configuration reflète les conditions réelles de développement, où les applications frontend et backend s’exécutent généralement sur des serveurs distincts.
 
-## Donner vie à vos données dans le HTML
+> 📚 **Pour en savoir plus** : approfondissez les API et la récupération des données grâce à ce [module complet de Microsoft Learn sur les API](https://learn.microsoft.com/training/modules/use-apis-discover-museum-art/?WT.mc_id=academic-77807-sagibbon).
 
-Maintenant, nous allons rendre les données récupérées visibles aux utilisateurs via la manipulation du DOM. Comme le processus de développement de photographies dans une chambre noire, nous transformons des données invisibles en quelque chose que les utilisateurs peuvent voir et manipuler.
-La manipulation du DOM est la technique qui transforme des pages web statiques en applications dynamiques qui mettent à jour leur contenu en fonction des interactions utilisateur et des réponses du serveur.
+## Donner vie à vos données en HTML
 
-### Choisir le bon outil pour le travail
+Nous allons maintenant rendre les données récupérées visibles pour les utilisateurs en manipulant le DOM. Comme lorsqu’on développe des photographies dans une chambre noire, nous transformons des données invisibles en un contenu que les utilisateurs peuvent voir et avec lequel ils peuvent interagir.
 
-Quand il s'agit de mettre à jour votre HTML avec JavaScript, vous avez plusieurs options. Pensez-y comme à différents outils dans une boîte à outils - chacun parfait pour des tâches spécifiques :
+La manipulation du DOM est la technique qui transforme les pages web statiques en applications dynamiques dont le contenu est mis à jour en fonction des interactions des utilisateurs et des réponses du serveur.
 
-| Méthode | Ce pour quoi elle est idéale | Quand l'utiliser | Niveau de sécurité |
-|---------|-----------------------------|------------------|--------------------|
-| `textContent` | Affichage sécurisé des données utilisateur | Chaque fois que vous affichez du texte | ✅ Solide comme un roc |
-| `createElement()` + `append()` | Construction de mises en page complexes | Création de nouvelles sections/listes | ✅ Infaillible |
-| `innerHTML` | Définition du contenu HTML | ⚠️ Essayez d'éviter celui-ci | ❌ Risqué |
+### Choisir le bon outil pour la tâche
 
-#### La façon sûre d'afficher du texte : textContent
+Pour mettre à jour votre HTML avec JavaScript, plusieurs options s'offrent à vous. Voyez-les comme différents outils dans une boîte à outils : chacun est idéal pour des tâches précises :
 
-La propriété [`textContent`](https://developer.mozilla.org/docs/Web/API/Node/textContent) est votre meilleur allié pour afficher les données utilisateur. C'est comme avoir un videur pour votre page web - rien de nuisible ne passe :
+| Méthode | Idéale pour | Quand l'utiliser | Niveau de sécurité |
+|--------|---------------------|----------------|--------------|
+| `textContent` | Afficher des données utilisateur en toute sécurité | Chaque fois que vous affichez du texte | ✅ Infaillible |
+| `createElement()` + `append()` | Créer des mises en page complexes | Créer de nouvelles sections/listes | ✅ À toute épreuve |
+| `innerHTML` | Définir du contenu HTML | ⚠️ À éviter si possible | ❌ Risqué |
+
+#### La façon sécurisée d'afficher du texte : textContent
+
+La propriété [`textContent`](https://developer.mozilla.org/docs/Web/API/Node/textContent) est votre meilleure alliée pour afficher des données utilisateur. C'est comme un videur pour votre page web : rien de dangereux ne passe :
 
 ```javascript
-// La méthode sûre et fiable pour mettre à jour le texte
+// The safe, reliable way to update text
 const balanceElement = document.getElementById('balance');
 balanceElement.textContent = account.balance;
 ```
@@ -420,15 +428,15 @@ balanceElement.textContent = account.balance;
 **Avantages de textContent :**
 - Traite tout comme du texte brut (empêche l'exécution de scripts)
 - Efface automatiquement le contenu existant
-- Efficace pour des mises à jour de texte simples
-- Offre une sécurité intégrée contre les contenus malveillants
+- Efficace pour les mises à jour de texte simples
+- Offre une protection intégrée contre les contenus malveillants
 
 #### Créer des éléments HTML dynamiques
 
-Pour un contenu plus complexe, combinez [`document.createElement()`](https://developer.mozilla.org/docs/Web/API/Document/createElement) avec la méthode [`append()`](https://developer.mozilla.org/docs/Web/API/ParentNode/append) :
+Pour les contenus plus complexes, combinez [`document.createElement()`](https://developer.mozilla.org/docs/Web/API/Document/createElement) avec la méthode [`append()`](https://developer.mozilla.org/docs/Web/API/ParentNode/append) :
 
 ```javascript
-// Méthode sûre pour créer de nouveaux éléments
+// Safe way to create new elements
 const transactionItem = document.createElement('div');
 transactionItem.className = 'transaction-item';
 transactionItem.textContent = `${transaction.date}: ${transaction.description}`;
@@ -436,28 +444,28 @@ container.append(transactionItem);
 ```
 
 **Comprendre cette approche :**
-- **Crée** de nouveaux éléments DOM de manière programmatique
-- **Maintient** un contrôle total sur les attributs et le contenu des éléments
-- **Permet** des structures d'éléments imbriqués complexes
+- **Crée** de nouveaux éléments du DOM par programmation
+- **Garde** le contrôle total sur les attributs et le contenu des éléments
+- **Permet** de créer des structures d'éléments complexes et imbriquées
 - **Préserve** la sécurité en séparant la structure du contenu
 
-> ⚠️ **Considération de sécurité** : Bien que [`innerHTML`](https://developer.mozilla.org/docs/Web/API/Element/innerHTML) apparaisse dans de nombreux tutoriels, il peut exécuter des scripts intégrés. Comme les protocoles de sécurité au CERN qui empêchent l'exécution non autorisée de code, l'utilisation de `textContent` et `createElement` offre des alternatives plus sûres.
+> ⚠️ **Considération de sécurité** : Bien que [`innerHTML`](https://developer.mozilla.org/docs/Web/API/Element/innerHTML) soit présent dans de nombreux tutoriels, il peut exécuter des scripts intégrés. À l'instar des protocoles de sécurité du CERN qui empêchent l'exécution de code non autorisée, utiliser `textContent` et `createElement` offre des solutions plus sûres.
 > 
-**Risques de innerHTML :**
-- Exécute toutes les balises `<script>` dans les données utilisateur
-- Vulnérable aux attaques d'injection de code
-- Crée des vulnérabilités potentielles en matière de sécurité
-- Les alternatives plus sûres que nous utilisons fournissent une fonctionnalité équivalente
+**Risques liés à innerHTML :**
+- Exécute toutes les balises `<script>` présentes dans les données utilisateur
+- Vulnérable aux attaques par injection de code
+- Crée des failles de sécurité potentielles
+- Les solutions plus sûres que nous utilisons offrent des fonctionnalités équivalentes
 
-### Rendre les erreurs plus conviviales pour l'utilisateur
+### Rendre les erreurs compréhensibles pour l'utilisateur
 
-Actuellement, les erreurs de connexion n'apparaissent que dans la console du navigateur, ce qui est invisible pour les utilisateurs. Comme la différence entre le diagnostic interne d'un pilote et le système d'information passager, nous devons communiquer les informations importantes par le canal approprié.
+Pour l'instant, les erreurs de connexion apparaissent uniquement dans la console du navigateur, où les utilisateurs ne peuvent pas les voir. Comme la différence entre les diagnostics internes d'un pilote et le système d'information des passagers, nous devons communiquer les informations importantes par le canal approprié.
 
-Afficher des messages d'erreur visibles offre aux utilisateurs un retour immédiat sur ce qui a mal tourné et comment procéder.
+L'affichage de messages d'erreur visibles informe immédiatement les utilisateurs de ce qui s'est mal passé et de la marche à suivre.
 
 #### Étape 1 : Ajouter un emplacement pour les messages d'erreur
 
-D'abord, donnons un emplacement aux messages d'erreur dans votre HTML. Ajoutez ceci juste avant votre bouton de connexion pour que les utilisateurs le voient naturellement :
+Commençons par réserver un emplacement aux messages d'erreur dans votre HTML. Ajoutez ceci juste avant votre bouton de connexion pour que les utilisateurs le voient naturellement :
 
 ```html
 <!-- This is where error messages will appear -->
@@ -465,15 +473,15 @@ D'abord, donnons un emplacement aux messages d'erreur dans votre HTML. Ajoutez c
 <button>Login</button>
 ```
 
-**Ce qui se passe ici :**
-- Nous créons un conteneur vide qui reste invisible jusqu'à ce qu'il soit nécessaire
-- Il est positionné là où les utilisateurs regardent naturellement après avoir cliqué sur "Connexion"
-- Ce `role="alert"` est un joli détail pour les lecteurs d'écran - il dit à la technologie d'assistance « hé, c’est important ! »
-- L’`id` unique offre une cible facile à notre JavaScript
+**Voici ce qui se passe :**
+- Nous créons un conteneur vide qui reste invisible jusqu'à ce qu'on en ait besoin
+- Il est placé là où les utilisateurs regardent naturellement après avoir cliqué sur « Connexion »
+- Cet `role="alert"` est bien pensé pour les lecteurs d'écran : il indique aux technologies d'assistance « attention, ceci est important ! »
+- L'`id` unique offre à notre JavaScript une cible facile à repérer
 
-#### Étape 2 : Créer une fonction helper pratique
+#### Étape 2 : Créer une fonction utilitaire pratique
 
-Faisons une petite fonction utilitaire capable de mettre à jour le texte de n'importe quel élément. C’est une de ces fonctions "écrite une fois, utilisée partout" qui vous fera gagner du temps :
+Créons une petite fonction utilitaire capable de mettre à jour le texte de n'importe quel élément. C'est le genre de fonction qu'on « écrit une fois et qu'on utilise partout » et qui vous fera gagner du temps :
 
 ```javascript
 function updateElement(id, text) {
@@ -483,17 +491,17 @@ function updateElement(id, text) {
 ```
 
 **Avantages de la fonction :**
-- Interface simple ne nécessitant qu’un ID d’élément et un contenu texte
-- Localise et met à jour les éléments DOM de façon sécurisée
-- Modèle réutilisable qui réduit la duplication du code
-- Maintient un comportement de mise à jour cohérent dans toute l’application
+- Interface simple qui ne nécessite que l'ID d'un élément et le contenu textuel
+- Localise et met à jour les éléments du DOM en toute sécurité
+- Modèle réutilisable qui réduit la duplication de code
+- Garantit un comportement de mise à jour cohérent dans toute l'application
 
-#### Étape 3 : Afficher les erreurs là où les utilisateurs peuvent les voir
+#### Étape 3 : Afficher les erreurs pour que les utilisateurs puissent les voir
 
-Maintenant, remplaçons ce message caché dans la console par quelque chose que les utilisateurs peuvent réellement voir. Mettez à jour votre fonction de connexion :
+Remplaçons maintenant ce message invisible dans la console par un message que les utilisateurs peuvent réellement voir. Mettez à jour votre fonction de connexion :
 
 ```javascript
-// Au lieu de simplement enregistrer dans la console, montrez à l'utilisateur ce qui ne va pas
+// Instead of just logging to console, show the user what's wrong
 if (data.error) {
   return updateElement('loginError', data.error);
 }
@@ -502,73 +510,73 @@ if (data.error) {
 **Ce petit changement fait une grande différence :**
 - Les messages d'erreur apparaissent là où les utilisateurs regardent
 - Fini les échecs silencieux et mystérieux
-- Les utilisateurs reçoivent un retour immédiat et exploitable
-- Votre application commence à paraître professionnelle et attentive
+- Les utilisateurs reçoivent un retour immédiat et utile
+- Votre application paraît plus professionnelle et mieux conçue
 
-Maintenant, lorsque vous testez avec un compte invalide, vous verrez un message d’erreur utile directement sur la page !
+Désormais, si vous faites un essai avec un compte invalide, un message d'erreur utile s'affichera directement sur la page !
 
-![Capture d'écran montrant le message d'erreur affiché lors de la connexion](../../../../translated_images/fr/login-error.416fe019b36a6327.webp)
+![Capture d'écran montrant le message d'erreur affiché pendant la connexion](../../../../translated_images/fr/login-error.416fe019b36a6327.webp)
 
-#### Étape 4 : Être inclusif avec l'accessibilité
+#### Étape 4 : Favoriser l'inclusion grâce à l'accessibilité
 
-Voici quelque chose de cool à propos de ce `role="alert"` que nous avons ajouté plus tôt – ce n’est pas juste du décor ! Ce petit attribut crée ce qu’on appelle une [région dynamique](https://developer.mozilla.org/docs/Web/Accessibility/ARIA/ARIA_Live_Regions) qui annonce immédiatement les changements aux lecteurs d’écran :
+Voici quelque chose d'intéressant à propos de cet `role="alert"` que nous avons ajouté plus tôt : ce n'est pas qu'une décoration ! Ce petit attribut crée ce qu'on appelle une [région dynamique](https://developer.mozilla.org/docs/Web/Accessibility/ARIA/ARIA_Live_Regions), qui annonce immédiatement les changements aux lecteurs d'écran :
 
 ```html
 <div id="loginError" role="alert"></div>
 ```
 
-**Pourquoi c’est important :**
-- Les utilisateurs de lecteurs d’écran entendent le message d’erreur dès qu'il apparaît
-- Tout le monde reçoit la même information importante, peu importe comment il navigue
-- C’est une façon simple de rendre votre application accessible à davantage de personnes
-- Montre que vous vous souciez de créer des expériences inclusives
+**Pourquoi est-ce important :**
+- Les utilisateurs de lecteurs d'écran entendent le message d'erreur dès qu'il apparaît
+- Tout le monde reçoit les mêmes informations importantes, quelle que soit sa manière de naviguer
+- C'est une façon simple de rendre votre application accessible à davantage de personnes
+- Cela montre que vous vous souciez de créer des expériences inclusives
 
-Les petites attentions comme celle-ci différencient les bons développeurs des excellents !
+Ce sont ces petites attentions qui distinguent les bons développeurs des excellents !
 
-### 🎯 Vérification pédagogique : modèles d’authentification
+### 🎯 Point pédagogique : modèles d'authentification
 
-**Pause et réflexion** : Vous venez de mettre en place un flux complet d’authentification. C’est un modèle fondamental en développement web.
+**Prenez un instant pour réfléchir** : Vous venez de mettre en œuvre un flux d'authentification complet. C'est un modèle fondamental du développement web.
 
 **Auto-évaluation rapide** :
-- Pouvez-vous expliquer pourquoi nous utilisons async/await pour les appels API ?
+- Pouvez-vous expliquer pourquoi nous utilisons async/await pour les appels d'API ?
 - Que se passerait-il si nous oubliions la fonction `encodeURIComponent()` ?
-- Comment notre gestion des erreurs améliore-t-elle l’expérience utilisateur ?
+- Comment notre gestion des erreurs améliore-t-elle l'expérience utilisateur ?
 
-**Lien avec le monde réel** : Les modèles que vous avez appris ici (récupération asynchrone des données, gestion des erreurs, retour utilisateur) sont utilisés dans toutes les grandes applications web, des réseaux sociaux aux sites de commerce électronique. Vous développez des compétences prêtes pour la production !
+**Lien avec le monde réel** : Les modèles que vous avez appris ici (récupération de données asynchrone, gestion des erreurs, retour utilisateur) sont utilisés dans toutes les grandes applications web, des réseaux sociaux aux sites de commerce électronique. Vous acquérez des compétences de niveau professionnel !
 
-**Question challenge** : Comment pourriez-vous modifier ce système d’authentification pour gérer plusieurs rôles utilisateur (client, administrateur, guichetier) ? Pensez à la structure des données et aux changements d’interface utilisateur nécessaires.
+**Question défi** : Comment pourriez-vous modifier ce système d'authentification pour gérer plusieurs rôles utilisateur (client, administrateur, guichetier) ? Réfléchissez aux modifications nécessaires pour la structure des données et l'interface utilisateur.
 
-#### Étape 5 : Appliquer le même modèle à l’enregistrement
+#### Étape 5 : Appliquer le même modèle à l'inscription
 
-Pour la cohérence, mettez en œuvre la même gestion d’erreurs dans votre formulaire d’inscription :
+Pour assurer la cohérence, mettez en œuvre une gestion des erreurs identique dans votre formulaire d'inscription :
 
-1. **Ajoutez** un élément d’affichage d’erreur dans votre HTML d’inscription :
+1. **Ajoutez** un élément d'affichage des erreurs à votre HTML d'inscription :
 ```html
 <div id="registerError" role="alert"></div>
 ```
 
-2. **Mettez à jour** votre fonction d’enregistrement pour utiliser le même modèle d’affichage d’erreur :
+2. **Mettez à jour** votre fonction register pour qu'elle utilise le même modèle d'affichage des erreurs :
 ```javascript
 if (data.error) {
   return updateElement('registerError', data.error);
 }
 ```
 
-**Avantages d’une gestion d’erreurs cohérente :**
+**Avantages d'une gestion cohérente des erreurs :**
 - **Offre** une expérience utilisateur uniforme dans tous les formulaires
-- **Réduit** la charge cognitive grâce à des modèles familiers
-- **Simplifie** la maintenance avec du code réutilisable
-- **Garantit** le respect des normes d’accessibilité partout dans l’application
+- **Réduit** la charge cognitive en utilisant des modèles familiers
+- **Simplifie** la maintenance grâce à du code réutilisable
+- **Garantit** le respect des normes d'accessibilité dans toute l'application
 
 ## Créer votre tableau de bord dynamique
 
-Maintenant, nous allons transformer votre tableau de bord statique en une interface dynamique qui affiche les données réelles du compte. Comme la différence entre un horaire de vol imprimé et les panneaux de départ en temps réel dans les aéroports, nous passons d’informations statiques à des affichages réactifs et en direct.
+Nous allons maintenant transformer votre tableau de bord statique en une interface dynamique qui affiche les données réelles des comptes. Comme la différence entre un horaire de vol imprimé et les panneaux d'affichage des départs en temps réel dans les aéroports, nous passons d'informations statiques à des affichages réactifs et actualisés en temps réel.
 
-En utilisant les techniques de manipulation du DOM que vous avez apprises, nous allons créer un tableau de bord qui se met à jour automatiquement avec les informations actuelles du compte.
+À l'aide des techniques de manipulation du DOM que vous avez apprises, nous allons créer un tableau de bord qui se met automatiquement à jour avec les informations actuelles du compte.
 
-### Apprivoiser vos données
+### Découvrir vos données
 
-Avant de commencer à construire, jetons un coup d’œil au type de données que votre serveur renvoie. Lorsqu’un utilisateur se connecte avec succès, voici le trésor d’informations à votre disposition :
+Avant de commencer, jetons un coup d'œil au type de données renvoyées par votre serveur. Lorsqu'une personne se connecte avec succès, voici toutes les précieuses informations à votre disposition :
 
 ```json
 {
@@ -585,44 +593,45 @@ Avant de commencer à construire, jetons un coup d’œil au type de données qu
 ```
 
 **Cette structure de données fournit :**
-- **`user`** : Parfait pour personnaliser l’expérience (« Bienvenue, Sarah ! »)
-- **`currency`** : Assure l’affichage correct des montants monétaires
+- **`user`** : Idéal pour personnaliser l'expérience (« Bon retour, Sarah ! »)
+- **`currency`** : Permet d'afficher correctement les montants
 - **`description`** : Un nom convivial pour le compte
-- **`balance`** : Le solde actuel si important
-- **`transactions`** : L’historique complet des transactions avec tous les détails
+- **`balance`** : Le solde actuel, si important
+- **`transactions`** : L'historique complet des transactions, avec tous les détails
 
-Tout ce dont vous avez besoin pour construire un tableau de bord bancaire professionnel !
+Tout ce qu'il vous faut pour créer un tableau de bord bancaire à l'apparence professionnelle !
 
 ```mermaid
 flowchart TD
-    A[Connexion Utilisateur] --> B[Récupérer les Données du Compte]
-    B --> C{Données Valides ?}
-    C -->|Oui| D[Enregistrer dans une Variable Globale]
-    C -->|Non| E[Afficher un Message d'Erreur]
-    D --> F[Naviguer vers le Tableau de Bord]
-    F --> G[Mettre à Jour les Éléments UI]
-    G --> H[Afficher le Solde]
-    G --> I[Montrer la Description]
-    G --> J[Afficher les Transactions]
-    J --> K[Créer les Lignes du Tableau]
-    K --> L[Formater la Monnaie]
-    L --> M[L'Utilisateur Voit les Données en Direct]
+    A[User Login] --> B[Fetch Account Data]
+    B --> C{Data Valid?}
+    C -->|Yes| D[Store in Global Variable]
+    C -->|No| E[Show Error Message]
+    D --> F[Navigate to Dashboard]
+    F --> G[Update UI Elements]
+    G --> H[Display Balance]
+    G --> I[Show Description]
+    G --> J[Render Transactions]
+    J --> K[Create Table Rows]
+    K --> L[Format Currency]
+    L --> M[User Sees Live Data]
 ```
-> 💡 **Astuce pro** : Vous voulez voir votre tableau de bord en action immédiatement ? Utilisez le nom d’utilisateur `test` lors de la connexion - il contient des données d’exemple préchargées pour voir tout fonctionner sans avoir à créer de transactions.
+
+> 💡 **Conseil de pro** : Vous voulez voir immédiatement votre tableau de bord en action ? Utilisez le nom d'utilisateur `test` pour vous connecter : il est préchargé avec des données d'exemple qui vous permettront de voir tout fonctionner sans avoir à créer de transactions au préalable.
 > 
-**Pourquoi le compte test est pratique :**
-- Livré avec des données d’exemple réalistes déjà chargées
-- Parfait pour voir comment les transactions s’affichent
-- Idéal pour tester les fonctionnalités du tableau de bord
-- Vous évite de devoir créer manuellement des données factices
+**Pourquoi le compte de test est pratique :**
+- Il contient déjà des données d'exemple réalistes
+- Il est idéal pour voir comment les transactions s'affichent
+- Il convient parfaitement pour tester les fonctionnalités de votre tableau de bord
+- Il vous évite de créer manuellement des données fictives
 
-### Créer les éléments d’affichage du tableau de bord
+### Créer les éléments d'affichage du tableau de bord
 
-Construisons votre interface de tableau de bord étape par étape, en commençant par les informations de résumé du compte, puis en avançant vers des fonctionnalités plus complexes comme les listes de transactions.
+Construisons votre interface de tableau de bord étape par étape, en commençant par le résumé du compte, puis en passant à des fonctionnalités plus complexes comme les listes de transactions.
 
 #### Étape 1 : Mettre à jour la structure HTML
 
-Commencez par remplacer la section statique « Solde » par des éléments de substitution dynamiques que votre JavaScript pourra remplir :
+Tout d'abord, remplacez la section « Solde » statique par des éléments d'espace réservé dynamiques que JavaScript pourra renseigner :
 
 ```html
 <section>
@@ -630,23 +639,23 @@ Commencez par remplacer la section statique « Solde » par des éléments de su
 </section>
 ```
 
-Ensuite, ajoutez une section pour la description du compte. Puisque cela agit comme un titre pour le contenu du tableau de bord, utilisez du HTML sémantique :
+Ensuite, ajoutez une section pour la description du compte. Comme elle sert de titre au contenu du tableau de bord, utilisez du HTML sémantique :
 
 ```html
 <h2 id="description"></h2>
 ```
 
 **Comprendre la structure HTML :**
-- **Utilise** des éléments `<span>` séparés pour le solde et la devise afin d’avoir un contrôle individuel
-- **Applique** des IDs uniques à chaque élément pour cibler en JavaScript
-- **Suit** le HTML sémantique en utilisant un `<h2>` pour la description du compte
-- **Crée** une hiérarchie logique pour les lecteurs d’écran et le référencement
+- **Utilise** des éléments `<span>` distincts pour le solde et la devise, afin de les contrôler séparément
+- **Applique** des ID uniques à chaque élément pour permettre à JavaScript de les cibler
+- **Respecte** les principes du HTML sémantique en utilisant `<h2>` pour la description du compte
+- **Crée** une hiérarchie logique pour les lecteurs d'écran et le référencement naturel
 
-> ✅ **Insight accessibilité** : La description du compte fonctionne comme un titre pour le contenu du tableau de bord et est marquée comme un en-tête. Apprenez-en plus sur la façon dont [la structure des titres](https://www.nomensa.com/blog/2017/how-structure-headings-web-accessibility) impacte l’accessibilité. Pouvez-vous identifier d’autres éléments sur votre page qui pourraient bénéficier de balises d’en-tête ?
+> ✅ **À noter sur l'accessibilité** : La description du compte sert de titre au contenu du tableau de bord ; elle est donc balisée sémantiquement comme un titre. Découvrez comment la [structure des titres](https://webaim.org/techniques/semanticstructure/) influe sur l'accessibilité. Pouvez-vous repérer d'autres éléments de votre page qui pourraient bénéficier de balises de titre ?
 
 #### Étape 2 : Créer la fonction de mise à jour du tableau de bord
 
-Créez maintenant une fonction qui remplit votre tableau de bord avec des données réelles du compte :
+Créez maintenant une fonction qui remplit votre tableau de bord avec les données réelles du compte :
 
 ```javascript
 function updateDashboard() {
@@ -660,18 +669,18 @@ function updateDashboard() {
 }
 ```
 
-**Étape par étape, voici ce que fait cette fonction :**
+**Voici ce que fait cette fonction, étape par étape :**
 - **Vérifie** que les données du compte existent avant de continuer
 - **Redirige** les utilisateurs non authentifiés vers la page de connexion
-- **Met à jour** la description du compte en utilisant la fonction réutilisable `updateElement`
-- **Formate** le solde pour afficher toujours deux décimales
-- **Affiche** le symbole monétaire approprié
+- **Met à jour** la description du compte à l'aide de la fonction réutilisable `updateElement`
+- **Formate** le solde pour toujours afficher deux décimales
+- **Affiche** le symbole de devise approprié
 
-> 💰 **Formatage de l’argent** : Cette méthode [`toFixed(2)`](https://developer.mozilla.org/docs/Web/JavaScript/Reference/Global_Objects/Number/toFixed) est une bouée de sauvetage ! Elle garantit que votre solde ressemble toujours à de l’argent réel - « 75.00 » au lieu de simplement « 75 ». Vos utilisateurs apprécieront ce formatage monétaire familier.
+> 💰 **Formatage des montants** : La méthode [`toFixed(2)`](https://developer.mozilla.org/docs/Web/JavaScript/Reference/Global_Objects/Number/toFixed) est très pratique ! Elle garantit que votre solde ressemble toujours à un montant réel : « 75.00 » plutôt que « 75 ». Vos utilisateurs apprécieront de voir un formatage familier des montants.
 
-#### Étape 3 : S’assurer que le tableau de bord se met à jour
+#### Étape 3 : Veiller à la mise à jour du tableau de bord
 
-Pour garantir que votre tableau de bord se rafraîchit avec les données actuelles chaque fois qu’un utilisateur le consulte, nous devons connecter cela à votre système de navigation. Si vous avez complété l’[exercice de la leçon 1](../1-template-route/assignment.md), cela devrait vous sembler familier. Sinon, pas d’inquiétude – voici ce qu’il vous faut :
+Pour que votre tableau de bord s'actualise avec les données les plus récentes à chaque visite, nous devons le connecter à votre système de navigation. Si vous avez terminé le [devoir de la leçon 1](../1-template-route/assignment.md), cela devrait vous être familier. Sinon, ne vous inquiétez pas : voici ce qu'il vous faut :
 
 Ajoutez ceci à la fin de votre fonction `updateRoute()` :
 
@@ -681,7 +690,7 @@ if (typeof route.init === 'function') {
 }
 ```
 
-Puis mettez à jour vos routes pour inclure l’initialisation du tableau de bord :
+Puis mettez à jour vos routes pour y inclure l'initialisation du tableau de bord :
 
 ```javascript
 const routes = {
@@ -690,57 +699,59 @@ const routes = {
 };
 ```
 
-**Ce que ce montage astucieux fait :**
-- Vérifie si une route a un code d’initialisation spécial
-- Exécute ce code automatiquement lorsque la route se charge
-- Garantit que votre tableau de bord affiche toujours des données fraîches et à jour
-- Garde votre logique de routage propre et organisée
+**Voici ce que fait cette configuration astucieuse :**
+- Vérifie si une route possède un code d'initialisation particulier
+- Exécute automatiquement ce code au chargement de la route
+- Garantit que votre tableau de bord affiche toujours des données à jour
+- Garde votre logique de routage propre et bien organisée
 
 #### Tester votre tableau de bord
 
-Après avoir mis en œuvre ces modifications, testez votre tableau de bord :
+Après avoir effectué ces changements, testez votre tableau de bord :
 
-1. **Connectez-vous** avec un compte test
+1. **Connectez-vous** avec un compte de test
 2. **Vérifiez** que vous êtes redirigé vers le tableau de bord
-3. **Contrôlez** que la description du compte, le solde et la devise s’affichent correctement
-4. **Essayez de vous déconnecter puis reconnecter** pour vous assurer que les données se rafraîchissent correctement
+3. **Vérifiez** que la description du compte, le solde et la devise s'affichent correctement
+4. **Essayez de vous déconnecter puis de vous reconnecter** pour vérifier que les données s'actualisent correctement
 
-Votre tableau de bord devrait maintenant afficher des informations dynamiques sur le compte qui se mettent à jour en fonction de l’utilisateur connecté !
+Votre tableau de bord devrait maintenant afficher des informations de compte dynamiques, actualisées en fonction des données de l'utilisateur connecté !
 
-## Construire des listes de transactions intelligentes avec des templates
+## Créer des listes de transactions intelligentes à l'aide de modèles
 
-Au lieu de créer manuellement du HTML pour chaque transaction, nous allons utiliser des templates pour générer automatiquement un formatage cohérent. Comme les composants standardisés utilisés dans la fabrication spatiale, les templates garantissent que chaque ligne de transaction suit la même structure et apparence.
+Au lieu de créer manuellement du HTML pour chaque transaction, nous allons utiliser des modèles pour générer automatiquement une mise en forme cohérente. À l'instar des composants standardisés utilisés dans la fabrication de véhicules spatiaux, les modèles garantissent que chaque ligne de transaction respecte la même structure et la même apparence.
 
-Cette technique évolue efficacement de quelques transactions à des milliers, tout en maintenant des performances et une présentation cohérentes.
+Cette technique s'adapte efficacement à un petit nombre de transactions comme à des milliers, tout en maintenant des performances et une présentation cohérentes.
 
 ```mermaid
 graph LR
-    A[Modèle HTML] --> B[Clone JavaScript]
-    B --> C[Remplir avec des données]
-    C --> D[Ajouter au fragment]
-    D --> E[Insertion groupée dans le DOM]
+    A[HTML Template] --> B[JavaScript Clone]
+    B --> C[Populate with Data]
+    C --> D[Add to Fragment]
+    D --> E[Batch Insert to DOM]
     
-    subgraph "Avantages de performance"
-        F[Mise à jour unique du DOM]
-        G[Formatage cohérent]
-        H[Modèle réutilisable]
+    subgraph "Performance Benefits"
+        F[Single DOM Update]
+        G[Consistent Formatting]
+        H[Reusable Pattern]
     end
     
     E --> F
     E --> G
     E --> H
 ```
+
 ```mermaid
 flowchart LR
-    A[Données de transaction] --> B[Modèle HTML]
-    B --> C[Cloner le modèle]
-    C --> D[Remplir avec les données]
-    D --> E[Ajouter au DOM]
-    E --> F[Répéter pour chaque transaction]
+    A[Transaction Data] --> B[HTML Template]
+    B --> C[Clone Template]
+    C --> D[Populate with Data]
+    D --> E[Add to DOM]
+    E --> F[Repeat for Each Transaction]
 ```
-### Étape 1 : Créer le template de la transaction
 
-Commencez par ajouter un template réutilisable pour les lignes de transaction dans le `<body>` de votre HTML :
+### Étape 1 : Créer le modèle de transaction
+
+Tout d'abord, ajoutez à votre HTML `<body>` un modèle réutilisable pour les lignes de transaction :
 
 ```html
 <template id="transaction">
@@ -752,26 +763,26 @@ Commencez par ajouter un template réutilisable pour les lignes de transaction d
 </template>
 ```
 
-**Comprendre les templates HTML :**
-- **Définit** la structure d’une seule ligne de tableau
-- **Reste** invisible jusqu’à ce qu’elle soit clonée et remplie par JavaScript
-- **Inclut** trois cellules pour la date, la description et le montant
-- **Fournit** un modèle réutilisable pour un formatage cohérent
+**Comprendre les modèles HTML :**
+- **Définit** la structure d'une ligne de tableau
+- **Reste** invisible jusqu'à ce qu'il soit cloné et rempli avec JavaScript
+- **Comprend** trois cellules pour la date, la description et le montant
+- **Fournit** un modèle réutilisable pour une mise en forme cohérente
 
-### Étape 2 : Préparer votre tableau pour du contenu dynamique
+### Étape 2 : Préparer votre tableau pour le contenu dynamique
 
-Ensuite, ajoutez un `id` à la partie corps du tableau pour que JavaScript puisse facilement le cibler :
+Ensuite, ajoutez un `id` au corps de votre tableau afin que JavaScript puisse facilement le cibler :
 
 ```html
 <tbody id="transactions"></tbody>
 ```
 
-**Ce que cela accomplit :**
-- **Crée** une cible claire pour insérer les lignes de transaction
-- **Sépare** la structure du tableau du contenu dynamique
-- **Permet** de vider facilement et de remplir à nouveau les données des transactions
+**Voici ce que cela permet :**
+- **Crée** une cible claire pour insérer des lignes de transaction
+- **Sépare** la structure du tableau de son contenu dynamique
+- **Facilite** l'effacement et le remplissage des données de transaction
 
-### Étape 3 : Construire la fonction fabrique de ligne de transaction
+### Étape 3 : Créer la fonction génératrice de lignes de transaction
 
 Créez maintenant une fonction qui transforme les données de transaction en éléments HTML :
 
@@ -787,13 +798,13 @@ function createTransactionRow(transaction) {
 }
 ```
 
-**Décomposer cette fonction fabrique :**
-- **Récupère** l’élément template par son ID
-- **Clône** le contenu du template pour une manipulation sécurisée
-- **Sélectionne** la ligne de tableau à l’intérieur du contenu cloné
-- **Remplit** chaque cellule avec les données de la transaction
-- **Formate** le montant pour afficher les décimales correctes
-- **Retourne** la ligne complète prête à être insérée
+**Décomposition de cette fonction génératrice :**
+- **Récupère** l'élément du modèle à partir de son ID
+- **Clone** le contenu du modèle pour le manipuler en toute sécurité
+- **Sélectionne** la ligne du tableau dans le contenu cloné
+- **Remplit** chaque cellule avec les données de transaction
+- **Formate** le montant pour afficher le nombre approprié de décimales
+- **Renvoie** la ligne terminée, prête à être insérée
 
 ### Étape 4 : Générer efficacement plusieurs lignes de transaction
 
@@ -809,16 +820,17 @@ updateElement('transactions', transactionsRows);
 ```
 
 **Comprendre cette approche efficace :**
-- **Crée** un fragment de document pour grouper les opérations DOM
-- **Itère** sur toutes les transactions dans les données du compte
-- **Génère** une ligne pour chaque transaction via la fonction fabrique
-- **Collecte** toutes les lignes dans le fragment avant de les ajouter au DOM
+- **Crée** un fragment de document pour regrouper les opérations sur le DOM
+- **Parcourt** toutes les transactions des données du compte
+- **Génère** une ligne pour chaque transaction à l'aide de la fonction génératrice
+- **Rassemble** toutes les lignes dans le fragment avant de les ajouter au DOM
 - **Effectue** une seule mise à jour du DOM au lieu de plusieurs insertions individuelles
-> ⚡ **Optimisation des performances** : [`document.createDocumentFragment()`](https://developer.mozilla.org/docs/Web/API/Document/createDocumentFragment) fonctionne comme la chaîne d'assemblage chez Boeing - les composants sont préparés hors de la ligne principale, puis installés en tant qu'unité complète. Cette approche de regroupement minimise les reflows du DOM en effectuant une seule insertion au lieu de multiples opérations individuelles.
 
-### Étape 5 : Améliorez la fonction de mise à jour pour un contenu mixte
+> ⚡ **Optimisation des performances** : [`document.createDocumentFragment()`](https://developer.mozilla.org/docs/Web/API/Document/createDocumentFragment) fonctionne comme le processus d'assemblage chez Boeing : les composants sont préparés en dehors de la chaîne principale, puis installés en une seule unité. Cette approche par lots réduit au minimum les recalculs de mise en page du DOM en effectuant une seule insertion au lieu de plusieurs opérations individuelles.
 
-Votre fonction `updateElement()` ne gère actuellement que le contenu textuel. Mettez-la à jour pour qu'elle fonctionne avec du texte et des nœuds DOM :
+### Étape 5 : Améliorer la fonction de mise à jour pour le contenu mixte
+
+Votre fonction `updateElement()` ne gère actuellement que le contenu textuel. Mettez-la à jour pour qu'elle fonctionne à la fois avec du texte et des nœuds DOM :
 
 ```javascript
 function updateElement(id, textOrNode) {
@@ -828,126 +840,127 @@ function updateElement(id, textOrNode) {
 }
 ```
 
-**Améliorations clés dans cette mise à jour :**
-- **Efface** le contenu existant avant d'ajouter du nouveau contenu
-- **Accepte** soit des chaînes de texte soit des nœuds DOM en paramètres
+**Principales améliorations apportées par cette mise à jour :**
+- **Efface** le contenu existant avant d'ajouter le nouveau
+- **Accepte** des chaînes de texte ou des nœuds DOM comme paramètres
 - **Utilise** la méthode [`append()`](https://developer.mozilla.org/docs/Web/API/ParentNode/append) pour plus de flexibilité
-- **Maintient** la compatibilité ascendante avec l'utilisation textuelle existante
+- **Maintient** la rétrocompatibilité avec l'utilisation textuelle existante
 
 ### Faites un essai de votre tableau de bord
 
-C'est l'heure de la vérité ! Voyons votre tableau de bord dynamique en action :
+C'est le moment de vérité ! Voyons votre tableau de bord dynamique en action :
 
-1. Connectez-vous avec le compte `test` (il contient des données exemples prêtes à l'emploi)
-2. Naviguez vers votre tableau de bord
+1. Connectez-vous avec le compte `test` (des données d'exemple sont déjà prêtes)
+2. Accédez à votre tableau de bord
 3. Vérifiez que les lignes de transactions s'affichent avec une mise en forme appropriée
-4. Assurez-vous que les dates, descriptions et montants sont corrects
+4. Assurez-vous que les dates, les descriptions et les montants s'affichent correctement
 
-Si tout fonctionne, vous devriez voir une liste de transactions pleinement fonctionnelle sur votre tableau de bord ! 🎉
+Si tout fonctionne, vous devriez voir une liste de transactions entièrement fonctionnelle sur votre tableau de bord ! 🎉
 
 **Ce que vous avez accompli :**
-- Construit un tableau de bord qui s'adapte à n'importe quelle quantité de données
+- Créé un tableau de bord évolutif, quelle que soit la quantité de données
 - Créé des modèles réutilisables pour une mise en forme cohérente
 - Mis en œuvre des techniques efficaces de manipulation du DOM
-- Développé une fonctionnalité comparable à des applications bancaires en production
+- Développé des fonctionnalités comparables à celles des applications bancaires en production
 
-Vous avez réussi à transformer une page web statique en une application web dynamique.
+Vous avez réussi à transformer une page Web statique en une application Web dynamique.
 
-### 🎯 Point pédagogique : Génération de contenu dynamique
+### 🎯 Point de vérification pédagogique : génération de contenu dynamique
 
-**Compréhension de l'architecture** : Vous avez mis en place un pipeline sophistiqué de données vers interface utilisateur qui reflète les modèles utilisés dans des frameworks comme React, Vue et Angular.
+**Compréhension de l'architecture** : vous avez mis en œuvre un pipeline sophistiqué de données vers l'interface utilisateur qui reprend les modèles utilisés dans des frameworks comme React, Vue et Angular.
 
-**Concepts clés maîtrisés** :
-- **Rendu basé sur des templates** : création de composants UI réutilisables
+**Principaux concepts maîtrisés** :
+- **Rendu basé sur des modèles** : création de composants d'interface utilisateur réutilisables
 - **Fragments de document** : optimisation des performances du DOM
 - **Manipulation sécurisée du DOM** : prévention des vulnérabilités de sécurité
-- **Transformation des données** : conversion des données serveur en interfaces utilisateurs
+- **Transformation des données** : conversion des données du serveur en interfaces utilisateur
 
-**Lien avec l'industrie** : Ces techniques constituent la base des frameworks frontend modernes. Le DOM virtuel de React, le système de templates de Vue et l’architecture composants d’Angular s’appuient tous sur ces concepts fondamentaux.
+**Lien avec l'industrie** : ces techniques constituent le fondement des frameworks frontend modernes. Le DOM virtuel de React, le système de modèles de Vue et l'architecture à composants d'Angular reposent tous sur ces concepts fondamentaux.
 
-**Question de réflexion** : Comment étendriez-vous ce système pour gérer des mises à jour en temps réel (comme des nouvelles transactions apparaissant automatiquement) ? Pensez aux WebSockets ou aux Server-Sent Events.
+**Question de réflexion** : comment étendriez-vous ce système pour gérer des mises à jour en temps réel (par exemple, l'apparition automatique de nouvelles transactions) ? Pensez aux WebSockets ou aux Server-Sent Events.
 
 ---
 
-## 📈 Votre ligne du temps de maîtrise de la gestion des données
+## 📈 Votre parcours vers la maîtrise de la gestion des données
 
 ```mermaid
 timeline
-    title Parcours de développement axé sur les données
+    title Data-Driven Development Journey
     
-    section Construction des bases
+    section Foundation Building
         API Setup & Testing
-            : Comprendre la communication client-serveur
-            : Maîtriser le cycle requête/réponse HTTP
-            : Apprendre les techniques de débogage
+            : Understand client-server communication
+            : Master HTTP request/response cycle
+            : Learn debugging techniques
     
-    section Maîtrise de l'authentification
+    section Authentication Mastery
         Async Function Patterns
-            : Écrire du code async/await propre
-            : Gérer efficacement les promesses
-            : Implémenter des limites d'erreur
+            : Write clean async/await code
+            : Handle promises effectively
+            : Implement error boundaries
         User Session Management
-            : Créer des modèles d'état global
-            : Construire des gardes de navigation
-            : Concevoir des systèmes de retour utilisateur
+            : Create global state patterns
+            : Build navigation guards
+            : Design user feedback systems
     
-    section Développement d'interface dynamique
+    section Dynamic UI Development
         Safe DOM Manipulation
-            : Prévenir les vulnérabilités XSS
-            : Utiliser textContent plutôt que innerHTML
-            : Créer des interfaces accessibles
+            : Prevent XSS vulnerabilities
+            : Use textContent over innerHTML
+            : Create accessibility-friendly interfaces
         Template Systems
-            : Construire des composants UI réutilisables
-            : Optimiser les performances avec des fragments
-            : Évoluer pour gérer de grands ensembles de données
+            : Build reusable UI components
+            : Optimize performance with fragments
+            : Scale to handle large datasets
     
-    section Modèles professionnels
+    section Professional Patterns
         Production-Ready Code
-            : Mettre en œuvre une gestion complète des erreurs
-            : Suivre les meilleures pratiques de sécurité
-            : Créer des architectures maintenables
+            : Implement comprehensive error handling
+            : Follow security best practices
+            : Create maintainable architectures
         Modern Web Standards
-            : Maîtriser les modèles Fetch API
-            : Comprendre les configurations CORS
-            : Construire des UI réactives et accessibles
+            : Master Fetch API patterns
+            : Understand CORS configurations
+            : Build responsive, accessible UIs
 ```
-**🎓 Palier de fin d’apprentissage** : Vous avez construit avec succès une application web complète pilotée par les données utilisant des patterns JavaScript modernes. Ces compétences se traduisent directement dans le travail avec des frameworks comme React, Vue ou Angular.
 
-**🔄 Capacités de niveau supérieur :**
-- Prêt à explorer les frameworks frontend qui s’appuient sur ces concepts
-- Préparé à implémenter des fonctionnalités temps réel avec WebSockets
-- Équipé pour créer des Progressive Web Apps avec capacités hors-ligne
-- Bases posées pour apprendre des patterns avancés de gestion d’état
+**🎓 Étape marquant la fin de votre parcours** : vous avez réussi à créer une application Web complète axée sur les données à l'aide de modèles JavaScript modernes. Ces compétences s'appliquent directement à l'utilisation de frameworks comme React, Vue ou Angular.
+
+**🔄 Compétences pour passer au niveau supérieur** :
+- Prêt à explorer les frameworks frontend qui s'appuient sur ces concepts
+- Préparé à mettre en œuvre des fonctionnalités en temps réel avec les WebSockets
+- En mesure de créer des applications Web progressives avec des fonctionnalités hors ligne
+- Bases posées pour apprendre des modèles avancés de gestion d'état
 
 ## Défi GitHub Copilot Agent 🚀
 
-Utilisez le mode Agent pour réaliser le défi suivant :
+Utilisez le mode Agent pour relever le défi suivant :
 
-**Description :** Améliorez l’application bancaire en implémentant une fonctionnalité de recherche et de filtrage des transactions permettant aux utilisateurs de trouver des transactions spécifiques par plage de dates, montant ou description.
+**Description :** améliorez l'application bancaire en mettant en œuvre une fonctionnalité de recherche et de filtrage des transactions qui permet aux utilisateurs de trouver des transactions spécifiques par plage de dates, montant ou description.
 
-**Consigne :** Créez une fonctionnalité de recherche pour l’application bancaire comprenant : 1) Un formulaire de recherche avec champs pour plage de dates (de/à), montant minimum/maximum, et mots-clés de description de transaction, 2) Une fonction `filterTransactions()` qui filtre le tableau account.transactions selon les critères de recherche, 3) Mettez à jour la fonction `updateDashboard()` pour afficher les résultats filtrés, et 4) Ajoutez un bouton « Effacer les filtres » pour réinitialiser l’affichage. Utilisez les méthodes modernes JavaScript des tableaux comme `filter()` et gérez les cas limites liés aux critères de recherche vides.
+**Prompt :** créez une fonctionnalité de recherche pour l'application bancaire qui comprend : 1) un formulaire de recherche avec des champs de saisie pour la plage de dates (de/à), le montant minimum/maximum et les mots-clés de la description de la transaction, 2) une fonction `filterTransactions()` qui filtre le tableau account.transactions en fonction des critères de recherche, 3) une mise à jour de la fonction `updateDashboard()` pour afficher les résultats filtrés, et 4) l'ajout d'un bouton « Effacer les filtres » pour réinitialiser l'affichage. Utilisez des méthodes de tableau JavaScript modernes comme `filter()` et gérez les cas limites lorsque les critères de recherche sont vides.
 
-Découvrez-en plus sur le [mode agent](https://code.visualstudio.com/blogs/2025/02/24/introducing-copilot-agent-mode) ici.
+Pour en savoir plus sur le [mode Agent](https://code.visualstudio.com/blogs/2025/02/24/introducing-copilot-agent-mode), cliquez ici.
 
 ## 🚀 Défi
 
-Prêt à faire passer votre application bancaire au niveau supérieur ? Donnons-lui un aspect et une sensation que vous aurez vraiment envie d'utiliser. Voici quelques idées pour stimuler votre créativité :
+Prêt à faire passer votre application bancaire au niveau supérieur ? Donnons-lui l'apparence et le fonctionnement d'une application que vous auriez vraiment envie d'utiliser. Voici quelques idées pour stimuler votre créativité :
 
-**Rendez-le beau** : Ajoutez du style CSS pour transformer votre tableau de bord fonctionnel en quelque chose de visuellement attrayant. Pensez à des lignes épurées, un bon espacement, et peut-être même quelques animations subtiles.
+**Rendez-la magnifique** : ajoutez des styles CSS pour transformer votre tableau de bord fonctionnel en une interface visuellement attrayante. Pensez à des lignes épurées, à un espacement harmonieux et peut-être même à quelques animations subtiles.
 
-**Rendez-le responsive** : Essayez d’utiliser les [media queries](https://developer.mozilla.org/docs/Web/CSS/Media_Queries) pour créer un [design responsive](https://developer.mozilla.org/docs/Web/Progressive_web_apps/Responsive/responsive_design_building_blocks) qui fonctionne parfaitement sur téléphones, tablettes et ordinateurs. Vos utilisateurs vous remercieront !
+**Rendez-la adaptative** : essayez d'utiliser des [media queries](https://developer.mozilla.org/docs/Web/CSS/Media_Queries) pour créer une [conception adaptative](https://developer.mozilla.org/docs/Web/Progressive_web_apps/Responsive/responsive_design_building_blocks) qui fonctionne parfaitement sur les téléphones, les tablettes et les ordinateurs. Vos utilisateurs vous en remercieront !
 
-**Ajoutez un peu de fantaisie** : Envisagez de coder par couleur les transactions (vert pour les revenus, rouge pour les dépenses), d’ajouter des icônes, ou de créer des effets au survol qui rendent l’interface interactive.
+**Ajoutez une touche d'originalité** : pensez à différencier les transactions par couleur (vert pour les revenus, rouge pour les dépenses), à ajouter des icônes ou à créer des effets de survol qui donnent une impression d'interactivité à l'interface.
 
-Voici à quoi pourrait ressembler un tableau de bord élégant :
+Voici à quoi pourrait ressembler un tableau de bord soigné :
 
-![Capture d'écran d'un exemple de résultat du tableau de bord après stylisation](../../../../translated_images/fr/screen2.123c82a831a1d14a.webp)
+![Capture d'écran d'un exemple de résultat du tableau de bord après l'ajout de styles](../../../../translated_images/fr/screen2.123c82a831a1d14a.webp)
 
-Ne vous sentez pas obligé de correspondre exactement à ça – utilisez-le comme source d’inspiration et faites-le vôtre !
+Ne vous sentez pas obligé de reproduire exactement cet exemple : inspirez-vous-en et personnalisez-le !
 
-## Quiz post-lecture
+## Quiz de fin de cours
 
-[Quiz post-lecture](https://ff-quizzes.netlify.app/web/quiz/46)
+[Quiz de fin de cours](https://ff-quizzes.netlify.app/web/quiz/46)
 
 ## Devoir
 
@@ -956,6 +969,6 @@ Ne vous sentez pas obligé de correspondre exactement à ça – utilisez-le com
 ---
 
 <!-- CO-OP TRANSLATOR DISCLAIMER START -->
-**Avertissement** :  
-Ce document a été traduit à l’aide du service de traduction automatique [Co-op Translator](https://github.com/Azure/co-op-translator). Bien que nous nous efforçons d’assurer l’exactitude, veuillez noter que les traductions automatisées peuvent contenir des erreurs ou des inexactitudes. Le document original dans sa langue d’origine doit être considéré comme la source faisant foi. Pour les informations critiques, une traduction professionnelle réalisée par un humain est recommandée. Nous déclinons toute responsabilité en cas de malentendus ou de mauvaises interprétations résultant de l’utilisation de cette traduction.
+**Avertissement** :
+Ce document a été traduit à l'aide du service de traduction automatique [Co-op Translator](https://github.com/Azure/co-op-translator). Bien que nous nous efforçions d'assurer l'exactitude, veuillez noter que les traductions automatisées peuvent contenir des erreurs ou des inexactitudes. Le document original dans sa langue native doit être considéré comme la source faisant autorité. Pour les informations critiques, il est recommandé de recourir à une traduction professionnelle réalisée par un humain. Nous ne saurions être tenus responsables des malentendus ou erreurs d'interprétation découlant de l'utilisation de cette traduction.
 <!-- CO-OP TRANSLATOR DISCLAIMER END -->

@@ -1,143 +1,145 @@
-# Notions de base en JavaScript : Types de données
+# Les bases de JavaScript : types de données
 
-![Notions de base en JavaScript - Types de données](../../../../translated_images/fr/webdev101-js-datatypes.4cc470179730702c.webp)
-> Sketchnote par [Tomomi Imura](https://twitter.com/girlie_mac)
+![Les bases de JavaScript - Types de données](../../../../translated_images/fr/webdev101-js-datatypes.4cc470179730702c.webp)
+> Dessin explicatif par [Tomomi Imura](https://twitter.com/girlie_mac)
 
 ```mermaid
 journey
-    title Votre aventure des types de données JavaScript
-    section Fondation
-      Variables & Constantes: 5: You
-      Syntaxe de déclaration: 4: You
-      Concepts d'assignation: 5: You
-    section Types principaux
-      Nombres & Mathématiques: 4: You
-      Chaînes & Texte: 5: You
-      Booléens & Logique: 4: You
-    section Appliquer les connaissances
-      Conversion de types: 4: You
-      Exemples du monde réel: 5: You
-      Meilleures pratiques: 5: You
+    title Your JavaScript Data Types Adventure
+    section Foundation
+      Variables & Constants: 5: You
+      Declaration Syntax: 4: You
+      Assignment Concepts: 5: You
+    section Core Types
+      Numbers & Math: 4: You
+      Strings & Text: 5: You
+      Booleans & Logic: 4: You
+    section Apply Knowledge
+      Type Conversion: 4: You
+      Real-world Examples: 5: You
+      Best Practices: 5: You
 ```
-Les types de données sont l’un des concepts fondamentaux en JavaScript que vous rencontrerez dans chaque programme que vous écrivez. Pensez aux types de données comme au système de classement utilisé par les bibliothécaires anciens d’Alexandrie – ils avaient des places spécifiques pour les rouleaux contenant de la poésie, des mathématiques et des archives historiques. JavaScript organise les informations de manière similaire avec différentes catégories pour différents types de données.
 
-Dans cette leçon, nous explorerons les types de données de base qui font fonctionner JavaScript. Vous apprendrez à manipuler des nombres, du texte, des valeurs vrai/faux, et comprendrez pourquoi choisir le bon type est essentiel pour vos programmes. Ces concepts peuvent sembler abstraits au début, mais avec la pratique, ils deviendront une seconde nature.
+Les types de données sont l’un des concepts fondamentaux de JavaScript que vous rencontrerez dans chaque programme que vous écrirez. Pensez aux types de données comme au système de classement utilisé par les anciens bibliothécaires d’Alexandrie : ils avaient des emplacements spécifiques pour les rouleaux contenant de la poésie, des mathématiques et des archives historiques. JavaScript organise les informations de façon similaire, en différentes catégories selon le type de données.
 
-Comprendre les types de données rendra tout le reste en JavaScript beaucoup plus clair. Tout comme les architectes doivent comprendre les différents matériaux de construction avant de bâtir une cathédrale, ces fondamentaux soutiendront tout ce que vous construirez par la suite.
+Dans cette leçon, nous allons explorer les principaux types de données qui font fonctionner JavaScript. Vous apprendrez à manipuler les nombres, le texte, les valeurs true/et false, et à comprendre pourquoi choisir le bon type est essentiel pour vos programmes. Ces concepts peuvent sembler abstraits au début, mais avec de la pratique, ils deviendront une seconde nature.
 
-## Quiz avant la leçon
-[Quiz avant la leçon](https://ff-quizzes.netlify.app/web/)
+Comprendre les types de données rendra tout le reste de JavaScript beaucoup plus clair. Tout comme les architectes doivent comprendre les différents matériaux de construction avant d’édifier une cathédrale, ces notions fondamentales serviront de base à tout ce que vous construirez par la suite.
 
-Cette leçon couvre les bases de JavaScript, le langage qui offre l’interactivité sur le web.
+## Quiz préparatoire
+[Quiz préparatoire](https://ff-quizzes.netlify.app/web/quiz/7)
 
-> Vous pouvez suivre cette leçon sur [Microsoft Learn](https://docs.microsoft.com/learn/modules/web-development-101-variables/?WT.mc_id=academic-77807-sagibbon) !
+Cette leçon présente les bases de JavaScript, le langage qui apporte de l’interactivité au Web.
 
-[![Variables](https://img.youtube.com/vi/JNIXfGiDWM8/0.jpg)](https://youtube.com/watch?v=JNIXfGiDWM8 "Variables en JavaScript")
+> Vous pouvez suivre cette leçon sur [Microsoft Learn](https://learn.microsoft.com/training/modules/web-development-101-variables/?WT.mc_id=academic-77807-sagibbon)!
 
-[![Types de données en JavaScript](https://img.youtube.com/vi/AWfA95eLdq8/0.jpg)](https://youtube.com/watch?v=AWfA95eLdq8 "Types de données en JavaScript")
+[![Variables](https://img.youtube.com/vi/JNIXfGiDWM8/0.jpg)](https://youtube.com/watch?v=JNIXfGiDWM8 "Variables in JavaScript")
 
-> 🎥 Cliquez sur les images ci-dessus pour des vidéos sur les variables et les types de données
+[![Types de données en JavaScript](https://img.youtube.com/vi/AWfA95eLdq8/0.jpg)](https://youtube.com/watch?v=AWfA95eLdq8 "Data Types in JavaScript")
 
-Commençons par les variables et les types de données qui les remplissent !
+> 🎥 Cliquez sur les images ci-dessus pour visionner des vidéos sur les variables et les types de données
+
+Commençons par les variables et les types de données qu’elles contiennent!
 
 ```mermaid
 mindmap
-  root((Données JavaScript))
+  root((JavaScript Data))
     Variables
       let myVar
       const PI = 3.14
       var oldStyle
-    Types Primitifs
+    Primitive Types
       number
         42
         3.14
         -5
       string
-        "Bonjour"
-        'Monde'
-        `Modèle`
+        "Hello"
+        'World'
+        `Template`
       boolean
         true
         false
       undefined
       null
-    Opérations
-      Arithmétique
+    Operations
+      Arithmetic
         + - * / %
-      Méthodes de Chaîne
-        concaténation
-        littéraux de modèle
-      Conversion de Type
-        implicite
-        explicite
+      String Methods
+        concatenation
+        template literals
+      Type Conversion
+        implicit
+        explicit
 ```
+
 ## Variables
 
-Les variables sont des blocs de construction fondamentaux en programmation. Comme les pots étiquetés que les alchimistes médiévaux utilisaient pour stocker différentes substances, les variables vous permettent de stocker des informations et de leur donner un nom descriptif pour pouvoir y faire référence plus tard. Besoin de retenir l’âge de quelqu’un ? Stockez-le dans une variable appelée `age`. Vous voulez suivre le nom d’un utilisateur ? Gardez-le dans une variable appelée `userName`.
+Les variables sont des éléments fondamentaux de la programmation. À l’image des pots étiquetés que les alchimistes du Moyen Âge utilisaient pour conserver différentes substances, les variables vous permettent de stocker des informations et de leur donner un nom descriptif afin de pouvoir les retrouver plus tard. Vous devez retenir l’âge de quelqu’un ? Stockez-le dans une variable appelée `age`. Vous voulez suivre le nom d’un utilisateur ? Stockez-le dans une variable appelée `userName`.
 
-Nous nous concentrerons sur l’approche moderne pour créer des variables en JavaScript. Les techniques que vous apprendrez ici représentent des années d’évolution du langage et les meilleures pratiques développées par la communauté des programmeurs.
+Nous allons nous concentrer sur l’approche moderne de la création de variables en JavaScript. Les techniques que vous allez apprendre ici sont le fruit de nombreuses années d’évolution du langage et des bonnes pratiques élaborées par la communauté des programmeurs.
 
-Créer et **déclarer** une variable suit la syntaxe suivante **[mot-clé] [nom]**. Elle se compose de deux parties :
+Créer et **déclarer** une variable suit la syntaxe suivante **[keyword] [name]**. Elle se compose de deux éléments :
 
-- **Mot-clé**. Utilisez `let` pour les variables qui peuvent changer, ou `const` pour les valeurs qui restent les mêmes.
-- **Le nom de la variable**, c’est un nom descriptif que vous choisissez vous-même.
+- **Mot-clé**. Utilisez `let` pour les variables susceptibles de changer, ou `const` pour les valeurs qui restent inchangées.
+- **Le nom de la variable**, il s’agit d’un nom descriptif que vous choisissez vous-même.
 
-✅ Le mot-clé `let` a été introduit dans ES6 et donne à votre variable ce qu’on appelle une _portée de bloc_ (block scope). Il est recommandé d’utiliser `let` ou `const` plutôt que l’ancien mot-clé `var`. Nous aborderons plus en détail les portées de bloc dans les futures parties.
+✅ Le mot-clé `let` a été introduit dans ES6 et confère à votre variable une portée dite _de bloc_. Il est recommandé d’utiliser `let` ou `const` plutôt que l’ancien mot-clé `var` . Nous aborderons plus en détail les portées de bloc dans les prochaines parties.
 
-### Tâche – travailler avec les variables
+### Exercice - Manipuler des variables
 
-1. **Déclarez une variable**. Commençons par créer notre première variable :
+1. **Déclarer une variable**. Commençons par créer notre première variable :
 
     ```javascript
     let myVariable;
     ```
 
-   **Ce que cela accomplit :**
+   **Voici ce que cela permet:**
    - Cela indique à JavaScript de créer un emplacement de stockage appelé `myVariable`
-   - JavaScript alloue de l’espace en mémoire pour cette variable
-   - La variable n’a actuellement aucune valeur (non définie)
+   - JavaScript alloue de l’espace mémoire pour cette variable
+   - La variable ne contient actuellement aucune valeur (undefined)
 
-2. **Donnez-lui une valeur**. Maintenant, mettons quelque chose dans notre variable :
+2. **Donnez-lui une valeur**. Ajoutons maintenant quelque chose dans notre variable :
 
     ```javascript
     myVariable = 123;
     ```
 
-   **Comment fonctionne l’assignation :**
-   - L’opérateur `=` assigne la valeur 123 à notre variable
-   - La variable contient maintenant cette valeur au lieu d’être indéfinie
-   - Vous pouvez référencer cette valeur dans tout votre code en utilisant `myVariable`
+   **Fonctionnement de l’affectation:**
+   - L’opérateur `=` affecte la valeur 123 à notre variable
+   - La variable contient maintenant cette valeur au lieu d’être undefined
+   - Vous pouvez utiliser cette valeur dans tout votre code avec `myVariable`
 
-   > Remarque : l’utilisation de `=` dans cette leçon signifie que nous utilisons un « opérateur d’assignation », utilisé pour donner une valeur à une variable. Cela ne signifie pas d’égalité.
+   > Remarque : l’utilisation de `=` dans cette leçon signifie que nous utilisons un « opérateur d’affectation », qui sert à attribuer une valeur à une variable. Il ne signifie pas qu’il y a égalité.
 
-3. **Faites-le de manière intelligente**. En fait, combinons ces deux étapes :
+3. **Faites-le intelligemment**. En fait, combinons ces deux étapes :
 
     ```javascript
     let myVariable = 123;
     ```
 
-    **Cette approche est plus efficace :**
-    - Vous déclarez la variable et lui assignez une valeur dans une seule instruction
-    - C’est la pratique standard parmi les développeurs
-    - Cela réduit la longueur du code tout en maintenant la clarté
+    **Cette approche est plus efficace:**
+    - Vous déclarez la variable et lui attribuez une valeur dans une seule instruction
+    - C’est la pratique habituelle chez les développeurs
+    - Cela réduit la longueur du code tout en préservant sa clarté
 
-4. **Changez d’avis**. Que faire si l’on veut stocker un nombre différent ?
+4. **Changez d’avis**. Et si nous voulions stocker un autre nombre ?
 
    ```javascript
    myVariable = 321;
    ```
 
-   **Comprendre la réassignation :**
+   **Comprendre la réaffectation:**
    - La variable contient maintenant 321 au lieu de 123
-   - La valeur précédente est remplacée – les variables ne stockent qu’une valeur à la fois
-   - Cette mutabilité est la caractéristique clé des variables déclarées avec `let`
+   - L’ancienne valeur est remplacée : les variables ne stockent qu’une seule valeur à la fois
+   - Cette mutabilité est la caractéristique essentielle des variables déclarées avec `let`
 
-   ✅ Essayez ! Vous pouvez écrire du JavaScript directement dans votre navigateur. Ouvrez une fenêtre de navigateur et accédez aux outils développeur. Dans la console, vous trouverez une invite ; tapez `let myVariable = 123`, appuyez sur entrée, puis tapez `myVariable`. Que se passe-t-il ? Notez que vous en apprendrez davantage sur ces concepts dans les leçons suivantes.
+   ✅ Essayez! Vous pouvez écrire du JavaScript directement dans votre navigateur. Ouvrez une fenêtre de navigateur et accédez aux outils de développement. Dans la console, vous trouverez une invite ; saisissez `let myVariable = 123`, appuyez sur Entrée, puis saisissez `myVariable`. Que se passe-t-il ? Remarque : vous en apprendrez davantage sur ces concepts dans les prochaines leçons.
 
-### 🧠 **Vérification de maîtrise : se familiariser avec les variables**
+### 🧠 **Vérification des acquis sur les variables : prenez vos marques**
 
-**Voyons comment vous vous sentez avec les variables :**
-- Pouvez-vous expliquer la différence entre déclarer et assigner une variable ?
+**Voyons où vous en êtes avec les variables:**
+- Pouvez-vous expliquer la différence entre déclarer et affecter une variable ?
 - Que se passe-t-il si vous essayez d’utiliser une variable avant de la déclarer ?
 - Quand choisiriez-vous `let` plutôt que `const` pour une variable ?
 
@@ -146,115 +148,116 @@ stateDiagram-v2
     [*] --> Declared: let myVar
     Declared --> Assigned: myVar = 123
     Assigned --> Reassigned: myVar = 456
-    Assigned --> [*]: Variable prête !
-    Reassigned --> [*]: Valeur mise à jour
+    Assigned --> [*]: Variable ready!
+    Reassigned --> [*]: Updated value
     
     note right of Declared
-        La variable existe mais
-        n'a pas de valeur (indéfinie)
+        Variable exists but
+        has no value (undefined)
     end note
     
     note right of Assigned
-        La variable contient
-        la valeur 123
+        Variable contains
+        the value 123
     end note
 ```
-> **Conseil rapide** : Pensez aux variables comme à des boîtes de stockage étiquetées. Vous créez la boîte (`let`), y mettez quelque chose (`=`), et pouvez ensuite remplacer son contenu si nécessaire !
+
+> **Conseil rapide**: Imaginez les variables comme des boîtes de rangement étiquetées. Vous créez la boîte (`let`), vous y mettez quelque chose (`=`)et vous pouvez ensuite en remplacer le contenu si nécessaire!
 
 ## Constantes
 
-Parfois, vous devez stocker des informations qui ne doivent jamais changer pendant l’exécution du programme. Pensez aux constantes comme aux principes mathématiques que Euclide a établis dans la Grèce antique – une fois prouvés et documentés, ils sont restés fixes pour toutes références futures.
+Parfois, vous devez stocker des informations qui ne doivent jamais changer pendant l’exécution d’un programme. Imaginez les constantes comme les principes mathématiques établis par Euclide dans la Grèce antique : une fois démontrés et consignés, ils sont restés fixes pour toutes les références ultérieures.
 
-Les constantes fonctionnent de manière similaire aux variables, mais avec une restriction importante : une fois leur valeur assignée, elle ne peut pas être modifiée. Cette immutabilité aide à prévenir les modifications accidentelles de valeurs critiques dans votre programme.
+Les constantes fonctionnent comme les variables, mais avec une restriction importante : une fois leur valeur attribuée, elle ne peut plus être modifiée. Cette immutabilité permet d’éviter les modifications accidentelles des valeurs critiques de votre programme.
 
-La déclaration et l’initialisation d’une constante suivent les mêmes concepts qu’une variable, à l’exception du mot-clé `const`. Les constantes sont généralement déclarées en lettres majuscules.
+La déclaration et l’initialisation d’une constante suivent les mêmes principes que pour une variable, à l’exception du mot-clé `const` . Les constantes sont généralement déclarées avec des lettres majuscules.
 
 ```javascript
 const MY_VARIABLE = 123;
 ```
 
-**Voici ce que fait ce code :**
-- **Crée** une constante nommée `MY_VARIABLE` avec la valeur 123
-- **Utilise** une convention de nommage en majuscules pour les constantes
-- **Empêche** toute modification future de cette valeur
+**Voici ce que fait ce code:**
+- **Crée** une constante nommée `MY_VARIABLE` ayant la valeur 123
+- **Utilise** la convention de nommage en majuscules pour les constantes
+- **Empêche** toute modification ultérieure de cette valeur
 
-Les constantes ont deux règles principales :
+Les constantes sont soumises à deux règles principales :
 
-- **Vous devez leur donner une valeur tout de suite** – pas de constantes vides autorisées !
-- **Vous ne pouvez jamais changer cette valeur** – JavaScript générera une erreur si vous essayez. Voyons ce que cela signifie :
+- **Vous devez leur attribuer une valeur immédiatement** : les constantes vides ne sont pas autorisées!
+- **Vous ne pouvez jamais modifier cette valeur** : JavaScript générera une erreur si vous essayez. Voyons ce que cela signifie :
 
-   **Valeur simple** – Ce qui suit N’EST PAS autorisé :
+   **Valeur simple** - Ce qui suit N’EST PAS autorisé :
    
       ```javascript
       const PI = 3;
-      PI = 4; // non autorisé
+      PI = 4; // not allowed
       ```
 
-   **À retenir :**
-   - **Les tentatives** de réassignation d’une constante provoquent une erreur
-   - **Protège** les valeurs importantes des modifications accidentelles
-   - **Garantit** que la valeur reste constante dans tout votre programme
+   **À retenir:**
+   - **Toute tentative** de réaffecter une constante provoquera une erreur
+   - **Protège** les valeurs importantes contre les modifications accidentelles
+   - **Garantit** que la valeur reste cohérente dans l’ensemble de votre programme
  
-   **La référence à l’objet est protégée** – Ce qui suit N’EST PAS autorisé :
+   **La référence à l’objet est protégée** - Ce qui suit N’EST PAS autorisé :
    
       ```javascript
       const obj = { a: 3 };
-      obj = { b: 5 } // non autorisé
+      obj = { b: 5 } // not allowed
       ```
 
-   **Comprendre ces concepts :**
-   - **Empêche** de remplacer l’objet entier par un nouveau
-   - **Protège** la référence à l’objet original
-   - **Maintient** l’identité de l’objet en mémoire
+   **Comprendre ces concepts:**
+   - **Empêche** de remplacer l’objet entier par un nouvel objet
+   - **Protège** la référence à l’objet d’origine
+   - **Préserve** l’identité de l’objet en mémoire
 
-    **La valeur de l’objet n’est pas protégée** – Ce qui suit EST autorisé :
+    **Object value is not protected** - The following IS allowed:
     
       ```javascript
       const obj = { a: 3 };
-      obj.a = 5;  // autorisé
+      obj.a = 5;  // allowed
       ```
 
-      **Décomposer ce qui se passe ici :**
-      - **Modifie** la valeur de la propriété dans l’objet
-      - **Garde** la même référence d’objet
-      - **Montre** que le contenu de l’objet peut changer alors que la référence reste constante
+      **Breaking down what happens here:**
+      - **Modifies** the property value inside the object
+      - **Keeps** the same object reference
+      - **Demonstrates** that object contents can change while the reference stays constant
 
-   > Notez qu’un `const` signifie que la référence est protégée de la réassignation. La valeur n’est pas _immuable_ cependant et peut changer, surtout s’il s’agit d’une structure complexe comme un objet.
+   > Remarque : un `const` signifie que la référence est protégée contre toute réaffectation. La valeur n’est toutefois pas _immuable_ et peut changer, surtout s’il s’agit d’une structure complexe comme un objet.
 
 ## Types de données
 
-JavaScript organise les informations en différentes catégories appelées types de données. Ce concept reflète la façon dont les savants anciens classaient la connaissance – Aristote distinguait entre différents types de raisonnements, sachant que les principes logiques ne pouvaient pas s’appliquer uniformément à la poésie, aux mathématiques et à la philosophie naturelle.
+JavaScript organise les informations en différentes catégories appelées types de données. Ce concept rappelle la façon dont les anciens érudits classaient les connaissances : Aristote distinguait différents types de raisonnement, sachant que les principes logiques ne pouvaient pas s’appliquer de la même façon à la poésie, aux mathématiques et à la philosophie naturelle.
 
-Les types de données sont importants car différentes opérations fonctionnent avec différents types d’informations. Tout comme vous ne pouvez pas faire des opérations arithmétiques sur le nom d’une personne ou alphabétiser une équation mathématique, JavaScript exige le type de donnée approprié pour chaque opération. Comprendre cela évite les erreurs et rend votre code plus fiable.
+Les types de données sont importants, car différentes opérations s’appliquent à différents types d’informations. Tout comme on ne peut pas faire de calcul arithmétique avec le nom d’une personne ni classer une équation mathématique par ordre alphabétique, JavaScript exige le type de données approprié pour chaque opération. Comprendre cela permet d’éviter les erreurs et de rendre votre code plus fiable.
 
-Les variables peuvent contenir de nombreux types différents de valeurs, comme des nombres et du texte. Ces différents types de valeurs sont connus sous le nom de **type de données**. Les types de données sont une partie importante du développement logiciel car ils aident les développeurs à prendre des décisions sur la façon dont le code doit être écrit et comment le logiciel doit fonctionner. De plus, certains types de données ont des caractéristiques uniques qui aident à transformer ou extraire des informations additionnelles d’une valeur.
+Les variables peuvent stocker de nombreux types de valeurs, comme des nombres et du texte. Ces différents types de valeurs sont appelés **type de données**. Les types de données sont importants dans le développement logiciel, car ils aident les développeurs à déterminer comment écrire le code et comment le logiciel doit s’exécuter. De plus, certains types de données possèdent des caractéristiques uniques qui permettent de transformer une valeur ou d’en extraire des informations supplémentaires.
 
-✅ Les types de données sont également appelés les primitives de données JavaScript, car ce sont les types de données les plus élémentaires fournis par le langage. Il existe 7 types de primitives : string, number, bigint, boolean, undefined, null et symbol. Prenez un moment pour visualiser ce que chacun de ces primitives pourrait représenter. Qu’est-ce qu’un `zebra` ? Et `0` ? `true` ?
+✅ Les types de données sont également appelés types primitifs de données de JavaScript, car ce sont les types de données de plus bas niveau fournis par le langage. Il existe 7 types de données primitifs : string, number, bigint, boolean, undefined, null et symbol. Prenez un instant pour imaginer ce que chacun de ces types primitifs pourrait représenter. Qu’est-ce qu’un `zebra`? Et qu’en est-il de `0`? `true`?
 
 ### Nombres
 
-Les nombres sont le type de données le plus simple en JavaScript. Que vous travailliez avec des nombres entiers comme 42, des décimales comme 3.14 ou des nombres négatifs comme -5, JavaScript les gère de manière uniforme.
+Les nombres sont le type de données le plus simple en JavaScript. Que vous travailliez avec des nombres entiers comme 42, des nombres décimaux comme 3.14 ou des nombres négatifs comme -5, JavaScript les traite de manière uniforme.
 
-Vous vous souvenez de notre variable d’avant ? Ce 123 que nous avons stocké était en réalité un type de données nombre :
+Vous vous souvenez de notre variable précédente ? Le 123 que nous avons stocké était en fait une valeur de type number :
 
 ```javascript
 let myVariable = 123;
 ```
 
-**Caractéristiques clés :**
+**Caractéristiques principales:**
 - JavaScript reconnaît automatiquement les valeurs numériques
 - Vous pouvez effectuer des opérations mathématiques avec ces variables
-- Aucune déclaration de type explicite n’est nécessaire
+- Aucune déclaration explicite du type n’est nécessaire
 
-Les variables peuvent contenir tous les types de nombres, y compris les décimales ou les nombres négatifs. Les nombres peuvent aussi être utilisés avec les opérateurs arithmétiques, abordés dans la [section suivante](../../../../2-js-basics/1-data-types).
+Les variables peuvent stocker tous les types de nombres, y compris les nombres décimaux ou négatifs. Les nombres peuvent également être utilisés avec des opérateurs arithmétiques, présentés dans la [section suivante](#arithmetic-operators).
 
 ```mermaid
 flowchart LR
-    A["🔢 Nombres"] --> B["➕ Addition"]
-    A --> C["➖ Soustraction"]
+    A["🔢 Numbers"] --> B["➕ Addition"]
+    A --> C["➖ Subtraction"]
     A --> D["✖️ Multiplication"]
     A --> E["➗ Division"]
-    A --> F["📊 Reste %"]
+    A --> F["📊 Remainder %"]
     
     B --> B1["1 + 2 = 3"]
     C --> C1["5 - 3 = 2"]
@@ -269,48 +272,50 @@ flowchart LR
     style E fill:#e0f2f1
     style F fill:#fce4ec
 ```
+
 ### Opérateurs arithmétiques
 
-Les opérateurs arithmétiques vous permettent d’effectuer des calculs mathématiques en JavaScript. Ces opérateurs suivent les mêmes principes que ceux utilisés par les mathématiciens depuis des siècles – les mêmes symboles qui apparaissaient dans les travaux des savants comme Al-Khwarizmi, qui a développé la notation algébrique.
+Les opérateurs arithmétiques vous permettent d’effectuer des calculs mathématiques en JavaScript. Ils suivent les mêmes principes que ceux utilisés par les mathématiciens depuis des siècles : les mêmes symboles figuraient dans les travaux d’érudits comme Al-Khwarizmi, qui a élaboré une notation algébrique.
 
-Les opérateurs fonctionnent comme vous l’attendez de la mathématique traditionnelle : plus pour l’addition, moins pour la soustraction, et ainsi de suite.
+Les opérateurs fonctionnent comme on pourrait s’y attendre en mathématiques traditionnelles : le signe plus pour l’addition, le signe moins pour la soustraction, et ainsi de suite.
 
-Il existe plusieurs types d’opérateurs à utiliser pour effectuer des fonctions arithmétiques, et certains sont listés ici :
+Il existe plusieurs types d’opérateurs permettant d’effectuer des opérations arithmétiques. En voici quelques-uns :
 
-| Symbole | Description                                                             | Exemple                          |
-| ------- | ----------------------------------------------------------------------- | -------------------------------- |
-| `+`     | **Addition** : Calcule la somme de deux nombres                         | `1 + 2 //réponse attendue : 3`   |
-| `-`     | **Soustraction** : Calcule la différence entre deux nombres             | `1 - 2 //réponse attendue : -1`  |
-| `*`     | **Multiplication** : Calcule le produit de deux nombres                 | `1 * 2 //réponse attendue : 2`   |
-| `/`     | **Division** : Calcule le quotient de deux nombres                      | `1 / 2 //réponse attendue : 0.5` |
-| `%`     | **Reste** : Calcule le reste de la division entre deux nombres          | `1 % 2 //réponse attendue : 1`   |
+| Symbole | Description                                                              | Exemple                          |
+| ------ | ------------------------------------------------------------------------ | -------------------------------- |
+| `+`    | **Addition**: Calcule la somme de deux nombres                          | `1 + 2 //expected answer is 3`   |
+| `-`    | **Soustraction**: Calcule la différence entre deux nombres                | `1 - 2 //expected answer is -1`  |
+| `*`    | **Multiplication**: Calcule le produit de deux nombres                | `1 * 2 //expected answer is 2`   |
+| `/`    | **Division**: Calcule le quotient de deux nombres                     | `1 / 2 //expected answer is 0.5` |
+| `%`    | **Reste**: Calcule le reste de la division de deux nombres | `1 % 2 //expected answer is 1`   |
 
-✅ Essayez ! Faites une opération arithmétique dans la console de votre navigateur. Les résultats vous surprennent-ils ?
+✅ Essayez! Essayez une opération arithmétique dans la console de votre navigateur. Les résultats vous surprennent-ils ?
 
-### 🧮 **Vérification des compétences mathématiques : calculer avec confiance**
+### 🧮 **Vérification des acquis en mathématiques : calculer en toute confiance**
 
-**Testez votre compréhension de l’arithmétique :**
-- Quelle est la différence entre `/` (division) et `%` (reste) ?
-- Pouvez-vous prédire ce que vaut `10 % 3` ? (Indice : ce n’est pas 3,33...)
-- Pourquoi l’opérateur reste pourrait-il être utile en programmation ?
+**Évaluez votre compréhension de l’arithmétique:**
+- Quelle est la différence entre `/` (la division) et `%` (le reste)?
+- Pouvez-vous prédire le résultat de `10 % 3` ? (Indice : ce n’est pas 3,33...)
+- Pourquoi l’opérateur de reste pourrait-il être utile en programmation ?
 
 ```mermaid
-pie title "Utilisation des opérations sur les nombres en JavaScript"
+pie title "JavaScript Number Operations Usage"
     "Addition (+)" : 35
-    "Soustraction (-)" : 20
+    "Subtraction (-)" : 20
     "Multiplication (*)" : 20
     "Division (/)" : 15
-    "Reste (%)" : 10
+    "Remainder (%)" : 10
 ```
-> **Un aperçu du monde réel** : L’opérateur reste (%) est extrêmement utile pour vérifier si des nombres sont pairs/impairs, créer des motifs, ou parcourir des tableaux en boucle !
+
+> **Application pratique**: L’opérateur de reste (%) est très utile pour vérifier si les nombres sont pairs/ou impairs, créer des motifs ou parcourir des tableaux de manière cyclique!
 
 ### Chaînes de caractères
 
-En JavaScript, les données textuelles sont représentées sous forme de chaînes de caractères. Le terme « chaîne » vient du concept de caractères enchaînés les uns aux autres en séquence, un peu comme les scribes des monastères médiévaux qui reliaient les lettres pour former des mots et des phrases dans leurs manuscrits.
+En JavaScript, les données textuelles sont représentées par des chaînes de caractères. Le terme « chaîne » vient de l’idée de caractères enfilés les uns à la suite des autres, un peu comme les scribes des monastères médiévaux reliaient les lettres pour former des mots et des phrases dans leurs manuscrits.
 
-Les chaînes sont fondamentales pour le développement web. Chaque morceau de texte affiché sur un site web – noms d’utilisateur, étiquettes de boutons, messages d’erreur, contenu – est traité comme des données de chaîne. Comprendre les chaînes est essentiel pour créer des interfaces utilisateur fonctionnelles.
+Les chaînes de caractères sont fondamentales pour le développement Web. Tous les textes affichés sur un site Web — noms d’utilisateur, libellés de boutons, messages d’erreur, contenu — sont traités comme des données de type chaîne. Comprendre les chaînes de caractères est essentiel pour créer des interfaces utilisateur fonctionnelles.
 
-Les chaînes sont des ensembles de caractères placés entre des guillemets simples ou doubles.
+Les chaînes de caractères sont des suites de caractères placées entre des guillemets simples ou doubles.
 
 ```javascript
 'This is a string'
@@ -318,143 +323,146 @@ Les chaînes sont des ensembles de caractères placés entre des guillemets simp
 let myString = 'This is a string value stored in a variable';
 ```
 
-**Comprendre ces concepts :**
-- **Utilise** des guillemets simples `'` ou doubles `"` pour définir les chaînes
-- **Stocke** des données textuelles pouvant inclure lettres, chiffres et symboles
-- **Assigne** des valeurs de chaîne aux variables pour une utilisation ultérieure
-- **Requiert** des guillemets pour distinguer le texte des noms de variables
+**Comprendre ces concepts:**
+- **Utilise** des guillemets simples `'` ou des guillemets doubles `"` pour délimiter les chaînes de caractères
+- **Stocke** des données textuelles pouvant contenir des lettres, des nombres et des symboles
+- **Attribue** des valeurs de type chaîne à des variables pour les utiliser ultérieurement
+- **Nécessite** des guillemets pour distinguer le texte des noms de variables
 
-N’oubliez pas d’utiliser des guillemets lors de l’écriture d’une chaîne, sinon JavaScript supposera qu’il s’agit d’un nom de variable.
+N’oubliez pas d’utiliser des guillemets lorsque vous écrivez une chaîne de caractères, sinon JavaScript considérera qu’il s’agit d’un nom de variable.
 
 ```mermaid
 flowchart TD
-    A["📝 Chaînes de caractères"] --> B["Guillemets simples"]
-    A --> C["Guillemets doubles"]
-    A --> D["Littéraux gabarits"]
+    A["📝 Strings"] --> B["Single Quotes"]
+    A --> C["Double Quotes"]
+    A --> D["Template Literals"]
     
-    B --> B1["'Bonjour le monde'"]
-    C --> C1["\"Bonjour le monde\""]
-    D --> D1["`Bonjour \${name}`"]
+    B --> B1["'Hello World'"]
+    C --> C1["\"Hello World\""]
+    D --> D1["`Hello \${name}`"]
     
-    E["Opérations sur chaînes"] --> F["Concaténation"]
-    E --> G["Insertion dans un gabarit"]
-    E --> H["Longueur & Méthodes"]
+    E["String Operations"] --> F["Concatenation"]
+    E --> G["Template Insertion"]
+    E --> H["Length & Methods"]
     
-    F --> F1["'Bonjour' + ' ' + 'le monde'"]
-    G --> G1["`Bonjour \${firstName} \${lastName}`"]
-    H --> H1["maChaîne.length"]
+    F --> F1["'Hello' + ' ' + 'World'"]
+    G --> G1["`Hello \${firstName} \${lastName}`"]
+    H --> H1["myString.length"]
     
     style A fill:#e3f2fd
     style E fill:#fff3e0
     style D fill:#e8f5e8
     style G fill:#e8f5e8
 ```
-### Formatage des chaînes
 
-La manipulation des chaînes vous permet de combiner des éléments de texte, incorporer des variables et créer un contenu dynamique qui réagit à l’état du programme. Cette technique vous permet de construire du texte de manière programmatique.
+### Formatage des chaînes de caractères
 
-Souvent, vous avez besoin de joindre plusieurs chaînes – ce processus est appelé concaténation.
-Pour **concaténer** deux chaînes ou plus, ou les joindre ensemble, utilisez l'opérateur `+`.
+La manipulation des chaînes de caractères permet de combiner des éléments textuels, d’intégrer des variables et de créer du contenu dynamique qui s’adapte à l’état du programme. Cette technique permet de construire du texte par programmation.
 
-```javascript
-let myString1 = "Hello";
-let myString2 = "World";
+Il est souvent nécessaire de joindre plusieurs chaînes de caractères : ce processus s’appelle la concaténation.
 
-myString1 + myString2 + "!"; //Bonjour le monde !
-myString1 + " " + myString2 + "!"; //Bonjour le monde !
-myString1 + ", " + myString2 + "!"; //Bonjour, le monde !
-```
-
-**Étape par étape, voici ce qui se passe :**
-- **Combine** plusieurs chaînes en utilisant l'opérateur `+`
-- **Joint** les chaînes directement sans espaces dans le premier exemple
-- **Ajoute** des caractères d’espace `" "` entre les chaînes pour améliorer la lisibilité
-- **Insère** une ponctuation comme des virgules pour créer un formatage correct
-
-✅ Pourquoi `1 + 1 = 2` en JavaScript, mais `'1' + '1' = 11` ? Réfléchissez-y. Qu'en est-il de `'1' + 1` ?
-
-**Les littéraux de gabarits** sont une autre façon de formater les chaînes, sauf qu’au lieu des guillemets, on utilise l’accent grave. Tout ce qui n'est pas du texte brut doit être placé à l'intérieur des espaces réservés `${ }`. Cela inclut toutes les variables qui peuvent être des chaînes.
+Pour **concaténer** deux chaînes de caractères ou plus, c’est-à-dire les joindre, utilisez l’opérateur `+` .
 
 ```javascript
 let myString1 = "Hello";
 let myString2 = "World";
 
-`${myString1} ${myString2}!` //Bonjour le monde !
-`${myString1}, ${myString2}!` //Bonjour, le monde !
+myString1 + myString2 + "!"; //HelloWorld!
+myString1 + " " + myString2 + "!"; //Hello World!
+myString1 + ", " + myString2 + "!"; //Hello, World!
 ```
 
-**Comprenons chaque partie :**
-- **Utilise** les accents graves `` ` `` au lieu des guillemets ordinaires pour créer des littéraux de gabarits
-- **Intègre** directement les variables à l’aide de la syntaxe de l’espace réservé `${}`
-- **Préserve** les espaces et le formatage exactement comme écrits
-- **Fournit** un moyen plus propre de créer des chaînes complexes avec des variables
+**Voici, étape par étape, ce qui se passe:**
+- **Combine** plusieurs chaînes de caractères à l’aide de l’opérateur `+` « + »
+- **Joint** directement les chaînes de caractères, sans espaces dans le premier exemple
+- **Ajoute** des espaces `" "` entre les chaînes de caractères pour améliorer la lisibilité
+- **Insère** des signes de ponctuation, comme des virgules, pour obtenir une mise en forme correcte
 
-Vous pouvez atteindre vos objectifs de formatage avec l’une ou l’autre méthode, mais les littéraux de gabarits respecteront tous les espaces et sauts de ligne.
+✅ Pourquoi `1 + 1 = 2` en JavaScript, alors que `'1' + '1' = 11?` ? Réfléchissez-y. Et qu’en est-il de `'1' + 1`?
 
-✅ Quand utiliseriez-vous un littéral de gabarit plutôt qu’une chaîne simple ?
+**Littéraux de gabarit** constituent une autre façon de formater des chaînes : au lieu de guillemets, on utilise l’accent grave. Tout ce qui n’est pas du texte brut doit être placé dans des espaces réservés `${ }`. Cela inclut toutes les variables qui peuvent être des chaînes.
 
-### 🔤 **Vérification de Maîtrise des Chaînes : Confiance en Manipulation de Texte**
+```javascript
+let myString1 = "Hello";
+let myString2 = "World";
 
-**Évaluez vos compétences avec les chaînes :**
-- Pouvez-vous expliquer pourquoi `'1' + '1'` est égal à `'11'` au lieu de `2` ?
-- Quelle méthode de chaîne trouvez-vous plus lisible : la concaténation ou les littéraux de gabarits ?
+`${myString1} ${myString2}!` //Hello World!
+`${myString1}, ${myString2}!` //Hello, World!
+```
+
+**Comprenons chaque élément:**
+- **Utilisent** des accents graves `` ` `` au lieu de guillemets classiques pour créer des littéraux de gabarit
+- **Intègrent** directement des variables à l’aide de la `${}` syntaxe des espaces réservés
+- **Conservent** les espaces et la mise en forme exactement comme ils sont saisis
+- **Offrent** une façon plus claire de créer des chaînes complexes contenant des variables
+
+Vous pouvez atteindre vos objectifs de mise en forme avec l’une ou l’autre méthode, mais les littéraux de gabarit respectent les espaces et les retours à la ligne.
+
+✅ Quand utiliser un littéral de gabarit plutôt qu’une chaîne classique ?
+
+### 🔤 **Vérification de la maîtrise des chaînes : confiance en la manipulation de texte**
+
+**Évaluez vos compétences en matière de chaînes:**
+- Pouvez-vous expliquer pourquoi `'1' + '1'` est égal à `'11'` plutôt qu’à `2`?
+- Quelle méthode de chaîne trouvez-vous la plus lisible : la concaténation ou les littéraux de gabarit ?
 - Que se passe-t-il si vous oubliez les guillemets autour d’une chaîne ?
 
 ```mermaid
 stateDiagram-v2
-    [*] --> PlainText: "Bonjour"
-    [*] --> Variable: nom = "Alice"
-    PlainText --> Concatenated: + " " + nom
+    [*] --> PlainText: "Hello"
+    [*] --> Variable: name = "Alice"
+    PlainText --> Concatenated: + " " + name
     Variable --> Concatenated
-    PlainText --> Template: `Bonjour ${nom}`
+    PlainText --> Template: `Hello ${name}`
     Variable --> Template
-    Concatenated --> Result: "Bonjour Alice"
+    Concatenated --> Result: "Hello Alice"
     Template --> Result
     
     note right of Concatenated
-        Méthode traditionnelle
-        Plus verbeuse
+        Traditional method
+        More verbose
     end note
     
     note right of Template
-        Syntaxe ES6 moderne
-        Plus propre & lisible
+        Modern ES6 syntax
+        Cleaner & more readable
     end note
 ```
-> **Astuce pro** : Les littéraux de gabarits sont généralement préférés pour construire des chaînes complexes car ils sont plus lisibles et gèrent magnifiquement les chaînes multilignes !
+
+> **Conseil de pro**: Les littéraux de gabarit sont généralement préférables pour construire des chaînes complexes, car ils sont plus lisibles et gèrent très bien les chaînes sur plusieurs lignes!
 
 ### Booléens
 
-Les booléens représentent la forme la plus simple de données : ils ne peuvent contenir que l’une des deux valeurs – `true` ou `false`. Ce système logique binaire remonte aux travaux de George Boole, un mathématicien du 19e siècle qui a développé l’algèbre booléenne.
+Les booléens représentent la forme de données la plus simple : ils ne peuvent prendre que l’une de deux valeurs : `true` ou `false`. Ce système de logique binaire remonte aux travaux de George Boole, mathématicien du XIXe siècle qui a développé l’algèbre booléenne.
 
-Malgré leur simplicité, les booléens sont essentiels à la logique des programmes. Ils permettent à votre code de prendre des décisions en fonction de conditions – qu’un utilisateur soit connecté, qu’un bouton ait été cliqué ou que certains critères soient remplis.
+Malgré leur simplicité, les booléens sont essentiels à la logique des programmes. Ils permettent à votre code de prendre des décisions en fonction de conditions : par exemple, si un utilisateur est connecté, si un bouton a été cliqué ou si certains critères sont remplis.
 
-Les booléens ne peuvent avoir que deux valeurs : `true` ou `false`. Ils peuvent aider à décider quelles lignes de code doivent s’exécuter lorsque certaines conditions sont remplies. Dans de nombreux cas, les [opérateurs](../../../../2-js-basics/1-data-types) aident à définir la valeur d’un booléen et vous remarquerez souvent que des variables sont initialisées ou leurs valeurs mises à jour avec un opérateur.
+Les booléens ne peuvent prendre que deux valeurs : `true` ou `false`. Les booléens peuvent aider à décider quelles lignes de code doivent s’exécuter lorsque certaines conditions sont remplies. Dans bien des cas, les [opérateurs](#arithmetic-operators) aident à définir la valeur d’un booléen ; vous remarquerez souvent que des variables sont initialisées ou que leurs valeurs sont mises à jour à l’aide d’un opérateur.
 
 ```javascript
 let myTrueBool = true;
 let myFalseBool = false;
 ```
 
-**Dans l’exemple ci-dessus, nous avons :**
-- **Créé** une variable qui stocke la valeur booléenne `true`
-- **Démontré** comment stocker la valeur booléenne `false`
-- **Utilisé** les mots-clés exacts `true` et `false` (pas besoin de guillemets)
-- **Préparé** ces variables pour les utiliser dans des instructions conditionnelles
+**Dans l’exemple ci-dessus, nous avons:**
+- **créé** une variable qui stocke la valeur booléenne `true`
+- **montré** comment stocker la valeur booléenne `false`
+- **utilisé** les mots-clés exacts `true` et `false` (sans guillemets)
+- **préparé** ces variables pour les utiliser dans des instructions conditionnelles
 
-✅ Une variable peut être considérée comme « truthy » si elle s’évalue à un booléen `true`. Il est intéressant de noter qu’en JavaScript, [toutes les valeurs sont truthy à moins qu’elles ne soient définies comme falsy](https://developer.mozilla.org/docs/Glossary/Truthy).
+✅ Une variable peut être considérée comme « truthy » si elle est évaluée comme un booléen `true`. Fait intéressant, en JavaScript, [toutes les valeurs sont truthy, sauf celles définies comme falsy](https://developer.mozilla.org/docs/Glossary/Truthy).
 
 ```mermaid
 flowchart LR
-    A["🔘 Valeurs booléennes"] --> B["true"]
+    A["🔘 Boolean Values"] --> B["true"]
     A --> C["false"]
     
-    D["Valeurs truthy"] --> D1["'hello'"]
+    D["Truthy Values"] --> D1["'hello'"]
     D --> D2["42"]
     D --> D3["[]"]
     D --> D4["{}"]
     
-    E["Valeurs falsy"] --> E1["false"]
+    E["Falsy Values"] --> E1["false"]
     E --> E2["0"]
     E --> E3["''"]
     E --> E4["null"]
@@ -466,49 +474,51 @@ flowchart LR
     style D fill:#e3f2fd
     style E fill:#fff3e0
 ```
-### 🎯 **Vérification de Logique Booléenne : Compétences en Prise de Décision**
 
-**Testez votre compréhension des booléens :**
-- Pourquoi pensez-vous que JavaScript a des valeurs « truthy » et « falsy » au-delà de juste `true` et `false` ?
-- Pouvez-vous prédire laquelle de ces valeurs est falsy : `0`, `"0"`, `[]`, `"false"` ?
-- En quoi les booléens peuvent-ils être utiles pour contrôler le flux d’un programme ?
+### 🎯 **Vérification de la logique booléenne : compétences en prise de décision**
+
+**Testez votre compréhension des booléens:**
+- Pourquoi pensez-vous que JavaScript possède des valeurs « truthy » et « falsy » en plus de `true` et `false`?
+- Pouvez-vous deviner laquelle de ces valeurs est falsy : `0`, `"0"`, `[]`, `"false"`?
+- Comment les booléens peuvent-ils aider à contrôler le déroulement d’un programme ?
 
 ```mermaid
-pie title "Cas d'utilisation courants des booléens"
-    "Logique conditionnelle" : 40
-    "État de l'utilisateur" : 25
-    "Commutateurs de fonctionnalités" : 20
+pie title "Common Boolean Use Cases"
+    "Conditional Logic" : 40
+    "User State" : 25
+    "Feature Toggles" : 20
     "Validation" : 15
 ```
-> **Rappel** : En JavaScript, seules 6 valeurs sont falsy : `false`, `0`, `""`, `null`, `undefined` et `NaN`. Tout le reste est truthy !
+
+> **À retenir**: En JavaScript, seules 6 valeurs sont falsy : `false`, `0`, `""`, `null`, `undefined`, et `NaN`. Toutes les autres sont truthy!
 
 ---
 
-## 📊 **Votre Résumé de la Boîte à Outils des Types de Données**
+## 📊 **Récapitulatif de votre boîte à outils sur les types de données**
 
 ```mermaid
 graph TD
-    A["🎯 Types de données JavaScript"] --> B["📦 Variables"]
-    A --> C["🔢 Nombres"]
-    A --> D["📝 Chaînes de caractères"]
-    A --> E["🔘 Booléens"]
+    A["🎯 JavaScript Data Types"] --> B["📦 Variables"]
+    A --> C["🔢 Numbers"]
+    A --> D["📝 Strings"]
+    A --> E["🔘 Booleans"]
     
     B --> B1["let mutable"]
-    B --> B2["const immuable"]
+    B --> B2["const immutable"]
     
     C --> C1["42, 3.14, -5"]
     C --> C2["+ - * / %"]
     
-    D --> D1["'guillemets' ou \\\"guillemets\\\""]
-    D --> D2["`littéraux de gabarit`"]
+    D --> D1["'quotes' or \\\"quotes\\\""]
+    D --> D2["`template literals`"]
     
-    E --> E1["vrai ou faux"]
-    E --> E2["vrai (truthy) vs faux (falsy)"]
+    E --> E1["true or false"]
+    E --> E2["truthy vs falsy"]
     
-    F["⚡ Concepts clés"] --> F1["Le type compte pour les opérations"]
-    F --> F2["JavaScript est typé dynamiquement"]
-    F --> F3["Les variables peuvent changer de type"]
-    F --> F4["La casse est sensible dans les noms"]
+    F["⚡ Key Concepts"] --> F1["Type matters for operations"]
+    F --> F2["JavaScript is dynamically typed"]
+    F --> F3["Variables can change types"]
+    F --> F4["Naming is case-sensitive"]
     
     style A fill:#e3f2fd
     style B fill:#e8f5e8
@@ -517,93 +527,95 @@ graph TD
     style E fill:#e0f2f1
     style F fill:#fce4ec
 ```
-## Défi Agent GitHub Copilot 🚀
+
+## Défi GitHub Copilot Agent 🚀
 
 Utilisez le mode Agent pour relever le défi suivant :
 
-**Description :** Créez un gestionnaire d’informations personnelles qui démontre tous les types de données JavaScript appris dans cette leçon tout en gérant des scénarios de données du monde réel.
+**Description:** Créez un gestionnaire d’informations personnelles qui illustre tous les types de données JavaScript étudiés dans cette leçon, tout en traitant des données de situations réelles.
 
-**Consigne :** Construisez un programme JavaScript qui crée un objet profil utilisateur contenant : le nom d’une personne (chaîne), l’âge (nombre), le statut d’étudiant (booléen), les couleurs préférées sous forme de tableau, et un objet adresse avec des propriétés rue, ville et code postal. Incluez des fonctions pour afficher les informations du profil et mettre à jour les champs individuels. Assurez-vous de démontrer la concaténation de chaînes, les littéraux de gabarits, les opérations arithmétiques sur l’âge, et la logique booléenne pour le statut étudiant.
+**Consigne:** Créez un programme JavaScript qui génère un objet de profil utilisateur contenant : le nom d’une personne (chaîne), son âge (nombre), son statut d’étudiant (booléen), ses couleurs préférées sous forme de tableau et un objet d’adresse comprenant les propriétés rue, ville et code postal. Ajoutez des fonctions pour afficher les informations du profil et mettre à jour des champs individuels. Veillez à illustrer la concaténation de chaînes, les littéraux de gabarit, les opérations arithmétiques avec l’âge et la logique booléenne pour le statut d’étudiant.
 
-En savoir plus sur le [mode agent](https://code.visualstudio.com/blogs/2025/02/24/introducing-copilot-agent-mode) ici.
+Pour en savoir plus sur le [mode Agent](https://code.visualstudio.com/blogs/2025/02/24/introducing-copilot-agent-mode) , cliquez ici.
 
 ## 🚀 Défi
 
-JavaScript a certains comportements qui peuvent surprendre les développeurs. Voici un exemple classique à explorer : essayez de taper ceci dans la console de votre navigateur : `let age = 1; let Age = 2; age == Age` et observez le résultat. Il retourne `false` – pouvez-vous déterminer pourquoi ?
+Certains comportements de JavaScript peuvent prendre les développeurs au dépourvu. Voici un exemple classique à explorer : essayez de saisir ceci dans la console de votre navigateur : `let age = 1; let Age = 2; age == Age` et observez le résultat. L’expression renvoie `false` — pouvez-vous déterminer pourquoi ?
 
-Cela représente l’un des nombreux comportements JavaScript qu’il vaut la peine de comprendre. Une familiarité avec ces particularités vous aidera à écrire un code plus fiable et à déboguer plus efficacement.
+Ce n’est qu’un des nombreux comportements de JavaScript qu’il vaut la peine de comprendre. La familiarité avec ces particularités vous aidera à écrire du code plus fiable et à déboguer plus efficacement.
 
-## Quiz post-cours
-[Quiz post-cours](https://ff-quizzes.netlify.app)
+## Quiz de fin de cours
+[Quiz de fin de cours](https://ff-quizzes.netlify.app/web/quiz/8)
 
-## Revue & Auto-apprentissage
+## Révision et autoformation
 
-Jetez un œil à [cette liste d’exercices JavaScript](https://css-tricks.com/snippets/javascript/) et essayez-en un. Qu’avez-vous appris ?
+Consultez [cette liste d’exercices JavaScript](https://css-tricks.com/snippets/javascript/) et essayez-en un. Qu’avez-vous appris ?
 
 ## Devoir
 
-[Pratique des types de données](assignment.md)
+[Exercices sur les types de données](assignment.md)
 
-## 🚀 Votre Chronologie de Maîtrise des Types de Données JavaScript
+## 🚀 Votre parcours vers la maîtrise des types de données JavaScript
 
 ### ⚡ **Ce que vous pouvez faire dans les 5 prochaines minutes**
-- [ ] Ouvrir la console de votre navigateur et créer 3 variables avec des types de données différents
-- [ ] Essayer le défi : `let age = 1; let Age = 2; age == Age` et comprendre pourquoi c’est faux
-- [ ] Pratiquer la concaténation de chaînes avec votre nom et votre nombre préféré
-- [ ] Tester ce qui se passe lorsque vous ajoutez un nombre à une chaîne
+- [ ] Ouvrez la console de votre navigateur et créez 3 variables de types de données différents
+- [ ] Essayez le défi : `let age = 1; let Age = 2; age == Age` et trouvez pourquoi le résultat est false
+- [ ] Exercez-vous à concaténer une chaîne avec votre nom et votre nombre préféré
+- [ ] Testez ce qui se passe lorsque vous ajoutez un nombre à une chaîne
 
-### 🎯 **Ce que vous pouvez accomplir cette heure**
-- [ ] Compléter le quiz post-cours et revoir les concepts confus
-- [ ] Créer une mini-calculatrice qui additionne, soustrait, multiplie et divise deux nombres
-- [ ] Construire un formateur de noms simple utilisant des littéraux de gabarits
-- [ ] Explorer les différences entre les opérateurs de comparaison `==` et `===`
-- [ ] Pratiquer la conversion entre différents types de données
+### 🎯 **Ce que vous pouvez accomplir en une heure**
+- [ ] Faites le quiz de fin de cours et revoyez les notions qui vous semblent confuses
+- [ ] Créez une mini-calculatrice qui additionne, soustrait, multiplie et divise deux nombres
+- [ ] Créez un formateur de noms simple à l’aide de littéraux de gabarit
+- [ ] Explorez les différences entre `==` et `===` les opérateurs de comparaison
+- [ ] Entraînez-vous à convertir différents types de données
 
-### 📅 **Votre fondation JavaScript sur une semaine**
-- [ ] Compléter le devoir avec confiance et créativité
-- [ ] Créer un objet profil personnel utilisant tous les types de données appris
-- [ ] Pratiquer avec les [exercices JavaScript de CSS-Tricks](https://css-tricks.com/snippets/javascript/)
-- [ ] Construire un validateur de formulaire simple utilisant la logique booléenne
-- [ ] Expérimenter avec les types de données tableau et objet (aperçu des leçons à venir)
-- [ ] Rejoindre une communauté JavaScript et poser des questions sur les types de données
+### 📅 **Vos bases JavaScript en une semaine**
+- [ ] Réalisez le devoir avec confiance et créativité
+- [ ] Créez un objet de profil personnel en utilisant tous les types de données étudiés
+- [ ] Entraînez-vous avec les [exercices JavaScript de CSS-Tricks](https://css-tricks.com/snippets/javascript/)
+- [ ] Créez un validateur de formulaire simple à l’aide de la logique booléenne
+- [ ] Expérimentez avec les types de données tableau et objet (aperçu des prochaines leçons)
+- [ ] Rejoignez une communauté JavaScript et posez des questions sur les types de données
 
-### 🌟 **Votre transformation sur un mois**
-- [ ] Intégrer les connaissances sur les types de données dans de plus grands projets de programmation
-- [ ] Comprendre quand et pourquoi utiliser chaque type de données dans des applications réelles
-- [ ] Aider d’autres débutants à comprendre les fondamentaux de JavaScript
-- [ ] Construire une petite application qui gère différents types de données utilisateur
-- [ ] Explorer des concepts avancés de types de données comme la coercition de type et l’égalité stricte
-- [ ] Contribuer à des projets JavaScript open source avec des améliorations de documentation
+### 🌟 **Votre transformation en un mois**
+- [ ] Intégrez vos connaissances des types de données à des projets de programmation plus vastes
+- [ ] Comprenez quand et pourquoi utiliser chaque type de données dans des applications concrètes
+- [ ] Aidez d’autres débutants à comprendre les fondamentaux de JavaScript
+- [ ] Créez une petite application qui gère différents types de données utilisateur
+- [ ] Explorez des concepts avancés sur les types de données, comme la coercition de type et l’égalité stricte
+- [ ] Contribuez à des projets JavaScript open source en améliorant leur documentation
 
-### 🧠 **Contrôle final de maîtrise des types de données**
+### 🧠 **Bilan final sur la maîtrise des types de données**
 
-**Célébrez votre fondation JavaScript :**
-- Quel type de donnée vous a le plus surpris par son comportement ?
-- À quel point vous sentez-vous à l’aise pour expliquer les variables vs constantes à un ami ?
+**Célébrez les bases que vous avez acquises en JavaScript:**
+- Quel type de données vous a le plus surpris par son comportement ?
+- À quel point vous sentez-vous à l’aise pour expliquer à un ami la différence entre variables et constantes ?
 - Quelle est la chose la plus intéressante que vous ayez découverte sur le système de types de JavaScript ?
-- Quelle application réelle pouvez-vous imaginer construire avec ces fondamentaux ?
+- Quelle application concrète imaginez-vous pouvoir créer avec ces bases ?
 
 ```mermaid
 journey
-    title Votre parcours de confiance en JavaScript
-    section Aujourd'hui
-      Confus : 3 : Vous
-      Curieux : 4 : Vous
-      Excité : 5 : Vous
-    section Cette semaine
-      Entraînement : 4 : Vous
-      Compréhension : 5 : Vous
-      Construction : 5 : Vous
-    section Le mois prochain
-      Résolution de problèmes : 5 : Vous
-      Enseignement aux autres : 5 : Vous
-      Projets réels : 5 : Vous
+    title Your JavaScript Confidence Journey
+    section Today
+      Confused: 3: You
+      Curious: 4: You
+      Excited: 5: You
+    section This Week
+      Practicing: 4: You
+      Understanding: 5: You
+      Building: 5: You
+    section Next Month
+      Problem Solving: 5: You
+      Teaching Others: 5: You
+      Real Projects: 5: You
 ```
-> 💡 **Vous avez construit la fondation !** Comprendre les types de données, c’est comme apprendre l’alphabet avant d’écrire des histoires. Chaque programme JavaScript que vous écrirez utilisera ces concepts fondamentaux. Vous avez maintenant les bases pour créer des sites web interactifs, des applications dynamiques et résoudre des problèmes du monde réel avec du code. Bienvenue dans le merveilleux monde de JavaScript ! 🎉
+
+> 💡 **Vous avez posé les fondations!** Comprendre les types de données, c’est comme apprendre l’alphabet avant d’écrire des histoires. Tous les programmes JavaScript que vous écrirez utiliseront ces concepts fondamentaux. Vous disposez maintenant des éléments de base pour créer des sites Web interactifs, des applications dynamiques et résoudre des problèmes concrets avec du code. Bienvenue dans le merveilleux monde de JavaScript! 🎉
 
 ---
 
 <!-- CO-OP TRANSLATOR DISCLAIMER START -->
-**Avertissement** :  
-Ce document a été traduit à l’aide du service de traduction automatique [Co-op Translator](https://github.com/Azure/co-op-translator). Bien que nous nous efforçons d’assurer l’exactitude, veuillez noter que les traductions automatisées peuvent contenir des erreurs ou des inexactitudes. Le document original dans sa langue d’origine doit être considéré comme la source faisant foi. Pour les informations critiques, il est recommandé de recourir à une traduction professionnelle réalisée par un humain. Nous ne pouvons être tenus responsables des malentendus ou des interprétations erronées résultant de l’utilisation de cette traduction.
+**Avertissement** :
+Ce document a été traduit à l'aide du service de traduction automatique [Co-op Translator](https://github.com/Azure/co-op-translator). Bien que nous nous efforçions d'assurer l'exactitude, veuillez noter que les traductions automatisées peuvent contenir des erreurs ou des inexactitudes. Le document original dans sa langue native doit être considéré comme la source faisant autorité. Pour les informations critiques, il est recommandé de recourir à une traduction professionnelle réalisée par un humain. Nous ne saurions être tenus responsables des malentendus ou erreurs d'interprétation découlant de l'utilisation de cette traduction.
 <!-- CO-OP TRANSLATOR DISCLAIMER END -->

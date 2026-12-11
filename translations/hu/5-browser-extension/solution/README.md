@@ -1,32 +1,34 @@
-# Carbon Trigger böngészőbővítmény: Kész kód
+# Carbon Trigger böngészőbővítmény: kész kód
 
-A tmrow CO2 Signal API-ját használva az áramfogyasztás nyomon követésére, készíts egy böngészőbővítményt, amely emlékeztetőt ad a böngésződben arról, hogy mennyire terhelt az áramfogyasztás a régiódban. Az ad hoc használat segít abban, hogy az információk alapján döntéseket hozz a tevékenységeidről.
+Ez a bővítmény az ingyenes [Carbon Intensity API](https://carbon-intensity.github.io/api-definitions/) segítségével jeleníti meg a villamos energia előre jelzett szén-dioxid-intenzitását Nagy-Britannia egy irányítószám-területén. A kilowattóránkénti CO₂-grammban megadott érték azt becsüli meg, hogy egy egységnyi villamos energia előállítása mekkora kibocsátással jár. Nem a háztartásod villamosenergia-fogyasztását méri.
 
-![bővítmény képernyőkép](../../../../translated_images/hu/extension-screenshot.0e7f5bfa110e92e3.webp)
+![a kész bővítmény, amely londoni szén-dioxid-adatokat jelenít meg (SW1A)](../../../../translated_images/hu/2.1dae52ff08042246.webp)
 
 ## Első lépések
 
-Szükséged lesz a [npm](https://npmjs.com) telepítésére. Töltsd le a kód egy példányát egy mappába a számítógépeden.
+Telepítsd a [Node.js-t és az npm-et](https://nodejs.org/en/download), majd nyiss meg egy terminált ebben a mappában.
 
 Telepítsd az összes szükséges csomagot:
 
 ```
-npm install
+npm ci
 ```
 
-Építsd meg a bővítményt a webpack segítségével:
+A bővítmény összeállítása webpackkel
 
 ```
 npm run build
 ```
 
-Edge böngészőn való telepítéshez használd a böngésző jobb felső sarkában található 'három pont' menüt, hogy megtaláld a Bővítmények panelt. Ott válaszd a 'Kicsomagolt betöltése' opciót egy új bővítmény betöltéséhez. A megjelenő ablakban nyisd meg a 'dist' mappát, és a bővítmény betöltődik. A használathoz szükséged lesz egy API kulcsra a CO2 Signal API-hoz ([itt szerezhetsz egyet e-mailben](https://www.co2signal.com/) - add meg az e-mail címedet az oldalon található mezőben), valamint a régiódhoz tartozó [kódra](http://api.electricitymap.org/v3/zones), amely megfelel az [Electricity Map](https://www.electricitymap.org/map) térképének (például Bostonban én az 'US-NEISO' kódot használom).
+Az Edge-ben nyisd meg a Bővítmények panelt, és kapcsold be a **Fejlesztői módot,**, majd válaszd a **Kicsomagolt bővítmény betöltése**, lehetőséget, és válaszd ki a `dist` mappát. Nyisd meg az előugró ablakot, és adj meg egy irányítószám-területet, például `SW1A`, `RG41` vagy `TF8`. Az API használatához nincs szükség kulcsra vagy regisztrációra. Csak Nagy-Britanniát fedi le, ezért ha máshol élsz, próbáld ki az alábbi példák egyikét.
 
 ![telepítés](../../../../translated_images/hu/install-on-edge.78634f02842c4828.webp)
 
-Miután az API kulcsot és a régiót megadtad a bővítmény felületén, a böngészőbővítmény sávjában lévő színes pontnak meg kell változnia, hogy tükrözze a régiód energiafogyasztását, és iránymutatást adjon arról, hogy milyen energiaigényes tevékenységek lennének megfelelőek számodra. Ennek a 'pont' rendszernek az ötletét a [Energy Lollipop bővítmény](https://energylollipop.com/) adta, amely a kaliforniai kibocsátásokat követi.
+Az előugró ablakban megjelenik a régió, az előre jelzett szén-dioxid-intenzitás, valamint a földgázból és szénből előállított villamos energia százalékos aránya. Az ikon színes pontja a szén-dioxid-intenzitást jelzi. A pont ötletét a [Energy Lollipop bővítmény](https://energylollipop.com/) ihlette, amely a kaliforniai kibocsátásokat mutatja be.
 
 ---
 
-**Felelősség kizárása**:  
-Ez a dokumentum az AI fordítási szolgáltatás, a [Co-op Translator](https://github.com/Azure/co-op-translator) segítségével került lefordításra. Bár törekszünk a pontosságra, kérjük, vegye figyelembe, hogy az automatikus fordítások hibákat vagy pontatlanságokat tartalmazhatnak. Az eredeti dokumentum az eredeti nyelvén tekintendő hiteles forrásnak. Kritikus információk esetén javasolt professzionális emberi fordítást igénybe venni. Nem vállalunk felelősséget az ebből a fordításból eredő félreértésekért vagy téves értelmezésekért.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Jogi nyilatkozat**:
+Ez a dokumentum az AI fordítási szolgáltatás, a [Co-op Translator](https://github.com/Azure/co-op-translator) segítségével készült. Bár az pontosságra törekszünk, kérjük, vegye figyelembe, hogy az automatikus fordítások hibákat vagy pontatlanságokat tartalmazhatnak. Az eredeti dokumentum az anyanyelvén tekintendő hiteles forrásnak. Fontos információk esetén professzionális emberi fordítást javasolunk. Nem vállalunk felelősséget semmilyen félreértésért vagy téves értelmezésért, amely ebből a fordításból ered.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

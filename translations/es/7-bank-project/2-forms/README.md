@@ -1,102 +1,104 @@
-# Construye una App Bancaria Parte 2: Construye un Formulario de Inicio de Sesión y Registro
+# Crear una aplicación bancaria, parte 2: crear un formulario de inicio de sesión y registro
 
 ```mermaid
 journey
-    title Tu viaje en el desarrollo de formularios
-    section Fundamento HTML
-      Entender elementos de formulario: 3: Student
-      Aprender tipos de entrada: 4: Student
-      Dominar accesibilidad: 4: Student
-    section Integración de JavaScript
-      Manejar envío de formulario: 4: Student
-      Implementar comunicación AJAX: 5: Student
-      Procesar respuestas del servidor: 5: Student
-    section Sistemas de Validación
-      Crear validación multinivel: 5: Student
-      Mejorar experiencia de usuario: 5: Student
-      Asegurar integridad de datos: 5: Student
+    title Your Form Development Journey
+    section HTML Foundation
+      Understand form elements: 3: Student
+      Learn input types: 4: Student
+      Master accessibility: 4: Student
+    section JavaScript Integration
+      Handle form submission: 4: Student
+      Implement AJAX communication: 5: Student
+      Process server responses: 5: Student
+    section Validation Systems
+      Create multi-layer validation: 5: Student
+      Enhance user experience: 5: Student
+      Ensure data integrity: 5: Student
 ```
-## Cuestionario Pre-Clase
 
-[Cuestionario pre-clase](https://ff-quizzes.netlify.app/web/quiz/43)
+## Cuestionario previo a la lección
 
-¿Alguna vez llenaste un formulario en línea y rechazó tu formato de correo electrónico? ¿O perdiste toda tu información cuando hiciste clic en enviar? Todos hemos experimentado estas frustraciones.
+[Cuestionario previo a la lección](https://ff-quizzes.netlify.app/web/quiz/43)
 
-Los formularios son el puente entre tus usuarios y la funcionalidad de tu aplicación. Al igual que los protocolos cuidadosos que usan los controladores de tráfico aéreo para guiar a los aviones a sus destinos de forma segura, los formularios bien diseñados proporcionan retroalimentación clara y previenen errores costosos. Los formularios deficientes, en cambio, pueden alejar a los usuarios más rápido que una mala comunicación en un aeropuerto concurrido.
+¿Alguna vez has rellenado un formulario en línea y este ha rechazado el formato de tu correo electrónico? ¿O has perdido toda tu información al hacer clic en «Enviar»? Todos hemos vivido estas frustrantes experiencias.
 
-En esta lección, transformaremos tu app bancaria estática en una aplicación interactiva. Aprenderás a construir formularios que validan la entrada del usuario, se comunican con servidores y brindan retroalimentación útil. Piénsalo como construir la interfaz de control que permite a los usuarios navegar las funciones de tu aplicación.
+Los formularios son el puente entre tus usuarios y las funciones de tu aplicación. Al igual que los cuidadosos protocolos que usan los controladores del tráfico aéreo para guiar los aviones de forma segura hasta su destino, los formularios bien diseñados ofrecen comentarios claros y evitan errores costosos. En cambio, los formularios deficientes pueden alejar a los usuarios más rápido que un malentendido en un aeropuerto concurrido.
+
+En esta lección, transformaremos tu aplicación bancaria estática en una aplicación interactiva. Aprenderás a crear formularios que validan la entrada del usuario, se comunican con los servidores y ofrecen comentarios útiles. Piensa en ello como crear la interfaz de control que permite a los usuarios navegar por las funciones de tu aplicación.
 
 Al final, tendrás un sistema completo de inicio de sesión y registro con validación que guía a los usuarios hacia el éxito en lugar de la frustración.
 
 ```mermaid
 mindmap
-  root((Desarrollo de Formularios))
+  root((Form Development))
     HTML Foundation
-      Elementos Semánticos
-      Tipos de Entrada
-      Accesibilidad
-      Asociación de Etiquetas
+      Semantic Elements
+      Input Types
+      Accessibility
+      Label Association
     User Experience
-      Retroalimentación de Validación
-      Prevención de Errores
-      Estados de Carga
-      Mensajes de Éxito
+      Validation Feedback
+      Error Prevention
+      Loading States
+      Success Messaging
     JavaScript Integration
-      Manejo de Eventos
-      Comunicación AJAX
-      Procesamiento de Datos
-      Gestión de Errores
+      Event Handling
+      AJAX Communication
+      Data Processing
+      Error Management
     Validation Layers
-      Validación HTML5
-      Lógica del Lado del Cliente
-      Seguridad del Lado del Servidor
-      Mejora Progresiva
+      HTML5 Validation
+      Client-side Logic
+      Server-side Security
+      Progressive Enhancement
     Modern Patterns
       Fetch API
       Async/Await
       Form Data API
-      Manejo de Promesas
+      Promise Handling
 ```
-## Requisitos Previos
 
-Antes de comenzar a construir formularios, asegurémonos de que tienes todo configurado correctamente. Esta lección retoma justo donde terminamos en la anterior, así que si saltaste adelante, puede que quieras volver y configurar lo básico primero.
+## Requisitos previos
 
-### Configuración Requerida
+Antes de empezar a crear formularios, asegurémonos de que todo esté configurado correctamente. Esta lección continúa justo donde terminó la anterior, así que, si te adelantaste, quizá quieras volver atrás y poner en marcha primero los conceptos básicos.
+
+### Configuración necesaria
 
 | Componente | Estado | Descripción |
 |-----------|--------|-------------|
-| [Plantillas HTML](../1-template-route/README.md) | ✅ Requerido | Tu estructura básica de la app bancaria |
-| [Node.js](https://nodejs.org) | ✅ Requerido | Entorno de ejecución JavaScript para el servidor |
-| [Servidor API Bancaria](../api/README.md) | ✅ Requerido | Servicio backend para almacenamiento de datos |
+| [Plantillas HTML](../1-template-route/README.md) | ✅ Necesario | Estructura básica de tu aplicación bancaria |
+| [Node.js](https://nodejs.org) | ✅ Necesario | Entorno de ejecución de JavaScript para el servidor |
+| [Servidor de la API bancaria](../api/README.md) | ✅ Necesario | Servicio de backend para almacenar datos |
 
-> 💡 **Consejo de Desarrollo**: Ejecutarás dos servidores por separado simultáneamente: uno para tu app bancaria frontend y otro para la API backend. Esta configuración refleja el desarrollo real donde frontend y backend operan de manera independiente.
+> 💡 **Consejo de desarrollo**: Ejecutarás dos servidores independientes al mismo tiempo: uno para la aplicación bancaria de front-end y otro para la API de backend. Esta configuración refleja el desarrollo del mundo real, donde los servicios de front-end y back-end funcionan de manera independiente.
 
-### Configuración del Servidor
+### Configuración del servidor
 
 **Tu entorno de desarrollo incluirá:**
-- **Servidor frontend**: Sirve tu app bancaria (típicamente en el puerto `3000`)
-- **Servidor API backend**: Maneja almacenamiento y recuperación de datos (puerto `5000`)
-- **Ambos servidores** pueden correr simultáneamente sin conflictos
+- **Servidor de front-end**: sirve tu aplicación bancaria (normalmente el puerto `3000`)
+- **Servidor de API de backend**: gestiona el almacenamiento y la recuperación de datos (puerto `5000`)
+- **Ambos servidores** pueden ejecutarse simultáneamente sin conflictos
 
-**Probando la conexión a tu API:**
+**Probar la conexión con tu API:**
 ```bash
 curl http://localhost:5000/api
-# Respuesta esperada: "Bank API v1.0.0"
+# Expected response: "Bank API v1.0.0"
 ```
 
-**Si ves la respuesta con la versión de la API, ¡estás listo para continuar!**
+**¡Si ves la respuesta con la versión de la API, ya puedes continuar!**
 
 ---
 
-## Entendiendo Formularios y Controles HTML
+## Comprender los formularios y controles HTML
 
-Los formularios HTML son cómo los usuarios comunican con tu aplicación web. Piénsalos como el sistema de telégrafo que conectaba lugares distantes en el siglo XIX: son el protocolo de comunicación entre la intención del usuario y la respuesta de la aplicación. Cuando están diseñados con atención, detectan errores, guían el formato de entrada y ofrecen sugerencias útiles.
+Los formularios HTML son la forma en que los usuarios se comunican con tu aplicación web. Piensa en ellos como el sistema de telégrafo que conectaba lugares distantes en el siglo XIX: son el protocolo de comunicación entre la intención del usuario y la respuesta de la aplicación. Cuando se diseñan con cuidado, detectan errores, guían el formato de los datos y ofrecen sugerencias útiles.
 
-Los formularios modernos son significativamente más sofisticados que los campos de texto básicos. HTML5 introdujo tipos de entrada especializados que manejan validación de correo electrónico, formato de números y selección de fechas automáticamente. Estas mejoras benefician tanto la accesibilidad como la experiencia en dispositivos móviles.
+Los formularios modernos son mucho más sofisticados que los campos de texto básicos. HTML5 introdujo tipos de entrada especializados que gestionan automáticamente la validación del correo electrónico, el formato de los números y la selección de fechas. Estas mejoras benefician tanto a la accesibilidad como a la experiencia de los usuarios móviles.
 
-### Elementos Esenciales de un Formulario
+### Elementos esenciales de un formulario
 
-**Piezas fundamentales que todo formulario necesita:**
+**Componentes básicos que todo formulario necesita:**
 
 ```html
 <!-- Basic form structure -->
@@ -110,23 +112,23 @@ Los formularios modernos son significativamente más sofisticados que los campos
 
 **Esto es lo que hace este código:**
 - **Crea** un contenedor de formulario con un identificador único
-- **Especifica** el método HTTP para el envío de datos
-- **Asocia** etiquetas con inputs para accesibilidad
+- **Especifica** el método HTTP para enviar los datos
+- **Asocia** las etiquetas con los campos de entrada para facilitar la accesibilidad
 - **Define** un botón de envío para procesar el formulario
 
-### Tipos y Atributos Modernos de Entrada
+### Tipos de entrada y atributos modernos
 
-| Tipo de Entrada | Propósito | Ejemplo de Uso |
+| Tipo de entrada | Propósito | Ejemplo de uso |
 |------------|---------|---------------|
 | `text` | Entrada de texto general | `<input type="text" name="username">` |
-| `email` | Validación de correo electrónico | `<input type="email" name="email">` |
+| `email` | Validación del correo electrónico | `<input type="email" name="email">` |
 | `password` | Entrada de texto oculta | `<input type="password" name="password">` |
 | `number` | Entrada numérica | `<input type="number" name="balance" min="0">` |
-| `tel` | Números telefónicos | `<input type="tel" name="phone">` |
+| `tel` | Números de teléfono | `<input type="tel" name="phone">` |
 
-> 💡 **Ventaja Moderna HTML5**: Usar tipos de entrada específicos proporciona validación automática, teclados móviles adecuados y mejor soporte de accesibilidad sin JavaScript adicional.
+> 💡 **Ventaja de HTML5 moderno**: ¡El uso de tipos de entrada específicos proporciona validación automática, teclados móviles adecuados y mejor compatibilidad con la accesibilidad sin necesidad de JavaScript adicional!
 
-### Tipos y Comportamientos de Botones
+### Tipos y comportamiento de los botones
 
 ```html
 <!-- Different button behaviors -->
@@ -135,16 +137,16 @@ Los formularios modernos son significativamente más sofisticados que los campos
 <button type="button">Custom Action</button> <!-- No default behavior -->
 ```
 
-**Lo que hace cada tipo de botón:**
-- **Botones submit**: Disparan el envío del formulario y envían datos al endpoint especificado
-- **Botones reset**: Restauran todos los campos del formulario a su estado inicial
-- **Botones normales**: No tienen comportamiento por defecto, requieren JavaScript personalizado para funcionalidad
+**Esto es lo que hace cada tipo de botón:**
+- **Botones de envío**: activan el envío del formulario y mandan los datos al punto de conexión especificado
+- **Botones para restablecer**: restauran todos los campos del formulario a su estado inicial
+- **Botones normales**: no tienen un comportamiento predeterminado y requieren JavaScript personalizado para funcionar
 
-> ⚠️ **Nota Importante**: El elemento `<input>` es autocerrado y no requiere etiqueta de cierre. La práctica moderna recomienda escribir `<input>` sin la barra diagonal.
+> ⚠️ **Nota importante**: El elemento `<input>` se cierra a sí mismo y no requiere una etiqueta de cierre. La práctica recomendada moderna es escribir `<input>` sin la barra.
 
-### Construyendo tu Formulario de Inicio de Sesión
+### Crear tu formulario de inicio de sesión
 
-Ahora construyamos un formulario práctico de inicio de sesión que demuestre las prácticas modernas de formularios HTML. Comenzaremos con una estructura básica y la iremos mejorando con características de accesibilidad y validación.
+Ahora vamos a crear un formulario práctico de inicio de sesión que demuestra las prácticas modernas para formularios HTML. Empezaremos con una estructura básica y la iremos mejorando con funciones de accesibilidad y validación.
 
 ```html
 <template id="login">
@@ -163,41 +165,42 @@ Ahora construyamos un formulario práctico de inicio de sesión que demuestre la
 </template>
 ```
 
-**Análisis de lo que sucede aquí:**
-- **Estructura** el formulario con elementos semánticos HTML5
-- **Agrupa** elementos relacionados usando contenedores `div` con clases significativas
-- **Asocia** etiquetas con inputs usando atributos `for` e `id`
-- **Incluye** atributos modernos como `autocomplete` y `placeholder` para mejor UX
-- **Agrega** `novalidate` para manejar la validación con JavaScript en lugar de los predeterminados del navegador
+**Desglose de lo que ocurre aquí:**
+- **Estructura** el formulario con elementos semánticos de HTML5
+- **Agrupa** elementos relacionados mediante contenedores `div` con clases descriptivas
+- **Asocia** las etiquetas con los campos de entrada mediante los atributos `for` y `id`
+- **Incluye** atributos modernos como `autocomplete` y `placeholder` para mejorar la experiencia de usuario
+- **Añade** `novalidate` para gestionar la validación con JavaScript en lugar de usar los valores predeterminados del navegador
 
-### El Poder de las Etiquetas Adecuadas
+### La importancia de las etiquetas adecuadas
 
-**Por qué las etiquetas importan en el desarrollo web moderno:**
+**Por qué las etiquetas son importantes en el desarrollo web moderno:**
 
 ```mermaid
 graph TD
-    A[Elemento de Etiqueta] --> B[Soporte para Lector de Pantalla]
-    A --> C[Expansión del Objetivo de Clic]
-    A --> D[Validación de Formularios]
-    A --> E[Beneficios SEO]
+    A[Label Element] --> B[Screen Reader Support]
+    A --> C[Click Target Expansion]
+    A --> D[Form Validation]
+    A --> E[SEO Benefits]
     
-    B --> F[Accesible para todos los usuarios]
-    C --> G[Mejor experiencia móvil]
-    D --> H[Mensajes claros de error]
-    E --> I[Mejor posicionamiento en buscadores]
+    B --> F[Accessible to all users]
+    C --> G[Better mobile experience]
+    D --> H[Clear error messaging]
+    E --> I[Better search ranking]
 ```
-**Lo que logran las etiquetas adecuadas:**
-- **Permiten** que los lectores de pantalla anuncien los campos de forma clara
-- **Amplián** el área clickable (hacer clic en la etiqueta enfoca el input)
-- **Mejoran** la usabilidad móvil con objetivos táctiles más grandes
-- **Soportan** la validación de formularios con mensajes de error significativos
-- **Mejoran** el SEO proporcionando significado semántico a los elementos del formulario
 
-> 🎯 **Objetivo de Accesibilidad**: Cada campo del formulario debe tener una etiqueta asociada. Esta práctica simple hace que tus formularios sean usables para todos, incluidos usuarios con discapacidades, y mejora la experiencia para todos.
+**Qué permiten las etiquetas adecuadas:**
+- **Permiten** que los lectores de pantalla anuncien claramente los campos del formulario
+- **Amplían** el área en la que se puede hacer clic (al hacer clic en la etiqueta, el campo de entrada recibe el foco)
+- **Mejoran** la facilidad de uso en dispositivos móviles con áreas táctiles más grandes
+- **Facilitan** la validación del formulario con mensajes de error significativos
+- **Mejoran** el SEO al aportar significado semántico a los elementos del formulario
 
-### Creando el Formulario de Registro
+> 🎯 **Objetivo de accesibilidad**: Cada campo de entrada del formulario debe tener una etiqueta asociada. Esta sencilla práctica hace que tus formularios sean accesibles para todo el mundo, incluidas las personas con discapacidades, y mejora la experiencia de todos los usuarios.
 
-El formulario de registro requiere información más detallada para crear una cuenta completa. Construyámoslo con características modernas de HTML5 y accesibilidad mejorada.
+### Crear el formulario de registro
+
+El formulario de registro requiere información más detallada para crear una cuenta de usuario completa. Vamos a crearlo con funciones modernas de HTML5 y accesibilidad mejorada.
 
 ```html
 <hr/>
@@ -231,124 +234,125 @@ El formulario de registro requiere información más detallada para crear una cu
 </form>
 ```
 
-**En lo anterior hemos:**
-- **Organizado** cada campo en contenedores `div` para mejor estilo y disposición
-- **Agregado** atributos apropiados `autocomplete` para soporte de autocompletado del navegador
-- **Incluido** texto de marcador de posición útil para guiar la entrada del usuario
-- **Establecido** valores por defecto sensatos usando el atributo `value`
+**En el ejemplo anterior, hemos:**
+- **Organizado** cada campo en elementos div contenedores para facilitar el estilo y la disposición
+- **Añadido** atributos `autocomplete` adecuados para que el navegador pueda autocompletar los campos
+- **Incluido** texto de marcador de posición útil para orientar la entrada del usuario
+- **Establecido** valores predeterminados razonables mediante el atributo `value`
 - **Aplicado** atributos de validación como `required`, `maxlength` y `min`
-- **Usado** `type="number"` para el campo de balance con soporte decimal
+- **Usado** `type="number"` para el campo de saldo, con compatibilidad para decimales
 
-### Explorando Tipos de Entrada y Comportamiento
+### Explorar los tipos de entrada y su comportamiento
 
-**Los tipos de entrada modernos proporcionan funcionalidades mejoradas:**
+**Los tipos de entrada modernos ofrecen funciones mejoradas:**
 
-| Característica | Beneficio | Ejemplo |
+| Función | Ventaja | Ejemplo |
 |---------|---------|----------|
-| `type="number"` | Teclado numérico en móvil | Entrada de balance más fácil |
-| `step="0.01"` | Control de precisión decimal | Permite centavos en moneda |
+| `type="number"` | Teclado numérico en el móvil | Introducción de saldos más sencilla |
+| `step="0.01"` | Control de la precisión decimal | Permite incluir centavos en los importes |
 | `autocomplete` | Autocompletado del navegador | Completar formularios más rápido |
-| `placeholder` | Sugerencias contextuales | Guía las expectativas del usuario |
+| `placeholder` | Sugerencias contextuales | Orienta las expectativas del usuario |
 
-> 🎯 **Desafío de Accesibilidad**: ¡Intenta navegar por los formularios usando solo tu teclado! Usa `Tab` para moverte entre campos, `Espacio` para marcar casillas y `Enter` para enviar. Esta experiencia te ayuda a entender cómo interactúan los usuarios de lectores de pantalla con tus formularios.
+> 🎯 **Reto de accesibilidad**: ¡Prueba a navegar por los formularios usando solo el teclado! Usa `Tab` para moverte entre los campos, `Space` para marcar casillas y `Enter` para enviar el formulario. Esta experiencia te ayudará a comprender cómo interactúan con tus formularios los usuarios de lectores de pantalla.
 
-### 🔄 **Chequeo Pedagógico**
-**Comprensión de la Base del Formulario**: Antes de implementar JavaScript, asegúrate de entender:
-- ✅ Cómo el HTML semántico crea estructuras de formulario accesibles
-- ✅ Por qué los tipos de entrada son importantes para teclados móviles y validación
-- ✅ La relación entre etiquetas y controles del formulario
-- ✅ Cómo los atributos del formulario afectan el comportamiento predeterminado del navegador
+### 🔄 **Pausa para comprobar el aprendizaje**
+**Comprender los fundamentos de los formularios**: Antes de implementar JavaScript, asegúrate de comprender:
+- ✅ Cómo el HTML semántico crea estructuras de formularios accesibles
+- ✅ Por qué los tipos de entrada son importantes para los teclados móviles y la validación
+- ✅ La relación entre las etiquetas y los controles del formulario
+- ✅ Cómo los atributos del formulario afectan al comportamiento predeterminado del navegador
 
-**Autoevaluación rápida**: ¿Qué pasa si envías un formulario sin manejo JavaScript?
-*Respuesta: El navegador realiza el envío predeterminado, generalmente redirigiendo a la URL de acción*
+**Autoevaluación rápida**: ¿Qué ocurre si envías un formulario sin gestionar el envío mediante JavaScript?
+*Respuesta: El navegador realiza el envío predeterminado, que suele redirigir a la URL de acción*
 
-**Beneficios Formularios HTML5**: Los formularios modernos ofrecen:
-- **Validación integrada**: Comprobación automática de formato de email y números
-- **Optimización móvil**: Teclados apropiados para distintos tipos de entrada
-- **Accesibilidad**: Soporte para lectores de pantalla y navegación por teclado
-- **Mejora progresiva**: Funciona incluso cuando JavaScript está deshabilitado
+**Ventajas de los formularios HTML5**: Los formularios modernos ofrecen:
+- **Validación integrada**: comprobación automática del formato del correo electrónico y de los números
+- **Optimización para móviles**: teclados adecuados para los distintos tipos de entrada
+- **Accesibilidad**: compatibilidad con lectores de pantalla y navegación mediante teclado
+- **Mejora progresiva**: funciona incluso cuando JavaScript está desactivado
 
-## Entendiendo Métodos de Envío de Formularios
+## Comprender los métodos de envío de formularios
 
-Cuando alguien llena tu formulario y presiona enviar, esos datos deben ir a algún lugar – usualmente a un servidor que pueda guardarlos. Hay un par de maneras diferentes en que esto puede suceder, y saber cuál usar te evitará problemas más adelante.
+Cuando alguien completa tu formulario y pulsa «Enviar», esos datos tienen que ir a algún sitio, normalmente a un servidor que pueda guardarlos. Hay varias formas de hacerlo, y saber cuál usar puede ahorrarte algunos dolores de cabeza más adelante.
 
-Veamos qué sucede realmente cuando alguien hace clic en el botón de enviar.
+Veamos qué ocurre realmente cuando alguien hace clic en ese botón de envío.
 
-### Comportamiento Predeterminado del Formulario
+### Comportamiento predeterminado de los formularios
 
-Primero, observemos qué sucede con un envío básico:
+Primero, veamos qué ocurre con el envío básico de un formulario:
 
-**Prueba tus formularios actuales:**
-1. Haz clic en el botón *Register* en tu formulario
+**Prueba los formularios actuales:**
+1. Haz clic en el botón *Registrarse* del formulario
 2. Observa los cambios en la barra de direcciones del navegador
-3. Nota cómo la página se recarga y los datos aparecen en la URL
+3. Fíjate en cómo se vuelve a cargar la página y los datos aparecen en la URL
 
-![Captura de pantalla del cambio en la URL del navegador después de hacer clic en el botón de Registrar](../../../../translated_images/es/click-register.e89a30bf0d4bc9ca.webp)
+![Captura de pantalla del cambio de URL del navegador después de hacer clic en el botón Registrarse](../../../../translated_images/es/click-register.e89a30bf0d4bc9ca.webp)
 
-### Comparación de Métodos HTTP
+### Comparación de métodos HTTP
 
 ```mermaid
 graph TD
-    A[Envío de formulario] --> B{Método HTTP}
-    B -->|GET| C[Datos en URL]
-    B -->|POST| D[Datos en el cuerpo de la solicitud]
+    A[Form Submission] --> B{HTTP Method}
+    B -->|GET| C[Data in URL]
+    B -->|POST| D[Data in Request Body]
     
-    C --> E[Visible en la barra de direcciones]
-    C --> F[Tamaño de datos limitado]
-    C --> G[Se puede marcar]
+    C --> E[Visible in address bar]
+    C --> F[Limited data size]
+    C --> G[Bookmarkable]
     
-    D --> H[Oculto de la URL]
-    D --> I[Gran capacidad de datos]
-    D --> J[Más seguro]
+    D --> H[Hidden from URL]
+    D --> I[Large data capacity]
+    D --> J[More secure]
 ```
-**Entendiendo las diferencias:**
 
-| Método | Caso de Uso | Ubicación de Datos | Nivel de Seguridad | Límite de Tamaño |
+**Comprender las diferencias:**
+
+| Método | Caso de uso | Ubicación de los datos | Nivel de seguridad | Límite de tamaño |
 |--------|----------|---------------|----------------|-------------|
-| `GET` | Consultas de búsqueda, filtros | Parámetros en URL | Bajo (visible) | ~2000 caracteres |
-| `POST` | Cuentas de usuario, datos sensibles | Cuerpo de la petición | Más alto (oculto) | Sin límite práctico |
+| `GET` | Búsquedas, filtros | Parámetros de URL | Bajo (visible) | ~2000 caracteres |
+| `POST` | Cuentas de usuario, datos confidenciales | Cuerpo de la solicitud | Más alto (oculto) | Sin límite práctico |
 
-**Diferencias fundamentales:**
-- **GET**: Añade los datos del formulario a la URL como parámetros de consulta (apropiado para operaciones de búsqueda)
-- **POST**: Incluye los datos en el cuerpo de la petición (esencial para información sensible)
-- **Limitaciones de GET**: Restricciones de tamaño, datos visibles, historial persistente en el navegador
-- **Ventajas de POST**: Gran capacidad de datos, privacidad, soporte para carga de archivos
+**Comprender las diferencias fundamentales:**
+- **GET**: añade los datos del formulario a la URL como parámetros de consulta (adecuado para operaciones de búsqueda)
+- **POST**: incluye los datos en el cuerpo de la solicitud (esencial para la información confidencial)
+- **Limitaciones de GET**: restricciones de tamaño, datos visibles, historial del navegador persistente
+- **Ventajas de POST**: gran capacidad de datos, protección de la privacidad, compatibilidad con la carga de archivos
 
-> 💡 **Mejor Práctica**: Usa `GET` para formularios de búsqueda y filtros (recuperación de datos), usa `POST` para registro, inicio de sesión y creación de datos.
+> 💡 **Práctica recomendada**: Usa `GET` para formularios de búsqueda y filtros (recuperación de datos), y usa `POST` para el registro de usuarios, el inicio de sesión y la creación de datos.
 
-### Configurando el Envío del Formulario
+### Configurar el envío del formulario
 
-Configuremos tu formulario de registro para que se comunique correctamente con la API backend usando el método POST:
+Vamos a configurar el formulario de registro para que se comunique correctamente con la API de backend mediante el método POST:
 
 ```html
 <form id="registerForm" action="//localhost:5000/api/accounts" 
       method="POST" novalidate>
 ```
 
-**Lo que hace esta configuración:**
-- **Dirige** el envío del formulario a tu endpoint API
-- **Usa** el método POST para transmisión segura de datos
-- **Incluye** `novalidate` para manejar validación con JavaScript
+**Esto es lo que hace esta configuración:**
+- **Dirige** el envío del formulario al punto de conexión de tu API
+- **Usa** el método POST para transmitir los datos de forma segura
+- **Incluye** `novalidate` para gestionar la validación con JavaScript
 
-### Probando el Envío del Formulario
+### Probar el envío del formulario
 
-**Sigue estos pasos para probar tu formulario:**
-1. **Llena** el formulario de registro con tu información
-2. **Haz clic** en el botón "Crear Cuenta"
+**Sigue estos pasos para probar el formulario:**
+1. **Completa** el formulario de registro con tu información
+2. **Haz clic** en el botón «Crear cuenta»
 3. **Observa** la respuesta del servidor en tu navegador
 
-![Una ventana de navegador en la dirección localhost:5000/api/accounts, mostrando un string JSON con datos del usuario](../../../../translated_images/es/form-post.61de4ca1b964d91a.webp)
+![Ventana del navegador en la dirección localhost:5000/api/accounts, que muestra una cadena JSON con datos del usuario](../../../../translated_images/es/form-post.61de4ca1b964d91a.webp)
 
-**Lo que deberías ver:**
-- **El navegador redirige** a la URL del endpoint API
-- **Respuesta JSON** con los datos de la cuenta recién creada
-- **Confirmación del servidor** de que la cuenta fue creada exitosamente
+**Esto es lo que deberías ver:**
+- **El navegador redirige** a la URL del punto de conexión de la API
+- **Respuesta JSON** que contiene los datos de la cuenta que acabas de crear
+- **Confirmación del servidor** de que la cuenta se creó correctamente
 
-> 🧪 **Hora del experimento**: Intenta registrarte de nuevo con el mismo nombre de usuario. ¿Qué respuesta obtienes? Esto te ayuda a entender cómo el servidor maneja datos duplicados y condiciones de error.
+> 🧪 **Hora de experimentar**: Prueba a registrarte de nuevo con el mismo nombre de usuario. ¿Qué respuesta recibes? Esto te ayudará a comprender cómo gestiona el servidor los datos duplicados y las condiciones de error.
 
-### Entendiendo Respuestas JSON
+### Comprender las respuestas JSON
 
-**Cuando el servidor procesa tu formulario con éxito:**
+**Cuando el servidor procesa correctamente tu formulario:**
 ```json
 {
   "user": "john_doe",
@@ -360,18 +364,18 @@ Configuremos tu formulario de registro para que se comunique correctamente con l
 ```
 
 **Esta respuesta confirma que:**
-- **Se crea** una cuenta nueva con los datos especificados
-- **Se asigna** un identificador único para referencia futura
-- **Se devuelve** toda la información de la cuenta para verificación
-- **Indica** almacenamiento exitoso en la base de datos
+- **Crea** una cuenta nueva con los datos que has especificado
+- **Asigna** un identificador único para consultarla en el futuro
+- **Devuelve** toda la información de la cuenta para verificarla
+- **Indica** que los datos se guardaron correctamente en la base de datos
 
-## Manejo Moderno de Formularios con JavaScript
+## Gestión moderna de formularios con JavaScript
 
-Los envíos tradicionales de formularios causan recargas completas de página, similares a cómo las primeras misiones espaciales requerían reinicios totales del sistema para correcciones de curso. Este enfoque interrumpe la experiencia de usuario y pierde el estado de la aplicación.
+Los envíos tradicionales de formularios provocan que se vuelva a cargar la página completa, de forma parecida a las primeras misiones espaciales, que requerían restablecer por completo los sistemas para corregir el rumbo. Este enfoque interrumpe la experiencia del usuario y hace que se pierda el estado de la aplicación.
 
-El manejo de formularios con JavaScript funciona como los sistemas de guía continua usados por naves espaciales modernas: ajusta en tiempo real sin perder el contexto de navegación. Podemos interceptar envíos de formularios, proveer retroalimentación inmediata, manejar errores con gracia y actualizar la interfaz basado en respuestas del servidor sin perder la posición del usuario en la app.
+La gestión de formularios con JavaScript funciona como los sistemas de guía continua que usan las naves espaciales modernas: realiza ajustes en tiempo real sin perder el contexto de navegación. Podemos interceptar los envíos de formularios, ofrecer comentarios inmediatos, gestionar los errores de forma elegante y actualizar la interfaz según las respuestas del servidor, manteniendo al usuario en la misma posición dentro de la aplicación.
 
-### ¿Por qué Evitar Recargas de Página?
+### Por qué evitar que se vuelva a cargar la página
 
 ```mermaid
 sequenceDiagram
@@ -379,47 +383,48 @@ sequenceDiagram
     participant SPA
     participant Server
     
-    User->>SPA: Envía formulario
-    SPA->>Server: Solicitud AJAX
-    Server-->>SPA: Respuesta JSON
-    SPA->>User: Actualiza interfaz
+    User->>SPA: Submits form
+    SPA->>Server: AJAX request
+    Server-->>SPA: JSON response
+    SPA->>User: Updates interface
     
-    Note over User,SPA: ¡Sin recarga de página!
+    Note over User,SPA: No page reload!
 ```
-**Beneficios del manejo con JavaScript:**
-- **Mantiene** el estado de la aplicación y contexto del usuario
-- **Proporciona** retroalimentación instantánea e indicadores de carga
-- **Permite** manejo dinámico de errores y validación
-- **Crea** experiencias suaves tipo app
-- **Permite** lógica condicional basada en respuestas del servidor
 
-### Transición de Formularios Tradicionales a Modernos
+**Ventajas de gestionar formularios con JavaScript:**
+- **Mantiene** el estado de la aplicación y el contexto del usuario
+- **Ofrece** comentarios inmediatos e indicadores de carga
+- **Permite** la gestión dinámica de errores y la validación
+- **Crea** experiencias de usuario fluidas, similares a las de una aplicación
+- **Permite** lógica condicional basada en las respuestas del servidor
 
-**Desafíos del enfoque tradicional:**
+### Pasar de los formularios tradicionales a los modernos
+
+**Desventajas del enfoque tradicional:**
 - **Redirige** a los usuarios fuera de tu aplicación
-- **Pierde** estado y contexto actuales de la aplicación
-- **Requiere** recargas completas para operaciones simples
-- **Ofrece** control limitado sobre retroalimentación al usuario
+- **Pierde** el estado y el contexto actuales de la aplicación
+- **Requiere** volver a cargar la página completa para operaciones sencillas
+- **Ofrece** un control limitado sobre los comentarios al usuario
 
 **Ventajas del enfoque moderno con JavaScript:**
-- **Mantiene** usuarios dentro de la aplicación
-- **Conserva** todo el estado y datos de la aplicación
-- **Permite** validación y retroalimentación en tiempo real
-- **Soporta** mejora progresiva y accesibilidad
+- **Mantiene** a los usuarios dentro de tu aplicación
+- **Conserva** todo el estado y los datos de la aplicación
+- **Permite** la validación y los comentarios en tiempo real
+- **Facilita** la mejora progresiva y la accesibilidad
 
-### Implementando Manejo de Formularios con JavaScript
+### Implementar la gestión de formularios con JavaScript
 
-Reemplacemos el envío tradicional del formulario con manejo moderno de eventos con JavaScript:
+Vamos a sustituir el envío tradicional del formulario por la gestión moderna de eventos con JavaScript:
 
 ```html
 <!-- Remove the action attribute and add event handling -->
 <form id="registerForm" method="POST" novalidate>
 ```
 
-**Agrega la lógica de registro a tu archivo `app.js`:**
+**Añade la lógica de registro a tu archivo `app.js`:**
 
 ```javascript
-// Manejo moderno de formularios basado en eventos
+// Modern event-driven form handling
 function register() {
   const registerForm = document.getElementById('registerForm');
   const formData = new FormData(registerForm);
@@ -429,49 +434,50 @@ function register() {
   console.log('Form data prepared:', data);
 }
 
-// Adjuntar el listener de eventos cuando la página carga
+// Attach event listener when the page loads
 document.addEventListener('DOMContentLoaded', () => {
   const registerForm = document.getElementById('registerForm');
   registerForm.addEventListener('submit', (event) => {
-    event.preventDefault(); // Prevenir el envío predeterminado del formulario
+    event.preventDefault(); // Prevent default form submission
     register();
   });
 });
 ```
 
-**Análisis de lo que sucede aquí:**
-- **Previene** el envío por defecto del formulario usando `event.preventDefault()`
-- **Recupera** el elemento formulario usando selección moderna del DOM
-- **Extrae** los datos del formulario usando la poderosa API `FormData`
-- **Convierte** FormData a un objeto plano con `Object.fromEntries()`
-- **Serializa** los datos a formato JSON para comunicación con el servidor
+**Desglose de lo que ocurre aquí:**
+- **Evita** el envío predeterminado del formulario mediante `event.preventDefault()`
+- **Recupera** el elemento del formulario mediante la selección moderna del DOM
+- **Extrae** los datos del formulario mediante la potente API `FormData`
+- **Convierte** FormData en un objeto simple con `Object.fromEntries()`
+- **Serializa** los datos en formato JSON para la comunicación con el servidor
 - **Registra** los datos procesados para depuración y verificación
 
-### Entendiendo la API FormData
+### Comprender la API FormData
 
-**La API FormData proporciona manejo poderoso de formularios:**
+**La API FormData ofrece capacidades potentes para gestionar formularios:**
+
 ```javascript
-// Ejemplo de lo que captura FormData
+// Example of what FormData captures
 const formData = new FormData(registerForm);
 
-// FormData captura automáticamente:
+// FormData automatically captures:
 // {
 //   "user": "john_doe",
-//   "currency": "$",
-//   "description": "Cuenta personal",
+//   "currency": "$", 
+//   "description": "Personal account",
 //   "balance": "100"
 // }
 ```
 
 **Ventajas de la API FormData:**
-- **Colección completa**: Captura todos los elementos del formulario incluyendo texto, archivos y entradas complejas
-- **Conciencia de tipo**: Maneja diferentes tipos de entrada automáticamente sin codificación personalizada
+- **Recopilación integral**: Captura todos los elementos del formulario, incluidos textos, archivos y entradas complejas
+- **Reconocimiento de tipos**: Gestiona automáticamente distintos tipos de entrada sin programación personalizada
 - **Eficiencia**: Elimina la recopilación manual de campos con una sola llamada a la API
-- **Adaptabilidad**: Mantiene la funcionalidad conforme evoluciona la estructura del formulario
+- **Adaptabilidad**: Mantiene la funcionalidad a medida que evoluciona la estructura del formulario
 
-### Creando la función de comunicación con el servidor
+### Crear la función de comunicación con el servidor
 
-Ahora construyamos una función robusta para comunicarte con tu servidor API usando patrones modernos de JavaScript:
+Ahora vamos a crear una función robusta para comunicarnos con el servidor de la API usando patrones modernos de JavaScript:
 
 ```javascript
 async function createAccount(account) {
@@ -485,7 +491,7 @@ async function createAccount(account) {
       body: account
     });
     
-    // Verificar si la respuesta fue exitosa
+    // Check if the response was successful
     if (!response.ok) {
       throw new Error(`HTTP error! status: ${response.status}`);
     }
@@ -498,50 +504,51 @@ async function createAccount(account) {
 }
 ```
 
-**Entendiendo JavaScript asíncrono:**
+**Comprender JavaScript asíncrono:**
 
 ```mermaid
 sequenceDiagram
     participant JS as JavaScript
-    participant Fetch as API de Fetch
-    participant Server as Servidor Backend
+    participant Fetch as Fetch API
+    participant Server as Backend Server
     
-    JS->>Fetch: solicitud fetch()
+    JS->>Fetch: fetch() request
     Fetch->>Server: HTTP POST
-    Server-->>Fetch: respuesta JSON
-    Fetch-->>JS: esperar respuesta
-    JS->>JS: Procesar datos
+    Server-->>Fetch: JSON response
+    Fetch-->>JS: await response
+    JS->>JS: Process data
 ```
-**Lo que logra esta implementación moderna:**
-- **Utiliza** `async/await` para código asíncrono legible
-- **Incluye** manejo adecuado de errores con bloques try/catch
-- **Verifica** el estado de la respuesta antes de procesar datos
-- **Establece** encabezados apropiados para comunicación JSON
-- **Proporciona** mensajes detallados de error para depuración
-- **Devuelve** estructura de datos consistente para casos de éxito y error
 
-### El poder de la moderna Fetch API
+**Lo que consigue esta implementación moderna:**
+- **Usa** `async/await` para escribir código asíncrono legible
+- **Incluye** un manejo adecuado de errores con bloques try/catch
+- **Comprueba** el estado de la respuesta antes de procesar los datos
+- **Establece** encabezados adecuados para la comunicación JSON
+- **Proporciona** mensajes de error detallados para la depuración
+- **Devuelve** una estructura de datos coherente tanto en casos de éxito como de error
 
-**Ventajas de Fetch API sobre métodos antiguos:**
+### El poder de la API Fetch moderna
 
-| Característica | Beneficio | Implementación |
-|----------------|-----------|---------------|
+**Ventajas de la API Fetch frente a los métodos antiguos:**
+
+| Característica | Ventaja | Implementación |
+|---------|---------|----------------|
 | Basada en promesas | Código asíncrono limpio | `await fetch()` |
-| Personalización de solicitudes | Control HTTP total | Encabezados, métodos, cuerpo |
-| Manejo de respuestas | Parseo flexible de datos | `.json()`, `.text()`, `.blob()` |
-| Manejo de errores | Captura completa de errores | Bloques try/catch |
+| Personalización de solicitudes | Control HTTP completo | Encabezados, métodos, cuerpo |
+| Gestión de respuestas | Análisis flexible de datos | `.json()`, `.text()`, `.blob()` |
+| Manejo de errores | Captura integral de errores | Bloques Try/catch |
 
-> 🎥 **Aprende más**: [Async/Await Tutorial](https://youtube.com/watch?v=YwmlRkrxvkk) - Entendiendo patrones asíncronos de JavaScript para desarrollo web moderno.
+> 🎥 **Más información**: [Tutorial de Async/Await](https://youtube.com/watch?v=YwmlRkrxvkk) - Comprende los patrones de JavaScript asíncrono para el desarrollo web moderno.
 
-**Conceptos clave para comunicación con servidor:**
-- **Funciones async** permiten pausar la ejecución para esperar respuestas del servidor
-- **Palabra await** hace que el código asíncrono se lea como código síncrono
-- **Fetch API** provee solicitudes HTTP modernas basadas en promesas
-- **Manejo de errores** asegura que tu app responda con gracia a problemas de red
+**Conceptos clave para la comunicación con el servidor:**
+- **Las funciones asíncronas** permiten pausar la ejecución mientras esperan las respuestas del servidor
+- **La palabra clave await** hace que el código asíncrono se lea como código síncrono
+- **La API Fetch** ofrece solicitudes HTTP modernas basadas en promesas
+- **El manejo de errores** garantiza que tu aplicación responda adecuadamente a los problemas de red
 
-### Completando la función de registro
+### Completar la función de registro
 
-Juntamos todo con una función de registro completa y lista para producción:
+Vamos a combinarlo todo en una función de registro completa y lista para producción:
 
 ```javascript
 async function register() {
@@ -549,15 +556,15 @@ async function register() {
   const submitButton = registerForm.querySelector('button[type="submit"]');
   
   try {
-    // Mostrar estado de carga
+    // Show loading state
     submitButton.disabled = true;
     submitButton.textContent = 'Creating Account...';
     
-    // Procesar datos del formulario
+    // Process form data
     const formData = new FormData(registerForm);
     const jsonData = JSON.stringify(Object.fromEntries(formData));
     
-    // Enviar al servidor
+    // Send to server
     const result = await createAccount(jsonData);
     
     if (result.error) {
@@ -569,14 +576,14 @@ async function register() {
     console.log('Account created successfully!', result);
     alert(`Welcome, ${result.user}! Your account has been created.`);
     
-    // Restablecer el formulario después del registro exitoso
+    // Reset form after successful registration
     registerForm.reset();
     
   } catch (error) {
     console.error('Unexpected error:', error);
     alert('An unexpected error occurred. Please try again.');
   } finally {
-    // Restaurar estado del botón
+    // Restore button state
     submitButton.disabled = false;
     submitButton.textContent = 'Create Account';
   }
@@ -584,93 +591,94 @@ async function register() {
 ```
 
 **Esta implementación mejorada incluye:**
-- **Proporciona** retroalimentación visual durante el envío del formulario
-- **Deshabilita** el botón de enviar para evitar envíos duplicados
-- **Maneja** errores esperados e inesperados con elegancia
-- **Muestra** mensajes amigables de éxito y error para el usuario
-- **Reinicia** el formulario tras registro exitoso
-- **Restaura** el estado de la interfaz sin importar el resultado
+- **Proporciona** comentarios visuales durante el envío del formulario
+- **Deshabilita** el botón de envío para evitar envíos duplicados
+- **Gestiona** adecuadamente tanto los errores previstos como los imprevistos
+- **Muestra** mensajes de éxito y error fáciles de entender
+- **Restablece** el formulario después de un registro exitoso
+- **Restablece** el estado de la interfaz independientemente del resultado
 
-### Probando tu implementación
+### Probar tu implementación
 
-**Abre las herramientas de desarrollo de tu navegador y prueba el registro:**
+**Abre las herramientas de desarrollo del navegador y prueba el registro:**
 
-1. **Abre** la consola del navegador (F12 → pestaña Consola)
-2. **Llena** el formulario de registro
-3. **Haz clic** en "Crear Cuenta"
-4. **Observa** los mensajes en consola y la retroalimentación al usuario
+1. **Abre** la consola del navegador (F12 → pestaña Console)
+2. **Completa** el formulario de registro
+3. **Haz clic** en "Crear cuenta"
+4. **Observa** los mensajes de la consola y los comentarios para el usuario
 
-![Captura mostrando mensaje de log en la consola del navegador](../../../../translated_images/es/browser-console.efaf0b51aaaf6778.webp)
+![Captura de pantalla que muestra un mensaje de registro en la consola del navegador](../../../../translated_images/es/browser-console.efaf0b51aaaf6778.webp)
 
 **Lo que deberías ver:**
-- **Aparece estado de carga** en el botón de enviar
-- **Los logs en consola** muestran información detallada del proceso
-- **Aparece mensaje de éxito** cuando la creación de cuenta es exitosa
-- **El formulario se reinicia** automáticamente después del envío exitoso
+- **Aparece** un estado de carga en el botón de envío
+- **Los registros de la consola** muestran información detallada sobre el proceso
+- **Aparece** un mensaje de éxito cuando se crea la cuenta
+- **El formulario se restablece** automáticamente después de enviarlo correctamente
 
-> 🔒 **Consideración de seguridad**: Actualmente, los datos viajan por HTTP, lo que no es seguro para producción. En aplicaciones reales, siempre usa HTTPS para cifrar la transmisión de datos. Aprende más sobre [seguridad HTTPS](https://en.wikipedia.org/wiki/HTTPS) y por qué es esencial para proteger los datos de los usuarios.
+> 🔒 **Consideración de seguridad**: Actualmente, los datos se transmiten por HTTP, que no es seguro para producción. En aplicaciones reales, usa siempre HTTPS para cifrar la transmisión de datos. Obtén más información sobre la [seguridad de HTTPS](https://en.wikipedia.org/wiki/HTTPS) y por qué es esencial para proteger los datos de los usuarios.
 
-### 🔄 **Control pedagógico**
-**Integración moderna de JavaScript**: Verifica tu comprensión del manejo asíncrono de formularios:
+### 🔄 **Punto de control pedagógico**
+**Integración de JavaScript moderno**: Comprueba tu comprensión del manejo asíncrono de formularios:
 - ✅ ¿Cómo cambia `event.preventDefault()` el comportamiento predeterminado del formulario?
 - ✅ ¿Por qué la API FormData es más eficiente que la recopilación manual de campos?
 - ✅ ¿Cómo mejoran los patrones async/await la legibilidad del código?
-- ✅ ¿Qué papel juega el manejo de errores en la experiencia del usuario?
+- ✅ ¿Qué papel desempeña el manejo de errores en la experiencia del usuario?
 
-**Arquitectura del sistema**: Tu manejo de formularios demuestra:
-- **Programación dirigida por eventos**: Los formularios responden a acciones del usuario sin recargar la página
+**Arquitectura del sistema**: El manejo de formularios demuestra:
+- **Programación basada en eventos**: Los formularios responden a las acciones del usuario sin recargar la página
 - **Comunicación asíncrona**: Las solicitudes al servidor no bloquean la interfaz de usuario
-- **Manejo de errores**: Degradación elegante cuando las solicitudes de red fallan
-- **Gestión de estado**: Actualizaciones de UI reflejan apropiadamente las respuestas del servidor
-- **Mejora progresiva**: Funcionalidad básica worka, JavaScript la mejora
+- **Manejo de errores**: Degradación gradual cuando fallan las solicitudes de red
+- **Gestión del estado**: Las actualizaciones de la interfaz reflejan adecuadamente las respuestas del servidor
+- **Mejora progresiva**: La funcionalidad básica funciona y JavaScript la mejora
 
 **Patrones profesionales**: Has implementado:
-- **Responsabilidad única**: Funciones con propósitos claros y enfocados
-- **Límites de error**: Bloques try/catch previenen fallos de aplicación
-- **Retroalimentación al usuario**: Estados de carga y mensajes de éxito/error
-- **Transformación de datos**: De FormData a JSON para comunicación con servidor
+- **Responsabilidad única**: Las funciones tienen objetivos claros y específicos
+- **Límites de error**: Los bloques Try/catch evitan que la aplicación se bloquee
+- **Comentarios para el usuario**: Estados de carga y mensajes de éxito/error
+- **Transformación de datos**: De FormData a JSON para la comunicación con el servidor
 
-## Validación completa del formulario
+## Validación integral de formularios
 
-La validación evita la frustrante experiencia de descubrir errores solo tras enviar el formulario. Al igual que los sistemas múltiples redundantes en la Estación Espacial Internacional, la validación efectiva emplea múltiples capas de controles de seguridad.
+La validación de formularios evita la frustrante experiencia de descubrir errores solo después del envío. Al igual que los múltiples sistemas redundantes de la Estación Espacial Internacional, una validación eficaz emplea varias capas de comprobaciones de seguridad.
 
-El enfoque óptimo combina validación a nivel de navegador para retroalimentación inmediata, validación en JavaScript para mejorar la experiencia del usuario y validación en el servidor para seguridad e integridad de datos. Esta redundancia asegura satisfacción del usuario y protección del sistema.
+El enfoque óptimo combina la validación del navegador para obtener comentarios inmediatos, la validación de JavaScript para mejorar la experiencia del usuario y la validación del servidor para garantizar la seguridad y la integridad de los datos. Esta redundancia garantiza tanto la satisfacción del usuario como la protección del sistema.
 
-### Entendiendo las capas de validación
+### Comprender las capas de validación
 
 ```mermaid
 graph TD
-    A[Entrada del Usuario] --> B[Validación HTML5]
-    B --> C[Validación JavaScript Personalizada]
-    C --> D[Cliente Completo]
-    D --> E[Validación del Servidor]
-    E --> F[Almacenamiento de Datos]
+    A[User Input] --> B[HTML5 Validation]
+    B --> C[Custom JavaScript Validation]
+    C --> D[Client-Side Complete]
+    D --> E[Server-Side Validation]
+    E --> F[Data Storage]
     
-    B -->|Inválido| G[Mensaje de Error del Navegador]
-    C -->|Inválido| H[Mostrar Error Personalizado]
-    E -->|Inválido| I[Respuesta de Error del Servidor]
+    B -->|Invalid| G[Browser Error Message]
+    C -->|Invalid| H[Custom Error Display]
+    E -->|Invalid| I[Server Error Response]
 ```
-**Estrategia de validación en múltiples capas:**
-- **Validación HTML5**: Controles inmediatos basados en navegador
-- **Validación JavaScript**: Lógica personalizada y experiencia de usuario
-- **Validación del servidor**: Chequeos finales de seguridad e integridad
-- **Mejora progresiva**: Funciona incluso si JavaScript está desactivado
+
+**Estrategia de validación multicapa:**
+- **Validación HTML5**: Comprobaciones inmediatas realizadas por el navegador
+- **Validación de JavaScript**: Lógica personalizada y experiencia del usuario
+- **Validación del servidor**: Comprobaciones finales de seguridad e integridad de los datos
+- **Mejora progresiva**: Funciona incluso si JavaScript está deshabilitado
 
 ### Atributos de validación HTML5
 
-**Herramientas modernas de validación a tu disposición:**
+**Herramientas de validación modernas a tu disposición:**
 
 | Atributo | Propósito | Ejemplo de uso | Comportamiento del navegador |
-|----------|-----------|----------------|------------------------------|
-| `required` | Campos obligatorios | `<input required>` | Evita envíos vacíos |
-| `minlength`/`maxlength` | Límites de longitud de texto | `<input maxlength="20">` | Aplica límites de caracteres |
-| `min`/`max` | Rangos numéricos | `<input min="0" max="1000">` | Valida límites numéricos |
+|-----------|---------|---------------|------------------|
+| `required` | Campos obligatorios | `<input required>` | Impide el envío con campos vacíos |
+| `minlength`/`maxlength` | Límites de longitud del texto | `<input maxlength="20">` | Aplica límites de caracteres |
+| `min`/`max` | Rangos numéricos | `<input min="0" max="1000">` | Valida los límites numéricos |
 | `pattern` | Reglas regex personalizadas | `<input pattern="[A-Za-z]+">` | Coincide con formatos específicos |
-| `type` | Validación por tipo de datos | `<input type="email">` | Validación específica por formato |
+| `type` | Validación del tipo de datos | `<input type="email">` | Validación específica del formato |
 
-### Estilos CSS para validación
+### Estilos de validación con CSS
 
-**Crea retroalimentación visual para estados de validación:**
+**Crea comentarios visuales para los estados de validación:**
 
 ```css
 /* Valid input styling */
@@ -695,17 +703,17 @@ input:focus:invalid {
 }
 ```
 
-**Lo que logran estas señales visuales:**
-- **Bordes verdes**: Indican validación exitosa, como luces verdes en control de misión
+**Lo que consiguen estas señales visuales:**
+- **Bordes verdes**: Indican una validación correcta, como las luces verdes del control de misión
 - **Bordes rojos**: Señalan errores de validación que requieren atención
-- **Destacados de foco**: Proporcionan contexto visual claro para la ubicación actual del input
-- **Estilizado consistente**: Establecen patrones interface predecibles que los usuarios aprenden
+- **Resaltados de enfoque**: Proporcionan un contexto visual claro de la ubicación actual de la entrada
+- **Estilos coherentes**: Establecen patrones de interfaz predecibles que los usuarios pueden aprender
 
-> 💡 **Consejo profesional**: Usa las pseudo-clases CSS `:valid` y `:invalid` para proveer retroalimentación visual inmediata mientras los usuarios escriben, creando una interfaz responsiva y útil.
+> 💡 **Consejo profesional**: Usa las pseudoclases CSS `:valid` y `:invalid` para proporcionar comentarios visuales inmediatos mientras los usuarios escriben, creando una interfaz adaptable y útil.
 
-### Implementando validación completa
+### Implementar una validación integral
 
-Mejoremos tu formulario de registro con validación robusta que brinda excelente experiencia de usuario y calidad de datos:
+Vamos a mejorar tu formulario de registro con una validación sólida que ofrezca una excelente experiencia de usuario y datos de calidad:
 
 ```html
 <form id="registerForm" method="POST" novalidate>
@@ -748,209 +756,212 @@ Mejoremos tu formulario de registro con validación robusta que brinda excelente
 </form>
 ```
 
-**Entendiendo la validación mejorada:**
+**Comprender la validación mejorada:**
 - **Combina** indicadores de campos obligatorios con descripciones útiles
 - **Incluye** atributos `pattern` para validar formatos
-- **Proporciona** atributos `title` para accesibilidad y tooltips
-- **Añade** texto de ayuda para guiar la entrada del usuario
-- **Usa** estructura HTML semántica para mejor accesibilidad
+- **Proporciona** atributos `title` para accesibilidad e información sobre herramientas
+- **Añade** texto de ayuda para orientar la entrada del usuario
+- **Usa** una estructura HTML semántica para mejorar la accesibilidad
 
-### Reglas avanzadas de validación
+### Reglas de validación avanzadas
 
-**Qué logra cada regla de validación:**
+**Lo que consigue cada regla de validación:**
 
-| Campo | Reglas de validación | Beneficio para el usuario |
-|-------|---------------------|---------------------------|
-| Nombre de usuario | `required`, `minlength="3"`, `maxlength="20"`, `pattern="[a-zA-Z0-9_]+"` | Asegura identificadores válidos y únicos |
-| Moneda | `required`, `maxlength="3"`, `pattern="[A-Z$€£¥₹]+"` | Acepta símbolos comunes de moneda |
-| Saldo | `min="0"`, `step="0.01"`, `type="number"` | Previene saldos negativos |
-| Descripción | `maxlength="100"` | Límites razonables de longitud |
+| Campo | Reglas de validación | Ventaja para el usuario |
+|-------|------------------|--------------|
+| Nombre de usuario | `required`, `minlength="3"`, `maxlength="20"`, `pattern="[a-zA-Z0-9_]+"` | Garantiza identificadores válidos y únicos |
+| Moneda | `required`, `maxlength="3"`, `pattern="[A-Z$€£¥₹]+"` | Acepta símbolos de moneda comunes |
+| Saldo | `min="0"`, `step="0.01"`, `type="number"` | Evita saldos negativos |
+| Descripción | `maxlength="100"` | Límites de longitud razonables |
 
-### Probando comportamiento de validación
+### Probar el comportamiento de la validación
 
 **Prueba estos escenarios de validación:**
-1. **Envía** el formulario con campos obligatorios vacíos
-2. **Escribe** un nombre de usuario con menos de 3 caracteres
-3. **Prueba** caracteres especiales en el campo de nombre de usuario
+1. **Envía** el formulario con los campos obligatorios vacíos
+2. **Introduce** un nombre de usuario de menos de 3 caracteres
+3. **Prueba** caracteres especiales en el campo del nombre de usuario
 4. **Introduce** un saldo negativo
 
-![Captura mostrando error de validación al intentar enviar el formulario](../../../../translated_images/es/validation-error.8bd23e98d416c22f.webp)
+![Captura de pantalla que muestra el error de validación al intentar enviar el formulario](../../../../translated_images/es/validation-error.8bd23e98d416c22f.webp)
 
 **Lo que observarás:**
 - **El navegador muestra** mensajes de validación nativos
-- **El estilo cambia** basado en estados `:valid` y `:invalid`
-- **El envío del formulario** se previene hasta que todas las validaciones pasen
-- **El foco se mueve automáticamente** al primer campo inválido
+- **Los estilos cambian** según los estados `:valid` y `:invalid`
+- **Se impide el envío del formulario** hasta que se superen todas las validaciones
+- **El enfoque se mueve automáticamente** al primer campo no válido
 
-### Validación cliente vs servidor
+### Validación del lado del cliente frente a la del lado del servidor
 
 ```mermaid
 graph LR
-    A[Validación del lado del cliente] --> B[Retroalimentación instantánea]
-    A --> C[Mejor experiencia de usuario]
-    A --> D[Carga reducida del servidor]
+    A[Client-Side Validation] --> B[Instant Feedback]
+    A --> C[Better UX]
+    A --> D[Reduced Server Load]
     
-    E[Validación del lado del servidor] --> F[Seguridad]
-    E --> G[Integridad de datos]
-    E --> H[Reglas de negocio]
+    E[Server-Side Validation] --> F[Security]
+    E --> G[Data Integrity]
+    E --> H[Business Rules]
     
-    A -.-> I[Ambos requeridos]
+    A -.-> I[Both Required]
     E -.-> I
 ```
-**Por qué necesitas ambas capas:**
-- **Validación del lado cliente**: Proporciona retroalimentación inmediata y mejora experiencia de usuario
-- **Validación del lado servidor**: Garantiza seguridad y maneja reglas complejas de negocio
-- **Enfoque combinado**: Crea aplicaciones robustas, amigables y seguras
-- **Mejora progresiva**: Funciona incluso si JavaScript está deshabilitado
 
-> 🛡️ **Recordatorio de seguridad**: ¡Nunca confíes solo en la validación cliente! Usuarios malintencionados pueden evadir estas validaciones, por lo que la validación en servidor es esencial para seguridad e integridad de datos.
+**Por qué necesitas ambas capas:**
+- **Validación del lado del cliente**: Proporciona comentarios inmediatos y mejora la experiencia del usuario
+- **Validación del lado del servidor**: Garantiza la seguridad y gestiona reglas de negocio complejas
+- **Enfoque combinado**: Crea aplicaciones robustas, fáciles de usar y seguras
+- **Mejora progresiva**: Funciona incluso cuando JavaScript está deshabilitado
+
+> 🛡️ **Recordatorio de seguridad**: ¡Nunca confíes únicamente en la validación del lado del cliente! Los usuarios malintencionados pueden eludir las comprobaciones del lado del cliente, por lo que la validación del lado del servidor es esencial para la seguridad y la integridad de los datos.
 
 ### ⚡ **Lo que puedes hacer en los próximos 5 minutos**
-- [ ] Prueba tu formulario con datos inválidos para ver mensajes de validación
-- [ ] Intenta enviar el formulario con JavaScript desactivado para ver validación HTML5
-- [ ] Abre DevTools del navegador e inspecciona datos del formulario enviados al servidor
-- [ ] Experimenta con diferentes tipos de entrada para ver cambios en teclado móvil
+- [ ] Prueba tu formulario con datos no válidos para ver los mensajes de validación
+- [ ] Intenta enviar el formulario con JavaScript deshabilitado para ver la validación HTML5
+- [ ] Abre las DevTools del navegador e inspecciona los datos del formulario que se envían al servidor
+- [ ] Experimenta con distintos tipos de entrada para ver los cambios en el teclado móvil
 
 ### 🎯 **Lo que puedes lograr en esta hora**
-- [ ] Completa el quiz post-lección y comprende conceptos de manejo de formularios
-- [ ] Implementa el desafío de validación completa con retroalimentación en tiempo real
-- [ ] Agrega estilos CSS para crear formularios con apariencia profesional
-- [ ] Crea manejo de errores para nombres de usuario duplicados y errores de servidor
+- [ ] Completa el cuestionario posterior a la lección y comprende los conceptos de gestión de formularios
+- [ ] Implementa el desafío de validación integral con comentarios en tiempo real
+- [ ] Añade estilos CSS para crear formularios de aspecto profesional
+- [ ] Crea un manejo de errores para nombres de usuario duplicados y errores del servidor
 - [ ] Añade campos de confirmación de contraseña con validación de coincidencia
 
-### 📅 **Tu camino semanal para dominar formularios**
-- [ ] Completa la app bancaria completa con características avanzadas de formularios
+### 📅 **Tu recorrido de una semana para dominar los formularios**
+- [ ] Completa la aplicación bancaria con funciones avanzadas para formularios
 - [ ] Implementa capacidades de carga de archivos para fotos de perfil o documentos
-- [ ] Añade formularios con múltiples pasos con indicadores de progreso y gestión de estado
-- [ ] Crea formularios dinámicos que se adapten según selecciones del usuario
-- [ ] Implementa autoguardado y recuperación de formularios para mejor experiencia
-- [ ] Añade validación avanzada como verificación de email y formato de teléfono
+- [ ] Añade formularios de varios pasos con indicadores de progreso y gestión del estado
+- [ ] Crea formularios dinámicos que se adapten según las selecciones del usuario
+- [ ] Implementa el guardado automático y la recuperación de formularios para mejorar la experiencia del usuario
+- [ ] Añade validaciones avanzadas, como verificación de correo electrónico y formato de números de teléfono
 
-### 🌟 **Tu dominio mensual del desarrollo frontend**
-- [ ] Construye aplicaciones complejas de formularios con lógica condicional y flujos de trabajo
-- [ ] Aprende librerías y frameworks de formularios para desarrollo rápido
-- [ ] Domina directrices de accesibilidad y principios de diseño inclusivo
-- [ ] Implementa internacionalización y localización para formularios globales
-- [ ] Crea librerías reutilizables de componentes de formularios y sistemas de diseño
-- [ ] Contribuye a proyectos open source de formularios y comparte mejores prácticas
+### 🌟 **Tu recorrido de un mes para dominar el desarrollo frontend**
+- [ ] Crea aplicaciones de formularios complejas con lógica condicional y flujos de trabajo
+- [ ] Aprende a usar bibliotecas y frameworks de formularios para desarrollar con rapidez
+- [ ] Domina las pautas de accesibilidad y los principios del diseño inclusivo
+- [ ] Implementa la internacionalización y localización para formularios globales
+- [ ] Crea bibliotecas reutilizables de componentes de formularios y sistemas de diseño
+- [ ] Contribuye a proyectos de formularios de código abierto y comparte las mejores prácticas
 
-## 🎯 Tu línea de tiempo para dominar el desarrollo de formularios
+## 🎯 Cronograma para dominar el desarrollo de formularios
 
 ```mermaid
 timeline
-    title Desarrollo de Formularios y Progresión en el Aprendizaje de la Experiencia del Usuario
+    title Form Development & User Experience Learning Progression
     
-    section Fundamentos de HTML (15 minutos)
-        Formas Semánticas: Elementos de formulario
-                      : Tipos de entrada
-                      : Etiquetas y accesibilidad
-                      : Mejora progresiva
+    section HTML Foundation (15 minutes)
+        Semantic Forms: Form elements
+                      : Input types
+                      : Labels and accessibility
+                      : Progressive enhancement
         
-    section Integración de JavaScript (25 minutos)
-        Manejo de Eventos: Envío de formularios
-                      : Recolección de datos
-                      : Comunicación AJAX
-                      : Patrones async/await
+    section JavaScript Integration (25 minutes)
+        Event Handling: Form submission
+                      : Data collection
+                      : AJAX communication
+                      : Async/await patterns
         
-    section Sistemas de Validación (35 minutos)
-        Seguridad Multinivel: Validación HTML5
-                            : Lógica del lado del cliente
-                            : Verificación del lado del servidor
-                            : Manejo de errores
+    section Validation Systems (35 minutes)
+        Multi-layer Security: HTML5 validation
+                            : Client-side logic
+                            : Server-side verification
+                            : Error handling
         
-    section Experiencia de Usuario (45 minutos)
-        Pulido de Interfaz: Estados de carga
-                        : Mensajes de éxito
-                        : Recuperación de errores
-                        : Características de accesibilidad
+    section User Experience (45 minutes)
+        Interface Polish: Loading states
+                        : Success messaging
+                        : Error recovery
+                        : Accessibility features
         
-    section Patrones Avanzados (1 semana)
-        Formularios Profesionales: Validación dinámica
-                          : Flujos de trabajo en varios pasos
-                          : Carga de archivos
-                          : Retroalimentación en tiempo real
+    section Advanced Patterns (1 week)
+        Professional Forms: Dynamic validation
+                          : Multi-step workflows
+                          : File uploads
+                          : Real-time feedback
         
-    section Habilidades Empresariales (1 mes)
-        Aplicaciones de Producción: Bibliotecas de formularios
-                               : Estrategias de pruebas
-                               : Optimización de rendimiento
-                               : Mejores prácticas de seguridad
+    section Enterprise Skills (1 month)
+        Production Applications: Form libraries
+                               : Testing strategies
+                               : Performance optimization
+                               : Security best practices
 ```
-### 🛠️ Resumen de tu toolkit para desarrollo de formularios
+
+### 🛠️ Resumen de tu conjunto de herramientas para desarrollar formularios
 
 Tras completar esta lección, ahora dominas:
-- **Formularios HTML5**: Estructura semántica, tipos de entrada y accesibilidad
-- **Manejo de formularios con JavaScript**: Gestión de eventos, recopilación de datos y comunicación AJAX
-- **Arquitectura de validación**: Validación en múltiples capas para seguridad y experiencia de usuario
-- **Programación asíncrona**: Fetch API moderna y patrones async/await
-- **Gestión de errores**: Manejo integral de errores y sistemas de retroalimentación para usuarios
-- **Diseño de experiencia de usuario**: Estados de carga, mensajes de éxito y recuperación de errores
-- **Mejora progresiva**: Formularios que funcionan en todos los navegadores y capacidades
+- **Formularios HTML5**: Estructura semántica, tipos de entrada y funciones de accesibilidad
+- **Gestión de formularios con JavaScript**: Gestión de eventos, recopilación de datos y comunicación AJAX
+- **Arquitectura de validación**: Validación multicapa para la seguridad y la experiencia del usuario
+- **Programación asíncrona**: API Fetch moderna y patrones async/await
+- **Gestión de errores**: Manejo integral de errores y sistemas de comentarios para el usuario
+- **Diseño de la experiencia del usuario**: Estados de carga, mensajes de éxito y recuperación ante errores
+- **Mejora progresiva**: Formularios que funcionan en todos los navegadores y con todas las capacidades
 
-**Aplicaciones del mundo real**: Tus habilidades de desarrollo de formularios aplican directamente en:
+**Aplicaciones en el mundo real**: Tus habilidades para desarrollar formularios se aplican directamente a:
 - **Aplicaciones de comercio electrónico**: Procesos de pago, registro de cuentas y formularios de pago
-- **Software empresarial**: Sistemas de entrada de datos, interfaces de reporte y flujos de trabajo
-- **Gestión de contenido**: Plataformas de publicación, contenido generado por usuarios e interfaces administrativas
+- **Software empresarial**: Sistemas de introducción de datos, interfaces de informes y aplicaciones de flujos de trabajo
+- **Gestión de contenidos**: Plataformas de publicación, contenido generado por usuarios e interfaces administrativas
 - **Aplicaciones financieras**: Interfaces bancarias, plataformas de inversión y sistemas de transacciones
-- **Sistemas de salud**: Portales para pacientes, programación de citas y formularios médicos
-- **Plataformas educativas**: Registro de cursos, herramientas de evaluación y gestión de aprendizaje
+- **Sistemas sanitarios**: Portales para pacientes, programación de citas y formularios de historiales médicos
+- **Plataformas educativas**: Inscripción en cursos, herramientas de evaluación y gestión del aprendizaje
 
 **Habilidades profesionales adquiridas**: Ahora puedes:
-- **Diseñar** formularios accesibles que funcionen para todos los usuarios incluidos con discapacidades
-- **Implementar** validación segura que previene corrupción de datos y vulnerabilidades
-- **Crear** interfaces responsivas que provean retroalimentación clara y guía
-- **Depurar** interacciones complejas de formularios con herramientas de desarrollo y análisis de red
-- **Optimizar** rendimiento de formularios mediante manejo eficiente de datos y estrategias de validación
+- **Diseñar** formularios accesibles que funcionen para todos los usuarios, incluidas las personas con discapacidades
+- **Implementar** validación segura de formularios que evite la corrupción de datos y las vulnerabilidades de seguridad
+- **Crear** interfaces de usuario adaptables que proporcionen comentarios y orientación claros
+- **Depurar** interacciones complejas de formularios con las herramientas de desarrollo del navegador y el análisis de red
+- **Optimizar** el rendimiento de los formularios mediante estrategias eficientes de gestión y validación de datos
 
 **Conceptos de desarrollo frontend dominados**:
-- **Arquitectura dirigida por eventos**: Manejo de interacción y sistemas de respuesta
-- **Programación asíncrona**: Comunicación servidor no bloqueante y manejo de errores
-- **Validación de datos**: Revisiones de seguridad e integridad cliente y servidor
-- **Diseño de experiencia de usuario**: Interfaces intuitivas que guían hacia el éxito
-- **Ingeniería de accesibilidad**: Diseño inclusivo que funciona para diversas necesidades
+- **Arquitectura basada en eventos**: Gestión de la interacción del usuario y sistemas de respuesta
+- **Programación asíncrona**: Comunicación no bloqueante con el servidor y manejo de errores
+- **Validación de datos**: Comprobaciones de seguridad e integridad del lado del cliente y del servidor
+- **Diseño de la experiencia del usuario**: Interfaces intuitivas que guían a los usuarios hacia el éxito
+- **Ingeniería de accesibilidad**: Diseño inclusivo que se adapta a las diversas necesidades de los usuarios
 
-**Próximo nivel**: ¡Estás listo para explorar librerías avanzadas, implementar reglas complejas o construir sistemas empresariales de recolección de datos!
+**Siguiente nivel**: ¡Estás listo para explorar bibliotecas avanzadas de formularios, implementar reglas de validación complejas o crear sistemas empresariales de recopilación de datos!
 
-🌟 **Logro desbloqueado**: ¡Has construido un sistema completo de manejo de formularios con validación profesional, manejo de errores y patrones de experiencia de usuario!
-
----
-
-
+🌟 **Logro desbloqueado**: ¡Has creado un sistema completo de gestión de formularios con validación profesional, manejo de errores y patrones de experiencia del usuario!
 
 ---
 
-## Desafío Agente de GitHub Copilot 🚀
 
-Usa el modo Agente para completar el siguiente desafío:
 
-**Descripción:** Mejora el formulario de registro con validación completa en el lado cliente y retroalimentación para el usuario. Este desafío te ayudará a practicar la validación de formularios, el manejo de errores y la mejora de la experiencia con retroalimentación interactiva.
-**Indicación:** Crea un sistema completo de validación de formularios para el formulario de registro que incluya: 1) Retroalimentación de validación en tiempo real para cada campo mientras el usuario escribe, 2) Mensajes de validación personalizados que aparecen debajo de cada campo de entrada, 3) Un campo de confirmación de contraseña con validación de coincidencia, 4) Indicadores visuales (como marcas de verificación verdes para campos válidos y advertencias rojas para los inválidos), 5) Un botón de envío que solo se habilita cuando todas las validaciones se cumplen. Utiliza atributos de validación HTML5, CSS para estilizar los estados de validación y JavaScript para el comportamiento interactivo.
+---
 
-Aprende más sobre [agent mode](https://code.visualstudio.com/blogs/2025/02/24/introducing-copilot-agent-mode) aquí.
+## Desafío del agente GitHub Copilot 🚀
+
+Usa el modo Agent para completar el siguiente desafío:
+
+**Descripción:** Mejora el formulario de registro con una validación completa del lado del cliente y comentarios para el usuario. Este desafío te ayudará a practicar la validación de formularios, el manejo de errores y la mejora de la experiencia del usuario mediante comentarios interactivos.
+
+**Consigna:** Crea un sistema completo de validación del formulario de registro que incluya: 1) Comentarios de validación en tiempo real para cada campo mientras el usuario escribe, 2) Mensajes de validación personalizados que aparezcan debajo de cada campo de entrada, 3) Un campo de confirmación de contraseña con validación de coincidencia, 4) Indicadores visuales (como marcas de verificación verdes para los campos válidos y advertencias rojas para los no válidos), 5) Un botón de envío que solo se habilite cuando todas las validaciones se hayan superado. Usa atributos de validación de HTML5, CSS para aplicar estilos a los estados de validación y JavaScript para el comportamiento interactivo.
+
+Obtén más información sobre el [modo de agente](https://code.visualstudio.com/blogs/2025/02/24/introducing-copilot-agent-mode) aquí.
 
 ## 🚀 Desafío
 
 Muestra un mensaje de error en el HTML si el usuario ya existe.
 
-Aquí tienes un ejemplo de cómo puede verse la página de inicio de sesión final después de un poco de estilo:
+Este es un ejemplo de cómo podría verse la página de inicio de sesión final después de aplicar algunos estilos:
 
-![Captura de pantalla de la página de inicio de sesión después de agregar estilos CSS](../../../../translated_images/es/result.96ef01f607bf856a.webp)
+![Captura de pantalla de la página de inicio de sesión después de añadir estilos CSS](../../../../translated_images/es/result.96ef01f607bf856a.webp)
 
-## Cuestionario posterior a la clase
+## Cuestionario posterior a la lección
 
-[Cuestionario posterior a la clase](https://ff-quizzes.netlify.app/web/quiz/44)
+[Cuestionario posterior a la lección](https://ff-quizzes.netlify.app/web/quiz/44)
 
-## Revisión y autoestudio
+## Repaso y estudio autónomo
 
-Los desarrolladores han sido muy creativos con sus esfuerzos de construcción de formularios, especialmente en cuanto a estrategias de validación. Aprende sobre diferentes flujos de formularios explorando [CodePen](https://codepen.io/); ¿puedes encontrar algunos formularios interesantes e inspiradores?
+Los desarrolladores han sido muy creativos al crear formularios, especialmente en lo que respecta a las estrategias de validación. Descubre diferentes flujos de formularios explorando [CodePen](https://codepen.io); ¿puedes encontrar algunos formularios interesantes e inspiradores?
 
 ## Tarea
 
-[Estiliza tu aplicación bancaria](assignment.md)
+[Aplica estilos a tu aplicación bancaria](assignment.md)
 
 ---
 
 <!-- CO-OP TRANSLATOR DISCLAIMER START -->
-**Aviso Legal**:  
-Este documento ha sido traducido utilizando el servicio de traducción automática [Co-op Translator](https://github.com/Azure/co-op-translator). Aunque nos esforzamos por lograr precisión, tenga en cuenta que las traducciones automáticas pueden contener errores o inexactitudes. El documento original en su idioma nativo debe considerarse la fuente autorizada. Para información crítica, se recomienda la traducción profesional realizada por humanos. No nos hacemos responsables de malentendidos o interpretaciones erróneas que surjan del uso de esta traducción.
+**Descargo de responsabilidad**:
+Este documento ha sido traducido utilizando el servicio de traducción automática [Co-op Translator](https://github.com/Azure/co-op-translator). Aunque nos esforzamos por la precisión, tenga en cuenta que las traducciones automatizadas pueden contener errores o inexactitudes. El documento original en su idioma nativo debe considerarse la fuente autorizada. Para información crítica, se recomienda una traducción profesional humana. No somos responsables de cualquier malentendido o interpretación errónea que surja del uso de esta traducción.
 <!-- CO-OP TRANSLATOR DISCLAIMER END -->

@@ -1,12 +1,16 @@
-# Kör koden
+# Starta chattens frontend
+
+Starta [Python-backend](../backend/python/README.md) först. Öppna en andra terminal i den här frontend-mappen och kör:
 
 ```sh
 npx http-server -p 3000
 ```
 
-Hitta `BASE_URL` i `app.js` och ändra den så att den matchar URL:en för backend.
+Öppna `http://localhost:3000` och skicka ett meddelande. Standard `BASE_URL` i `app.js` redan pekar på `http://localhost:5000`. Ändra den bara om din backend lyssnar på en annan adress.
 
 ---
 
-**Ansvarsfriskrivning**:  
-Detta dokument har översatts med hjälp av AI-översättningstjänsten [Co-op Translator](https://github.com/Azure/co-op-translator). Även om vi strävar efter noggrannhet, bör det noteras att automatiska översättningar kan innehålla fel eller inexaktheter. Det ursprungliga dokumentet på dess originalspråk bör betraktas som den auktoritativa källan. För kritisk information rekommenderas professionell mänsklig översättning. Vi ansvarar inte för eventuella missförstånd eller feltolkningar som kan uppstå vid användning av denna översättning.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Ansvarsfriskrivning**:
+Detta dokument har översatts med hjälp av AI-översättningstjänsten [Co-op Translator](https://github.com/Azure/co-op-translator). Även om vi strävar efter noggrannhet, var vänlig notera att automatiska översättningar kan innehålla fel eller brister. Det ursprungliga dokumentet på dess modersmål bör betraktas som den auktoritativa källan. För kritisk information rekommenderas professionell mänsklig översättning. Vi ansvarar inte för några missförstånd eller feltolkningar som uppstår till följd av användningen av denna översättning.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

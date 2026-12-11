@@ -1,23 +1,28 @@
 - Traductions
-  - [English (United States)](../../../docs/README)
-  - [বাংলা](../../../docs/README.bn)
-  - [中文(中国)](../../../docs/README.zh-cn)
-  - [中文(台湾)](../../../docs/README.zh-tw)
-  - [Español](../../../docs/README.es)
-  - [Français](../../../docs/README.fr)
-  - [Ελληνικά](../../../docs/README.el)
-  - [हिन्दी](../../../docs/README.hi)
-  - [Bahasa Melayu](../../../docs/README.ms)
-  - [മലയാളം](../../../docs/README.ml)
-  - [தமிழ்](../../../docs/README.ta)
-  - [తెలుగు](../../../docs/README.te)
-  - [Bahasa Indonesia](../../../docs/README.id)
-  - [Italiano](../../../docs/README.it)
-  - [日本語](../../../docs/README.ja)
-  - [Nederlands](../../../docs/README.nl)
-  - [नेपाली](../../../docs/README.np)
-  - [Português](../../../docs/README.pt)
-  - [Русский](../../../docs/README.ru)
+  - [anglais (États-Unis)](/README.md)
+  - [bengali](../bn/README.md)
+  - [chinois (Chine)](../zh-CN/README.md)
+  - [chinois (Taïwan)](../zh-TW/README.md)
+  - [espagnol](../es/README.md)
+  - [français](./README.md)
+  - [grec](../el/README.md)
+  - [hindi](../hi/README.md)
+  - [malais](../ms/README.md)
+  - [malayalam](../ml/README.md)
+  - [tamoul](../ta/README.md)
+  - [télougou](../te/README.md)
+  - [indonésien](../id/README.md)
+  - [italien](../it/README.md)
+  - [japonais](../ja/README.md)
+  - [néerlandais](../nl/README.md)
+  - [népalais](../ne/README.md)
+  - [portugais (Brésil)](../pt-BR/README.md)
+  - [portugais (Portugal)](../pt-PT/README.md)
+  - [russe](../ru/README.md)
 
-**Avertissement** :  
-Ce document a été traduit à l'aide du service de traduction automatique [Co-op Translator](https://github.com/Azure/co-op-translator). Bien que nous nous efforcions d'assurer l'exactitude, veuillez noter que les traductions automatisées peuvent contenir des erreurs ou des inexactitudes. Le document original dans sa langue d'origine doit être considéré comme la source faisant autorité. Pour des informations critiques, il est recommandé de recourir à une traduction humaine professionnelle. Nous déclinons toute responsabilité en cas de malentendus ou d'interprétations erronées résultant de l'utilisation de cette traduction.
+---
+
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Avertissement** :
+Ce document a été traduit à l'aide du service de traduction automatique [Co-op Translator](https://github.com/Azure/co-op-translator). Bien que nous nous efforçions d'assurer l'exactitude, veuillez noter que les traductions automatisées peuvent contenir des erreurs ou des inexactitudes. Le document original dans sa langue native doit être considéré comme la source faisant autorité. Pour les informations critiques, il est recommandé de recourir à une traduction professionnelle réalisée par un humain. Nous ne saurions être tenus responsables des malentendus ou erreurs d'interprétation découlant de l'utilisation de cette traduction.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

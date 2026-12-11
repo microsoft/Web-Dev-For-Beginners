@@ -1,90 +1,92 @@
 # Základy JavaScriptu: Datové typy
 
-![JavaScript Basics - Data types](../../../../translated_images/cs/webdev101-js-datatypes.4cc470179730702c.webp)
+![Základy JavaScriptu – datové typy](../../../../translated_images/cs/webdev101-js-datatypes.4cc470179730702c.webp)
 > Sketchnote od [Tomomi Imura](https://twitter.com/girlie_mac)
 
 ```mermaid
 journey
-    title Vaše dobrodružství s datovými typy v JavaScriptu
-    section Základy
-      Proměnné & Konstanta: 5: You
-      Syntax deklarace: 4: You
-      Koncept přiřazení: 5: You
-    section Základní typy
-      Čísla & Matematika: 4: You
-      Řetězce & Text: 5: You
-      Booleany & Logika: 4: You
-    section Uplatnění znalostí
-      Převod typů: 4: You
-      Příklady z praxe: 5: You
-      Nejlepší postupy: 5: You
+    title Your JavaScript Data Types Adventure
+    section Foundation
+      Variables & Constants: 5: You
+      Declaration Syntax: 4: You
+      Assignment Concepts: 5: You
+    section Core Types
+      Numbers & Math: 4: You
+      Strings & Text: 5: You
+      Booleans & Logic: 4: You
+    section Apply Knowledge
+      Type Conversion: 4: You
+      Real-world Examples: 5: You
+      Best Practices: 5: You
 ```
-Datové typy jsou jedním ze základních konceptů v JavaScriptu, se kterými se setkáte v každém programu, který napíšete. Představte si datové typy jako systém třídění používaný starověkými knihovníky v Alexandrii – měli specifická místa pro svitky s poezií, matematikou a historickými záznamy. JavaScript organizuje informace podobným způsobem do různých kategorií pro různé druhy dat.
 
-V této lekci prozkoumáme základní datové typy, které umožňují fungování JavaScriptu. Naučíte se, jak pracovat s čísly, textem, hodnotami pravda/nepravda a pochopíte, proč je výběr správného typu zásadní pro vaše programy. Tyto koncepty mohou zpočátku působit abstraktně, ale s praxí se stanou druhou přirozeností.
+Datové typy jsou jedním ze základních konceptů JavaScriptu, se kterými se setkáte v každém programu, který napíšete. Představte si datové typy jako systém třídění, který používali dávní alexandrijští knihovníci – měli vyhrazená místa pro svitky s poezií, matematikou a historickými záznamy. JavaScript organizuje informace podobným způsobem do různých kategorií podle jejich typu.
 
-Porozumění datovým typům zpřehlední vše ostatní v JavaScriptu. Stejně jako architekti potřebují znát různé stavební materiály před postavením katedrály, tyto základy budou podporou všeho, co budete dále tvořit.
+V této lekci prozkoumáme základní datové typy, díky kterým JavaScript funguje. Naučíte se pracovat s čísly, textem, pravdivými a/nepravdivými hodnotami a pochopíte, proč je pro vaše programy důležité zvolit správný typ. Tyto koncepty se mohou zpočátku zdát abstraktní, ale praxí vám přejdou do krve.
 
-## Přednáškový kvíz
-[Přednáškový kvíz](https://ff-quizzes.netlify.app/web/)
+Když porozumíte datovým typům, všechno ostatní v JavaScriptu vám bude mnohem jasnější. Stejně jako architekti potřebují před stavbou katedrály znát různé stavební materiály, i tyto základy budou oporou všemu, co budete v budoucnu vytvářet.
 
-Tato lekce pokrývá základy JavaScriptu, jazyka, který umožňuje interaktivitu na webu.
+## Kvíz před lekcí
+[Kvíz před lekcí](https://ff-quizzes.netlify.app/web/quiz/7)
 
-> Tuto lekci můžete absolvovat na [Microsoft Learn](https://docs.microsoft.com/learn/modules/web-development-101-variables/?WT.mc_id=academic-77807-sagibbon)!
+Tato lekce se věnuje základům JavaScriptu, jazyka, který zajišťuje interaktivitu na webu.
 
-[![Variables](https://img.youtube.com/vi/JNIXfGiDWM8/0.jpg)](https://youtube.com/watch?v=JNIXfGiDWM8 "Variables in JavaScript")
+> Tuto lekci si můžete projít na [Microsoft Learn](https://learn.microsoft.com/training/modules/web-development-101-variables/?WT.mc_id=academic-77807-sagibbon)!
 
-[![Data Types in JavaScript](https://img.youtube.com/vi/AWfA95eLdq8/0.jpg)](https://youtube.com/watch?v=AWfA95eLdq8 "Data Types in JavaScript")
+[![Proměnné](https://img.youtube.com/vi/JNIXfGiDWM8/0.jpg)](https://youtube.com/watch?v=JNIXfGiDWM8 "Variables in JavaScript")
 
-> 🎥 Klikněte na obrázky výše pro videa o proměnných a datových typech
+[![Datové typy v JavaScriptu](https://img.youtube.com/vi/AWfA95eLdq8/0.jpg)](https://youtube.com/watch?v=AWfA95eLdq8 "Data Types in JavaScript")
 
-Začněme s proměnnými a datovými typy, které je vyplňují!
+> 🎥 Kliknutím na obrázky výše si přehrajete videa o proměnných a datových typech
+
+Začněme proměnnými a datovými typy, které obsahují!
 
 ```mermaid
 mindmap
   root((JavaScript Data))
-    Proměnné
+    Variables
       let myVar
       const PI = 3.14
       var oldStyle
-    Primární Typy
+    Primitive Types
       number
         42
         3.14
         -5
       string
-        "Ahoj"
-        'Svět'
-        `Šablona`
+        "Hello"
+        'World'
+        `Template`
       boolean
-        pravda
-        nepravda
+        true
+        false
       undefined
       null
-    Operace
-      Aritmetické
+    Operations
+      Arithmetic
         + - * / %
-      Metody Řetězců
-        konkatenace
-        šablonové literály
-      Převod Typů
-        implicitní
-        explicitní
+      String Methods
+        concatenation
+        template literals
+      Type Conversion
+        implicit
+        explicit
 ```
+
 ## Proměnné
 
-Proměnné jsou základní stavební kameny programování. Jako označené nádoby, které používali středověcí alchymisté ke skladování různých látek, proměnné vám umožňují uchovávat informace a přiřadit jim popisný název, abyste na ně mohli později odkazovat. Potřebujete si zapamatovat něčí věk? Uložte jej do proměnné s názvem `age`. Chcete sledovat uživatelské jméno? Uchovávejte jej v proměnné s názvem `userName`.
+Proměnné jsou základními stavebními kameny programování. Podobně jako označené nádoby, do kterých středověcí alchymisté ukládali různé látky, umožňují proměnné uchovávat informace a pojmenovat je tak, abyste se na ně mohli později odkazovat. Potřebujete si zapamatovat něčí věk? Uložte ho do proměnné s názvem `age`. Chcete sledovat jméno uživatele? Uchovávejte ho v proměnné s názvem `userName`.
 
-Zaměříme se na moderní přístup k vytváření proměnných v JavaScriptu. Techniky, které se zde naučíte, představují léta vývoje jazyka a osvědčené postupy vyvinuté programátorskou komunitou.
+Zaměříme se na moderní způsob vytváření proměnných v JavaScriptu. Postupy, které se zde naučíte, vycházejí z dlouholetého vývoje jazyka a osvědčených postupů programátorské komunity.
 
-Vytvoření a **deklarace** proměnné má následující syntax: **[keyword] [name]**. Skládá se ze dvou částí:
+Vytvoření a **deklarace** proměnné má následující syntaxi **[keyword] [name]**. Skládá se ze dvou částí:
 
-- **Klíčové slovo**. Použijte `let` pro proměnné, které se mohou měnit, nebo `const` pro hodnoty, které zůstávají stejné.
-- **Název proměnné**, tedy popisný název, který si sami zvolíte.
+- **Klíčové slovo**. Použijte `let` pro proměnné, jejichž hodnota se může měnit, nebo `const` pro hodnoty, které zůstávají stejné.
+- **Název proměnné**, jde o výstižný název, který si zvolíte sami.
 
-✅ Klíčové slovo `let` bylo představeno v ES6 a poskytuje vaší proměnné tzv. _blokový rozsah_. Doporučuje se používat `let` nebo `const` místo staršího klíčového slova `var`. O blokových rozsazích budeme mluvit podrobněji v budoucích částech.
+✅ Klíčové slovo `let` bylo zavedeno v ES6 a dává proměnné takzvaný _blokový rozsah platnosti_. Doporučuje se používat `let` nebo `const` namísto staršího klíčového slova `var` . Blokovým rozsahům platnosti se budeme podrobněji věnovat v dalších částech.
 
-### Úkol - práce s proměnnými
+### Úkol – práce s proměnnými
 
 1. **Deklarujte proměnnou**. Začněme vytvořením naší první proměnné:
 
@@ -92,34 +94,34 @@ Vytvoření a **deklarace** proměnné má následující syntax: **[keyword] [n
     let myVariable;
     ```
 
-   **Co se tím dosahuje:**
-   - Říkáme JavaScriptu, aby vytvořil úložné místo s názvem `myVariable`
-   - JavaScript vyhradí v paměti prostor pro tuto proměnnou
-   - Proměnná momentálně nemá žádnou hodnotu (undefined)
+   **Co se tím provede:**
+   - Tím JavaScriptu říkáte, aby vytvořil úložné místo s názvem `myVariable`
+   - JavaScript této proměnné vyhradí místo v paměti
+   - Proměnná zatím nemá žádnou hodnotu (nedefinováno)
 
-2. **Přiřaďte hodnotu**. Nyní vložme něco do naší proměnné:
+2. **Přiřaďte jí hodnotu**. Teď do proměnné něco vložme:
 
     ```javascript
     myVariable = 123;
     ```
 
    **Jak funguje přiřazení:**
-   - Operátor `=` přiřadí hodnotu 123 naší proměnné
-   - Proměnná nyní obsahuje tuto hodnotu místo undefined
-   - Na tuto hodnotu můžete ve svém kódu odkazovat pomocí `myVariable`
+   - Operátor `=` přiřadí naší proměnné hodnotu 123
+   - Proměnná nyní obsahuje tuto hodnotu, místo aby byla nedefinovaná
+   - Na tuto hodnotu se můžete odkazovat v celém kódu pomocí `myVariable`
 
-   > Poznámka: použití `=` v této lekci znamená, že používáme "přiřazovací operátor", který slouží k nastavení hodnoty proměnné. Nevyjadřuje rovnítko v matematickém smyslu.
+   > Poznámka: použitím `=` v této lekci máme na mysli použití „operátoru přiřazení“, který slouží k nastavení hodnoty proměnné. Nevyjadřuje rovnost.
 
-3. **Udělejte to chytře**. Spojme tyto dva kroky dohromady:
+3. **Udělejte to chytře**. Ve skutečnosti můžeme oba kroky spojit:
 
     ```javascript
     let myVariable = 123;
     ```
 
-    **Toto řešení je efektivnější:**
-    - Prohlašujete proměnnou a zároveň ji přiřazujete hodnotu v jednom příkazu
-    - Je to standardní postup mezi vývojáři
-    - Zkracuje kód, přičemž zůstává jasný
+    **Tento postup je efektivnější:**
+    - Proměnnou deklarujete a přiřadíte jí hodnotu v jediném příkazu
+    - Jde o běžný postup mezi vývojáři
+    - Zkracuje kód a přitom zachovává jeho srozumitelnost
 
 4. **Změňte názor**. Co když chceme uložit jiné číslo?
 
@@ -127,134 +129,135 @@ Vytvoření a **deklarace** proměnné má následující syntax: **[keyword] [n
    myVariable = 321;
    ```
 
-   **Pochopení přepisování:**
-   - Proměnná nyní obsahuje 321 místo 123
-   - Původní hodnota je nahrazena – proměnné uchovávají vždy jen jednu hodnotu
-   - Tato proměnlivost je klíčovou charakteristikou proměnných deklarovaných pomocí `let`
+   **Pochopení opětovného přiřazení:**
+   - Proměnná nyní obsahuje hodnotu 321 namísto 123
+   - Předchozí hodnota se nahradí – proměnné uchovávají vždy jen jednu hodnotu
+   - Právě tato proměnlivost je hlavní vlastností proměnných deklarovaných pomocí `let`
 
-   ✅ Vyzkoušejte si to! Můžete psát JavaScript přímo ve svém prohlížeči. Otevřete okno prohlížeče a přejděte do Nástrojů pro vývojáře. V konzoli najdete výzvu; napište `let myVariable = 123`, stiskněte Enter, pak napište `myVariable`. Co se stalo? O těchto konceptech se dozvíte více v dalších lekcích.
+   ✅ Vyzkoušejte si to! JavaScript můžete psát přímo v prohlížeči. Otevřete okno prohlížeče a přejděte do vývojářských nástrojů. V konzoli najdete výzvu; zadejte `let myVariable = 123`, stiskněte Enter a potom zadejte `myVariable`. Co se stane? V dalších lekcích se o těchto konceptech dozvíte více.
 
-### 🧠 **Kontrola ovládání proměnných: Cítíte se pohodlně?**
+### 🧠 **Ověřte si znalosti proměnných: osvojte si základy**
 
-**Podívejme se, jak rozumíte proměnným:**
-- Dokážete vysvětlit rozdíl mezi deklarací a přiřazením proměnné?
-- Co se stane, když použijete proměnnou dříve, než ji deklarujete?
-- Kdy byste zvolili `let` místo `const` pro proměnnou?
+**Ukažme si, jak si s proměnnými rozumíte:**
+- Dokážete vysvětlit rozdíl mezi deklarováním a přiřazením hodnoty proměnné?
+- Co se stane, když se pokusíte použít proměnnou před její deklarací?
+- Kdy byste pro proměnnou zvolili `let` namísto `const` ?
 
 ```mermaid
 stateDiagram-v2
     [*] --> Declared: let myVar
     Declared --> Assigned: myVar = 123
     Assigned --> Reassigned: myVar = 456
-    Assigned --> [*]: Proměnná je připravená!
-    Reassigned --> [*]: Aktualizovaná hodnota
+    Assigned --> [*]: Variable ready!
+    Reassigned --> [*]: Updated value
     
     note right of Declared
-        Proměnná existuje, ale
-        nemá hodnotu (undefined)
+        Variable exists but
+        has no value (undefined)
     end note
     
     note right of Assigned
-        Proměnná obsahuje
-        hodnotu 123
+        Variable contains
+        the value 123
     end note
 ```
-> **Rychlý tip**: Myslete na proměnné jako na označené úložné krabice. Vytvoříte krabici (`let`), vložíte do ní něco (`=`) a později můžete obsah vyměnit, pokud je to potřeba!
+
+> **Rychlý tip**: Představte si proměnné jako označené úložné schránky. Vytvoříte schránku (`let`), něco do ní vložíte (`=`)a později můžete její obsah podle potřeby vyměnit!
 
 ## Konstanty
 
-Někdy je potřeba ukládat informace, které by se během běhu programu neměly měnit. Přemýšlejte o konstantách jako o matematických principech, které Euclid stanovil ve starověkém Řecku – jakmile byly dokázány a zapsány, zůstaly neměnné pro veškeré budoucí použití.
+Někdy potřebujete uchovávat informace, které se během běhu programu nikdy nesmějí změnit. Představte si konstanty jako matematické principy, které ustanovil Eukleidés ve starověkém Řecku – jakmile byly dokázány a zaznamenány, zůstaly neměnné pro veškeré budoucí použití.
 
-Konstanty fungují podobně jako proměnné, ale s důležitým omezením: jakmile jim přiřadíte hodnotu, ta se už nemůže změnit. Tato neměnnost pomáhá zabránit náhodným změnám kritických hodnot ve vašem programu.
+Konstanty fungují podobně jako proměnné, ale mají jedno důležité omezení: jakmile jim přiřadíte hodnotu, už ji nelze změnit. Tato neměnnost pomáhá předcházet nechtěným úpravám důležitých hodnot ve vašem programu.
 
-Deklarace a inicializace konstanty následuje stejné principy jako u proměnné, s výjimkou klíčového slova `const`. Konstanty se obvykle deklarují velkými písmeny.
+Deklarace a inicializace konstanty se řídí stejnými zásadami jako u proměnné, s výjimkou `const` klíčového slova. Konstanty se obvykle deklarují výhradně velkými písmeny.
 
 ```javascript
 const MY_VARIABLE = 123;
 ```
 
-**Co tento kód dělá:**
-- **Vytvoří** konstantu s názvem `MY_VARIABLE` s hodnotou 123
-- **Používá** velká písmena pro pojmenování konstant
+**Tento kód dělá následující:**
+- **Vytvoří** konstantu s názvem `MY_VARIABLE` a hodnotou 123
+- **Používá** konvenci, podle které se názvy konstant zapisují velkými písmeny
 - **Zabraňuje** jakýmkoli budoucím změnám této hodnoty
 
-Konstanty mají dvě hlavní pravidla:
+Pro konstanty platí dvě hlavní pravidla:
 
-- **Musíte jim hned přiřadit hodnotu** – prázdné konstanty nejsou povolené!
-- **Hodnotu nikdy nemůžete změnit** – JavaScript vyhodí chybu, pokud to zkusíte. Podívejme se na příklad:
+- **Hned při jejich deklaraci jim musíte přiřadit hodnotu** – prázdné konstanty nejsou povoleny!
+- **Tuto hodnotu nikdy nemůžete změnit** – JavaScript vyvolá chybu, pokud se o to pokusíte. Ukažme si, co tím myslím:
 
-   **Jednoduchá hodnota** - Následující není povoleno:
+   **Jednoduchá hodnota** – Následující není povoleno:
    
       ```javascript
       const PI = 3;
-      PI = 4; // není povoleno
+      PI = 4; // not allowed
       ```
 
    **Co si zapamatovat:**
-   - **Pokusy** o přepsání konstanty vyvolají chybu
-   - **Chrání** důležité hodnoty před náhodnými změnami
-   - **Zajišťuje**, že hodnota zůstane konzistentní v průběhu celého programu
+   - **Pokusy** o opětovné přiřazení hodnoty konstantě způsobí chybu
+   - **Chrání** důležité hodnoty před nechtěnými změnami
+   - **Zajišťuje** konzistentní hodnotu v celém programu
  
-   **Reference na objekt je chráněna** - Následující není povoleno:
+   **Odkaz na objekt je chráněn** – Následující není povoleno:
    
       ```javascript
       const obj = { a: 3 };
-      obj = { b: 5 } // není povoleno
+      obj = { b: 5 } // not allowed
       ```
 
-   **Porozumění těmto konceptům:**
+   **Pochopení těchto konceptů:**
    - **Zabraňuje** nahrazení celého objektu novým objektem
-   - **Chrání** referenci na původní objekt
-   - **Udržuje** identitu objektu v paměti
+   - **Chrání** odkaz na původní objekt
+   - **Zachovává** identitu objektu v paměti
 
-    **Hodnota objektu není chráněna** - Následující je povoleno:
+    **Object value is not protected** - The following IS allowed:
     
       ```javascript
       const obj = { a: 3 };
-      obj.a = 5;  // povoleno
+      obj.a = 5;  // allowed
       ```
 
-      **Co se zde děje:**
-      - **Mění** hodnotu vlastnosti uvnitř objektu
-      - **Udržuje** stejnou referenci na objekt
-      - **Ukazuje**, že obsah objektu se může změnit, zatímco reference zůstává konstantní
+      **Breaking down what happens here:**
+      - **Modifies** the property value inside the object
+      - **Keeps** the same object reference
+      - **Demonstrates** that object contents can change while the reference stays constant
 
-   > Poznámka: `const` znamená, že reference je chráněna před přepsáním. Hodnota ale není _neměnná_ a může se změnit, zejména pokud jde o složitější konstrukty jako objekty.
+   > Poznámka: `const` znamená, že odkaz je chráněn před opětovným přiřazením. Hodnota však není _neměnná_ a může se měnit, zejména jde-li o složitou strukturu, jako je objekt.
 
 ## Datové typy
 
-JavaScript organizuje informace do různých kategorií nazývaných datové typy. Tento koncept připomíná, jak starověcí učenci kategorizovali znalosti – Aristotelés rozlišoval různé typy uvažování, protože věděl, že logické principy nelze jednotně použít na poezii, matematiku a přírodní filosofii.
+JavaScript organizuje informace do různých kategorií zvaných datové typy. Tento koncept připomíná způsob, jakým dávní učenci třídili vědění – Aristoteles rozlišoval různé druhy uvažování a věděl, že logické principy nelze uplatňovat stejně na poezii, matematiku a přírodní filozofii.
 
-Datové typy jsou důležité, protože různé operace pracují s různými druhy informací. Stejně jako nemůžete provádět aritmetiku s názvem osoby nebo seřadit matematickou rovnici podle abecedy, JavaScript vyžaduje pro každou operaci odpovídající datový typ. Porozumění tomu zabraňuje chybám a činí váš kód spolehlivějším.
+Datové typy jsou důležité, protože různé operace pracují s různými druhy informací. Stejně jako nelze počítat se jménem člověka ani řadit matematickou rovnici podle abecedy, JavaScript vyžaduje pro každou operaci odpovídající datový typ. Když tomu porozumíte, předejdete chybám a váš kód bude spolehlivější.
 
-Proměnné mohou ukládat různé typy hodnot, jako jsou čísla a text. Tyto různé druhy hodnot jsou známy jako **datový typ**. Datové typy jsou důležitou součástí vývoje softwaru, protože pomáhají vývojářům rozhodovat, jak by měl být kód napsán a jak by měl software běžet. Navíc některé datové typy mají jedinečné vlastnosti, které pomáhají transformovat nebo získat další informace z hodnoty.
+Proměnné mohou uchovávat mnoho různých druhů hodnot, například čísla a text. Tyto různé druhy hodnot se označují jako **datový typ**. Datové typy jsou důležitou součástí vývoje softwaru, protože pomáhají vývojářům rozhodovat o tom, jak má být kód napsán a jak má software fungovat. Některé datové typy mají navíc jedinečné vlastnosti, které umožňují hodnotu upravovat nebo z ní získávat další informace.
 
-✅ Datové typy jsou také označovány jako primitivní datové typy JavaScriptu, protože jsou nejzákladnějšími typy dat poskytovanými jazykem. Existuje 7 primitivních datových typů: string, number, bigint, boolean, undefined, null a symbol. Věnujte chvíli vizualizaci, co by každý z těchto primitiv mohl představovat. Co je to `zebra`? Co třeba `0`? `true`?
+✅ Datové typy se také označují jako primitivní datové typy JavaScriptu, protože jde o nejnižší úroveň datových typů, které jazyk poskytuje. Existuje 7 primitivních datových typů: string, number, bigint, boolean, undefined, null a symbol. Zkuste si představit, co by každá z těchto primitivních hodnot mohla představovat. Co je `zebra`? A co třeba `0`? `true`?
 
 ### Čísla
 
-Čísla jsou nejpřímějším datovým typem v JavaScriptu. Ať už pracujete s celými čísly jako 42, desetinnými jako 3.14 nebo zápornými čísly jako -5, JavaScript s nimi zachází jednotně.
+Čísla jsou v JavaScriptu nejjednodušším datovým typem. Ať už pracujete s celými čísly, jako je 42, desetinnými čísly, jako je 3.14, nebo zápornými čísly, jako je -5, JavaScript s nimi zachází jednotně.
 
-Vzpomněli jste si na naši předchozí proměnnou? Ta hodnota 123, kterou jsme uložili, byla ve skutečnosti datového typu číslo:
+Vzpomínáte na naši dřívější proměnnou? Hodnota 123, kterou jsme do ní uložili, byla ve skutečnosti datovým typem číslo:
 
 ```javascript
 let myVariable = 123;
 ```
 
 **Klíčové vlastnosti:**
-- JavaScript automaticky rozpoznává číselné hodnoty
+- JavaScript číselné hodnoty rozpoznává automaticky
 - S těmito proměnnými můžete provádět matematické operace
-- Není potřeba explicitní deklarace typu
+- Není nutné výslovně deklarovat typ
 
-Proměnné mohou uchovávat všechny typy čísel, včetně desetinných nebo záporných. Čísla lze také používat s aritmetickými operátory, které jsou probrány v [následující části](../../../../2-js-basics/1-data-types).
+Proměnné mohou uchovávat všechny druhy čísel, včetně desetinných a záporných. Čísla lze také používat s aritmetickými operátory, kterým se věnuje [následující část](#arithmetic-operators).
 
 ```mermaid
 flowchart LR
-    A["🔢 Čísla"] --> B["➕ Sčítání"]
-    A --> C["➖ Odčítání"]
-    A --> D["✖️ Násobení"]
-    A --> E["➗ Dělení"]
-    A --> F["📊 Zbytek %"]
+    A["🔢 Numbers"] --> B["➕ Addition"]
+    A --> C["➖ Subtraction"]
+    A --> D["✖️ Multiplication"]
+    A --> E["➗ Division"]
+    A --> F["📊 Remainder %"]
     
     B --> B1["1 + 2 = 3"]
     C --> C1["5 - 3 = 2"]
@@ -269,48 +272,50 @@ flowchart LR
     style E fill:#e0f2f1
     style F fill:#fce4ec
 ```
+
 ### Aritmetické operátory
 
-Aritmetické operátory vám umožňují provádět matematické výpočty v JavaScriptu. Tyto operátory se řídí stejnými principy, jaké používali matematici po staletí – stejné symboly, které se objevily v pracích učenců jako Al-Chvárizmí, který vyvinul algebraickou notaci.
+Aritmetické operátory umožňují provádět matematické výpočty v JavaScriptu. Tyto operátory se řídí stejnými principy, jaké matematici používají už po staletí – jde o stejné symboly, které se objevovaly v dílech učenců, jako byl al-Chvárizmí, jenž rozvinul algebraický zápis.
 
-Operátory fungují, jak byste očekávali z tradiční matematiky: plus pro sčítání, minus pro odčítání a tak dále.
+Operátory fungují podle očekávání vycházejícího z tradiční matematiky: plus pro sčítání, minus pro odčítání a tak dále.
 
-Existuje několik typů operátorů, které můžete použít při aritmetických funkcích, některé jsou uvedeny zde:
+Při provádění aritmetických operací lze použít několik typů operátorů; některé z nich jsou uvedeny zde:
 
-| Symbol | Popis                                                                 | Příklad                         |
-| ------ | -------------------------------------------------------------------- | ------------------------------ |
-| `+`    | **Sčítání**: Vypočítá součet dvou čísel                             | `1 + 2 //očekávaná odpověď je 3`  |
-| `-`    | **Odčítání**: Vypočítá rozdíl dvou čísel                           | `1 - 2 //očekávaná odpověď je -1` |
-| `*`    | **Násobení**: Vypočítá součin dvou čísel                            | `1 * 2 //očekávaná odpověď je 2`  |
-| `/`    | **Dělení**: Vypočítá podíl dvou čísel                              | `1 / 2 //očekávaná odpověď je 0.5`|
-| `%`    | **Zbytek po dělení**: Vypočítá zbytek po dělení dvou čísel        | `1 % 2 //očekávaná odpověď je 1`  |
+| Symbol | Popis                                                              | Příklad                          |
+| ------ | ------------------------------------------------------------------------ | -------------------------------- |
+| `+`    | **Sčítání**: Vypočítá součet dvou čísel                          | `1 + 2 //expected answer is 3`   |
+| `-`    | **Odčítání**: Vypočítá rozdíl dvou čísel                | `1 - 2 //expected answer is -1`  |
+| `*`    | **Násobení**: Vypočítá součin dvou čísel                | `1 * 2 //expected answer is 2`   |
+| `/`    | **Dělení**: Vypočítá podíl dvou čísel                     | `1 / 2 //expected answer is 0.5` |
+| `%`    | **Zbytek po dělení**: Vypočítá zbytek po dělení dvou čísel | `1 % 2 //expected answer is 1`   |
 
-✅ Vyzkoušejte si to! Vyzkoušejte aritmetickou operaci v konzoli vašeho prohlížeče. Překvapily vás výsledky?
+✅ Vyzkoušejte si to! Vyzkoušejte aritmetickou operaci v konzoli svého prohlížeče. Překvapí vás výsledky?
 
-### 🧮 **Kontrola matematických dovedností: Vypočítáváme s jistotou**
+### 🧮 **Ověřte si matematické dovednosti: počítejte s jistotou**
 
-**Otestujte své matematické znalosti:**
-- Jaký je rozdíl mezi `/` (dělení) a `%` (zbytek)?
-- Dokážete odhadnout, co je `10 % 3`? (Nápověda: není to 3.33...)
-- Proč by mohl být operátor zbytku užitečný v programování?
+**Ověřte si, jak rozumíte aritmetice:**
+- Jaký je rozdíl mezi `/` (dělením) a `%` (zbytkem po dělení)?
+- Dokážete předpovědět, čemu se rovná `10 % 3` ? (Nápověda: není to 3,33...)
+- Proč by se operátor zbytku po dělení mohl v programování hodit?
 
 ```mermaid
-pie title "Použití operací s čísly v JavaScriptu"
-    "Sčítání (+)" : 35
-    "Odčítání (-)" : 20
-    "Násobení (*)" : 20
-    "Dělení (/)" : 15
-    "Zbytek po dělení (%)" : 10
+pie title "JavaScript Number Operations Usage"
+    "Addition (+)" : 35
+    "Subtraction (-)" : 20
+    "Multiplication (*)" : 20
+    "Division (/)" : 15
+    "Remainder (%)" : 10
 ```
-> **Pohled z praxe**: Operátor zbytku (%) je skvělý na kontrolu, zda jsou čísla sudá/lichá, tvorbu vzorů nebo cyklování přes pole!
 
-### Řetězce (Strings)
+> **Praktické využití**: Operátor zbytku po dělení (%) se skvěle hodí ke zjištění, zda jsou čísla sudá/nebo lichá, k vytváření vzorů či k cyklickému procházení polí!
 
-V JavaScriptu jsou textová data reprezentována jako řetězce. Termín „string“ pochází z konceptu znaků navázaných za sebe do sekvence, stejně jako písaři v středověkých klášterech spojovali písmena do slov a vět ve svých rukopisech.
+### Řetězce
 
-Řetězce jsou základní pro webový vývoj. Každý text, který se zobrazí na webu – uživatelská jména, popisky tlačítek, chybové zprávy, obsah – je zpracováván jako řetězec. Porozumění řetězcům je nezbytné pro tvorbu funkčních uživatelských rozhraní.
+Textová data se v JavaScriptu reprezentují jako řetězce. Pojem „řetězec“ vychází z představy znaků navázaných za sebou, podobně jako písaři ve středověkých klášterech spojovali písmena do slov a vět ve svých rukopisech.
 
-Řetězce jsou sady znaků, které jsou uzavřeny v jednoduchých nebo dvojitých uvozovkách.
+Řetězce jsou základem vývoje webu. Každý text zobrazený na webové stránce – uživatelská jména, popisky tlačítek, chybové zprávy i obsah – se zpracovává jako řetězcová data. Porozumění řetězcům je nezbytné pro tvorbu funkčních uživatelských rozhraní.
+
+Řetězce jsou posloupnosti znaků uzavřené mezi jednoduchými nebo dvojitými uvozovkami.
 
 ```javascript
 'This is a string'
@@ -318,27 +323,27 @@ V JavaScriptu jsou textová data reprezentována jako řetězce. Termín „stri
 let myString = 'This is a string value stored in a variable';
 ```
 
-**Porozumění těmto konceptům:**
-- **Používá** jednoduché `'` nebo dvojité `"` uvozovky pro definici řetězců
-- **Uchovává** textová data, která mohou obsahovat písmena, číslice i symboly
+**Pochopení těchto konceptů:**
+- **Používá** buď jednoduché uvozovky `'` nebo dvojité uvozovky `"` k vymezení řetězců
+- **Uchovává** textová data, která mohou obsahovat písmena, čísla i symboly
 - **Přiřazuje** řetězcové hodnoty proměnným pro pozdější použití
-- **Vyžaduje** uvozovky k odlišení textu od názvů proměnných
+- **Vyžaduje** uvozovky, které odlišují text od názvů proměnných
 
-Nezapomeňte použít uvozovky při psaní řetězce, jinak JavaScript bude předpokládat, že jde o název proměnné.
+Při zápisu řetězce nezapomeňte použít uvozovky, jinak bude JavaScript předpokládat, že jde o název proměnné.
 
 ```mermaid
 flowchart TD
-    A["📝 Řetězce"] --> B["Jednoduché uvozovky"]
-    A --> C["Dvojité uvozovky"]
-    A --> D["Šablonové literály"]
+    A["📝 Strings"] --> B["Single Quotes"]
+    A --> C["Double Quotes"]
+    A --> D["Template Literals"]
     
     B --> B1["'Hello World'"]
     C --> C1["\"Hello World\""]
     D --> D1["`Hello \${name}`"]
     
-    E["Operace s řetězci"] --> F["Konkatenace"]
-    E --> G["Vkládání do šablony"]
-    E --> H["Délka a metody"]
+    E["String Operations"] --> F["Concatenation"]
+    E --> G["Template Insertion"]
+    E --> H["Length & Methods"]
     
     F --> F1["'Hello' + ' ' + 'World'"]
     G --> G1["`Hello \${firstName} \${lastName}`"]
@@ -349,112 +354,115 @@ flowchart TD
     style D fill:#e8f5e8
     style G fill:#e8f5e8
 ```
+
 ### Formátování řetězců
 
-Manipulace s řetězci vám umožňuje kombinovat textové prvky, začleňovat proměnné a vytvářet dynamický obsah reagující na stav programu. Tato technika vám umožňuje text tvořit programově.
+Manipulace s řetězci umožňuje spojovat textové prvky, vkládat proměnné a vytvářet dynamický obsah, který reaguje na stav programu. Díky této technice můžete vytvářet text programově.
 
-Často je potřeba spojit více řetězců dohromady – tento proces se nazývá konkatenace.
-Pro **spojení** dvou nebo více řetězců, tedy jejich spojení dohromady, použijte operátor `+`.
+Často potřebujete spojit více řetězců dohromady – tomuto procesu se říká konkatenace.
 
-```javascript
-let myString1 = "Hello";
-let myString2 = "World";
-
-myString1 + myString2 + "!"; //Ahoj světe!
-myString1 + " " + myString2 + "!"; //Ahoj světe!
-myString1 + ", " + myString2 + "!"; //Ahoj, světe!
-```
-
-**Krok za krokem, co se děje:**
-- **Spojuje** více řetězců pomocí operátoru `+`
-- **Spojuje** řetězce přímo bez mezer v prvním příkladu
-- **Přidává** mezery `" "` mezi řetězce pro lepší čitelnost
-- **Vkládá** interpunkci jako čárky pro správné formátování
-
-✅ Proč v JavaScriptu platí `1 + 1 = 2`, ale `'1' + '1' = 11`? Zamyslete se. A co `'1' + 1`?
-
-**Šablonové literály** jsou další způsob formátování řetězců, místo uvozovek se používají zpětné apostrofy. Všechno, co není obyčejný text, musí být vloženo do zástupných znaků `${ }`. To zahrnuje i proměnné, které mohou být řetězci.
+Chcete-li **zřetězit** dva nebo více řetězců, tedy je spojit, použijte operátor `+` .
 
 ```javascript
 let myString1 = "Hello";
 let myString2 = "World";
 
-`${myString1} ${myString2}!` //Ahoj světe!
-`${myString1}, ${myString2}!` //Ahoj, světe!
+myString1 + myString2 + "!"; //HelloWorld!
+myString1 + " " + myString2 + "!"; //Hello World!
+myString1 + ", " + myString2 + "!"; //Hello, World!
 ```
 
-**Pojďme si to vysvětlit:**
-- **Používá** zpětné apostrofy `` ` `` místo obyčejných uvozovek pro šablonové literály
-- **Vkládá** proměnné přímo pomocí `${}` syntaxe zástupných znaků
-- **Zachovává** přesně mezery a formátování, jak je napsáno
-- **Nabízí** čistší způsob vytváření složitých řetězců s proměnnými
+**Následuje popis jednotlivých kroků:**
+- **Spojí** více řetězců pomocí operátoru `+` .
+- **Spojí** řetězce přímo za sebou, bez mezer v prvním příkladu
+- **Přidá** mezery `" "` mezi řetězce, aby byl výsledek přehlednější
+- **Vloží** interpunkční znaménka, například čárky, a vytvoří správně formátovaný text
 
-Formátování můžete dosáhnout oběma způsoby, ale šablonové literály respektují všechny mezery a přerušení řádků.
+✅ Proč se `1 + 1 = 2` v JavaScriptu, ale `'1' + '1' = 11?` Zamyslete se nad tím. A co `'1' + 1`?
 
-✅ Kdy byste použili šablonový literál místo obyčejného řetězce?
+**Řetězcové literály šablon** jsou dalším způsobem formátování řetězců. Místo uvozovek se používá zpětný apostrof. Vše, co není prostý text, musí být umístěno do zástupných výrazů `${ }`. Patří sem všechny proměnné, které mohou obsahovat řetězce.
 
-### 🔤 **Ověření mistrovství v práci s řetězci: Sebevědomí v manipulaci s textem**
+```javascript
+let myString1 = "Hello";
+let myString2 = "World";
 
-**Zhodnoťte své dovednosti s řetězci:**
-- Dokážete vysvětlit, proč `'1' + '1'` je `'11'` místo `2`?
-- Který způsob spojování řetězců vám přijde čitelnější: konkatenace nebo šablonové literály?
-- Co se stane, když zapomenete uvozovky kolem řetězce?
+`${myString1} ${myString2}!` //Hello World!
+`${myString1}, ${myString2}!` //Hello, World!
+```
+
+**Pojďme si jednotlivé části vysvětlit:**
+- **Používají** zpětné apostrofy `` ` `` místo běžných uvozovek k vytváření řetězcových literálů šablon
+- **Vkládají** proměnné přímo pomocí `${}` syntaxe zástupných výrazů
+- **Zachovávají** mezery a formátování přesně tak, jak jsou zapsány
+- **Nabízejí** čistší způsob vytváření složitých řetězců s proměnnými
+
+Svých cílů při formátování můžete dosáhnout oběma způsoby, ale řetězcové literály šablon zachovávají mezery i zalomení řádků.
+
+✅ Kdy byste použili řetězcový literál šablony a kdy běžný řetězec?
+
+### 🔤 **Ověření zvládnutí řetězců: jistota při práci s textem**
+
+**Ověřte si své znalosti řetězců:**
+- Dokážete vysvětlit, proč `'1' + '1'` se rovná `'11'` místo `2`?
+- Která metoda práce s řetězci je podle vás přehlednější: konkatenace, nebo řetězcové literály šablon?
+- Co se stane, když kolem řetězce zapomenete uvozovky?
 
 ```mermaid
 stateDiagram-v2
-    [*] --> PlainText: "Ahoj"
+    [*] --> PlainText: "Hello"
     [*] --> Variable: name = "Alice"
     PlainText --> Concatenated: + " " + name
     Variable --> Concatenated
-    PlainText --> Template: `Ahoj ${name}`
+    PlainText --> Template: `Hello ${name}`
     Variable --> Template
-    Concatenated --> Result: "Ahoj Alice"
+    Concatenated --> Result: "Hello Alice"
     Template --> Result
     
     note right of Concatenated
-        Tradiční metoda
-        Více rozvláčná
+        Traditional method
+        More verbose
     end note
     
     note right of Template
-        Moderní syntaxe ES6
-        Čistší & čitelnější
+        Modern ES6 syntax
+        Cleaner & more readable
     end note
 ```
-> **Profesionální tip**: Šablonové literály jsou obvykle preferovány pro složitější vytváření řetězců, protože jsou přehlednější a krásně zvládají víceřádkové řetězce!
 
-### Boolean (logické hodnoty)
+> **Tip**: U složitějšího sestavování řetězců se obecně upřednostňují řetězcové literály šablon, protože jsou přehlednější a skvěle si poradí s víceřádkovými řetězci!
 
-Booleany představují nejjednodušší formu dat: mohou mít pouze jednu ze dvou hodnot – `true` nebo `false`. Tento binární logický systém má původ v práci George Boola, matematika z 19. století, který vyvinul Booleovu algebru.
+### Logické hodnoty
 
-I přes svou jednoduchost jsou booleany nezbytné pro logiku programu. Umožňují kódu rozhodovat se na základě podmínek – jestli je uživatel přihlášen, jestli bylo stisknuto tlačítko, nebo zda jsou splněna určitá kritéria.
+Logické hodnoty představují nejjednodušší formu dat: mohou nabývat pouze jedné ze dvou hodnot – `true` nebo `false`. Tento systém binární logiky vychází z práce George Boolea, matematika z 19. století, který vytvořil Booleovu algebru.
 
-Booleany mohou mít pouze dvě hodnoty: `true` nebo `false`. Pomáhají rozhodnout, které části kódu se mají vykonat, když jsou splněny určité podmínky. V mnoha případech pomáhají [operátory](../../../../2-js-basics/1-data-types) nastavit hodnotu booleanu a často si všimnete a píšete proměnné, které jsou inicializovány nebo jejichž hodnoty jsou aktualizovány s pomocí operátoru.
+Navzdory své jednoduchosti jsou logické hodnoty pro logiku programu nezbytné. Umožňují kódu rozhodovat na základě podmínek – například zda je uživatel přihlášený, zda bylo kliknuto na tlačítko nebo zda jsou splněna určitá kritéria.
+
+Logické hodnoty mohou nabývat pouze dvou hodnot: `true` nebo `false`. Logické hodnoty mohou pomoci rozhodnout, které řádky kódu se mají spustit, když jsou splněny určité podmínky. V mnoha případech [operátory](#arithmetic-operators) pomáhají nastavit hodnotu logické proměnné a často si všimnete, že proměnné inicializujete nebo aktualizujete jejich hodnoty pomocí operátoru.
 
 ```javascript
 let myTrueBool = true;
 let myFalseBool = false;
 ```
 
-**Výše jsme:**
-- **Vytvořili** proměnnou, která uchovává boolean `true`
-- **Ukázali**, jak uložit boolean `false`
-- **Použili** přesná klíčová slova `true` a `false` (bez uvozovek)
-- **Připravili** tyto proměnné pro použití v podmínkách
+**Ve výše uvedeném příkladu jsme:**
+- **Vytvořili** proměnnou, která ukládá logickou hodnotu `true`
+- **Ukázali** jak uložit logickou hodnotu `false`
+- **Použili** přesná klíčová slova `true` a `false` (bez nutnosti uvozovek)
+- **Připravili** tyto proměnné k použití v podmíněných příkazech
 
-✅ Proměnná může být považována za „truthy“, pokud se vyhodnotí jako boolean `true`. Zajímavé je, že v JavaScriptu [jsou všechny hodnoty truthy, pokud nejsou definovány jako falsy](https://developer.mozilla.org/docs/Glossary/Truthy).
+✅ Proměnnou lze považovat za „truthy“, pokud se vyhodnotí jako logická hodnota `true`. Zajímavé je, že v JavaScriptu jsou [všechny hodnoty truthy, pokud nejsou definovány jako falsy](https://developer.mozilla.org/docs/Glossary/Truthy).
 
 ```mermaid
 flowchart LR
-    A["🔘 Booleovské hodnoty"] --> B["true"]
+    A["🔘 Boolean Values"] --> B["true"]
     A --> C["false"]
     
-    D["Pravdivé hodnoty"] --> D1["'hello'"]
+    D["Truthy Values"] --> D1["'hello'"]
     D --> D2["42"]
     D --> D3["[]"]
     D --> D4["{}"]
     
-    E["Nepravdivé hodnoty"] --> E1["false"]
+    E["Falsy Values"] --> E1["false"]
     E --> E2["0"]
     E --> E3["''"]
     E --> E4["null"]
@@ -466,49 +474,51 @@ flowchart LR
     style D fill:#e3f2fd
     style E fill:#fff3e0
 ```
-### 🎯 **Ověření logiky Boolean: Dovednosti rozhodování**
 
-**Otestujte své pochopení booleanů:**
-- Proč si myslíte, že JavaScript má kromě `true` a `false` i hodnoty "truthy" a "falsy"?
+### 🎯 **Ověření logických hodnot: schopnost rozhodovat**
+
+**Ověřte si své znalosti logických hodnot:**
+- Proč si myslíte, že JavaScript používá hodnoty „truthy“ a „falsy“ i jiné než jen `true` a `false`?
 - Dokážete předpovědět, která z těchto hodnot je falsy: `0`, `"0"`, `[]`, `"false"`?
-- Jak by mohly být booleany užitečné při řízení toku programu?
+- Jak mohou být logické hodnoty užitečné při řízení toku programu?
 
 ```mermaid
-pie title "Běžné použití Booleovských hodnot"
-    "Podmíněná logika" : 40
-    "Stav uživatele" : 25
-    "Přepínače funkcí" : 20
-    "Validace" : 15
+pie title "Common Boolean Use Cases"
+    "Conditional Logic" : 40
+    "User State" : 25
+    "Feature Toggles" : 20
+    "Validation" : 15
 ```
-> **Pamatujte**: V JavaScriptu je pouze 6 hodnot, které jsou falsy: `false`, `0`, `""`, `null`, `undefined` a `NaN`. Vše ostatní je truthy!
+
+> **Nezapomeňte**: V JavaScriptu existuje pouze 6 hodnot typu falsy: `false`, `0`, `""`, `null`, `undefined`, a `NaN`. Všechny ostatní jsou truthy!
 
 ---
 
-## 📊 **Shrnutí vašeho nástroje pro datové typy**
+## 📊 **Shrnutí sady nástrojů pro práci s datovými typy**
 
 ```mermaid
 graph TD
-    A["🎯 Datové typy JavaScriptu"] --> B["📦 Proměnné"]
-    A --> C["🔢 Čísla"]
-    A --> D["📝 Řetězce"]
-    A --> E["🔘 Booleovy hodnoty"]
+    A["🎯 JavaScript Data Types"] --> B["📦 Variables"]
+    A --> C["🔢 Numbers"]
+    A --> D["📝 Strings"]
+    A --> E["🔘 Booleans"]
     
-    B --> B1["let měnitelná"]
-    B --> B2["const neměnná"]
+    B --> B1["let mutable"]
+    B --> B2["const immutable"]
     
     C --> C1["42, 3.14, -5"]
     C --> C2["+ - * / %"]
     
-    D --> D1["'uvozovky' nebo \\\"uvozovky\\\""]
-    D --> D2["`šablonové literály`"]
+    D --> D1["'quotes' or \\\"quotes\\\""]
+    D --> D2["`template literals`"]
     
-    E --> E1["pravda nebo nepravda"]
-    E --> E2["pravdivé vs nepravdivé"]
+    E --> E1["true or false"]
+    E --> E2["truthy vs falsy"]
     
-    F["⚡ Klíčové pojmy"] --> F1["Typ záleží pro operace"]
-    F --> F2["JavaScript je dynamicky typovaný"]
-    F --> F3["Proměnné mohou měnit typ"]
-    F --> F4["Názvy rozlišují velikost písmen"]
+    F["⚡ Key Concepts"] --> F1["Type matters for operations"]
+    F --> F2["JavaScript is dynamically typed"]
+    F --> F3["Variables can change types"]
+    F --> F4["Naming is case-sensitive"]
     
     style A fill:#e3f2fd
     style B fill:#e8f5e8
@@ -517,93 +527,95 @@ graph TD
     style E fill:#e0f2f1
     style F fill:#fce4ec
 ```
-## Výzva GitHub Copilot Agenta 🚀
 
-Použijte režim Agent k dokončení následující výzvy:
+## Výzva pro agenta GitHub Copilot 🚀
 
-**Popis:** Vytvořte správce osobních informací, který demonstruje všechny datové typy JavaScriptu, které jste se v této lekci naučili, a přitom zpracovává reálné scénáře dat.
+Pomocí režimu agenta vyřešte následující výzvu:
 
-**Zadání:** Napište program v JavaScriptu, který vytvoří objekt profilu uživatele obsahující: jméno osoby (řetězec), věk (číslo), stav studenta (boolean), oblíbené barvy jako pole a objekt adresy se ulicí, městem a PSČ. Zahrňte funkce pro zobrazení informací profilu a aktualizaci jednotlivých polí. Ukažte konkatenaci řetězců, šablonové literály, aritmetické operace s věkem a logiku boolean pro stav studenta.
+**Popis:** Vytvořte správce osobních údajů, který předvede všechny datové typy JavaScriptu probírané v této lekci a bude pracovat s daty z reálného světa.
 
-Více o [režimu agenta](https://code.visualstudio.com/blogs/2025/02/24/introducing-copilot-agent-mode) se dozvíte zde.
+**Zadání:** Vytvořte program v JavaScriptu, který vytvoří objekt uživatelského profilu obsahující jméno osoby (řetězec), věk (číslo), informaci o tom, zda je studentem (logická hodnota), oblíbené barvy jako pole a objekt adresy s vlastnostmi ulice, město a PSČ. Zahrňte funkce pro zobrazení informací profilu a aktualizaci jednotlivých polí. Předveďte konkatenaci řetězců, řetězcové literály šablon, aritmetické operace s věkem a logiku s logickými hodnotami pro informaci o studiu.
+
+Další informace o [režimu agenta](https://code.visualstudio.com/blogs/2025/02/24/introducing-copilot-agent-mode) najdete zde.
 
 ## 🚀 Výzva
 
-JavaScript má některé vlastnosti, které mohou vývojáře překvapit. Zde je klasický příklad k prozkoumání: zkuste zadat do konzole prohlížeče: `let age = 1; let Age = 2; age == Age` a sledujte výsledek. Vrátí `false` – dokážete přijít na důvod?
+Některé způsoby chování JavaScriptu mohou vývojáře zaskočit. Zde je klasický příklad k prozkoumání: zkuste zadat do konzole prohlížeče: `let age = 1; let Age = 2; age == Age` a sledujte výsledek. Vrátí `false` – dokážete zjistit proč?
 
-To je jeden z mnoha fenomenů JavaScriptu, které stojí za to znát. Dobrá znalost těchto zvláštností vám pomůže psát spolehlivější kód a efektivněji odstraňovat chyby.
+Jde o jedno z mnoha specifik JavaScriptu, která stojí za to znát. Znalost těchto zvláštností vám pomůže psát spolehlivější kód a efektivněji ladit problémy.
 
-## Kvíz po přednášce
-[Kvíz po přednášce](https://ff-quizzes.netlify.app)
+## Kvíz po lekci
+[Kvíz po lekci](https://ff-quizzes.netlify.app/web/quiz/8)
 
-## Přehled & Samostudium
+## Opakování a samostudium
 
-Podívejte se na [tento seznam JavaScript cvičení](https://css-tricks.com/snippets/javascript/) a vyzkoušejte si jedno. Co jste se naučili?
+Podívejte se na [tento seznam cvičení z JavaScriptu](https://css-tricks.com/snippets/javascript/) a zkuste jedno z nich. Co jste se naučili?
 
-## Zadání
+## Úkol
 
 [Procvičování datových typů](assignment.md)
 
-## 🚀 Váš časový plán zvládnutí datových typů v JavaScriptu
+## 🚀 Časová osa vašeho zvládnutí datových typů JavaScriptu
 
 ### ⚡ **Co zvládnete během příštích 5 minut**
-- [ ] Otevřete konzoli v prohlížeči a vytvořte 3 proměnné s různými datovými typy
+- [ ] Otevřete konzoli prohlížeče a vytvořte 3 proměnné s různými datovými typy
 - [ ] Vyzkoušejte výzvu: `let age = 1; let Age = 2; age == Age` a zjistěte, proč je výsledek false
-- [ ] Procvičte si spojování řetězců s vaším jménem a oblíbeným číslem
-- [ ] Otestujte, co se stane, když přidáte číslo k řetězci
+- [ ] Procvičte si konkatenaci řetězce se svým jménem a oblíbeným číslem
+- [ ] Vyzkoušejte, co se stane, když k řetězci přičtete číslo
 
-### 🎯 **Co zvládnete během této hodiny**
-- [ ] Dokončit kvíz po lekci a zopakovat případně nejasné pojmy
-- [ ] Vytvořit mini kalkulačku pro sčítání, odčítání, násobení a dělení dvou čísel
-- [ ] Vytvořit jednoduchý formátovač jmen pomocí šablonových literálů
-- [ ] Prozkoumat rozdíly mezi operátory porovnání `==` a `===`
-- [ ] Procvičit převody mezi různými datovými typy
+### 🎯 **Čeho můžete dosáhnout během této hodiny**
+- [ ] Dokončete kvíz po lekci a zopakujte si všechny nejasné pojmy
+- [ ] Vytvořte jednoduchou kalkulačku, která sčítá, odčítá, násobí a dělí dvě čísla
+- [ ] Vytvořte jednoduchý formátovač jmen pomocí řetězcových literálů šablon
+- [ ] Prozkoumejte rozdíly mezi `==` a `===` porovnávacími operátory
+- [ ] Procvičte si převádění mezi různými datovými typy
 
-### 📅 **Váš týdenní plán pro základy JavaScriptu**
-- [ ] Dokončit zadání s jistotou a kreativitou
-- [ ] Vytvořit osobní profilový objekt využívající všechny naučené datové typy
-- [ ] Procvičit si [JavaScript cvičení z CSS-Tricks](https://css-tricks.com/snippets/javascript/)
-- [ ] Vytvořit jednoduchý validátor formuláře využívající boolean logiku
-- [ ] Experimentovat s datovými typy pole a objekt (náhled na další lekce)
-- [ ] Připojit se k JavaScript komunitě a ptát se na datové typy
+### 📅 **Váš týdenní základ JavaScriptu**
+- [ ] Dokončete úkol s jistotou a kreativně
+- [ ] Vytvořte objekt osobního profilu s použitím všech probraných datových typů
+- [ ] Procvičujte s využitím [cvičení z JavaScriptu na CSS-Tricks](https://css-tricks.com/snippets/javascript/)
+- [ ] Vytvořte jednoduchý validátor formuláře s využitím logických hodnot
+- [ ] Experimentujte s datovými typy pole a objekt (ukázka nadcházejících lekcí)
+- [ ] Připojte se ke komunitě JavaScriptu a ptejte se na datové typy
 
-### 🌟 **Měsíční transformace**
-- [ ] Začlenit znalosti datových typů do větších programátorských projektů
-- [ ] Pochopit, kdy a proč použít který datový typ v reálných aplikacích
-- [ ] Pomáhat ostatním začátečníkům porozumět základům JavaScriptu
-- [ ] Vytvořit malou aplikaci pro správu různých typů uživatelských dat
-- [ ] Prozkoumat pokročilé koncepce datových typů jako přetypování a přísné rovnosti
-- [ ] Přispívat do open source JavaScript projektů vylepšením dokumentace
+### 🌟 **Vaše proměna během měsíce**
+- [ ] Využívejte znalosti datových typů ve větších programátorských projektech
+- [ ] Zjistěte, kdy a proč používat jednotlivé datové typy v reálných aplikacích
+- [ ] Pomozte ostatním začátečníkům porozumět základům JavaScriptu
+- [ ] Vytvořte malou aplikaci, která spravuje různé typy uživatelských dat
+- [ ] Prozkoumejte pokročilé koncepty datových typů, například koercí typů a striktní rovnost
+- [ ] Přispějte k open-source projektům v JavaScriptu vylepšením dokumentace
 
 ### 🧠 **Závěrečné ověření zvládnutí datových typů**
 
 **Oslavte své základy JavaScriptu:**
-- Který datový typ vás nejvíce překvapil svým chováním?
-- Jak pohodlně se cítíte vysvětlovat proměnné vs. konstanty příteli?
-- Co nejzajímavějšího jste objevili o typovém systému JavaScriptu?
-- Jakou reálnou aplikaci si dokážete představit, že vytvoříte s těmito základy?
+- Který datový typ vás svým chováním nejvíce překvapil?
+- Jak jistě se cítíte při vysvětlování rozdílu mezi proměnnými a konstantami kamarádovi?
+- Co nejzajímavějšího jste zjistili o typovém systému JavaScriptu?
+- Jakou aplikaci z reálného světa si dokážete představit vytvořit pomocí těchto základů?
 
 ```mermaid
 journey
-    title Vaše cesta k důvěře v JavaScript
-    section Dnes
-      Zmatený: 3: You
-      Zvědavý: 4: You
-      Nadšený: 5: You
-    section Tento týden
-      Procvičování: 4: You
-      Pochopení: 5: You
-      Tvorba: 5: You
-    section Příští měsíc
-      Řešení problémů: 5: You
-      Výuka ostatních: 5: You
-      Skutečné projekty: 5: You
+    title Your JavaScript Confidence Journey
+    section Today
+      Confused: 3: You
+      Curious: 4: You
+      Excited: 5: You
+    section This Week
+      Practicing: 4: You
+      Understanding: 5: You
+      Building: 5: You
+    section Next Month
+      Problem Solving: 5: You
+      Teaching Others: 5: You
+      Real Projects: 5: You
 ```
-> 💡 **Postavili jste základy!** Pochopení datových typů je jako naučit se abecedu před psaním příběhů. Každý JavaScriptový program, který kdy napíšete, bude používat tyto základní koncepty. Nyní máte stavební kameny k vytváření interaktivních webů, dynamických aplikací a řešení skutečných problémů pomocí kódu. Vítejte ve skvělém světě JavaScriptu! 🎉
+
+> 💡 **Položili jste základy!** Porozumět datovým typům je jako naučit se abecedu, než začnete psát příběhy. Každý program v JavaScriptu, který kdy napíšete, bude používat tyto základní koncepty. Nyní máte stavební kameny k vytváření interaktivních webů, dynamických aplikací a řešení problémů z reálného světa pomocí kódu. Vítejte v úžasném světě JavaScriptu! 🎉
 
 ---
 
 <!-- CO-OP TRANSLATOR DISCLAIMER START -->
-**Prohlášení o vyloučení odpovědnosti**:  
-Tento dokument byl přeložen pomocí AI překladatelské služby [Co-op Translator](https://github.com/Azure/co-op-translator). Přestože usilujeme o přesnost, mějte prosím na paměti, že automatické překlady mohou obsahovat chyby nebo nepřesnosti. Původní dokument v jeho rodném jazyce by měl být považován za autoritativní zdroj. Pro kritické informace je doporučeno využít profesionální lidský překlad. Nejsme odpovědní za jakékoliv nedorozumění nebo mylné interpretace vzniklé použitím tohoto překladu.
+**Prohlášení o omezení odpovědnosti**:
+Tento dokument byl přeložen pomocí AI překladatelské služby [Co-op Translator](https://github.com/Azure/co-op-translator). Přestože usilujeme o co největší přesnost, mějte prosím na paměti, že automatizované překlady mohou obsahovat chyby nebo nepřesnosti. Originální dokument v jeho mateřském jazyce by měl být považován za autoritativní zdroj. Pro kritické informace se doporučuje profesionální lidský překlad. Nejsme odpovědní za jakékoli nedorozumění nebo nesprávné interpretace vzniklé použitím tohoto překladu.
 <!-- CO-OP TRANSLATOR DISCLAIMER END -->

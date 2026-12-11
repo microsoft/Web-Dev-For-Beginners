@@ -1,139 +1,142 @@
-# Vytvoření bankovní aplikace část 3: Způsoby načítání a použití dat
+# Vytvoření bankovní aplikace, část 3: Metody načítání a používání dat
 
-Přemýšlejte o počítači Enterprise ve Star Treku – když kapitán Picard žádá o stav lodi, informace se objeví okamžitě, aniž by se celé rozhraní vypnulo a znovu sestavovalo. Tento plynulý tok informací je přesně to, co zde s dynamickým načítáním dat budujeme.
+Zamyslete se nad počítačem Enterprise ze Star Treku – když kapitán Picard požádá o stav lodi, informace se objeví okamžitě, aniž by se celé rozhraní vypnulo a znovu sestavilo. Právě takový plynulý tok informací zde vytváříme pomocí dynamického načítání dat.
 
-Vaše bankovní aplikace je nyní jako tištěné noviny – informativní, ale statická. Proměníme ji ve něco spíše jako velitelský sál NASA, kde data proudí neustále a aktualizují se v reálném čase, aniž by přerušovala práci uživatele.
+Vaše bankovní aplikace je teď jako tištěné noviny – informativní, ale statické. Proměníme ji v něco podobnějšího řídicímu středisku NASA, kde data neustále proudí a aktualizují se v reálném čase, aniž by narušovala pracovní postup uživatele.
 
-Naučíte se, jak komunikovat se servery asynchronně, jak pracovat s daty, která přicházejí v různých časech, a jak převést surové informace na něco smysluplného pro vaše uživatele. To je rozdíl mezi ukázkovým projektem a softwarem připraveným do ostrého provozu.
+Naučíte se asynchronně komunikovat se servery, pracovat s daty, která přicházejí v různou dobu, a převádět nezpracované informace na něco smysluplného pro uživatele. To je rozdíl mezi ukázkou a softwarem připraveným pro produkční nasazení.
 
-## ⚡ Co zvládnete za příštích 5 minut
+## ⚡ Co zvládnete během následujících 5 minut
 
 **Rychlá cesta pro zaneprázdněné vývojáře**
 
 ```mermaid
 flowchart LR
-    A[⚡ 5 minut] --> B[Nastavit API server]
-    B --> C[Otestovat získávání pomocí curl]
-    C --> D[Vytvořit přihlašovací funkci]
-    D --> E[Vidět data v akci]
+    A[⚡ 5 minutes] --> B[Set up API server]
+    B --> C[Test fetch with curl]
+    C --> D[Create login function]
+    D --> E[See data in action]
 ```
-- **Minuty 1-2**: Spusťte svůj API server (`cd api && npm start`) a otestujte připojení
-- **Minuta 3**: Vytvořte základní funkci `getAccount()` pomocí fetch
-- **Minuta 4**: Propojte přihlašovací formulář s `action="javascript:login()"`
-- **Minuta 5**: Otestujte přihlášení a sledujte, jak se data účtu objeví v konzoli
 
-**Rychlé testovací příkazy**:
+- **Minuta 1–2**: Spusťte server API (`cd api && npm start`) a otestujte připojení
+- **Minuta 3**: Vytvořte základní funkci `getAccount()` pomocí fetch
+- **Minuta 4**: Propojte přihlašovací formulář pomocí `action="javascript:login()"`
+- **Minuta 5**: Otestujte přihlášení a sledujte, jak se v konzoli zobrazují údaje o účtu
+
+**Příkazy pro rychlý test**:
 ```bash
-# Ověřit, že API běží
+# Verify API is running
 curl http://localhost:5000/api
 
-# Test načítání dat účtu
+# Test account data fetch
 curl http://localhost:5000/api/accounts/test
 ```
 
-**Proč je to důležité**: Za 5 minut uvidíte kouzlo asynchronního načítání dat, které pohání každou moderní webovou aplikaci. Je to základ, díky kterému aplikace působí rychle a živě.
+**Proč na tom záleží**: Během 5 minut uvidíte kouzlo asynchronního načítání dat, které pohání každou moderní webovou aplikaci. To je základ, díky kterému aplikace působí rychle a živě.
 
-## 🗺️ Vaše cesta učením se webovým aplikacím řízeným daty
+## 🗺️ Vaše vzdělávací cesta světem webových aplikací založených na datech
 
 ```mermaid
 journey
-    title Od statických stránek k dynamickým aplikacím
-    section Porozumění evoluci
-      Tradiční obnovování stránek: 3: You
-      Objevte výhody AJAX/SPA: 5: You
-      Osvojte si vzory Fetch API: 7: You
-    section Budování autentizace
-      Vytvořte funkce přihlášení: 4: You
-      Zpracovávejte asynchronní operace: 6: You
-      Spravujte uživatelské relace: 8: You
-    section Dynamické aktualizace UI
-      Naučte se manipulaci s DOM: 5: You
-      Vytvářejte zobrazení transakcí: 7: You
-      Vytvořte responzivní dashboardy: 9: You
-    section Profesionální vzory
-      Šablonové vykreslování: 6: You
-      Strategie zpracování chyb: 7: You
-      Optimalizace výkonu: 8: You
+    title From Static Pages to Dynamic Applications
+    section Understanding the Evolution
+      Traditional page reloads: 3: You
+      Discover AJAX/SPA benefits: 5: You
+      Master Fetch API patterns: 7: You
+    section Building Authentication
+      Create login functions: 4: You
+      Handle async operations: 6: You
+      Manage user sessions: 8: You
+    section Dynamic UI Updates
+      Learn DOM manipulation: 5: You
+      Build transaction displays: 7: You
+      Create responsive dashboards: 9: You
+    section Professional Patterns
+      Template-based rendering: 6: You
+      Error handling strategies: 7: You
+      Performance optimization: 8: You
 ```
-**Cíl vaší cesty**: Na konci této lekce pochopíte, jak moderní webové aplikace dynamicky načítají, zpracovávají a zobrazují data, čímž vytvářejí bezproblémové uživatelské zážitky, které očekáváme od profesionálních aplikací.
 
-## Přednáškový kvíz
+**Cíl vaší cesty**: Na konci této lekce pochopíte, jak moderní webové aplikace dynamicky načítají, zpracovávají a zobrazují data a vytvářejí tak plynulé uživatelské prostředí, které očekáváme od profesionálních aplikací.
 
-[Pre-lecture quiz](https://ff-quizzes.netlify.app/web/quiz/45)
+## Kvíz před lekcí
 
-### Požadavky
+[Kvíz před lekcí](https://ff-quizzes.netlify.app/web/quiz/45)
 
-Než se pustíte do načítání dat, ujistěte se, že máte připravené tyto komponenty:
+### Předpoklady
 
-- **Předchozí lekce**: Dokončete [Formulář přihlášení a registrace](../2-forms/README.md) – na tomto základu budeme stavět
-- **Lokální server**: Nainstalujte [Node.js](https://nodejs.org) a [spusťte API server](../api/README.md) pro poskytování dat o účtech
-- **Připojení k API**: Otestujte spojení se serverem tímto příkazem:
+Než se pustíte do načítání dat, ujistěte se, že máte připravené následující součásti:
+
+- **Předchozí lekce**: Dokončete [Přihlašovací a registrační formulář](../2-forms/README.md) – navážeme na něj
+- **Místní server**: Nainstalujte [Node.js](https://nodejs.org) a [spusťte server API](../api/README.md), který poskytne údaje o účtu
+- **Připojení k API**: Otestujte připojení k serveru tímto příkazem:
 
 ```bash
 curl http://localhost:5000/api
-# Očekávaná odpověď: "Bank API v1.0.0"
+# Expected response: "Bank API v1.0.0"
 ```
 
-Tento rychlý test zajistí správnou komunikaci všech komponent:
-- Ověřuje, že Node.js běží správně na vašem systému
-- Potvrzuje, že API server je aktivní a reaguje
-- Validuje, že vaše aplikace může dosáhnout server (jako kontrola rádiového kontaktu před misí)
+Tento rychlý test ověří, že všechny součásti správně komunikují:
+- Ověří, že Node.js ve vašem systému správně běží
+- Potvrdí, že je server API aktivní a odpovídá
+- Ověří, že se vaše aplikace dokáže připojit k serveru (jako když před misí kontrolujete rádiové spojení)
 
 ## 🧠 Přehled ekosystému správy dat
 
 ```mermaid
 mindmap
-  root((Správa dat))
+  root((Data Management))
     Authentication Flow
       Login Process
-        Ověření formuláře
-        Ověření přihlašovacích údajů
-        Správa relace
+        Form Validation
+        Credential Verification
+        Session Management
       User State
-        Globální objekt účtu
-        Ochrana navigace
-        Zpracování chyb
+        Global Account Object
+        Navigation Guards
+        Error Handling
     API Communication
       Fetch Patterns
-        Požadavky GET
-        Požadavky POST
-        Chybové odpovědi
+        GET Requests
+        POST Requests
+        Error Responses
       Data Formats
-        Zpracování JSON
-        Kódování URL
-        Parsování odpovědi
+        JSON Processing
+        URL Encoding
+        Response Parsing
     Dynamic UI Updates
       DOM Manipulation
-        Bezpečné aktualizace textu
-        Vytváření elementů
-        Klonování šablon
+        Safe Text Updates
+        Element Creation
+        Template Cloning
       User Experience
-        Aktualizace v reálném čase
-        Chybová hlášení
-        Stav načítání
+        Real-time Updates
+        Error Messages
+        Loading States
     Security Considerations
       XSS Prevention
-        Použití textContent
-        Sanitizace vstupu
-        Bezpečné vytváření HTML
+        textContent Usage
+        Input Sanitization
+        Safe HTML Creation
       CORS Handling
-        Požadavky mezi doménami
-        Nastavení hlaviček
-        Vývojové nastavení
+        Cross-Origin Requests
+        Header Configuration
+        Development Setup
 ```
-**Základní princip**: Moderní webové aplikace jsou orchestrace dat – koordinují mezi uživatelským rozhraním, serverovými API a bezpečnostními modely prohlížeče, aby vytvořily plynulé a responzivní zážitky.
+
+**Základní princip**: Moderní webové aplikace jsou systémy pro orchestraci dat – koordinují uživatelská rozhraní, serverová API a modely zabezpečení prohlížeče, aby vytvářely plynulé a pohotové prostředí.
 
 ---
 
-## Pochopení načítání dat v moderních webových aplikacích
+## Porozumění načítání dat v moderních webových aplikacích
 
-Způsob, jakým webové aplikace zacházejí s daty, se za poslední dvě desetiletí dramaticky vyvinul. Pochopení této evoluce vám pomůže ocenit, proč jsou moderní techniky jako AJAX a Fetch API tak silné a proč se staly nezbytnými nástroji webových vývojářů.
+Způsob, jakým webové aplikace pracují s daty, se za poslední dvě desetiletí dramaticky změnil. Pochopení tohoto vývoje vám pomůže ocenit, proč jsou moderní techniky, jako AJAX a Fetch API, tak mocné a proč se staly nezbytnými nástroji pro webové vývojáře.
 
-Pojďme se podívat, jak fungovaly tradiční webové stránky ve srovnání s dynamickými, responzivními aplikacemi, které dnes vytváříme.
+Podívejme se, jak fungovaly tradiční webové stránky ve srovnání s dynamickými a pohotovými aplikacemi, které vytváříme dnes.
 
-### Tradiční vícestránkové aplikace (MPA)
+### Tradiční více stránkové aplikace (MPA)
 
-V počátcích webu byl každý klik jako přepínání kanálů na staré televizi – obrazovka zhasla a pak se pomalu zobrazil nový obsah. Takto fungovaly dřívější webové aplikace, kde každá interakce znamenala znovu vytvoření celé stránky od začátku.
+V počátcích webu bylo každé kliknutí jako přepnutí kanálu na staré televizi – obrazovka zhasla a pak se pomalu naladila na nový obsah. Taková byla realita raných webových aplikací, kde každá interakce znamenala kompletní přestavbu celé stránky od začátku.
 
 ```mermaid
 sequenceDiagram
@@ -141,23 +144,24 @@ sequenceDiagram
     participant Browser
     participant Server
     
-    User->>Browser: Klikne na odkaz nebo odešle formulář
-    Browser->>Server: Žádá o novou HTML stránku
-    Note over Browser: Stránka zůstane prázdná
-    Server->>Browser: Vrací kompletní HTML stránku
-    Browser->>User: Zobrazuje novou stránku (bliknutí/obnovení)
+    User->>Browser: Clicks link or submits form
+    Browser->>Server: Requests new HTML page
+    Note over Browser: Page goes blank
+    Server->>Browser: Returns complete HTML page
+    Browser->>User: Displays new page (flash/reload)
 ```
-![Update workflow in a multi-page application](../../../../translated_images/cs/mpa.7f7375a1a2d4aa77.webp)
+
+![Průběh aktualizace ve více stránkové aplikaci](../../../../translated_images/cs/mpa.7f7375a1a2d4aa77.webp)
 
 **Proč tento přístup působil neohrabaně:**
-- Každé kliknutí znamenalo znovu vytvořit celou stránku od základů
-- Uživatelé byli přerušováni uprostřed myšlenky nepříjemným blikáním stránky
-- Internetové připojení přetěžovalo stahování stejné hlavičky a patičky znovu a znovu
-- Aplikace působily spíše jako proklikávání složkami spíše než používání softwaru
+- Každé kliknutí znamenalo kompletní přestavbu celé stránky od začátku
+- Uživatelům neustále přerušovaly tok myšlenek otravné záblesky při načítání stránky
+- Vaše internetové připojení se nadměrně namáhalo opakovaným stahováním stejné hlavičky a patičky
+- Používání aplikací připomínalo spíš proklikávání kartotékou než práci se softwarem
 
-### Moderní jednosrtnové aplikace (SPA)
+### Moderní jednostránkové aplikace (SPA)
 
-AJAX (Asynchronous JavaScript and XML) tento paradigmat změnil zcela. Jako modulární design Mezinárodní vesmírné stanice, kde astronauti mohou měnit jednotlivé části bez budování celé struktury znovu, AJAX nám umožňuje aktualizovat konkrétní části webové stránky bez nutnosti načítat vše znovu. Přestože název zmiňuje XML, dnes převážně používáme JSON, ale základní princip zůstává: aktualizovat jen to, co se změnilo.
+AJAX (Asynchronous JavaScript and XML) toto paradigma zcela změnil. Podobně jako modulární konstrukce Mezinárodní vesmírné stanice, kde astronauti mohou vyměňovat jednotlivé komponenty bez přestavby celé konstrukce, nám AJAX umožňuje aktualizovat konkrétní části webové stránky, aniž bychom museli znovu načítat všechno. Navzdory tomu, že název zmiňuje XML, dnes většinou používáme JSON, ale základní princip zůstává stejný: aktualizovat pouze to, co se musí změnit.
 
 ```mermaid
 sequenceDiagram
@@ -166,48 +170,49 @@ sequenceDiagram
     participant JavaScript
     participant Server
     
-    User->>Browser: Interaguje s stránkou
-    Browser->>JavaScript: Spouští obsluhu události
-    JavaScript->>Server: Načte pouze potřebná data
-    Server->>JavaScript: Vrací data v JSONu
-    JavaScript->>Browser: Aktualizuje specifické prvky stránky
-    Browser->>User: Zobrazuje aktualizovaný obsah (bez načítání)
+    User->>Browser: Interacts with page
+    Browser->>JavaScript: Triggers event handler
+    JavaScript->>Server: Fetches only needed data
+    Server->>JavaScript: Returns JSON data
+    JavaScript->>Browser: Updates specific page elements
+    Browser->>User: Shows updated content (no reload)
 ```
-![Update workflow in a single-page application](../../../../translated_images/cs/spa.268ec73b41f992c2.webp)
 
-**Proč se SPA cítí mnohem lépe:**
-- Aktualizují se jen skutečně změněné části (chytře, že?)
-- Žádné náhlé přerušení – uživatelé zůstávají ve svém toku práce
-- Méně dat přes síť znamená rychlejší načítání
-- Všechno je svižné a responzivní, jako aplikace na vašem telefonu
+![Průběh aktualizace v jednostránkové aplikaci](../../../../translated_images/cs/spa.268ec73b41f992c2.webp)
 
-### Vývoj k modernímu Fetch API
+**Proč jsou SPA mnohem příjemnější:**
+- Aktualizují se pouze části, které se skutečně změnily (chytré, že?)
+- Žádná další nepříjemná přerušení – uživatelé mohou plynule pokračovat
+- Méně dat přenášených přes síť znamená rychlejší načítání
+- Všechno působí svižně a pohotově, jako aplikace ve vašem telefonu
 
-Moderní prohlížeče nabízejí [`Fetch` API](https://developer.mozilla.org/docs/Web/API/Fetch_API), které nahrazuje starší [`XMLHttpRequest`](https://developer.mozilla.org/docs/Web/API/XMLHttpRequest/Using_XMLHttpRequest). Jako rozdíl mezi obsluhou telegrafu a používáním e-mailu, Fetch API využívá sliby pro čistší asynchronní kód a přirozeně pracuje s JSON.
+### Vývoj směrem k modernímu Fetch API
+
+Moderní prohlížeče nabízejí [API `Fetch`](https://developer.mozilla.org/docs/Web/API/Fetch_API), které nahrazuje starší [`XMLHttpRequest`](https://developer.mozilla.org/docs/Web/API/XMLHttpRequest/Using_XMLHttpRequest). Fetch API používá přísliby, díky nimž je asynchronní kód přehlednější, a přirozeně pracuje s JSONem – podobně jako rozdíl mezi používáním telegrafu a e-mailu.
 
 | Vlastnost | XMLHttpRequest | Fetch API |
-|-----------|----------------|----------|
-| **Syntaxe** | Složitá na základě callbacků | Čistá založená na Promise |
-| **Zpracování JSON** | Vyžaduje manuální parsování | Vestavěná metoda `.json()` |
-| **Zpracování chyb** | Omezené informace o chybách | Detailní informace o chybách |
-| **Podpora moderních funkcí** | Zpětná kompatibilita | ES6+ Promise a async/await |
+|---------|----------------|----------|
+| **Syntaxe** | Složitá, založená na callback funkcích | Přehledná, založená na příslibech |
+| **Zpracování JSON** | Vyžaduje ruční parsování | Vestavěná metoda `.json()` |
+| **Zpracování chyb** | Omezené informace o chybách | Podrobné informace o chybách |
+| **Podpora moderních prohlížečů** | Zpětná kompatibilita | Přísliby ES6+ a async/await |
 
-> 💡 **Kompatibilita prohlížečů**: Dobrá zpráva – Fetch API funguje ve všech moderních prohlížečích! Pokud vás zajímají konkrétní verze, [caniuse.com](https://caniuse.com/fetch) nabízí kompletní přehled kompatibility.
+> 💡 **Kompatibilita s prohlížeči**: Dobrá zpráva – Fetch API funguje ve všech moderních prohlížečích! Pokud vás zajímají konkrétní verze, [caniuse.com](https://caniuse.com/fetch) nabízí kompletní přehled kompatibility.
 > 
 **Shrnutí:**
-- Funguje skvěle v Chrome, Firefox, Safari a Edge (prakticky všude, kde jsou vaši uživatelé)
-- Pouze Internet Explorer potřebuje dodatečnou podporu (a upřímně, je čas IE opustit)
-- Připravuje vás perfektně na elegantní vzory async/await, které budeme později používat
+- Skvěle funguje v Chrome, Firefoxu, Safari a Edge (prakticky všude, kde jsou vaši uživatelé)
+- Pomoc potřebuje jen Internet Explorer (a upřímně, je načase dát IE sbohem)
+- Skvěle vás připraví na elegantní vzory async/await, které použijeme později
 
-### Implementace přihlášení uživatele a načítání dat
+### Implementace přihlašování uživatelů a načítání dat
 
-Pojďme nyní implementovat přihlašovací systém, který přemění vaši bankovní aplikaci ze statického zobrazení na funkční aplikaci. Jako autentizační protokoly používané v zabezpečených vojenských zařízeních, ověříme uživatelské údaje a poskytneme přístup k jejich specifickým datům.
+Teď implementujeme přihlašovací systém, který promění vaši bankovní aplikaci ze statického zobrazení ve funkční aplikaci. Podobně jako ověřovací protokoly používané v zabezpečených vojenských zařízeních ověříme přihlašovací údaje uživatele a poté mu zpřístupníme jeho konkrétní data.
 
-Budeme to tvořit postupně, začneme základní autentizací a poté přidáme schopnosti načítání dat.
+Budeme postupovat po krocích: začneme základním ověřováním a pak přidáme možnosti načítání dat.
 
-#### Krok 1: Vytvoření základu funkce přihlášení
+#### Krok 1: Vytvoření základu přihlašovací funkce
 
-Otevřete soubor `app.js` a přidejte novou funkci `login`. Ta bude řešit proces autentizace uživatele:
+Otevřete soubor `app.js` a přidejte novou funkci `login`. Ta bude zajišťovat proces ověření uživatele:
 
 ```javascript
 async function login() {
@@ -216,17 +221,17 @@ async function login() {
 }
 ```
 
-**Podrobnosti:**
-- Klíčové slovo `async` říká JavaScriptu „hele, tahle funkce možná bude muset počkat“
-- Načítáme formulář ze stránky (nic složitého, prostě ho najdeme podle ID)
-- Pak vytáhneme, co uživatel zadal jako své uživatelské jméno
-- Tip: k hodnotám formuláře se dá přistupovat podle atributu `name` – není třeba dalších getElementById!
+**Pojďme si to rozebrat:**
+- Klíčové slovo `async`? Říká JavaScriptu: „Hej, tahle funkce možná bude muset na něco počkat.“
+- Načteme formulář ze stránky (nic složitého, prostě ho vyhledáme podle ID)
+- Pak získáme uživatelské jméno, které uživatel zadal
+- Tady je šikovný trik: ke každému vstupu formuláře se dostanete pomocí jeho atributu `name` – nemusíte navíc volat getElementById!
 
-> 💡 **Přístup k formuláři**: Každý ovládací prvek formuláře lze získat podle jeho jména (nastaveno v HTML pomocí atributu `name`) jako vlastnost formulářového elementu. Je to čistý a přehledný způsob, jak získat data z formuláře.
+> 💡 **Způsob přístupu k formuláři**: Ke každému ovládacímu prvku formuláře lze přistupovat pomocí jeho názvu (nastaveného v HTML atributem `name`) jako k vlastnosti prvku formuláře. Jde o přehledný a čitelný způsob získávání dat z formuláře.
 
-#### Krok 2: Vytvoření funkce pro načítání dat účtu
+#### Krok 2: Vytvoření funkce pro načítání údajů o účtu
 
-Dále vytvoříme samostatnou funkci pro získání dat o účtu ze serveru. Následuje stejný vzor jako u registrační funkce, ale s důrazem na načítání dat:
+Dále vytvoříme samostatnou funkci pro načtení údajů o účtu ze serveru. Vychází ze stejného vzoru jako vaše registrační funkce, ale zaměřuje se na získávání dat:
 
 ```javascript
 async function getAccount(user) {
@@ -239,54 +244,55 @@ async function getAccount(user) {
 }
 ```
 
-**Co tento kód dělá:**
-- **Používá** moderní API `fetch` pro asynchronní požadavky
-- **Sestavuje** GET požadavek s parametrem uživatelského jména v URL
+**Tento kód dělá následující:**
+- **Používá** moderní API `fetch` k asynchronnímu požadavku na data
+- **Vytváří** URL požadavku GET s parametrem uživatelského jména
 - **Používá** `encodeURIComponent()` k bezpečnému zpracování speciálních znaků v URL
-- **Převede** odpověď do JSON formátu pro snadnou práci s daty
-- **Řeší** chyby elegantně vrácením chybového objektu místo pádu aplikace
+- **Převádí** odpověď do formátu JSON pro snadnou manipulaci s daty
+- **Zpracovává** chyby elegantně tím, že místo pádu vrací objekt s chybou
 
-> ⚠️ **Bezpečnostní poznámka**: Funkce `encodeURIComponent()` zajišťuje, že speciální znaky v URL (např. "#", "&") nebudou nesprávně zpracovány. Podobně jako kódovací systémy v námořní komunikaci, které zaručují, že zpráva dorazí přesně tak, jak má.
+> ⚠️ **Bezpečnostní poznámka**: Funkce `encodeURIComponent()` zpracovává speciální znaky v URL. Podobně jako systémy kódování používané v námořní komunikaci zajišťuje, že zpráva dorazí přesně tak, jak byla zamýšlena, a zabraňuje nesprávnému výkladu znaků jako „#“ nebo „&“.
 > 
-**Proč je to důležité:**
-- Zabraňuje poškození URL speciálními znaky
-- Chrání před útoky na manipulaci s URL
-- Zajišťuje, že server přebírá přesně požadovaná data
-- Dodržuje bezpečné programovací postupy
+**Proč na tom záleží:**
+- Zabraňuje tomu, aby speciální znaky narušily URL
+- Chrání před útoky, které manipulují s URL
+- Zajišťuje, že server obdrží zamýšlená data
+- Dodržuje zásady bezpečného programování
 
-#### Pochopení HTTP GET požadavků
+#### Porozumění požadavkům HTTP GET
 
-Možná vás překvapí, že když použijete `fetch` bez dalších nastavení, automaticky se provede [`GET`](https://developer.mozilla.org/docs/Web/HTTP/Methods/GET) požadavek. To je ideální pro situace, kdy žádáme server třeba o zobrazení uživatelských dat.
+Tohle vás možná překvapí: když použijete `fetch` bez dalších možností, automaticky vytvoří požadavek [`GET`](https://developer.mozilla.org/docs/Web/HTTP/Methods/GET). To je přesně to, co potřebujeme – požádat server: „Hej, můžu se podívat na údaje o účtu tohoto uživatele?“
 
-GET požadavky jsou jako zdvořilé půjčení si knihy z knihovny – chcete vidět něco, co už existuje. POST požadavky (které jsme používali při registraci) jsou spíše jako přidání nové knihy do sbírky.
+Představte si požadavky GET jako zdvořilou žádost o půjčení knihy z knihovny – žádáte o přístup k něčemu, co už existuje. Požadavky POST (které jsme použili při registraci) jsou spíš jako odevzdání nové knihy, která se má přidat do sbírky.
 
-| GET požadavek | POST požadavek |
-|--------------|---------------|
-| **Účel** | Získat existující data | Odeslat nová data na server |
-| **Parametry** | V URL cestě/parametrech | V těle požadavku |
-| **Cacheování** | Lze cachovat prohlížečem | Obvykle se necachuje |
-| **Bezpečnost** | Viditelné v URL/logu | Skryté v těle požadavku |
+| Vlastnost | Požadavek GET | Požadavek POST |
+|--------|-------------|-------------|
+| **Účel** | Načíst existující data | Odeslat nová data na server |
+| **Parametry** | V cestě URL nebo řetězci dotazu | V těle požadavku |
+| **Ukládání do mezipaměti** | Prohlížeče je mohou ukládat do mezipaměti | Obvykle se neukládají do mezipaměti |
+| **Zabezpečení** | Viditelné v URL a protokolech | Skryté v těle požadavku |
 
 ```mermaid
 sequenceDiagram
-    participant B as Prohlížeč
+    participant B as Browser
     participant S as Server
     
-    Note over B,S: GET požadavek (Získávání dat)
+    Note over B,S: GET Request (Data Retrieval)
     B->>S: GET /api/accounts/test
-    S-->>B: 200 OK + Data účtu
+    S-->>B: 200 OK + Account Data
     
-    Note over B,S: POST požadavek (Odeslání dat)
-    B->>S: POST /api/accounts + Nová data účtu
-    S-->>B: 201 Vytvořeno + Potvrzení
+    Note over B,S: POST Request (Data Submission)
+    B->>S: POST /api/accounts + New Account Data
+    S-->>B: 201 Created + Confirmation
     
-    Note over B,S: Zpracování chyb
+    Note over B,S: Error Handling
     B->>S: GET /api/accounts/nonexistent
-    S-->>B: 404 Nenalezeno + Chybová zpráva
+    S-->>B: 404 Not Found + Error Message
 ```
-#### Krok 3: Sjednocení všeho dohromady
 
-Nyní přichází ten uspokojivý okamžik – propojíme funkci pro načtení bankovního účtu s procesem přihlášení. Tady všechno zapadá na své místo:
+#### Krok 3: Spojení všech částí
+
+A teď ta příjemná část – propojení funkce pro načítání účtu s procesem přihlášení. Tady do sebe všechno zapadne:
 
 ```javascript
 async function login() {
@@ -303,32 +309,32 @@ async function login() {
 }
 ```
 
-Tato funkce postupuje jasně:
-- Vytáhne uživatelské jméno z formuláře
-- Požádá server o data účtu tohoto uživatele
-- Zpracuje případné chyby v průběhu
-- Uloží data účtu a přejde na dashboard při úspěchu
+Tato funkce postupuje podle jasných kroků:
+- Získá uživatelské jméno ze vstupu formuláře
+- Požádá server o údaje o účtu uživatele
+- Zpracuje případné chyby, ke kterým během procesu dojde
+- Při úspěchu uloží údaje o účtu a přejde na řídicí panel
 
-> 🎯 **Vzorec Async/Await**: Protože `getAccount` je asynchronní funkce, používáme klíčové slovo `await`, které zastaví provádění, dokud server neodpoví. Tím zabráníme pokračování s nedefinovanými daty.
+> 🎯 **Vzor Async/Await**: Protože `getAccount` je asynchronní funkce, použijeme klíčové slovo `await` k pozastavení vykonávání, dokud server neodpoví. Tím zabráníme tomu, aby kód pokračoval s nedefinovanými daty.
 
-#### Krok 4: Vytvoření místa pro data
+#### Krok 4: Vytvoření místa pro vaše data
 
-Aplikace potřebuje místo, kde bude uchovávat informace o účtu po načtení. Jako krátkodobou paměť – místo, kde bude mít aktuální uživatel svá data okamžitě po ruce. Přidejte tuto řádku na začátek souboru `app.js`:
+Vaše aplikace potřebuje místo, kam si po načtení uloží informace o účtu. Představte si to jako krátkodobou paměť aplikace – místo, kde budou snadno dostupná data aktuálního uživatele. Přidejte tento řádek na začátek souboru `app.js`:
 
 ```javascript
-// Toto obsahuje data účtu aktuálního uživatele
+// This holds the current user's account data
 let account = null;
 ```
 
 **Proč to potřebujeme:**
-- Data o účtu jsou přístupná odkudkoliv v aplikaci
-- Začínáme s `null`, což znamená „zatím nikdo není přihlášen“
-- Aktualizuje se po úspěšném přihlášení nebo registraci
-- Funguje jako jediný zdroj pravdy – žádné nejasnosti, kdo je přihlášen
+- Umožní přístup k údajům o účtu odkudkoli v aplikaci
+- Počáteční hodnota `null` znamená „zatím není nikdo přihlášen“
+- Aktualizuje se, když se někdo úspěšně přihlásí nebo zaregistruje
+- Funguje jako jediný zdroj pravdy – nevznikají pochybnosti o tom, kdo je přihlášen
 
-#### Krok 5: Propojte formulář
+#### Krok 5: Propojení formuláře
 
-Pojďme nyní připojit vaši novou funkci přihlášení k HTML formuláři. Aktualizujte tag formuláře takto:
+Teď propojíme vaši novou přihlašovací funkci s HTML formulářem. Upravte značku formuláře takto:
 
 ```html
 <form id="loginForm" action="javascript:login()">
@@ -336,128 +342,130 @@ Pojďme nyní připojit vaši novou funkci přihlášení k HTML formuláři. Ak
 </form>
 ```
 
-**Co tahle změna dělá:**
-- Zabraňuje formuláři, aby provedl výchozí „přenačtení celé stránky“
-- Volá vaši vlastní JavaScript funkci místo toho
-- Udržuje vše plynulé a ve stylu single-page aplikace
-- Dává vám plnou kontrolu nad tím, co se stane po kliknutí na „Login“
+**Co tato drobná změna udělá:**
+- Zabrání výchozímu chování formuláře „znovu načíst celou stránku“
+- Místo toho zavolá vaši vlastní funkci JavaScriptu
+- Zachová plynulé fungování ve stylu jednostránkové aplikace
+- Poskytne vám úplnou kontrolu nad tím, co se stane, když uživatelé kliknou na „Přihlásit se“
 
 #### Krok 6: Vylepšení registrační funkce
 
-Pro konzistenci upravte i funkci `register`, aby také ukládala data účtu a přecházela na dashboard:
+Kvůli jednotnosti upravte funkci `register` tak, aby také ukládala údaje o účtu a přecházela na řídicí panel:
 
 ```javascript
-// Přidejte tyto řádky na konec vaší funkce register
+// Add these lines at the end of your register function
 account = result;
 navigate('/dashboard');
 ```
 
 **Toto vylepšení přináší:**
-- **Plynulý** přechod z registrace na dashboard
-- **Konzistentní** uživatelský zážitek mezi přihlášením a registrací
-- **Okamžitý** přístup k datům účtu po úspěšné registraci
+- **Plynulý** přechod od registrace k řídicímu panelu
+- **Jednotné** uživatelské prostředí při přihlašování i registraci
+- **Okamžitý** přístup k údajům o účtu po úspěšné registraci
 
 #### Testování implementace
 
 ```mermaid
 flowchart TD
-    A[Uživatel zadá přihlašovací údaje] --> B[Funkce přihlášení volána]
-    B --> C[Načíst data účtu ze serveru]
-    C --> D{Data byla úspěšně přijata?}
-    D -->|Ano| E[Uložit data účtu globálně]
-    D -->|Ne| F[Zobrazit chybovou zprávu]
-    E --> G[Přejít na přehled]
-    F --> H[Uživatel zůstává na přihlašovací stránce]
+    A[User enters credentials] --> B[Login function called]
+    B --> C[Fetch account data from server]
+    C --> D{Data received successfully?}
+    D -->|Yes| E[Store account data globally]
+    D -->|No| F[Display error message]
+    E --> G[Navigate to dashboard]
+    F --> H[User stays on login page]
 ```
-**Čas to otestovat:**
-1. Vytvořte nový účet a ověřte, že vše funguje
-2. Přihlašte se pomocí těchto údajů
-3. Pohlédněte do konzole prohlížeče (F12), pokud něco nefunguje podle očekávání
-4. Ověřte, že po úspěšném přihlášení jste přesměrováni na dashboard
 
-Pokud něco nefunguje, nezoufejte! Většina problémů je jednoduchý překlep nebo zapomenuté spuštění API serveru.
+**Čas vyzkoušet, jak to funguje:**
+1. Vytvořte nový účet a ověřte, že všechno funguje
+2. Zkuste se přihlásit pomocí stejných přihlašovacích údajů
+3. Pokud se něco nezdá, podívejte se do konzole prohlížeče (F12)
+4. Ověřte, že se po úspěšném přihlášení dostanete na řídicí panel
 
-#### Krátce o magii Cross-Origin
+Pokud něco nefunguje, nepanikařte! Většinu problémů snadno vyřešíte, třeba opravou překlepu nebo spuštěním serveru API.
 
-Možná si říkáte: „Jak to moje webová aplikace komunikuje s API serverem, když běží na různých portech?“ Skvělá otázka! To je téma, na které každý webový vývojář dříve či později narazí.
+#### Krátká poznámka o kouzlu komunikace napříč doménami
 
-> 🔒 **Cross-Origin bezpečnost**: Prohlížeče uplatňují politiku „stejného původu“ (same-origin policy), aby zabránily neautorizované komunikaci mezi různými doménami. Podobně jako kontrolní systém v Pentagónu, ověřují, že komunikace je povolená, než umožní přenos dat.
+Možná vás napadá: „Jak moje webová aplikace komunikuje se serverem API, když běží na různých portech?“ Skvělá otázka! To se dotýká něčeho, s čím se dříve či později setká každý webový vývojář.
+
+> 🔒 **Zabezpečení komunikace napříč doménami**: Prohlížeče vynucují zásadu „stejného původu“, aby zabránily neoprávněné komunikaci mezi různými doménami. Podobně jako kontrolní stanoviště v Pentagonu ověřují, zda je komunikace povolená, než umožní přenos dat.
 > 
-**V našem prostředí:**
-- Webová aplikace běží na `localhost:3000` (vývojový server)
-- API server běží na `localhost:5000` (backend server)
-- API server obsahuje [CORS hlavičky](https://developer.mozilla.org/docs/Web/HTTP/CORS), které explicitně povolují komunikaci z vaší webové aplikace
+**V našem nastavení:**
+- Vaše webová aplikace běží na `localhost:3000` (vývojový server)
+- Váš server API běží na `localhost:5000` (backendový server)
+- Server API obsahuje [hlavičky CORS](https://developer.mozilla.org/docs/Web/HTTP/CORS), které výslovně povolují komunikaci z vaší webové aplikace
 
-Toto nastavení odráží reálný vývoj, kdy frontend a backend aplikace obvykle běží na samostatných serverech.
+Tato konfigurace odpovídá skutečnému vývoji, při kterém frontendové a backendové aplikace obvykle běží na samostatných serverech.
 
-> 📚 **Více informací**: Ponořte se hlouběji do API a načítání dat s tímto komplexním [Microsoft Learn modulem o API](https://docs.microsoft.com/learn/modules/use-apis-discover-museum-art/?WT.mc_id=academic-77807-sagibbon).
+> 📚 **Další informace**: Prohlubte si znalosti o API a načítání dat v tomto komplexním [modulu Microsoft Learn o API](https://learn.microsoft.com/training/modules/use-apis-discover-museum-art/?WT.mc_id=academic-77807-sagibbon).
 
-## Oživení dat v HTML
+## Oživte svá data v HTML
 
-Nyní zpřístupníme načtená data uživatelům pomocí manipulace s DOM. Jako proces vyvolávání fotografií v temné komoře, bereme neviditelná data a zobrazujeme je tak, aby je uživatelé mohli vidět a s nimi interagovat.
-Manipulace s DOM je technika, která proměňuje statické webové stránky na dynamické aplikace aktualizující svůj obsah na základě interakcí uživatelů a odpovědí serveru.
+Teď pomocí manipulace s DOM zobrazíme načtená data uživatelům. Podobně jako při vyvolávání fotografií v temné komoře převádíme neviditelná data do podoby, kterou uživatelé mohou vidět a se kterou mohou pracovat.
 
-### Výběr správného nástroje pro práci
+Manipulace s DOM je technika, která mění statické webové stránky na dynamické aplikace, jež aktualizují svůj obsah na základě interakcí uživatelů a odpovědí serveru.
 
-Při aktualizaci HTML pomocí JavaScriptu máte několik možností. Představte si je jako různé nástroje v krabici s nářadím – každý je ideální pro určitý úkol:
+### Výběr správného nástroje pro danou práci
 
-| Metoda | Na co je skvělá | Kdy ji použít | Úroveň bezpečnosti |
-|--------|-----------------|---------------|-------------------|
-| `textContent` | Bezpečné zobrazování uživatelských dat | Kdykoliv zobrazujete text | ✅ Pevná jistota |
-| `createElement()` + `append()` | Vytváření komplexních rozvržení | Vytváření nových sekcí/seznamů | ✅ Neprolomitelná |
-| `innerHTML` | Nastavení HTML obsahu | ⚠️ Raději se této vyhněte | ❌ Riskantní záležitost |
+Pokud jde o aktualizaci HTML pomocí JavaScriptu, máte několik možností. Představte si je jako různé nástroje v kufříku s nářadím – každý se hodí pro konkrétní úkoly:
 
-#### Bezpečný způsob zobrazení textu: textContent
+| Metoda | K čemu se skvěle hodí | Kdy ji použít | Úroveň bezpečnosti |
+|--------|---------------------|----------------|--------------|
+| `textContent` | Bezpečné zobrazování uživatelských dat | Kdykoli zobrazujete text | ✅ Naprosto spolehlivé |
+| `createElement()` + `append()` | Vytváření složitých rozvržení | Při vytváření nových sekcí/seznamů | ✅ Naprosto bezpečné |
+| `innerHTML` | Nastavování obsahu HTML | ⚠️ Tomuto se raději vyhněte | ❌ Riskantní záležitost |
 
-Vlastnost [`textContent`](https://developer.mozilla.org/docs/Web/API/Node/textContent) je váš nejlepší přítel při zobrazování uživatelských dat. Je jako chlapík u vchodu na stránku – nic škodlivého nepustí dovnitř:
+#### Bezpečný způsob zobrazování textu: textContent
+
+Vlastnost [`textContent`](https://developer.mozilla.org/docs/Web/API/Node/textContent) je při zobrazování uživatelských dat vaším nejlepším pomocníkem. Je jako vyhazovač na vaší webové stránce – nic škodlivého se nedostane dovnitř:
 
 ```javascript
-// Bezpečný a spolehlivý způsob aktualizace textu
+// The safe, reliable way to update text
 const balanceElement = document.getElementById('balance');
 balanceElement.textContent = account.balance;
 ```
 
 **Výhody textContent:**
-- Považuje vše za prostý text (zabraňuje spuštění skriptů)
-- Automaticky vyčistí existující obsah
-- Efektivní pro jednoduché aktualizace textu
-- Poskytuje vestavěnou ochranu proti škodlivému obsahu
+- Se vším zachází jako s prostým textem (zabraňuje spuštění skriptů)
+- Automaticky vymaže stávající obsah
+- Je efektivní při jednoduchých aktualizacích textu
+- Poskytuje vestavěnou ochranu před škodlivým obsahem
 
-#### Vytváření dynamických HTML prvků
+#### Vytváření dynamických elementů HTML
 
-Pro složitější obsah kombinujte [`document.createElement()`](https://developer.mozilla.org/docs/Web/API/Document/createElement) s metodou [`append()`](https://developer.mozilla.org/docs/Web/API/ParentNode/append):
+U složitějšího obsahu zkombinujte [`document.createElement()`](https://developer.mozilla.org/docs/Web/API/Document/createElement) s metodou [`append()`](https://developer.mozilla.org/docs/Web/API/ParentNode/append):
 
 ```javascript
-// Bezpečný způsob, jak vytvářet nové prvky
+// Safe way to create new elements
 const transactionItem = document.createElement('div');
 transactionItem.className = 'transaction-item';
 transactionItem.textContent = `${transaction.date}: ${transaction.description}`;
 container.append(transactionItem);
 ```
 
-**Pochopení tohoto přístupu:**
-- **Programově** vytváří nové DOM prvky
-- **Udržuje** plnou kontrolu nad atributy a obsahem prvků
-- **Umožňuje** složité, vnořené struktury prvků
+**Jak tento přístup funguje:**
+- **Vytváří** nové elementy DOM programově
+- **Umožňuje** plnou kontrolu nad atributy a obsahem elementů
+- **Umožňuje** vytvářet složité vnořené struktury elementů
 - **Zachovává** bezpečnost oddělením struktury od obsahu
 
-> ⚠️ **Bezpečnostní upozornění**: I když se [`innerHTML`](https://developer.mozilla.org/docs/Web/API/Element/innerHTML) objevuje v mnoha návodech, může spouštět vložené skripty. Podobně jako bezpečnostní protokoly na CERNu zabraňují neautorizovanému spuštění kódu, použití `textContent` a `createElement` nabízí bezpečnější alternativy.
+> ⚠️ **Bezpečnostní upozornění**: Přestože se [`innerHTML`](https://developer.mozilla.org/docs/Web/API/Element/innerHTML) objevuje v mnoha návodech, může spustit vložené skripty. Podobně jako bezpečnostní protokoly v CERNu, které brání spuštění neoprávněného kódu, použití `textContent` a `createElement` nabízí bezpečnější alternativy.
 > 
-**Rizika innerHTML:**
-- Spouští jakékoliv `<script>` tagy v uživatelských datech
-- Je náchylné na útoky zaváděním škodlivého kódu
+**Rizika používání innerHTML:**
+- Spouští všechny značky `<script>` v uživatelských datech
+- Je zranitelné vůči útokům vkládáním kódu
 - Vytváří potenciální bezpečnostní zranitelnosti
-- Používané bezpečnější alternativy poskytují stejnou funkčnost
+- Bezpečnější alternativy, které používáme, poskytují srovnatelnou funkcionalitu
 
-### Jak chybové stavy zpřístupnit uživatelům
+### Zpříjemnění chybových hlášení uživatelům
 
-Aktuálně se chyby přihlášení zobrazují pouze v konzoli prohlížeče, která je pro uživatele neviditelná. Stejně jako je rozdíl mezi vnitřní diagnostikou pilota a informačním systémem pro cestující, musíme důležité informace komunikovat správným kanálem.
+Chyby při přihlašování se nyní zobrazují pouze v konzoli prohlížeče, kterou uživatelé nevidí. Podobně jako se liší interní diagnostika pilota od informačního systému pro cestující, musíme důležité informace sdělovat vhodným kanálem.
 
-Zobrazení viditelných chybových zpráv poskytuje uživatelům okamžitou zpětnou vazbu o tom, co se pokazilo a jak dále postupovat.
+Zobrazená chybová hlášení uživatelům okamžitě sdělí, co se pokazilo a jak postupovat dál.
 
-#### Krok 1: Přidejte místo pro chybové zprávy
+#### Krok 1: Přidejte místo pro chybová hlášení
 
-Nejprve dejte chybovým zprávám místo ve vašem HTML. Přidejte tento prvek těsně před tlačítko pro přihlášení, aby jej uživatelé přirozeně viděli:
+Nejprve umístíme chybová hlášení do vašeho HTML. Přidejte toto těsně před přihlašovací tlačítko, aby si toho uživatelé přirozeně všimli:
 
 ```html
 <!-- This is where error messages will appear -->
@@ -466,14 +474,14 @@ Nejprve dejte chybovým zprávám místo ve vašem HTML. Přidejte tento prvek t
 ```
 
 **Co se zde děje:**
-- Vytváříme prázdný kontejner, který zůstává neviditelný, dokud není potřeba
-- Je umístěn tam, kde se uživatelé přirozeně podívají po kliknutí na "Přihlásit se"
-- Atribut `role="alert"` je skvělý pro čtečky obrazovky – říká asistivní technologii „hele, tohle je důležité!“
-- Jedinečné `id` usnadňuje JavaScriptu cíl
+- Vytváříme prázdný kontejner, který zůstane neviditelný, dokud nebude potřeba
+- Je umístěn tam, kam se uživatelé přirozeně podívají po kliknutí na tlačítko „Přihlásit se“
+- Atribut `role="alert"` je příjemným doplňkem pro čtečky obrazovky – informuje asistenční technologie: „Pozor, tohle je důležité!“
+- Jedinečný `id` poskytuje našemu JavaScriptu snadný cíl
 
-#### Krok 2: Vytvořte pomocnou funkci
+#### Krok 2: Vytvořte užitečnou pomocnou funkci
 
-Vytvořme malou užitečnou funkci, která může aktualizovat text libovolného prvku. To je jedna z těch „napiš jednou, použi všude“ funkcí, která vám ušetří čas:
+Vytvoříme malou pomocnou funkci, která dokáže aktualizovat text libovolného elementu. Je to jedna z těch funkcí typu „napiš jednou, použij všude“, které vám ušetří čas:
 
 ```javascript
 function updateElement(id, text) {
@@ -483,92 +491,92 @@ function updateElement(id, text) {
 ```
 
 **Výhody funkce:**
-- Jednoduché rozhraní vyžadující pouze ID prvku a textový obsah
-- Bezpečně vyhledává a aktualizuje DOM prvky
-- Znovupoužitelný vzor snižující duplicitu kódu
-- Udržuje konzistentní chování aktualizací v celé aplikaci
+- Jednoduché rozhraní, které vyžaduje pouze ID elementu a textový obsah
+- Bezpečně vyhledává a aktualizuje elementy DOM
+- Opakovaně použitelný vzor, který omezuje duplicitní kód
+- Zachovává jednotné chování při aktualizaci v celé aplikaci
 
-#### Krok 3: Zobrazujte chyby tam, kde je uživatelé uvidí
+#### Krok 3: Zobrazte chyby tam, kde je uživatelé uvidí
 
-Teď nahraďte tu skrytou zprávu v konzoli něčím, co uživatelé opravdu vidí. Aktualizujte svou přihlašovací funkci:
+Nahraďme skrytou zprávu v konzoli něčím, co uživatelé skutečně uvidí. Aktualizujte svou přihlašovací funkci:
 
 ```javascript
-// Místo pouhého zapisování do konzole ukažte uživateli, co je špatně
+// Instead of just logging to console, show the user what's wrong
 if (data.error) {
   return updateElement('loginError', data.error);
 }
 ```
 
-**Tato malá změna dělá velký rozdíl:**
-- Chybové zprávy se zobrazují přesně tam, kde se uživatelé dívají
-- Už žádné záhadné tiché selhání
-- Uživatelé dostávají okamžitou a konkrétní zpětnou vazbu
-- Vaše aplikace působí profesionálně a promyšleně
+**Tato malá změna přináší velký rozdíl:**
+- Chybová hlášení se zobrazí přímo tam, kam se uživatelé dívají
+- Už žádné záhadné tiché chyby
+- Uživatelé dostávají okamžitou zpětnou vazbu, podle které mohou jednat
+- Vaše aplikace začne působit profesionálně a promyšleně
 
-Po vyzkoušení s neplatným účtem se na stránce zobrazí užitečná chybová zpráva!
+Když nyní vyzkoušíte neplatný účet, zobrazí se přímo na stránce užitečné chybové hlášení!
 
-![Screenshot showing the error message displayed during login](../../../../translated_images/cs/login-error.416fe019b36a6327.webp)
+![Snímek obrazovky zobrazující chybové hlášení během přihlašování](../../../../translated_images/cs/login-error.416fe019b36a6327.webp)
 
-#### Krok 4: Zahrnutí přístupnosti
+#### Krok 4: Myslete na inkluzivitu a přístupnost
 
-To `role="alert"`, které jsme přidali, není jen dekorace! Tento malý atribut vytváří tzv. [Live Region](https://developer.mozilla.org/docs/Web/Accessibility/ARIA/ARIA_Live_Regions), která okamžitě oznamuje změny čtečkám obrazovky:
+Na atributu `role="alert"`, který jsme přidali dříve, je něco skvělého – není tam jen na ozdobu! Tento drobný atribut vytváří takzvanou [živou oblast](https://developer.mozilla.org/docs/Web/Accessibility/ARIA/ARIA_Live_Regions), která okamžitě oznamuje změny uživatelům čteček obrazovky:
 
 ```html
 <div id="loginError" role="alert"></div>
 ```
 
 **Proč je to důležité:**
-- Uživatelé s čtečkami slyší chybovou zprávu hned, jak se objeví
-- Všichni získávají stejnou důležitou informaci, bez ohledu na způsob navigace
-- Jednoduchý způsob, jak zajistit přístupnost vaší aplikace více lidem
-- Ukazuje, že vám záleží na vytváření inkluzivních zážitků
+- Uživatelé čteček obrazovky uslyší chybové hlášení, jakmile se zobrazí
+- Všichni dostávají stejné důležité informace bez ohledu na způsob navigace
+- Je to jednoduchý způsob, jak zpřístupnit aplikaci více lidem
+- Dáváte tím najevo, že vám záleží na vytváření inkluzivních prostředí
 
-Takové malé detaily dělí dobré vývojáře od skvělých!
+Právě takové drobnosti odlišují dobré vývojáře od skvělých!
 
-### 🎯 Pedagogická kontrola: Vzory autentizace
+### 🎯 Pedagogické zastavení: vzory pro ověřování totožnosti
 
-**Zastavte se a zamyslete se**: Právě jste implementovali kompletní autentizační tok. To je základní vzor ve webovém vývoji.
+**Zastavte se a zamyslete**: Právě jste implementovali kompletní proces ověřování totožnosti. Jde o základní vzor ve vývoji webových aplikací.
 
-**Krátké sebehodnocení**:
-- Dokážete vysvětlit, proč používáme async/await pro API volání?
+**Rychlé sebehodnocení**:
+- Dokážete vysvětlit, proč pro volání API používáme async/await?
 - Co by se stalo, kdybychom zapomněli funkci `encodeURIComponent()`?
-- Jak naše zpracování chyb zlepšuje uživatelský zážitek?
+- Jak naše ošetřování chyb zlepšuje uživatelskou zkušenost?
 
-**Spojení s reálným světem**: Vzory, které jste se zde naučili (asynchronní načítání dat, zpracování chyb, uživatelská zpětná vazba), se používají v každé velké webové aplikaci od sociálních sítí po e-shopy. Budujete produkční dovednosti!
+**Souvislost s praxí**: Vzory, které jste se zde naučili (asynchronní načítání dat, ošetřování chyb, zpětná vazba pro uživatele), se používají ve všech významných webových aplikacích, od sociálních sítí až po e-shopy. Získáváte dovednosti na úrovni profesionální praxe!
 
-**Výzva**: Jak byste mohli upravit tento autentizační systém, aby zvládal více uživatelských rolí (zákazník, admin, pokladní)? Přemýšlejte o datové struktuře a změnách uživatelského rozhraní.
+**Výzva k zamyšlení**: Jak byste mohli upravit tento systém ověřování totožnosti tak, aby podporoval více uživatelských rolí (zákazník, správce, pokladník)? Zamyslete se nad potřebnými změnami datové struktury a uživatelského rozhraní.
 
-#### Krok 5: Použijte stejný vzor pro registraci
+#### Krok 5: Použijte stejný vzor při registraci
 
-Pro konzistenci implementujte totožné zpracování chyb i ve formuláři registrace:
+Kvůli jednotnosti implementujte stejné ošetřování chyb i ve svém registračním formuláři:
 
-1. **Přidejte** prvek pro zobrazování chyb do HTML registrace:
+1. **Přidejte** do HTML registrace element pro zobrazování chyb:
 ```html
 <div id="registerError" role="alert"></div>
 ```
 
-2. **Aktualizujte** funkci pro registraci, aby používala stejný vzor zobrazení chyb:
+2. **Aktualizujte** svou registrační funkci tak, aby používala stejný vzor zobrazování chyb:
 ```javascript
 if (data.error) {
   return updateElement('registerError', data.error);
 }
 ```
 
-**Výhody jednotného zpracování chyb:**
-- **Zajišťuje** jednotný uživatelský zážitek na všech formulářích
-- **Snižuje** kognitivní zátěž díky známým vzorům
-- **Zjednodušuje** údržbu díky znovupoužitelnosti kódu
-- **Zaručuje** splnění přístupnostních standardů napříč aplikací
+**Výhody jednotného ošetřování chyb:**
+- **Poskytuje** jednotnou uživatelskou zkušenost ve všech formulářích
+- **Snižuje** kognitivní zátěž pomocí známých vzorů
+- **Zjednodušuje** údržbu díky opakovaně použitelnému kódu
+- **Zajišťuje** dodržování standardů přístupnosti v celé aplikaci
 
-## Vytváření dynamické přehledové obrazovky (dashboard)
+## Vytvoření dynamického řídicího panelu
 
-Nyní proměníme váš statický dashboard na dynamické rozhraní zobrazující skutečná data účtu. Stejně jako rozdíl mezi vytištěným letovým řádem a aktuálními odletovými tabulemi na letišti přecházíme od statických informací k zobrazení v reálném čase.
+Nyní proměníme váš statický řídicí panel v dynamické rozhraní, které zobrazuje skutečná data o účtu. Podobně jako se liší tištěný letový řád od aktuálních odletových tabulí na letištích přecházíme od statických informací k aktualizovanému zobrazení, které reaguje v reálném čase.
 
-Pomocí technik manipulace s DOM, které jste se naučili, vytvoříme dashboard, který se automaticky aktualizuje s aktuálními informacemi o účtu.
+Pomocí technik manipulace s DOM, které jste se naučili, vytvoříme řídicí panel, který se automaticky aktualizuje podle aktuálních informací o účtu.
 
-### Poznejte svá data
+### Seznamte se se svými daty
 
-Než začneme stavět, mrkněme, jaký druh dat vám server vrací. Když se někdo úspěšně přihlásí, dostanete k dispozici tento poklad informací:
+Než začneme vytvářet, podívejme se, jaká data vám server posílá. Když se někdo úspěšně přihlásí, získáte k dispozici celou řadu užitečných informací:
 
 ```json
 {
@@ -585,44 +593,45 @@ Než začneme stavět, mrkněme, jaký druh dat vám server vrací. Když se ně
 ```
 
 **Tato datová struktura poskytuje:**
-- **`user`**: Perfektní pro personalizaci zážitku („Vítejte zpět, Sarah!“)
-- **`currency`**: Zajišťuje správné zobrazování měnových částek
-- **`description`**: Přátelský název účtu
-- **`balance`**: Důležitý aktuální zůstatek
-- **`transactions`**: Kompletní historie transakcí se všemi podrobnostmi
+- **`user`**: Ideální pro přizpůsobení prostředí („Vítejte zpět, Sarah!“)
+- **`currency`**: Zajišťuje správné zobrazování peněžních částek
+- **`description`**: Přehledný název účtu
+- **`balance`**: To nejdůležitější – aktuální zůstatek
+- **`transactions`**: Úplnou historii transakcí se všemi podrobnostmi
 
-Všechno, co potřebujete pro vytvoření profesionálně vypadajícího bankovního dashboardu!
+Vše, co potřebujete k vytvoření profesionálně vypadajícího bankovního řídicího panelu!
 
 ```mermaid
 flowchart TD
-    A[Přihlášení uživatele] --> B[Načíst data účtu]
-    B --> C{Jsou data platná?}
-    C -->|Ano| D[Uložit do globální proměnné]
-    C -->|Ne| E[Zobrazit chybovou zprávu]
-    D --> F[Přejít na hlavní panel]
-    F --> G[Aktualizovat prvky rozhraní]
-    G --> H[Zobrazit zůstatek]
-    G --> I[Zobrazit popis]
-    G --> J[Zobrazit transakce]
-    J --> K[Vytvořit řádky tabulky]
-    K --> L[Formátovat měnu]
-    L --> M[Uživatel vidí aktuální data]
+    A[User Login] --> B[Fetch Account Data]
+    B --> C{Data Valid?}
+    C -->|Yes| D[Store in Global Variable]
+    C -->|No| E[Show Error Message]
+    D --> F[Navigate to Dashboard]
+    F --> G[Update UI Elements]
+    G --> H[Display Balance]
+    G --> I[Show Description]
+    G --> J[Render Transactions]
+    J --> K[Create Table Rows]
+    K --> L[Format Currency]
+    L --> M[User Sees Live Data]
 ```
-> 💡 **Profesionální tip**: Chcete vidět svůj dashboard hned v akci? Použijte při přihlášení uživatelské jméno `test` – je předem naplněné ukázkovými daty, takže můžete vidět vše fungovat, aniž byste museli nejprve vytvářet transakce.
+
+> 💡 **Tip od profesionála**: Chcete si hned vyzkoušet řídicí panel v akci? Při přihlašování použijte uživatelské jméno `test` – obsahuje předem připravená ukázková data, takže můžete vše vyzkoušet, aniž byste nejprve museli vytvářet transakce.
 > 
 **Proč je testovací účet užitečný:**
-- Už obsahuje realistická ukázková data
-- Ideální pro zobrazení transakcí
-- Skvělé pro testování funkcí dashboardu
-- Šetří čas, nemusíte manuálně vytvářet testovací data
+- Obsahuje již připravená realistická ukázková data
+- Skvěle se hodí k vyzkoušení zobrazování transakcí
+- Je ideální pro testování funkcí řídicího panelu
+- Ušetří vám ruční vytváření zkušebních dat
 
-### Vytváření prvků pro zobrazení dashboardu
+### Vytváření prvků řídicího panelu
 
-Postupně si postavíme rozhraní vašeho dashboardu, začneme informacemi o účtu a pak přejdeme k složitějším prvkům, jako jsou seznamy transakcí.
+Vytvořme rozhraní řídicího panelu krok za krokem. Začneme souhrnnými informacemi o účtu a poté přejdeme ke složitějším funkcím, jako jsou seznamy transakcí.
 
 #### Krok 1: Aktualizujte strukturu HTML
 
-Nejprve nahraďte statickou sekci „Zůstatek“ dynamickými zástupnými elementy, které může JavaScript doplnit:
+Nejprve nahraďte statickou část „Zůstatek“ dynamickými zástupnými prvky, které může JavaScript vyplnit:
 
 ```html
 <section>
@@ -630,23 +639,23 @@ Nejprve nahraďte statickou sekci „Zůstatek“ dynamickými zástupnými elem
 </section>
 ```
 
-Následně přidejte sekci s popisem účtu. Jelikož funguje jako nadpis obsahu dashboardu, použijte sémantické HTML:
+Dále přidejte sekci s popisem účtu. Protože slouží jako nadpis obsahu řídicího panelu, použijte sémantické HTML:
 
 ```html
 <h2 id="description"></h2>
 ```
 
-**Pochopení HTML struktury:**
-- **Používá** samostatné `<span>` prvky pro zůstatek a měnu pro individuální ovládání
-- **Aplikuje** unikátní ID na každý prvek pro cílení JavaScriptem
-- **Dodržuje** sémantiku HTML použitím `<h2>` pro popis účtu
+**Jak funguje struktura HTML:**
+- **Používá** samostatné elementy `<span>` pro zůstatek a měnu, což umožňuje ovládat je jednotlivě
+- **Přiřazuje** každému elementu jedinečné ID, na které může JavaScript odkazovat
+- **Dodržuje** zásady sémantického HTML tím, že pro popis účtu používá `<h2>`
 - **Vytváří** logickou hierarchii pro čtečky obrazovky a SEO
 
-> ✅ **Přístupnostní poznatek**: Popis účtu funguje jako nadpis obsahu dashboardu, proto je označen jako záhlaví. Více o tom, jak [struktura nadpisů](https://www.nomensa.com/blog/2017/how-structure-headings-web-accessibility) ovlivňuje přístupnost. Dokážete identifikovat další prvky na své stránce, které by mohly mít prospěch z použití nadpisů?
+> ✅ **Poznámka k přístupnosti**: Popis účtu slouží jako nadpis obsahu řídicího panelu, proto je sémanticky označen jako nadpis. Přečtěte si více o tom, jak [struktura nadpisů](https://webaim.org/techniques/semanticstructure/) ovlivňuje přístupnost. Dokážete na své stránce najít další prvky, kterým by prospěly značky nadpisů?
 
-#### Krok 2: Vytvořte funkci aktualizace dashboardu
+#### Krok 2: Vytvořte funkci pro aktualizaci řídicího panelu
 
-Nyní vytvořte funkci, která naplní váš dashboard skutečnými daty o účtu:
+Nyní vytvořte funkci, která naplní řídicí panel skutečnými údaji o účtu:
 
 ```javascript
 function updateDashboard() {
@@ -660,20 +669,20 @@ function updateDashboard() {
 }
 ```
 
-**Krok za krokem, co tato funkce dělá:**
-- **Ověří**, že data o účtu existují, než pokračuje
-- **Přesměruje** nepřihlášené uživatele zpět na přihlašovací stránku
-- **Aktualizuje** popis účtu pomocí znovupoužitelné funkce `updateElement`
-- **Naformátuje** zůstatek tak, aby zobrazoval vždy dvě desetinná místa
-- **Zobrazí** odpovídající symbol měny
+**Tato funkce krok za krokem:**
+- **Ověřuje**, že údaje o účtu existují, než bude pokračovat
+- **Přesměrovává** nepřihlášené uživatele zpět na přihlašovací stránku
+- **Aktualizuje** popis účtu pomocí opakovaně použitelné funkce `updateElement`
+- **Formátuje** zůstatek tak, aby se vždy zobrazoval se dvěma desetinnými místy
+- **Zobrazuje** příslušný symbol měny
 
-> 💰 **Formátování peněz**: Metoda [`toFixed(2)`](https://developer.mozilla.org/docs/Web/JavaScript/Reference/Global_Objects/Number/toFixed) je záchranou! Zajišťuje, že zůstatek vždy vypadá jako skutečné peníze – „75.00“ místo prostého „75“. Vaši uživatelé ocení známé formátování měny.
+> 💰 **Formátování peněz**: Metoda [`toFixed(2)`](https://developer.mozilla.org/docs/Web/JavaScript/Reference/Global_Objects/Number/toFixed) je k nezaplacení! Zajistí, že zůstatek bude vždy vypadat jako skutečná peněžní částka – „75,00“ místo pouhého „75“. Uživatelé ocení známý formát měny.
 
-#### Krok 3: Zajistěte, že se dashboard aktualizuje
+#### Krok 3: Zajistěte aktualizaci řídicího panelu
 
-Aby se váš dashboard obnovoval s aktuálními daty při každé návštěvě, musíme se napojit na váš navigační systém. Pokud jste dokončili [úkol z lekce 1](../1-template-route/assignment.md), bude vám to povědomé. Pokud ne, tady je, co potřebujete:
+Aby se řídicí panel při každé návštěvě aktualizoval aktuálními údaji, musíme jej napojit na navigační systém. Pokud jste splnili [úkol k lekci 1](../1-template-route/assignment.md), bude vám to připadat povědomé. Pokud ne, nemusíte se obávat – tady je vše potřebné:
 
-Přidejte toto na konec své funkce `updateRoute()`:
+Přidejte toto na konec funkce `updateRoute()`:
 
 ```javascript
 if (typeof route.init === 'function') {
@@ -681,7 +690,7 @@ if (typeof route.init === 'function') {
 }
 ```
 
-Poté aktualizujte své routy, aby zahrnovaly inicializaci dashboardu:
+Poté aktualizujte trasy tak, aby zahrnovaly inicializaci řídicího panelu:
 
 ```javascript
 const routes = {
@@ -690,57 +699,59 @@ const routes = {
 };
 ```
 
-**Co tato chytrá konfigurace dělá:**
-- Kontroluje, jestli má routa speciální inicializační kód
-- Automaticky tento kód spustí při načtení routy
-- Zajistí, že váš dashboard vždy zobrazuje čerstvá a aktuální data
-- Udržuje logiku směrování čistou a organizovanou
+**Co toto chytré nastavení dělá:**
+- Kontroluje, zda má trasa speciální inicializační kód
+- Tento kód automaticky spustí při načtení trasy
+- Zajišťuje, že se na řídicím panelu vždy zobrazují čerstvé a aktuální údaje
+- Udržuje logiku směrování přehlednou a uspořádanou
 
-#### Testování vašeho dashboardu
+#### Testování řídicího panelu
 
-Po implementaci těchto změn otestujte svůj dashboard:
+Po provedení těchto změn řídicí panel otestujte:
 
-1. **Přihlaste se** testovacím účtem
-2. **Ověřte**, že jste přesměrováni na dashboard
-3. **Zkontrolujte**, zda se správně zobrazují popis účtu, zůstatek a měna
-4. **Vyzkoušejte odhlášení a opětovné přihlášení**, aby se ujistili, že se data správně aktualizují
+1. **Přihlaste se** pomocí testovacího účtu
+2. **Ověřte**, že jste přesměrováni na řídicí panel
+3. **Zkontrolujte**, zda se popis účtu, zůstatek a měna zobrazují správně
+4. **Vyzkoušejte odhlášení a opětovné přihlášení**, abyste ověřili, že se data správně aktualizují
 
-Váš dashboard nyní bude zobrazovat dynamické informace o účtu, které se aktualizují podle dat přihlášeného uživatele!
+Řídicí panel by nyní měl zobrazovat dynamické informace o účtu, které se aktualizují podle údajů přihlášeného uživatele!
 
 ## Vytváření chytrých seznamů transakcí pomocí šablon
 
-Místo ručního vytváření HTML pro každou transakci použijeme šablony pro automatické generování konzistentního formátování. Jako standardizované komponenty ve výrobě kosmických lodí, šablony zajišťují, že každý řádek transakce má stejnou strukturu a vzhled.
+Místo ručního vytváření HTML pro každou transakci použijeme šablony, které automaticky zajistí jednotné formátování. Podobně jako standardizované součásti používané při výrobě kosmických lodí zajišťují šablony, že každý řádek transakce má stejnou strukturu a vzhled.
 
-Tato technika efektivně škáluje od několika transakcí až po tisíce, zachovávajíc konzistentní výkon a prezentaci.
+Tato technika se efektivně přizpůsobí od několika transakcí až po tisíce a zachovává jednotný výkon i vzhled.
 
 ```mermaid
 graph LR
-    A[HTML šablona] --> B[JavaScript klon]
-    B --> C[Vyplnit daty]
-    C --> D[Přidat do fragmentu]
-    D --> E[Hromadný vložení do DOM]
+    A[HTML Template] --> B[JavaScript Clone]
+    B --> C[Populate with Data]
+    C --> D[Add to Fragment]
+    D --> E[Batch Insert to DOM]
     
-    subgraph "Výhody výkonu"
-        F[Jediná aktualizace DOM]
-        G[Konzistentní formátování]
-        H[Znovu použitelný vzor]
+    subgraph "Performance Benefits"
+        F[Single DOM Update]
+        G[Consistent Formatting]
+        H[Reusable Pattern]
     end
     
     E --> F
     E --> G
     E --> H
 ```
+
 ```mermaid
 flowchart LR
-    A[Data transakce] --> B[Šablona HTML]
-    B --> C[Klonovat šablonu]
-    C --> D[Vyplnit daty]
-    D --> E[Přidat do DOM]
-    E --> F[Opakovat pro každou transakci]
+    A[Transaction Data] --> B[HTML Template]
+    B --> C[Clone Template]
+    C --> D[Populate with Data]
+    D --> E[Add to DOM]
+    E --> F[Repeat for Each Transaction]
 ```
+
 ### Krok 1: Vytvořte šablonu transakce
 
-Nejprve přidejte opakovatelnou šablonu pro řádky tabulky transakcí do `<body>` vašeho HTML:
+Nejprve přidejte do HTML opakovaně použitelnou šablonu pro řádky transakcí `<body>`:
 
 ```html
 <template id="transaction">
@@ -752,28 +763,28 @@ Nejprve přidejte opakovatelnou šablonu pro řádky tabulky transakcí do `<bod
 </template>
 ```
 
-**Pochopení HTML šablon:**
-- **Definuje** strukturu pro jeden řádek tabulky
-- **Zůstává** neviditelná, dokud není zkopírována a doplněna JavaScriptem
-- **Obsahuje** tři buňky pro datum, popis a částku
-- **Poskytuje** znovupoužitelný vzor pro konzistentní formátování
+**Jak fungují šablony HTML:**
+- **Definují** strukturu jednoho řádku tabulky
+- **Zůstávají** neviditelné, dokud je JavaScript nezkopíruje a nevyplní
+- **Obsahují** tři buňky pro datum, popis a částku
+- **Poskytují** opakovaně použitelný vzor pro jednotné formátování
 
 ### Krok 2: Připravte tabulku na dynamický obsah
 
-Nyní přidejte `id` do těla tabulky, aby ji JavaScript mohl snadno cílit:
+Dále přidejte do těla tabulky `id`, na který může JavaScript snadno odkazovat:
 
 ```html
 <tbody id="transactions"></tbody>
 ```
 
-**Co to umožňuje:**
-- **Vytváří** jasný cíl pro vkládání řádků transakcí
-- **Odděluje** strukturu tabulky od dynamického obsahu
-- **Umožňuje** snadné vymazání a znovu naplnění dat transakcí
+**Co tím získáte:**
+- **Vytvoříte** jasné místo pro vkládání řádků transakcí
+- **Oddělíte** strukturu tabulky od dynamického obsahu
+- **Umožníte** snadné vymazání a opětovné naplnění údajů o transakcích
 
-### Krok 3: Vytvořte tovární funkci pro řádek transakce
+### Krok 3: Vytvořte tovární funkci pro řádky transakcí
 
-Vytvořte nyní funkci, která přemění data o transakci na HTML prvky:
+Nyní vytvořte funkci, která převede údaje o transakci na elementy HTML:
 
 ```javascript
 function createTransactionRow(transaction) {
@@ -788,16 +799,16 @@ function createTransactionRow(transaction) {
 ```
 
 **Rozbor této tovární funkce:**
-- **Získává** šablonu podle jejího ID
-- **Kopíruje** obsah šablony pro bezpečné zpracování
-- **Vybere** řádek tabulky uvnitř zkopírovaného obsahu
-- **Naplní** každou buňku daty o transakci
-- **Naformátuje** částku tak, aby zobrazovala správné desetinné místo
-- **Vrací** hotový řádek připravený k vložení
+- **Načte** element šablony podle jeho ID
+- **Zkopíruje** obsah šablony pro bezpečnou manipulaci
+- **Vybere** řádek tabulky ve zkopírovaném obsahu
+- **Vyplní** každou buňku údaji o transakci
+- **Naformátuje** částku tak, aby měla správný počet desetinných míst
+- **Vrátí** dokončený řádek připravený k vložení
 
-### Krok 4: Efektivně generujte více řádků transakcí
+### Krok 4: Efektivně vytvořte více řádků transakcí
 
-Přidejte tento kód do své funkce `updateDashboard()`, aby se zobrazily všechny transakce:
+Přidejte tento kód do funkce `updateDashboard()`, aby se zobrazily všechny transakce:
 
 ```javascript
 const transactionsRows = document.createDocumentFragment();
@@ -809,141 +820,143 @@ updateElement('transactions', transactionsRows);
 ```
 
 **Jak tento efektivní přístup funguje:**
-- **Vytváří** dokumentový fragment pro hromadné operace s DOM
-- **Prochází** všechny transakce v datech účtu
-- **Generuje** řádek pro každou transakci pomocí tovární funkce
-- **Sbírá** všechny řádky do fragmentu před vložením do DOM
-- **Provede** jedinou aktualizaci DOM místo více jednotlivých vkládání
-> ⚡ **Optimalizace výkonu**: [`document.createDocumentFragment()`](https://developer.mozilla.org/docs/Web/API/Document/createDocumentFragment) funguje jako montážní proces ve společnosti Boeing – komponenty jsou připraveny mimo hlavní linku a poté instalovány jako kompletní celek. Tento přístup k dávkování minimalizuje přepočty rozložení DOM tím, že provádí jediný vklad místo několika jednotlivých operací.
+- **Vytváří** fragment dokumentu, který sdružuje operace s DOM
+- **Prochází** všechny transakce v údajích o účtu
+- **Vytváří** řádek pro každou transakci pomocí tovární funkce
+- **Shromažďuje** všechny řádky ve fragmentu před přidáním do DOM
+- **Provádí** jednu aktualizaci DOM místo několika samostatných vložení
 
-### Krok 5: Vylepšení funkce aktualizace pro smíšený obsah
+> ⚡ **Optimalizace výkonu**: [`document.createDocumentFragment()`](https://developer.mozilla.org/docs/Web/API/Document/createDocumentFragment) funguje podobně jako montážní proces u Boeingu – komponenty se připravují mimo hlavní výrobní linku a poté se instalují jako jeden celek. Tento dávkový přístup minimalizuje překreslování DOM tím, že provede jedno vložení místo několika samostatných operací.
 
-Vaše funkce `updateElement()` zatím zpracovává pouze textový obsah. Aktualizujte ji, aby fungovala jak s textem, tak s DOM uzly:
+### Krok 5: Rozšiřte aktualizační funkci o smíšený obsah
+
+Vaše funkce `updateElement()` aktuálně zpracovává pouze textový obsah. Upravte ji tak, aby fungovala s textem i uzly DOM:
 
 ```javascript
 function updateElement(id, textOrNode) {
   const element = document.getElementById(id);
-  element.textContent = ''; // Odstraní všechny potomky
+  element.textContent = ''; // Removes all children
   element.append(textOrNode);
 }
 ```
 
-**Hlavní vylepšení v této aktualizaci:**
-- **Vymaže** existující obsah před přidáním nového
-- **Přijímá** jako parametry buď textové řetězce, nebo DOM uzly
-- **Používá** metodu [`append()`](https://developer.mozilla.org/docs/Web/API/ParentNode/append) pro vyšší flexibilitu
+**Hlavní vylepšení této aktualizace:**
+- **Vymaže** stávající obsah před přidáním nového
+- **Přijímá** jako parametry textové řetězce i uzly DOM
+- **Používá** metodu [`append()`](https://developer.mozilla.org/docs/Web/API/ParentNode/append), která nabízí flexibilitu
 - **Zachovává** zpětnou kompatibilitu se stávajícím použitím založeným na textu
 
-### Vyzkoušejte si svůj dashboard v praxi
+### Vyzkoušejte svůj dashboard
 
-Přišel čas na okamžik pravdy! Podívejme se, jak funguje váš dynamický dashboard:
+Nastal okamžik pravdy! Podívejme se na váš dynamický dashboard v akci:
 
-1. Přihlaste se pomocí účtu `test` (má připravená ukázková data)
+1. Přihlaste se pomocí účtu `test` (jsou v něm připravená ukázková data)
 2. Přejděte na svůj dashboard
-3. Zkontrolujte, že se řádky transakcí zobrazují s odpovídajícím formátováním
+3. Zkontrolujte, zda se řádky transakcí zobrazují se správným formátováním
 4. Ujistěte se, že data, popisy a částky vypadají správně
 
-Pokud vše funguje, měli byste na svém dashboardu vidět plně funkční seznam transakcí! 🎉
+Pokud vše funguje, měl by se na vašem dashboardu zobrazit plně funkční seznam transakcí! 🎉
 
 **Co jste dokázali:**
-- Vytvořili jste dashboard škálující s libovolným množstvím dat
-- Navrhli jste znovupoužitelné šablony pro konzistentní formátování
-- Implementovali jste efektivní techniky manipulace s DOM
-- Vyvinuli jste funkcionalitu srovnatelnou s produkčními bankovními aplikacemi
+- Vytvořili dashboard, který se přizpůsobí libovolnému množství dat
+- Vytvořili opakovaně použitelné šablony pro jednotné formátování
+- Implementovali efektivní techniky manipulace s DOM
+- Vyvinuli funkčnost srovnatelnou s produkčními bankovními aplikacemi
 
-Úspěšně jste přeměnili statickou webovou stránku na dynamickou webovou aplikaci.
+Úspěšně jste proměnili statickou webovou stránku v dynamickou webovou aplikaci.
 
-### 🎯 Pedagogická kontrola: Generování dynamického obsahu
+### 🎯 Pedagogická rekapitulace: Generování dynamického obsahu
 
-**Porozumění architektuře**: Implementovali jste sofistikovaný pipeline pro převod dat do uživatelského rozhraní, který odráží vzory používané ve frameworcích jako React, Vue a Angular.
+**Porozumění architektuře**: Implementovali jste propracovaný proces převodu dat na uživatelské rozhraní, který odpovídá vzorům používaným ve frameworkách jako React, Vue a Angular.
 
-**Ovládnuté klíčové koncepty**:
-- **Renderování na základě šablon**: Vytváření znovupoužitelných UI komponent
-- **Dokumentové fragmenty**: Optimalizace výkonu DOM
-- **Bezpečná manipulace s DOM**: Prevence bezpečnostních rizik
-- **Transformace dat**: Převod dat ze serveru na uživatelské rozhraní
+**Osvojené klíčové koncepty**:
+- **Vykreslování založené na šablonách**: Tvorba opakovaně použitelných komponent uživatelského rozhraní
+- **Fragmenty dokumentu**: Optimalizace výkonu DOM
+- **Bezpečná manipulace s DOM**: Předcházení bezpečnostním zranitelnostem
+- **Transformace dat**: Převod dat ze serveru na uživatelská rozhraní
 
-**Průmyslové propojení**: Tyto techniky tvoří základ moderních frontend frameworků. Reactův virtuální DOM, Vueův systém šablon a Angularova komponentová architektura staví na těchto jádrových konceptech.
+**Souvislost s oborem**: Tyto techniky tvoří základ moderních frontendových frameworků. Virtuální DOM frameworku React, systém šablon frameworku Vue i komponentová architektura frameworku Angular staví na těchto základních konceptech.
 
-**Reflexní otázka**: Jak byste rozšířili tento systém tak, aby zvládal aktualizace v reálném čase (například automatický příchod nových transakcí)? Zvažte použití WebSockets nebo Server-Sent Events.
+**Otázka k zamyšlení**: Jak byste tento systém rozšířili tak, aby zvládal aktualizace v reálném čase (například automatické zobrazování nových transakcí)? Zvažte WebSockets nebo Server-Sent Events.
 
 ---
 
-## 📈 Váš časový plán zvládnutí správy dat
+## 📈 Časová osa vašeho mistrovství ve správě dat
 
 ```mermaid
 timeline
-    title Cesta vývoje řízeného daty
+    title Data-Driven Development Journey
     
-    section Budování základu
-        Nastavení a testování API
-            : Pochopit komunikaci klient-server
-            : Ovládnout cyklus HTTP požadavků/odpovědí
-            : Naučit se techniky ladění
+    section Foundation Building
+        API Setup & Testing
+            : Understand client-server communication
+            : Master HTTP request/response cycle
+            : Learn debugging techniques
     
-    section Mistrovství autentizace
-        Vzory asynchronních funkcí
-            : Psát čistý async/await kód
-            : Efektivně pracovat s promises
-            : Implementovat hranice chyb
-        Správa uživatelských relací
-            : Vytvářet vzory globálního stavu
-            : Budovat stráže navigace
-            : Navrhovat systémy zpětné vazby uživatele
+    section Authentication Mastery
+        Async Function Patterns
+            : Write clean async/await code
+            : Handle promises effectively
+            : Implement error boundaries
+        User Session Management
+            : Create global state patterns
+            : Build navigation guards
+            : Design user feedback systems
     
-    section Vývoj dynamického uživatelského rozhraní
-        Bezpečná manipulace s DOM
-            : Zamezit XSS zranitelnostem
-            : Používat textContent místo innerHTML
-            : Vytvářet rozhraní přátelská k přístupnosti
-        Šablonové systémy
-            : Vytvářet znovupoužitelné UI komponenty
-            : Optimalizovat výkon pomocí fragmentů
-            : Škálovat pro zvládání velkých datových sad
+    section Dynamic UI Development
+        Safe DOM Manipulation
+            : Prevent XSS vulnerabilities
+            : Use textContent over innerHTML
+            : Create accessibility-friendly interfaces
+        Template Systems
+            : Build reusable UI components
+            : Optimize performance with fragments
+            : Scale to handle large datasets
     
-    section Profesionální vzory
-        Kód připravený pro produkci
-            : Implementovat komplexní zpracování chyb
-            : Dodržovat bezpečnostní osvědčené postupy
-            : Vytvářet udržitelné architektury
-        Moderní webové standardy
-            : Ovládnout vzory Fetch API
-            : Pochopit konfigurace CORS
-            : Budovat responzivní, přístupná UI
+    section Professional Patterns
+        Production-Ready Code
+            : Implement comprehensive error handling
+            : Follow security best practices
+            : Create maintainable architectures
+        Modern Web Standards
+            : Master Fetch API patterns
+            : Understand CORS configurations
+            : Build responsive, accessible UIs
 ```
-**🎓 Milník ukončení studia**: Úspěšně jste vytvořili plnohodnotnou webovou aplikaci založenou na datech pomocí moderních vzorů JavaScriptu. Tyto dovednosti lze přímo využít při práci s frameworky jako React, Vue nebo Angular.
 
-**🔄 Další úroveň schopností**:
-- Připravenost objevovat frontendové frameworky postavené na těchto konceptech
-- Schopnost implementovat funkce v reálném čase pomocí WebSockets
-- Vybavenost pro tvorbu progresivních webových aplikací s offline funkcionalitou
-- Základ pro učení pokročilých vzorů správy stavu
+**🎓 Milník absolvování**: Úspěšně jste vytvořili kompletní webovou aplikaci řízenou daty s využitím moderních vzorů JavaScriptu. Tyto dovednosti lze přímo uplatnit při práci s frameworky jako React, Vue nebo Angular.
 
-## Výzva GitHub Copilot Agenta 🚀
+**🔄 Schopnosti na další úrovni**:
+- Jste připraveni prozkoumat frontendové frameworky, které staví na těchto konceptech
+- Jste připraveni implementovat funkce v reálném čase pomocí WebSockets
+- Máte potřebné znalosti k tvorbě progresivních webových aplikací s možností práce offline
+- Máte vytvořený základ pro osvojení pokročilých vzorů správy stavu
 
-Použijte režim Agenta k dokončení následující výzvy:
+## Výzva pro agenta GitHub Copilot 🚀
 
-**Popis:** Vylepšete bankovní aplikaci implementací funkce vyhledávání a filtrování transakcí, která umožní uživatelům najít konkrétní transakce podle rozsahu data, částky nebo klíčových slov v popisu.
+K dokončení následující výzvy použijte režim Agent:
 
-**Podnět:** Vytvořte funkci vyhledávání pro bankovní aplikaci, která obsahuje: 1) Vyhledávací formulář s poli pro zadání rozsahu dat (od/do), minimální/maximální částku a klíčová slova v popisu transakce, 2) funkci `filterTransactions()`, která filtruje pole account.transactions podle kritérií vyhledávání, 3) aktualizaci funkce `updateDashboard()`, která zobrazuje filtrované výsledky, a 4) přidání tlačítka „Vymazat filtry“ pro nastavení výchozího zobrazení. Použijte moderní metody polí JavaScriptu jako `filter()` a ošetřete okrajové případy prázdných vyhledávacích kritérií.
+**Popis:** Rozšiřte bankovní aplikaci implementací funkce vyhledávání a filtrování transakcí, která uživatelům umožní najít konkrétní transakce podle časového období, částky nebo popisu.
 
-Více o [režimu agenta](https://code.visualstudio.com/blogs/2025/02/24/introducing-copilot-agent-mode) se dozvíte zde.
+**Zadání:** Vytvořte pro bankovní aplikaci funkci vyhledávání, která zahrnuje: 1) Vyhledávací formulář se vstupními poli pro časové období (od/do), minimální a maximální částku a klíčová slova v popisu transakce, 2) funkci `filterTransactions()`, která filtruje pole account.transactions podle zadaných kritérií, 3) Úpravu funkce `updateDashboard()` tak, aby zobrazovala filtrované výsledky, a 4) Přidání tlačítka „Vymazat filtry“ pro obnovení zobrazení. Použijte moderní metody polí v JavaScriptu, například `filter()`, a ošetřete okrajové případy, kdy jsou kritéria vyhledávání prázdná.
+
+Více informací o [režimu agenta](https://code.visualstudio.com/blogs/2025/02/24/introducing-copilot-agent-mode) najdete zde.
 
 ## 🚀 Výzva
 
-Jste připraveni posunout svou bankovní aplikaci na vyšší úroveň? Udělejme ji takovou, že ji skutečně budete chtít používat. Zde je několik nápadů, které rozproudí vaši kreativitu:
+Jste připraveni posunout svou bankovní aplikaci na další úroveň? Pojďme zařídit, aby vypadala a působila jako něco, co byste opravdu chtěli používat. Tady je několik nápadů, které podnítí vaši kreativitu:
 
-**Udělejte ji krásnou**: Přidejte CSS stylování, které promění váš funkční dashboard ve vizuálně atraktivní. Myslete na čisté linie, dobré rozestupy a třeba i jemné animace.
+**Udělejte ji krásnou**: Přidejte styly CSS a proměňte funkční dashboard v něco vizuálně působivého. Zaměřte se na čisté linie, dobré rozestupy a třeba i nenápadné animace.
 
-**Udělejte ji responzivní**: Vyzkoušejte [mediální dotazy](https://developer.mozilla.org/docs/Web/CSS/Media_Queries) pro vytvoření [responzivního designu](https://developer.mozilla.org/docs/Web/Progressive_web_apps/Responsive/responsive_design_building_blocks), který skvěle funguje na telefonech, tabletech i desktopu. Vaši uživatelé vám poděkují!
+**Udělejte ji responzivní**: Zkuste použít [media queries](https://developer.mozilla.org/docs/Web/CSS/Media_Queries) a vytvořit [responzivní design](https://developer.mozilla.org/docs/Web/Progressive_web_apps/Responsive/responsive_design_building_blocks), který bude skvěle fungovat na telefonech, tabletech i stolních počítačích. Vaši uživatelé vám poděkují!
 
-**Přidejte šmrnc**: Zvažte barevné označení transakcí (zelená pro příjmy, červená pro výdaje), přidání ikon nebo vytvoření efektních hover efektů, které zvýrazní interaktivitu rozhraní.
+**Přidejte trochu šmrncu**: Zvažte barevné rozlišení transakcí (zelená pro příjmy, červená pro výdaje), přidání ikon nebo vytvoření efektů při najetí kurzorem, díky kterým bude rozhraní působit interaktivně.
 
-Takto by mohl vypadat vyleštěný dashboard:
+Takto by mohl vypadat propracovaný dashboard:
 
-![Screenshot of an example result of the dashboard after styling](../../../../translated_images/cs/screen2.123c82a831a1d14a.webp)
+![Snímek obrazovky s ukázkovým výsledkem dashboardu po úpravě stylů](../../../../translated_images/cs/screen2.123c82a831a1d14a.webp)
 
-Nemusíte to přesně kopírovat – použijte to jako inspiraci a udělejte si to po svém!
+Nemusíte se snažit přesně napodobit tento příklad – berte ho jako inspiraci a vytvořte si vlastní!
 
 ## Kvíz po přednášce
 
@@ -956,6 +969,6 @@ Nemusíte to přesně kopírovat – použijte to jako inspiraci a udělejte si 
 ---
 
 <!-- CO-OP TRANSLATOR DISCLAIMER START -->
-**Upozornění**:
-Tento dokument byl přeložen pomocí AI překladatelské služby [Co-op Translator](https://github.com/Azure/co-op-translator). Přestože usilujeme o přesnost, mějte prosím na paměti, že automatické překlady mohou obsahovat chyby nebo nepřesnosti. Originální dokument v jeho mateřském jazyce by měl být považován za závazný zdroj. Pro důležité informace se doporučuje profesionální lidský překlad. Nejsme odpovědní za jakákoliv nedorozumění nebo chybné výklady vyplývající z použití tohoto překladu.
+**Prohlášení o omezení odpovědnosti**:
+Tento dokument byl přeložen pomocí AI překladatelské služby [Co-op Translator](https://github.com/Azure/co-op-translator). Přestože usilujeme o co největší přesnost, mějte prosím na paměti, že automatizované překlady mohou obsahovat chyby nebo nepřesnosti. Originální dokument v jeho mateřském jazyce by měl být považován za autoritativní zdroj. Pro kritické informace se doporučuje profesionální lidský překlad. Nejsme odpovědní za jakékoli nedorozumění nebo nesprávné interpretace vzniklé použitím tohoto překladu.
 <!-- CO-OP TRANSLATOR DISCLAIMER END -->

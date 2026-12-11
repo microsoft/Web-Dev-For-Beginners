@@ -1,82 +1,84 @@
-# Notions de base en JavaScript : Prendre des décisions
+# Bases de JavaScript : prendre des décisions
 
-![JavaScript Basics - Making decisions](../../../../translated_images/fr/webdev101-js-decisions.69e1b20f272dd1f0.webp)
+![Bases de JavaScript - Prendre des décisions](../../../../translated_images/fr/webdev101-js-decisions.69e1b20f272dd1f0.webp)
 
-> Sketchnote par [Tomomi Imura](https://twitter.com/girlie_mac)
+> Sketchnote de [Tomomi Imura](https://twitter.com/girlie_mac)
 
 ```mermaid
 journey
-    title Votre aventure de prise de décision en JavaScript
-    section Fondation
-      Valeurs booléennes: 5: You
-      Opérateurs de comparaison: 4: You
-      Raisonnement logique: 5: You
-    section Décisions de base
-      Instructions If: 4: You
-      Logique If-Else: 5: You
-      Instructions Switch: 4: You
-    section Logique avancée
-      Opérateurs logiques: 5: You
-      Conditions complexes: 4: You
-      Expressions ternaires: 5: You
+    title Your JavaScript Decision-Making Adventure
+    section Foundation
+      Boolean Values: 5: You
+      Comparison Operators: 4: You
+      Logical Thinking: 5: You
+    section Basic Decisions
+      If Statements: 4: You
+      If-Else Logic: 5: You
+      Switch Statements: 4: You
+    section Advanced Logic
+      Logical Operators: 5: You
+      Complex Conditions: 4: You
+      Ternary Expressions: 5: You
 ```
-Vous êtes-vous déjà demandé comment les applications prennent des décisions intelligentes ? Comme comment un système de navigation choisit le chemin le plus rapide, ou comment un thermostat décide quand allumer le chauffage ? C’est le concept fondamental de la prise de décision en programmation.
 
-Tout comme la machine analytique de Charles Babbage était conçue pour suivre différentes séquences d’opérations selon des conditions, les programmes modernes en JavaScript doivent faire des choix en fonction des circonstances. Cette capacité à bifurquer et à prendre des décisions transforme un code statique en applications réactives et intelligentes.
+Vous êtes-vous déjà demandé comment les applications prennent des décisions intelligentes ? Par exemple, comment un système de navigation choisit l'itinéraire le plus rapide ou comment un thermostat décide quand allumer le chauffage ? C'est le concept fondamental de la prise de décision en programmation.
 
-Dans cette leçon, vous apprendrez à implémenter une logique conditionnelle dans vos programmes. Nous explorerons les instructions conditionnelles, les opérateurs de comparaison et les expressions logiques qui permettent à votre code d’évaluer des situations et de répondre de manière appropriée.
+Tout comme le moteur analytique de Charles Babbage a été conçu pour suivre différentes séquences d'opérations en fonction de conditions, les programmes JavaScript modernes doivent faire des choix en fonction de circonstances variables. Cette capacité à créer des embranchements et à prendre des décisions transforme le code statique en applications réactives et intelligentes.
 
-## Quiz pré-conférence
+Dans cette leçon, vous apprendrez à implémenter une logique conditionnelle dans vos programmes. Nous explorerons les instructions conditionnelles, les opérateurs de comparaison et les expressions logiques qui permettent à votre code d'évaluer des situations et d'y répondre de manière appropriée.
 
-[Quiz pré-conférence](https://ff-quizzes.netlify.app/web/quiz/11)
+## Quiz avant la leçon
 
-La capacité à prendre des décisions et à contrôler le flux d’un programme est un aspect fondamental de la programmation. Cette section couvre comment contrôler le chemin d’exécution de vos programmes JavaScript en utilisant des valeurs booléennes et une logique conditionnelle.
+[Quiz avant la leçon](https://ff-quizzes.netlify.app/web/quiz/11)
 
-[![Making Decisions](https://img.youtube.com/vi/SxTp8j-fMMY/0.jpg)](https://youtube.com/watch?v=SxTp8j-fMMY "Making Decisions")
+La capacité à prendre des décisions et à contrôler le flux d'exécution d'un programme est un aspect fondamental de la programmation. Cette section explique comment contrôler le chemin d'exécution de vos programmes JavaScript à l'aide de valeurs booléennes et de logique conditionnelle.
 
-> 🎥 Cliquez sur l’image ci-dessus pour une vidéo sur la prise de décisions.
+[![Prendre des décisions](https://img.youtube.com/vi/SxTp8j-fMMY/0.jpg)](https://youtube.com/watch?v=SxTp8j-fMMY "Prendre des décisions")
 
-> Vous pouvez suivre cette leçon sur [Microsoft Learn](https://docs.microsoft.com/learn/modules/web-development-101-if-else/?WT.mc_id=academic-77807-sagibbon) !
+> 🎥 Cliquez sur l'image ci-dessus pour regarder une vidéo sur la prise de décision.
+
+> Vous pouvez suivre cette leçon sur [Microsoft Learn](https://learn.microsoft.com/training/modules/web-development-101-if-else/?WT.mc_id=academic-77807-sagibbon) !
 
 ```mermaid
 mindmap
-  root((Prise de décision))
+  root((Decision Making))
     Boolean Logic
-      vrai/faux
-      Résultats de comparaison
-      Expressions logiques
+      true/false
+      Comparison results
+      Logical expressions
     Conditional Statements
-      instructions if
-        Condition unique
-        Exécution de code
+      if statements
+        Single condition
+        Code execution
       if-else
-        Deux chemins
-        Actions alternatives
+        Two paths
+        Alternative actions
       switch
-        Options multiples
-        Structure claire
+        Multiple options
+        Clean structure
     Operators
       Comparison
         === !== < > <= >=
-        Relations de valeur
+        Value relationships
       Logical
         && || !
-        Combiner les conditions
+        Combine conditions
     Advanced Patterns
       Ternary
-        syntaxe ? :
-        Décisions en ligne
+        ? : syntax
+        Inline decisions
       Complex Logic
-        Conditions imbriquées
-        Critères multiples
+        Nested conditions
+        Multiple criteria
 ```
+
 ## Bref rappel sur les booléens
 
-Avant d’explorer la prise de décision, revenons sur les valeurs booléennes vues dans notre leçon précédente. Nommées d’après le mathématicien George Boole, ces valeurs représentent des états binaires – soit `true` soit `false`. Il n’y a pas d’ambiguïté, pas de milieu.
+Avant d'explorer la prise de décision, revenons sur les valeurs booléennes de notre leçon précédente. Nommées d'après le mathématicien George Boole, ces valeurs représentent des états binaires : soit `true`, soit `false`. Il n'y a aucune ambiguïté, aucun juste milieu.
 
-Ces valeurs binaires forment la base de toute logique informatique. Chaque décision prise par votre programme se ramène en fin de compte à une évaluation booléenne.
+Ces valeurs binaires constituent le fondement de toute logique informatique. Chaque décision prise par votre programme se ramène finalement à une évaluation booléenne.
 
-Créer des variables booléennes est simple :
+La création de variables booléennes est simple :
 
 ```javascript
 let myTrueBool = true;
@@ -85,116 +87,118 @@ let myFalseBool = false;
 
 Cela crée deux variables avec des valeurs booléennes explicites.
 
-✅ Les booléens tirent leur nom du mathématicien, philosophe et logicien anglais George Boole (1815–1864).
+✅ Les booléens sont nommés d'après le mathématicien, philosophe et logicien anglais George Boole (1815–1864).
 
 ## Opérateurs de comparaison et booléens
 
-En pratique, vous ne levez rarement les booléens manuellement. Vous les générez plutôt en évaluant des conditions : « Ce nombre est-il plus grand que cet autre ? » ou « Ces valeurs sont-elles égales ? »
+En pratique, vous définirez rarement des valeurs booléennes manuellement. Vous les produirez plutôt en évaluant des conditions : « Ce nombre est-il supérieur à cet autre ? » ou « Ces valeurs sont-elles égales ? »
 
-Les opérateurs de comparaison permettent ces évaluations. Ils comparent des valeurs et retournent des résultats booléens selon la relation entre les opérandes.
+Les opérateurs de comparaison permettent ces évaluations. Ils comparent des valeurs et renvoient des résultats booléens selon la relation entre les opérandes.
 
-| Symbole | Description                                                                                                                                                    | Exemple             |
-| ------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------- |
-| `<`     | **Inférieur à** : compare deux valeurs et renvoie un booléen `true` si la valeur à gauche est inférieure à celle de droite                                   | `5 < 6 // true`     |
-| `<=`    | **Inférieur ou égal à** : compare deux valeurs et renvoie un booléen `true` si la valeur à gauche est inférieure ou égale à celle de droite                   | `5 <= 6 // true`    |
-| `>`     | **Supérieur à** : compare deux valeurs et renvoie un booléen `true` si la valeur à gauche est supérieure à celle de droite                                   | `5 > 6 // false`    |
-| `>=`    | **Supérieur ou égal à** : compare deux valeurs et renvoie un booléen `true` si la valeur à gauche est supérieure ou égale à celle de droite                   | `5 >= 6 // false`   |
-| `===`   | **Égalité stricte** : compare deux valeurs et renvoie un booléen `true` si les valeurs à droite et gauche sont égales ET du même type                        | `5 === 6 // false`  |
-| `!==`   | **Inégalité** : compare deux valeurs et renvoie la valeur booléenne opposée à ce qu’un opérateur d’égalité stricte renverrait                                | `5 !== 6 // true`   |
+| Symbole | Description                                                                                                                                                   | Exemple            |
+| ------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------ |
+| `<`    | **Inférieur à** : compare deux valeurs et renvoie le type de données booléen `true` si la valeur de gauche est inférieure à celle de droite                              | `5 < 6 // true`    |
+| `<=`   | **Inférieur ou égal à** : compare deux valeurs et renvoie le type de données booléen `true` si la valeur de gauche est inférieure ou égale à celle de droite      | `5 <= 6 // true`   |
+| `>`    | **Supérieur à** : compare deux valeurs et renvoie le type de données booléen `true` si la valeur de gauche est supérieure à celle de droite                         | `5 > 6 // false`   |
+| `>=`   | **Supérieur ou égal à** : compare deux valeurs et renvoie le type de données booléen `true` si la valeur de gauche est supérieure ou égale à celle de droite | `5 >= 6 // false`  |
+| `===`  | **Égalité stricte** : compare deux valeurs et renvoie le type de données booléen `true` si les valeurs de droite et de gauche sont égales ET sont du même type de données.       | `5 === 6 // false` |
+| `!==`  | **Inégalité** : compare deux valeurs et renvoie la valeur booléenne opposée à celle que renverrait un opérateur d'égalité stricte                                    | `5 !== 6 // true`  |
 
-✅ Vérifiez vos connaissances en écrivant quelques comparaisons dans la console de votre navigateur. Certains résultats vous surprennent-ils ?
+✅ Vérifiez vos connaissances en écrivant quelques comparaisons dans la console de votre navigateur. Certaines des données renvoyées vous surprennent-elles ?
 
 ```mermaid
 flowchart LR
-    A["🔢 Valeurs"] --> B["⚖️ Comparaison"]
-    B --> C["✅ Résultat Booléen"]
+    A["🔢 Values"] --> B["⚖️ Comparison"]
+    B --> C["✅ Boolean Result"]
     
     D["5"] --> E["< 6"]
-    E --> F["vrai"]
+    E --> F["true"]
     
     G["10"] --> H["=== '10'"]
-    H --> I["faux"]
+    H --> I["false"]
     
-    J["'bonjour'"] --> K["!== 'monde'"]
-    K --> L["vrai"]
+    J["'hello'"] --> K["!== 'world'"]
+    K --> L["true"]
     
-    M["📋 Types d'Opérateurs"] --> M1["Égalité: === !=="]
-    M --> M2["Relationnel: < > <= >="]
-    M --> M3["Strict vs Souple"]
+    M["📋 Operator Types"] --> M1["Equality: === !=="]
+    M --> M2["Relational: < > <= >="]
+    M --> M3["Strict vs Loose"]
     
     style A fill:#e3f2fd
     style C fill:#e8f5e8
     style M fill:#fff3e0
 ```
-### 🧠 **Maîtrise de la comparaison : Comprendre la logique booléenne**
+
+### 🧠 **Vérification de la maîtrise des comparaisons : comprendre la logique booléenne**
 
 **Testez votre compréhension des comparaisons :**
-- Pourquoi pensez-vous que `===` (égalité stricte) est généralement préféré à `==` (égalité lâche) ?
-- Pouvez-vous prédire ce que retourne `5 === '5'` ? Et `5 == '5'` ?
+- Pourquoi pensez-vous que `===` (égalité stricte) est généralement préféré à `==` (égalité faible) ?
+- Pouvez-vous prédire ce que renvoie `5 === '5'` ? Et `5 == '5'` ?
 - Quelle est la différence entre `!==` et `!=` ?
 
 ```mermaid
 stateDiagram-v2
-    [*] --> Comparison: Deux valeurs
-    Comparison --> StrictEqual: === ou !==
+    [*] --> Comparison: Two values
+    Comparison --> StrictEqual: === or !==
     Comparison --> Relational: < > <= >=
     
-    StrictEqual --> TypeCheck: Vérifier type ET valeur
-    Relational --> NumberCompare: Convertir en nombres
+    StrictEqual --> TypeCheck: Check type AND value
+    Relational --> NumberCompare: Convert to numbers
     
-    TypeCheck --> BooleanResult: vrai ou faux
+    TypeCheck --> BooleanResult: true or false
     NumberCompare --> BooleanResult
     
     note right of StrictEqual
-        Approche préférée
-        Pas de conversion de type
+        Preferred approach
+        No type conversion
     end note
     
     note right of Relational
-        Utile pour les plages
-        Comparaisons numériques
+        Useful for ranges
+        Numerical comparisons
     end note
 ```
-> **Astuce de pro** : Utilisez toujours `===` et `!==` pour les tests d’égalité, sauf si vous avez besoin spécifiquement de conversions de types. Cela évite des comportements inattendus !
 
-## L’instruction If
+> **Conseil de pro** : utilisez toujours `===` et `!==` pour les vérifications d'égalité, sauf si vous avez spécifiquement besoin d'une conversion de type. Cela évite les comportements inattendus !
 
-L’instruction `if` est comme poser une question dans votre code. « Si cette condition est vraie, alors fais ceci. » C’est probablement l’outil le plus important que vous utiliserez pour prendre des décisions en JavaScript.
+## Instruction If
 
-Voici comment cela fonctionne :
+L'instruction `if` revient à poser une question dans votre code : « Si cette condition est vraie, alors fais ceci. » C'est probablement l'outil le plus important que vous utiliserez pour prendre des décisions en JavaScript.
+
+Voici comment cela fonctionne :
 
 ```javascript
 if (condition) {
-  // La condition est vraie. Le code dans ce bloc s'exécutera.
+  // Condition is true. Code in this block will run.
 }
 ```
 
-La condition se place entre parenthèses, et si elle vaut `true`, JavaScript exécute le code dans les accolades. Si elle vaut `false`, JavaScript saute tout ce bloc.
+La condition se trouve entre les parenthèses et, si elle est `true`, JavaScript exécute le code entre les accolades. Si elle est `false`, JavaScript ignore simplement tout ce bloc.
 
-Vous utiliserez souvent des opérateurs de comparaison pour créer ces conditions. Voyons un exemple concret :
+Vous utiliserez souvent des opérateurs de comparaison pour créer ces conditions. Voyons un exemple pratique :
 
 ```javascript
 let currentMoney = 1000;
 let laptopPrice = 800;
 
 if (currentMoney >= laptopPrice) {
-  // La condition est vraie. Le code dans ce bloc sera exécuté.
+  // Condition is true. Code in this block will run.
   console.log("Getting a new laptop!");
 }
 ```
 
-Puisque `1000 >= 800` évalue à `true`, le code dans le bloc s’exécute et affiche « Getting a new laptop! » dans la console.
+Puisque `1000 >= 800` s'évalue à `true`, le code à l'intérieur du bloc s'exécute et affiche « Getting a new laptop! » dans la console.
 
 ```mermaid
 flowchart TD
-    A["🚀 Début du programme"] --> B{"💰 currentMoney >= prixOrdinateur?"}
-    B -->|true| C["🎉 'Acheter un nouvel ordinateur !'"]
-    B -->|false| D["⏭️ Passer le bloc de code"]
-    C --> E["📋 Continuer le programme"]
+    A["🚀 Program Start"] --> B{"💰 currentMoney >= laptopPrice?"}
+    B -->|true| C["🎉 'Getting a new laptop!'"]
+    B -->|false| D["⏭️ Skip code block"]
+    C --> E["📋 Continue program"]
     D --> E
     
-    F["📊 Structure de l'instruction if"] --> F1["if (condition) {"]
-    F1 --> F2["  // code à exécuter si vrai"]
+    F["📊 If Statement Structure"] --> F1["if (condition) {"]
+    F1 --> F2["  // code to run if true"]
     F2 --> F3["}"]
     
     style B fill:#fff3e0
@@ -202,85 +206,87 @@ flowchart TD
     style D fill:#ffebee
     style F fill:#e3f2fd
 ```
+
 ## Instruction If..Else
 
-Mais que faire si vous voulez que votre programme fasse quelque chose de différent quand la condition est fausse ? C’est là qu’intervient `else` – c’est comme un plan B.
+Mais que faire si vous voulez que votre programme fasse autre chose lorsque la condition est fausse ? C'est là qu'intervient `else` : c'est comme avoir un plan de secours.
 
-L’instruction `else` vous permet de dire « si cette condition n’est pas vraie, fais plutôt ceci. »
+L'instruction `else` vous permet de dire : « Si cette condition n'est pas vraie, fais plutôt ceci. »
 
 ```javascript
 let currentMoney = 500;
 let laptopPrice = 800;
 
 if (currentMoney >= laptopPrice) {
-  // La condition est vraie. Le code dans ce bloc s'exécutera.
+  // Condition is true. Code in this block will run.
   console.log("Getting a new laptop!");
 } else {
-  // La condition est fausse. Le code dans ce bloc s'exécutera.
+  // Condition is false. Code in this block will run.
   console.log("Can't afford a new laptop, yet!");
 }
 ```
 
-Ici, comme `500 >= 800` est `false`, JavaScript saute le premier bloc et exécute celui de `else`. Vous verrez dans la console « Can't afford a new laptop, yet! ».
+Comme `500 >= 800` est `false`, JavaScript ignore le premier bloc et exécute plutôt le bloc `else`. Vous verrez « Can't afford a new laptop, yet! » dans la console.
 
-✅ Testez votre compréhension de ce code et du code suivant en l’exécutant dans la console d’un navigateur. Modifiez les valeurs des variables currentMoney et laptopPrice pour changer le message retourné par `console.log()`.
+✅ Vérifiez votre compréhension de ce code et du code suivant en les exécutant dans la console d'un navigateur. Modifiez les valeurs des variables currentMoney et laptopPrice pour changer le `console.log()` renvoyé.
 
-### 🎯 **Test de logique If-Else : chemins conditionnels**
+### 🎯 **Vérification de la logique If-Else : chemins de branchement**
 
 **Évaluez votre compréhension de la logique conditionnelle :**
 - Que se passe-t-il si `currentMoney` est exactement égal à `laptopPrice` ?
-- Pouvez-vous imaginer un scénario réel où la logique if-else serait utile ?
-- Comment pourriez-vous étendre ceci pour gérer plusieurs plages de prix ?
+- Pouvez-vous imaginer un scénario réel où une logique if-else serait utile ?
+- Comment pourriez-vous étendre cela pour gérer plusieurs tranches de prix ?
 
 ```mermaid
 flowchart TD
-    A["🔍 Évaluer la condition"] --> B{"Condition vraie ?"}
-    B -->|Oui| C["📤 Exécuter le bloc SI"]
-    B -->|Non| D["📥 Exécuter le bloc SINON"]
+    A["🔍 Evaluate Condition"] --> B{"Condition True?"}
+    B -->|Yes| C["📤 Execute IF block"]
+    B -->|No| D["📥 Execute ELSE block"]
     
-    C --> E["✅ Un chemin pris"]
+    C --> E["✅ One path taken"]
     D --> E
     
-    F["🌐 Exemples réels"] --> F1["Statut de connexion de l'utilisateur"]
-    F --> F2["Vérification de l'âge"]
-    F --> F3["Validation du formulaire"]
-    F --> F4["Changements de l'état du jeu"]
+    F["🌐 Real-world Examples"] --> F1["User login status"]
+    F --> F2["Age verification"]
+    F --> F3["Form validation"]
+    F --> F4["Game state changes"]
     
     style B fill:#fff3e0
     style C fill:#e8f5e8
     style D fill:#e3f2fd
     style F fill:#f3e5f5
 ```
-> **Insight clé** : If-else garantit qu’un seul chemin est pris. Cela garantit que votre programme a toujours une réponse à toute condition !
 
-## L’instruction Switch
+> **Idée clé** : if-else garantit qu'un seul chemin est emprunté. Ainsi, votre programme répond toujours à chaque condition !
 
-Parfois, vous devez comparer une valeur à plusieurs options. Bien que vous puissiez enchaîner plusieurs instructions `if..else`, cette méthode devient rapidement lourde. L’instruction `switch` offre une structure plus propre pour gérer plusieurs valeurs discrètes.
+## Instruction Switch
 
-Le concept est semblable aux systèmes de commutateurs mécaniques utilisés dans les premières centrales téléphoniques – une valeur d’entrée détermine le chemin spécifique que l’exécution doit suivre.
+Parfois, vous devez comparer une valeur à plusieurs options. Vous pourriez enchaîner plusieurs instructions `if..else`, mais cette approche devient difficile à gérer. L'instruction `switch` offre une structure plus claire pour traiter plusieurs valeurs distinctes.
+
+Ce concept rappelle les systèmes de commutation mécaniques utilisés dans les premiers centraux téléphoniques : une valeur d'entrée détermine le chemin précis que suit l'exécution.
 
 ```javascript
 switch (expression) {
   case x:
-    // bloc de code
+    // code block
     break;
   case y:
-    // bloc de code
+    // code block
     break;
   default:
-    // bloc de code
+    // code block
 }
 ```
 
-Voici comment elle est structurée :
-- JavaScript évalue l’expression une fois
-- Il regarde chaque `case` pour trouver une correspondance
-- Lorsqu’il en trouve une, il exécute ce bloc de code
-- Le `break` ordonne à JavaScript d’arrêter et de sortir du switch
-- Si aucune correspondance n’est trouvée, il exécute le bloc `default` (s’il y en a un)
+Voici comment sa structure fonctionne :
+- JavaScript évalue l'expression une seule fois
+- Il parcourt chaque `case` à la recherche d'une correspondance
+- Lorsqu'il trouve une correspondance, il exécute ce bloc de code
+- Le `break` indique à JavaScript de s'arrêter et de quitter le switch
+- Si aucun cas ne correspond, il exécute le bloc `default` (si vous en avez un)
 
 ```javascript
-// Programme utilisant une instruction switch pour le jour de la semaine
+// Program using switch statement for day of week
 let dayNumber = 2;
 let dayName;
 
@@ -301,24 +307,24 @@ switch (dayNumber) {
 console.log(`Today is ${dayName}`);
 ```
 
-Dans cet exemple, JavaScript voit que `dayNumber` vaut `2`, trouve le `case 2` correspondant, assigne « Tuesday » à `dayName`, puis sort du switch. Le résultat ? « Today is Tuesday » est affiché dans la console.
+Dans cet exemple, JavaScript constate que `dayNumber` est `2`, trouve le `case 2` correspondant, définit `dayName` sur « Tuesday », puis sort du switch. Le résultat ? « Today is Tuesday » s'affiche dans la console.
 
 ```mermaid
 flowchart TD
-    A["📥 switch(expression)"] --> B["🔍 Évaluer une fois"]
-    B --> C{"Correspond au cas 1 ?"}
-    C -->|Oui| D["📋 Exécuter le cas 1"]
-    C -->|Non| E{"Correspond au cas 2 ?"}
-    E -->|Oui| F["📋 Exécuter le cas 2"]
-    E -->|Non| G{"Correspond au cas 3 ?"}
-    G -->|Oui| H["📋 Exécuter le cas 3"]
-    G -->|Non| I["📋 Exécuter par défaut"]
+    A["📥 switch(expression)"] --> B["🔍 Evaluate once"]
+    B --> C{"Match case 1?"}
+    C -->|Yes| D["📋 Execute case 1"]
+    C -->|No| E{"Match case 2?"}
+    E -->|Yes| F["📋 Execute case 2"]
+    E -->|No| G{"Match case 3?"}
+    G -->|Yes| H["📋 Execute case 3"]
+    G -->|No| I["📋 Execute default"]
     
     D --> J["🛑 break"]
     F --> K["🛑 break"]
     H --> L["🛑 break"]
     
-    J --> M["✅ Sortir du switch"]
+    J --> M["✅ Exit switch"]
     K --> M
     L --> M
     I --> M
@@ -327,62 +333,64 @@ flowchart TD
     style B fill:#fff3e0
     style M fill:#e8f5e8
 ```
-✅ Testez votre compréhension de ce code et du code suivant en l’exécutant dans la console du navigateur. Modifiez la valeur de la variable a pour changer la sortie du `console.log()`.
 
-### 🔄 **Maîtrise de l'instruction Switch : multiples options**
+✅ Vérifiez votre compréhension de ce code et du code suivant en les exécutant dans la console d'un navigateur. Modifiez la valeur de la variable a pour changer le `console.log()` renvoyé.
 
-**Testez votre compréhension du switch :**
-- Que se passe-t-il si vous oubliez un `break` ?
-- Quand utiliseriez-vous `switch` plutôt que plusieurs `if-else` ?
-- Pourquoi le cas `default` est-il utile même si vous pensez avoir couvert toutes les possibilités ?
+### 🔄 **Maîtriser l'instruction Switch : plusieurs options**
+
+**Testez votre compréhension de switch :**
+- Que se passe-t-il si vous oubliez une instruction `break` ?
+- Quand utiliseriez-vous `switch` plutôt que plusieurs instructions `if-else` ?
+- Pourquoi le cas `default` est-il utile, même si vous pensez avoir couvert toutes les possibilités ?
 
 ```mermaid
-pie title "Quand utiliser chaque structure de décision"
-    "If-else simple" : 40
-    "Chaînes if-else complexes" : 25
-    "Instructions switch" : 20
-    "Opérateurs ternaires" : 15
+pie title "When to Use Each Decision Structure"
+    "Simple if-else" : 40
+    "Complex if-else chains" : 25
+    "Switch statements" : 20
+    "Ternary operators" : 15
 ```
-> **Bonne pratique** : Utilisez `switch` quand vous comparez une variable à plusieurs valeurs spécifiques. Utilisez `if-else` pour des plages ou des conditions complexes !
+
+> **Bonne pratique** : utilisez `switch` lorsque vous comparez une variable à plusieurs valeurs précises. Utilisez `if-else` pour les vérifications de plages ou les conditions complexes !
 
 ## Opérateurs logiques et booléens
 
-Les décisions complexes nécessitent souvent d’évaluer plusieurs conditions en même temps. Tout comme l’algèbre booléenne permet aux mathématiciens de combiner des expressions logiques, la programmation propose des opérateurs logiques pour connecter plusieurs conditions booléennes.
+Les décisions complexes nécessitent souvent d'évaluer plusieurs conditions simultanément. Tout comme l'algèbre booléenne permet aux mathématiciens de combiner des expressions logiques, la programmation fournit des opérateurs logiques pour relier plusieurs conditions booléennes.
 
-Ces opérateurs permettent une logique conditionnelle sophistiquée en combinant des évaluations simples vrai/faux.
+Ces opérateurs permettent de créer une logique conditionnelle sophistiquée en combinant de simples évaluations vrai/faux.
 
-| Symbole | Description                                                                                      | Exemple                                                                 |
-| ------- | ------------------------------------------------------------------------------------------------| ----------------------------------------------------------------------- |
-| `&&`    | **ET logique** : compare deux expressions booléennes. Renvoie true **seulement** si les deux côtés sont vrais | `(5 > 3) && (5 < 10) // Les deux côtés sont vrais. Renvoie true` |
-| `\|\|`  | **OU logique** : compare deux expressions booléennes. Renvoie true si au moins un côté est vrai | `(5 > 10) \|\| (5 < 10) // Un côté est faux, l’autre est vrai. Renvoie true` |
-| `!`     | **NON logique** : renvoie la valeur opposée d’une expression booléenne                           | `!(5 > 10) // 5 n’est pas supérieur à 10, donc "!" en fait true`         |
+| Symbole | Description                                                                                     | Exemple                                                                 |
+| ------ | ----------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------- |
+| `&&`   | **ET logique** : compare deux expressions booléennes. Renvoie vrai **uniquement** si les deux côtés sont vrais | `(5 > 3) && (5 < 10) // Both sides are true. Returns true` |
+| `\|\|` | **OU logique** : compare deux expressions booléennes. Renvoie vrai si au moins un côté est vrai     | `(5 > 10) \|\| (5 < 10) // One side is false, other is true. Returns true` |
+| `!`    | **NON logique** : renvoie la valeur opposée d'une expression booléenne                             | `!(5 > 10) // 5 is not greater than 10, so "!" makes it true`         |
 
-Ces opérateurs vous permettent de combiner les conditions de façon utile :
+Ces opérateurs permettent de combiner des conditions de manière utile :
 - ET (`&&`) signifie que les deux conditions doivent être vraies
-- OU (`||`) signifie qu’au moins une condition doit être vraie  
+- OU (`||`) signifie qu'au moins une condition doit être vraie  
 - NON (`!`) inverse vrai en faux (et vice versa)
 
 ```mermaid
 flowchart LR
-    A["🔗 Opérateurs Logiques"] --> B["&& ET"]
-    A --> C["|| OU"]
-    A --> D["! NON"]
+    A["🔗 Logical Operators"] --> B["&& AND"]
+    A --> C["|| OR"]
+    A --> D["! NOT"]
     
-    B --> B1["Les deux doivent être vrais"]
-    B --> B2["vrai && vrai = vrai"]
-    B --> B3["vrai && faux = faux"]
+    B --> B1["Both must be true"]
+    B --> B2["true && true = true"]
+    B --> B3["true && false = false"]
     
-    C --> C1["Au moins un vrai"]
-    C --> C2["vrai || faux = vrai"]
-    C --> C3["faux || faux = faux"]
+    C --> C1["At least one true"]
+    C --> C2["true || false = true"]
+    C --> C3["false || false = false"]
     
-    D --> D1["Inverse la valeur"]
-    D --> D2["!vrai = faux"]
-    D --> D3["!faux = vrai"]
+    D --> D1["Flips the value"]
+    D --> D2["!true = false"]
+    D --> D3["!false = true"]
     
-    E["🌍 Exemples Réels"] --> E1["Âge >= 18 && aPermis"]
-    E --> E2["estWeekend || estFérié"]
-    E --> E3["!estConnecté"]
+    E["🌍 Real Examples"] --> E1["Age >= 18 && hasLicense"]
+    E --> E2["isWeekend || isHoliday"]
+    E --> E3["!isLoggedIn"]
     
     style A fill:#e3f2fd
     style B fill:#e8f5e8
@@ -390,77 +398,79 @@ flowchart LR
     style D fill:#f3e5f5
     style E fill:#e0f2f1
 ```
-## Conditions et décisions avec opérateurs logiques
+
+## Conditions et décisions avec les opérateurs logiques
 
 Voyons ces opérateurs logiques en action avec un exemple plus réaliste :
 
 ```javascript
 let currentMoney = 600;
 let laptopPrice = 800;
-let laptopDiscountPrice = laptopPrice - (laptopPrice * 0.2); // Prix de l'ordinateur portable avec 20 pour cent de réduction
+let laptopDiscountPrice = laptopPrice - (laptopPrice * 0.2); // Laptop price at 20 percent off
 
 if (currentMoney >= laptopPrice || currentMoney >= laptopDiscountPrice) {
-  // La condition est vraie. Le code dans ce bloc s'exécutera.
+  // Condition is true. Code in this block will run.
   console.log("Getting a new laptop!");
 } else {
-  // La condition est fausse. Le code dans ce bloc s'exécutera.
+  // Condition is false. Code in this block will run.
   console.log("Can't afford a new laptop, yet!");
 }
 ```
 
-Dans cet exemple : nous calculons un prix avec une remise de 20 % (640), puis évaluons si nos fonds disponibles couvrent soit le prix plein OU le prix remisé. Comme 600 satisfait au seuil du prix avec remise de 640, la condition évalue à vrai.
+Dans cet exemple : nous calculons un prix avec une réduction de 20 % (640), puis vérifions si les fonds disponibles couvrent le prix total OU le prix réduit. Puisque 600 atteint le seuil du prix réduit de 640, la condition s'évalue à vrai.
 
-### 🧮 **Test des opérateurs logiques : combiner les conditions**
+### 🧮 **Vérification des opérateurs logiques : combiner des conditions**
 
 **Testez votre compréhension des opérateurs logiques :**
-- Dans l’expression `A && B`, que se passe-t-il si A est faux ? Est-ce que B est même évalué ?
-- Pouvez-vous imaginer une situation où il faudrait les trois opérateurs (&&, ||, !) ensemble ?
+- Dans l'expression `A && B`, que se passe-t-il si A est faux ? B est-il évalué malgré tout ?
+- Pouvez-vous imaginer une situation où vous auriez besoin des trois opérateurs (&&, ||, !) à la fois ?
 - Quelle est la différence entre `!user.isActive` et `user.isActive !== true` ?
 
 ```mermaid
 stateDiagram-v2
     [*] --> EvaluateA: A && B
-    EvaluateA --> CheckB: A est vrai
-    EvaluateA --> ReturnFalse: A est faux
-    CheckB --> ReturnTrue: B est vrai
-    CheckB --> ReturnFalse: B est faux
+    EvaluateA --> CheckB: A is true
+    EvaluateA --> ReturnFalse: A is false
+    CheckB --> ReturnTrue: B is true
+    CheckB --> ReturnFalse: B is false
     
     [*] --> EvaluateC: A || B
-    EvaluateC --> ReturnTrue: A est vrai
-    EvaluateC --> CheckD: A est faux
-    CheckD --> ReturnTrue: B est vrai
-    CheckD --> ReturnFalse: B est faux
+    EvaluateC --> ReturnTrue: A is true
+    EvaluateC --> CheckD: A is false
+    CheckD --> ReturnTrue: B is true
+    CheckD --> ReturnFalse: B is false
     
     note right of EvaluateA
-        Évaluation à court-circuit:
-        Si A est faux, B n'est jamais vérifié
+        Short-circuit evaluation:
+        If A is false, B is never checked
     end note
 ```
-> **Astuce performance** : JavaScript utilise l'« évaluation en court-circuit » - dans `A && B`, si A est faux, B n’est même pas évalué. Profitez-en !
+
+> **Conseil de performance** : JavaScript utilise l'« évaluation à court-circuit » : dans `A && B`, si A est faux, B n'est même pas évalué. Profitez-en !
 
 ### Opérateur de négation
 
-Parfois, il est plus facile de penser à quand quelque chose N’EST PAS vrai. Plutôt que demander « L’utilisateur est-il connecté ? », vous pourriez vouloir demander « L’utilisateur n’est-il PAS connecté ? ». L’opérateur point d’exclamation (`!`) inverse la logique pour vous.
+Parfois, il est plus facile de raisonner en se demandant quand quelque chose n'est PAS vrai. Au lieu de demander « L'utilisateur est-il connecté ? », vous pourriez demander « L'utilisateur n'est-il PAS connecté ? » L'opérateur du point d'exclamation (`!`) inverse la logique pour vous.
 
 ```javascript
 if (!condition) {
-  // s'exécute si la condition est fausse
+  // runs if condition is false
 } else {
-  // s'exécute si la condition est vraie
+  // runs if condition is true
 }
 ```
 
-L’opérateur `!` est comme dire « l’opposé de... » – si quelque chose est `true`, `!` le rend `false`, et inversement.
+L'opérateur `!` revient à dire « le contraire de... » : si quelque chose est `true`, `!` le rend `false`, et vice versa.
 
 ### Expressions ternaires
 
-Pour les affectations conditionnelles simples, JavaScript propose l’**opérateur ternaire**. Cette syntaxe concise vous permet d’écrire une expression conditionnelle en une seule ligne, pratique quand il faut assigner une valeur parmi deux selon une condition.
+Pour les affectations conditionnelles simples, JavaScript propose l'**opérateur ternaire**. Cette syntaxe concise permet d'écrire une expression conditionnelle sur une seule ligne ; elle est utile lorsque vous devez attribuer l'une de deux valeurs en fonction d'une condition.
 
 ```javascript
 let variable = condition ? returnThisIfTrue : returnThisIfFalse;
 ```
 
-Cela se lit comme une question : « Cette condition est-elle vraie ? Si oui, utilise cette valeur. Sinon, utilise cette autre valeur. »
+Cela se lit comme une question : « Cette condition est-elle vraie ? Si oui, utilise cette valeur. Sinon, utilise l'autre valeur. »
 
 Voici un exemple plus concret :
 
@@ -470,11 +480,11 @@ let secondNumber = 10;
 let biggestNumber = firstNumber > secondNumber ? firstNumber : secondNumber;
 ```
 
-✅ Prenez un moment pour lire ce code plusieurs fois. Comprenez-vous le fonctionnement de ces opérateurs ?
+✅ Prenez un instant pour lire plusieurs fois ce code. Comprenez-vous le fonctionnement de ces opérateurs ?
 
-Cette ligne signifie : « Est-ce que `firstNumber` est supérieur à `secondNumber` ? Si oui, mets `firstNumber` dans `biggestNumber`. Sinon, mets `secondNumber` dans `biggestNumber`. »
+Voici ce que dit cette ligne : « `firstNumber` est-il supérieur à `secondNumber` ? Si oui, place `firstNumber` dans `biggestNumber`. Sinon, place `secondNumber` dans `biggestNumber`. »
 
-L’opérateur ternaire est juste un raccourci pour écrire cette structure traditionnelle if..else :
+L'opérateur ternaire est simplement une manière plus courte d'écrire cette instruction `if..else` traditionnelle :
 
 ```javascript
 let biggestNumber;
@@ -485,36 +495,37 @@ if (firstNumber > secondNumber) {
 }
 ```
 
-Les deux méthodes produisent le même résultat. L’opérateur ternaire offre de la concision, tandis que la structure if-else traditionnelle peut être plus lisible pour des conditions complexes.
+Les deux approches produisent des résultats identiques. L'opérateur ternaire est concis, tandis que la structure if-else traditionnelle peut être plus lisible pour les conditions complexes.
 
 ```mermaid
 flowchart LR
-    A["🤔 Opérateur ternaire"] --> B["condition ?"]
-    B --> C["valeurSiVrai :"]
-    C --> D["valeurSiFaux"]
+    A["🤔 Ternary Operator"] --> B["condition ?"]
+    B --> C["valueIfTrue :"]
+    C --> D["valueIfFalse"]
     
-    E["📝 If-Else traditionnel"] --> F["if (condition) {"]
-    F --> G["  return valeurSiVrai"]
+    E["📝 Traditional If-Else"] --> F["if (condition) {"]
+    F --> G["  return valueIfTrue"]
     G --> H["} else {"]
-    H --> I["  return valeurSiFaux"]
+    H --> I["  return valueIfFalse"]
     I --> J["}"]
     
-    K["⚡ Quand utiliser"] --> K1["Affectations simples"]
-    K --> K2["Conditions courtes"]
-    K --> K3["Décisions inline"]
-    K --> K4["Instructions return"]
+    K["⚡ When to Use"] --> K1["Simple assignments"]
+    K --> K2["Short conditions"]
+    K --> K3["Inline decisions"]
+    K --> K4["Return statements"]
     
     style A fill:#e3f2fd
     style E fill:#fff3e0
     style K fill:#e8f5e8
 ```
+
 ---
 
 
 
-## 🚀 Challenge
+## 🚀 Défi
 
-Créez un programme écrit d’abord avec des opérateurs logiques, puis réécrivez-le en utilisant une expression ternaire. Quelle syntaxe préférez-vous ?
+Créez un programme en utilisant d'abord des opérateurs logiques, puis réécrivez-le sous la forme d'une expression ternaire. Quelle syntaxe préférez-vous ?
 
 ---
 
@@ -522,36 +533,36 @@ Créez un programme écrit d’abord avec des opérateurs logiques, puis réécr
 
 Utilisez le mode Agent pour relever le défi suivant :
 
-**Description :** Créez un calculateur de notes complet qui démontre plusieurs concepts de prise de décision vus dans cette leçon, incluant les instructions if-else, switch, les opérateurs logiques et les expressions ternaires.
+**Description :** Créez un calculateur de notes complet qui illustre plusieurs concepts de prise de décision de cette leçon, notamment les instructions if-else, les instructions switch, les opérateurs logiques et les expressions ternaires.
 
-**Consigne :** Écrivez un programme JavaScript qui prend la note numérique d’un étudiant (0-100) et détermine sa mention selon les critères suivants :
-- A : 90-100
-- B : 80-89  
-- C : 70-79
-- D : 60-69
-- F : en-dessous de 60
+**Consigne :** Écrivez un programme JavaScript qui prend la note chiffrée d'un étudiant (0-100) et détermine sa note alphabétique selon les critères suivants :
+- A: 90-100
+- B: 80-89  
+- C: 70-79
+- D: 60-69
+- F: Moins de 60
 
 Exigences :
-1. Utilisez une instruction if-else pour déterminer la mention
-2. Utilisez des opérateurs logiques pour vérifier si l’étudiant réussit (note >= 60) ET a des mentions (note >= 90)  
-3. Utilisez une instruction switch pour fournir des retours spécifiques pour chaque note en lettre  
-4. Utilisez un opérateur ternaire pour déterminer si l’étudiant est éligible au cours suivant (note >= 70)  
-5. Incluez une validation d’entrée pour garantir que le score est entre 0 et 100  
+1. Utilisez une instruction if-else pour déterminer la note en lettres
+2. Utilisez des opérateurs logiques pour vérifier si l'étudiant réussit (note >= 60) ET obtient une mention d'honneur (note >= 90)
+3. Utilisez une instruction switch pour fournir des commentaires précis pour chaque note en lettres
+4. Utilisez un opérateur ternaire pour déterminer si l'étudiant est admissible au cours suivant (note >= 70)
+5. Incluez une validation de saisie pour vous assurer que le score est compris entre 0 et 100
 
-Testez votre programme avec diverses notes incluant des cas limites comme 59, 60, 89, 90, ainsi que des entrées invalides.  
+Testez votre programme avec différents scores, y compris des cas limites comme 59, 60, 89, 90 et des saisies non valides.
 
-En savoir plus sur le [mode agent](https://code.visualstudio.com/blogs/2025/02/24/introducing-copilot-agent-mode) ici.  
+Pour en savoir plus sur le [mode agent](https://code.visualstudio.com/blogs/2025/02/24/introducing-copilot-agent-mode), cliquez ici.
 
 
-## Quiz post-conférence
+## Quiz de fin de cours
 
-[Quiz post-conférence](https://ff-quizzes.netlify.app/web/quiz/12)
+[Quiz de fin de cours](https://ff-quizzes.netlify.app/web/quiz/12)
 
-## Revue & Auto-apprentissage
+## Révision et étude autonome
 
-Lisez davantage sur les nombreux opérateurs disponibles pour l’utilisateur [sur MDN](https://developer.mozilla.org/docs/Web/JavaScript/Reference/Operators).
+Pour en savoir plus sur les nombreux opérateurs à la disposition de l'utilisateur, consultez [MDN](https://developer.mozilla.org/docs/Web/JavaScript/Reference/Operators).
 
-Parcourez le magnifique [répertoire des opérateurs](https://joshwcomeau.com/operator-lookup/) de Josh Comeau !  
+Découvrez le remarquable [outil de recherche d'opérateurs](https://joshwcomeau.com/operator-lookup/) de Josh Comeau !
 
 ## Devoir
 
@@ -563,31 +574,31 @@ Parcourez le magnifique [répertoire des opérateurs](https://joshwcomeau.com/op
 
 ```mermaid
 graph TD
-    A["🎯 Décisions JavaScript"] --> B["🔍 Logique booléenne"]
-    A --> C["📊 Instructions conditionnelles"]
-    A --> D["🔗 Opérateurs logiques"]
-    A --> E["⚡ Modèles avancés"]
+    A["🎯 JavaScript Decisions"] --> B["🔍 Boolean Logic"]
+    A --> C["📊 Conditional Statements"]
+    A --> D["🔗 Logical Operators"]
+    A --> E["⚡ Advanced Patterns"]
     
-    B --> B1["valeurs true/false"]
-    B --> B2["Opérateurs de comparaison"]
-    B --> B3["Concepts de vérité"]
+    B --> B1["true/false values"]
+    B --> B2["Comparison operators"]
+    B --> B3["Truthiness concepts"]
     
-    C --> C1["instructions if"]
-    C --> C2["chaînes if-else"]
-    C --> C3["instructions switch"]
+    C --> C1["if statements"]
+    C --> C2["if-else chains"]
+    C --> C3["switch statements"]
     
-    D --> D1["&& (ET)"]
-    D --> D2["|| (OU)"]
-    D --> D3["! (NON)"]
+    D --> D1["&& (AND)"]
+    D --> D2["|| (OR)"]
+    D --> D3["! (NOT)"]
     
-    E --> E1["Opérateur ternaire"]
-    E --> E2["Évaluation en court-circuit"]
-    E --> E3["Conditions complexes"]
+    E --> E1["Ternary operator"]
+    E --> E2["Short-circuit evaluation"]
+    E --> E3["Complex conditions"]
     
-    F["💡 Principes clés"] --> F1["Conditions claires et lisibles"]
-    F --> F2["Style de comparaison cohérent"]
-    F --> F3["Priorité correcte des opérateurs"]
-    F --> F4["Ordre d'évaluation efficace"]
+    F["💡 Key Principles"] --> F1["Clear readable conditions"]
+    F --> F2["Consistent comparison style"]
+    F --> F3["Proper operator precedence"]
+    F --> F4["Efficient evaluation order"]
     
     style A fill:#e3f2fd
     style B fill:#e8f5e8
@@ -596,68 +607,70 @@ graph TD
     style E fill:#e0f2f1
     style F fill:#fce4ec
 ```
+
 ---
 
-## 🚀 Votre calendrier de maîtrise de la prise de décision en JavaScript
+## 🚀 Votre parcours vers la maîtrise de la prise de décision en JavaScript
 
 ### ⚡ **Ce que vous pouvez faire dans les 5 prochaines minutes**
-- [ ] Pratiquer les opérateurs de comparaison dans la console de votre navigateur  
-- [ ] Écrire une simple instruction if-else qui vérifie votre âge  
-- [ ] Essayer le défi : réécrire un if-else avec un opérateur ternaire  
-- [ ] Tester ce qui se passe avec différentes valeurs "truthy" et "falsy"  
+- [ ] Entraînez-vous aux opérateurs de comparaison dans la console de votre navigateur
+- [ ] Écrivez une instruction if-else simple qui vérifie votre âge
+- [ ] Essayez le défi : réécrivez une instruction if-else avec un opérateur ternaire
+- [ ] Testez ce qui se passe avec différentes valeurs « truthy » et « falsy »
 
-### 🎯 **Ce que vous pouvez accomplir cette heure-ci**
-- [ ] Compléter le quiz post-leçon et revoir les concepts confus  
-- [ ] Construire le calculateur de notes complet issu du défi GitHub Copilot  
-- [ ] Créer un arbre décisionnel simple pour un scénario réel (comme choisir quoi porter)  
-- [ ] Pratiquer la combinaison de plusieurs conditions avec des opérateurs logiques  
-- [ ] Expérimenter avec des instructions switch pour différents cas d’utilisation  
+### 🎯 **Ce que vous pouvez accomplir en une heure**
+- [ ] Répondez au quiz de fin de leçon et révisez les concepts qui vous semblent confus
+- [ ] Créez le calculateur de notes complet proposé dans le défi GitHub Copilot
+- [ ] Créez un arbre de décision simple pour une situation réelle (comme choisir quoi porter)
+- [ ] Entraînez-vous à combiner plusieurs conditions avec des opérateurs logiques
+- [ ] Expérimentez avec les instructions switch pour différents cas d'utilisation
 
-### 📅 **Maîtrise logique sur une semaine**
-- [ ] Compléter le devoir sur les opérateurs avec des exemples créatifs  
-- [ ] Construire une mini-application de quiz utilisant diverses structures conditionnelles  
-- [ ] Créer un validateur de formulaire qui vérifie plusieurs conditions d’entrée  
-- [ ] Pratiquer les exercices de [répertoire des opérateurs](https://joshwcomeau.com/operator-lookup/) de Josh Comeau  
-- [ ] Refactoriser du code existant pour utiliser des structures conditionnelles plus appropriées  
-- [ ] Étudier l’évaluation à court-circuit et les implications sur les performances  
+### 📅 **Votre maîtrise de la logique en une semaine**
+- [ ] Terminez le devoir sur les opérateurs en créant des exemples originaux
+- [ ] Créez une mini-application de quiz à l'aide de diverses structures conditionnelles
+- [ ] Créez un validateur de formulaire qui vérifie plusieurs conditions de saisie
+- [ ] Entraînez-vous avec les exercices de l'[outil de recherche d'opérateurs](https://joshwcomeau.com/operator-lookup/) de Josh Comeau
+- [ ] Refactorisez du code existant pour utiliser des structures conditionnelles plus adaptées
+- [ ] Étudiez l'évaluation en court-circuit et ses conséquences sur les performances
 
-### 🌟 **Transformation sur un mois**
-- [ ] Maîtriser les conditions imbriquées complexes tout en maintenant la lisibilité du code  
-- [ ] Construire une application avec une logique décisionnelle sophistiquée  
-- [ ] Contribuer à l’open source en améliorant la logique conditionnelle dans des projets existants  
-- [ ] Enseigner à quelqu’un d’autre les différentes structures conditionnelles et leur usage approprié  
-- [ ] Explorer les approches de programmation fonctionnelle appliquées à la logique conditionnelle  
-- [ ] Créer un guide de référence personnel des meilleures pratiques conditionnelles  
+### 🌟 **Votre transformation en un mois**
+- [ ] Maîtrisez les conditions imbriquées complexes tout en préservant la lisibilité du code
+- [ ] Créez une application avec une logique décisionnelle sophistiquée
+- [ ] Contribuez à des projets open source en améliorant la logique conditionnelle de projets existants
+- [ ] Expliquez à quelqu'un d'autre les différentes structures conditionnelles et quand utiliser chacune
+- [ ] Découvrez les approches de la programmation fonctionnelle appliquées à la logique conditionnelle
+- [ ] Créez un guide de référence personnel sur les bonnes pratiques liées aux conditions
 
-### 🏆 **Vérification finale du champion de la prise de décision**
+### 🏆 **Bilan final du champion de la prise de décision**
 
-**Célébrez votre maîtrise de la pensée logique :**  
-- Quelle est la logique décisionnelle la plus complexe que vous ayez réussie à implémenter ?  
-- Quelle structure conditionnelle vous paraît la plus naturelle et pourquoi ?  
-- Comment l’apprentissage des opérateurs logiques a-t-il changé votre approche de résolution de problèmes ?  
-- Quelle application réelle bénéficierait d’une logique décisionnelle sophistiquée ?  
+**Célébrez votre maîtrise du raisonnement logique :**
+- Quelle est la logique décisionnelle la plus complexe que vous ayez implémentée avec succès ?
+- Quelle structure conditionnelle vous semble la plus naturelle, et pourquoi ?
+- En quoi votre apprentissage des opérateurs logiques a-t-il modifié votre approche de la résolution de problèmes ?
+- Quelle application réelle bénéficierait d'une logique décisionnelle sophistiquée ?
 
 ```mermaid
 journey
-    title Votre Évolution de la Pensée Logique
-    section Aujourd'hui
-      Confusion Booléenne: 3: You
-      Compréhension If-Else: 4: You
-      Reconnaissance des Opérateurs: 5: You
-    section Cette Semaine
-      Conditions Complexes: 4: You
-      Maîtrise du Switch: 5: You
-      Combinaisons Logiques: 5: You
-    section Le Mois Prochain
-      Modèles Avancés: 5: You
-      Sensibilisation à la Performance: 5: You
-      Enseigner aux Autres: 5: You
-```  
-> 🧠 **Vous avez maîtrisé l’art de la prise de décision numérique !** Chaque application interactive repose sur la logique conditionnelle pour répondre intelligemment aux actions des utilisateurs et aux conditions changeantes. Vous comprenez maintenant comment faire penser vos programmes, évaluer et choisir des réponses appropriées. Cette base logique alimentera chaque application dynamique que vous développerez ! 🎉
+    title Your Logical Thinking Evolution
+    section Today
+      Boolean Confusion: 3: You
+      If-Else Understanding: 4: You
+      Operator Recognition: 5: You
+    section This Week
+      Complex Conditions: 4: You
+      Switch Mastery: 5: You
+      Logical Combinations: 5: You
+    section Next Month
+      Advanced Patterns: 5: You
+      Performance Awareness: 5: You
+      Teaching Others: 5: You
+```
+
+> 🧠 **Vous maîtrisez l'art de la prise de décision numérique !** Chaque application interactive s'appuie sur la logique conditionnelle pour réagir intelligemment aux actions de l'utilisateur et aux changements de situation. Vous comprenez maintenant comment faire réfléchir vos programmes, évaluer les situations et choisir des réponses appropriées. Ces bases logiques alimenteront chaque application dynamique que vous créerez ! 🎉
 
 ---
 
 <!-- CO-OP TRANSLATOR DISCLAIMER START -->
-**Clause de non-responsabilité** :
-Ce document a été traduit à l’aide du service de traduction automatique [Co-op Translator](https://github.com/Azure/co-op-translator). Bien que nous nous efforcions d’assurer l’exactitude, veuillez noter que les traductions automatisées peuvent contenir des erreurs ou des inexactitudes. Le document original dans sa langue d’origine doit être considéré comme la source officielle. Pour les informations critiques, il est recommandé de faire appel à une traduction professionnelle réalisée par un humain. Nous déclinons toute responsabilité en cas de malentendus ou de mauvaises interprétations résultant de l’utilisation de cette traduction.
+**Avertissement** :
+Ce document a été traduit à l'aide du service de traduction automatique [Co-op Translator](https://github.com/Azure/co-op-translator). Bien que nous nous efforçions d'assurer l'exactitude, veuillez noter que les traductions automatisées peuvent contenir des erreurs ou des inexactitudes. Le document original dans sa langue native doit être considéré comme la source faisant autorité. Pour les informations critiques, il est recommandé de recourir à une traduction professionnelle réalisée par un humain. Nous ne saurions être tenus responsables des malentendus ou erreurs d'interprétation découlant de l'utilisation de cette traduction.
 <!-- CO-OP TRANSLATOR DISCLAIMER END -->

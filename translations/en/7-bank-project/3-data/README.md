@@ -17,6 +17,7 @@ flowchart LR
     C --> D[Create login function]
     D --> E[See data in action]
 ```
+
 - **Minute 1-2**: Start your API server (`cd api && npm start`) and test the connection
 - **Minute 3**: Create a basic `getAccount()` function using fetch
 - **Minute 4**: Wire up the login form with `action="javascript:login()"`
@@ -55,6 +56,7 @@ journey
       Error handling strategies: 7: You
       Performance optimization: 8: You
 ```
+
 **Your Journey Destination**: By the end of this lesson, you'll understand how modern web applications fetch, process, and display data dynamically, creating the seamless user experiences we expect from professional applications.
 
 ## Pre-Lecture Quiz
@@ -121,6 +123,7 @@ mindmap
         Header Configuration
         Development Setup
 ```
+
 **Core Principle**: Modern web applications are data orchestration systems - they coordinate between user interfaces, server APIs, and browser security models to create seamless, responsive experiences.
 
 ---
@@ -147,6 +150,7 @@ sequenceDiagram
     Server->>Browser: Returns complete HTML page
     Browser->>User: Displays new page (flash/reload)
 ```
+
 ![Update workflow in a multi-page application](../../../../translated_images/en/mpa.7f7375a1a2d4aa77.webp)
 
 **Why this approach felt clunky:**
@@ -173,6 +177,7 @@ sequenceDiagram
     JavaScript->>Browser: Updates specific page elements
     Browser->>User: Shows updated content (no reload)
 ```
+
 ![Update workflow in a single-page application](../../../../translated_images/en/spa.268ec73b41f992c2.webp)
 
 **Why SPAs feel so much better:**
@@ -260,8 +265,8 @@ Here's something that might surprise you: when you use `fetch` without any extra
 
 Think of GET requests like politely asking to borrow a book from the library - you're requesting to see something that already exists. POST requests (which we used for registration) are more like submitting a new book to be added to the collection.
 
-| GET Request | POST Request |
-|-------------|-------------|
+| Aspect | GET Request | POST Request |
+|--------|-------------|-------------|
 | **Purpose** | Retrieve existing data | Send new data to server |
 | **Parameters** | In URL path/query string | In request body |
 | **Caching** | Can be cached by browsers | Not typically cached |
@@ -284,6 +289,7 @@ sequenceDiagram
     B->>S: GET /api/accounts/nonexistent
     S-->>B: 404 Not Found + Error Message
 ```
+
 #### Step 3: Bringing It All Together
 
 Now for the satisfying part - let's connect your account fetching function to the login process. This is where everything clicks into place:
@@ -369,6 +375,7 @@ flowchart TD
     E --> G[Navigate to dashboard]
     F --> H[User stays on login page]
 ```
+
 **Time to take it for a spin:**
 1. Create a new account to make sure everything's working
 2. Try logging in with those same credentials
@@ -390,7 +397,7 @@ You might be wondering: "How is my web app talking to this API server when they'
 
 This configuration mirrors real-world development where frontend and backend applications typically run on separate servers.
 
-> 📚 **Learn More**: Dive deeper into APIs and data fetching with this comprehensive [Microsoft Learn module on APIs](https://docs.microsoft.com/learn/modules/use-apis-discover-museum-art/?WT.mc_id=academic-77807-sagibbon).
+> 📚 **Learn More**: Dive deeper into APIs and data fetching with this comprehensive [Microsoft Learn module on APIs](https://learn.microsoft.com/training/modules/use-apis-discover-museum-art/?WT.mc_id=academic-77807-sagibbon).
 
 ## Bringing Your Data to Life in HTML
 
@@ -399,6 +406,7 @@ Now we'll make the fetched data visible to users through DOM manipulation. Like 
 DOM manipulation is the technique that transforms static web pages into dynamic applications that update their content based on user interactions and server responses.
 
 ### Choosing the Right Tool for the Job
+
 When it comes to updating your HTML with JavaScript, you've got several options. Think of these like different tools in a toolbox - each one perfect for specific jobs:
 
 | Method | What it's great for | When to use it | Safety level |
@@ -608,6 +616,7 @@ flowchart TD
     K --> L[Format Currency]
     L --> M[User Sees Live Data]
 ```
+
 > 💡 **Pro Tip**: Want to see your dashboard in action right away? Use the username `test` when you log in - it comes pre-loaded with sample data so you can see everything working without having to create transactions first.
 > 
 **Why the test account is handy:**
@@ -642,7 +651,7 @@ Next, add a section for the account description. Since this acts as a title for 
 - **Follows** semantic HTML by using `<h2>` for the account description
 - **Creates** a logical hierarchy for screen readers and SEO
 
-> ✅ **Accessibility Insight**: The account description functions as a title for the dashboard content, so it's marked up semantically as a heading. Learn more about how [heading structure](https://www.nomensa.com/blog/2017/how-structure-headings-web-accessibility) impacts accessibility. Can you identify other elements on your page that might benefit from heading tags?
+> ✅ **Accessibility Insight**: The account description functions as a title for the dashboard content, so it's marked up semantically as a heading. Learn more about how [heading structure](https://webaim.org/techniques/semanticstructure/) impacts accessibility. Can you identify other elements on your page that might benefit from heading tags?
 
 #### Step 2: Create the Dashboard Update Function
 
@@ -730,6 +739,7 @@ graph LR
     E --> G
     E --> H
 ```
+
 ```mermaid
 flowchart LR
     A[Transaction Data] --> B[HTML Template]
@@ -738,6 +748,7 @@ flowchart LR
     D --> E[Add to DOM]
     E --> F[Repeat for Each Transaction]
 ```
+
 ### Step 1: Create the Transaction Template
 
 First, add a reusable template for transaction rows in your HTML `<body>`:
@@ -814,6 +825,7 @@ updateElement('transactions', transactionsRows);
 - **Generates** a row for each transaction using the factory function
 - **Collects** all rows in the fragment before adding to the DOM
 - **Performs** a single DOM update instead of multiple individual insertions
+
 > ⚡ **Performance Optimization**: [`document.createDocumentFragment()`](https://developer.mozilla.org/docs/Web/API/Document/createDocumentFragment) works like the assembly process at Boeing - components are prepared off the main line, then installed as a complete unit. This batching approach minimizes DOM reflows by performing a single insertion instead of multiple individual operations.
 
 ### Step 5: Enhance the Update Function for Mixed Content
@@ -911,6 +923,7 @@ timeline
             : Understand CORS configurations
             : Build responsive, accessible UIs
 ```
+
 **🎓 Graduation Milestone**: You've successfully built a complete data-driven web application using modern JavaScript patterns. These skills translate directly to working with frameworks like React, Vue, or Angular.
 
 **🔄 Next Level Capabilities**:
@@ -957,5 +970,5 @@ Don't feel like you have to match this exactly - use it as inspiration and make 
 
 <!-- CO-OP TRANSLATOR DISCLAIMER START -->
 **Disclaimer**:
-This document has been translated using the AI translation service [Co-op Translator](https://github.com/Azure/co-op-translator). While we strive for accuracy, please be aware that automated translations may contain errors or inaccuracies. The original document in its native language should be considered the authoritative source. For critical information, professional human translation is recommended. We are not liable for any misunderstandings or misinterpretations arising from the use of this translation.
+This document has been translated using AI translation service [Co-op Translator](https://github.com/Azure/co-op-translator). While we strive for accuracy, please be aware that automated translations may contain errors or inaccuracies. The original document in its native language should be considered the authoritative source. For critical information, professional human translation is recommended. We are not liable for any misunderstandings or misinterpretations arising from the use of this translation.
 <!-- CO-OP TRANSLATOR DISCLAIMER END -->

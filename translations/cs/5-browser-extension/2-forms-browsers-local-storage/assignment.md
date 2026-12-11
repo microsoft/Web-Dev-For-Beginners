@@ -1,98 +1,100 @@
-# Přijměte API
+# Vytvořte rozšíření využívající API
 
 ## Přehled
 
-API otevírají nekonečné možnosti pro kreativní vývoj webu! V tomto úkolu si vyberete externí API a vytvoříte rozšíření pro prohlížeč, které řeší skutečný problém nebo poskytuje uživatelům hodnotnou funkci.
+API otevírají nekonečné možnosti pro kreativní vývoj webu! V tomto zadání si vyberete externí API a vytvoříte rozšíření prohlížeče, které řeší skutečný problém nebo uživatelům nabízí užitečné funkce.
 
 ## Pokyny
 
 ### Krok 1: Vyberte si API
-Vyberte si API z tohoto kurátorského [seznamu bezplatných veřejných API](https://github.com/public-apis/public-apis). Zvažte tyto kategorie:
+Vyberte si API z tohoto výběru [bezplatných veřejných API](https://github.com/public-apis/public-apis). Zvažte tyto kategorie:
 
 **Oblíbené možnosti pro začátečníky:**
 - **Zábava**: [Dog CEO API](https://dog.ceo/dog-api/) pro náhodné obrázky psů
 - **Počasí**: [OpenWeatherMap](https://openweathermap.org/api) pro aktuální údaje o počasí
-- **Citáty**: [Quotable API](https://quotable.io/) pro inspirativní citáty
+- **Citáty**: [DummyJSON Quotes](https://dummyjson.com/docs/quotes) pro náhodné citáty
 - **Zprávy**: [NewsAPI](https://newsapi.org/) pro aktuální titulky
-- **Zajímavosti**: [Numbers API](http://numbersapi.com/) pro zajímavé informace o číslech
+- **Zajímavosti**: [Useless Facts API](https://uselessfacts.jsph.pl/) pro náhodné zajímavosti
 
 ### Krok 2: Naplánujte si rozšíření
-Než začnete kódovat, odpovězte na tyto plánovací otázky:
+Než začnete programovat, odpovězte na tyto plánovací otázky:
 - Jaký problém vaše rozšíření řeší?
-- Kdo je váš cílový uživatel?
+- Kdo je cílovým uživatelem?
 - Jaká data budete ukládat do místního úložiště?
-- Jak budete řešit selhání API nebo limity požadavků?
+- Jak budete řešit selhání API nebo omezení počtu požadavků?
 
-### Krok 3: Vytvořte své rozšíření
+### Krok 3: Vytvořte rozšíření
 Vaše rozšíření by mělo obsahovat:
 
-**Povinné funkce:**
-- Formulářové vstupy pro všechny požadované parametry API
-- Integraci API s řádným zpracováním chyb
-- Místní úložiště pro uživatelské preference nebo klíče API
-- Čisté, responzivní uživatelské rozhraní
-- Stav načítání a zpětnou vazbu pro uživatele
+**Požadované funkce:**
+- Vstupní pole formuláře pro všechny potřebné parametry API
+- Integraci API se správným ošetřením chyb
+- Místní úložiště pro uživatelské předvolby nebo klíče API
+- Přehledné a responzivní uživatelské rozhraní
+- Indikátory načítání a zpětnou vazbu pro uživatele
 
 **Požadavky na kód:**
 - Používejte moderní funkce JavaScriptu (ES6+)
-- Implementujte async/await pro volání API
-- Zahrňte řádné zpracování chyb pomocí bloků try/catch
+- Pro volání API používejte async/await
+- Správně ošetřujte chyby pomocí bloků try/catch
 - Přidejte smysluplné komentáře vysvětlující váš kód
-- Dodržujte konzistentní formátování kódu
+- Dodržujte jednotné formátování kódu
 
-### Krok 4: Testujte a dolaďte
-- Testujte své rozšíření s různými vstupy
-- Řešte okrajové případy (např. žádné připojení k internetu, neplatné odpovědi API)
-- Ujistěte se, že vaše rozšíření funguje i po restartu prohlížeče
+### Krok 4: Otestujte a dolaďte
+- Otestujte rozšíření s různými vstupy
+- Ošetřete okrajové případy (bez připojení k internetu, neplatné odpovědi API)
+- Ověřte, že rozšíření funguje i po restartování prohlížeče
 - Přidejte uživatelsky přívětivé chybové zprávy
 
 ## Bonusové výzvy
 
-Posuňte své rozšíření na vyšší úroveň:
-- Přidejte více koncových bodů API pro bohatší funkčnost
-- Implementujte ukládání dat do mezipaměti pro snížení počtu volání API
+Posuňte své rozšíření na další úroveň:
+- Přidejte více koncových bodů API pro rozšíření funkcí
+- Implementujte ukládání dat do mezipaměti, abyste omezili počet volání API
 - Vytvořte klávesové zkratky pro běžné akce
-- Přidejte funkce exportu/importu dat
-- Implementujte možnosti přizpůsobení pro uživatele
+- Přidejte funkce exportu a importu dat
+- Implementujte možnosti přizpůsobení uživatelem
 
 ## Požadavky na odevzdání
 
-1. **Funkční rozšíření pro prohlížeč**, které úspěšně integruje vybrané API
-2. **Soubor README**, který vysvětluje:
+1. **Funkční rozšíření prohlížeče**, které se úspěšně integruje s vybraným API
+2. **Soubor README** s vysvětlením:
    - Které API jste si vybrali a proč
-   - Jak nainstalovat a používat vaše rozšíření
-   - Jaké klíče API nebo nastavení jsou vyžadovány
-   - Screenshoty vašeho rozšíření v akci
-3. **Čistý, komentovaný kód** dodržující moderní praktiky JavaScriptu
+   - Jak rozšíření nainstalovat a používat
+   - Zda jsou potřeba nějaké klíče API nebo další nastavení
+   - Snímky obrazovky zachycující fungování vašeho rozšíření
+3. **Přehledný, okomentovaný kód** odpovídající moderním postupům v JavaScriptu
 
-## Hodnotící kritéria
+## Hodnoticí kritéria
 
-| Kritéria | Vynikající (90-100%) | Dobré (80-89%) | Rozvíjející se (70-79%) | Začínající (60-69%) |
-|----------|----------------------|----------------|-------------------------|---------------------|
-| **Integrace API** | Bezchybná integrace API s komplexním zpracováním chyb a řešením okrajových případů | Úspěšná integrace API se základním zpracováním chyb | API funguje, ale má omezené zpracování chyb | Integrace API má významné problémy |
-| **Kvalita kódu** | Čistý, dobře komentovaný moderní JavaScript dodržující nejlepší praktiky | Dobrá struktura kódu s dostatečnými komentáři | Kód funguje, ale potřebuje lepší organizaci | Špatná kvalita kódu s minimem komentářů |
-| **Uživatelská zkušenost** | Vyleštěné rozhraní s vynikajícími stavy načítání a zpětnou vazbou pro uživatele | Dobré rozhraní se základní zpětnou vazbou | Základní rozhraní, které funguje dostatečně | Špatná uživatelská zkušenost s matoucím rozhraním |
-| **Místní úložiště** | Sofistikované použití místního úložiště s validací a správou dat | Správná implementace místního úložiště pro klíčové funkce | Základní implementace místního úložiště | Minimální nebo nesprávné použití místního úložiště |
-| **Dokumentace** | Komplexní README s pokyny k nastavení a screenshoty | Dobrá dokumentace pokrývající většinu požadavků | Základní dokumentace, která postrádá některé detaily | Špatná nebo chybějící dokumentace |
+| Kritéria | Výborně (90-100%) | Pokročile (80-89%) | Rozvíjející se (70-79%) | Začátečník (60-69%) |
+|----------|---------------------|---------------------|---------------------|--------------------|
+| **Integrace API** | Bezchybná integrace API s komplexním ošetřením chyb a zvládáním okrajových případů | Úspěšná integrace API se základním ošetřením chyb | API funguje, ale ošetření chyb je omezené | Integrace API má závažné nedostatky |
+| **Kvalita kódu** | Přehledný, dobře okomentovaný moderní JavaScript dodržující osvědčené postupy | Dobrá struktura kódu s dostatečným množstvím komentářů | Kód funguje, ale potřebuje lepší organizaci | Nízká kvalita kódu s minimem komentářů |
+| **Uživatelská zkušenost** | Vyladěné rozhraní s výbornými indikátory načítání a zpětnou vazbou pro uživatele | Dobré rozhraní se základní zpětnou vazbou pro uživatele | Základní rozhraní, které funguje přiměřeně | Špatná uživatelská zkušenost a matoucí rozhraní |
+| **Místní úložiště** | Pokročilé využití místního úložiště s ověřováním a správou dat | Správná implementace místního úložiště pro klíčové funkce | Základní implementace místního úložiště | Minimální nebo nesprávné využití místního úložiště |
+| **Dokumentace** | Komplexní soubor README s pokyny k nastavení a snímky obrazovky | Dobrá dokumentace pokrývající většinu požadavků | Základní dokumentace, které chybí některé podrobnosti | Špatná nebo chybějící dokumentace |
 
 ## Tipy na začátek
 
-1. **Začněte jednoduše**: Vyberte si API, které nevyžaduje složité ověřování
-2. **Čtěte dokumentaci**: Důkladně si prostudujte koncové body a odpovědi vybraného API
-3. **Naplánujte si UI**: Nakreslete si rozhraní svého rozšíření před začátkem kódování
-4. **Testujte často**: Budujte postupně a testujte každou funkci, jak ji přidáváte
-5. **Řešte chyby**: Vždy předpokládejte, že volání API může selhat, a podle toho plánujte
+1. **Začněte jednoduše**: Vyberte si API, které nevyžaduje složitou autentizaci
+2. **Přečtěte si dokumentaci**: Důkladně se seznamte s koncovými body a odpověďmi vybraného API
+3. **Naplánujte si uživatelské rozhraní**: Než začnete programovat, načrtněte si rozhraní svého rozšíření
+4. **Často testujte**: Postupujte po malých krocích a každou funkci po přidání otestujte
+5. **Ošetřujte chyby**: Vždy počítejte s tím, že volání API může selhat, a podle toho se připravte
 
 ## Zdroje
 
-- [Dokumentace k rozšířením pro prohlížeče](https://developer.mozilla.org/docs/Mozilla/Add-ons/WebExtensions)
-- [Průvodce Fetch API](https://developer.mozilla.org/docs/Web/API/Fetch_API/Using_Fetch)
-- [Tutoriál k místnímu úložišti](https://developer.mozilla.org/docs/Web/API/Window/localStorage)
-- [Parsování a zpracování JSON](https://developer.mozilla.org/docs/Web/JavaScript/Reference/Global_Objects/JSON)
+- [Dokumentace k rozšířením prohlížeče](https://developer.mozilla.org/docs/Mozilla/Add-ons/WebExtensions)
+- [Průvodce rozhraním Fetch API](https://developer.mozilla.org/docs/Web/API/Fetch_API/Using_Fetch)
+- [Výukový kurz místního úložiště](https://developer.mozilla.org/docs/Web/API/Window/localStorage)
+- [Zpracování a práce s JSON](https://developer.mozilla.org/docs/Web/JavaScript/Reference/Global_Objects/JSON)
 
-Užijte si tvorbu něčeho užitečného a kreativního! 🚀
+Bavte se při tvorbě něčeho užitečného a kreativního! 🚀
 
 ---
 
-**Prohlášení**:  
-Tento dokument byl přeložen pomocí služby AI pro překlad [Co-op Translator](https://github.com/Azure/co-op-translator). Ačkoli se snažíme o přesnost, mějte prosím na paměti, že automatizované překlady mohou obsahovat chyby nebo nepřesnosti. Původní dokument v jeho rodném jazyce by měl být považován za autoritativní zdroj. Pro důležité informace se doporučuje profesionální lidský překlad. Neodpovídáme za žádná nedorozumění nebo nesprávné interpretace vyplývající z použití tohoto překladu.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Prohlášení o omezení odpovědnosti**:
+Tento dokument byl přeložen pomocí AI překladatelské služby [Co-op Translator](https://github.com/Azure/co-op-translator). Přestože usilujeme o co největší přesnost, mějte prosím na paměti, že automatizované překlady mohou obsahovat chyby nebo nepřesnosti. Originální dokument v jeho mateřském jazyce by měl být považován za autoritativní zdroj. Pro kritické informace se doporučuje profesionální lidský překlad. Nejsme odpovědní za jakékoli nedorozumění nebo nesprávné interpretace vzniklé použitím tohoto překladu.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

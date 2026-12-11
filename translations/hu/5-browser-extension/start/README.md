@@ -1,32 +1,34 @@
-# Carbon Trigger böngészőbővítmény: Kezdő kód
+# Carbon Trigger böngészőbővítmény: kezdőkód
 
-A tmrow CO2 Signal API-ját használva követheted az áramfogyasztást, és készíthetsz egy böngészőbővítményt, amely emlékeztetőt ad a böngésződben arról, hogy mennyire terhelt a régiód áramhasználata. Az ilyen jellegű bővítmény segíthet abban, hogy az információk alapján jobban megfontold a tevékenységeidet.
+Készítsen egy felugró ablakot, amely megkeresi az elektromos áram előrejelzett szén-dioxid-intenzitását egy nagy-britanniai irányítószám-körzetben. Az ingyenes [Carbon Intensity API](https://carbon-intensity.github.io/api-definitions/) kilowattóránkénti CO₂-grammban adja meg az értéket, nem azt, hogy mennyi áramot használ a háztartása.
 
-![bővítmény képernyőkép](../../../../translated_images/hu/extension-screenshot.0e7f5bfa110e92e3.webp)
+![a kész bővítmény, amely London szén-dioxid-adatait mutatja (SW1A)](../../../../translated_images/hu/2.1dae52ff08042246.webp)
 
 ## Első lépések
 
-Szükséged lesz a [npm](https://npmjs.com) telepítésére. Töltsd le a kód egy példányát egy mappába a számítógépeden.
+Telepítse a [Node.js-t és az npm-et](https://nodejs.org/en/download), majd nyisson meg egy terminált ebben a mappában.
 
-Telepítsd a szükséges csomagokat:
+Telepítse az összes szükséges csomagot:
 
 ```
-npm install
+npm ci
 ```
 
-Építsd meg a bővítményt a webpack segítségével:
+Építse fel a bővítményt webpackkel
 
 ```
 npm run build
 ```
 
-Edge böngészőn való telepítéshez használd a böngésző jobb felső sarkában található 'három pont' menüt, hogy megtaláld a Bővítmények panelt. Ott válaszd a 'Betöltés csomagolatlanul' opciót, hogy új bővítményt tölts be. A megjelenő ablakban nyisd meg a 'dist' mappát, és a bővítmény betöltődik. Használatához szükséged lesz egy API kulcsra a CO2 Signal API-hoz ([itt szerezhetsz egyet e-mailben](https://www.co2signal.com/) - add meg az e-mail címedet az oldalon található mezőben), valamint a régiódhoz tartozó [kódra](http://api.electricitymap.org/v3/zones), amely megfelel az [Electricity Map](https://www.electricitymap.org/map) térképének (például Bostonban én az 'US-NEISO' kódot használom).
+Az Edge-ben nyissa meg a Bővítmények panelt, kapcsolja be a **Fejlesztői módot**, , válassza a **Kicsomagolt betöltése**, lehetőséget, és válassza ki a `dist` mappát. Az indító verzió megjeleníti a felugró ablakot, de az űrlap elküldése még nem kér le adatot. A működés hozzáadásához kövesse az [űrlapok és a helyi tárhely használatáról szóló leckét](../2-forms-browsers-local-storage/README.md) .
 
 ![telepítés](../../../../translated_images/hu/install-on-edge.78634f02842c4828.webp)
 
-Miután az API kulcsot és a régiót megadtad a bővítmény felületén, a böngészőbővítmény sávjában lévő színes pontnak meg kell változnia, hogy tükrözze a régiód energiahasználatát, és iránymutatást adjon arról, hogy milyen energiaigényes tevékenységek lennének megfelelőek számodra. Ennek a 'pont' rendszernek az ötletét a [Energy Lollipop bővítmény](https://energylollipop.com/) adta, amely a kaliforniai kibocsátásokat követi.
+Ha egy működő példával szeretné összehasonlítani a munkáját, próbálja ki a [kész bővítményt](../solution/README.md) az alábbi irányítószám-körzettel: `SW1A`. Nincs szüksége API-kulcsra vagy helyi címre.
 
 ---
 
-**Felelősség kizárása**:  
-Ez a dokumentum az AI fordítási szolgáltatás [Co-op Translator](https://github.com/Azure/co-op-translator) segítségével lett lefordítva. Bár törekszünk a pontosságra, kérjük, vegye figyelembe, hogy az automatikus fordítások hibákat vagy pontatlanságokat tartalmazhatnak. Az eredeti dokumentum az eredeti nyelvén tekintendő hiteles forrásnak. Kritikus információk esetén javasolt professzionális emberi fordítást igénybe venni. Nem vállalunk felelősséget semmilyen félreértésért vagy téves értelmezésért, amely a fordítás használatából eredhet.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Jogi nyilatkozat**:
+Ez a dokumentum az AI fordítási szolgáltatás, a [Co-op Translator](https://github.com/Azure/co-op-translator) segítségével készült. Bár az pontosságra törekszünk, kérjük, vegye figyelembe, hogy az automatikus fordítások hibákat vagy pontatlanságokat tartalmazhatnak. Az eredeti dokumentum az anyanyelvén tekintendő hiteles forrásnak. Fontos információk esetén professzionális emberi fordítást javasolunk. Nem vállalunk felelősséget semmilyen félreértésért vagy téves értelmezésért, amely ebből a fordításból ered.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

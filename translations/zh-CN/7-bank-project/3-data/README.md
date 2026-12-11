@@ -1,139 +1,142 @@
-# 构建银行应用 第3部分：获取和使用数据的方法
+# 构建银行应用第 3 部分：获取和使用数据的方法
 
-想想《星际迷航》里的企业号计算机——当皮卡德舰长询问舰船状态时，信息会瞬间出现，而不会让整个界面关闭并重新构建。那种无缝的信息流正是我们要通过动态数据获取打造的。
+想想《星际迷航》里企业号的电脑——当皮卡德舰长询问飞船状况时，信息会立刻显示出来，整个界面既不会关闭，也不需要重新构建。这种流畅的信息传递，正是我们要通过动态获取数据来实现的效果。
 
-目前，你的银行应用就像一份印刷版报纸——信息丰富但静态。我们要把它转变成更像NASA的任务控制中心，数据持续流动并实时更新，且不会打断用户的工作流程。
+现在，你的银行应用就像一份印刷报纸——内容丰富，但静态不变。我们将把它改造成更像 NASA 任务控制中心的应用，数据持续流动并实时更新，同时不会打断用户的工作流程。
 
-你将学习如何异步与服务器通信，处理不同时间到达的数据，并将原始信息转化为对用户有意义的内容。这正是演示版本和生产就绪软件之间的区别。
+你将学习如何与服务器进行异步通信、处理在不同时间到达的数据，以及将原始信息转换成对用户有意义的内容。这就是演示程序与可用于生产环境的软件之间的区别。
 
-## ⚡ 接下来 5 分钟你能做些什么
+## ⚡ 接下来 5 分钟内你可以做什么
 
-**忙碌开发者快速启动路径**
+<strong>忙碌开发者的快速入门路径</strong>
 
 ```mermaid
 flowchart LR
-    A[⚡ 5 分钟] --> B[设置 API 服务器]
-    B --> C[用 curl 测试获取]
-    C --> D[创建登录功能]
-    D --> E[查看数据效果]
+    A[⚡ 5 minutes] --> B[Set up API server]
+    B --> C[Test fetch with curl]
+    C --> D[Create login function]
+    D --> E[See data in action]
 ```
-- **第1-2分钟**：启动你的API服务器（`cd api && npm start`）并测试连接
-- **第3分钟**：使用 fetch 创建基础的 `getAccount()` 函数
-- **第4分钟**：通过 `action="javascript:login()"` 连接登录表单
-- **第5分钟**：测试登录并在控制台查看账户数据
 
-**快速测试命令**：
+- **第 1-2 分钟**：启动 API 服务器（`cd api && npm start`）并测试连接
+- **第 3 分钟**：使用 fetch 创建一个基础的 `getAccount()` 函数
+- **第 4 分钟**：使用 `action="javascript:login()"` 连接登录表单
+- **第 5 分钟**：测试登录，并观察账户数据出现在控制台中
+
+<strong>快速测试命令</strong>：
 ```bash
-# 验证API是否正在运行
+# Verify API is running
 curl http://localhost:5000/api
 
-# 测试账户数据获取
+# Test account data fetch
 curl http://localhost:5000/api/accounts/test
 ```
 
-**为什么这很重要**：5分钟后，你将见识到驱动每个现代网页应用的异步数据获取的魔力。这是让应用响应迅速、生动的基础。
+<strong>这为什么重要</strong>：只需 5 分钟，你就能看到异步数据获取的神奇之处，它为每个现代 Web 应用提供支持。这是让应用感觉灵敏、生动的基础。
 
-## 🗺️ 你的数据驱动网页应用学习之旅
+## 🗺️ 你的数据驱动型 Web 应用学习之旅
 
 ```mermaid
 journey
-    title 从静态页面到动态应用
-    section 理解演变过程
-      传统页面重载: 3: You
-      发现 AJAX/SPA 的优势: 5: You
-      掌握 Fetch API 模式: 7: You
-    section 构建身份验证
-      创建登录功能: 4: You
-      处理异步操作: 6: You
-      管理用户会话: 8: You
-    section 动态 UI 更新
-      学习 DOM 操作: 5: You
-      构建交易展示: 7: You
-      创建响应式仪表盘: 9: You
-    section 专业模式
-      基于模板的渲染: 6: You
-      错误处理策略: 7: You
-      性能优化: 8: You
+    title From Static Pages to Dynamic Applications
+    section Understanding the Evolution
+      Traditional page reloads: 3: You
+      Discover AJAX/SPA benefits: 5: You
+      Master Fetch API patterns: 7: You
+    section Building Authentication
+      Create login functions: 4: You
+      Handle async operations: 6: You
+      Manage user sessions: 8: You
+    section Dynamic UI Updates
+      Learn DOM manipulation: 5: You
+      Build transaction displays: 7: You
+      Create responsive dashboards: 9: You
+    section Professional Patterns
+      Template-based rendering: 6: You
+      Error handling strategies: 7: You
+      Performance optimization: 8: You
 ```
-**你的目标**：完成本课后，你将理解现代网页应用如何动态获取、处理和展示数据，打造我们期望的专业无缝用户体验。
+
+<strong>你的旅程终点</strong>：完成本课后，你将了解现代 Web 应用如何动态获取、处理和显示数据，从而打造专业应用应有的流畅用户体验。
 
 ## 课前测验
 
 [课前测验](https://ff-quizzes.netlify.app/web/quiz/45)
 
-### 先决条件
+### 前置条件
 
-在深入数据获取之前，确保你已经准备好以下内容：
+开始学习数据获取之前，请确保已准备好以下组件：
 
-- **之前课程**：完成[登录和注册表单](../2-forms/README.md)——我们将在此基础上构建
-- **本地服务器**：安装[Node.js](https://nodejs.org)，并[运行服务器API](../api/README.md)以提供账户数据
-- **API连接**：使用此命令测试你的服务器连接：
+- <strong>上一课</strong>：完成[登录和注册表单](../2-forms/README.md)——我们将在此基础上继续学习
+- <strong>本地服务器</strong>：安装 [Node.js](https://nodejs.org)，并[运行服务器 API](../api/README.md)以提供账户数据
+- **API 连接**：使用以下命令测试服务器连接：
 
 ```bash
 curl http://localhost:5000/api
-# 预期响应："Bank API v1.0.0"
+# Expected response: "Bank API v1.0.0"
 ```
 
-这项快速测试确保所有组件能正常通信：
-- 验证 Node.js 在系统中正常运行
-- 确认API服务器处于活动状态并响应请求
-- 验证你的应用可以连接上服务器（就像任务前检查无线电联系）
+这个快速测试可确保所有组件都能正常通信：
+- 验证 Node.js 是否在你的系统上正常运行
+- 确认 API 服务器已启动并能正常响应
+- 验证应用能否连接到服务器（就像在执行任务前检查无线电联络一样）
 
-## 🧠 数据管理生态系统概述
+## 🧠 数据管理生态系统概览
 
 ```mermaid
 mindmap
-  root((数据管理))
+  root((Data Management))
     Authentication Flow
       Login Process
-        表单验证
-        证书验证
-        会话管理
+        Form Validation
+        Credential Verification
+        Session Management
       User State
-        全局账户对象
-        导航守卫
-        错误处理
+        Global Account Object
+        Navigation Guards
+        Error Handling
     API Communication
       Fetch Patterns
-        GET 请求
-        POST 请求
-        错误响应
+        GET Requests
+        POST Requests
+        Error Responses
       Data Formats
-        JSON 处理
-        URL 编码
-        响应解析
+        JSON Processing
+        URL Encoding
+        Response Parsing
     Dynamic UI Updates
       DOM Manipulation
-        安全文本更新
-        元素创建
-        模板克隆
+        Safe Text Updates
+        Element Creation
+        Template Cloning
       User Experience
-        实时更新
-        错误信息
-        加载状态
+        Real-time Updates
+        Error Messages
+        Loading States
     Security Considerations
       XSS Prevention
-        textContent 用法
-        输入清理
-        安全 HTML 创建
+        textContent Usage
+        Input Sanitization
+        Safe HTML Creation
       CORS Handling
-        跨域请求
-        头配置
-        开发设置
+        Cross-Origin Requests
+        Header Configuration
+        Development Setup
 ```
-**核心原则**：现代网页应用是数据协调系统——它们在用户界面、服务器API和浏览器安全模型之间协作，创造流畅、响应式体验。
+
+<strong>核心原则</strong>：现代 Web 应用是数据编排系统——它们协调用户界面、服务器 API 和浏览器安全模型，以打造流畅、响应迅速的体验。
 
 ---
 
-## 理解现代网页应用中的数据获取
+## 了解现代 Web 应用中的数据获取
 
-网页应用处理数据的方式在过去二十年里经历了巨大变化。理解这种演变，帮助你欣赏为何现代技术如 AJAX 和 Fetch API 功能强大，且已成为网页开发者必备工具。
+在过去二十年里，Web 应用处理数据的方式发生了巨大变化。了解这一演变过程，有助于你理解为什么 AJAX 和 Fetch API 这样的现代技术如此强大，以及它们为何已成为 Web 开发者不可或缺的工具。
 
-让我们探讨传统网站的工作方式与我们今天构建的动态、响应式应用之间的差异。
+让我们来看看传统网站的工作方式与我们如今构建的动态、响应迅速的应用有何不同。
 
-### 传统多页面应用（MPA）
+### 传统多页应用（MPA）
 
-在网络早期，每次点击就像切换老式电视频道——屏幕会变空白，然后慢慢调入新内容。这就是早期网页应用的现实，每次交互都意味着完全重建整页。
+在 Web 发展的早期，每次点击都像是在老式电视上切换频道——屏幕会先变黑，然后慢慢调出新内容。这就是早期 Web 应用的真实情况：每次交互都意味着从头开始重新构建整个页面。
 
 ```mermaid
 sequenceDiagram
@@ -141,23 +144,24 @@ sequenceDiagram
     participant Browser
     participant Server
     
-    User->>Browser: 点击链接或提交表单
-    Browser->>Server: 请求新的HTML页面
-    Note over Browser: 页面变为空白
-    Server->>Browser: 返回完整的HTML页面
-    Browser->>User: 显示新页面（闪烁/重载）
+    User->>Browser: Clicks link or submits form
+    Browser->>Server: Requests new HTML page
+    Note over Browser: Page goes blank
+    Server->>Browser: Returns complete HTML page
+    Browser->>User: Displays new page (flash/reload)
 ```
-![多页面应用的更新流程](../../../../translated_images/zh-CN/mpa.7f7375a1a2d4aa77.webp)
 
-**这种方式为何显得笨重：**
-- 每次点击都要重新构建整页
-- 页面闪烁打断用户思考
-- 你的网络反复下载相同的头部和底部资源
-- 应用感觉更像操作文件柜而非真正软件
+![多页应用中的更新工作流](../../../../translated_images/zh-CN/mpa.7f7375a1a2d4aa77.webp)
 
-### 现代单页面应用（SPA）
+**这种方式为何让人觉得笨拙：**
+- 每次点击都意味着从头开始重新构建整个页面
+- 那些恼人的页面闪烁会打断用户的思路
+- 你的网络连接不得不反复下载相同的页眉和页脚
+- 使用应用的感觉更像是在翻阅文件柜，而不是在使用软件
 
-AJAX（异步JavaScript和XML）彻底改变了这一范式。就像国际空间站的模块化设计，宇航员可以替换单独组件，而无需重建整座结构，AJAX允许我们更新网页指定部分而不重新加载全部。尽管名字提到了XML，我们如今主要使用JSON，但核心理念是不变的：只更新需要变动的部分。
+### 现代单页应用（SPA）
+
+AJAX（异步 JavaScript 和 XML）彻底改变了这一模式。国际空间站采用模块化设计，宇航员无需重建整个空间站就能更换单个组件；同样，AJAX 让我们能够只更新网页的特定部分，而不必重新加载所有内容。尽管这个名称中提到了 XML，但如今我们大多使用 JSON，不过其核心原则依然不变：只更新需要更改的内容。
 
 ```mermaid
 sequenceDiagram
@@ -166,48 +170,49 @@ sequenceDiagram
     participant JavaScript
     participant Server
     
-    User->>Browser: 与页面交互
-    Browser->>JavaScript: 触发事件处理程序
-    JavaScript->>Server: 仅获取所需数据
-    Server->>JavaScript: 返回 JSON 数据
-    JavaScript->>Browser: 更新特定页面元素
-    Browser->>User: 显示更新内容（无刷新）
+    User->>Browser: Interacts with page
+    Browser->>JavaScript: Triggers event handler
+    JavaScript->>Server: Fetches only needed data
+    Server->>JavaScript: Returns JSON data
+    JavaScript->>Browser: Updates specific page elements
+    Browser->>User: Shows updated content (no reload)
 ```
-![单页面应用的更新流程](../../../../translated_images/zh-CN/spa.268ec73b41f992c2.webp)
 
-**为何SPA体验更佳：**
-- 只更新实际变化部分（聪明吧？）
-- 不再有突兀的中断，用户保持顺畅体验
-- 数据传输减少，加载更迅速
-- 一切感觉灵敏响应，就像手机上的应用
+![单页应用中的更新工作流](../../../../translated_images/zh-CN/spa.268ec73b41f992c2.webp)
 
-### 现代 Fetch API 的演进
+**SPA 为何体验好得多：**
+- 只更新实际发生变化的部分（很聪明，对吧？）
+- 不再有令人不适的中断——用户可以保持当前操作状态
+- 通过网络传输的数据更少，加载速度也更快
+- 一切都感觉灵敏、响应迅速，就像你手机上的应用一样
 
-现代浏览器提供了 [`Fetch` API](https://developer.mozilla.org/docs/Web/API/Fetch_API)，替代了旧的 [`XMLHttpRequest`](https://developer.mozilla.org/docs/Web/API/XMLHttpRequest/Using_XMLHttpRequest/)。就像电报与电子邮件的差别，Fetch API 使用 Promise 编写更清晰的异步代码，并天然支持 JSON。
+### 发展到现代 Fetch API
+
+现代浏览器提供了 [`Fetch` API](https://developer.mozilla.org/docs/Web/API/Fetch_API)，它取代了较旧的 [`XMLHttpRequest`](https://developer.mozilla.org/docs/Web/API/XMLHttpRequest/Using_XMLHttpRequest)。这就像使用电报与使用电子邮件之间的区别：Fetch API 使用 Promise，让异步代码更简洁，并能自然地处理 JSON。
 
 | 特性 | XMLHttpRequest | Fetch API |
 |---------|----------------|----------|
-| **语法** | 复杂基于回调 | 清晰基于Promise |
-| **JSON处理** | 需要手动解析 | 内置 `.json()` 方法 |
-| **错误处理** | 错误信息有限 | 详尽的错误信息 |
-| **现代支持** | 兼容旧版 | 支持ES6+ Promise和 async/await |
+| <strong>语法</strong> | 基于复杂的回调 | 基于简洁的 Promise |
+| **JSON 处理** | 需要手动解析 | 内置 `.json()` 方法 |
+| <strong>错误处理</strong> | 错误信息有限 | 提供全面的错误详情 |
+| <strong>现代支持</strong> | 兼容旧版浏览器 | ES6+ Promise 和 async/await |
 
-> 💡 **浏览器兼容性**：好消息——Fetch API 在所有现代浏览器中均可使用！如果想了解具体版本，[caniuse.com](https://caniuse.com/fetch) 上有完整兼容信息。
+> 💡 <strong>浏览器兼容性</strong>：好消息——所有现代浏览器都支持 Fetch API！如果你想了解具体版本，[caniuse.com](https://caniuse.com/fetch) 提供了完整的兼容性信息。
 > 
-**总结：**
-- Chrome、Firefox、Safari 和 Edge 等主流浏览器支持良好（用户几乎都用这些）
-- 仅IE需额外适配（说实话，是时候放弃IE了）
-- 完美支持我们之后将使用的优雅 async/await 模式
+**总而言之：**
+- 在 Chrome、Firefox、Safari 和 Edge 中都能很好地运行（基本上涵盖了用户使用的所有浏览器）
+- 只有 Internet Explorer 需要额外处理（而且说实话，是时候让 IE 退场了）
+- 为后续使用优雅的 async/await 模式做好准备
 
 ### 实现用户登录和数据检索
 
-现在让我们实现登录系统，将你的银行应用从静态展示转变为功能齐全的应用。就像安全军事设施中的认证协议，我们将验证用户凭证，然后提供其专属数据访问。
+现在，让我们来实现登录系统，将你的银行应用从静态展示页面变成一个功能完善的应用。就像安全军事设施使用的身份验证协议一样，我们会验证用户凭据，然后提供对其专属数据的访问权限。
 
-我们将步骤分解，先做基础认证，再加上数据获取功能。
+我们将逐步构建它：先实现基本身份验证，然后添加数据获取功能。
 
-#### 第1步：创建登录函数基础
+#### 第 1 步：创建登录函数的基础
 
-打开 `app.js` 文件，添加一个新的 `login` 函数，负责用户认证：
+打开你的 `app.js` 文件，并添加一个新的 `login` 函数。它将负责处理用户身份验证流程：
 
 ```javascript
 async function login() {
@@ -216,17 +221,17 @@ async function login() {
 }
 ```
 
-**解析：**
-- `async` 关键字表明函数可能需要等待异步操作完成
-- 通过ID获取表单元素（很简单）
-- 提取用户输入的用户名
-- 一个小技巧：你可以通过表单控制的 `name` 属性访问它们，无需额外调用 getElementById！
+**我们来拆解一下：**
+- 那个 `async` 关键字？它是在告诉 JavaScript：“嘿，这个函数可能需要等待某些操作完成。”
+- 我们从页面中获取表单（没什么复杂的，只是通过表单 ID 找到它）
+- 然后提取用户输入的用户名
+- 这里有个小技巧：你可以通过输入框的 `name` 属性访问任何表单输入项——无需额外调用 getElementById！
 
-> 💡 **表单访问方式**：每个表单控件均可通过其在HTML中设置的 `name` 属性，作为表单元素的属性访问。这让读取表单数据变得干净且易读。
+> 💡 <strong>表单访问模式</strong>：每个表单控件都可以通过其名称（在 HTML 中使用 `name` 属性设置）作为表单元素的属性来访问。这是一种简洁易读的获取表单数据的方式。
 
-#### 第2步：创建账户数据获取函数
+#### 第 2 步：创建账户数据获取函数
 
-接下来创建获取账户数据的专用函数。这和你注册时的函数很像，但专注于获取数据：
+接下来，我们将创建一个专用函数，从服务器检索账户数据。它遵循与你的注册函数相同的模式，但专注于数据检索：
 
 ```javascript
 async function getAccount(user) {
@@ -239,54 +244,55 @@ async function getAccount(user) {
 }
 ```
 
-**实现功能：**
-- 使用现代的 `fetch` API 进行异步数据请求
-- 构造带用户名参数的GET请求URL
-- 利用 `encodeURIComponent()` 安全编码URL中的特殊字符
-- 将响应转换为JSON格式，方便操作数据
-- 通过返回错误对象优雅处理异常，避免程序崩溃
+**这段代码完成了以下工作：**
+- <strong>使用</strong>现代 `fetch` API 异步请求数据
+- <strong>构造</strong>带有用户名参数的 GET 请求 URL
+- <strong>使用</strong> `encodeURIComponent()` 安全地处理 URL 中的特殊字符
+- <strong>将响应转换</strong>为 JSON 格式，以便轻松处理数据
+- <strong>妥善处理</strong>错误：返回错误对象，而不是导致程序崩溃
 
-> ⚠️ **安全提示**：`encodeURIComponent()` 函数用来处理URL中的特殊字符。就像海军通信中的编码系统，确保你的信息完整正确地传达，避免诸如“#”或“&”等字符被误解。
+> ⚠️ <strong>安全提示</strong>：`encodeURIComponent()` 函数会处理 URL 中的特殊字符。就像海军通信中使用的编码系统一样，它能确保消息准确无误地送达，避免“#”或“&”之类的字符被误解。
 > 
-**意义：**
-- 防止特殊字符破坏URL格式
-- 防范URL操控攻击
-- 确保服务器准确收到数据
-- 遵守安全编码规范
+**这为什么重要：**
+- 防止特殊字符破坏 URL
+- 防范 URL 操纵攻击
+- 确保服务器收到预期的数据
+- 遵循安全编码实践
 
-#### 理解 HTTP GET 请求
+#### 了解 HTTP GET 请求
 
-这点你可能不知道：使用 `fetch` 时，如果不带额外选项，默认就是发送 [`GET`](https://developer.mozilla.org/docs/Web/HTTP/Methods/GET) 请求。这正适合我们的场景——向服务器询问用户的账户信息。
+这里有件可能会让你惊讶的事：当你使用 `fetch` 而不提供任何额外选项时，它会自动创建一个 [`GET`](https://developer.mozilla.org/docs/Web/HTTP/Methods/GET) 请求。这非常适合我们当前的需求——向服务器询问：“嘿，我能查看这个用户的账户数据吗？”
 
-把GET请求想象成礼貌地向图书馆借书——你请求看到已存在的东西。POST请求（我们注册用的）更像是提交一本新书加入馆藏。
+把 GET 请求想象成礼貌地向图书馆借阅一本书——你请求查看已经存在的内容。POST 请求（我们在注册时用过）则更像是提交一本新书，让它加入馆藏。
 
-| GET 请求 | POST 请求 |
-|-------------|-------------|
-| **用途** | 获取已有数据 | 向服务器提交新数据 |
-| **参数** | URL路径/查询字符串 | 请求体内 |
-| **缓存** | 可被浏览器缓存 | 通常不缓存 |
-| **安全性** | URL/日志可见 | 隐藏于请求体 |
+| 方面 | GET 请求 | POST 请求 |
+|--------|-------------|-------------|
+| <strong>用途</strong> | 获取现有数据 | 向服务器发送新数据 |
+| <strong>参数</strong> | 在 URL 路径或查询字符串中 | 在请求正文中 |
+| <strong>缓存</strong> | 可由浏览器缓存 | 通常不会缓存 |
+| <strong>安全性</strong> | 显示在 URL/日志中 | 隐藏在请求正文中 |
 
 ```mermaid
 sequenceDiagram
-    participant B as 浏览器
-    participant S as 服务器
+    participant B as Browser
+    participant S as Server
     
-    Note over B,S: GET 请求（数据获取）
+    Note over B,S: GET Request (Data Retrieval)
     B->>S: GET /api/accounts/test
-    S-->>B: 200 OK + 账户数据
+    S-->>B: 200 OK + Account Data
     
-    Note over B,S: POST 请求（数据提交）
-    B->>S: POST /api/accounts + 新账户数据
-    S-->>B: 201 已创建 + 确认信息
+    Note over B,S: POST Request (Data Submission)
+    B->>S: POST /api/accounts + New Account Data
+    S-->>B: 201 Created + Confirmation
     
-    Note over B,S: 错误处理
+    Note over B,S: Error Handling
     B->>S: GET /api/accounts/nonexistent
-    S-->>B: 404 未找到 + 错误信息
+    S-->>B: 404 Not Found + Error Message
 ```
-#### 第3步：将它们连接起来
 
-现在进入令人满意的环节——将获取账户函数绑定到登录流程：
+#### 第 3 步：将所有内容整合起来
+
+现在到了令人满意的部分——让我们将账户获取函数连接到登录流程。这时所有部分就会完美衔接：
 
 ```javascript
 async function login() {
@@ -303,32 +309,32 @@ async function login() {
 }
 ```
 
-函数执行流程清晰：
-- 从表单输入提取用户名
-- 向服务器请求该用户的账户数据
-- 处理请求中可能出现的错误
-- 成功时存储账户数据并跳转到仪表盘
+这个函数遵循清晰的执行顺序：
+- 从表单输入中提取用户名
+- 向服务器请求用户的账户数据
+- 处理过程中发生的任何错误
+- 成功后存储账户数据并导航至仪表板
 
-> 🎯 **Async/Await 模式**：因为 `getAccount` 是异步的，我们使用`await`暂停执行直到服务器响应，避免继续执行时数据未定义。
+> 🎯 **Async/Await 模式**：由于 `getAccount` 是一个异步函数，我们使用 `await` 关键字暂停执行，直到服务器响应。这样可以避免代码在数据尚未定义时继续运行。
 
-#### 第4步：为账户数据创建存储空间
+#### 第 4 步：为你的数据创建一个存放位置
 
-一旦加载了账户信息，应用需要记住它。可以把它想象成应用的短期记忆，保存当前用户数据。把这行代码加到 `app.js` 文件顶部：
+应用需要一个地方来记住加载后的账户信息。你可以把它想成应用的短期记忆——一个方便存放当前用户数据的地方。在 `app.js` 文件顶部添加这一行：
 
 ```javascript
-// 这保存当前用户的账户数据
+// This holds the current user's account data
 let account = null;
 ```
 
-**为何需要它：**
-- 让账户数据在应用任何地方都能访问
-- 初始为 `null` 表示“尚未登录”
-- 登录或注册成功时更新内容
-- 充当单一数据来源，避免登录状态混乱
+**我们为什么需要它：**
+- 让账户数据可以在应用的任何位置访问
+- 初始值设为 `null`，表示“目前还没有人登录”
+- 有人成功登录或注册时更新
+- 充当唯一可信数据源——不必困惑当前是谁登录了
 
-#### 第5步：连接你的表单
+#### 第 5 步：连接表单
 
-现在把你写好的登录函数和HTML表单连起来，修改表单标签如下：
+现在，让我们将全新的登录函数连接到 HTML 表单。像这样更新表单标签：
 
 ```html
 <form id="loginForm" action="javascript:login()">
@@ -336,128 +342,130 @@ let account = null;
 </form>
 ```
 
-**这改动的作用：**
-- 阻止表单默认的“整页重载”行为
-- 改用你的自定义JavaScript函数执行
-- 保持页面流畅、单页应用的感觉
-- 完全掌控用户点击“登录”后的行为
+**这个小改动的作用：**
+- 阻止表单执行默认的“重新加载整个页面”行为
+- 改为调用自定义 JavaScript 函数
+- 保持整个过程流畅，呈现类似单页应用的体验
+- 用户点击“登录”时，你可以完全控制后续操作
 
-#### 第6步：增强注册函数
+#### 第 6 步：增强注册函数
 
-为了保持一致，也更新你的 `register` 函数，使其存储账户数据并跳转到仪表盘：
+为了保持一致性，更新你的 `register` 函数，使其也能存储账户数据并导航至仪表板：
 
 ```javascript
-// 在您的注册函数末尾添加这些行
+// Add these lines at the end of your register function
 account = result;
 navigate('/dashboard');
 ```
 
-**该改进带来的好处：**
-- 注册后无缝切换到仪表盘
-- 登录和注册流程用户体验一致
-- 注册成功后即可立即访问账户数据
+**这项增强带来的好处：**
+- <strong>流畅</strong>地从注册过渡到仪表板
+- 登录和注册流程之间提供<strong>一致的</strong>用户体验
+- 注册成功后<strong>立即</strong>访问账户数据
 
 #### 测试你的实现
 
 ```mermaid
 flowchart TD
-    A[用户输入凭证] --> B[调用登录功能]
-    B --> C[从服务器获取账户数据]
-    C --> D{数据接收成功？}
-    D -->|是| E[全局存储账户数据]
-    D -->|否| F[显示错误信息]
-    E --> G[跳转到仪表盘]
-    F --> H[用户停留在登录页面]
+    A[User enters credentials] --> B[Login function called]
+    B --> C[Fetch account data from server]
+    C --> D{Data received successfully?}
+    D -->|Yes| E[Store account data globally]
+    D -->|No| F[Display error message]
+    E --> G[Navigate to dashboard]
+    F --> H[User stays on login page]
 ```
-**现在动手试试：**
-1. 创建新账户，确保流程正常
-2. 用该账号登录测试
-3. 打开浏览器控制台（F12），遇到问题查看错误
-4. 确保登录成功后跳转到仪表盘
 
-出现问题别慌！大多数错误是简单的拼写或忘了启动API服务器。
+**现在来试试：**
+1. 创建一个新账户，确认一切正常
+2. 尝试使用相同的凭据登录
+3. 如果哪里不对劲，查看浏览器控制台（F12）
+4. 确认成功登录后会跳转到仪表板
 
-#### 关于跨源魔法的小提示
+如果遇到问题，别慌！大多数问题都很容易解决，比如拼写错误或忘记启动 API 服务器。
 
-你可能好奇：“我的网页应用怎么和跑在不同端口的API服务器通信？”这个问题是每个web开发者都会遇到的。
+#### 简单说说跨域的奥秘
 
-> 🔒 **跨源安全**：浏览器强制执行“同源策略”防止未授权跨域通信。就像五角大楼的检查关卡，验证通信权限后才允许数据传输。
+你可能会想：“我的 Web 应用和 API 服务器运行在不同端口上，它们是怎么通信的？”问得好！这是每个 Web 开发者最终都会遇到的问题。
+
+> 🔒 <strong>跨域安全</strong>：浏览器会强制执行“同源策略”，以防止不同域之间发生未经授权的通信。就像五角大楼的检查站系统一样，浏览器会先验证通信是否获得授权，然后才允许传输数据。
 > 
-**在我们的配置中：**
-- 你的网页应用运行在 `localhost:3000`（开发服务器）
-- API服务器运行在 `localhost:5000`（后端服务器）
-- API服务器配备了明确授权网页应用通信的 [CORS 头信息](https://developer.mozilla.org/docs/Web/HTTP/CORS)
+**在我们的设置中：**
+- 你的 Web 应用运行在 `localhost:3000`（开发服务器）
+- 你的 API 服务器运行在 `localhost:5000`（后端服务器）
+- API 服务器包含 [CORS 标头](https://developer.mozilla.org/docs/Web/HTTP/CORS)，明确授权来自你的 Web 应用的通信
 
-这种配置模拟了前后端通常分开运行的实际开发环境。
+这种配置反映了真实世界的开发场景：前端和后端应用通常运行在不同的服务器上。
 
-> 📚 **深入了解**：使用微软学习平台的这门全面课程深化API和数据获取知识 [使用 API 发现博物馆艺术](https://docs.microsoft.com/learn/modules/use-apis-discover-museum-art/?WT.mc_id=academic-77807-sagibbon)。
+> 📚 <strong>了解更多</strong>：通过这份全面的 [Microsoft Learn API 模块](https://learn.microsoft.com/training/modules/use-apis-discover-museum-art/?WT.mc_id=academic-77807-sagibbon)，深入了解 API 和数据获取。
 
-## 让数据在HTML中生动起来
+## 让数据在 HTML 中呈现出来
 
-接下来我们将通过 DOM 操作把获取到的数据展示给用户。就像暗房冲洗照片的过程，将不可见的数据变成用户可见可交互的内容。
-DOM 操作是一种将静态网页转换为动态应用的技术，能够根据用户交互和服务器响应更新其内容。
+现在，我们将通过 DOM 操作让用户看到获取的数据。这就像在暗房中冲洗照片一样，我们要将不可见的数据渲染成用户能够看到并与之交互的内容。
 
-### 选择合适的工具
+DOM 操作是一种将静态网页转换为动态应用的技术，这些应用会根据用户交互和服务器响应更新其内容。
 
-在使用 JavaScript 更新 HTML 时，你有多种选择。把它们想象成工具箱里的不同工具——每个工具适合特定的工作：
+### 为任务选择合适的工具
 
-| 方法 | 适用场景 | 何时使用 | 安全级别 |
+使用 JavaScript 更新 HTML 时，有几种选择。可以把它们想成工具箱里的不同工具——每种工具都适合特定的任务：
+
+| 方法 | 最适合做什么 | 何时使用 | 安全级别 |
 |--------|---------------------|----------------|--------------|
-| `textContent` | 安全地显示用户数据 | 任何显示文本的场合 | ✅ 非常稳定 |
-| `createElement()` + `append()` | 构建复杂布局 | 创建新部分/列表 | ✅ 万无一失 |
+| `textContent` | 安全地显示用户数据 | 任何需要显示文本的时候 | ✅ 非常可靠 |
+| `createElement()` + `append()` | 构建复杂布局 | 创建新区域/列表 | ✅ 万无一失 |
 | `innerHTML` | 设置 HTML 内容 | ⚠️ 尽量避免使用 | ❌ 风险较高 |
 
 #### 安全显示文本的方法：textContent
 
-[`textContent`](https://developer.mozilla.org/docs/Web/API/Node/textContent) 属性是显示用户数据时的好帮手。它就像网页的保镖——不允许任何有害内容通过：
+当显示用户数据时， [`textContent`](https://developer.mozilla.org/docs/Web/API/Node/textContent) 属性是你最好的帮手。它就像网页的保安——任何有害内容都无法通过：
 
 ```javascript
-// 安全、可靠的更新文本方式
+// The safe, reliable way to update text
 const balanceElement = document.getElementById('balance');
 balanceElement.textContent = account.balance;
 ```
 
-**textContent 的优点：**
-- 将所有内容视为纯文本（防止脚本执行）
+**textContent 的优点:**
+- 将所有内容视为纯文本 (防止脚本执行)
 - 自动清除现有内容
-- 对简单文本更新效率高
-- 内置防护，防范恶意内容
+- 适合简单的文本更新，效率很高
+- 内置针对恶意内容的安全防护
 
 #### 创建动态 HTML 元素
 
-针对更复杂的内容，可以将 [`document.createElement()`](https://developer.mozilla.org/docs/Web/API/Document/createElement) 与 [`append()`](https://developer.mozilla.org/docs/Web/API/ParentNode/append) 方法结合使用：
+对于更复杂的内容，可以结合使用 [`document.createElement()`](https://developer.mozilla.org/docs/Web/API/Document/createElement) 和 [`append()`](https://developer.mozilla.org/docs/Web/API/ParentNode/append) 方法：
 
 ```javascript
-// 创建新元素的安全方法
+// Safe way to create new elements
 const transactionItem = document.createElement('div');
 transactionItem.className = 'transaction-item';
 transactionItem.textContent = `${transaction.date}: ${transaction.description}`;
 container.append(transactionItem);
 ```
 
-**这种方法的理解：**
-- **程序化创建**新的 DOM 元素
-- **完全控制**元素属性和内容
-- **支持**构建复杂的嵌套元素结构
-- **保障**安全，结构与内容分离
+**了解这种方法:**
+- <strong>创建</strong> 以编程方式创建新的 DOM 元素
+- <strong>保持</strong> 对元素属性和内容的完全控制
+- <strong>支持</strong> 构建复杂的嵌套元素结构
+- <strong>通过</strong> 将结构与内容分开来保障安全
 
-> ⚠️ **安全提示**：虽然 [`innerHTML`](https://developer.mozilla.org/docs/Web/API/Element/innerHTML) 在许多教程中出现，但它会执行嵌入的脚本。类似 CERN 安全协议防止未经授权的代码执行，使用 `textContent` 和 `createElement` 是更安全的替代方案。
+> ⚠️ <strong>安全注意事项</strong>: 虽然 [`innerHTML`](https://developer.mozilla.org/docs/Web/API/Element/innerHTML) 在许多教程中都会出现，但它可能会执行嵌入的脚本。就像 CERN 用于防止未经授权代码执行的安全协议一样，使用 `textContent` 和 `createElement` 能提供更安全的替代方案。
 > 
-**innerHTML 的风险：**
-- 会执行用户数据中的 `<script>` 标签
-- 容易遭受代码注入攻击
-- 产生潜在安全漏洞
-- 我们使用的安全替代方案功能等同
+**innerHTML 的风险:**
+- 会执行用户数据中的任何 `<script>` 标签
+- 容易受到代码注入攻击
+- 会带来潜在的安全漏洞
+- 我们使用的更安全替代方案也能提供同等功能
 
-### 让错误信息对用户友好
+### 让错误信息更易于用户理解
 
-当前登录错误只显示在浏览器控制台，用户无法看到。就像飞行员内部诊断和乘客信息系统之间的区别，我们需要通过合适的渠道向用户传达重要信息。
+目前，登录错误只会显示在浏览器控制台中，用户看不到。就像飞行员的内部诊断信息与乘客信息系统之间的区别一样，我们需要通过合适的渠道传达重要信息。
 
-实现可见的错误消息能够让用户立即了解出了什么问题以及如何继续操作。
+显示错误消息可以立即告知用户出了什么问题，以及接下来该怎么做。
 
-#### 第一步：添加错误消息显示区域
+#### 第 1 步：添加错误消息显示位置
 
-先在你的 HTML 里为错误消息提供一个位置。放在登录按钮之前，这样用户会自然看到它：
+首先，我们在 HTML 中为错误消息安排一个位置。在登录按钮前添加以下代码，让用户能自然地注意到它：
 
 ```html
 <!-- This is where error messages will appear -->
@@ -465,15 +473,15 @@ container.append(transactionItem);
 <button>Login</button>
 ```
 
-**这里的作用：**
-- 创建一个空容器，默认隐藏，只有需要时显示
-- 定位于用户点击“登录”后关注的区域
-- `role="alert"` 对屏幕阅读器来说是个贴心提示，告诉辅助技术“这很重要！”
-- 独特的 `id` 让 JavaScript 操作起来方便
+**这里发生了什么:**
+- 我们创建了一个空容器，需要时才会显示
+- 它位于用户点击“登录”后自然会查看的位置
+- 这个 `role="alert"` 对屏幕阅读器来说很贴心——它会告诉辅助技术“嘿，这很重要！”!"
+- 唯一的 `id` 让 JavaScript 能轻松定位到它
 
-#### 第二步：创建实用辅助函数
+#### 第 2 步：创建便捷的辅助函数
 
-写个小工具函数，用来更新任何元素的文本内容。这种“写一次，到处用”的函数能帮你节省不少时间：
+我们来创建一个小型实用函数，用于更新任意元素的文本。这就是那种“一次编写，随处使用”的函数，可以帮你节省时间：
 
 ```javascript
 function updateElement(id, text) {
@@ -482,93 +490,93 @@ function updateElement(id, text) {
 }
 ```
 
-**函数优势：**
-- 简单接口，只需元素 ID 和文本
-- 安全定位并更新 DOM 元素
-- 可复用，减少代码重复
-- 保障更新行为一致性
+**函数的优点:**
+- 接口简单，只需要元素 ID 和文本内容
+- 安全地查找并更新 DOM 元素
+- 可重复使用的模式，减少代码重复
+- 确保整个应用中的更新行为一致
 
-#### 第三步：让错误消息用户可见
+#### 第 3 步：在用户能看到的地方显示错误
 
-现在将隐藏的控制台信息替换为用户可见的错误提示。更新登录函数：
+现在，我们把隐藏在控制台中的消息替换成用户真正能看到的内容。更新你的登录函数：
 
 ```javascript
-// 不仅仅是记录到控制台，而是向用户显示出了什么问题
+// Instead of just logging to console, show the user what's wrong
 if (data.error) {
   return updateElement('loginError', data.error);
 }
 ```
 
-**这点小改动却意义重大：**
-- 错误消息直观地出现在用户视线中
-- 不再神秘地静默失败
-- 用户能快速得到反馈和指导
-- 你的应用看起来更专业、贴心
+**这个小改动会带来很大不同:**
+- 错误消息会显示在用户正在查看的位置
+- 不再有神秘的无提示失败
+- 用户会立即获得可采取行动的反馈
+- 你的应用会显得更专业、更贴心
 
-现在测试输入无效账号时，页面上会出现有用的错误提示！
+现在，用无效账户进行测试时，页面上就会显示有用的错误消息!
 
-![登录时显示错误消息的截图](../../../../translated_images/zh-CN/login-error.416fe019b36a6327.webp)
+![登录过程中显示错误消息的屏幕截图](../../../../translated_images/zh-CN/login-error.416fe019b36a6327.webp)
 
-#### 第四步：兼顾无障碍访问
+#### 第 4 步：通过无障碍设计包容所有用户
 
-`role="alert"` 的妙用不仅仅是装饰！这个小属性创建了所谓的[动态区域](https://developer.mozilla.org/docs/Web/Accessibility/ARIA/ARIA_Live_Regions)，为屏幕阅读器立即播报内容变化：
+之前添加的那个 `role="alert"` 有个很棒的地方——它不只是装饰! 这个小小的属性创建了一种称为 [实时区域](https://developer.mozilla.org/docs/Web/Accessibility/ARIA/ARIA_Live_Regions) 的内容变更通知机制，会立即向屏幕阅读器播报更新：
 
 ```html
 <div id="loginError" role="alert"></div>
 ```
 
-**这很重要，因为：**
-- 屏幕阅读器用户能第一时间听到错误消息
-- 无论使用何种导航方式，所有人都能获得同样的重要信息
-- 简单做法即可让应用对更多人友好
-- 展现你对包容性设计的重视
+**这为什么重要:**
+- 屏幕阅读器用户会在错误消息出现时立即听到它
+- 无论使用哪种方式浏览，每个人都能获取同样的重要信息
+- 这是一种简单的方法，能让更多人使用你的应用
+- 这体现了你对打造包容性体验的重视
 
-这样的细节让优秀开发者脱颖而出！
+正是这些细节让优秀的开发者更上一层楼!
 
-### 🎯 教学小结：身份验证模式
+### 🎯 教学回顾：身份验证模式
 
-**暂停思考**：你刚刚实现了完整的身份验证流程。这是网页开发的基础模式。
+<strong>停下来思考一下</strong>: 你刚刚实现了一个完整的身份验证流程。这是 Web 开发中的基础模式。
 
-**快速自我检测**：
-- 你能解释为什么使用 async/await 处理 API 请求吗？
-- 如果忘记调用 `encodeURIComponent()` 会发生什么？
-- 我们的错误处理如何提升用户体验？
+<strong>快速自我评估</strong>:
+- 你能解释为什么 API 调用要使用 async/和 await 吗？
+- 如果我们忘记了 `encodeURIComponent()` 函数，会发生什么？
+- 我们的错误处理如何改善用户体验？
 
-**现实联系**：这里学到的模式（异步数据获取、错误处理、用户反馈）应用于所有主流网页应用，从社交平台到电子商务。你正在打造生产级技能！
+<strong>联系实际应用</strong>: 你在这里学到的模式 (异步数据获取、错误处理、用户反馈) 被用于各种主流 Web 应用中，从社交媒体平台到电子商务网站。你正在掌握生产级技能!
 
-**挑战问题**：如何修改此身份验证系统以支持多用户角色（如客户、管理员、出纳员）？考虑数据结构和 UI 需要做哪些改动。
+<strong>挑战问题</strong>: 你会如何修改这个身份验证系统来处理多个用户角色 (客户、管理员、出纳员)？想想需要怎样的数据结构和 UI 改动。
 
-#### 第五步：将同样的模式应用于注册表单
+#### 第 5 步：将相同模式应用于注册
 
-为保持一致，在注册页面实现相同的错误处理：
+为保持一致，请在注册表单中实现相同的错误处理：
 
-1. **添加**错误显示元素到注册 HTML：
+1. <strong>添加</strong> 一个错误显示元素到注册页面的 HTML 中：
 ```html
 <div id="registerError" role="alert"></div>
 ```
 
-2. **更新**注册函数，采用相同的错误显示模式：
+2. <strong>更新</strong> 你的注册函数，让它使用相同的错误显示模式：
 ```javascript
 if (data.error) {
   return updateElement('registerError', data.error);
 }
 ```
 
-**一致错误处理的好处：**
-- **提供**统一的用户体验
-- **降低**认知负担——使用熟悉的模式
-- **简化**维护——代码可复用
-- **保证**全应用符合无障碍标准
+**一致的错误处理带来的好处:**
+- <strong>提供</strong> 所有表单统一的用户体验
+- <strong>通过使用熟悉的模式</strong> 减轻认知负担
+- <strong>通过可复用代码</strong> 简化维护
+- <strong>确保</strong> 整个应用都符合无障碍标准
 
-## 创建动态仪表盘
+## 创建动态仪表板
 
-接下来，我们将把静态仪表盘变成动态界面，展示真实账户数据。就像打印的航班时刻表和机场实时出发牌的区别，我们将实现实时响应的信息显示。
+现在，我们将把静态仪表板改造成动态界面，显示真实的账户数据。这就像打印的航班时刻表与机场实时航班显示屏之间的区别：我们正从静态信息转向实时、响应式的显示。
 
-利用已学的 DOM 操控技巧，打造一个自动更新当前账户信息的仪表盘。
+利用你学到的 DOM 操作技术，我们将创建一个能根据当前账户信息自动更新的仪表板。
 
 ### 了解你的数据
 
-开始构建前，先看看服务器成功登录后返回的数据样本：
+开始构建之前，我们先看看服务器会返回什么样的数据。有人成功登录时，你会获得以下丰富的信息：
 
 ```json
 {
@@ -584,45 +592,46 @@ if (data.error) {
 }
 ```
 
-**数据结构提供：**
-- **`user`**：为个性化体验提供支持（“欢迎回来，Sarah！”）
-- **`currency`**：确保金额显示正确
-- **`description`**：账户名称，友好显示
-- **`balance`**：重要的当前余额
-- **`transactions`**：完整交易历史及详情
+**这种数据结构可用于:**
+- **`user`**: 让体验更个性化 (“欢迎回来，Sarah！”!")
+- **`currency`**: 确保金额显示正确
+- **`description`**: 账户的友好名称
+- **`balance`**: 至关重要的当前余额
+- **`transactions`**: 完整的交易历史及其所有详情
 
-这是构建专业银行仪表盘所需的一切！
+构建专业外观银行仪表板所需的一切!
 
 ```mermaid
 flowchart TD
-    A[用户登录] --> B[获取账户数据]
-    B --> C{数据有效吗？}
-    C -->|是| D[存储到全局变量]
-    C -->|否| E[显示错误信息]
-    D --> F[导航到仪表盘]
-    F --> G[更新界面元素]
-    G --> H[显示余额]
-    G --> I[显示描述]
-    G --> J[渲染交易]
-    J --> K[创建表格行]
-    K --> L[格式化货币]
-    L --> M[用户看到实时数据]
+    A[User Login] --> B[Fetch Account Data]
+    B --> C{Data Valid?}
+    C -->|Yes| D[Store in Global Variable]
+    C -->|No| E[Show Error Message]
+    D --> F[Navigate to Dashboard]
+    F --> G[Update UI Elements]
+    G --> H[Display Balance]
+    G --> I[Show Description]
+    G --> J[Render Transactions]
+    J --> K[Create Table Rows]
+    K --> L[Format Currency]
+    L --> M[User Sees Live Data]
 ```
-> 💡 **技巧提示**：想立即体验仪表盘效果？用用户名 `test` 登录——该账户预装示例数据，让你无需先创建交易即可看到完整功能。
+
+> 💡 <strong>专业提示</strong>: 想马上看看仪表板的实际效果吗？登录时使用用户名 `test` 它预先加载了示例数据，因此无需先创建交易，就能看到所有功能正常运行。
 > 
-**测试账户的优势：**
-- 包含真实样例数据
-- 方便查看交易列表展示
-- 适合测试仪表盘功能
-- 免去手动创建仿真数据的麻烦
+**测试账户的实用之处:**
+- 已经加载了逼真的示例数据
+- 非常适合查看交易的显示效果
+- 非常适合测试仪表板功能
+- 让你无需手动创建虚拟数据
 
-### 创建仪表盘展示元素
+### 创建仪表板显示元素
 
-我们一步步构建仪表盘界面，先从账户摘要信息入手，再扩展到更复杂的交易列表功能。
+我们来逐步构建仪表板界面，先添加账户摘要信息，然后再实现交易列表等更复杂的功能。
 
-#### 第一步：更新 HTML 结构
+#### 第 1 步：更新 HTML 结构
 
-首先，用动态占位元素替换静态“余额”部分，让 JavaScript 能填充数据：
+首先，将静态的“余额”区域替换成动态占位元素，供 JavaScript 填充：
 
 ```html
 <section>
@@ -630,23 +639,23 @@ flowchart TD
 </section>
 ```
 
-接着，添加账户描述部分。这里作为仪表盘内容的标题，使用语义化 HTML：
+接下来，添加一个账户描述区域。由于它充当仪表板内容的标题，请使用语义化 HTML：
 
 ```html
 <h2 id="description"></h2>
 ```
 
-**HTML 结构解读：**
-- **独立**使用 `<span>` 元素分别显示余额和货币，便于单独控制
-- **为每个元素**赋予独特 ID，方便 JS 定位
-- **符合语义化**，使用 `<h2>` 表示账户描述标题
-- **为屏幕阅读器和 SEO**构建合理层次结构
+**了解 HTML 结构:**
+- <strong>使用</strong> 独立的 `<span>` 元素分别控制余额和货币
+- <strong>为每个元素设置</strong> 唯一 ID，以便 JavaScript 定位
+- <strong>通过使用</strong> 遵循语义化 HTML 规范 `<h2>` 显示账户描述
+- <strong>创建</strong> 便于屏幕阅读器和 SEO 理解的逻辑层级
 
-> ✅ **无障碍提示**：账户描述是仪表盘内容的标题，因此用语义标题标记。了解更多关于[标题结构](https://www.nomensa.com/blog/2017/how-structure-headings-web-accessibility)对无障碍的影响。你的页面中还能找到哪些元素适合用标题标签？
+> ✅ <strong>无障碍设计提示</strong>: 账户描述充当仪表板内容的标题，因此使用语义化的标题标记。详细了解 [标题结构](https://webaim.org/techniques/semanticstructure/) 对无障碍体验的影响。你能找出页面上还有哪些元素可能适合使用标题标签吗？
 
-#### 第二步：编写仪表盘更新函数
+#### 第 2 步：创建仪表板更新函数
 
-现在写个函数，用真实账户数据填充仪表盘：
+现在创建一个函数，用真实的账户数据填充仪表板：
 
 ```javascript
 function updateDashboard() {
@@ -660,20 +669,20 @@ function updateDashboard() {
 }
 ```
 
-**函数步骤解析：**
-- **验证**账户数据存在
-- **未登录用户**自动重定向到登录页
-- **使用**可复用的 `updateElement` 函数更新账户描述
-- **格式化**余额，确保两位小数显示
-- **显示**正确的货币符号
+**下面逐步说明这个函数的作用:**
+- <strong>验证</strong> 账户数据是否存在，然后再继续
+- <strong>将</strong> 未通过身份验证的用户重定向回登录页面
+- <strong>使用可复用的</strong> 函数更新账户描述 `updateElement` 函数
+- <strong>将余额格式化为始终显示两位小数</strong> 格式化
+- <strong>显示</strong> 相应的货币符号
 
-> 💰 **金额格式化**：[`toFixed(2)`](https://developer.mozilla.org/docs/Web/JavaScript/Reference/Global_Objects/Number/toFixed) 方法真是救星！它保证显示为真实货币格式——“75.00”而非“75”，用户会更习惯。
+> 💰 <strong>金额格式化</strong>: 这个 [`toFixed(2)`](https://developer.mozilla.org/docs/Web/JavaScript/Reference/Global_Objects/Number/toFixed) 方法简直太好用了! 它能确保余额始终显示为真实金额的样子——例如“75.00”，而不是简单的“75”。用户会很喜欢这种熟悉的货币格式。
 
-#### 第三步：确保仪表盘实时更新
+#### 第 3 步：确保仪表板能够更新
 
-为保证每次访问仪表盘时数据自动刷新，需要挂载到你的导航系统。如果完成了[第1课的作业](../1-template-route/assignment.md)，应该很熟悉。如果没有，也没关系——只需：
+为了确保每次有人访问仪表板时，它都会刷新为最新数据，我们需要将它接入导航系统。如果你完成了 [第 1 课作业](../1-template-route/assignment.md)，这应该会让你感到熟悉。如果没有，也不用担心——下面是你需要做的：
 
-将以下添加到 `updateRoute()` 函数末尾：
+将以下内容添加到你的 `updateRoute()` 函数末尾：
 
 ```javascript
 if (typeof route.init === 'function') {
@@ -681,7 +690,7 @@ if (typeof route.init === 'function') {
 }
 ```
 
-再在路由配置里添加仪表盘初始化调用：
+然后更新路由，以包含仪表板初始化：
 
 ```javascript
 const routes = {
@@ -690,57 +699,59 @@ const routes = {
 };
 ```
 
-**这套巧妙机制做了什么：**
-- 检查当前路由是否需要特殊初始化代码
-- 路由加载时自动执行初始化
-- 确保仪表盘总是显示最新数据
-- 保持路由逻辑清晰有序
+**这个巧妙的设置会执行以下操作:**
+- 检查某个路由是否有专属初始化代码
+- 在路由加载时自动运行该代码
+- 确保仪表板始终显示最新数据
+- 让路由逻辑保持简洁有序
 
-#### 测试仪表盘
+#### 测试仪表板
 
-实现后测试：
+实现这些改动后，请测试你的仪表板：
 
-1. **使用测试账户登录**
-2. **确认跳转到仪表盘**
-3. **检查账户描述、余额、货币显示正确**
-4. **尝试注销再登录**，确认数据刷新正常
+1. <strong>使用测试账户</strong> 登录
+2. <strong>确认</strong> 你已被重定向到仪表板
+3. <strong>检查</strong> 账户描述、余额和货币是否显示正确
+4. **尝试先退出登录，再重新登录** 以确保数据能正确刷新
 
-你的仪表盘现在能显示基于登录用户实时更新的动态账户信息了！
+现在，你的仪表板应该会显示动态账户信息，并根据已登录用户的数据更新!
 
 ## 使用模板构建智能交易列表
 
-无需手动为每笔交易写 HTML，我们用模板来自动生成格式统一的内容。就像航天器制造中的标准化零部件，模板确保每行交易结构一致、样式统一。
+我们不再为每笔交易手动创建 HTML，而是使用模板自动生成格式一致的内容。就像航天器制造中使用的标准化组件一样，模板能确保每一行交易都采用相同的结构和外观。
 
-这种技术可高效扩展，支持从几笔到上千笔交易，保持性能和展示一致。
+这种技术无论处理几笔还是几千笔交易，都能高效扩展，同时保持性能和展示效果一致。
 
 ```mermaid
 graph LR
-    A[HTML 模板] --> B[JavaScript 克隆]
-    B --> C[填充数据]
-    C --> D[添加到片段]
-    D --> E[批量插入到 DOM]
+    A[HTML Template] --> B[JavaScript Clone]
+    B --> C[Populate with Data]
+    C --> D[Add to Fragment]
+    D --> E[Batch Insert to DOM]
     
-    subgraph "性能优势"
-        F[单次 DOM 更新]
-        G[一致的格式]
-        H[可复用模式]
+    subgraph "Performance Benefits"
+        F[Single DOM Update]
+        G[Consistent Formatting]
+        H[Reusable Pattern]
     end
     
     E --> F
     E --> G
     E --> H
 ```
+
 ```mermaid
 flowchart LR
-    A[交易数据] --> B[HTML 模板]
-    B --> C[克隆模板]
-    C --> D[填充数据]
-    D --> E[添加到 DOM]
-    E --> F[对每笔交易重复]
+    A[Transaction Data] --> B[HTML Template]
+    B --> C[Clone Template]
+    C --> D[Populate with Data]
+    D --> E[Add to DOM]
+    E --> F[Repeat for Each Transaction]
 ```
-### 第一步：创建交易行模板
 
-先在 HTML `<body>` 中添加可重用的交易行模板：
+### 第 1 步：创建交易模板
+
+首先，在 HTML 中为交易行添加一个可复用的模板 `<body>`:
 
 ```html
 <template id="transaction">
@@ -752,28 +763,28 @@ flowchart LR
 </template>
 ```
 
-**HTML 模板解析：**
-- **定义**单个表格行结构
-- **默认隐藏**，仅克隆填充后显示
-- **包含**日期、描述、金额三个单元格
-- **提供**统一展示样式的复用模式
+**了解 HTML 模板:**
+- <strong>定义</strong> 单个表格行的结构
+- <strong>保持</strong> 隐藏，直到通过 JavaScript 克隆并填充内容
+- <strong>包含</strong> 日期、描述和金额这三个单元格
+- <strong>提供</strong> 可复用的模式，以保持格式一致
 
-### 第二步：准备表格动态内容区域
+### 第 2 步：为动态内容准备表格
 
-为表格主体添加 `id`，方便 JavaScript 定位：
+接下来，在表格主体中添加一个 `id` ，方便 JavaScript 定位它：
 
 ```html
 <tbody id="transactions"></tbody>
 ```
 
-**作用：**
-- **明确插入交易行的位置**
-- **将表格结构与动态内容分离**
-- **便于清除并重新填充交易数据**
+**这样做的效果:**
+- <strong>创建</strong> 一个明确的目标位置，用于插入交易行
+- <strong>分离</strong> 表格结构与动态内容
+- <strong>支持</strong> 轻松清除并重新填充交易数据
 
-### 第三步：构建交易行工厂函数
+### 第 3 步：构建交易行工厂函数
 
-写函数将交易数据转为 HTML 元素：
+现在创建一个函数，将交易数据转换成 HTML 元素：
 
 ```javascript
 function createTransactionRow(transaction) {
@@ -787,17 +798,17 @@ function createTransactionRow(transaction) {
 }
 ```
 
-**工厂函数拆解：**
-- **根据 ID 获取模板元素**
-- **克隆模板内容用于操作**
-- **选择克隆内容中的表格行**
-- **填充每个单元格交易数据**
-- **格式化金额，显示正确小数**
-- **返回完整行，准备插入**
+**拆解这个工厂函数:**
+- <strong>获取</strong> 通过 ID 查找模板元素
+- <strong>克隆</strong> 模板内容，以便安全地操作
+- <strong>选择</strong> 克隆内容中的表格行
+- <strong>填充</strong> 每个单元格中的交易数据
+- <strong>格式化</strong> 金额，使其显示适当的小数位数
+- <strong>返回</strong> 已完成、可供插入的行
 
-### 第四步：高效生成多行交易记录
+### 第 4 步：高效生成多个交易行
 
-在 `updateDashboard()` 函数添加以下代码，展示所有交易：
+将这段代码添加到你的 `updateDashboard()` 函数中，以显示所有交易：
 
 ```javascript
 const transactionsRows = document.createDocumentFragment();
@@ -808,142 +819,144 @@ for (const transaction of account.transactions) {
 updateElement('transactions', transactionsRows);
 ```
 
-**高效实现说明：**
-- **创建文档碎片，一次批量处理 DOM**
-- **遍历账户所有交易数据**
-- **每笔交易调用工厂函数生成行**
-- **将所有行收集到碎片中**
-- **一次性插入 DOM，减少多次操作开销**
-> ⚡ **性能优化**：[`document.createDocumentFragment()`](https://developer.mozilla.org/docs/Web/API/Document/createDocumentFragment) 就像波音组装过程——组件在主生产线外准备好，然后作为一个整体安装。通过执行单次插入而非多次独立操作，这种批处理方法最大程度减少了 DOM 重排。
+**了解这种高效的方法:**
+- <strong>创建</strong> 文档片段，以批量执行 DOM 操作
+- <strong>遍历</strong> 账户数据中的所有交易
+- <strong>为每笔交易</strong> 调用工厂函数生成一行
+- <strong>收集</strong> 所有行，并在添加到 DOM 之前放入文档片段
+- <strong>执行</strong> 一次 DOM 更新，而不是多次单独插入
 
-### 第 5 步：增强支持混合内容的更新函数
+> ⚡ <strong>性能优化</strong>: [`document.createDocumentFragment()`](https://developer.mozilla.org/docs/Web/API/Document/createDocumentFragment) 其工作方式类似于波音公司的装配流程——组件在主生产线之外准备好，然后作为一个完整单元安装。这种批处理方式通过一次插入而非多次单独操作，最大限度地减少 DOM 回流。
 
-你的 `updateElement()` 函数当前只处理文本内容。请将其更新为同时支持文本和 DOM 节点：
+### 第 5 步：增强更新函数以处理混合内容
+
+你的 `updateElement()` 函数目前只能处理文本内容。更新它，使其同时支持文本和 DOM 节点：
 
 ```javascript
 function updateElement(id, textOrNode) {
   const element = document.getElementById(id);
-  element.textContent = ''; // 移除所有子元素
+  element.textContent = ''; // Removes all children
   element.append(textOrNode);
 }
 ```
 
-**此次更新的关键改进：**
-- **清除** 现有内容后再添加新内容
-- **接受** 文本字符串或 DOM 节点作为参数
-- **使用** [`append()`](https://developer.mozilla.org/docs/Web/API/ParentNode/append) 方法以增强灵活性
-- **保持** 与现有基于文本的用法向后兼容
+**此更新的主要改进:**
+- <strong>清除</strong> 现有内容，然后添加新内容
+- <strong>接受</strong> 文本字符串或 DOM 节点作为参数
+- <strong>使用</strong> 该 [`append()`](https://developer.mozilla.org/docs/Web/API/ParentNode/append) 方法以提高灵活性
+- <strong>保持</strong> 与现有基于文本的用法向后兼容
 
-### 试用你的仪表盘
+### 带你的仪表板来一次试运行
 
-关键时刻到了！让我们看看你的动态仪表盘实际运行效果：
+揭晓真相的时刻到了! 来看看动态仪表板的实际效果：
 
-1. 使用 `test` 账号登录（已有示例数据可用）
-2. 导航到你的仪表盘
-3. 检查交易行是否正确显示且格式合理
-4. 确认日期、描述和金额显示正常
+1. 使用 `test` 账户登录 (其中已准备好示例数据)
+2. 导航到你的仪表板
+3. 检查交易行是否正确显示并格式良好
+4. 确保日期、描述和金额看起来都正常
 
-如果一切正常，你应该会在仪表盘看到功能完整的交易列表！🎉
+如果一切运行正常，你应该能在仪表板上看到一个功能齐全的交易列表! 🎉
 
-**你已完成：**
-- 构建一个可扩展到任意数据量的仪表盘
-- 创建可复用的模板以保持格式一致
-- 实现高效的 DOM 操作技术
-- 开发出媲美生产级银行应用的功能
+**你已经完成的内容:**
+- 构建了一个能够适应任意数据量的仪表板
+- 创建了可复用模板，确保格式一致
+- 实现了高效的 DOM 操作技术
+- 开发了与生产级银行应用相当的功能
 
-你已经成功将静态网页转变为动态 Web 应用。
+你已成功将静态网页转变为动态 Web 应用。
 
-### 🎯 教学检查：动态内容生成
+### 🎯 教学进度回顾：动态内容生成
 
-**架构理解**：你实现了一个复杂的数据到 UI 流程，模仿了 React、Vue 和 Angular 等框架的设计模式。
+<strong>架构理解</strong>: 你已经实现了一套成熟的数据到 UI 流程，与 React、Vue 和 Angular 等框架中使用的模式相似。
 
-**掌握的关键概念**：
-- **基于模板的渲染**：创建可复用 UI 组件
-- **文档片段**：优化 DOM 性能
-- **安全的 DOM 操作**：防止安全漏洞
-- **数据转换**：将服务器数据转为用户界面
+<strong>掌握的关键概念</strong>:
+- <strong>基于模板的渲染</strong>: 创建可复用的 UI 组件
+- <strong>文档片段</strong>: 优化 DOM 性能
+- **安全的 DOM 操作**: 防止安全漏洞
+- <strong>数据转换</strong>: 将服务器数据转换为用户界面
 
-**行业关联**：这些技术构成了现代前端框架的基础。React 的虚拟 DOM、Vue 的模板系统以及 Angular 的组件架构都建立在这些核心概念上。
+<strong>行业关联</strong>: 这些技术构成了现代前端框架的基础。React 的虚拟 DOM、Vue 的模板系统和 Angular 的组件架构都建立在这些核心概念之上。
 
-**反思问题**：你会如何扩展该系统以支持实时更新（例如新交易自动出现）？考虑 WebSockets 或服务器发送事件（Server-Sent Events）。
+<strong>思考题</strong>: 你会如何扩展这个系统，以处理实时更新 (例如自动显示新出现的交易)？可以考虑使用 WebSockets 或 Server-Sent Events。
 
 ---
 
-## 📈 你的数据管理大师时间线
+## 📈 你的数据管理技能进阶历程
 
 ```mermaid
 timeline
-    title 数据驱动开发之旅
+    title Data-Driven Development Journey
     
-    section 基础建设
-        API 设置与测试
-            : 理解客户端-服务器通信
-            : 掌握 HTTP 请求/响应流程
-            : 学习调试技巧
+    section Foundation Building
+        API Setup & Testing
+            : Understand client-server communication
+            : Master HTTP request/response cycle
+            : Learn debugging techniques
     
-    section 认证精通
-        异步函数模式
-            : 编写简洁的 async/await 代码
-            : 有效处理 promises
-            : 实现错误边界
-        用户会话管理
-            : 创建全局状态模式
-            : 构建导航守卫
-            : 设计用户反馈系统
+    section Authentication Mastery
+        Async Function Patterns
+            : Write clean async/await code
+            : Handle promises effectively
+            : Implement error boundaries
+        User Session Management
+            : Create global state patterns
+            : Build navigation guards
+            : Design user feedback systems
     
-    section 动态界面开发
-        安全的 DOM 操作
-            : 防止 XSS 漏洞
-            : 使用 textContent 替代 innerHTML
-            : 创建无障碍友好界面
-        模板系统
-            : 构建可复用的 UI 组件
-            : 使用碎片优化性能
-            : 扩展以处理大数据集
+    section Dynamic UI Development
+        Safe DOM Manipulation
+            : Prevent XSS vulnerabilities
+            : Use textContent over innerHTML
+            : Create accessibility-friendly interfaces
+        Template Systems
+            : Build reusable UI components
+            : Optimize performance with fragments
+            : Scale to handle large datasets
     
-    section 专业模式
-        生产就绪代码
-            : 实现全面的错误处理
-            : 遵循安全最佳实践
-            : 创建可维护架构
-        现代网络标准
-            : 掌握 Fetch API 模式
-            : 理解 CORS 配置
-            : 构建响应式、无障碍 UI
+    section Professional Patterns
+        Production-Ready Code
+            : Implement comprehensive error handling
+            : Follow security best practices
+            : Create maintainable architectures
+        Modern Web Standards
+            : Master Fetch API patterns
+            : Understand CORS configurations
+            : Build responsive, accessible UIs
 ```
-**🎓 毕业里程碑**：你已成功构建了使用现代 JavaScript 模式的完整数据驱动 Web 应用。这些技能可直接应用于 React、Vue 或 Angular 等框架。
 
-**🔄 下一阶段能力**：
-- 准备探索基于这些概念的前端框架
-- 准备实现基于 WebSockets 的实时功能
-- 具备构建支持离线功能的渐进式 Web 应用（PWA）的能力
-- 打下高级状态管理模式学习的基础
+**🎓 毕业里程碑**: 你已成功运用现代 JavaScript 模式构建了一个完整的数据驱动型 Web 应用。这些技能可以直接应用于 React、Vue 或 Angular 等框架的开发工作。
+
+**🔄 进阶能力**:
+- 你已准备好探索基于这些概念构建的前端框架
+- 你已准备好使用 WebSockets 实现实时功能
+- 你已具备构建支持离线功能的渐进式 Web 应用的能力
+- 你已打下学习高级状态管理模式的基础
 
 ## GitHub Copilot Agent 挑战 🚀
 
 使用 Agent 模式完成以下挑战：
 
-**描述：** 通过实现交易搜索和筛选功能增强银行应用，该功能允许用户按日期范围、金额或描述查找特定交易。
+**描述:** 为银行应用增强交易搜索和筛选功能，让用户能够按日期范围、金额或描述查找特定交易。
 
-**提示：** 创建银行应用的搜索功能，包括：1）带有日期范围（起止）、最小/最大金额及交易描述关键词输入框的搜索表单，2）基于搜索条件筛选 account.transactions 数组的 `filterTransactions()` 函数，3）更新 `updateDashboard()` 函数以显示筛选结果，4）添加“清除筛选”按钮以重置视图。使用现代 JavaScript 的 `filter()` 等数组方法，并处理空搜索条件的边界情况。
+**提示词:** 为银行应用创建搜索功能，包括：1) 一个包含日期范围输入字段的搜索表单 (起始日期/结束日期)、最低/最高金额和交易描述关键词；2) 一个 `filterTransactions()` 根据搜索条件筛选 account.transactions 数组的函数；3) 更新 `updateDashboard()` 函数以显示筛选结果；4) 添加一个“清除筛选条件”按钮以重置视图。使用现代 JavaScript 数组方法，例如 `filter()` 并处理搜索条件为空的边缘情况。
 
-在此了解更多关于[agent 模式](https://code.visualstudio.com/blogs/2025/02/24/introducing-copilot-agent-mode)。
+详细了解 [Agent 模式](https://code.visualstudio.com/blogs/2025/02/24/introducing-copilot-agent-mode) 请点击此处。
 
 ## 🚀 挑战
 
-准备好让你的银行应用更上一层楼了吗？让它看起来和用起来都令人期待。这里有一些灵感点子：
+准备好让你的银行应用更上一层楼了吗？让我们把它打造成一个你真正愿意使用的应用。以下是一些启发创意的点子：
 
-**让它美观**：添加 CSS 样式，将你的功能仪表盘变成视觉吸引的页面。设计要干净、间距合理，甚至可以添加些微动画。
+<strong>让它更美观</strong>: 添加 CSS 样式，让功能齐全的仪表板更具视觉吸引力。可以采用简洁的线条、合理的间距，甚至添加一些微妙的动画。
 
-**让它响应式**：尝试使用[媒体查询](https://developer.mozilla.org/docs/Web/CSS/Media_Queries)创建一个[响应式设计](https://developer.mozilla.org/docs/Web/Progressive_web_apps/Responsive/responsive_design_building_blocks)，适配手机、平板和桌面。你的用户会感激你的！
+<strong>让它适配不同屏幕</strong>: 试着使用 [媒体查询](https://developer.mozilla.org/docs/Web/CSS/Media_Queries) 来创建 [响应式设计](https://developer.mozilla.org/docs/Web/Progressive_web_apps/Responsive/responsive_design_building_blocks) 让应用在手机、平板电脑和桌面设备上都能出色运行。用户会感谢你的！!
 
-**增添趣味**：考虑为交易颜色编码（收入用绿色，支出用红色）、添加图标，或制作悬停效果，让界面更具互动感。
+<strong>增添一些特色</strong>: 可以考虑为交易添加颜色标记 (收入用绿色，支出用红色)，添加图标，或创建悬停效果，让界面更具交互感。
 
-这是美化后仪表盘的示例：
+精心设计后的仪表板可能会是这样的：
 
-![Screenshot of an example result of the dashboard after styling](../../../../translated_images/zh-CN/screen2.123c82a831a1d14a.webp)
+![仪表板样式调整后的示例效果截图](../../../../translated_images/zh-CN/screen2.123c82a831a1d14a.webp)
 
-不必完全照搬——以此为灵感，打造属于你自己的风格！
+不用完全照着这个样子做——把它当作灵感，设计出属于你自己的风格!
 
 ## 课后测验
 
@@ -951,11 +964,11 @@ timeline
 
 ## 作业
 
-[重构并注释你的代码](assignment.md)
+[重构代码并添加注释](assignment.md)
 
 ---
 
 <!-- CO-OP TRANSLATOR DISCLAIMER START -->
-**免责声明**：  
-本文件由人工智能翻译服务 [Co-op Translator](https://github.com/Azure/co-op-translator) 生成。虽然我们力求准确，但请注意自动翻译可能存在错误或不准确之处。原始文件的母语版本应被视为权威来源。对于重要信息，建议使用专业人工翻译。对于因使用本翻译而产生的任何误解或误读，我们不承担任何责任。
+**免责声明**：
+本文件由 AI 翻译服务 [Co-op Translator](https://github.com/Azure/co-op-translator) 翻译完成。尽管我们力求准确，但请注意，自动翻译可能包含错误或不准确之处。原始语言版文件应视为权威来源。对于重要信息，建议使用专业人工翻译。我们对因使用本翻译而产生的任何误解或误释不承担责任。
 <!-- CO-OP TRANSLATOR DISCLAIMER END -->
