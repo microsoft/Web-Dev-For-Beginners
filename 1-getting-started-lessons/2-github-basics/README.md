@@ -767,3 +767,8 @@ journey
 > 🌍 **Welcome to the global developer community!** You now have the tools to collaborate with millions of developers worldwide. Your first contribution might seem small, but remember - every major open source project started with someone making their very first commit. The question isn't if you'll make an impact, but what amazing project will benefit from your unique perspective first! 🚀
 
 Remember: every expert was once a beginner. You've got this! 💪
+
+## My Git Practice
+
+I am learning Git and GitHub.
+Practising branches, commits and pull requests.
