@@ -325,7 +325,7 @@ GAME_END_WIN: "GAME_END_WIN",
 
 Now you'll add keyboard controls that allow players to restart the game. The Enter key is a natural choice since it's commonly associated with confirming actions and starting new games.
 
-**Add Enter key detection to your existing keydown event listener:**
+**Add the Enter key branch after the Space key branch in your existing `keyup` event listener:**
 
 ```javascript
 else if(evt.key === "Enter") {

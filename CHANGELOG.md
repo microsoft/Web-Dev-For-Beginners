@@ -13,6 +13,7 @@ This log highlights changes that affect how learners and contributors use the En
 - Added an optional weekly study checklist and made the code editor and both AI projects discoverable from the course index. The first five lessons now link directly to their own pre- and post-lesson quizzes.
 - Replaced placeholder game instructions, repaired broken Markdown code examples, and aligned the chat setup and troubleshooting guide with the FastAPI solution.
 - Updated [contributor instructions for agents](./AGENTS.md) and included contributor Markdown and GitHub templates in the course documentation checks.
+- Corrected the Space Game restart instructions to add the Enter key branch to the `keyup` listener.
 
 ## 2026-12-09 — Curriculum validation ([#1988](https://github.com/microsoft/Web-Dev-For-Beginners/pull/1988))
 
