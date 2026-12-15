@@ -179,7 +179,7 @@ npm start
 
 Open `http://localhost:5000` in your browser and verify your game is running. You should be able to move, shoot, and interact with enemies. Once confirmed, we can proceed with the implementation.
 
-> 💡 **Pro Tip**: To avoid warnings in Visual Studio Code, declare `gameLoopId` at the top of your file as `let gameLoopId;` instead of declaring it inside the `window.onload` function. This follows modern JavaScript variable declaration best practices.
+> ⚠️ **Important**: Declare `gameLoopId` at the top of your file as `let gameLoopId;`, and change the line inside `window.onload` to start with `gameLoopId = setInterval(`. The `endGame()` and `resetGame()` functions you'll add below need this variable, and they can't reach it when it's declared inside `window.onload`.
 
 ```mermaid
 flowchart TD
