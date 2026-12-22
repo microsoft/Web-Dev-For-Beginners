@@ -168,8 +168,9 @@ const init = async () => {
 
 const reset = async (e) => {
 	e.preventDefault();
-	//clear local storage for region only
-	localStorage.removeItem('regionName');
+	//clear local storage for the encrypted region and any leftover plaintext value
+	localStorage.removeItem(ENCRYPTED_STORAGE_KEY);
+	localStorage.removeItem(STORAGE_KEY);
 	init();
 };
 

@@ -107,12 +107,15 @@ test.describe('5-browser-extension', () => {
     await popup.goto(popupUrl);
     await expect(popup.locator('.my-region')).toHaveText('London (SW1A)');
     await expect(popup.locator('.form-data')).toBeHidden();
-    expect(await popup.evaluate(() => ({ ...localStorage }))).toEqual({ regionName: 'SW1A' });
+    const storedRegion = await popup.evaluate(() => ({ ...localStorage }));
+    expect(Object.keys(storedRegion)).toEqual(['regionNameEncrypted']);
+    expect(storedRegion.regionNameEncrypted).not.toContain('SW1A');
 
     // "Change region" forgets the area and shows the form again.
     await popup.locator('.clear-btn').click();
     await expect(popup.locator('.form-data')).toBeVisible();
     expect(await popup.evaluate(() => localStorage.getItem('regionName'))).toBeNull();
+    expect(await popup.evaluate(() => localStorage.getItem('regionNameEncrypted'))).toBeNull();
     expect(errors).toEqual([]);
     expect(unexpected).toEqual([]);
   });
