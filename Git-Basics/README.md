@@ -38,8 +38,8 @@
     `$sudo apt-get install git`
 * Linux(Fedora)
     `$sudo yum install git`
-* [Download](http://git-scm.com/download/mac) for Mac
-* [Download](http://git-scm.com/download/win) for Windows
+* [Download](https://git-scm.com/download/mac) for Mac
+* [Download](https://git-scm.com/download/win) for Windows
 
 
 ### Installation Process Steps: 
