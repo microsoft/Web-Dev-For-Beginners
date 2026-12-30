@@ -4,6 +4,7 @@ This log highlights changes that affect how learners and contributors use the En
 
 ## Unreleased
 
+- The bank app now defaults new transactions to the local date and displays saved dates without shifting them across time zones.
 - The typing game now enables its input when a round starts, preventing an error if learners try to type before choosing Start.
 
 - Quizzes now download only the selected language and display Persian questions right to left. Refreshing the bank dashboard keeps the account visible. The memory game builds without fetching fonts.

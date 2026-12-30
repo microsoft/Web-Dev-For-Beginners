@@ -115,6 +115,23 @@ test.describe('7-bank-project', () => {
     expect(await page.evaluate(() => Object.keys(localStorage))).toEqual(['savedAccount']);
   });
 
+  test.describe('transaction dates', () => {
+    test.use({ locale: 'en-US', timezoneId: 'America/Los_Angeles' });
+
+    test('shows the saved calendar date and defaults to today locally', async ({ page }) => {
+      // March 4 in Los Angeles, already March 5 in UTC.
+      await page.clock.setFixedTime(new Date('2026-03-05T03:30:00Z'));
+      await openLesson(page, `${app}/`);
+      await page.locator('#username').fill('test');
+      await page.locator('#loginForm button[type=submit]').click();
+
+      const row = page.getByRole('row').filter({ hasText: 'Pocket money' });
+      await expect.soft(row.getByRole('cell').first()).toHaveText('Oct 1, 2020');
+      await page.getByRole('button', { name: /add transaction/i }).click();
+      await expect(page.locator('#date')).toHaveValue('2026-03-04');
+    });
+  });
+
   test.describe(() => {
     // Chromium logs the API's expected 404 reply for an unknown user.
     test.use({ allowedErrors: [/status of 404 \(Not Found\) \(http:\/\/localhost:\d+\/api\/accounts\/nobody-here\)/] });

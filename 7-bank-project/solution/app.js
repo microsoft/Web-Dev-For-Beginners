@@ -46,17 +46,16 @@ function toCurrency(amount, currency) {
   return c ? `${c} ${num}` : num;
 }
 
-function toDate(dateStr) {
-  // Expect yyyy-mm-dd; fallback to today if invalid
-  const d = dateStr ? new Date(dateStr) : new Date();
-  if (Number.isNaN(d.getTime())) return new Date();
-  return d;
-}
-
 function formatDate(dateStr) {
-  const d = toDate(dateStr);
-  const fmt = new Intl.DateTimeFormat(userLocale, { dateStyle: 'medium' });
-  return fmt.format(d);
+  let date = new Date(dateStr);
+  const options = { dateStyle: 'medium' };
+  if (!dateStr || Number.isNaN(date.getTime())) {
+    date = new Date();
+  } else if (/^\d{4}-\d{2}-\d{2}$/.test(dateStr)) {
+    // JavaScript parses YYYY-MM-DD at midnight UTC. Format it in the same time zone.
+    options.timeZone = 'UTC';
+  }
+  return new Intl.DateTimeFormat(userLocale, options).format(date);
 }
 
 // ---------------------------------------------------------------------------
@@ -276,7 +275,9 @@ function addTransaction() {
   const form = qs('transactionForm');
   if (form) {
     form.reset();
-    form.date.valueAsDate = new Date();
+    // A date input reads the UTC fields, so give it today's local year, month and day.
+    const today = new Date();
+    form.date.valueAsDate = new Date(Date.UTC(today.getFullYear(), today.getMonth(), today.getDate()));
     // Move focus to first field
     form.date.focus();
   }
