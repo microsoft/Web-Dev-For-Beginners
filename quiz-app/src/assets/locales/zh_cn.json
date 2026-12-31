@@ -1951,18 +1951,18 @@
 						]
 					},
 					{
-						"questionText": "如何让 Canvas 元素中的文字在屏幕水平居中？",
+						"questionText": "在默认坐标系下，如何在 HTML Canvas 中让文字水平居中？",
 						"answerOptions": [
 							{
 								"answerText": "用 Flexbox",
 								"isCorrect": "false"
 							},
 							{
-								"answerText": "将文字的 x 坐标设置为窗口宽度的一半",
+								"answerText": "将 ctx.textAlign 设置为 \"center\"，并将文字绘制在 canvas.width / 2 的位置",
 								"isCorrect": "true"
 							},
 							{
-								"answerText": "将上下文对象的 textAlign 属性值设置为 center",
+								"answerText": "仅将 ctx.textAlign 设置为 \"center\" 而不调整 x 坐标",
 								"isCorrect": "false"
 							}
 						]
@@ -2159,11 +2159,11 @@
 						]
 					},
 					{
-						"questionText": "URL 中的哪一部分被用于路由？",
+						"questionText": "银行应用在从 routes 对象查找路由时读取 URL 的哪一部分？",
 						"answerOptions": [
 							{
 								"answerText": "window.location.pathname",
-								"isCorrect": "false"
+								"isCorrect": "true"
 							},
 							{
 								"answerText": "window.location.origin",
@@ -2171,12 +2171,12 @@
 							},
 							{
 								"answerText": "两者皆是",
-								"isCorrect": "true"
+								"isCorrect": "false"
 							}
 						]
 					},
 					{
-						"questionText": "当 history.pushState() 函数被调用时，触发的事件名为",
+						"questionText": "银行应用监听哪个 window 事件，以便浏览器的前进和后退按钮能更新路由？",
 						"answerOptions": [
 							{
 								"answerText": "pushstate",
@@ -2297,14 +2297,14 @@
 				"title": "课程 23 - 银行项目 - 拉取和使用数据的方法：课前小测",
 				"quiz": [
 					{
-						"questionText": "在浏览器中，常通过同步（synchronously）的方式拉取服务器的数据",
+						"questionText": "在浏览器中调用 fetch() 函数时，它会立即返回什么？",
 						"answerOptions": [
 							{
-								"answerText": "是，但是异步才是最好的！",
+								"answerText": "一个 Promise",
 								"isCorrect": "true"
 							},
 							{
-								"answerText": "否",
+								"answerText": "同步解析后的 JSON 响应数据",
 								"isCorrect": "false"
 							}
 						]
