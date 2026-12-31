@@ -434,17 +434,17 @@ function register() {
   console.log('Form data prepared:', data);
 }
 
-// Attach event listener when the page loads
-document.addEventListener('DOMContentLoaded', () => {
-  const registerForm = document.getElementById('registerForm');
-  registerForm.addEventListener('submit', (event) => {
+// Attach event listener to the document: updateRoute() creates a new form on each visit
+document.addEventListener('submit', (event) => {
+  if (event.target.id === 'registerForm') {
     event.preventDefault(); // Prevent default form submission
     register();
-  });
+  }
 });
 ```
 
 **Breaking down what happens here:**
+- **Listens** on `document`, because `updateRoute()` creates a new form each time the login page is shown, and a listener on the old form would be lost with it. A `submit` event travels up from the form to the document
 - **Prevents** default form submission using `event.preventDefault()`
 - **Retrieves** the form element using modern DOM selection
 - **Extracts** form data using the powerful `FormData` API
