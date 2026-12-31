@@ -139,9 +139,9 @@ HTML이 만들어지면, 핵심 스타일링을 위한 CSS를 추가합니다. �
 
 UI가 만들어졌으므로, 이제 로직을 제공할 JavaScript에 집중해야 합니다. 몇 단계로 나눌 것입니다:
 
-- [Create the constants](#add-the-constants)
-- [Event listener to start the game](#add-start-logic)
-- [Event listener to typing](#add-typing-logic)
+- [Create the constants](#상수-추가하기)
+- [Event listener to start the game](#시작-로직-추가하기)
+- [Event listener to typing](#타이핑-로직-추가하기)
 
 하지만 먼저, **script.js**라고 이름지은 새로운 파일을 생성합니다.
 
