@@ -7,6 +7,7 @@ This log highlights changes that affect how learners and contributors use the En
 - The typing game now enables its input when a round starts, preventing an error if learners try to type before choosing Start.
 
 - Quizzes now download only the selected language and display Persian questions right to left. Refreshing the bank dashboard keeps the account visible. The memory game builds without fetching fonts.
+- The registration form in the bank lessons now keeps working after learners log out or go back to the login page.
 - Refreshed the downloadable PDF of all 24 core lessons. Course CI also saves the PDF it builds. Updated the icon assets, typing-game filenames, Microsoft Learn links and extension test instructions.
 - Added a no-account, no-model-download practice path for the AI projects and shell-specific Python setup. Full CI now exercises the backends on Windows and macOS and builds the configured dev container.
 
